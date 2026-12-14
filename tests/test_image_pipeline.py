@@ -278,3 +278,261 @@ def test_cli_plan_and_select_roundtrip(tmp_path: Path) -> None:
     assert sel_data["ok"] is True
     assert sel_data["storyboard_updated"] is True
     assert (deck / "images" / "edge-chip.png").is_file()
+
+
+# ---------------------------------------------------------------------------
+# M8: transparent decorative cutouts
+# ---------------------------------------------------------------------------
+
+from PIL import ImageDraw  # noqa: E402
+
+
+def _orb_rgba(size: int = 512, radius: int = 150) -> Image.Image:
+    image = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    c = size // 2
+    draw.ellipse((c - radius, c - radius, c + radius, c + radius), fill=(56, 189, 248, 255))
+    draw.ellipse((c - radius - 12, c - radius - 12, c + radius + 12, c + radius + 12), outline=(56, 189, 248, 120), width=6)
+    return image
+
+
+def _checkerboard_rgb(size: int = 512, cell: int = 16) -> Image.Image:
+    image = Image.new("RGB", (size, size), (255, 255, 255))
+    draw = ImageDraw.Draw(image)
+    for y in range(0, size, cell):
+        for x in range(0, size, cell):
+            if (x // cell + y // cell) % 2:
+                draw.rectangle((x, y, x + cell - 1, y + cell - 1), fill=(204, 204, 204))
+    c = size // 2
+    draw.ellipse((c - 150, c - 150, c + 150, c + 150), fill=(56, 189, 248))
+    return image
+
+
+def _magenta_plate(size: int = 512) -> Image.Image:
+    image = Image.new("RGB", (size, size), (255, 0, 255))
+    draw = ImageDraw.Draw(image)
+    c = size // 2
+    draw.ellipse((c - 150, c - 150, c + 150, c + 150), fill=(56, 189, 248))
+    return image
+
+
+def _add_cutout_slot(deck: Path, *, slide_index: int = 1, image_id: str = "glass-orb") -> None:
+    path = deck / "storyboard.json"
+    board = json.loads(path.read_text(encoding="utf-8"))
+    board["slides"][slide_index].setdefault("images", []).append(
+        {
+            "id": image_id,
+            "role": "decor-object",
+            "kind": "cutout",
+            "prompt": "Frosted glass orb with a soft inner glow",
+        }
+    )
+    path.write_text(json.dumps(board, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def test_cutout_plan_appends_transparency_clause_and_palette(tmp_path: Path) -> None:
+    deck = _make_deck(tmp_path, SAMPLE_PDF)
+    _add_cutout_slot(deck)
+    items = {item.image_id: item for item in image_pipeline.build_image_plan(deck)}
+    cutout = items["glass-orb"]
+    assert cutout.kind == "cutout"
+    assert cutout.aspect == "1:1"
+    assert cutout.safe_zone == ""
+    assert cutout.art_directed_prompt.rstrip(".").endswith(image_pipeline.TRANSPARENCY_CLAUSE)
+    assert "#38BDF8" in cutout.art_directed_prompt
+    assert "checkerboard" in cutout.art_directed_prompt
+    assert items["edge-chip"].kind == "photo"
+    assert image_pipeline.TRANSPARENCY_CLAUSE not in items["edge-chip"].art_directed_prompt
+
+
+def test_cutout_model_defaults_and_env_override(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.delenv("DECK_CUTOUT_MODEL", raising=False)
+    monkeypatch.setattr(image_pipeline, "REPO_ROOT", tmp_path)
+    cfg = image_pipeline.resolve_gateway_config(tmp_path)
+    assert cfg["cutout_model"] == "gpt-image-2.6"
+    monkeypatch.setenv("DECK_CUTOUT_MODEL", "gpt-image-2.6-flare")
+    assert image_pipeline.resolve_gateway_config(tmp_path)["cutout_model"] == "gpt-image-2.6-flare"
+    assert (
+        image_pipeline.resolve_gateway_config(tmp_path, cutout_model="gpt-image-2")["cutout_model"]
+        == "gpt-image-2"
+    )
+
+
+def test_check_transparency_accepts_real_alpha_and_rejects_fakes(tmp_path: Path) -> None:
+    good = tmp_path / "good.png"
+    _orb_rgba().save(good)
+    report = image_pipeline.check_transparency(good)
+    assert report.ok, report.reason
+    assert report.transparent_ratio > 0.5
+
+    fake = tmp_path / "fake.png"
+    _checkerboard_rgb().save(fake)
+    report = image_pipeline.check_transparency(fake)
+    assert not report.ok
+    assert report.checkerboard is True
+    assert "checkerboard" in report.reason
+
+    opaque_rgba = tmp_path / "opaque.png"
+    _checkerboard_rgb().convert("RGBA").save(opaque_rgba)
+    report = image_pipeline.check_transparency(opaque_rgba)
+    assert not report.ok and report.checkerboard
+
+    plain_rgb = tmp_path / "plain.png"
+    Image.new("RGB", (256, 256), (30, 60, 90)).save(plain_rgb)
+    report = image_pipeline.check_transparency(plain_rgb)
+    assert not report.ok and not report.checkerboard
+    assert "no alpha" in report.reason
+
+    edge = tmp_path / "edge.png"
+    touching = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+    ImageDraw.Draw(touching).rectangle((0, 0, 255, 140), fill=(200, 80, 40, 255))
+    touching.save(edge)
+    report = image_pipeline.check_transparency(edge)
+    assert not report.ok
+    assert "border" in report.reason
+
+
+def test_generate_cutout_passes_transparent_background_and_cutout_model(tmp_path: Path) -> None:
+    deck = _make_deck(tmp_path, SAMPLE_PDF)
+    _add_cutout_slot(deck)
+    calls: list[dict] = []
+
+    def runner(*, prompt, aspect, output_dir, filename_stem, gateway, background=None) -> Path:
+        calls.append({"stem": filename_stem, "background": background, "model": gateway["model"], "prompt": prompt})
+        out = Path(output_dir) / f"{filename_stem}.png"
+        if filename_stem.startswith("glass-orb"):
+            _orb_rgba().save(out)
+        else:
+            Image.new("RGB", (1536, 1024), (20, 40, 60)).save(out)
+        return out
+
+    result = image_pipeline.generate_candidates(
+        deck, candidates=1, model="gpt-image-2", cutout_model="gpt-image-2.6", image_gen_runner=runner
+    )
+    assert result.ok, result.errors
+    by_stem = {call["stem"]: call for call in calls}
+    assert by_stem["edge-chip_c1"]["background"] is None
+    assert by_stem["edge-chip_c1"]["model"] == "gpt-image-2"
+    assert by_stem["glass-orb_c1"]["background"] == "transparent"
+    assert by_stem["glass-orb_c1"]["model"] == "gpt-image-2.6"
+    assert image_pipeline.TRANSPARENCY_CLAUSE in by_stem["glass-orb_c1"]["prompt"]
+
+    manifest = json.loads(result.manifest_path.read_text(encoding="utf-8"))
+    slot = manifest["slots"]["glass-orb"]
+    assert slot["kind"] == "cutout"
+    assert slot["model"] == "gpt-image-2.6"
+    assert slot["checks"][0]["attempts"][0]["ok"] is True
+    picker = result.picker_html.read_text(encoding="utf-8")
+    assert 'class="cand cutout"' in picker
+
+    # Cached on rerun.
+    again = image_pipeline.generate_candidates(
+        deck, candidates=1, model="gpt-image-2", cutout_model="gpt-image-2.6", image_gen_runner=runner
+    )
+    assert again.ok and all(item.cached for item in again.items)
+    assert len(calls) == 2
+
+
+def test_generate_cutout_retries_then_chroma_keys(tmp_path: Path) -> None:
+    deck = _make_deck(tmp_path, SAMPLE_WEB)
+    board_path = deck / "storyboard.json"
+    board = json.loads(board_path.read_text(encoding="utf-8"))
+    for slide in board["slides"]:
+        slide["images"] = []
+    board_path.write_text(json.dumps(board), encoding="utf-8")
+    _add_cutout_slot(deck, slide_index=0)
+
+    calls: list[dict] = []
+
+    def runner(*, prompt, aspect, output_dir, filename_stem, gateway, background=None) -> Path:
+        calls.append({"stem": filename_stem, "background": background, "prompt": prompt})
+        out = Path(output_dir) / f"{filename_stem}.png"
+        if background == "transparent":
+            _checkerboard_rgb().save(out)  # model ignores the request twice
+        else:
+            _magenta_plate().save(out)
+        return out
+
+    result = image_pipeline.generate_candidates(deck, candidates=1, image_gen_runner=runner)
+    assert result.ok, result.errors
+    assert [call["background"] for call in calls] == ["transparent", "transparent", None]
+    assert image_pipeline.TRANSPARENCY_RETRY_CLAUSE in calls[1]["prompt"]
+    assert image_pipeline.CHROMA_CLAUSE in calls[2]["prompt"]
+    assert image_pipeline.TRANSPARENCY_CLAUSE not in calls[2]["prompt"]
+
+    attempts = result.items[0].checks[0]["attempts"]
+    assert [a["method"] for a in attempts] == ["native-alpha", "native-alpha", "chroma-key"]
+    assert attempts[-1]["ok"] is True
+    candidates_dir = deck / "images" / "candidates"
+    assert (candidates_dir / "glass-orb_rejected1_a1.png").is_file()
+    keyed = Image.open(result.items[0].candidates[0])
+    assert keyed.mode == "RGBA"
+    assert keyed.getpixel((5, 5))[3] == 0
+    center = keyed.getpixel((256, 256))
+    assert center[3] == 255 and center[:3] == (56, 189, 248)
+
+
+def test_generate_cutout_reports_error_when_every_attempt_fails(tmp_path: Path) -> None:
+    deck = _make_deck(tmp_path, SAMPLE_PDF)
+    _add_cutout_slot(deck)
+
+    def runner(*, prompt, aspect, output_dir, filename_stem, gateway, background=None) -> Path:
+        out = Path(output_dir) / f"{filename_stem}.png"
+        Image.new("RGB", (512, 512), (30, 30, 30)).save(out)
+        return out
+
+    result = image_pipeline.generate_candidates(deck, candidates=1, image_gen_runner=runner)
+    assert not result.ok
+    assert any("glass-orb candidate #1: not transparent after 3 attempts" in e for e in result.errors)
+    cutout = next(item for item in result.items if item.image_id == "glass-orb")
+    assert cutout.candidates == []
+
+
+def test_select_cutout_trims_keeps_alpha_and_reports_size(tmp_path: Path) -> None:
+    deck = _make_deck(tmp_path, SAMPLE_PDF)
+    _add_cutout_slot(deck)
+
+    def runner(*, prompt, aspect, output_dir, filename_stem, gateway, background=None) -> Path:
+        out = Path(output_dir) / f"{filename_stem}.png"
+        if background == "transparent":
+            canvas = Image.new("RGBA", (1254, 1254), (0, 0, 0, 0))
+            orb = _orb_rgba(600, 200)
+            canvas.alpha_composite(orb, (100, 300))
+            # faint haze that should be cleaned away
+            haze = Image.new("RGBA", (1254, 1254), (255, 255, 255, 4))
+            canvas = Image.alpha_composite(haze, canvas)
+            canvas.save(out)
+        else:
+            Image.new("RGB", (1536, 1024), (20, 40, 60)).save(out)
+        return out
+
+    gen = image_pipeline.generate_candidates(deck, candidates=1, image_gen_runner=runner)
+    assert gen.ok, gen.errors
+    sel = image_pipeline.select_candidates(deck, auto_first=True, update_storyboard=True)
+    assert sel.ok, sel.errors
+    out = deck / "images" / "glass-orb.png"
+    with Image.open(out) as image:
+        assert image.mode == "RGBA"
+        assert image.size == sel.sizes["glass-orb"]
+        width, height = image.size
+        assert abs(width - height) <= 2
+        assert width < 600  # trimmed to the orb plus padding, not the 1254 canvas
+        assert image.getpixel((0, 0))[3] == 0
+    with Image.open(deck / "images" / "edge-chip.png") as photo:
+        assert photo.mode == "RGB" and photo.size == (1280, 720)
+    board = json.loads((deck / "storyboard.json").read_text(encoding="utf-8"))
+    paths = {img["id"]: img.get("path") for s in board["slides"] for img in s.get("images", [])}
+    assert paths["glass-orb"] == "images/glass-orb.png"
+
+
+def test_select_rejects_non_transparent_cutout_candidate(tmp_path: Path) -> None:
+    deck = _make_deck(tmp_path, SAMPLE_PDF)
+    _add_cutout_slot(deck)
+    candidates = deck / "images" / "candidates"
+    candidates.mkdir(parents=True)
+    _checkerboard_rgb().save(candidates / "glass-orb_c1.png")
+    Image.new("RGB", (1536, 1024), (20, 40, 60)).save(candidates / "edge-chip_c1.png")
+    sel = image_pipeline.select_candidates(deck, auto_first=True)
+    assert not sel.ok
+    assert any("not transparent" in e for e in sel.errors)
+    assert "edge-chip" in sel.selected

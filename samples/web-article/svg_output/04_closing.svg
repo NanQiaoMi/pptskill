@@ -21,6 +21,10 @@
     <text x="1196" y="664" font-size="14" text-anchor="end" fill="#635B54">04 / 04</text>
   </g>
 
+  <g id="decor-ceramic-cup" data-pptx-role="decoration" data-pptx-bounds="840 136 170 176.7">
+    <image href="../images/ceramic-cup.png" x="840" y="136" width="170" height="176.7" preserveAspectRatio="xMidYMid meet" />
+  </g>
+
   <g id="kicker" data-pptx-bounds="84 116 420 38">
     <rect x="84" y="130" width="24" height="3" fill="#B84A27" />
     <text x="120" y="138" font-size="16" font-weight="700" letter-spacing="1.6" fill="#635B54">03 / 下一步规则</text>

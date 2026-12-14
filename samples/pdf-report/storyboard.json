@@ -75,7 +75,16 @@
         "kicker"
       ],
       "density": "breathing",
-      "images": [],
+      "images": [
+        {
+          "id": "glass-cube",
+          "role": "decor-object",
+          "kind": "cutout",
+          "aspect": "1:1",
+          "prompt": "A small translucent glass cube floating at an angle with a glowing cyan micro-circuit core inside, crisp refractions, dark-tech product render",
+          "path": "images/glass-cube.png"
+        }
+      ],
       "motion": {
         "units": [
           {
@@ -174,7 +183,16 @@
         "kicker"
       ],
       "density": "anchor",
-      "images": [],
+      "images": [
+        {
+          "id": "light-ribbon",
+          "role": "accent-shape",
+          "kind": "cutout",
+          "aspect": "16:9",
+          "prompt": "A flowing luminous cyan light ribbon sweeping in a gentle arc, glowing particle trail, holographic energy streak",
+          "path": "images/light-ribbon.png"
+        }
+      ],
       "motion": {
         "units": [
           {

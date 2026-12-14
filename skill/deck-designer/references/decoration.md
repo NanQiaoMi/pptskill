@@ -74,3 +74,38 @@
 1. **分栏/半幅插图**：优先去掉 `1px` 四边硬框，让羽化边缘直接融入纸张或深色画布，只在图片角落用细 `L` 角标或极简 `FIG. 01` 图注轻轻定锚（放进 `data-pptx-role="decoration"`）。
 2. **全幅背景图**：放进 `<g id="backdrop" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">`，配合安全区文字即可获得零缝隙融合。
 3. **严格等比**：`<image width height>` 必须与导出 PNG 的真实纵横比一致，并保持 `preserveAspectRatio="xMidYMid slice"`。
+
+---
+
+## 5. 透明底装饰素材（`kind: "cutout"`）
+
+抠图素材是“道具”，不是内容：它负责给页面加景深与记忆点，永远不承载信息。
+
+### 5.1 写提示词
+
+- 只描述**一个**主体和材质，例如 `frosted glass torus with soft teal inner glow`、`three translucent ribbon swooshes in warm terracotta`、`small ceramic plant pot with eucalyptus sprigs`；
+- 颜色交给流水线（自动注入 `palette.accent` / `palette.muted`），不要写背景色；透明底约束段落也由流水线自动追加；
+- 风格与 deck 一致：编辑风用纸、陶瓷、植物、黄铜；科技风用玻璃、金属、发光体、几何体。
+
+### 5.2 摆放配方
+
+| 配方 | 做法 | 建议尺寸 / 不透明度 |
+|---|---|---|
+| 角落点缀 | 物件压在页面角落、约 1/4 出血到画布外 | 短边 160–260px，`opacity` 1 |
+| 标题背后衬底 | 大号光斑/流体形状放在标题后方 | 宽 520–760px，`opacity` 0.18–0.35 |
+| 卡片上方悬浮 | 玻璃物件压在卡片右上角，与卡片投影同方向 | 短边 90–140px，`opacity` 1，不压卡片内文字 |
+| 数字旁陪衬 | 大数字右侧放一个语义相关的小物件 | 与数字字高相当 |
+
+### 5.3 SVG 写法
+
+```xml
+<g id="decor-orb" data-pptx-role="decoration" data-pptx-bounds="1010 40 230 230">
+  <image href="../images/glass-orb.png" x="1010" y="40" width="230" height="230"
+         preserveAspectRatio="xMidYMid meet" />
+</g>
+```
+
+- 抠图用 `preserveAspectRatio="xMidYMid meet"`，宽高比严格等于 `select` 回报的 PNG 尺寸（`CUTOUT_ASPECT_MISMATCH`）；
+- 不加边框、不加 `feDropShadow`（素材自带光影，再加阴影会出现矩形阴影）；
+- 每页 ≤2 个；同一 deck 的物件材质与光源方向保持一致。
+

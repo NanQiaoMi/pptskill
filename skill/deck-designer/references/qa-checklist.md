@@ -128,6 +128,11 @@ $PY "$SKILL_DIR/scripts/deck_lint.py" "$DECK" \
 | `MOTION_DISCIPLINE` | error/warning | `motion` | hero >1、语言混用、禁用效果、连续强转场 |
 | `GROUP_ID_MISMATCH` | error | `svg` | animations 引用的组不存在，或 SVG 缺组/多页 |
 | `BOUNDS_OVERLAP` | error | `svg` | 普通模块 bounds 重叠或越界 |
+| `CUTOUT_NOT_DECORATION` | error | `svg` | 透明抠图素材必须放进 `data-pptx-role="decoration"` 组 |
+| `CUTOUT_NOT_TRANSPARENT` | error | `storyboard` | 抠图 PNG 没有 alpha 通道；重新 `generate` + `select` |
+| `CUTOUT_ASPECT_MISMATCH` | error | `svg` | `<image>` 宽高比与裁剪后 PNG 偏差 >3%；按 PNG 实际比例改宽高 |
+| `CUTOUT_OVER_TEXT` | warning | `svg` | 不透明度 >0.35 的抠图压住正文锚点；移开或降到 ≤0.35 |
+| `CUTOUT_BUDGET` | warning | `storyboard` | 单页抠图 >2 个；只保留最有力的 |
 
 ### 2.3 如何处理 finding
 

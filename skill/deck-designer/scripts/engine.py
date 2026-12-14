@@ -924,16 +924,26 @@ def authoring_brief(
                     "",
                     "Image requirements:",
                     "",
-                    "| Image id | Role | Safe zone | Aspect | Prompt or path |",
-                    "|---|---|---|---|---|",
+                    "| Image id | Kind | Role | Safe zone | Aspect | Prompt or path |",
+                    "|---|---|---|---|---|---|",
                 ]
             )
             for image in images:
                 source = image.get("prompt") or image.get("path") or ""
                 lines.append(
-                    f"| `{image['id']}` | `{image['role']}` | "
+                    f"| `{image['id']}` | `{image.get('kind', 'photo')}` | `{image['role']}` | "
                     f"`{image.get('safe_zone', '')}` | "
                     f"`{image.get('aspect', '')}` | {source} |"
+                )
+            if any(image.get("kind") == "cutout" for image in images):
+                lines.extend(
+                    [
+                        "",
+                        "Cutout placement: put each `kind=cutout` `<image>` inside a "
+                        "`data-pptx-role=\"decoration\"` group, keep its width/height ratio equal "
+                        "to the trimmed PNG, and do not cover body text at full opacity "
+                        "(see `references/decoration.md` §5).",
+                    ]
                 )
 
         outgoing_pairs = outgoing.get(slide_id, [])

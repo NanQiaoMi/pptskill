@@ -164,7 +164,16 @@
         "kicker"
       ],
       "density": "breathing",
-      "images": [],
+      "images": [
+        {
+          "id": "coral-glow",
+          "role": "accent-shape",
+          "kind": "cutout",
+          "aspect": "16:9",
+          "prompt": "A soft abstract cloud of luminous coral-orange light, airy gradient glow with feathered organic edges, like a blurred sunrise haze",
+          "path": "images/coral-glow.png"
+        }
+      ],
       "motion": {
         "units": [
           {
@@ -216,7 +225,16 @@
         "kicker"
       ],
       "density": "dense",
-      "images": [],
+      "images": [
+        {
+          "id": "flow-ribbon",
+          "role": "accent-shape",
+          "kind": "cutout",
+          "aspect": "16:9",
+          "prompt": "A glossy coral-orange 3D ribbon flowing forward in one smooth continuous S-curve loop, translucent glass-like material with soft highlights",
+          "path": "images/flow-ribbon.png"
+        }
+      ],
       "motion": {
         "units": [
           {

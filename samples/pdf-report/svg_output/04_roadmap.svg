@@ -32,6 +32,10 @@
     <text x="1200" y="664" font-size="14" text-anchor="end" fill="#94A3B8">04 / 04</text>
   </g>
 
+  <g id="decor-light-ribbon" data-pptx-role="decoration" data-pptx-bounds="800 30 380 180.6">
+    <image href="../images/light-ribbon.png" x="800" y="30" width="380" height="180.6" preserveAspectRatio="xMidYMid meet" />
+  </g>
+
   <g id="kicker" data-pptx-bounds="80 116 420 36">
     <rect x="80" y="128" width="22" height="4" rx="2" fill="#38BDF8" />
     <text x="114" y="136" font-size="18" font-weight="700" letter-spacing="1.8" fill="#94A3B8">03 / ROLLOUT SCHEDULE</text>

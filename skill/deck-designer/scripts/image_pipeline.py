@@ -1,5 +1,15 @@
 #!/usr/bin/env python3
-"""M7 local OpenAI-compatible image generation, candidate picking, and Pillow postprocessing.
+"""M7/M8 local OpenAI-compatible image generation, candidate picking, and Pillow postprocessing.
+
+Image kinds (storyboard images[].kind):
+  photo  — opaque art-directed image; select applies palette harmony, safe-zone scrim
+           and edge feather, then flattens onto style.palette.bg.
+  cutout — transparent-background decorative asset (M8). The prompt always carries an
+           explicit transparency clause and the request passes background=transparent.
+           Every candidate is verified to have a real alpha channel (no painted
+           checkerboard); failures retry once with a stronger clause, then fall back to a
+           flat magenta plate that is chroma-keyed locally. select trims to the visible
+           subject and keeps RGBA.
 
 Stages:
   1. plan     — Build art-directed prompts from storyboard.json + style.json.
@@ -25,6 +35,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
+import numpy as np
 from PIL import Image, ImageEnhance, ImageOps
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -38,8 +49,21 @@ REPO_ROOT = SCRIPT_DIR.parents[2]
 DEFAULT_BASE_URL = "http://localhost:8000/v1"
 DEFAULT_API_KEY = "local-gateway"
 DEFAULT_MODEL = "gpt-image-2"
+DEFAULT_CUTOUT_MODEL = "gpt-image-2.6"
 DEFAULT_CANDIDATES = 2
 DEFAULT_ASPECT = "16:9"
+DEFAULT_CUTOUT_ASPECT = "1:1"
+IMAGE_KINDS = ("photo", "cutout")
+CUTOUT_MAX_EDGE = 768
+CUTOUT_PAD_RATIO = 0.04
+CHROMA_KEY_HEX = "#FF00FF"
+
+# Transparency gate thresholds for cutout candidates.
+ALPHA_CLEAR = 8          # alpha <= this counts as fully transparent
+ALPHA_VISIBLE = 32       # alpha >= this counts as visible subject
+MIN_TRANSPARENT_RATIO = 0.15
+MIN_VISIBLE_RATIO = 0.03
+MIN_CLEAR_BORDER_RATIO = 0.80
 
 ASPECT_DIMENSIONS: dict[str, tuple[int, int]] = {
     "16:9": (1280, 720),
@@ -63,12 +87,14 @@ class ImagePlanItem:
     aspect: str
     target_size: tuple[int, int]
     existing_path: str | None = None
+    kind: str = "photo"
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "slide_id": self.slide_id,
             "image_id": self.image_id,
             "role": self.role,
+            "kind": self.kind,
             "prompt": self.prompt,
             "art_directed_prompt": self.art_directed_prompt,
             "safe_zone": self.safe_zone,
@@ -87,16 +113,22 @@ class ImageCandidateResult:
     safe_zone: str
     candidates: list[Path] = field(default_factory=list)
     cached: bool = False
+    kind: str = "photo"
+    model: str = ""
+    checks: list[dict[str, Any]] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "image_id": self.image_id,
             "slide_id": self.slide_id,
+            "kind": self.kind,
+            "model": self.model,
             "prompt": self.prompt,
             "aspect": self.aspect,
             "safe_zone": self.safe_zone,
             "candidates": [str(path) for path in self.candidates],
             "cached": self.cached,
+            "checks": list(self.checks),
         }
 
 
@@ -131,6 +163,7 @@ class ImageSelectionResult:
     ok: bool
     deck_dir: Path
     selected: dict[str, Path] = field(default_factory=dict)
+    sizes: dict[str, tuple[int, int]] = field(default_factory=dict)
     storyboard_updated: bool = False
     warnings: list[str] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
@@ -140,6 +173,7 @@ class ImageSelectionResult:
             "ok": self.ok,
             "deck_dir": str(self.deck_dir),
             "selected": {key: str(val) for key, val in self.selected.items()},
+            "sizes": {key: list(val) for key, val in self.sizes.items()},
             "storyboard_updated": self.storyboard_updated,
             "warnings": list(self.warnings),
             "errors": list(self.errors),
@@ -197,6 +231,7 @@ def resolve_gateway_config(
     base_url: str | None = None,
     api_key: str | None = None,
     candidates: int | None = None,
+    cutout_model: str | None = None,
 ) -> dict[str, Any]:
     """Resolve OpenAI-compatible gateway configuration for explicit image generation."""
     env = load_env_defaults(deck_dir=deck_dir)
@@ -230,9 +265,16 @@ def resolve_gateway_config(
     if resolved_candidates < 1:
         raise ValueError("candidates must be >= 1")
 
+    resolved_cutout_model = (
+        (cutout_model or "").strip()
+        or (env.get("DECK_CUTOUT_MODEL") or "").strip()
+        or DEFAULT_CUTOUT_MODEL
+    )
+
     return {
         "backend": backend,
         "model": resolved_model,
+        "cutout_model": resolved_cutout_model,
         "base_url": resolved_base_url,
         "api_key": resolved_api_key,
         "candidates": resolved_candidates,
@@ -320,6 +362,52 @@ def _compose_art_directed_prompt(
     return ". ".join(part for part in parts if part) + "."
 
 
+TRANSPARENCY_CLAUSE = (
+    "TRANSPARENT BACKGROUND: output a PNG with a real alpha channel; every background "
+    "pixel must be fully transparent (alpha 0). Do NOT draw a checkerboard pattern, "
+    "backdrop, colored background, floor, ground shadow, frame or vignette"
+)
+TRANSPARENCY_RETRY_CLAUSE = (
+    "IMPORTANT: a previous attempt painted an opaque background. The background must be "
+    "genuinely transparent alpha, not a gray-and-white checkerboard drawn into the pixels"
+)
+CHROMA_CLAUSE = (
+    f"Place the subject on a perfectly flat, uniform, pure magenta ({CHROMA_KEY_HEX}) "
+    "background with no gradient, texture, floor or shadow; do not use magenta or pink "
+    "anywhere in the subject itself"
+)
+
+
+def _compose_cutout_prompt(
+    *,
+    subject_prompt: str,
+    image_direction: str,
+    role: str,
+    palette_bg: str,
+    palette_accent: str = "",
+    palette_muted: str = "",
+) -> str:
+    """Art-directed prompt for a transparent decorative cutout (always ends with the alpha clause)."""
+    luminance = _relative_luminance(_hex_to_rgb(palette_bg))
+    surface_cue = "a light paper-toned slide" if luminance >= 0.5 else "a deep dark slide"
+    parts = [subject_prompt.strip().rstrip(".")]
+    if image_direction.strip():
+        parts.append(f"Art direction: {image_direction.strip().rstrip('.')}")
+    if role.strip():
+        parts.append(f"Visual role: {role.strip()} (decorative cutout asset)")
+    colors = [c for c in (palette_accent.strip(), palette_muted.strip()) if c]
+    color_cue = f"Color harmony: built from {' and '.join(colors)}" if colors else "Color harmony: restrained"
+    parts.append(
+        f"{color_cue}, designed to sit on {surface_cue} ({palette_bg}) without painting that background"
+    )
+    parts.append(
+        "Single isolated subject, centered, with generous empty margin; nothing touches the canvas edges"
+    )
+    parts.append("No embedded text, no letters, no labels, no watermarks, no logos")
+    parts.append(TRANSPARENCY_CLAUSE)
+    return ". ".join(part for part in parts if part) + "."
+
+
 def build_image_plan(deck_dir: Path | str) -> list[ImagePlanItem]:
     """Read storyboard.json + style.json and return normalized image plan items."""
     deck = Path(deck_dir).resolve()
@@ -337,6 +425,7 @@ def build_image_plan(deck_dir: Path | str) -> list[ImagePlanItem]:
     palette = style.get("palette") or {}
     palette_bg = str(palette.get("bg") or "#FFFFFF")
     palette_accent = str(palette.get("accent") or "")
+    palette_muted = str(palette.get("muted") or "")
 
     items: list[ImagePlanItem] = []
     seen_ids: set[str] = set()
@@ -347,22 +436,37 @@ def build_image_plan(deck_dir: Path | str) -> list[ImagePlanItem]:
             if image_id in seen_ids:
                 raise ValueError(f"Duplicate image id {image_id!r} in storyboard.json")
             seen_ids.add(image_id)
-            role = str(img.get("role") or "hero-visual")
+            kind = str(img.get("kind") or "photo").strip().lower()
+            if kind not in IMAGE_KINDS:
+                raise ValueError(f"Image {image_id!r} has unsupported kind {kind!r}")
+            role = str(img.get("role") or ("decor-object" if kind == "cutout" else "hero-visual"))
             raw_prompt = str(img.get("prompt") or "").strip()
             if not raw_prompt:
                 raw_prompt = (
                     f"Editorial visual illustration representing: {slide.get('message', slide_id)}"
                 )
             safe_zone = str(img.get("safe_zone") or "").strip()
-            aspect, target_size = normalize_aspect(img.get("aspect"))
-            art_prompt = _compose_art_directed_prompt(
-                subject_prompt=raw_prompt,
-                image_direction=image_direction,
-                safe_zone=safe_zone,
-                role=role,
-                palette_bg=palette_bg,
-                palette_accent=palette_accent,
-            )
+            if kind == "cutout":
+                aspect, target_size = normalize_aspect(img.get("aspect") or DEFAULT_CUTOUT_ASPECT)
+                safe_zone = ""
+                art_prompt = _compose_cutout_prompt(
+                    subject_prompt=raw_prompt,
+                    image_direction=image_direction,
+                    role=role,
+                    palette_bg=palette_bg,
+                    palette_accent=palette_accent,
+                    palette_muted=palette_muted,
+                )
+            else:
+                aspect, target_size = normalize_aspect(img.get("aspect"))
+                art_prompt = _compose_art_directed_prompt(
+                    subject_prompt=raw_prompt,
+                    image_direction=image_direction,
+                    safe_zone=safe_zone,
+                    role=role,
+                    palette_bg=palette_bg,
+                    palette_accent=palette_accent,
+                )
             items.append(
                 ImagePlanItem(
                     slide_id=slide_id,
@@ -374,6 +478,7 @@ def build_image_plan(deck_dir: Path | str) -> list[ImagePlanItem]:
                     aspect=aspect,
                     target_size=target_size,
                     existing_path=img.get("path"),
+                    kind=kind,
                 )
             )
     return items
@@ -534,6 +639,195 @@ def postprocess_image(
     return dst
 
 
+@dataclass
+class TransparencyReport:
+    ok: bool
+    reason: str
+    mode: str
+    has_alpha: bool
+    transparent_ratio: float = 0.0
+    visible_ratio: float = 0.0
+    clear_border_ratio: float = 0.0
+    checkerboard: bool = False
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "ok": self.ok,
+            "reason": self.reason,
+            "mode": self.mode,
+            "has_alpha": self.has_alpha,
+            "transparent_ratio": round(self.transparent_ratio, 4),
+            "visible_ratio": round(self.visible_ratio, 4),
+            "clear_border_ratio": round(self.clear_border_ratio, 4),
+            "checkerboard": self.checkerboard,
+        }
+
+
+def _looks_like_checkerboard(rgb: np.ndarray) -> bool:
+    """Detect a painted 'transparency' checkerboard (two light near-gray tones) in the corners."""
+    height, width = rgb.shape[:2]
+    patch = max(16, min(height, width) // 8)
+    corners = [
+        rgb[:patch, :patch],
+        rgb[:patch, width - patch:],
+        rgb[height - patch:, :patch],
+        rgb[height - patch:, width - patch:],
+    ]
+    hits = 0
+    for corner in corners:
+        px = corner.reshape(-1, 3).astype(np.int16)
+        saturation = px.max(axis=1) - px.min(axis=1)
+        if np.mean(saturation <= 12) < 0.9:
+            continue
+        gray = px.mean(axis=1)
+        if np.mean(gray >= 150) < 0.9:
+            continue
+        levels = np.round(gray / 4.0) * 4.0
+        values, counts = np.unique(levels, return_counts=True)
+        order = np.argsort(counts)[::-1]
+        if len(order) < 2:
+            continue
+        top, second = order[0], order[1]
+        share = (counts[top] + counts[second]) / counts.sum()
+        gap = abs(float(values[top]) - float(values[second]))
+        if share >= 0.6 and counts[second] / counts.sum() >= 0.15 and 8 <= gap <= 90:
+            hits += 1
+    return hits >= 3
+
+
+def check_transparency(path: Path | str) -> TransparencyReport:
+    """Verify a cutout candidate really has a transparent background."""
+    with Image.open(path) as opened:
+        mode = opened.mode
+        has_alpha = "A" in opened.getbands() or (
+            mode == "P" and "transparency" in opened.info
+        )
+        rgba = np.asarray(opened.convert("RGBA"))
+    rgb = rgba[..., :3]
+    if not has_alpha:
+        checker = _looks_like_checkerboard(rgb)
+        reason = (
+            "no alpha channel; model painted a fake checkerboard"
+            if checker
+            else "no alpha channel (opaque image)"
+        )
+        return TransparencyReport(False, reason, mode, False, checkerboard=checker)
+
+    alpha = rgba[..., 3]
+    total = alpha.size
+    transparent_ratio = float(np.count_nonzero(alpha <= ALPHA_CLEAR)) / total
+    visible_ratio = float(np.count_nonzero(alpha >= ALPHA_VISIBLE)) / total
+    height, width = alpha.shape
+    ring = max(2, min(height, width) // 50)
+    border = np.concatenate(
+        [
+            alpha[:ring, :].ravel(),
+            alpha[height - ring:, :].ravel(),
+            alpha[:, :ring].ravel(),
+            alpha[:, width - ring:].ravel(),
+        ]
+    )
+    clear_border_ratio = float(np.count_nonzero(border <= ALPHA_CLEAR)) / border.size
+    opaque_mask = alpha >= 250
+    checker = False
+    if opaque_mask.mean() > 0.6:
+        checker = _looks_like_checkerboard(rgb)
+
+    reason = "ok"
+    if checker:
+        reason = "opaque checkerboard painted into the image"
+    elif transparent_ratio < MIN_TRANSPARENT_RATIO:
+        reason = f"only {transparent_ratio:.0%} transparent pixels (< {MIN_TRANSPARENT_RATIO:.0%})"
+    elif visible_ratio < MIN_VISIBLE_RATIO:
+        reason = f"subject nearly empty ({visible_ratio:.1%} visible pixels)"
+    elif clear_border_ratio < MIN_CLEAR_BORDER_RATIO:
+        reason = (
+            f"canvas border only {clear_border_ratio:.0%} transparent; subject or backdrop "
+            "touches the edges"
+        )
+    return TransparencyReport(
+        ok=reason == "ok",
+        reason=reason,
+        mode=mode,
+        has_alpha=True,
+        transparent_ratio=transparent_ratio,
+        visible_ratio=visible_ratio,
+        clear_border_ratio=clear_border_ratio,
+        checkerboard=checker,
+    )
+
+
+def chroma_key_to_alpha(
+    src_path: Path | str,
+    dst_path: Path | str,
+    *,
+    key_hex: str = CHROMA_KEY_HEX,
+    inner: float = 60.0,
+    outer: float = 140.0,
+) -> Path:
+    """Turn a flat key-color plate into RGBA with a soft matte and magenta despill."""
+    with Image.open(src_path) as opened:
+        rgb = np.asarray(opened.convert("RGB")).astype(np.float32)
+    key = np.asarray(_hex_to_rgb(key_hex), dtype=np.float32)
+    distance = np.sqrt(((rgb - key) ** 2).sum(axis=2))
+    alpha = np.clip((distance - inner) / max(1.0, outer - inner), 0.0, 1.0)
+    # Despill: pull the key's dominant channels back toward the absent one on soft edges.
+    absent = [idx for idx in range(3) if key[idx] < 128]
+    present = [idx for idx in range(3) if key[idx] >= 128]
+    if absent and present:
+        reference = rgb[..., absent].max(axis=2)
+        edge = alpha < 0.999
+        for idx in present:
+            channel = rgb[..., idx]
+            spill = np.maximum(channel - reference, 0.0)
+            channel[edge] = channel[edge] - spill[edge] * (1.0 - alpha[edge])
+            rgb[..., idx] = channel
+    out = np.dstack([np.clip(rgb, 0, 255), alpha * 255.0]).astype(np.uint8)
+    dst = Path(dst_path)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(out, "RGBA").save(dst, format="PNG", optimize=True)
+    return dst
+
+
+def postprocess_cutout(
+    src_path: Path | str,
+    dst_path: Path | str,
+    *,
+    max_edge: int = CUTOUT_MAX_EDGE,
+    pad_ratio: float = CUTOUT_PAD_RATIO,
+) -> tuple[Path, tuple[int, int]]:
+    """Clean alpha haze, trim to the visible subject with padding, downscale, keep RGBA."""
+    with Image.open(src_path) as opened:
+        rgba = np.asarray(opened.convert("RGBA")).copy()
+    alpha = rgba[..., 3]
+    alpha[alpha <= ALPHA_CLEAR] = 0
+    rgba[alpha == 0, :3] = 0  # avoid colored fringes when PowerPoint resamples
+    ys, xs = np.nonzero(alpha)
+    if ys.size == 0:
+        raise ValueError(f"Cutout {src_path} has no visible pixels after alpha cleanup")
+    top, bottom = int(ys.min()), int(ys.max()) + 1
+    left, right = int(xs.min()), int(xs.max()) + 1
+    pad = int(round(max(bottom - top, right - left) * pad_ratio))
+    height, width = alpha.shape
+    box = (
+        max(0, left - pad),
+        max(0, top - pad),
+        min(width, right + pad),
+        min(height, bottom + pad),
+    )
+    image = Image.fromarray(rgba, "RGBA").crop(box)
+    if max(image.size) > max_edge:
+        scale = max_edge / float(max(image.size))
+        image = image.resize(
+            (max(1, round(image.size[0] * scale)), max(1, round(image.size[1] * scale))),
+            Image.Resampling.LANCZOS,
+        )
+    dst = Path(dst_path)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    image.save(dst, format="PNG", optimize=True)
+    return dst, image.size
+
+
 def _default_image_gen_runner(
     *,
     prompt: str,
@@ -541,6 +835,7 @@ def _default_image_gen_runner(
     output_dir: Path,
     filename_stem: str,
     gateway: dict[str, Any],
+    background: str | None = None,
 ) -> Path:
     engine_dir = engine.find_engine_dir()
     engine.run_attribution_guard(engine_dir)
@@ -575,6 +870,8 @@ def _default_image_gen_runner(
         "-f",
         filename_stem,
     ]
+    if background:
+        command.extend(["--background", background])
     completed = subprocess.run(
         command,
         cwd=str(engine_dir),
@@ -619,7 +916,7 @@ def _render_picker_html(
             rel = cand_path.name
             thumbs.append(
                 f"""
-                <div class="cand">
+                <div class="cand{' cutout' if item.kind == 'cutout' else ''}">
                   <div class="cand-head">
                     <span>Candidate #{idx}</span>
                     <code>--choice {html.escape(item.image_id)}={idx}</code>
@@ -637,6 +934,8 @@ def _render_picker_html(
                   <p class="prompt">{html.escape(item.prompt)}</p>
                 </div>
                 <div class="badges">
+                  <span class="badge">{html.escape(item.kind)}</span>
+                  <span class="badge">{html.escape(item.model or model)}</span>
                   <span class="badge">aspect {html.escape(item.aspect)}</span>
                   <span class="badge">safe_zone {html.escape(item.safe_zone or 'none')}</span>
                   {"<span class='badge cached'>cached</span>" if item.cached else ""}
@@ -671,12 +970,13 @@ def _render_picker_html(
     .cand {{ background: #0f1218; border: 1px solid #252b38; border-radius: 8px; overflow: hidden; }}
     .cand-head {{ display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; font-size: 12px; color: #94a3b8; border-bottom: 1px solid #252b38; }}
     .cand img {{ display: block; width: 100%; height: auto; }}
+    .cand.cutout img {{ background-color: #e5e7eb; background-image: linear-gradient(45deg, #cbd5e1 25%, transparent 25%), linear-gradient(-45deg, #cbd5e1 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #cbd5e1 75%), linear-gradient(-45deg, transparent 75%, #cbd5e1 75%); background-size: 24px 24px; background-position: 0 0, 0 12px, 12px -12px, -12px 0; }}
     code {{ color: #fbbf24; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }}
   </style>
 </head>
 <body>
   <header>
-    <h1>M7 Image Candidates · {html.escape(deck_dir.name)}</h1>
+    <h1>Image Candidates · {html.escape(deck_dir.name)}</h1>
     <p>Model: {html.escape(model)} · Select via image_pipeline.py select</p>
   </header>
   <main>
@@ -689,6 +989,80 @@ def _render_picker_html(
     return picker_path
 
 
+def _set_aside(path: Path, image_id: str, idx: int, attempt: int) -> str:
+    """Keep a rejected attempt for inspection under a name select never globs."""
+    rejected = path.with_name(f"{image_id}_rejected{idx}_a{attempt}{path.suffix}")
+    if rejected.exists():
+        rejected.unlink()
+    path.rename(rejected)
+    return rejected.name
+
+
+def _generate_cutout_candidate(
+    runner: Callable[..., Path],
+    *,
+    item: ImagePlanItem,
+    idx: int,
+    prompt: str,
+    candidates_dir: Path,
+    gateway: dict[str, Any],
+) -> tuple[Path | None, list[dict[str, Any]], str | None]:
+    """Generate one transparent cutout: native alpha, stronger retry, then chroma-key fallback."""
+    stem = f"{item.image_id}_c{idx}"
+    attempts: list[dict[str, Any]] = []
+    last_error: str | None = None
+
+    native_prompts = (prompt, f"{prompt} {TRANSPARENCY_RETRY_CLAUSE}.")
+    for attempt, attempt_prompt in enumerate(native_prompts, start=1):
+        try:
+            produced = Path(
+                runner(
+                    prompt=attempt_prompt,
+                    aspect=item.aspect,
+                    output_dir=candidates_dir,
+                    filename_stem=stem,
+                    gateway=gateway,
+                    background="transparent",
+                )
+            ).resolve()
+        except Exception as exc:  # noqa: BLE001 - surface gateway errors per attempt
+            last_error = str(exc)
+            attempts.append({"attempt": attempt, "method": "native-alpha", "error": last_error})
+            continue
+        report = check_transparency(produced)
+        entry = {"attempt": attempt, "method": "native-alpha", **report.to_dict()}
+        attempts.append(entry)
+        if report.ok:
+            return produced, attempts, None
+        entry["rejected_file"] = _set_aside(produced, item.image_id, idx, attempt)
+        last_error = report.reason
+
+    attempt = len(native_prompts) + 1
+    plate_prompt = prompt.replace(TRANSPARENCY_CLAUSE, CHROMA_CLAUSE)
+    try:
+        plate = Path(
+            runner(
+                prompt=plate_prompt,
+                aspect=item.aspect,
+                output_dir=candidates_dir,
+                filename_stem=f"{item.image_id}_plate{idx}",
+                gateway=gateway,
+            )
+        ).resolve()
+        keyed = chroma_key_to_alpha(plate, candidates_dir / f"{stem}.png")
+    except Exception as exc:  # noqa: BLE001
+        last_error = str(exc)
+        attempts.append({"attempt": attempt, "method": "chroma-key", "error": last_error})
+        return None, attempts, last_error
+    report = check_transparency(keyed)
+    entry = {"attempt": attempt, "method": "chroma-key", **report.to_dict()}
+    attempts.append(entry)
+    if report.ok:
+        return keyed.resolve(), attempts, None
+    entry["rejected_file"] = _set_aside(keyed, item.image_id, idx, attempt)
+    return None, attempts, report.reason
+
+
 def generate_candidates(
     deck_dir: Path | str,
     *,
@@ -698,6 +1072,7 @@ def generate_candidates(
     api_key: str | None = None,
     force: bool = False,
     image_gen_runner: Callable[..., Path] | None = None,
+    cutout_model: str | None = None,
 ) -> ImageGenerationResult:
     """Generate candidate images for all storyboard image slots with manifest caching."""
     deck = Path(deck_dir).resolve()
@@ -707,7 +1082,9 @@ def generate_candidates(
         base_url=base_url,
         api_key=api_key,
         candidates=candidates,
+        cutout_model=cutout_model,
     )
+    cutout_gateway = {**gateway, "model": gateway["cutout_model"]}
     plan = build_image_plan(deck)
 
     candidates_dir = deck / "images" / "candidates"
@@ -731,8 +1108,11 @@ def generate_candidates(
     warnings: list[str] = []
 
     for item in plan:
-        p_hash = _prompt_hash(item.art_directed_prompt, gateway["model"], item.aspect)
+        is_cutout = item.kind == "cutout"
+        slot_gateway = cutout_gateway if is_cutout else gateway
+        p_hash = _prompt_hash(item.art_directed_prompt, slot_gateway["model"], item.aspect)
         prev = existing_slots.get(item.image_id)
+        checks: list[dict[str, Any]] = []
         cached_paths: list[Path] = []
         if (
             not force
@@ -742,7 +1122,9 @@ def generate_candidates(
         ):
             raw_paths = [candidates_dir / Path(p).name for p in prev["candidates"][: gateway["candidates"]]]
             if all(p.is_file() and p.stat().st_size > 0 for p in raw_paths):
-                cached_paths = raw_paths
+                if not is_cutout or all(check_transparency(p).ok for p in raw_paths):
+                    cached_paths = raw_paths
+                    checks = list(prev.get("checks") or [])
 
         if cached_paths:
             cand_paths = cached_paths
@@ -757,6 +1139,24 @@ def generate_candidates(
                     if idx == 1
                     else f"{item.art_directed_prompt} Alternative composition variant {idx}."
                 )
+                if is_cutout:
+                    produced, attempts, failure = _generate_cutout_candidate(
+                        runner,
+                        item=item,
+                        idx=idx,
+                        prompt=variant_prompt,
+                        candidates_dir=candidates_dir,
+                        gateway=slot_gateway,
+                    )
+                    checks.append({"candidate": idx, "attempts": attempts})
+                    if produced is not None:
+                        cand_paths.append(produced)
+                    else:
+                        errors.append(
+                            f"{item.image_id} candidate #{idx}: not transparent after "
+                            f"{len(attempts)} attempts ({failure})"
+                        )
+                    continue
                 try:
                     generated_path = runner(
                         prompt=variant_prompt,
@@ -774,10 +1174,12 @@ def generate_candidates(
             "role": item.role,
             "aspect": item.aspect,
             "safe_zone": item.safe_zone,
+            "kind": item.kind,
             "prompt": item.art_directed_prompt,
             "prompt_hash": p_hash,
-            "model": gateway["model"],
+            "model": slot_gateway["model"],
             "candidates": [path.name for path in cand_paths],
+            "checks": checks,
         }
         results.append(
             ImageCandidateResult(
@@ -788,12 +1190,16 @@ def generate_candidates(
                 safe_zone=item.safe_zone,
                 candidates=cand_paths,
                 cached=is_cached,
+                kind=item.kind,
+                model=slot_gateway["model"],
+                checks=checks,
             )
         )
 
     manifest_payload = {
-        "version": 1,
+        "version": 2,
         "model": gateway["model"],
+        "cutout_model": gateway["cutout_model"],
         "base_url": gateway["base_url"],
         "candidates_per_slot": gateway["candidates"],
         "slots": manifest_slots,
@@ -842,6 +1248,7 @@ def select_candidates(
 
     choices = choices or {}
     selected: dict[str, Path] = {}
+    sizes: dict[str, tuple[int, int]] = {}
     warnings: list[str] = []
     errors: list[str] = []
 
@@ -878,15 +1285,27 @@ def select_candidates(
             continue
 
         dst_file = deck / "images" / f"{item.image_id}.png"
-        postprocess_image(
-            src_file,
-            dst_file,
-            aspect=item.aspect,
-            safe_zone=item.safe_zone,
-            bg_hex=bg_hex,
-            edge_fade=True,
-        )
+        if item.kind == "cutout":
+            report = check_transparency(src_file)
+            if not report.ok:
+                errors.append(
+                    f"Cutout candidate {src_file.name} for {item.image_id} is not transparent: "
+                    f"{report.reason}"
+                )
+                continue
+            _, size = postprocess_cutout(src_file, dst_file)
+        else:
+            postprocess_image(
+                src_file,
+                dst_file,
+                aspect=item.aspect,
+                safe_zone=item.safe_zone,
+                bg_hex=bg_hex,
+                edge_fade=True,
+            )
+            size = item.target_size
         selected[item.image_id] = dst_file
+        sizes[item.image_id] = (int(size[0]), int(size[1]))
 
     storyboard_updated = False
     if update_storyboard and selected and not errors:
@@ -911,6 +1330,7 @@ def select_candidates(
         ok=len(errors) == 0,
         deck_dir=deck,
         selected=selected,
+        sizes=sizes,
         storyboard_updated=storyboard_updated,
         warnings=warnings,
         errors=errors,
@@ -949,6 +1369,11 @@ def _build_parser() -> argparse.ArgumentParser:
     p_gen.add_argument("--candidates", type=int, default=None)
     p_gen.add_argument("--model", default=None)
     p_gen.add_argument("--base-url", default=None)
+    p_gen.add_argument(
+        "--cutout-model",
+        default=None,
+        help=f"Model for kind=cutout slots (default env DECK_CUTOUT_MODEL or {DEFAULT_CUTOUT_MODEL})",
+    )
     p_gen.add_argument("--force", action="store_true")
     p_gen.add_argument("--json", action="store_true")
 
@@ -974,7 +1399,8 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 for item in items:
                     print(
-                        f"{item.slide_id} | {item.image_id} ({item.aspect}, safe_zone={item.safe_zone or 'none'}): "
+                        f"{item.slide_id} | {item.image_id} [{item.kind}] ({item.aspect}, "
+                        f"safe_zone={item.safe_zone or 'none'}): "
                         f"{item.art_directed_prompt}"
                     )
             return 0
@@ -986,12 +1412,15 @@ def main(argv: list[str] | None = None) -> int:
                 model=args.model,
                 base_url=args.base_url,
                 force=args.force,
+                cutout_model=args.cutout_model,
             )
             if args.json:
                 print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
             else:
                 for item in result.items:
                     status = "cached" if item.cached else "generated"
+                    if item.kind == "cutout":
+                        status += f", cutout via {item.model}"
                     print(f"{item.image_id} [{status}]: {', '.join(str(p) for p in item.candidates)}")
                 if result.picker_html:
                     print(f"Picker: {result.picker_html}")
@@ -1011,7 +1440,8 @@ def main(argv: list[str] | None = None) -> int:
                 print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
             else:
                 for img_id, path in result.selected.items():
-                    print(f"{img_id} -> {path}")
+                    width, height = result.sizes.get(img_id, (0, 0))
+                    print(f"{img_id} -> {path} ({width}x{height})")
                 for err in result.errors:
                     print(f"ERROR: {err}", file=sys.stderr)
             return 0 if result.ok else 1

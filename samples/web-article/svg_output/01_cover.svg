@@ -34,6 +34,10 @@
     <text x="1196" y="664" font-size="14" text-anchor="end" fill="#635B54">01 / 04</text>
   </g>
 
+  <g id="decor-paper-plane" data-pptx-role="decoration" data-pptx-bounds="974 300 190 121.5">
+    <image href="../images/paper-plane.png" x="974" y="300" width="190" height="121.5" preserveAspectRatio="xMidYMid meet" />
+  </g>
+
   <g id="kicker" data-pptx-bounds="84 156 540 36">
     <text x="84" y="180" font-size="16" font-weight="700" letter-spacing="2" fill="#635B54">EDITORIAL ESSAY / ASYNC WORK</text>
   </g>

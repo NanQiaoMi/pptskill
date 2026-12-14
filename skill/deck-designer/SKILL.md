@@ -338,6 +338,16 @@ $PY "$SKILL_DIR/scripts/image_pipeline.py" select "$DECK" --choice <id>=<1|2> --
 为每个槽位生成 2 张候选，并以 Pillow 按目标纵横比裁切、按 `safe_zone` 叠加背景色调柔和渐变遮罩，
 输出 `<deck>/images/<id>.png`；SVG 中须用 `<image href="../images/<id>.png" .../>` 引用且容器宽高比严格匹配。
 
+**透明底装饰素材（`kind: "cutout"`）**：在 `images[]` 条目里写 `"kind": "cutout"`（角色建议
+`decor-object` 3D 物件/玻璃/植物，或 `accent-shape` 光斑/丝带/流体形状；`aspect` 默认 `1:1`，不需要 `safe_zone`）。
+- 生成：用 `DECK_CUTOUT_MODEL`（默认 `gpt-image-2.6`，可用 `--cutout-model` 覆盖），提示词**必定**附带透明底约束段落，
+  同时请求 `background=transparent`；
+- 校验：每张候选都检查真 alpha 通道、透明占比 ≥15%、边框 ≥80% 透明、无画进像素的假棋盘格；不合格先加强提示词重试 1 次，
+  再退到纯品红底 + 本地抠色；全部失败则报错，不会把假透明图交给你；
+- `select`：清理半透明雾边、裁到主体外留 4% 边距、长边缩到 ≤768，保留 RGBA，并回报实际像素尺寸；
+- 摆放：放进 `data-pptx-role="decoration"` 组，`<image>` 宽高比与回报尺寸一致，每页 ≤2 个，压到正文上时不透明度 ≤0.35
+  （`deck_lint.py` 的 `CUTOUT_*` 规则会检查），版式手法见 `references/decoration.md` §5。
+
 ### 阶段 ⑥：画页
 
 用 **ppt-master Quick 路线**，把 `authoring-prompt.md` 作为“用户的明确要求”交给它。

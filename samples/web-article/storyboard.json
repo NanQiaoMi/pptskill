@@ -20,7 +20,16 @@
         "kicker"
       ],
       "density": "anchor",
-      "images": [],
+      "images": [
+        {
+          "id": "paper-plane",
+          "role": "decor-object",
+          "kind": "cutout",
+          "aspect": "1:1",
+          "prompt": "A folded cream paper airplane with a thin terracotta edge stripe, gliding upward, soft natural window light, delicate paper texture",
+          "path": "images/paper-plane.png"
+        }
+      ],
       "motion": {
         "units": [
           {
@@ -163,7 +172,16 @@
         "kicker"
       ],
       "density": "anchor",
-      "images": [],
+      "images": [
+        {
+          "id": "ceramic-cup",
+          "role": "decor-object",
+          "kind": "cutout",
+          "aspect": "1:1",
+          "prompt": "A matte cream ceramic coffee cup on a small saucer with a faint wisp of steam, warm morning light, calm editorial still life object",
+          "path": "images/ceramic-cup.png"
+        }
+      ],
       "motion": {
         "units": [
           {

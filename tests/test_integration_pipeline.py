@@ -180,7 +180,35 @@ def _run_g2_and_storyboard_stages(deck: Path, presets: str) -> dict[str, Any]:
     return style_result
 
 
+def _cutout_ids(storyboard_path: Path) -> list[str]:
+    board = _read_json(storyboard_path)
+    return [
+        str(image["id"])
+        for slide in board["slides"]
+        for image in slide.get("images") or []
+        if image.get("kind") == "cutout"
+    ]
+
+
+def _assert_cutouts_transparent_in_pptx(package: zipfile.ZipFile, expected: int) -> None:
+    """M8: decorative cutouts must survive export as PNGs with real transparent pixels."""
+    import io
+
+    transparent_media = 0
+    for name in package.namelist():
+        if not name.startswith("ppt/media/") or not name.lower().endswith(".png"):
+            continue
+        with Image.open(io.BytesIO(package.read(name))) as media:
+            if "A" not in media.getbands():
+                continue
+            low, _high = media.getchannel("A").getextrema()
+            if low == 0:
+                transparent_media += 1
+    assert transparent_media >= expected, (transparent_media, expected)
+
+
 def _copy_canonical_svgs(deck: Path) -> None:
+    shutil.copytree(SAMPLE_DIR / "images", deck / "images", dirs_exist_ok=True)
     for slide_id in SLIDE_IDS:
         shutil.copy2(
             SAMPLE_DIR / "svg_output" / f"{slide_id}.svg",
@@ -408,6 +436,7 @@ def test_full_m0_to_m6_pipeline_end_to_end(tmp_path: Path) -> None:
     assert len(presentation.slides) == 6
 
     with zipfile.ZipFile(exported) as package:
+        _assert_cutouts_transparent_in_pptx(package, len(_cutout_ids(deck / "storyboard.json")))
         slide_xml = {
             slide_id: _pptx_slide_xml(package, number)
             for number, slide_id in enumerate(SLIDE_IDS, start=1)
@@ -714,6 +743,9 @@ def _run_image_sample_pipeline(
         ]
         assert media_files
         assert "<p:pic" in _pptx_slide_xml(package, pic_slide_number)
+        cutouts = _cutout_ids(deck / "storyboard.json")
+        assert len(cutouts) >= 2
+        _assert_cutouts_transparent_in_pptx(package, len(cutouts))
         for slide_no in range(1, len(expected_slide_ids) + 1):
             assert "<p:timing" in _pptx_slide_xml(package, slide_no)
         slide_3 = _pptx_slide_xml(package, 3)
