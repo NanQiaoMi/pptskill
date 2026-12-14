@@ -1,4 +1,5 @@
 .venv/
+.fonts/
 work/
 vendor/ppt-master/
 .env
