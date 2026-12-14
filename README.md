@@ -6,7 +6,7 @@
 分镜、动画编排和终审；读取文档、生成 SVG、写入原生动画与导出 PowerPoint 的“施工”
 交给固定版本的 **ppt-master v6.11.0**。
 
-**当前状态：M0–M7 已全部完成。** 端到端样例（纯文本 / 网页文章 / PDF 报告）、本地 `gpt-image-2` 配图管线、三套动态语言、4 道审核关与全链路集成测试均已通过；待用户按需在 PowerPoint 365 真机播放验收。
+**当前状态：M0–M9 审美与工程系统持续推进中。** 已内置 4 套旗舰风格 DNA（含角色化 OFL 字体阶梯与禁用清单）、本地 OFL 字体拉取/截图加载/PPTX EOT 2.2 子集嵌入、反模板 `deck_lint` 规则、8 维视觉评审闭环（`visual_review.py`）、本地生图与 M8 透明抠图管线，以及全链路集成测试。
 
 ---
 
@@ -63,7 +63,7 @@
 - macOS / Linux；Windows 尚未作为主要验收平台
 - 可选：LibreOffice（仅用于 `snapshot.py --pptx` 的兜底渲染）
 
-### 3.2 拉取固定引擎、创建虚拟环境并安装依赖
+### 3.2 拉取固定引擎、创建虚拟环境、安装依赖与开源字体
 
 ```bash
 cd /path/to/pptskill
@@ -71,7 +71,11 @@ cd /path/to/pptskill
 python3 scripts/fetch_vendor.py
 uv venv --python 3.11 .venv
 uv pip install --python .venv/bin/python --only-binary=:all: \
-  -r vendor/ppt-master/requirements.txt pytest jsonschema
+  -r vendor/ppt-master/requirements.txt pytest jsonschema fonttools
+
+# 拉取 15 个 SIL OFL-1.1 静态 TrueType 字体至 .fonts/ 并校验 SHA-256
+bash scripts/fetch_fonts.sh
+bash scripts/fetch_fonts.sh --check
 ```
 
 ### 3.3 自检
@@ -80,8 +84,8 @@ uv pip install --python .venv/bin/python --only-binary=:all: \
 .venv/bin/python skill/deck-designer/scripts/engine.py check-env
 ```
 
-应当看到 Python 版本、引擎版本 `6.11.0`、`Attribution guard: OK`，以及 Chrome 路径。
-如果 Chrome 缺失，G4 的逐页截图会不可用，但其余阶段仍可运行。
+应当看到 Python 版本、引擎版本 `6.11.0`、`Attribution guard: OK`、Chrome 路径以及 `.fonts/` 本地字体数。
+如果 Chrome 或 `.fonts/` 缺失，截图与字体嵌入会告警并优雅降级，不影响离线测试。
 
 ---
 
@@ -125,21 +129,49 @@ export DECK="$PWD/work/flowos-launch"
 | ① | 解析输入 | `$PY "$SKILL_DIR/scripts/engine.py" ingest "$DECK" ./input.md --no-images --json` | `sources/*.md` |
 | ② | 访谈 | 写 `brief.json` 后运行 `$PY "$SKILL_DIR/scripts/validate.py" brief "$DECK/brief.json"` | `brief.json` |
 | ③ / **G1** | 大纲与内容确认 | 写 `outline.md`；逐页审内容，用户确认后才可继续 | `outline.md` |
-| ④ / **G2** | 三选一风格 | `$PY "$SKILL_DIR/scripts/style_samples.py" "$DECK" --presets swiss-minimal,warm-editorial,dark-tech --select swiss-minimal` | `style_samples/index.html`、`style.json` |
-| ⑤ | 分镜与校准 | `$PY "$SKILL_DIR/scripts/validate.py" storyboard "$DECK/storyboard.json"`<br>`$PY "$SKILL_DIR/scripts/engine.py" calibrate "$DECK"`<br>`$PY "$SKILL_DIR/scripts/engine.py" authoring-brief "$DECK"` | `storyboard.json`、`validation/typography_calibration.txt`、`authoring-prompt.md` |
-| ⑥ | 画页与技术质检 | `$PY "$SKILL_DIR/scripts/engine.py" verify-alignment "$DECK" --json`<br>`$PY "$SKILL_DIR/scripts/engine.py" quality-check "$DECK" --stage final`<br>`$PY "$SKILL_DIR/scripts/engine.py" sync-notes "$DECK"` | `svg_output/*.svg`、`notes/*.md`、`validation/svg_quality_report.json` |
+| ④ / **G2** | 旗舰风格选择 | `$PY "$SKILL_DIR/scripts/style_samples.py" "$DECK"`（默认从 4 套旗舰选 3 套，每套 3 张样稿）<br>`$PY "$SKILL_DIR/scripts/style_samples.py" "$DECK" --presets editorial-magazine --select editorial-magazine` | `style_samples/index.html`、`style.json` |
+| ⑤ | 分镜与画页规范 | `$PY "$SKILL_DIR/scripts/validate.py" storyboard "$DECK/storyboard.json"`<br>`$PY "$SKILL_DIR/scripts/engine.py" calibrate "$DECK"`<br>`$PY "$SKILL_DIR/scripts/engine.py" authoring-brief "$DECK"` | `storyboard.json`、`validation/typography_calibration.txt`、`authoring-prompt.md`（含风格 DNA + 范例 SVG + 字体栈 + 反模板清单） |
+| ⑥ | 画页与技术质检 | 先打开匹配范例 PNG → 写 SVG → `$PY "$SKILL_DIR/scripts/engine.py" verify-alignment "$DECK" --json`<br>`$PY "$SKILL_DIR/scripts/engine.py" quality-check "$DECK" --stage final`<br>`$PY "$SKILL_DIR/scripts/engine.py" sync-notes "$DECK"` | `svg_output/*.svg`、`notes/*.md`、`validation/svg_quality_report.json` |
 | ⑥b / **G3** | 动画编译与预演 | `$PY "$SKILL_DIR/scripts/motion_compile.py" "$DECK" --brief "$DECK/brief.json" --style "$DECK/style.json" --json`<br>`$PY "$SKILL_DIR/scripts/engine.py" validate-animations "$DECK"`<br>`$PY "$SKILL_DIR/scripts/preview_motion.py" "$DECK"` | `animations.json`、`preview/index.html` |
-| ⑦ | 原生导出 | `$PY "$SKILL_DIR/scripts/engine.py" export "$DECK" --with-notes` | `exports/*.pptx` |
-| ⑦b / **G4** | 设计规则与看图 | `$PY "$SKILL_DIR/scripts/deck_lint.py" "$DECK" --json -o "$DECK/validation/deck_lint.json" --md "$DECK/qa-report.md"`<br>`$PY "$SKILL_DIR/scripts/snapshot.py" "$DECK" --contact-sheet --json` | `validation/deck_lint.json`、`qa-report.md`、`snapshots/` |
+| ⑦ | 原生导出 + 字体嵌入 | `$PY "$SKILL_DIR/scripts/engine.py" export "$DECK" --with-notes [--bundle-fonts]` | `exports/*.pptx`（默认子集嵌入 OFL 字体；可选 `exports/fonts/`） |
+| ⑦b / **G4** | 反模板质检与视觉评审 | `$PY "$SKILL_DIR/scripts/engine.py" g4-prepare "$DECK"`<br>审图填写 `scores.json` → `visual_review.py record` → `$PY "$SKILL_DIR/scripts/engine.py" g4-verify "$DECK"` | `validation/deck_lint.json`、`snapshots/`、`validation/review_packet/`、`validation/visual_review.{json,md}`、`qa-report.md` |
 
 ### 四道门
 
 - **G1 内容**：页数、顺序、每页一句话、删改合并；用户确认后才写最终视觉参数。
-- **G2 风格**：三份差异明显的纯 SVG 样稿并排比较；确认后才定稿 `style.json`。
+- **G2 风格**：默认从 4 套旗舰风格中选 3 套并排对比（每套 封面 + 数据/KPI + 图文 3 张样稿）；确认后才定稿 `style.json`。
 - **G3 页面与动画**：看真实 SVG、时间轴、Morph 补间；动画太花/太慢时改
   `storyboard.json` 或动态语言参数，不手改 `animations.json`。
-- **G4 终审**：`quality-check`、`deck_lint` 0 error；截图总览无阻断性视觉问题；
-  `attribution_guard.py` 退出 0；用户确认。
+- **G4 终审**：`quality-check`、`deck_lint` 0 error（审美 warning 须修复或写入 `qa-report.md` 说明）；本地字体截图 → `visual_review.py` 8 维评审 PASS（单页 ≥ 4.0、单项 ≥ 3、整套 ≥ 4.2；最多自动返工 2 轮）；`attribution_guard.py` 退出 0；用户确认。
+
+---
+
+## 5.5 旗舰风格、开源字体与视觉评审闭环（M9）
+
+### 4 套旗舰风格 DNA（`tier: "flagship"`）
+
+G2 默认从以下 4 套具备完整设计立场（1280×720 网格、5 角色字阶、5 条构图母题、明确禁用清单与图像方向）的旗舰风格中选择（原有 8 套预设保留为 `tier: "legacy"` 兼容）：
+
+| ID | 名称 | 核心设计 DNA | 开源字体配对（OFL-1.1） | 动态语言 |
+|---|---|---|---|---|
+| `keynote-apple` | 苹果发布会式 | 浅银灰画廊、48–62% 留白、一页一事、零卡片零边框 | `Inter Display` + `Noto Sans SC` | `apple` |
+| `editorial-magazine` | 杂志编辑风 | 暖棉纸底、衬线大标题、8+4/5+7 不对称分栏、1px 印刷细线 | `Source Serif 4` / `Noto Serif SC` + `Noto Sans SC` | `claude` |
+| `swiss-data` | 瑞士极简 / 数据新闻 | 严格 12 栏左对齐、黑白+信号红、`rx=0`、直接标注图表与三线表 | `Inter` (`tabular-nums`) + `Noto Sans SC` | `material` |
+| `cn-launch-stage` | 国内大厂发布会 | 深邃曜石舞台、中心大字报、136px 巨数字、受控极光青光效与 3D 透明抠图 | `Noto Sans SC` Heavy + `Inter Display` | `apple` |
+
+`engine.py authoring-brief` 会自动把所选风格的完整 DNA 文档、角色精确单引号 `font-family` 栈、对应 `archetype` 范例页（`references/exemplars/<style_id>/<archetype>.{svg,png,md}`）以及反模板清单注入 `authoring-prompt.md`。
+
+### 开源字体拉取、截图加载与 PPTX 嵌入
+
+- **一次拉取**：`bash scripts/fetch_fonts.sh` 按 `fonts.lock.json` 下载并校验 15 个静态 TrueType (`.ttf`, `glyf`) 字体至 `.fonts/`（`.gitignore` 忽略，不提交入 Git）；`--check` 可离线核验。
+- **无头截图加载**：`snapshot.py` 自动扫描 `.fonts/` 向临时 HTML 注入 `@font-face`（`file://`），无需操作系统安装字体；对含数字/空格的字体名（如 `'Source Serif 4'`）强制单引号包裹防止 Chromium 静默丢弃。
+- **PPTX 默认嵌入与随包**：`engine.py export` 导出后默认调用 `fonts.embed_pptx()`，自动回写只读引擎替换掉的 `Microsoft YaHei` / `SimSun` 主题与页面字体，并按全 deck 实际字符子集化封装为 W3C EOT 2.2（`.fntdata`）内嵌进 `.pptx`（传 `--no-embed-fonts` 跳过；Keynote 或深度中文编辑场景传 `--bundle-fonts` 额外输出 `exports/fonts/` 含完整 TTF + `OFL.txt` + `安装字体说明.md`）。`.fonts/` 缺失时优雅跳过不报错。
+
+### 8 维视觉评审闭环（`visual_review.py`）
+
+1. 运行 `engine.py g4-prepare "$DECK"`（依次执行 Layer 1 → `deck_lint.py` → `snapshot.py` → `visual_review.py packet`），在 `validation/review_packet/` 生成逐页“当前页 | 参考范例”并排对比图、25% 远看缩略图条和 `scores_template.json`。
+2. 具视觉能力的 Agent 按 `references/visual-review.md` 的 8 维锚点（焦点/层级、留白、网格对齐、字体经营、色彩克制、图像质量与融合、风格一致性、远看可读性）与反注水硬规则（可见证据、高分自证、范例上限、SaaS/Programmer Art 封顶）填写 `scores.json`。
+3. 执行 `visual_review.py record` 与 `visual_review.py check`（或 `engine.py g4-verify`）：需同时满足 **每页均分 ≥ 4.0、任意单维 ≥ 3、整套均分 ≥ 4.2** 方可放行；否则按 `owning_layer`（`outline` / `storyboard` / `style` / `authoring` / `image`）最多自动返工 2 轮，再交用户终审。
 
 > `brief.delivery.software` 不是 `PowerPoint...` 时，Morph 会自动降级为所选动态
 > 语言的 fade，并在编译 warnings 中记录。这是预期行为，不是导出失败。
@@ -154,23 +186,33 @@ pptskill/
 │   ├── SKILL.md                         # 主流程：阶段、审核关、按需加载表
 │   ├── schemas/                         # brief/style/storyboard/motion 契约
 │   ├── scripts/
-│   │   ├── engine.py                    # 只读桥接 ppt-master + 完整性守卫
+│   │   ├── engine.py                    # 只读桥接 ppt-master、DNA/范例注入、字体嵌入与 G4 门禁
 │   │   ├── validate.py                  # JSON Schema + 语义校验
-│   │   ├── style_samples.py             # G2 三份样稿 + 对比页
-│   │   ├── image_pipeline.py            # M7 本地生图网关 + 2 候选择优 + 安全区后处理
+│   │   ├── style_samples.py             # G2 旗舰/兼容样稿 + 对比页
+│   │   ├── fonts.py                     # 本地 OFL 字体解析、@font-face CSS、EOT 2.2 嵌入与随包
+│   │   ├── image_pipeline.py            # 本地生图网关 + 2 候选择优 + 安全区/M8 透明抠图
 │   │   ├── motion_compile.py            # 分镜 + 动态语言 → animations.json
 │   │   ├── preview_motion.py            # G3 真实 SVG 动画预演
-│   │   ├── deck_lint.py                 # 节奏、密度、字号、对比度、动画纪律
-│   │   └── snapshot.py                  # 1280×720 截图 + 触点表
+│   │   ├── deck_lint.py                 # 基础纪律 + 10 项反模板审美规则
+│   │   ├── snapshot.py                  # 1280×720 本地字体截图 + 触点表
+│   │   └── visual_review.py             # G4 8 维视觉评审闭环（packet / record / check）
 │   ├── references/
 │   │   ├── interview.md
 │   │   ├── narrative-patterns.md
 │   │   ├── archetypes.md
+│   │   ├── typography.md                # 5 角色字阶与中文精细排版规范
 │   │   ├── design-rules.md
 │   │   ├── qa-checklist.md
+│   │   ├── visual-review.md             # 8 维锚点与反打分膨胀规则
 │   │   ├── motion/{apple,material,claude}.json
-│   │   └── style-presets/*.json
+│   │   ├── styles/*.md                  # 4 套旗舰风格 DNA 文档
+│   │   ├── style-presets/*.json         # 4 套旗舰 + 8 套 legacy 预设
+│   │   └── exemplars/<style>/<arch>.*   # 旗舰风格参考范例库（SVG/PNG/MD）
 │   └── ...
+├── scripts/
+│   ├── fetch_vendor.py                  # 拉取与校验只读引擎
+│   └── fetch_fonts.sh                   # 拉取与校验 15 个本地 OFL 静态 TTF
+├── fonts.lock.json                      # 开源字体锁定与 SHA-256 清单
 ├── vendor/ppt-master/                   # v6.11.0，只读，禁止修改
 ├── samples/
 │   ├── product-launch/                  # 样例 1：纯文字 → swiss-minimal + apple（6 页）

@@ -777,6 +777,248 @@ def test_pdf_report_sample_with_images_and_material_motion(tmp_path: Path) -> No
     )
 
 
+def test_flagship_editorial_end_to_end_with_dna_exemplars_fonts_and_g4(
+    tmp_path: Path,
+) -> None:
+    """M9 T6 integration: flagship G2 -> DNA+exemplar brief -> font-embedded export -> G4."""
+
+    tests_dir = str(Path(__file__).resolve().parent)
+    if tests_dir not in sys.path:
+        sys.path.insert(0, tests_dir)
+    import test_fonts  # type: ignore
+
+    deck = tmp_path / "work" / "editorial-flagship"
+    _run_script(ENGINE, "init", deck, "--format", "ppt169")
+
+    brief = {
+        "purpose": "case-study",
+        "audience": "行业读者与决策者",
+        "duration_min": 10,
+        "slide_count": {"min": 2, "max": 3},
+        "tone": "克制、杂志编辑感",
+        "must_keep": ["68%"],
+        "brand": {"colors": ["#A63D2F"], "fonts": [], "logo": None},
+        "delivery": {"mode": "presenter", "software": "PowerPoint 365"},
+        "language": "zh-CN",
+    }
+    _write_json(deck / "brief.json", brief)
+    _validate("brief", deck / "brief.json")
+
+    # G2 defaults to the flagship presets (3 sample pages each); select editorial-magazine
+    g2 = _run_json(
+        STYLE_SAMPLES,
+        deck,
+        "--select",
+        "editorial-magazine",
+        "--json",
+    )
+    assert g2["ok"] is True
+    assert g2["selection"]["slug"] == "editorial-magazine"
+    _validate("style", deck / "style.json")
+    style = _read_json(deck / "style.json")
+    assert style["tier"] == "flagship"
+    assert style["dna_doc"] == "references/styles/editorial-magazine.md"
+
+    storyboard = {
+        "deck": "editorial-integration",
+        "canvas": "ppt169",
+        "language": "zh-CN",
+        "motion_language": "claude",
+        "slides": [
+            {
+                "id": "01_cover",
+                "role": "cover",
+                "archetype": "cover-hero",
+                "message": "异步文档让团队回到深度工作",
+                "content": {
+                    "headline": "异步文档回归深度工作",
+                    "subtitle": "2026 编辑部方法论观察",
+                },
+                "hierarchy": ["headline", "subtitle"],
+                "density": "anchor",
+                "images": [],
+                "motion": {
+                    "units": [
+                        {"id": "headline", "role": "hero"},
+                        {"id": "subtitle", "role": "secondary"},
+                    ],
+                    "transition": "default",
+                },
+                "notes": "开场定调。",
+            },
+            {
+                "id": "02_kpi",
+                "role": "content",
+                "archetype": "big-kpi",
+                "message": "68% 的例会可以通过一份短文档替代",
+                "content": {
+                    "metric": "68%",
+                    "label": "同步例会可被一页决策文档替代",
+                },
+                "hierarchy": ["metric", "label"],
+                "density": "anchor",
+                "images": [],
+                "motion": {
+                    "units": [
+                        {"id": "metric", "role": "hero"},
+                        {"id": "label", "role": "secondary"},
+                    ],
+                    "transition": "default",
+                },
+                "notes": "用单一巨数字锚定结论。",
+            },
+        ],
+    }
+    _write_json(deck / "storyboard.json", storyboard)
+    _validate("storyboard", deck / "storyboard.json")
+
+    # Fixture exemplar for editorial-magazine/cover-hero
+    exemplars_dir = tmp_path / "exemplars"
+    ex_style_dir = exemplars_dir / "editorial-magazine"
+    ex_style_dir.mkdir(parents=True)
+    (ex_style_dir / "cover-hero.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><rect id="bg" width="1280" height="720" fill="#F5F0E6"/></svg>\n',
+        encoding="utf-8",
+    )
+    Image.new("RGB", (1280, 720), (245, 240, 230)).save(ex_style_dir / "cover-hero.png")
+    (ex_style_dir / "cover-hero.md").write_text(
+        "Editorial cover rationale: masthead rule + asymmetric 8+4 grid.\n",
+        encoding="utf-8",
+    )
+
+    _run_script(ENGINE, "calibrate", deck)
+    _run_script(ENGINE, "authoring-brief", deck, "--exemplars", exemplars_dir)
+    brief_text = (deck / "authoring-prompt.md").read_text(encoding="utf-8")
+    assert "editorial-magazine.md" in brief_text
+    assert "'Source Serif 4', 'Source Han Serif SC'" in brief_text
+    assert "Editorial cover rationale" in brief_text
+
+    body_ff = "'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', sans-serif"
+    display_ff = "'Source Serif 4', 'Source Han Serif SC', 'Georgia', 'SimSun', serif"
+    numeric_ff = "'Source Serif 4', 'Georgia', 'Cambria', serif"
+
+    (deck / "svg_output" / "01_cover.svg").write_text(
+        f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="cover" font-family="{body_ff}">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F0E6"/>
+  <g id="headline" data-pptx-bounds="84 152 1080 180">
+    <text x="84" y="248" font-family="{display_ff}" font-size="76" font-weight="600" fill="#1B1917">异步文档回归深度工作</text>
+  </g>
+  <g id="subtitle" data-pptx-bounds="84 392 640 80">
+    <text x="84" y="440" font-size="24" font-weight="400" fill="#5F584F">2026 编辑部方法论观察</text>
+  </g>
+</svg>
+""",
+        encoding="utf-8",
+    )
+    (deck / "svg_output" / "02_kpi.svg").write_text(
+        f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="{body_ff}">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F0E6"/>
+  <g id="metric" data-pptx-bounds="84 160 520 180">
+    <text x="84" y="296" font-family="{numeric_ff}" font-size="108" font-weight="600" fill="#A63D2F">68%</text>
+  </g>
+  <g id="label" data-pptx-bounds="84 384 680 96">
+    <text x="84" y="432" font-size="26" font-weight="400" fill="#1B1917">同步例会可被一页决策文档替代</text>
+  </g>
+</svg>
+""",
+        encoding="utf-8",
+    )
+
+    _run_script(ENGINE, "sync-notes", deck)
+    _run_json(
+        MOTION_COMPILE,
+        deck,
+        "--brief",
+        deck / "brief.json",
+        "--style",
+        deck / "style.json",
+        "--json",
+    )
+    _run_script(ENGINE, "quality-check", deck, "--stage", "final")
+
+    # Export with fixture fonts + --bundle-fonts
+    fixture_fonts = test_fonts.create_fixture_fonts_dir(tmp_path)
+    pptx_path = deck / "exports" / "editorial-integration.pptx"
+    export_payload = _run_json(
+        ENGINE,
+        "export",
+        deck,
+        "--with-notes",
+        "-o",
+        pptx_path,
+        "--bundle-fonts",
+        "--fonts-dir",
+        fixture_fonts,
+        "--json",
+    )
+    assert export_payload["ok"] is True
+    assert export_payload["font_embed"]["status"] == "embedded"
+    assert export_payload["font_embed"]["vendor_contract_ok"] is True
+    assert (deck / "exports" / "fonts" / "OFL.txt").is_file()
+    with zipfile.ZipFile(pptx_path) as pkg:
+        assert any(
+            n.startswith("ppt/fonts/") and n.endswith(".fntdata")
+            for n in pkg.namelist()
+        )
+
+    # Gate G4 prepare -> visual_review record -> g4-verify
+    prep = _run_json(
+        ENGINE,
+        "g4-prepare",
+        deck,
+        "--exemplars",
+        exemplars_dir,
+        "--fonts-dir",
+        fixture_fonts,
+        "--json",
+    )
+    assert prep["ok"] is True, prep
+    assert (deck / "validation" / "review_packet" / "01_cover.png").is_file()
+
+    vr_script = SCRIPTS / "visual_review.py"
+    dims = (
+        "focal_hierarchy",
+        "whitespace_breathing",
+        "grid_alignment",
+        "typography_craft",
+        "color_restraint",
+        "image_integration",
+        "style_consistency",
+        "distance_legibility",
+    )
+    scores_doc = {
+        "reviewer": "integration-agent",
+        "slides": {
+            sid: {
+                "scores": {
+                    dim: {
+                        "score": 5 if dim in {"whitespace_breathing", "style_consistency"} else 4,
+                        "observation": f"{sid} {dim}: warm paper canvas #F5F0E6 with crisp serif display and clean alignment.",
+                    }
+                    for dim in dims
+                },
+                "overall_note": "Restrained editorial composition with strong negative space.",
+                "rework": [],
+            }
+            for sid in ("01_cover", "02_kpi")
+        },
+    }
+    scores_path = deck / "validation" / "review_packet" / "scores.json"
+    _write_json(scores_path, scores_doc)
+    _run_script(vr_script, "record", deck, "--input", scores_path)
+
+    verified = _run_json(
+        ENGINE,
+        "g4-verify",
+        deck,
+        "--md",
+        "validation/visual_review.md",
+        "--json",
+    )
+    assert verified["ok"] is True, verified
+    assert verified["visual_review"]["passed"] is True
+
+
 def test_vendor_integrity_unchanged_after_full_suite() -> None:
     assert ATTRIBUTION_GUARD.is_file()
     result = subprocess.run(

@@ -25,69 +25,45 @@ chrome 文本。内容页的硬上限：
 封面、章节页、收尾页也建议遵守；`deck_lint.py` 只对
 `data-pptx-page-role="content"` 的页面强制统计。
 
-### 1.2 字号比例
+### 1.2 角色字号阶梯（@ 1280×720）
 
-以正文 `body_px` 为 1.0，建议比例：
+完整中文精细排版细则见 `references/typography.md`；当选定旗舰风格时，**优先执行 `style.json` `type.roles` 与 `references/styles/<id>.md` 的角色字号**。通用基准如下：
 
-| 层级 | 相对正文 | 24px 正文示例 | 用途 |
+| 角色（Role） | 推荐字号（px） | 相对 24px 正文 | 用途 |
 |---|---:|---:|---|
-| 注释 caption | 0.55–0.65 | 14px | 来源、图注 |
-| 眉眼 kicker | 0.70–0.80 | 18px | 标签、章节名 |
-| 正文 body | 1.00 | 24px | 解释、要点 |
-| 小标题 subtitle | 1.20–1.35 | 28–32px | 副标题、卡片标题 |
-| 标题 title | 1.65–1.90 | 40–44px | 内容页标题 |
-| 主角 hero | 2.35–2.75 | 56–64px | 金句、关键数字 |
-| 展示 display | 3.60–4.60 | 88–112px | 超大 KPI、封面 |
+| `caption` | **≥ 16**（硬下限 `16`） | 0.67–0.75 | 来源、图注、坐标轴标签、克制眉题（仅 `footer`/`page-number` 可豁免至 `≥ 12`） |
+| `body` | **≥ 22**（推荐 `22–28`） | 1.00 | 正文阐述、导语、要点说明 |
+| `heading` | **40–56** | 1.65–2.30 | 内容页主标题、观点句、分栏标题 |
+| `numeric` | **48–136**（表格内 `20–28`） | 2.00–5.65 | KPI 巨数字、数据标注（统一 `font-variant-numeric="tabular-nums"`） |
+| `display` | **72–140** | 3.00–5.80 | 封面大字、章节大字报、单句冲击声明 |
 
 - 相邻层级至少相差 **1.25 倍**，否则观众看不出层级。
 - 不要出现 25px / 26px / 27px 这种“差 1px”的伪层级。
-- 正文不小于 20px；投影场景建议 24px 起。
-- 注释不小于 12px；12px 只用于来源，不承载论点。
+- **硬下限（1280×720 画布）**：正文 **≥ 22px**，注释/图注/标签 **≥ 16px**；严禁为塞下长文缩字号或用 `transform="scale(...)"` 缩小文字，先删内容或拆页。
 - 大数字可以打破比例，但一页只能有一个“超大层级”。
 - 不靠“加粗一切”建立层级；字号、颜色、留白至少用两种手段区分。
-- 不用自动缩字号来适配长文；先删内容，再调字号。
 
 ### 1.3 字重与字体
 
-- 每页最多 **2 个字重**：Regular（400）+ Semibold/Bold（600–700）。
+- 每页最多 **2–3 个字重**：Regular（400）+ Medium/Semibold/Bold（500–700）；`cn-launch-stage` / `keynote-apple` 的 `display` / `numeric` 可按风格 DNA 使用 Black/Heavy（`900`）。
 - 不用 faux bold（描边模拟粗体）；SVG 里写真实 `font-weight`。
-- 一份 deck 最多 **2 个字体家族**：1 个西文 + 1 个中文。
-- 导出 SVG 只写 PowerPoint 跨平台安全字体；macOS 预览别名不能进 SVG。
-
-推荐的安全组合：
-
-| 西文 | 中文 | 气质 |
-|---|---|---|
-| `Segoe UI` | `Microsoft YaHei` | 中性、科技、默认 |
-| `Arial` | `Microsoft YaHei` | 更硬朗、国际化 |
-| `Calibri` | `Microsoft YaHei` | 柔和、易读 |
-| `Cambria` | `SimSun` | 编辑、学术、正式 |
-| `Georgia` | `SimSun` | 杂志、人文、叙事 |
-| `Trebuchet MS` | `Microsoft YaHei` | 友好、产品 |
-| `Consolas` | `Microsoft YaHei` | 代码、数据 |
-
-禁止写进 SVG 的字体名（会触发 `svg_quality_checker.py` 的可移植性告警）：
-
-```text
-PingFang SC / PingFang TC / Helvetica Neue / Helvetica / Inter /
-SF Pro / SF Pro Display / SF Pro Text / -apple-system /
-BlinkMacSystemFont / Avenir / Avenir Next / Hiragino Sans
-```
-
-浏览器预览页可以在外层 HTML 的 CSS 里补 `PingFang SC`、`Inter` 作为本地回退；
-**SVG 内部绝对不要写**。
+- **旗舰风格（默认）**：使用 `style.json` `type.roles` 中声明的本地开源 **OFL-1.1 字体配对**（`Inter` / `Source Serif 4` + `Source Han Sans SC` / `Noto Sans SC` / `Source Han Serif SC` / `Noto Serif SC`）及其跨平台回退栈：
+  - **单引号铁律**：SVG `font-family` 中所有具体字体名必须用单引号包裹（例如 `font-family="'Source Serif 4', 'Source Han Serif SC', 'Georgia', 'SimSun', serif"`），CSS 通用族（`serif` / `sans-serif` / `monospace`）不加引号。含数字的 `'Source Serif 4'` 若不加引号，Chromium/Blink 会静默丢弃整条声明。
+  - 本地 `.fonts/`（`scripts/fetch_fonts.sh` 拉取）会被 `snapshot.py` 自动加载，并在 `engine.py export` 时子集嵌入 `.pptx`（同时回写引擎默认的 `Microsoft YaHei`/`SimSun` 回退）。
+- **经典兼容预设（`tier: "legacy"`）**：沿用 PowerPoint 跨平台安全字体组合（`Segoe UI` / `Arial` / `Calibri` / `Cambria` / `Georgia` / `Consolas` + `Microsoft YaHei` / `SimSun`）。
+- 禁止把未嵌入的 macOS 专属系统别名（`Helvetica Neue`、`SF Pro`、`Avenir`、`Hiragino Sans`、`-apple-system`）作为主字体写入 SVG；`FONT_ROLE_MISMATCH` 规则会拦截未在 `style.json` `type.roles` 中声明的字体。
 
 ### 1.4 行高、行宽与对齐
 
-- 中文正文行高 `1.35–1.50`；英文正文 `1.20–1.40`；标题 `1.05–1.20`。
-- 单行正文宽度：中文 28–34 字；英文 55–70 字符。
+- 中文正文（`body`，22–28px）行高 **`1.50–1.70`**；`heading` **`1.20–1.32`**；`display` **`1.10–1.25`**；`caption` **`1.40–1.50`**。
+- 单行正文宽度：中文 **`18–28 字`**（超过 28 字必须分栏或精简）；英文 `45–68` 字符。
+- 中英文与数字混排留 1 个半角空格（盘古之白），全角中文标点旁不加空格；`<tspan>` 手动断行遵守中文标点避头尾，禁止孤字/孤行（末行仅 1–3 字）。
 - 正文每段最多 3 行；超过 3 行就拆段或删减。
-- 默认左对齐；只有封面、章节页、收尾页、引语可以居中。
+- 默认左对齐（`swiss-data` 全程严格左对齐）；封面、章节页、收尾页或中心舞台页按风格 DNA 决定居中或左对齐。
 - 禁止居中的项目符号墙（centered bullet wall）。
 - 标题与正文左边缘对齐；不要标题居中、正文左对齐。
-- 数字列右对齐，文字列左对齐；小数点对齐。
+- 数字列右对齐且使用 `tabular-nums`，文字列左对齐；小数点对齐。
 - 不用下划线表示强调；用字重、颜色或前置短线。
-- 避免孤字/孤行：一行只剩 1–2 个字时，改写句子或调栏宽。
 
 ### 1.5 标题上限
 
@@ -142,23 +118,25 @@ anchor → breathing → breathing → dense → breathing → anchor
 - 封面、章节页、收尾页必须是 `anchor`；
 - 一页最多 1 个“视觉主角”（大数字、大图、大色块三选一）。
 
-### 2.4 间距系统
+### 2.4 间距与网格系统（以风格 DNA 为准）
 
-| 关系 | 间距 |
+下表为通用 12 栏基准；**选定旗舰风格时，以 `style.json` `grid` 与 `references/styles/<id>.md` 覆盖**（例如 `keynote-apple` 外边距 `100/80`、`editorial-magazine` `84/64` + 栏距 `28`、`swiss-data` `64/56` + 栏距 `24`）：
+
+| 关系 | 通用基准 |
 |---|---|
-| 页面外边距 | 左右 80px，上下 72px |
-| 栏间距 | 20px |
+| 页面外边距 | 左右 80px，上下 72px（由风格 DNA `grid` 覆盖） |
+| 栏间距 | 20px（由风格 DNA `grid.gutter` 覆盖） |
 | 模块间距 | 24 / 32 / 48px |
 | 标题到正文 | 32–48px |
 | 正文段间距 | 16–24px |
-| 卡片内边距 | 24–32px |
-| 图标与文字 | 16–24px |
+| 容器内边距（仅风格允许时） | 24–32px（无卡片风格如 `keynote-apple` / `editorial-magazine` 禁止套卡片） |
+| 图标与文字（仅风格允许时） | 16–24px |
 | 图片与图注 | 12–16px |
 
 - 同类元素间距必须一致；不要这页 24、下页 28。
 - 大间距只用于分组，不用于“撑满页面”。
 - 所有 y 坐标尽量落在 8px 基线上。
-- 12 栏网格用于对齐，不要求每页都用满 12 栏。
+- 12 栏网格用于对齐，不要求每页都用满 12 栏；安全区内容覆盖率 ≤ 65%（保证 ≥ 35% 呼吸留白）。
 
 ### 2.5 留白不是剩余空间
 
@@ -237,7 +215,7 @@ anchor → breathing → breathing → dense → breathing → anchor
 2. 正文：`text` 色；
 3. 辅助信息：`muted` 色；
 4. 强调：`accent` 色；
-5. 卡片：`surface` 色 + `border` 色。
+5. 辅助面与分隔线：`surface` 色（用于表格高亮行、引语底带或风格 DNA 允许的承托面，而非默认圆角白卡片）+ `border` 色（`1px` 细线）。
 
 不要用“浅灰正文 + 深灰标题 + 黑色强调”三种灰同时出现；
 灰阶最多 3 档。
@@ -258,7 +236,7 @@ anchor → breathing → breathing → dense → breathing → anchor
 - 人脸/产品主体放在图片中心偏上，避免被标题、图注、遮罩压住。
 - 全幅图必须给文字留“安静区”，并加 45–65% 深色遮罩。
 - 图片上不放超过 2 行文字；超过就改成 `split-media`。
-- 图注放在图外；不要用 12px 白字压在复杂图片上。
+- 图注放在图外，字号 **≥ 16px**；不要用小号白字压在复杂图片上。
 
 ### 4.3 图片风格
 
@@ -329,7 +307,7 @@ entrance_spiral
 - [ ] 居中的项目符号墙；
 - [ ] 一页 5 种以上内容字号（4 档必须记录取舍）；
 - [ ] 一页 3 个以上字体家族；
-- [ ] 为了塞内容把正文缩到 16px 以下；
+- [ ] 正文低于 22px 或图注/标签低于 16px（仅 `footer`/`page-number` 可低至 12px）；
 - [ ] 标题两行以上且每行都挤满；
 - [ ] 正文贴边、顶到页脚、没有安全区；
 - [ ] 同类卡片宽高/间距不一致；
@@ -378,17 +356,17 @@ entrance_spiral
 - [ ] 混用两套动态语言；
 - [ ] 修改 `vendor/ppt-master/`（绝对禁止）。
 
-### 7.6 反平庸与高级视觉工艺（防止“空洞简陋”）
+### 7.6 反模板化与风格 DNA 工艺（取代“卡片套卡片 / SaaS 后台风”）
 
-通过字数和对比度不等于好看。以下“廉价程序员草图”必须拦截：
+通过字数和对比度不等于好看，而盲目堆砌“卡片 + 图标 + 药丸 + 进度条 + 投影”只会把演示做成廉价 SaaS 后台。所有视觉手法必须服从所选风格 DNA（`references/styles/<id>.md`）并通过 `deck_lint.py` 反模板规则：
 
-- [ ] **禁止无信息几何瞎拼图（Programmer Art）**：右侧半屏禁止堆砌无含义的空心圆、空白小方块、随机虚线或大箭头；每个视觉区域必须承载真实信息——数据图表（条形/环图/对比条）、高保真产品界面示意图、清晰的前后架构对比或高质量配图；
-- [ ] **禁止手搓火柴棍图标**：严禁用 2–3 条折线/圆圈手绘山寨图标；必须使用 `engine.py sync-icons` 同步 `vendor/ppt-master/templates/icons/` 中的 `phosphor-duotone` / `tabler-outline` / `tabler-filled` / `simple-icons` 专业矢量图标，并运行 `engine.py finalize --only embed-icons` 展开嵌入；
-- [ ] **拒绝全片同底色平庸感**：6 页以上 deck 必须规划明暗锚点节奏（例如封面、关键转折/指标翻转页、收尾 CTA 采用深墨/炭黑高反差表面，正文采用暖白/浅石阶表面），形成呼吸感与视觉戏剧张力；
-- [ ] **拒绝空洞卡片**：卡片底部禁止留下 >35% 无意义死白空洞；卡片需包含紧凑的视觉锚（专业图标/编号徽章 + 观点标题 + 具体支撑句 + 底部微指标条或产出标签）；
-- [ ] **相邻页构图错位**：相邻两页即使 `archetype` ID 不同，也不得共用“一排等宽白底顶线卡片”的雷同外观（例如三支柱用指标卡，下一步四阶段就改用横向推进时间轴+里程碑甘特条）；
-- [ ] **有意义的 Morph**：Morph 延续对象在前后两页之间必须产生清晰的**位移、缩放或版面角色转换**，不要停在完全相同的坐标与字号原地不动；
-- [ ] **善用原生 SVG 工艺（`svg-effects.md`）**：合理使用 `<linearGradient>` / `<radialGradient>` 营造微光和层次，关键卡片/主按钮使用统一光源的 `feDropShadow` 柔和投影。
+- [ ] **拒绝卡片泛滥与嵌套容器（`CARD_COUNT` / `NESTED_CARD`）**：单页含文字容器矩形 ≤ 3 张，**风格 DNA 禁止卡片时（如 `keynote-apple`、`editorial-magazine`）必须为 0**；严禁卡片套卡片（嵌套深度恒为 0）。优先用开放字排、1px 细线、编号分栏与留白建立秩序；
+- [ ] **拒绝药丸标签与装饰进度条（`PILL_TAG_COUNT` / `PROGRESS_BAR_DECOR`）**：单页胶囊标签 ≤ 2（风格禁用时为 0），改用纯文本元数据或 `·` 分隔；严禁在非图表组外画装饰性“轨道+填充”进度条，真实数据须放入命名图表组（`id="...-chart"` / `data-pptx-role="chart"`）；
+- [ ] **控制阅读单元与眉题重复（`TEXT_BLOCK_COUNT` / `KICKER_REPETITION`）**：单页独立文本块 ≤ 6（>9 报错）；全大写英文眉题全 deck 占比 ≤ 30%，不要每页顶部机械套用 `THE COST OF ...`；
+- [ ] **释放结构性留白与跨页多样性（`WHITESPACE_RATIO` / `ARCHETYPE_DIVERSITY`）**：安全区内容覆盖率 ≤ 65%（保留 ≥ 35% 呼吸留白）；连续 3 页不得呈雷同版式结构，≥ 6 页 deck 去重原型数 ≥ `ceil(n/2)`；
+- [ ] **禁止无信息几何瞎拼图（Programmer Art）**：严禁在右半屏堆砌空心圆、空白方块、无意义虚线或手搓火柴棍图标；每个视觉区域必须承载真实信息——直接标注图表、纪实/产品摄影、结构图或风格匹配的 M8 透明抠图。仅在风格 DNA 允许图标时使用 `engine.py sync-icons` + `finalize --only embed-icons`；
+- [ ] **按风格 DNA 克制使用光效与明暗**：`editorial-magazine` 与 `swiss-data` 严禁阴影与渐变；`keynote-apple` 坚持浅银灰画廊舞台、零卡片零边框；`cn-launch-stage` 使用深色曜石舞台、受控径向光晕与 M8 3D 透明抠图——绝不把一种风格的特效强加给另一种风格；
+- [ ] **有意义的 Morph**：Morph 延续对象在前后两页之间必须产生清晰的**位移、缩放或版面角色转换**，不要停在完全相同的坐标与字号原地不动。
 
 ---
 
@@ -396,13 +374,14 @@ entrance_spiral
 
 | 规则 | 自动检查 | 人工检查 |
 |---|---|---|
-| 连续 3 页同版式 | `deck_lint.py` | 是否“同构但不同页” |
-| 字数预算 | `deck_lint.py` | 是否一页一个判断 |
-| 字号数量 | `deck_lint.py` | 层级是否真的清晰 |
+| 连续 3 页同版式 / 结构多样性 | `deck_lint.py`（`CONSECUTIVE_ARCHETYPE` / `ARCHETYPE_DIVERSITY`） | 是否真正换了视觉节奏 |
+| 字数预算与独立文本块 | `deck_lint.py`（`TEXT_DENSITY_EXCEEDED` / `TEXT_BLOCK_COUNT`） | 是否一页一个判断 |
+| 字号下限、层级与角色字体 | `deck_lint.py`（`MIN_FONT_SIZE` / `FONT_HIERARCHY_*` / `FONT_ROLE_MISMATCH`） | 排版是否精致、无孤字 |
+| 反模板纪律（卡片/胶囊/进度条/留白） | `deck_lint.py`（`CARD_COUNT` / `NESTED_CARD` / `PILL_TAG_COUNT` / `PROGRESS_BAR_DECOR` / `WHITESPACE_RATIO` / `KICKER_REPETITION`） | 是否精准兑现风格 DNA |
 | 对比度 | `deck_lint.py` | 颜色是否有语义 |
 | 动画纪律 | `deck_lint.py` | 节奏是否舒服 |
 | 分组 ID / bounds | `engine.py verify-alignment` + `deck_lint.py` | 构图是否平衡 |
-| 对齐/留白/图片主体 | — | `snapshot.py` + 看图 |
+| 8 维审美质量（焦点、留白、对齐、字体、色彩、图像、风格一致、25% 远看） | `visual_review.py`（`packet` / `record` / `check`） | Agent 看图举证 + G4 用户终审 |
 | 叙事/事实/品牌 | — | G1 / G4 人工审核 |
 
 自动规则通过不等于设计通过；自动规则只负责拦住“明显业余”和“技术不可交付”。
@@ -418,7 +397,8 @@ entrance_spiral
 | 观点太多、页数不对、叙事断裂 | `outline` | `outline.md` | G1 → 分镜 → 画页 |
 | 配色/字体/对比度不达标 | `style` | `style.json` / 风格预设 | G2 → 校准 → 画页 |
 | 版式重复、密度标记错误、动画角色错误 | `storyboard` | `storyboard.json` | `authoring-brief` → 画页 / `motion_compile` |
-| 单页文字溢出、字号过多、卡片对比度、bounds 重叠 | `svg` | `svg_output/<slide>.svg` | `quality-check` → `verify-alignment` → `deck_lint` |
+| 单页文字溢出、字号过多、卡片/胶囊违规、对比度、bounds 重叠 | `authoring` / `svg` | `svg_output/<slide>.svg` | `quality-check` → `verify-alignment` → `deck_lint` → `snapshot` → `visual_review` |
+| 配图画质/色调/安全区/抠图问题 | `image` | `image_pipeline.py` 重生/重选 | `finalize --only align-images` → `snapshot` → `visual_review` |
 | hero 过多、禁用效果、语言混用、转场过密 | `motion` | `storyboard.json` 的 `motion` / `animations.json` | `motion_compile` → `preview_motion` |
 
 **不要跨层打补丁**：
@@ -435,12 +415,15 @@ entrance_spiral
 ```text
 [ ] 每页 1 个判断
 [ ] 每页 1 个 hero
-[ ] 内容页 ≤ 3 档字号
+[ ] 正文 ≥ 22px、图注/标签 ≥ 16px（仅 footer/page-number ≥ 12px）
+[ ] 内容页 ≤ 3 档字号，仅使用 style.json type.roles 声明字体（单引号包裹）
+[ ] 单页独立文本块 ≤ 6、卡片 ≤ 3（风格禁用时为 0）、嵌套卡片 0、装饰进度条 0
+[ ] 安全区留白 ≥ 35%，严格遵守所选风格 DNA 禁用清单
 [ ] 标题 ≤ 26 CJK 等效字
 [ ] anchor ≤ 50 / breathing ≤ 100 / dense ≤ 180
 [ ] 正文对比度 ≥ 4.5:1（大字 ≥ 3.0:1）
 [ ] 强调色 ≤ 10% 视觉面积
-[ ] 连续 3 页不同版式
+[ ] 连续 3 页不同版式，且 ≥ 6 页 deck 去重原型 ≥ ceil(n/2)
 [ ] 连续 dense ≤ 2 页
 [ ] 普通模块 bounds 不重叠、不越界
 [ ] 禁用动画效果 0 个
@@ -448,4 +431,5 @@ entrance_spiral
 [ ] 图片不拉伸、主体不被压
 [ ] 表格 ≤ 6 行 × 4 列
 [ ] 最后一页有明确 CTA
+[ ] 视觉评审 PASS（单页 ≥ 4.0、任意单维 ≥ 3、整套 ≥ 4.2）
 ```

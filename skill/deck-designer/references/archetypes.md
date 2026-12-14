@@ -1,31 +1,28 @@
 # 版式原型手册（20 种）
 
-本文件是分镜阶段（⑤）的**构图权威**。`storyboard.json` 里的 `archetype` 必须使用
-`storyboard.schema.json` 中的精确 ID；画页阶段只负责在这个蓝图上落字、落图、落线，
-不得擅自改变版式原型、模块顺序或分组 ID。
+本文件是分镜阶段（⑤）的**版式语义与构图基准**。`storyboard.json` 里的 `archetype` 必须使用
+`storyboard.schema.json` 中的精确 ID；画页阶段不得擅自改变版式原型、模块顺序或分组 ID。
 
-> 使用顺序：先在 `archetypes.md` 选版式 → 在 `design-rules.md` 核对密度、字号与对比度 →
-> 写入 `storyboard.json` → 用 `engine.py authoring-brief` 生成画页规范。
+> **风格 DNA 优先**：下文的 12 栏默认参数（`margin_x=80, margin_y=72, gutter=20`）与各原型坐标蓝图均为**通用基准参考**。当选定旗舰风格时，**以 `style.json` `grid` 与 `references/styles/<style_id>.md` 的网格、边距、栏距、标志性母题与禁用清单覆盖默认蓝图**（例如 `keynote-apple` 禁用卡片、外边距 `100/80`；`editorial-magazine` 用 `84/64` + `1px` 细线取代卡片；`swiss-data` 用 `64/56` 全程左对齐且 `rx=0`）。
+>
+> **使用顺序**：先读 `references/styles/<style_id>.md`（尤其是 §9 原型适配表）→ 在本手册选精确 `archetype` ID → 核对 `references/typography.md` 与 `references/design-rules.md` → 写 `storyboard.json` → 跑 `engine.py authoring-brief` → **画页前打开匹配范例页 `references/exemplars/<style_id>/<archetype>.png`**。
 
 ---
 
-## 0. 画布与网格
+## 0. 画布、网格与范例约定
 
-### 0.1 基本参数
+### 0.1 基本参数（通用基准，可被风格 DNA 覆盖）
 
-| 项目 | 规格 |
+| 项目 | 通用基准规格 |
 |---|---|
 | 画布 | 16:9，`1280 × 720`，`viewBox="0 0 1280 720"` |
-| 安全区 | `x: 80..1200`，`y: 72..648` |
-| 外边距 | 左右 80px，上 72px，下 72px |
-| 栏数 | 12 栏 |
-| 单栏宽 | 75px |
-| 栏间距 | 20px |
-| 12 栏总宽 | `12 × 75 + 11 × 20 = 1120px` |
+| 安全区 | 默认 `x: 80..1200`，`y: 72..648`（**以风格 DNA `grid` 覆盖**） |
+| 外边距 | 默认左右 80px，上下 72px（**以风格 DNA `grid.margin_x/y` 覆盖**） |
+| 栏数 / 栏距 | 默认 12 栏、栏距 20px、单栏宽 75px（**以风格 DNA `grid` 覆盖**） |
 | 基线 | 8px；所有 y 坐标尽量取 8 的倍数 |
 | 模块间距 | 24 / 32 / 48px 三档；默认 32px |
-| 正文字号 | 24px（可在 20–28px 之间按风格调整） |
-| 最小可读字号 | 16px；注释/来源可 12–14px，但不承载核心信息 |
+| 正文字号（`body`） | **≥ 22px**（推荐 `22–28px`，按 `style.json` `type.roles.body` 设定） |
+| 最小可读字号（`caption`） | **≥ 16px**（硬下限 `16px`；仅 `footer`/`page-number` 页码豁免至 `≥ 12px`） |
 
 12 栏的起点：
 
@@ -87,11 +84,24 @@
 - Morph 源和目标都必须是各自页面的直接根 `<g id>`，且 `data-pptx-bounds` 有效。
 - 背景、页码、页脚、装饰线不参与 Morph。
 
+### 0.5 范例页参照约定（Exemplars）
+
+各旗舰风格的参考范例页按统一约定存放于：
+
+```text
+skill/deck-designer/references/exemplars/<style_id>/<archetype>.{svg,png,md}
+```
+
+- `engine.py authoring-brief` 会自动将本 deck 用到的每个 `archetype` 的匹配范例 SVG（或摘录）与 `.md` 设计说明注入 `authoring-prompt.md`；
+- 画页前必须打开对应 `.png` 视觉对齐品质标杆（迁移构图与克制感，绝不照抄文案）；
+- 若某 `(style_id, archetype)` 暂无范例页，以风格 DNA 文档与下文基准蓝图为准。
+
 ---
 
 ## 1. `cover-hero`
 
 **沟通任务**：开场定调，让观众在 3 秒内知道“这是什么、为什么值得听”。
+**范例页**：`references/exemplars/<style_id>/cover-hero.{png,svg,md}`（坐标蓝图以所选风格 DNA 网格覆盖）
 
 | 项目 | 规范 |
 |---|---|
@@ -139,6 +149,7 @@
 ## 2. `section-break`
 
 **沟通任务**：把长 deck 切成 3–5 个叙事章节，让观众知道“现在进入哪一段”。
+**范例页**：`references/exemplars/<style_id>/section-break.{png,svg,md}`（坐标蓝图以所选风格 DNA 网格覆盖）
 
 | 项目 | 规范 |
 |---|---|
@@ -178,6 +189,7 @@
 ## 3. `statement`
 
 **沟通任务**：用一句话打穿一个判断，适合痛点、洞察、转折。
+**范例页**：`references/exemplars/<style_id>/statement.{png,svg,md}`（坐标蓝图以所选风格 DNA 网格覆盖）
 
 | 项目 | 规范 |
 |---|---|
@@ -192,7 +204,7 @@
 | `kicker` | `supporting` | 问题/洞察/结论 |
 | `headline` | `hero` | 一句话主张，最多 18 字 |
 | `support` | `secondary` | 解释或数据，最多 30 字 |
-| `source` | `decor` | 来源，12–14px |
+| `source` | `decor` | 来源，≥ 16px（仅页脚/页码豁免至 ≥ 12px） |
 
 ### 坐标蓝图
 
@@ -218,6 +230,7 @@
 ## 4. `big-kpi`
 
 **沟通任务**：让一个数字成为全场记忆点，适合增长、效率、规模、节省。
+**范例页**：`references/exemplars/<style_id>/big-kpi.{png,svg,md}`（坐标蓝图以所选风格 DNA 网格覆盖）
 
 | 项目 | 规范 |
 |---|---|
@@ -261,6 +274,7 @@
 ## 5. `split-media`
 
 **沟通任务**：左文右图，解释一个产品、场景、人物或案例。
+**范例页**：`references/exemplars/<style_id>/split-media.{png,svg,md}`（坐标蓝图以所选风格 DNA 网格覆盖）
 
 | 项目 | 规范 |
 |---|---|
@@ -304,6 +318,7 @@
 ## 6. `full-bleed-overlay`
 
 **沟通任务**：用一张强图片建立情绪，再压一句主张；适合开场、转折、案例高潮。
+**范例页**：`references/exemplars/<style_id>/full-bleed-overlay.{png,svg,md}`（坐标蓝图以所选风格 DNA 网格覆盖）
 
 | 项目 | 规范 |
 |---|---|
@@ -351,6 +366,7 @@
 ## 7. `two-column-compare`
 
 **沟通任务**：对比旧/新、我们/他们、现状/目标、方案 A/B。
+**范例页**：`references/exemplars/<style_id>/two-column-compare.{png,svg,md}`（坐标蓝图以所选风格 DNA 网格覆盖）
 
 | 项目 | 规范 |
 |---|---|
@@ -394,6 +410,7 @@
 ## 8. `three-pillar`
 
 **沟通任务**：把方法、能力、价值拆成三个并列支柱。
+**范例页**：`references/exemplars/<style_id>/three-pillar.{png,svg,md}`（坐标蓝图以所选风格 DNA 网格覆盖；无卡片风格如 `keynote-apple` / `editorial-magazine` 用顶部/横向 `1px` 细线与序号分栏，**绝不套白卡片**）
 
 | 项目 | 规范 |
 |---|---|
@@ -440,6 +457,7 @@
 ## 9. `timeline`
 
 **沟通任务**：讲发展历程、路线图、项目阶段、版本演进。
+**范例页**：`references/exemplars/<style_id>/timeline.{png,svg,md}`（坐标蓝图以所选风格 DNA 网格覆盖）
 
 | 项目 | 规范 |
 |---|---|
@@ -485,6 +503,7 @@
 ## 10. `process-flow`
 
 **沟通任务**：解释步骤、流程、机制、漏斗；强调先后关系。
+**范例页**：`references/exemplars/<style_id>/process-flow.{png,svg,md}`（坐标蓝图以所选风格 DNA 网格覆盖）
 
 | 项目 | 规范 |
 |---|---|
@@ -511,7 +530,7 @@
 | `footnote` | `80 592 1120 32` |
 
 4 步时单步宽 244px，间距 48px；5 步时单步宽 192px，间距 40px。
-每步：序号 20px + 步骤名 24px + 说明 18px，最多 3 行。
+每步：序号 20–24px + 步骤名 24–28px + 说明 ≥ 22px（紧凑标签 ≥ 16px），最多 3 行。
 
 ### 图片安全区
 
@@ -529,6 +548,7 @@
 ## 11. `pull-quote`
 
 **沟通任务**：用客户原话、用户证言、专家观点制造可信度与停顿。
+**范例页**：`references/exemplars/<style_id>/pull-quote.{png,svg,md}`（坐标蓝图以所选风格 DNA 网格覆盖）
 
 | 项目 | 规范 |
 |---|---|
@@ -571,6 +591,7 @@
 ## 12. `data-spotlight`
 
 **沟通任务**：让一个关键数据 + 一张图共同说话；适合报告、复盘、增长分析。
+**范例页**：`references/exemplars/<style_id>/data-spotlight.{png,svg,md}`（坐标蓝图以所选风格 DNA 网格覆盖）
 
 | 项目 | 规范 |
 |---|---|
@@ -616,6 +637,7 @@
 ## 13. `feature-grid`
 
 **沟通任务**：展示 4–6 个能力、功能、优势、目录项。
+**范例页**：`references/exemplars/<style_id>/feature-grid.{png,svg,md}`（**风格 DNA 警告**：4–6 格卡片墙会触发 `CARD_COUNT` (>3) 告警，且被 `keynote-apple` / `editorial-magazine` / `cn-launch-stage` 明确避用；确需展示 4–6 项时，去掉封闭卡片框，改为无边框细线横排清单/序号网格，或拆成两页）
 
 | 项目 | 规范 |
 |---|---|
@@ -663,8 +685,8 @@
 
 ### 图片安全区
 
-图标统一 32×32 线性图标，位于卡片左上或顶部居中；不使用照片。
-卡片底色用 `surface`，边框用 `border`，不要每卡一个颜色。
+仅在风格 DNA 允许图标时放置 32×32 同套线性图标；不使用照片。
+在旗舰无卡片风格中，**禁止用带描边/圆角的卡片包裹每项**，改用 `1px` 细线、序号与留白对齐；仅在经典兼容预设允许容器时使用克制的 `surface` / `border`。
 
 ### Morph 钩子
 
@@ -677,6 +699,7 @@
 ## 14. `before-after`
 
 **沟通任务**：展示改造前后、使用前后、旧流程与新流程的差异。
+**范例页**：`references/exemplars/<style_id>/before-after.{png,svg,md}`（坐标蓝图以所选风格 DNA 网格覆盖）
 
 | 项目 | 规范 |
 |---|---|
@@ -721,6 +744,7 @@
 ## 15. `editorial-spread`
 
 **沟通任务**：杂志式长文、人物故事、深度案例；文字与图片并重。
+**范例页**：`references/exemplars/<style_id>/editorial-spread.{png,svg,md}`（坐标蓝图以所选风格 DNA 网格覆盖；`editorial-magazine` 支持右侧摄影出血至 `x=1280`）
 
 | 项目 | 规范 |
 |---|---|
@@ -769,6 +793,7 @@
 ## 16. `diagram-topology`
 
 **沟通任务**：解释系统结构、组织关系、节点连接、生态。
+**范例页**：`references/exemplars/<style_id>/diagram-topology.{png,svg,md}`（坐标蓝图以所选风格 DNA 网格覆盖）
 
 | 项目 | 规范 |
 |---|---|
@@ -814,6 +839,7 @@
 ## 17. `table-matrix`
 
 **沟通任务**：展示多维比较、优先级、评分、能力矩阵。
+**范例页**：`references/exemplars/<style_id>/table-matrix.{png,svg,md}`（坐标蓝图以所选风格 DNA 网格覆盖；`swiss-data` / `editorial-magazine` 采用经典三线表 + `tabular-nums` 右对齐数字）
 
 | 项目 | 规范 |
 |---|---|
@@ -858,6 +884,7 @@
 ## 18. `callout-focus`
 
 **沟通任务**：从复杂信息中拎出一个重点、风险、机会、决策项。
+**范例页**：`references/exemplars/<style_id>/callout-focus.{png,svg,md}`（坐标蓝图以所选风格 DNA 网格覆盖；无卡片风格改用直角 `rx=0` 浅底带或左侧强调竖线，不套圆角投影卡片）
 
 | 项目 | 规范 |
 |---|---|
@@ -904,12 +931,13 @@ callout 底色用 accent 的 8–12% 浅色，文字仍用高对比深色；
 ## 19. `summary-takeaways`
 
 **沟通任务**：收束 3 个结论，并给出下一步行动。
+**范例页**：`references/exemplars/<style_id>/summary-takeaways.{png,svg,md}`（坐标蓝图以所选风格 DNA 网格覆盖）
 
 | 项目 | 规范 |
 |---|---|
 | `data-pptx-page-role` | `content` |
 | 推荐 `density` | `breathing` |
-| 主视觉 | 左侧 3 条 takeaway，右侧 next action 卡片 |
+| 主视觉 | 左侧 3 条 takeaway，右侧 next action 行动区（无卡片风格用细线与留白分区） |
 
 ### 标准 `motion.units`
 
@@ -948,6 +976,7 @@ callout 底色用 accent 的 8–12% 浅色，文字仍用高对比深色；
 ## 20. `closing-cta`
 
 **沟通任务**：留下一个明确动作，让观众知道下一步做什么。
+**范例页**：`references/exemplars/<style_id>/closing-cta.{png,svg,md}`（坐标蓝图以所选风格 DNA 网格覆盖）
 
 | 项目 | 规范 |
 |---|---|
