@@ -34,8 +34,8 @@ jobs:
 
       - name: Install Python 3.11 dependencies
         run: |
-          uv venv --python 3.11 .venv
-          uv pip install --python .venv/bin/python --only-binary=:all: \
+          uv venv --clear --python 3.11 .venv
+          uv pip install --python .venv/bin/python \
             -r vendor/ppt-master/requirements.txt pytest jsonschema
 
       - name: Verify engine integrity and environment
