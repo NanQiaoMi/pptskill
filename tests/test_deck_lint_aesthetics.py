@@ -651,7 +651,7 @@ def test_style_forbidden_and_lint_overrides_adjust_thresholds(tmp_path: Path) ->
                 "PROGRESS_BAR_DECOR",
             },
         ),
-        ("web-article", {"MIN_FONT_SIZE", "TEXT_BLOCK_COUNT"}),
+        ("web-article", {"MIN_FONT_SIZE"}),
         ("pdf-report", {"MIN_FONT_SIZE", "KICKER_REPETITION", "PROGRESS_BAR_DECOR"}),
     ],
 )
@@ -665,3 +665,176 @@ def test_shipped_samples_lint_without_errors_and_surface_aesthetic_warnings(
     assert report.summary["warnings"] >= 2
     found_codes = {finding.code for finding in report.findings}
     assert expected_codes.issubset(found_codes), (expected_codes - found_codes, found_codes)
+
+
+# ---------------------------------------------------------------------------
+# 13. M9-T9 refinements: caption floor, content-only block count, hairline
+#     rows, chart id detection, and CONTENT_VERTICAL_BALANCE
+# ---------------------------------------------------------------------------
+
+
+def test_min_font_size_uses_caption_floor_for_header_decoration_and_caption_ids(
+    tmp_path: Path,
+) -> None:
+    svg = (
+        SVG_OPEN.format(role="content", font_family="Segoe UI, Microsoft YaHei")
+        + """
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FAFAF7"/>
+  <g id="masthead" data-pptx-role="header" data-pptx-bounds="84 44 1112 32">
+    <text x="84" y="68" font-size="16" fill="#575753">一、同步会议的隐性税与组织成本</text>
+  </g>
+  <g id="headline" data-pptx-bounds="84 120 960 80">
+    <text x="84" y="180" font-size="44" font-weight="700" fill="#111111">长图注与报眉不再误报正文下限</text>
+  </g>
+  <g id="body" data-pptx-bounds="84 240 600 220">
+    <text x="84" y="300" font-size="24" fill="#111111">正常正文保持二十四像素以上阅读舒适度，并稳妥延展至画布下半部。</text>
+    <text x="84" y="480" font-size="24" fill="#111111">底部锚点行让页面上下视觉均衡。</text>
+  </g>
+  <g id="photo-caption" data-pptx-bounds="84 540 500 32">
+    <text x="84" y="564" font-size="16" fill="#575753">图 01 · 书面思考与安静案头纪实摄影说明</text>
+  </g>
+  <g id="data-source" data-pptx-bounds="620 540 520 32">
+    <text x="620" y="564" font-size="16" fill="#575753">资料来源：2026 异步协作调研样本一千二百份</text>
+  </g>
+  <g id="credit-decor" data-pptx-role="decoration" data-pptx-bounds="84 590 500 30">
+    <text x="84" y="612" font-size="16" fill="#575753">摄影署名：独立编辑部工作室现场记录</text>
+  </g>
+</svg>
+"""
+    )
+    deck = _build_deck(
+        tmp_path / "ok",
+        {"01_cap.svg": svg},
+        [_slide_capsule("01_cap", "content", "split-media", ["headline", "body", "photo-caption", "data-source"])],
+    )
+    report = deck_lint.lint_deck(deck)
+    assert _by_code(report, "MIN_FONT_SIZE") == [], [f.to_dict() for f in report.findings]
+
+    # Below 16px inside header/caption MUST still trigger below_caption_min
+    svg_too_small = svg.replace('font-size="16"', 'font-size="14"', 1)
+    deck_small = _build_deck(
+        tmp_path / "small",
+        {"01_cap.svg": svg_too_small},
+        [_slide_capsule("01_cap", "content", "split-media", ["headline", "body", "photo-caption", "data-source"])],
+    )
+    matches = _by_code(deck_lint.lint_deck(deck_small), "MIN_FONT_SIZE")
+    assert any(f.details.get("kind") == "below_caption_min" for f in matches)
+
+
+def test_text_block_count_excludes_chrome_and_accepts_editorial_three_row_hairline_list(
+    tmp_path: Path,
+) -> None:
+    svg = (
+        SVG_OPEN.format(role="content", font_family="Segoe UI, Microsoft YaHei")
+        + """
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FAFAF7"/>
+  <g id="masthead" data-pptx-role="header" data-pptx-bounds="84 44 1112 32">
+    <text x="84" y="68" font-size="16" fill="#575753">专题 · 异步写作</text>
+    <text x="1196" y="68" font-size="16" text-anchor="end" fill="#575753">2026 春季刊</text>
+  </g>
+  <g id="headline" data-pptx-bounds="84 100 1112 72">
+    <text x="84" y="152" font-size="44" font-weight="700" fill="#111111">三条编辑部写作准则</text>
+  </g>
+  <g id="row-1" data-pptx-bounds="84 216 1112 96">
+    <text x="84" y="264" font-size="36" font-weight="700" fill="#E4572E">01</text>
+    <text x="180" y="264" font-size="26" font-weight="700" fill="#111111">会前先写一页备忘录</text>
+    <text x="720" y="264" font-size="24" fill="#575753">把背景与取舍写清楚，避免口头重复。</text>
+  </g>
+  <g id="row-2" data-pptx-bounds="84 348 1112 96">
+    <text x="84" y="396" font-size="36" font-weight="700" fill="#E4572E">02</text>
+    <text x="180" y="396" font-size="26" font-weight="700" fill="#111111">前十二分钟静默批注</text>
+    <text x="720" y="396" font-size="24" fill="#575753">所有人同步读完并留下书面问题。</text>
+  </g>
+  <g id="row-3" data-pptx-bounds="84 480 1112 96">
+    <text x="84" y="528" font-size="36" font-weight="700" fill="#E4572E">03</text>
+    <text x="180" y="528" font-size="26" font-weight="700" fill="#111111">结论沉淀为可追溯文档</text>
+    <text x="720" y="528" font-size="24" fill="#575753">决策与依据同页留档，减少反复对齐。</text>
+  </g>
+  <g id="source" data-pptx-bounds="84 600 600 28">
+    <text x="84" y="622" font-size="16" fill="#575753">资料来源：内部异步协作实践手册</text>
+  </g>
+  <g id="folio" data-pptx-role="decoration" data-pptx-bounds="84 656 1112 32">
+    <text x="1196" y="680" font-size="14" text-anchor="end" fill="#575753">07 / 08</text>
+  </g>
+</svg>
+"""
+    )
+    deck = _build_deck(
+        tmp_path,
+        {"01_rules.svg": svg},
+        [_slide_capsule("01_rules", "content", "three-pillar", ["headline", "row-1", "row-2", "row-3"])],
+    )
+    report = deck_lint.lint_deck(deck)
+    assert _by_code(report, "TEXT_BLOCK_COUNT") == [], [f.to_dict() for f in report.findings]
+    assert _by_code(report, "MIN_FONT_SIZE") == [], [f.to_dict() for f in report.findings]
+    assert _by_code(report, "CONTENT_VERTICAL_BALANCE") == [], [f.to_dict() for f in report.findings]
+
+
+def test_progress_bar_decor_recognizes_chart_ids_without_data_pptx_role(tmp_path: Path) -> None:
+    for chart_id in ("chart", "revenue-chart"):
+        svg = (
+            SVG_OPEN.format(role="content", font_family="Segoe UI, Microsoft YaHei")
+            + f"""
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FAFAF7"/>
+  <g id="headline" data-pptx-bounds="80 88 800 80"><text x="80" y="148" font-size="44" fill="#111111">实测数据</text></g>
+  <g id="{chart_id}" data-pptx-bounds="80 220 960 320">
+    <rect x="80" y="260" width="520" height="16" fill="#E7E5DC"/>
+    <rect x="80" y="260" width="380" height="16" fill="#E4572E"/>
+    <rect x="80" y="480" width="520" height="16" fill="#E7E5DC"/>
+    <rect x="80" y="480" width="240" height="16" fill="#575753"/>
+  </g>
+</svg>
+"""
+        )
+        deck = _build_deck(
+            tmp_path / chart_id,
+            {"01_data.svg": svg},
+            [_slide_capsule("01_data", "content", "data-spotlight", ["headline", chart_id])],
+        )
+        assert _by_code(deck_lint.lint_deck(deck), "PROGRESS_BAR_DECOR") == []
+
+
+def test_content_vertical_balance_flags_top_heavy_non_statement_and_exempts_statement(
+    tmp_path: Path,
+) -> None:
+    top_heavy_svg = (
+        SVG_OPEN.format(role="content", font_family="Segoe UI, Microsoft YaHei")
+        + """
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FAFAF7"/>
+  <g id="headline" data-pptx-bounds="80 80 960 80">
+    <text x="80" y="140" font-size="44" font-weight="700" fill="#111111">三大核心支柱</text>
+  </g>
+  <g id="p1" data-pptx-bounds="80 200 320 140">
+    <text x="80" y="248" font-size="26" font-weight="700" fill="#111111">支柱一</text>
+    <text x="80" y="296" font-size="24" fill="#575753">全部内容挤在上半屏。</text>
+  </g>
+  <g id="p2" data-pptx-bounds="460 200 320 140">
+    <text x="460" y="248" font-size="26" font-weight="700" fill="#111111">支柱二</text>
+    <text x="460" y="296" font-size="24" fill="#575753">下半屏大片留白空洞。</text>
+  </g>
+  <g id="p3" data-pptx-bounds="840 200 320 140">
+    <text x="840" y="248" font-size="26" font-weight="700" fill="#111111">支柱三</text>
+    <text x="840" y="296" font-size="24" fill="#575753">缺少垂直居中与锚点。</text>
+  </g>
+</svg>
+"""
+    )
+    deck_bad = _build_deck(
+        tmp_path / "top-heavy",
+        {"01_pillars.svg": top_heavy_svg},
+        [_slide_capsule("01_pillars", "content", "three-pillar", ["headline", "p1", "p2", "p3"])],
+    )
+    matches = _by_code(deck_lint.lint_deck(deck_bad), "CONTENT_VERTICAL_BALANCE")
+    assert len(matches) == 1
+    assert matches[0].severity == "warning"
+    assert matches[0].owning_layer == "svg"
+    assert matches[0].details["top_band_ratio"] <= 0.55
+    assert matches[0].details["bottom_empty_ratio"] >= 0.35
+
+    # Statement archetype is exempt
+    deck_stmt = _build_deck(
+        tmp_path / "statement-exempt",
+        {"01_stmt.svg": top_heavy_svg},
+        [_slide_capsule("01_stmt", "content", "statement", ["headline", "p1", "p2", "p3"])],
+    )
+    assert _by_code(deck_lint.lint_deck(deck_stmt), "CONTENT_VERTICAL_BALANCE") == []

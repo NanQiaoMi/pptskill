@@ -1,7 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
-  <g id="bg" data-pptx-role="background" data-pptx-bounds="0 0 1280 720">
-    <rect x="0" y="0" width="1280" height="720" fill="#F5F5F7"/>
-  </g>
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F5F7"/>
   <g id="dividers" data-pptx-role="decoration" data-pptx-bounds="100 208 1080 392">
     <line x1="100" y1="212" x2="592" y2="212" stroke="#D2D2D7" stroke-width="1"/>
     <line x1="688" y1="212" x2="1180" y2="212" stroke="#D2D2D7" stroke-width="1"/>

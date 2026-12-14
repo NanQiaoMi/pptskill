@@ -99,6 +99,8 @@ DEFAULT_LINT_CONFIG: dict[str, Any] = {
     "progress_bar_max_height_px": 24.0,
     "progress_bar_min_width_px": 60.0,
     "progress_bar_decor_severity": "warning",
+    "vertical_balance_max_top_ratio": 0.55,
+    "vertical_balance_min_bottom_empty_ratio": 0.35,
 }
 
 _GENERIC_FONT_FAMILIES = frozenset(
@@ -126,6 +128,23 @@ _CHART_ROLES = frozenset({"chart", "data-viz", "graph"})
 _FOOTER_ID_TOKENS = ("footer", "page")
 _FOLIO_ID_TOKENS = ("folio", "margin-rule", "backdrop", "chrome")
 _KICKER_ID_TOKENS = ("kicker", "eyebrow")
+_CAPTION_ROLES = frozenset({"header", "footer", "decoration"})
+_CAPTION_ID_TOKENS = ("kicker", "eyebrow", "caption", "source", "footnote", "credit")
+_NON_CONTENT_ID_TOKENS = (
+    "header",
+    "footer",
+    "decoration",
+    "caption",
+    "source",
+    "footnote",
+    "credit",
+    "masthead",
+    "folio",
+    "page-number",
+)
+_VERTICAL_BALANCE_EXEMPT_ARCHETYPES = frozenset(
+    {"statement", "section-break", "cover-hero", "closing-cta"}
+)
 
 _CJK_RE = re.compile(
     r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af]"
@@ -1993,6 +2012,28 @@ def _classify_rects(
     return cards, pills, pill_text_indices
 
 
+def _is_caption_or_chrome_box(box: _TextBox) -> bool:
+    """Return True if text belongs to header/footer/decoration role or caption/source/footnote/credit id."""
+    if _is_in_role(box.element, box.ancestors, _CAPTION_ROLES):
+        return True
+    for node in (*box.ancestors, box.element):
+        node_id = (node.get("id") or "").casefold()
+        if any(tok in node_id for tok in _CAPTION_ID_TOKENS):
+            return True
+    return False
+
+
+def _is_non_content_text_box(box: _TextBox) -> bool:
+    """Return True if text is chrome/decoration/caption/source rather than a content reading block."""
+    if _is_in_role(box.element, box.ancestors, CHROME_ROLES):
+        return True
+    for node in (*box.ancestors, box.element):
+        node_id = (node.get("id") or "").casefold()
+        if any(tok in node_id for tok in _NON_CONTENT_ID_TOKENS):
+            return True
+    return False
+
+
 def _check_min_font_size(
     root: ET.Element,
     slide_id: str,
@@ -2036,12 +2077,9 @@ def _check_min_font_size(
         if size + 1e-6 < min_caption:
             below_caption.append((size, text[:40]))
         elif tag == "text" and size + 1e-6 < min_body:
-            # Skip short labels/captions and explicit kicker groups from body-size warning.
-            in_kicker = any(
-                any(tok in (node.get("id") or "").casefold() for tok in _KICKER_ID_TOKENS)
-                for node in (*box.ancestors, box.element)
-            )
-            if not in_kicker and cjk_equivalent_units(text) >= body_min_units:
+            # Text in header/footer/decoration groups or caption/source/footnote/credit/kicker
+            # ids uses the 16px caption floor rather than the 20px body floor.
+            if not _is_caption_or_chrome_box(box) and cjk_equivalent_units(text) >= body_min_units:
                 below_body.append((size, text[:40]))
 
     if below_caption:
@@ -2118,20 +2156,30 @@ def _cluster_text_blocks(
     text_layouts: list[_TextLayout],
     pill_text_indices: set[int],
     config: dict[str, Any],
+    cards: list[_RectInfo] | None = None,
 ) -> list[list[_TextLayout]]:
-    """Cluster `<text>` elements into distinct visual text blocks by group & proximity."""
+    """Cluster content `<text>` elements into distinct visual text blocks by group & proximity.
 
-    # Skip tiny pill-index badges (<=4 chars inside a pill rect) that share a parent group
+    Excludes chrome/header/footer/decoration/caption/source elements so only real content
+    reading blocks count toward TEXT_BLOCK_COUNT. Within a shared `<g>`, multi-column texts
+    sitting on the same horizontal row band (not inside separate card rects) merge into a
+    single row block (e.g. editorial three-row hairline lists).
+    """
+
+    # Skip tiny pill-index badges (<=8 chars inside a pill rect) that share a parent group
     # with real card copy, since pill clutter is tracked by PILL_TAG_COUNT.
     groups_with_non_pill: set[int] = {
         id(layout.parent_group)
         for idx, layout in enumerate(text_layouts)
-        if idx not in pill_text_indices and layout.parent_group is not None
+        if idx not in pill_text_indices
+        and layout.parent_group is not None
+        and not _is_non_content_text_box(layout.box)
     }
     items = [
         layout
         for idx, layout in enumerate(text_layouts)
-        if not (
+        if not _is_non_content_text_box(layout.box)
+        and not (
             idx in pill_text_indices
             and len(layout.text.strip()) <= 8
             and layout.parent_group is not None
@@ -2141,6 +2189,16 @@ def _cluster_text_blocks(
     n = len(items)
     if n == 0:
         return []
+
+    card_list = cards or []
+    item_card: list[int | None] = []
+    for layout in items:
+        enclosing = [
+            (card.area, card.index)
+            for card in card_list
+            if _rect_contains_text(card, layout)
+        ]
+        item_card.append(min(enclosing)[1] if enclosing else None)
 
     y_gap_cap = float(config["text_cluster_y_gap_px"])
     x_gap_cap = float(config["text_cluster_x_gap_px"])
@@ -2171,9 +2229,19 @@ def _cluster_text_blocks(
             same_column = horiz_gap <= x_gap_cap
             close_vertically = vert_gap <= max(y_gap_cap, 2.0 * max_fs)
             # Horizontal pair on the same row
-            same_row = vert_gap <= max(12.0, 0.8 * max_fs)
+            same_row = vert_gap <= max(16.0, 0.8 * max_fs)
             close_horizontally = horiz_gap <= max(x_gap_cap, 2.5 * max_fs)
-            if (same_column and close_vertically) or (same_row and close_horizontally):
+            # Editorial hairline row: same explicit <g>, same horizontal row band, not separate cards
+            same_row_group = (
+                a.parent_group is not None
+                and same_row
+                and item_card[i] == item_card[j]
+            )
+            if (
+                (same_column and close_vertically)
+                or (same_row and close_horizontally)
+                or same_row_group
+            ):
                 union(i, j)
 
     clusters: dict[int, list[_TextLayout]] = {}
@@ -2193,15 +2261,7 @@ def _check_text_block_count(
     error_cap = int(config["max_text_blocks_error"])
     if total <= warn_cap:
         return
-    content_blocks = sum(
-        1 for cluster in clusters if any(not item.in_decoration for item in cluster)
-    )
-    severity = "error" if content_blocks > error_cap else "warning"
-    cap_note = (
-        " (capped at warning: excess blocks inside decoration group)"
-        if total > error_cap and severity == "warning"
-        else ""
-    )
+    severity = "error" if total > error_cap else "warning"
     findings.append(
         LintFinding(
             code="TEXT_BLOCK_COUNT",
@@ -2209,13 +2269,13 @@ def _check_text_block_count(
             owning_layer="svg",
             slide_id=slide_id,
             message=(
-                f"Slide {slide_id} has {total} distinct text blocks "
-                f"(warn > {warn_cap}, error > {error_cap}){cap_note}. "
+                f"Slide {slide_id} has {total} distinct content text blocks "
+                f"(warn > {warn_cap}, error > {error_cap}). "
                 "Consolidate fragments into <= 6 clear blocks or split across slides."
             ),
             details={
                 "block_count": total,
-                "content_block_count": content_blocks,
+                "content_block_count": total,
                 "warn_limit": warn_cap,
                 "error_limit": error_cap,
             },
@@ -2434,6 +2494,111 @@ def _check_whitespace_ratio(
                     "coverage": round(coverage, 3),
                     "whitespace_ratio": round(max(0.0, 1.0 - coverage), 3),
                     "max_coverage": max_cov,
+                },
+            )
+        )
+
+
+def _check_content_vertical_balance(
+    root: ET.Element,
+    slide: dict[str, Any],
+    text_layouts: list[_TextLayout],
+    rects: list[_RectInfo],
+    canvas_size: tuple[float, float],
+    config: dict[str, Any],
+    style: dict[str, Any] | None,
+    findings: list[LintFinding],
+) -> None:
+    """Warn when non-statement slide content sits entirely in the top 55% with >= 35% empty bottom."""
+
+    archetype = str(slide.get("archetype") or "").strip().casefold()
+    if archetype in _VERTICAL_BALANCE_EXEMPT_ARCHETYPES:
+        return
+
+    _canvas_w, canvas_h = canvas_size
+    margin_y = float(config["safe_margin_y"])
+    if isinstance(style, dict) and isinstance(style.get("grid"), dict):
+        grid_my = _number(style["grid"].get("margin_y"))
+        if grid_my is not None and 0.0 <= grid_my < canvas_h * 0.35:
+            margin_y = grid_my
+    safe_y1 = margin_y
+    safe_y2 = max(margin_y + 1.0, canvas_h - margin_y)
+    safe_h = safe_y2 - safe_y1
+    if safe_h <= 0:
+        return
+
+    y_spans: list[tuple[float, float]] = []
+    for layout in text_layouts:
+        if _is_non_content_text_box(layout.box):
+            continue
+        y_spans.append((layout.top, layout.bottom))
+
+    for rect in rects:
+        if rect.in_decoration or rect.in_footer:
+            continue
+        if _is_in_role(rect.element, rect.ancestors, CHROME_ROLES):
+            continue
+        y_spans.append((rect.top, rect.bottom))
+
+    for box in _walk(root):
+        if box.hidden or _is_in_background(box.element, box.ancestors):
+            continue
+        tag = _local_name(box.element.tag)
+        if tag == "image":
+            y = _number(box.element.get("y"), 0.0) or 0.0
+            h = _number(box.element.get("height"), 0.0) or 0.0
+            w = _number(box.element.get("width"), 0.0) or 0.0
+            if w > 0 and h > 0:
+                _tx, ty, _sx, sy = _element_transform(box)
+                y1, y2 = ty + sy * y, ty + sy * (y + h)
+                y_spans.append((min(y1, y2), max(y1, y2)))
+        elif tag in {"circle", "ellipse"} and not box.chrome:
+            cy = _number(box.element.get("cy"), 0.0) or 0.0
+            ry = _number(box.element.get("r" if tag == "circle" else "ry"), 0.0) or 0.0
+            if ry > 0:
+                _tx, ty, _sx, sy = _element_transform(box)
+                py, ary = ty + sy * cy, abs(sy) * ry
+                y_spans.append((py - ary, py + ary))
+        elif tag == "line" and not box.chrome:
+            y1_raw = _number(box.element.get("y1"))
+            y2_raw = _number(box.element.get("y2"))
+            if y1_raw is not None and y2_raw is not None:
+                _tx, ty, _sx, sy = _element_transform(box)
+                p1, p2 = ty + sy * y1_raw, ty + sy * y2_raw
+                y_spans.append((min(p1, p2), max(p1, p2)))
+
+    if not y_spans:
+        return
+
+    max_y = max(bottom for _, bottom in y_spans)
+    rel_bottom = (max_y - safe_y1) / safe_h
+    bottom_empty = (safe_y2 - max_y) / safe_h
+    max_top_ratio = float(config["vertical_balance_max_top_ratio"])
+    min_bottom_empty = float(config["vertical_balance_min_bottom_empty_ratio"])
+
+    if rel_bottom <= max_top_ratio + 1e-9 and bottom_empty >= min_bottom_empty - 1e-9:
+        slide_id = str(slide.get("id"))
+        findings.append(
+            LintFinding(
+                code="CONTENT_VERTICAL_BALANCE",
+                severity="warning",
+                owning_layer="svg",
+                slide_id=slide_id,
+                message=(
+                    f"Slide {slide_id} ({archetype or 'content'}) packs all content into the top "
+                    f"{max(0.0, rel_bottom):.0%} of the safe area, leaving the bottom "
+                    f"{bottom_empty:.0%} empty. Vertically center/anchor the content block, raise "
+                    "short body copy to >= 24px, or add a DNA-consistent visual/numeral."
+                ),
+                details={
+                    "archetype": archetype,
+                    "content_bottom_y": round(max_y, 1),
+                    "safe_y1": round(safe_y1, 1),
+                    "safe_y2": round(safe_y2, 1),
+                    "top_band_ratio": round(rel_bottom, 3),
+                    "bottom_empty_ratio": round(bottom_empty, 3),
+                    "max_top_ratio": max_top_ratio,
+                    "min_bottom_empty": min_bottom_empty,
                 },
             )
         )
@@ -2861,7 +3026,7 @@ def lint_deck(deck_dir: Path | str) -> LintReport:
         # Anti-template aesthetic rules
         text_layouts, rects, canvas_size = _collect_slide_geometry(root)
         cards, pills, pill_text_indices = _classify_rects(rects, text_layouts, config)
-        clusters = _cluster_text_blocks(text_layouts, pill_text_indices, config)
+        clusters = _cluster_text_blocks(text_layouts, pill_text_indices, config, cards=cards)
 
         _check_min_font_size(root, slide_id, config, findings)
         _check_text_block_count(slide_id, clusters, config, findings)
@@ -2869,6 +3034,9 @@ def lint_deck(deck_dir: Path | str) -> LintReport:
         _check_pill_tags(slide_id, pills, text_layouts, config, findings)
         _check_whitespace_ratio(
             root, slide_id, text_layouts, rects, canvas_size, config, findings
+        )
+        _check_content_vertical_balance(
+            root, slide, text_layouts, rects, canvas_size, config, style, findings
         )
         _check_progress_bar_decor(slide_id, rects, text_layouts, config, findings)
         _check_font_role_mismatch(root, slide_id, allowed_role_fonts, findings)

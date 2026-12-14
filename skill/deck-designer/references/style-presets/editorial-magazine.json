@@ -48,8 +48,8 @@
         "tracking": -0.01
       },
       "body": {
-        "family": "Source Han Sans SC, Inter",
-        "fallback": "Microsoft YaHei, Segoe UI, PingFang SC, sans-serif",
+        "family": "Inter, Source Han Sans SC",
+        "fallback": "Segoe UI, Microsoft YaHei, PingFang SC, sans-serif",
         "weight": 400,
         "size_px": 22,
         "line_height": 1.65,
@@ -75,6 +75,7 @@
   },
   "shape_language": "直角印刷细线、报眉通栏与不对称分栏；零圆角零阴影，靠纸面留白与衬线字排建立刊物质感",
   "image_direction": "Warm medium-format 35mm film editorial photography in the spirit of Kinfolk and Monocle magazine, natural late-afternoon window light casting soft organic shadows across tactile paper, linen, wood, ceramic, and human workspace details, muted earthy film palette harmonizing with warm cream paper (#F5F0E6) and terracotta accents (#A63D2F), gentle Kodak Portra grain, unhurried documentary composition with calm negative space on the designated text edge, authentic human warmth, no stock-photo gloss, no neon colors, no text or watermarks.",
+  "image_edge_fade": false,
   "signature_moves": [
     "报眉通栏 + 8+4 不对称封面：左侧衬线大字，右侧 1px 纵线隔出卷期编号与摘要",
     "5+7 右侧出血图文跨页：左侧短导语与正文，右侧纪实摄影出血至画布边缘",

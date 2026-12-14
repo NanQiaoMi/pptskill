@@ -176,13 +176,13 @@ def _load_json(path: Path) -> Any:
 
 
 def _resolve_output_path(deck: Path, value: Path | str) -> Path:
-    path = Path(value).expanduser()
+    raw = str(value).strip()
+    if not raw:
+        return (deck / DEFAULT_MD_SECTION).resolve()
+    path = Path(raw).expanduser()
     if path.is_absolute():
         return path.resolve()
-    cwd_candidate = (Path.cwd() / path).resolve()
-    if cwd_candidate == deck or deck in cwd_candidate.parents:
-        return cwd_candidate
-    return (deck / path).resolve()
+    return (Path.cwd() / path).resolve()
 
 
 def _is_placeholder(text: str) -> bool:
@@ -379,19 +379,52 @@ def _import_pillow():
     return Image, ImageDraw, ImageFont
 
 
-def _load_font(ImageFont: Any, size: int = 16) -> Any:
-    candidates = [
+def _cjk_font_candidates(fonts_dir: Path | None = None) -> list[Path]:
+    """Return candidate font paths ordered CJK-first (local .fonts/ -> system CJK -> Latin)."""
+    candidates: list[Path] = []
+    local_dir = fonts_dir if fonts_dir is not None else (REPO_ROOT / ".fonts")
+    if local_dir.is_dir():
+        for preferred in (
+            "NotoSansSC-Medium.ttf",
+            "NotoSansSC-Regular.ttf",
+            "NotoSansSC-Bold.ttf",
+        ):
+            p = local_dir / preferred
+            if p.is_file():
+                candidates.append(p)
+        for p in sorted(local_dir.glob("NotoSansSC-*.ttf")):
+            if p not in candidates and p.is_file():
+                candidates.append(p)
+    system_paths = (
+        "/System/Library/Fonts/PingFang.ttc",
+        "/System/Library/Fonts/Hiragino Sans GB.ttc",
+        "/System/Library/Fonts/STHeiti Light.ttc",
+        "/System/Library/Fonts/STHeiti Medium.ttc",
+        "/System/Library/Fonts/Supplemental/Songti.ttc",
+        "/Library/Fonts/Arial Unicode.ttf",
+        "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+        "/usr/share/fonts/opentype/noto/NotoSansCJKsc-Regular.otf",
+        "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+        "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc",
+        "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
         "/System/Library/Fonts/Supplemental/Arial.ttf",
         "/System/Library/Fonts/Helvetica.ttc",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
         "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-    ]
-    for candidate in candidates:
-        if Path(candidate).is_file():
-            try:
-                return ImageFont.truetype(candidate, size=size)
-            except OSError:
-                continue
+    )
+    for raw in system_paths:
+        p = Path(raw)
+        if p.is_file() and p not in candidates:
+            candidates.append(p)
+    return candidates
+
+
+def _load_font(ImageFont: Any, size: int = 16, *, fonts_dir: Path | None = None) -> Any:
+    for candidate in _cjk_font_candidates(fonts_dir=fonts_dir):
+        try:
+            return ImageFont.truetype(str(candidate), size=size)
+        except OSError:
+            continue
     return ImageFont.load_default()
 
 
@@ -1650,11 +1683,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_check.add_argument(
         "--md",
         nargs="?",
-        const=str(DEFAULT_MD_SECTION),
+        const="",
         default=None,
         help=(
-            "Write a qa-report.md-ready Markdown section (default path: "
-            "validation/visual_review.md; pass '-' to print Markdown to stdout)"
+            "Write a qa-report.md-ready Markdown section (bare --md writes to "
+            "<deck>/validation/visual_review.md; explicit relative paths resolve "
+            "relative to CWD; pass '-' to print Markdown to stdout)"
         ),
     )
     p_check.add_argument("--json", action="store_true", help="Print JSON evaluation to stdout")

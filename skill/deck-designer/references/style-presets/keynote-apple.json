@@ -75,6 +75,7 @@
   },
   "shape_language": "无卡片、无边框、无阴影；靠 12 栏宽边距与极简 1px 发丝线建立画廊级呼吸秩序",
   "image_direction": "Minimalist industrial-design studio photography of precision hardware or architectural objects resting on a seamless matte cool-alabaster cyclorama (#F5F5F7), sculpted with soft overhead diffused skylight and a gentle directional rim highlight, shallow depth of field, razor-sharp material micro-texture in brushed aluminum, frosted glass, and anodized matte finish, ultra-clean uncluttered negative space occupying at least 45% of the frame for typography, quiet gallery mood, no props clutter, no harsh neon, no text or watermarks.",
+  "image_edge_fade": false,
   "signature_moves": [
     "居中巨字声明：88–120px 标题位于黄金区，四周 55%+ 留白，零装饰框线",
     "左 5 栏纯文 + 右 7 栏无框实物渲染自然融入 #F5F5F7 画廊底",

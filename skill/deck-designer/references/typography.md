@@ -13,19 +13,20 @@
 | **`display`** | **72 – 140** | `700` / `900`（杂志衬线可用 `600`/`700`） | **1.10 – 1.25** | 80px → `dy="92"`；96px → `dy="110"` | 封面主标题、章节大字报、超大数字冲击（Big KPI） |
 | **`heading`** | **40 – 56** | `700`（杂志可用 `600`） | **1.20 – 1.32** | 44px → `dy="56"`；52px → `dy="66"` | 内容页主标题、观点句、左右分栏标题 |
 | **`body`** | **≥ 22**（推荐 `22 – 28`） | `400` / `500` | **1.50 – 1.70** | 24px → `dy="38"`；22px → `dy="35"` | 正文阐述、要点说明、副标题（副标题可用 `26–30px`） |
-| **`numeric`** | **48 – 136**（数据表内 `20 – 28`） | `700` / `900`（表格 `500`） | **1.00 – 1.15** | 单行不折行 | KPI 主数值、数据标注、增长率、坐标轴刻度（**必须使用等宽数字**） |
+| **`numeric`** | **48 – 136**（数据表内 `20 – 28`） | `700` / `900`（表格 `500`） | **1.00 – 1.15** | 单行不折行 | KPI 主数值、数据标注、增长率、坐标轴刻度（优先 `'Inter'` + `text-anchor="end"` 纵向对齐） |
 | **`caption`** | **≥ 16**（硬下限 `16`，严禁 `< 16`） | `400` / `500` / `600` | **1.40 – 1.50** | 16px → `dy="24"`；18px → `dy="26"` | 数据来源、图注、页眉页脚、眉题（kicker）、坐标轴标签 |
 
-### 数字等宽（Tabular Numerals）
+### 数字纵向对齐（Numeric Alignment）
 
-数据页、对比表、增长指标和 KPI 卡片中的数字必须纵向对齐，禁止使用比例数字导致小数点或百分号左右晃动：
+数据页、对比表、增长指标和 KPI 数值必须纵向对齐，禁止小数点或百分号左右晃动：
 
-- **字体选择**：优先用 `'Inter'` 渲染数字（`Inter` 内置 `tnum` OpenType 特性，且在 `fonts.py` 子集化时会显式保留 `tnum` / `pnum` / `kern` / `liga` 特性）。
-- **SVG 写法**：在数字 `<text>` 或 `<tspan>` 上显式声明：
+- **引擎契约限制（重要）**：**严禁在 SVG `<text>` / `<tspan>` 上写入 `font-variant-numeric`（如 `font-variant-numeric="tabular-nums"`）**。只读引擎 `vendor/ppt-master` v6.11.0 的 SVG 契约未注册该属性，写入会触发 `quality-check` 阻塞性 `[ERROR]`（原生 PPTX 导出也会忽略它）。
+- **推荐实现**：
+  - 使用 `'Inter'` 渲染数字（`Inter` 数字字宽规整，且 `fonts.py` 子集化时会保留其 OpenType 排版特性）；
+  - 多行数值列与柱图末端数值统一使用 `text-anchor="end"`（右对齐），保证小数点、百分号与单位纵向齐平：
   ```xml
-  <text x="80" y="340" font-family="'Inter', 'Noto Sans SC'" font-size="96" font-weight="700" font-variant-numeric="tabular-nums" fill="#111111">+42.8%</text>
+  <text x="420" y="340" text-anchor="end" font-family="'Inter', 'Noto Sans SC'" font-size="96" font-weight="700" fill="#111111">+42.8%</text>
   ```
-- **导出 PPTX 兼容**：对于多行对齐的表格数值列，除 `font-variant-numeric="tabular-nums"` 外，请统一使用 `text-anchor="end"`（右对齐），即使在不支持 OpenType `tnum` 的旧版软件中也能保持小数点与单位齐平。
 
 ---
 
@@ -64,7 +65,7 @@ SVG `<text>` 支持以 `px` 或 `em` 为单位的 `letter-spacing`（推荐直�
    - 百分号、货币符与数字紧贴（`+42%`、`$12.8M`、`¥2,999`），英文单位与数字之间按惯例加空格（`128 GB`、`3.2 ms`）。
 2. **拉丁与数字使用西文字体**：
    - 所有 SVG `font-family` 字体栈**必须把西文字体放在前面、中文字体放在后面**（例如 `font-family="'Inter', 'Noto Sans SC'"`）。
-   - 浏览器与 PowerPoint 会自动按字形覆盖拆分：拉丁字母与阿拉伯数字优先由 `'Inter'` 或 `'Source Serif 4'` 渲染，汉字由 `'Noto Sans SC'` / `'Noto Serif SC'` 渲染；无需为每个数字单独套 `<tspan>`（除非数字要切换字重、颜色或 `tabular-nums`）。
+   - 浏览器与 PowerPoint 会自动按字形覆盖拆分：拉丁字母与阿拉伯数字优先由 `'Inter'` 或 `'Source Serif 4'` 渲染，汉字由 `'Noto Sans SC'` / `'Noto Serif SC'` 渲染；无需为每个数字单独套 `<tspan>`（除非数字要切换字重或颜色）。
 3. **标点全半角统一**：
    - 中文语境一律使用全角标点（`，`、`。`、`、`、`：`、`；`、`？`、`！`、`——`、`……`），引号优先用中文直角引号 `「」` 或弯引号 `“”`，全 deck 保持一致。
    - 纯英文标题/眉题使用半角标点（`,`、`.`、`:`、`/`、`—`）。
@@ -126,10 +127,10 @@ SVG 1.1 没有自动换行引擎，所有多行文本都依赖作者通过 `<tsp
 
 | 旗舰风格 ID | 定位与气质 | Display / Heading 字体 | Body / Caption 字体 | Numeric 字体 | 推荐字重组合 |
 |---|---|---|---|---|---|
-| **`keynote-apple`** | 苹果发布会式：极简舞台、极大留白、一句定调 | `'Inter', 'Noto Sans SC'` | `'Inter', 'Noto Sans SC'` | `'Inter', 'Noto Sans SC'` (`tabular-nums`) | Display `700`/`900` · Heading `700` · Body `400` · Caption `500` |
-| **`editorial-magazine`** | 杂志编辑风：人文叙事、衬线张力、细线分栏 | `'Source Serif 4', 'Noto Serif SC'` | `'Inter', 'Noto Sans SC'`（长引语可用 `'Source Serif 4', 'Noto Serif SC'`） | `'Source Serif 4', 'Inter'`（表格用 `'Inter'` + `tabular-nums`） | Display/Heading `700`（英文可用 `600`）· 引语 `400 italic` · Body `400` |
-| **`swiss-data`** | 瑞士极简 / 数据新闻：客观理性、图表即主角 | `'Inter', 'Noto Sans SC'` | `'Inter', 'Noto Sans SC'` | `'Inter', 'Noto Sans SC'`（**全页强制 `tabular-nums`**） | Display `700` · Heading `700` · Body `400` · 数据标签 `500`/`700` |
-| **`cn-launch-stage`** | 国内大厂发布会：深色舞台、超大数字冲击、强中心构图 | `'Inter', 'Noto Sans SC'`（大字报与冲击标题用 **`900` Black / `700` Bold**） | `'Inter', 'Noto Sans SC'` | `'Inter', 'Noto Sans SC'`（`900` / `700` + `tabular-nums`） | Display `900` · Heading `700` · Body `400`/`500` |
+| **`keynote-apple`** | 苹果发布会式：极简舞台、极大留白、一句定调 | `'Inter', 'Noto Sans SC'` | `'Inter', 'Noto Sans SC'` | `'Inter', 'Noto Sans SC'`（表格列 `text-anchor="end"`） | Display `700`/`900` · Heading `700` · Body `400` · Caption `500` |
+| **`editorial-magazine`** | 杂志编辑风：人文叙事、衬线张力、细线分栏 | `'Source Serif 4', 'Noto Serif SC'` | `'Inter', 'Noto Sans SC'`（长引语可用 `'Source Serif 4', 'Noto Serif SC'`） | `'Source Serif 4', 'Inter'`（表格用 `'Inter'` + `text-anchor="end"`） | Display/Heading `700`（英文可用 `600`）· 引语 `400 italic` · Body `400` |
+| **`swiss-data`** | 瑞士极简 / 数据新闻：客观理性、图表即主角 | `'Inter', 'Noto Sans SC'` | `'Inter', 'Noto Sans SC'` | `'Inter', 'Noto Sans SC'`（数值列 `text-anchor="end"`，**禁止写 `font-variant-numeric`**） | Display `700` · Heading `700` · Body `400` · 数据标签 `500`/`700` |
+| **`cn-launch-stage`** | 国内大厂发布会：深色舞台、超大数字冲击、强中心构图 | `'Inter', 'Noto Sans SC'`（大字报与冲击标题用 **`900` Black / `700` Bold**） | `'Inter', 'Noto Sans SC'` | `'Inter', 'Noto Sans SC'`（`900` / `700`） | Display `900` · Heading `700` · Body `400`/`500` |
 
 > **光学尺寸提示**：若在自定义实验中使用 `Source Serif 4 Display`，仅限 ≥ 36px 的大标题；`< 28px` 的正文与图注一律使用正文版 `'Source Serif 4'` 或无衬线 `'Inter', 'Noto Sans SC'`，避免小号高对比衬线笔画过细发虚。
 

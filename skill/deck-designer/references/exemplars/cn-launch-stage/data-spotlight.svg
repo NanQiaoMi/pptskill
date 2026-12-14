@@ -10,14 +10,12 @@
       <stop offset="100%" stop-color="#22D3EE"/>
     </linearGradient>
   </defs>
-  <g id="bg" data-pptx-role="background" data-pptx-bounds="0 0 1280 720">
-    <rect x="0" y="0" width="1280" height="720" fill="#07090F"/>
-  </g>
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#07090F"/>
   <g id="stage-glow" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">
     <rect x="0" y="0" width="1280" height="720" fill="url(#dataGlow)"/>
   </g>
   <g id="headline" data-pptx-bounds="80 72 1120 88">
-    <text x="80" y="128" font-family="'Source Han Sans SC', 'Inter', sans-serif" font-size="48" font-weight="700" letter-spacing="-0.8" fill="#F8FAFC">复杂路口端到端吞吐，领先上代 4.2 倍</text>
+    <text x="80" y="128" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="48" font-weight="700" letter-spacing="-0.8" fill="#F8FAFC">复杂路口端到端吞吐，领先上代 4.2 倍</text>
   </g>
   <g id="metric" data-pptx-bounds="80 204 440 188">
     <text x="80" y="340" font-family="'Inter Display', 'Inter', sans-serif" font-size="136" font-weight="900" letter-spacing="-4" fill="#22D3EE">4.2×</text>

@@ -756,9 +756,11 @@ def test_authoring_brief_flagship_injects_dna_exemplars_fonts_and_anti_template(
     # (c) Typography rules & exact quoted role stacks
     assert "## 3. Typography rules & role font-family stacks" in text
     assert "'Source Serif 4', 'Source Han Serif SC'" in text
-    assert "'Source Han Sans SC', 'Inter'" in text
+    assert "'Inter', 'Source Han Sans SC'" in text
     assert "body >= 22px" in text
-    assert "tabular-nums" in text
+    assert "Do NOT write `font-variant-numeric`" in text
+    assert 'text-anchor="end"' in text
+    assert 'do NOT write `data-pptx-role="chart"`' in text
 
     # (d) Anti-template checklist & removal of old card/pill forcing prose
     assert "## 4. Anti-template & Style-DNA craft checklist" in text
@@ -919,7 +921,96 @@ def test_g4_prepare_and_g4_verify_gate_wiring(tmp_path):
     write_json(scores_file, scores_payload)
     visual_review.record_review(deck, scores_file)
 
-    after = engine.g4_verify(deck, md_path="validation/visual_review.md")
+    after = engine.g4_verify(deck, md_path=deck / "validation" / "visual_review.md")
     assert after["ok"] is True, after["errors"]
     assert (deck / "validation" / "visual_review.md").is_file()
+
+
+def test_calibrate_flagship_uses_per_role_families(tmp_path):
+    deck = _build_flagship_editorial_deck(tmp_path)
+    cal = engine.calibrate_typography(deck)
+    assert cal["ok"] is True
+    assert cal["role_families"]["body"] == "Inter, Source Han Sans SC"
+    assert cal["role_families"]["subtitle"] == "Inter, Source Han Sans SC"
+    assert cal["role_families"]["caption"] == "Inter, Source Han Sans SC"
+    assert cal["role_families"]["kicker"] == "Inter, Source Han Sans SC"
+    assert cal["role_families"]["title"] == "Source Serif 4, Source Han Serif SC"
+    assert cal["role_families"]["hero"] == "Source Serif 4, Source Han Serif SC"
+    text = Path(cal["path"]).read_text(encoding="utf-8")
+    assert "body | Inter, Source Han Sans SC |" in text
+    assert "title | Source Serif 4, Source Han Serif SC |" in text
+    assert "hero | Source Serif 4, Source Han Serif SC |" in text
+
+
+def test_export_writes_stable_latest_copy_in_exports(authored_deck, tmp_path):
+    deck = tmp_path / "my-stable-deck"
+    shutil.copytree(authored_deck, deck)
+    report = engine.export_deck(deck, notes=True, embed_fonts=False, return_report=True)
+    assert isinstance(report, dict)
+    assert report["ok"] is True
+    exported = Path(report["pptx"])
+    latest = Path(report["latest_pptx"])
+    assert exported.is_file()
+    assert latest == (deck / "exports" / "my-stable-deck.pptx").resolve()
+    assert latest.is_file()
+    assert len(Presentation(str(latest)).slides) == 2
+
+
+def test_g4_verify_and_visual_review_check_resolve_relative_md_same_way(tmp_path, monkeypatch):
+    work_dir = tmp_path / "work"
+    work_dir.mkdir()
+    deck = _build_flagship_editorial_deck(work_dir)
+    prep = engine.g4_prepare(deck)
+    assert prep["ok"] is True, prep["errors"]
+
+    scripts_dir = str(REPO_ROOT / "skill" / "deck-designer" / "scripts")
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    import visual_review
+
+    scores_payload = {
+        "reviewer": "test-agent",
+        "slides": {
+            slide_id: {
+                "scores": {
+                    dim: {
+                        "score": 5 if dim in ("whitespace_breathing", "focal_hierarchy") else 4,
+                        "observation": f"{slide_id} {dim}: clean editorial spacing and hierarchy.",
+                    }
+                    for dim in visual_review.DIMENSION_KEYS
+                },
+                "overall_note": "Clean editorial layout with balanced whitespace.",
+                "rework": [],
+            }
+            for slide_id in ("01_cover", "02_metric")
+        },
+    }
+    scores_file = deck / "validation" / "review_packet" / "scores.json"
+    write_json(scores_file, scores_payload)
+    visual_review.record_review(deck, scores_file)
+
+    monkeypatch.chdir(tmp_path)
+    rel_deck = Path("work") / deck.name
+    rel_g4_md = rel_deck / "validation" / "vr_from_g4.md"
+    rel_cli_md = rel_deck / "validation" / "vr_from_cli.md"
+    rel_ext_g4 = Path("reports") / "ext_g4.md"
+    rel_ext_cli = Path("reports") / "ext_cli.md"
+
+    res_g4 = engine.g4_verify(rel_deck, md_path=rel_g4_md)
+    assert res_g4["ok"] is True, res_g4["errors"]
+    assert (tmp_path / rel_g4_md).is_file()
+    assert not (deck / "work").exists()
+
+    rc_cli = visual_review.main(["check", str(rel_deck), "--md", str(rel_cli_md)])
+    assert rc_cli == 0
+    assert (tmp_path / rel_cli_md).is_file()
+    assert not (deck / "work").exists()
+
+    res_ext = engine.g4_verify(rel_deck, md_path=rel_ext_g4)
+    assert res_ext["ok"] is True
+    assert (tmp_path / rel_ext_g4).is_file()
+
+    rc_ext = visual_review.main(["check", str(rel_deck), "--md", str(rel_ext_cli)])
+    assert rc_ext == 0
+    assert (tmp_path / rel_ext_cli).is_file()
 

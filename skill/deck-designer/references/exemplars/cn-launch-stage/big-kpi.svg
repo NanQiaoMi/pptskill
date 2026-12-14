@@ -11,9 +11,7 @@
       <stop offset="100%" stop-color="#1E293B" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <g id="bg" data-pptx-role="background" data-pptx-bounds="0 0 1280 720">
-    <rect x="0" y="0" width="1280" height="720" fill="#07090F"/>
-  </g>
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#07090F"/>
   <g id="stage-light" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">
     <rect x="0" y="0" width="1280" height="720" fill="url(#kpiHalo)"/>
     <rect x="220" y="436" width="840" height="2" fill="url(#kpiBeam)"/>
@@ -23,7 +21,7 @@
     <text x="640" y="284" text-anchor="middle" font-family="'Inter Display', 'Inter', sans-serif" font-size="144" font-weight="900" letter-spacing="-4" fill="#22D3EE"><tspan>1024</tspan><tspan dx="18" font-size="40" font-weight="700" letter-spacing="1" fill="#F8FAFC">TOPS</tspan></text>
   </g>
   <g id="label" data-pptx-bounds="180 344 920 68">
-    <text x="640" y="392" text-anchor="middle" font-family="'Source Han Sans SC', 'Inter', sans-serif" font-size="40" font-weight="700" letter-spacing="-0.6" fill="#F8FAFC">单颗芯片峰值算力，全场景端到端领航</text>
+    <text x="640" y="392" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="40" font-weight="700" letter-spacing="-0.6" fill="#F8FAFC">单颗芯片峰值算力，全场景端到端领航</text>
   </g>
   <g id="sub-stats" data-pptx-bounds="180 468 920 112">
     <text x="390" y="516" text-anchor="middle" font-family="'Inter Display', 'Inter', sans-serif" font-size="40" font-weight="900" fill="#F8FAFC">11.8 ms</text>

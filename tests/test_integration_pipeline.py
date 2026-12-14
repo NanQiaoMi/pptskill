@@ -1012,11 +1012,12 @@ def test_flagship_editorial_end_to_end_with_dna_exemplars_fonts_and_g4(
         "g4-verify",
         deck,
         "--md",
-        "validation/visual_review.md",
+        deck / "validation" / "visual_review.md",
         "--json",
     )
     assert verified["ok"] is True, verified
     assert verified["visual_review"]["passed"] is True
+    assert (deck / "validation" / "visual_review.md").is_file()
 
 
 def test_vendor_integrity_unchanged_after_full_suite() -> None:

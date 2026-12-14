@@ -75,6 +75,7 @@
   },
   "shape_language": "绝对直角（rx=0）、2px 碳黑主线与 1px 精密横线、零阴影零渐变；全程左对齐严格咬合 12 栏网格",
   "image_direction": "High-contrast monochrome or severely desaturated architectural and documentary photography in the Swiss International Style, crisp geometric lines, stark natural daylight with sharp structural shadows, clean pure-white (#FFFFFF) or cool concrete negative space on the designated text edge, clinical precision and journalistic objectivity, razor-sharp focus across the frame, optional single restrained signal-red (#D92B2B) architectural detail, zero decorative blur, zero warm sepia cast, no glowing effects, no text or watermarks.",
+  "image_edge_fade": false,
   "signature_moves": [
     "左上 48×6px 信号红块 + 严格左对齐 8+4 结构化数据报告封面",
     "左 4 栏关键数字 + 右 8 栏直接标注直角横柱图（零图例框）",

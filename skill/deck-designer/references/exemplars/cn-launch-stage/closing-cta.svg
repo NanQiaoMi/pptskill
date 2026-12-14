@@ -10,9 +10,7 @@
       <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <g id="bg" data-pptx-role="background" data-pptx-bounds="0 0 1280 720">
-    <rect x="0" y="0" width="1280" height="720" fill="#07090F"/>
-  </g>
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#07090F"/>
   <g id="media" data-pptx-role="decoration" data-pptx-bounds="720 112 496 496">
     <circle cx="968" cy="356" r="236" fill="url(#ringStageSpot)"/>
     <image href="images/xingheng-ring-cutout.png" x="768" y="158" width="400" height="394" preserveAspectRatio="xMidYMid meet"/>
@@ -21,7 +19,7 @@
     <rect x="80" y="396" width="420" height="2" fill="url(#closingBeam)"/>
   </g>
   <g id="headline" data-pptx-bounds="80 160 640 208">
-    <text x="80" y="244" font-family="'Source Han Sans SC', 'Inter Display', sans-serif" font-size="76" font-weight="900" letter-spacing="-1.8" fill="#F8FAFC">
+    <text x="80" y="244" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="76" font-weight="900" letter-spacing="-1.8" fill="#F8FAFC">
       <tspan x="80" dy="0">星衡 X3，</tspan>
       <tspan x="80" dy="96">开启全域智驾</tspan>
     </text>

@@ -11,9 +11,7 @@
       <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <g id="bg" data-pptx-role="background" data-pptx-bounds="0 0 1280 720">
-    <rect x="0" y="0" width="1280" height="720" fill="#07090F"/>
-  </g>
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#07090F"/>
   <g id="stage-light" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">
     <rect x="0" y="0" width="1280" height="720" fill="url(#statementHalo)"/>
     <rect x="360" y="446" width="560" height="2" fill="url(#statementBeam)"/>

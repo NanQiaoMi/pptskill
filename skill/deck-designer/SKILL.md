@@ -51,7 +51,8 @@ description: 把文档、笔记、网页链接或一个主题，做成设计师�
 ├── notes/*.md                         # 讲者备注
 ├── preview/index.html                 # G3 浏览器动画预演页
 ├── exports/
-│   ├── *.pptx                         # 原生 PowerPoint（默认已子集嵌入 OFL 字体）
+│   ├── <deck-name>.pptx               # 稳定最新交付件（默认已子集嵌入 OFL 字体，交付给用户用此文件）
+│   ├── *_YYYYMMDD_HHMMSS.pptx         # 带时间戳的历史导出归档
 │   └── fonts/                         # 可选（--bundle-fonts）：完整 TTF + OFL.txt + 安装字体说明.md
 ├── snapshots/
 │   ├── *.png                          # 本地 OFL 字体渲染的 1280×720 截图
@@ -120,13 +121,13 @@ $PY "$SKILL_DIR/scripts/engine.py" check-env
 | 0 | 初始化工作区 | `engine.py init "$DECK" --format ppt169` | `<deck>/` 目录 | — |
 | ① | 解析输入 | `engine.py ingest "$DECK" <inputs...>` | `sources/*.md` | — |
 | ② | 访谈 | `references/interview.md` + `validate.py brief` | `brief.json` | — |
-| ③ | 大纲 | `references/narrative-patterns.md` | `outline.md` | **⛔ G1** |
-| ④ | 风格选择 | `style_samples.py`（默认旗舰 4 套，每套 3 张样稿） | `style_samples/index.html`、`style.json` | **⛔ G2** |
-| ⑤ | 分镜与画页规范 | `references/styles/<id>.md` + `archetypes.md` + `typography.md` + `engine.py authoring-brief` | `storyboard.json`、`authoring-prompt.md` | — |
-| ⑤b | 配图与抠图（可选） | `image_pipeline.py`（`plan`/`generate`/`select`） | `images/<id>.png` | 2 候选择优 |
-| ⑥ | 范例校准 + 画页 | **先打开匹配范例 PNG** → 写 `svg_output/*.svg` → `finalize` / `verify-alignment` / `quality-check` / `sync-notes` | `svg_output/*.svg`、`notes/*.md` | — |
+| ③ | 大纲 | `references/narrative-patterns.md` + `references/archetypes.md` | `outline.md` | **⛔ G1** |
+| ④ | 风格选择 + 范例预读 | `style_samples.py`（默认旗舰 4 套，每套 3 张样稿）→ **G2 定稿后立刻打开 `references/exemplars/<chosen>/*.png`** | `style_samples/index.html`、`style.json` | **⛔ G2** |
+| ⑤ | 分镜与画页规范 | `references/styles/<id>.md` + `archetypes.md` + `typography.md` + `motion/README.md` + `engine.py authoring-brief` | `storyboard.json`、`authoring-prompt.md` | — |
+| ⑤b | 配图与抠图（可选） | `image_pipeline.py`（`plan`/`generate`/`select`） | `images/<id>.jpg`（photo）、`images/<id>.png`（cutout） | 2 候选择优 |
+| ⑥ | 范例校准 + 画页 | 复核匹配范例 PNG → 写 `svg_output/*.svg` → `finalize` / `verify-alignment` / `quality-check` / `sync-notes` | `svg_output/*.svg`、`notes/*.md` | — |
 | ⑥b | 动效编译与预演 | `motion_compile.py`、`preview_motion.py` | `animations.json`、`preview/index.html` | **⛔ G3** |
-| ⑦ | 原生导出 + 字体嵌入 | `engine.py export "$DECK" --with-notes [--bundle-fonts]` | `exports/*.pptx`（+ 可选 `exports/fonts/`） | — |
+| ⑦ | 原生导出 + 字体嵌入 | `engine.py export "$DECK" --with-notes [--bundle-fonts]` | `exports/<deck-name>.pptx`（稳定最新件）+ 时间戳归档 | — |
 | ⑦b | 质检 + 8 维视觉评审 | `deck_lint.py` → `snapshot.py` → `visual_review.py`（`packet`→审图→`record`→`check`） | `deck_lint.json`、`snapshots/`、`visual_review.json`、`qa-report.md` | **⛔ G4** |
 
 **四道门均不可跳过。** 用户未明确确认前不跨门。
@@ -165,7 +166,7 @@ $PY "$SKILL_DIR/scripts/validate.py" brief "$DECK/brief.json"
 
 ### 阶段 ③：大纲（⛔ G1）
 
-读 `references/narrative-patterns.md`，写 `outline.md`：每页只承担 1 个核心判断，页数落在 `brief.slide_count` 内，先讲“为什么”再讲“是什么/怎么做”，不引入 `sources/` 外的虚构事实，标出建议 `density`（`anchor` / `breathing` / `dense`）。
+读 `references/narrative-patterns.md` 与 `references/archetypes.md`（确认 20 个精确 `archetype` ID），写 `outline.md`：每页只承担 1 个核心判断，页数落在 `brief.slide_count` 内，先讲“为什么”再讲“是什么/怎么做”，不引入 `sources/` 外的虚构事实，标出建议 `density`（`anchor` / `breathing` / `dense`）。
 
 **⛔ G1：给用户审内容**（页数、页序、每页一句话、删并项、保留数据）。确认后再进阶段 ④；内容修改只改 `outline.md` / `brief.json`。
 
@@ -177,8 +178,8 @@ $PY "$SKILL_DIR/scripts/validate.py" brief "$DECK/brief.json"
 |---|---|---|---|
 | `keynote-apple` | 苹果发布会式：浅银灰画廊、极大留白、零卡片零边框 | Inter Display + 思源黑体 SC | `apple` |
 | `editorial-magazine` | 杂志编辑风：暖棉纸底、衬线大标题、细线分栏、零圆角阴影 | Source Serif 4 / 思源宋体 SC + 思源黑体 SC | `claude` |
-| `swiss-data` | 瑞士极简 / 数据新闻：严格 12 栏左对齐、黑白+信号红、直接标注图表 | Inter (`tabular-nums`) + 思源黑体 SC | `material` |
-| `cn-launch-stage` | 国内大厂发布会：深邃曜石舞台、中心大字报、136px 数字与 3D 抠图 | 思源黑体 SC Heavy + Inter Display | `apple` |
+| `swiss-data` | 瑞士极简 / 数据新闻：严格 12 栏左对齐、黑白+信号红、直接标注图表 | Inter（数值列 `text-anchor="end"`）+ 思源黑体 SC | `material` |
+| `cn-launch-stage` | 国内大厂发布会：深邃曜石舞台、中心大字报、136px 数字与 3D 抠图 | Inter Display + 思源黑体 SC Heavy | `apple` |
 
 运行 `style_samples.py` 生成 3 套差异明显的旗舰样稿（每套 3 张：封面 + 数据/KPI 页 + 图文页；可一次指定全部 4 套）：
 
@@ -190,22 +191,25 @@ $PY "$SKILL_DIR/scripts/style_samples.py" "$DECK" \
   --presets keynote-apple,editorial-magazine,swiss-data,cn-launch-stage
 ```
 
-在浏览器打开 `<deck>/style_samples/index.html` 让用户并排对比。用户选定后落盘并校验：
+在浏览器打开 `<deck>/style_samples/index.html` 让用户并排对比。用户选定后落盘并校验（仅传 `--select <chosen>`，**不会**覆盖已生成的 3 套并排对比 `style_samples/index.html`）：
 
 ```bash
-$PY "$SKILL_DIR/scripts/style_samples.py" "$DECK" --presets <chosen> --select <chosen>
+$PY "$SKILL_DIR/scripts/style_samples.py" "$DECK" --select <chosen>
 $PY "$SKILL_DIR/scripts/validate.py" style "$DECK/style.json"
 ```
 
-**⛔ G2：用户选定风格后再进入分镜。** 选定后立即加载对应的风格 DNA 文档 `references/styles/<chosen>.md`。
+**⛔ G2：用户选定风格后再进入分镜。** 选定后**立即**完成两件事（必须在写 `storyboard.json` 与生图之前）：
+1. 加载对应的风格 DNA 文档 `references/styles/<chosen>.md`；
+2. **用视觉能力打开 `references/exemplars/<chosen>/*.png` 并浏览其 `.md` 设计说明**——直接确认该风格的真实图文出血方向、竖图/横图/抠图槽位偏好、中文报眉口径与字号留白标杆，让 `storyboard.json` 和 `images[]` 从一开始就对齐范例，避免生图后再返工。
 
 ### 阶段 ⑤：分镜与生成画页规范
 
 读：
 
-1. `references/styles/<chosen>.md`（网格、字阶、5 条标志性构图母题、禁用清单、20 原型适配表）；
-2. `references/archetypes.md`（20 个精确 `archetype` ID、标准 `motion.units`、Morph 钩子；网格坐标以风格 DNA 为准）；
-3. `references/typography.md` 与 `references/design-rules.md`（字号下限、密度预算、对比度）。
+1. `references/styles/<chosen>.md`（网格、字阶、5 条标志性构图母题、禁用清单、20 原型适配表）及已打开的 `references/exemplars/<chosen>/*.{png,md}`；
+2. `references/archetypes.md`（20 个精确 `archetype` ID、标准 `motion.units`、Morph 钩子、纯文字页垂直平衡与短正文 ≥ 24px 规范；网格坐标以风格 DNA 为准）；
+3. `references/typography.md` 与 `references/design-rules.md`（字号下限、密度预算、对比度）；
+4. `references/motion/README.md`（在写 `storyboard.json` 的 `motion.units[].role`、`motion.transition` 与 `morph_to_next` 之前确认三套动态语言纪律）。
 
 写 `storyboard.json`，硬规则：
 
@@ -231,17 +235,18 @@ $PY "$SKILL_DIR/scripts/engine.py" authoring-brief "$DECK"
 
 ### 阶段 ⑤b：配图与透明抠图（当 `storyboard.json` 含 `images[]` 时）
 
-编写 `images[].prompt` 时，直接复用 `style.json` / 风格 DNA §6 的 `image_direction` 风格段，再叠加本页主体与留白安全区。
+编写 `images[].prompt` 时**只需写本页具体主体、构图、景别与情绪**——**不要把 `style.json` / 风格 DNA §6 的 `image_direction` 抄进 `images[].prompt`**，`image_pipeline.py` 会为 `kind: "photo"` 自动注入 `image_direction`（并为 `kind: "cutout"` 自动注入不含背景/阴影的抠图专属材质灯光指令）。`safe_zone` 合法值为 `""` / `"none"` / `"left"` / `"right"` / `"top"` / `"bottom"` / `"top-left"` / `"top-right"` / `"bottom-left"` / `"bottom-right"`（不需要叠字时写 `""` 或 `"none"`）。
 
 ```bash
 $PY "$SKILL_DIR/scripts/image_pipeline.py" plan "$DECK" --json
 $PY "$SKILL_DIR/scripts/image_pipeline.py" generate "$DECK" --candidates 2 --json
 # 打开 $DECK/images/candidates/index.html 比较 2 组候选后择优
 $PY "$SKILL_DIR/scripts/image_pipeline.py" select "$DECK" --choice <id>=<1|2> --update-storyboard --json
+# 可按需显式覆盖边缘羽化：--no-edge-fade 或 --edge-fade（亦可在 images[].edge_fade 逐图控制）
 ```
 
-- 普通摄影/插图（`kind: "photo"`）：自动裁切并在 `safe_zone` 叠加柔和过渡，SVG 用 `<image href="../images/<id>.png" .../>` 引用且宽高比严格一致。
-- 透明抠图（`kind: "cutout"`，主要用于 `cn-launch-stage` 3D 物件或 `editorial-magazine` 静物点缀）：必须放进 `data-pptx-role="decoration"` 组，宽高比与回报尺寸一致，每页 ≤ 2 个，压正文时不透明度 ≤ 0.35（详见 `references/decoration.md` §5）。
+- 普通摄影/插图（`kind: "photo"`）：自动按 2× Retina 分辨率裁切并保存为 JPEG（`images/<id>.jpg`），仅在设置 `safe_zone` 时叠加保护区过渡；`editorial-magazine`、`swiss-data`、`keynote-apple` 及全幅/无安全区图默认关闭边缘羽化（保持锐利直角/出血边），SVG 用 `<image href="../images/<id>.jpg" .../>` 引用且宽高比严格一致。
+- 透明抠图（`kind: "cutout"`，主要用于 `cn-launch-stage` 3D 物件或 `editorial-magazine` 静物点缀）：保留真 alpha 通道 PNG（`images/<id>.png`），必须放进 `data-pptx-role="decoration"` 组，宽高比与回报尺寸一致，每页 ≤ 2 个，压正文时不透明度 ≤ 0.35（详见 `references/decoration.md` §5）。
 
 ### 阶段 ⑥：范例校准 + SVG 画页
 
@@ -264,7 +269,7 @@ $PY "$SKILL_DIR/scripts/image_pipeline.py" select "$DECK" --choice <id>=<1|2> --
   - 单页独立文本块 `≤ 6`，绝对禁止嵌套卡片（`NESTED_CARD = 0`），绝对禁止非图表装饰进度条；
   - 风格 DNA 禁用卡片/阴影/药丸/渐变时（如 `keynote-apple`、`editorial-magazine`、`swiss-data`），必须严格为 **0**；
   - 严禁 Programmer Art（空心圆/空方块/手搓火柴棍图标）；需要图标且风格 DNA 允许时，用 `engine.py sync-icons` + `finalize --only embed-icons`。
-- **SVG 纯净度**：仅用呈现属性；颜色大写 `#RRGGBB` / `none` / `url(#id)`；禁止 `<style>`、`class`、`mask`、`@font-face`、HTML 实体。
+- **SVG 纯净度**：仅用呈现属性；颜色大写 `#RRGGBB` / `none` / `url(#id)`；禁止 `<style>`、`class`、`mask`、`@font-face`、HTML 实体；**禁止写 `font-variant-numeric`**（引擎未注册该属性，数值右对齐请用 `'Inter'` + `text-anchor="end"`）；图表组只写 `id="chart"` / `id="<x>-chart"`，**不要写 `data-pptx-role="chart"`**。
 
 每画完 2–4 页即跑早期拦截，全部画完后跑最终技术校验与备注拆分：
 
@@ -275,6 +280,8 @@ $PY "$SKILL_DIR/scripts/engine.py" quality-check "$DECK" --stage final --json
 $PY "$SKILL_DIR/scripts/engine.py" sync-notes "$DECK"
 ```
 
+> **关于旗舰 OFL 字体的预期提示**：使用本地 OFL 字体（`'Inter'`、`'Source Serif 4'` 等）时，`quality-check` 会对每页输出一条非阻断 `[WARN] Font stack exports non-PPT-safe typeface(s)`——这是旗舰风格的**预期提示**（退出码仍为 `0`），后续 `engine.py export` 会自动完成字体子集嵌入与名称回写。
+>
 > 若发现需要改结构、文案或分组名：停下来回改 `storyboard.json` → 重跑 `authoring-brief`，绝不让 SVG 倒逼分镜。
 
 ### 阶段 ⑥b：动效编译与预演（⛔ G3）
@@ -296,6 +303,7 @@ $PY "$SKILL_DIR/scripts/preview_motion.py" "$DECK" -o "$DECK/preview/index.html"
 
 ```bash
 # 默认自动子集嵌入本地 OFL 字体（W3C EOT 2.2）并回写主题/幻灯片字体名
+# 同时写入带时间戳归档文件与稳定最新交付件 exports/<deck-name>.pptx（亦可加 -o 指定路径）
 $PY "$SKILL_DIR/scripts/engine.py" export "$DECK" --with-notes
 
 # Keynote 或需完整二次编辑中文时，同时随包输出 exports/fonts/（完整 TTF + OFL.txt + 安装字体说明.md）
@@ -304,7 +312,7 @@ $PY "$SKILL_DIR/scripts/engine.py" export "$DECK" --with-notes --bundle-fonts
 # 如需跳过字体嵌入：加 --no-embed-fonts；需要 JSON 报告：加 --json
 ```
 
-当 `.fonts/` 缺失或使用 legacy 预设时，字体嵌入会优雅跳过（`status: skipped`）且不阻塞导出。
+**交付文件约定**：面向用户交付时始终指向稳定最新文件 `exports/<deck-name>.pptx`（不要误交旧时间戳归档）。当 `.fonts/` 缺失或使用 legacy 预设时，字体嵌入会优雅跳过（`status: skipped`）且不阻塞导出。
 
 ### 阶段 ⑦b：质量自检与 8 维视觉评审闭环（⛔ G4）
 
@@ -369,7 +377,9 @@ $PY "$SKILL_DIR/scripts/engine.py" g4-verify "$DECK" --md "$DECK/validation/visu
 
 - 若 Layer 1 / Layer 2 有 error、审美 warning 未解决、或 `visual_review.py check` 为 **FAIL**：
   - 严格按 `owning_layer` 回到对应层修改（见第 7 节），**严禁跨层打补丁**，严禁调宽 `lint_overrides` 或塞进 `decoration` 掩盖问题；
-  - 仅重跑受影响页的下游链路（SVG 修改 → `finalize` / `quality-check` / `verify-alignment` / `deck_lint` / `snapshot` / 重新 `export` → 下一轮 `visual_review`）；
+  - 仅重跑受影响页的下游链路，**务必先刷新终检报告再重新导出**（防止 `export` 撞上 `stale quality report` 报错）：
+    - 一键返工链（修改 SVG 后）：`engine.py finalize` → `engine.py g4-prepare`（内含 `quality-check --stage final`、`verify-alignment`、`deck_lint`、`snapshot`、`visual_review packet`）→ `engine.py export --with-notes` → `preview_motion.py`（刷新 `preview/index.html`）→ 下一轮 `visual_review`；
+    - 若改动了动效（`storyboard.json` `motion`）：先重跑 `motion_compile.py` → `validate-animations` → `preview_motion.py`，再 `g4-prepare` → `export`；
   - **最多自动返工 2 轮**；2 轮后仍不通过，停止自动返工，把最新 `qa-report.md`、`visual_review.md` 与截图交给用户拍板。
 
 **⛔ G4：终审。** 向用户展示 `snapshots/contact_sheet.png`、关键页截图、`exports/*.pptx` 与 `qa-report.md` / `visual_review.md`，获得用户确认后完成交付。
@@ -384,13 +394,13 @@ $PY "$SKILL_DIR/scripts/engine.py" g4-verify "$DECK" --md "$DECK/validation/visu
 |---|---|---|
 | 全程 | 本 `SKILL.md` | 流程、审核关、命令与返工协议 |
 | ② 访谈 | `references/interview.md` | 按场景提问，生成 `brief.json` |
-| ③ 大纲 | `references/narrative-patterns.md` | 选叙事结构与页面节奏 |
+| ③ 大纲 | `references/narrative-patterns.md` + `references/archetypes.md` | 选叙事结构、页面节奏与 20 个精确 `archetype` ID |
 | ④ 风格 | `references/style-presets/README.md` | 4 套旗舰风格索引与 G2 选型 |
-| ④ 选定后 / ⑤ | `references/styles/<chosen>.md` | **所选风格的完整 DNA**（网格、角色字阶、母题、禁用清单、图像方向） |
-| ⑤ 分镜 | `references/archetypes.md` + `references/typography.md` + `references/design-rules.md` | 20 原型 ID/Morph、中文排版细则、量化纪律 |
-| ⑤ 写 JSON | `schemas/storyboard.schema.json`（按需） | 精确字段与枚举 |
-| ⑥ 画页 | `<deck>/authoring-prompt.md` + `references/exemplars/<style_id>/<archetype>.{png,md}` + `references/decoration.md`（若用抠图） | **权威画页规范** + **开画前必看范例 PNG** |
-| ⑥b 动效 | `references/motion/README.md` | 三套动态语言纪律 |
+| ④ G2 选定后（分镜/生图前） | `references/styles/<chosen>.md` + **`references/exemplars/<chosen>/*.{png,md}`** | **所选风格 DNA + 先看范例 PNG 校准图文槽位、出血与报眉** |
+| ⑤ 分镜 | `references/archetypes.md` + `references/typography.md` + `references/design-rules.md` + `references/motion/README.md` | 20 原型 ID/Morph、中文排版细则、量化纪律、三套动态语言角色 |
+| ⑤ 写 JSON | `schemas/storyboard.schema.json`（按需） | 精确字段与枚举（含 `safe_zone` 与 `edge_fade`） |
+| ⑥ 画页 | `<deck>/authoring-prompt.md` + `references/exemplars/<style_id>/<archetype>.{png,md}` + `references/decoration.md`（若用抠图/光效） | **权威画页规范** + **逐页复核范例 PNG** |
+| ⑥b 动效 | `references/motion/README.md`（已在阶段 ⑤ 加载，按需复核） | 动效编译、预演与 G3 验收 |
 | ⑦b 自检与评审 | `references/qa-checklist.md` + `references/visual-review.md` | 三层自检、8 维评分锚点与反注水规则 |
 
 ---
@@ -402,9 +412,9 @@ $PY "$SKILL_DIR/scripts/engine.py" g4-verify "$DECK" --md "$DECK/validation/visu
 | 观点过多、页数不对、叙事断裂、标题塞两个判断 | `outline` | `outline.md` / `brief.json` | G1 → `storyboard` → `authoring-brief` → 受影响页 |
 | 配色对比度、字体配对、风格定义含糊 | `style` | `style.json` / 风格预设 | G2（若未定）→ `validate style` → `calibrate` → `authoring-brief` → 受影响页 |
 | 版式重复、原型与风格冲突、密度/层级/动画角色错误 | `storyboard` | `storyboard.json` | `validate storyboard` → `authoring-brief` → 受影响 SVG / `motion_compile` |
-| 单页排版、对齐、留白、字号、卡片/胶囊违规、bounds 重叠 | `authoring` / `svg` | `svg_output/<slide>.svg` | `finalize` → `quality-check` → `verify-alignment` → `deck_lint` → `snapshot` → `export` → `visual_review` |
-| 配图画质差、色调割裂、安全区被压、抠图白边 | `image` | `image_pipeline.py` 重生/重选 | `finalize --only align-images` → `snapshot` → `export` → `visual_review` |
-| hero > 1、禁用动效、语言混用、转场过密 | `motion` | `storyboard.json` `motion` / 动态语言 | `motion_compile` → `validate-animations` → `preview_motion` → `export` |
+| 单页排版、对齐、留白、字号、卡片/胶囊违规、bounds 重叠 | `authoring` / `svg` | `svg_output/<slide>.svg` | `finalize` → `g4-prepare`（含 `quality-check`）→ `export` → `preview_motion` → `visual_review` |
+| 配图画质差、色调割裂、安全区被压、抠图白边 | `image` | `image_pipeline.py` 重生/重选 | `finalize --only align-images` → `g4-prepare` → `export` → `preview_motion` → `visual_review` |
+| hero > 1、禁用动效、语言混用、转场过密 | `motion` | `storyboard.json` `motion` / 动态语言 | `motion_compile` → `validate-animations` → `preview_motion` → `g4-prepare` → `export` |
 
 ---
 
@@ -423,7 +433,7 @@ $PY "$SKILL_DIR/scripts/engine.py" g4-verify "$DECK" --md "$DECK/validation/visu
 [ ] Layer 1（quality-check final + verify-alignment + validate-animations）：0 error
 [ ] Layer 2（deck_lint.py）：0 error；全部审美 warning 已修复或在 qa-report.md 记录理由
 [ ] Layer 3（visual_review.py check）：PASS（单页 ≥ 4.0、任意单维 ≥ 3、整套 ≥ 4.2）
-[ ] exports/*.pptx 已生成且字体已子集嵌入（Keynote/深度编辑场景已附 --bundle-fonts）
+[ ] exports/<deck-name>.pptx 稳定最新交付件已生成且字体已子集嵌入（Keynote/深度编辑场景已附 --bundle-fonts）
 [ ] vendor/ppt-master/ 未被修改（attribution_guard.py 退出码 0）
 [ ] 用户已审阅 contact_sheet.png、关键页截图与 qa-report.md 并确认交付
 ```
@@ -435,7 +445,7 @@ $PY "$SKILL_DIR/scripts/engine.py" g4-verify "$DECK" --md "$DECK/validation/visu
 交付时用简短、可扫读的格式汇报：
 
 - **概览**：页数、选定旗舰风格、动态语言；
-- **交付文件**：`exports/*.pptx`（含字体嵌入/随包状态）、`snapshots/contact_sheet.png`、`qa-report.md`、`validation/visual_review.md`；
+- **交付文件**：`exports/<deck-name>.pptx`（稳定最新件，含字体嵌入/随包状态）、`snapshots/contact_sheet.png`、`qa-report.md`、`validation/visual_review.md`；
 - **质量结果**：Layer 1 / Layer 2（error & 已处置 warning）/ Layer 3 视觉评审轮次与均分；
 - **平台提示**：提醒在 PowerPoint 365 播放验证动画/Morph；Keynote 用户先安装 `exports/fonts/`；
 - **下一步**：询问是否需按具体页微调，或直接定稿。

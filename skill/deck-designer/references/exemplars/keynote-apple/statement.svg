@@ -6,9 +6,7 @@
       <stop offset="100%" stop-color="#0B0B0D" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <g id="bg" data-pptx-role="background" data-pptx-bounds="0 0 1280 720">
-    <rect x="0" y="0" width="1280" height="720" fill="#0B0B0D"/>
-  </g>
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0B0B0D"/>
   <g id="ambient-glow" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">
     <rect x="0" y="0" width="1280" height="720" fill="url(#darkGalleryGlow)"/>
     <rect x="616" y="456" width="48" height="3" fill="#0066CC"/>

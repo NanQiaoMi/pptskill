@@ -343,7 +343,10 @@ G1 的审核对象是 `outline.md`。用户在 G1 只回答两个问题：**这�
 
 - `density` 只能写 `anchor`、`breathing`、`dense`。
 - `角色` 只能写 `cover`、`toc`、`section`、`content`、`ending`。
-- `版式原型` 使用后续 `archetypes.md` 的稳定名称；G1 阶段可以先用候选名，但不要写像素或颜色。
+- `版式原型` 直接选用 `references/archetypes.md` 的 20 个精确 ID 之一，不要写像素或颜色：
+  - 锚点/开收尾：`cover-hero`、`section-break`、`statement`、`big-kpi`、`pull-quote`、`full-bleed-overlay`、`closing-cta`
+  - 叙事/图文/对比：`split-media`、`editorial-spread`、`two-column-compare`、`before-after`、`three-pillar`、`callout-focus`、`summary-takeaways`
+  - 结构/数据/流程：`data-spotlight`、`table-matrix`、`timeline`、`process-flow`、`diagram-topology`、`feature-grid`
 - `核心观点` 必须是一句完整判断，不能写「介绍产品」「背景说明」。
 - `屏幕文字` 只写观众会在页面上看到的文字；不要把讲稿全文塞进来。
 - `备注` 写给演讲者的提示，可以是停顿、转场或补充解释；不要与屏幕文字重复。

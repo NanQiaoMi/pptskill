@@ -9,7 +9,7 @@
 
   <!-- 4-Column Small Multiples: C01=64, C04=358, C07=652, C10=946; each col w=270, gutter=24 -->
   <!-- Shared Y-axis: 0%=y524, 80%=y284 (height=240, 1%=3.0px; gridlines every 20%=60px) -->
-  <g id="chart-multiples" data-pptx-role="chart" data-pptx-bounds="64 176 1152 404">
+  <g id="chart-multiples" data-pptx-bounds="64 176 1152 404">
 
     <!-- Panel 1: 华东湾 (42, 47, 53, 57, 60, 63; +21 pp) -->
     <rect x="64" y="180" width="270" height="3" fill="#D92B2B"/>

@@ -553,3 +553,29 @@ def test_web_article_scores_fixture_records_and_fails_honestly(tmp_path: Path) -
     assert "storyboard" in ev["failing_by_layer"]
     assert "style" in ev["failing_by_layer"]
 
+
+def test_packet_renders_cjk_banner_with_cjk_font_not_tofu(tmp_path: Path) -> None:
+    from PIL import ImageDraw, ImageFont
+
+    font = visual_review._load_font(ImageFont, size=20)
+    # Render two distinct CJK glyphs and verify their bitmaps differ (tofu boxes are identical)
+    img_a = Image.new("L", (40, 40), 0)
+    ImageDraw.Draw(img_a).text((4, 4), "发", fill=255, font=font)
+    img_b = Image.new("L", (40, 40), 0)
+    ImageDraw.Draw(img_b).text((4, 4), "布", fill=255, font=font)
+    bytes_a = img_a.tobytes()
+    bytes_b = img_b.tobytes()
+    assert any(bytes_a) and any(bytes_b)
+    assert bytes_a != bytes_b, "CJK characters rendered identically (tofu fallback detected)"
+
+    cjk_sb = copy.deepcopy(BASE_STORYBOARD)
+    cjk_sb["deck"] = "FlowOS 2027 发布会"
+    deck = _make_deck(tmp_path, storyboard=cjk_sb, png_size=(320, 180))
+    res = visual_review.build_review_packet(deck, exemplars_dir=tmp_path / "empty")
+    assert res.ok, res.errors
+    assert res.thumbnail_strip and res.thumbnail_strip.is_file()
+    with Image.open(res.thumbnail_strip) as strip:
+        # Top banner should contain bright rendered text pixels over dark header
+        banner = strip.crop((0, 0, strip.width, 38)).convert("L")
+        assert banner.getextrema()[1] > 180
+

@@ -15,8 +15,8 @@
 |---|---|---|---|---|---|---|
 | `keynote-apple.json` | 苹果发布会式 | `references/styles/keynote-apple.md` | `photo-editorial` / `showcase` | `apple` | Inter Display + 思源黑体 SC | 产品发布、愿景演讲、极简高留白叙事 |
 | `editorial-magazine.json` | 杂志编辑风 | `references/styles/editorial-magazine.md` | `editorial` / `narrative` | `claude` | Source Serif 4 / 思源宋体 SC + 思源黑体 SC | 观点长文、品牌故事、研究专题、人物案例 |
-| `swiss-data.json` | 瑞士极简 / 数据新闻 | `references/styles/swiss-data.md` | `data-journalism` / `pyramid` | `material` | Inter (tabular-nums) + 思源黑体 SC | 经营复盘、数据报告、技术基准、结论先行提案 |
-| `cn-launch-stage.json` | 国内大厂发布会 | `references/styles/cn-launch-stage.md` | `dark-tech` / `showcase` | `apple` | 思源黑体 SC Heavy + Inter Display | 旗舰新品发布、大会主屏、强冲击数据与 3D 硬件 |
+| `swiss-data.json` | 瑞士极简 / 数据新闻 | `references/styles/swiss-data.md` | `data-journalism` / `pyramid` | `material` | Inter + 思源黑体 SC | 经营复盘、数据报告、技术基准、结论先行提案 |
+| `cn-launch-stage.json` | 国内大厂发布会 | `references/styles/cn-launch-stage.md` | `dark-tech` / `showcase` | `apple` | Inter Display + 思源黑体 SC Heavy | 旗舰新品发布、大会主屏、强冲击数据与 3D 硬件 |
 
 ---
 
@@ -132,10 +132,10 @@ python skill/deck-designer/scripts/style_samples.py work/my-deck \
 浏览器打开 `work/my-deck/style_samples/index.html`（或用 `snapshot.py` 渲染 PNG 联系表查看）。确认后落盘：
 
 ```bash
-python skill/deck-designer/scripts/style_samples.py work/my-deck --select 2
+python skill/deck-designer/scripts/style_samples.py work/my-deck --select <chosen-or-index>
 ```
 
-脚本会写 `work/my-deck/style.json` 并再次调用 `validate.py`。不要把未校验的自定义色板直接交给分镜阶段；样式层的错误会在每一页 SVG 里被放大。
+脚本仅写入并校验 `work/my-deck/style.json`，**不会覆盖**已生成的 3 套并排对比页 `style_samples/index.html`。不要把未校验的自定义色板直接交给分镜阶段；样式层的错误会在每一页 SVG 里被放大。
 
 ---
 

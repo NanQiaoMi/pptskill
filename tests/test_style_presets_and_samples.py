@@ -672,3 +672,45 @@ def test_generation_accepts_english_brief_and_override_points(tmp_path):
     assert [c["slug"] for c in result["candidates"]] == ["keynote-apple", "swiss-minimal"]
     assert len(result["candidates"][0]["slides"]) == 3
     assert len(result["candidates"][1]["slides"]) == 2
+
+
+def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
+    cjk_first_names = ("source han", "noto sans sc", "noto serif sc", "microsoft yahei", "simsun", "pingfang")
+    expected_edge_fade = {
+        "editorial-magazine": False,
+        "swiss-data": False,
+        "keynote-apple": False,
+        "cn-launch-stage": True,
+    }
+    for name in FLAGSHIP_NAMES:
+        data = json.loads((PRESET_DIR / f"{name}.json").read_text(encoding="utf-8"))
+        assert data.get("image_edge_fade") is expected_edge_fade[name], name
+        for role_name, role_spec in data["type"]["roles"].items():
+            first_face = role_spec["family"].split(",")[0].strip().casefold()
+            assert not any(tok in first_face for tok in cjk_first_names), (
+                f"{name}.type.roles.{role_name}.family must be Latin-first, got {role_spec['family']!r}"
+            )
+
+
+def test_select_does_not_overwrite_three_style_comparison_board(tmp_path):
+    deck = build_deck(tmp_path)
+    first = style_samples.generate_style_samples(
+        deck,
+        candidates=("keynote-apple", "editorial-magazine", "swiss-data"),
+    )
+    assert first["ok"] is True
+    index_path = deck / "style_samples" / "index.html"
+    original_html = index_path.read_text(encoding="utf-8")
+    assert original_html.count("<svg") == 9
+
+    # 1. --select alone preserves the 3-style comparison board verbatim
+    r1 = run_cli(str(deck), "--select", "editorial-magazine", "--json")
+    assert r1.returncode == 0, r1.stderr
+    assert index_path.read_text(encoding="utf-8") == original_html
+    assert json.loads((deck / "style.json").read_text(encoding="utf-8"))["preset"] == "editorial-magazine"
+
+    # 2. Even passing --presets <chosen> --select <chosen> after generation preserves the 3-style board
+    r2 = run_cli(str(deck), "--presets", "swiss-data", "--select", "swiss-data", "--json")
+    assert r2.returncode == 0, r2.stderr
+    assert index_path.read_text(encoding="utf-8") == original_html
+    assert json.loads((deck / "style.json").read_text(encoding="utf-8"))["preset"] == "swiss-data"

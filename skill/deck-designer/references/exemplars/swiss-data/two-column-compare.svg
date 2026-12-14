@@ -7,7 +7,7 @@
     <rect x="64" y="140" width="1152" height="2" fill="#0F0F10"/>
   </g>
 
-  <g id="chart" data-pptx-role="chart" data-pptx-bounds="64 164 1152 420">
+  <g id="chart" data-pptx-bounds="64 164 1152 420">
     <text x="64" y="192" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="500" fill="#52525B">四大廊道早高峰轨道分担率变化（%）</text>
 
     <!-- Column axis headers (well below subtitle, zero collision) -->

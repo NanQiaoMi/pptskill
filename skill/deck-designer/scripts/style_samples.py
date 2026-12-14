@@ -4040,33 +4040,44 @@ def select_style(
     deck_dir: Path | str,
     selection: str | int,
     candidates: Sequence[Any] | str | Path | None = None,
+    *,
+    update_board: bool = False,
 ) -> dict[str, Any]:
-    """Persist the selected candidate as ``<deck>/style.json``."""
+    """Persist the selected candidate as ``<deck>/style.json`` and validate it.
+
+    By default ``update_board=False`` so selecting a style never overwrites an
+    existing multi-style comparison ``style_samples/index.html``.
+    """
 
     deck = Path(deck_dir).expanduser().resolve()
     sample_root = deck / "style_samples"
     manifest_path = sample_root / "candidates.json"
     manifest = _read_json(manifest_path)
 
-    if candidates is None:
-        if not manifest or not manifest.get("candidates"):
-            raise StyleSampleError(
-                "no style candidates found; run style_samples.py first or pass candidates"
-            )
+    selected: dict[str, Any] | None = None
+    entries: list[dict[str, Any]] = []
+    if manifest and manifest.get("candidates"):
         entries = _hydrate_entries(manifest["candidates"])
         sample = (
             SampleContent.from_dict(manifest["sample"])
             if isinstance(manifest.get("sample"), dict)
             else extract_sample_text(deck)
         )
+        try:
+            selected = _match_candidate(entries, selection)
+        except StyleSampleError:
+            selected = None
     else:
+        sample = extract_sample_text(deck)
+
+    if selected is None and candidates is not None:
         resolved = _resolve_candidates(candidates, deck)
-        entries = []
+        fallback_entries: list[dict[str, Any]] = []
         for candidate in resolved:
-            style = candidate["style"]
+            style_obj = candidate["style"]
             candidate_root = sample_root / candidate["slug"]
             svg_dir = candidate_root / "svg_output"
-            if is_flagship_style(style):
+            if is_flagship_style(style_obj):
                 slides = [
                     {"id": "cover", "label": "Cover", "file": FLAGSHIP_SAMPLE_FILES[0], "path": str(svg_dir / FLAGSHIP_SAMPLE_FILES[0])},
                     {"id": "data", "label": "Data / KPI", "file": FLAGSHIP_SAMPLE_FILES[1], "path": str(svg_dir / FLAGSHIP_SAMPLE_FILES[1])},
@@ -4084,7 +4095,7 @@ def select_style(
                     "data": slides[1]["path"],
                     "media": slides[2]["path"],
                     "slides": slides,
-                    "style": style,
+                    "style": style_obj,
                 }
             else:
                 slides = [
@@ -4101,17 +4112,32 @@ def select_style(
                     "cover": slides[0]["path"],
                     "content": slides[1]["path"],
                     "slides": slides,
-                    "style": style,
+                    "style": style_obj,
                 }
-            entries.append(entry_dict)
-        entries = _hydrate_entries(entries)
-        sample = (
-            SampleContent.from_dict(manifest["sample"])
-            if manifest and isinstance(manifest.get("sample"), dict)
-            else extract_sample_text(deck)
-        )
+            fallback_entries.append(entry_dict)
+        fallback_entries = _hydrate_entries(fallback_entries)
+        selected = _match_candidate(fallback_entries, selection)
+        if not entries:
+            entries = fallback_entries
 
-    selected = _match_candidate(entries, selection)
+    if selected is None:
+        # Allow direct selection by built-in preset name or style JSON path without prior generation
+        if isinstance(selection, str) and not selection.strip().isdigit():
+            loaded_style = load_preset(selection.strip())
+            preset_name = str(loaded_style.get("preset") or selection.strip())
+            slug = _slugify(preset_name)
+            selected = {
+                "index": 1,
+                "slug": slug,
+                "preset": preset_name,
+                "name": str(loaded_style.get("name") or preset_name),
+                "style": loaded_style,
+            }
+        else:
+            raise StyleSampleError(
+                "no style candidates found; run style_samples.py first or pass a preset name"
+            )
+
     style = _validate_style_dict(
         copy.deepcopy(selected["style"]),
         f"selected candidate {selected.get('slug')}",
@@ -4127,18 +4153,18 @@ def select_style(
         detail = "\n".join(f"- {error}" for error in validation.errors)
         raise StyleSampleError(f"style.json failed validation:\n{detail}")
 
-    manifest = manifest or {}
-    manifest.update(
-        {
-            "version": 1,
-            "deck": str(deck),
-            "sample": sample.to_dict(),
-            "selected": selected["slug"],
-            "candidates": [_public_candidate(entry) for entry in entries],
-        }
-    )
-    _write_json(manifest_path, manifest)
-    if any(Path(str(entry.get("cover") or "")).is_file() for entry in entries):
+    if update_board and entries and any(Path(str(entry.get("cover") or "")).is_file() for entry in entries):
+        manifest = manifest or {}
+        manifest.update(
+            {
+                "version": 1,
+                "deck": str(deck),
+                "sample": sample.to_dict(),
+                "selected": selected["slug"],
+                "candidates": [_public_candidate(entry) for entry in entries],
+            }
+        )
+        _write_json(manifest_path, manifest)
         index_path = sample_root / "index.html"
         index_path.write_text(
             render_comparison_board(
@@ -4149,6 +4175,10 @@ def select_style(
             ),
             encoding="utf-8",
         )
+    elif manifest and isinstance(manifest.get("candidates"), list):
+        manifest["selected"] = selected["slug"]
+        _write_json(manifest_path, manifest)
+
     return {
         "ok": True,
         "deck": str(deck),
@@ -4259,22 +4289,26 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     selection: dict[str, Any] | None = None
     try:
-        manifest_path = deck / "style_samples" / "candidates.json"
+        sample_root = deck / "style_samples"
+        manifest_path = sample_root / "candidates.json"
+        index_path = sample_root / "index.html"
         existing = _read_json(manifest_path)
-        select_only = (
-            bool(args.select)
-            and not args.presets
-            and not args.title
-            and not args.subtitle
-            and not args.points
-            and bool(existing and existing.get("candidates"))
+        has_existing_board = index_path.is_file() and bool(existing and existing.get("candidates"))
+        has_copy_overrides = bool(args.title or args.subtitle or args.points)
+        select_only = bool(args.select) and not has_copy_overrides and (
+            not args.presets or has_existing_board
         )
         if select_only:
-            selection = select_style(deck, args.select or "")
+            selection = select_style(
+                deck,
+                args.select or "",
+                candidates=args.presets if not has_existing_board else None,
+                update_board=False,
+            )
             result = {
                 "ok": True,
                 "deck": str(deck),
-                "index": str(deck / "style_samples" / "index.html"),
+                "index": str(index_path),
                 "manifest": str(manifest_path),
                 "sample": (existing or {}).get("sample"),
                 "candidates": [
@@ -4291,7 +4325,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 points=args.points,
             )
             if args.select:
-                selection = select_style(deck, args.select)
+                selection = select_style(deck, args.select, update_board=True)
     except (StyleSampleError, OSError, ValueError) as exc:
         if args.json:
             print(json.dumps({"ok": False, "errors": [str(exc)]}, ensure_ascii=False))

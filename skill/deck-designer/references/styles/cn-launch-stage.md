@@ -44,13 +44,13 @@ C07=650  C08=745  C09=840  C10=935  C11=1030 C12=1125
 
 ## 2. 字体阶梯与排版角色
 
-以高爆发力的中文重黑体为第一主角：**Source Han Sans SC（思源黑体 Heavy `900` / Bold `700`）** 搭配 **Inter Display / Inter**（负责金属感大数字与英文型号）。中文粗重笔画在大屏远距观看时拥有极强存在感。
+以高爆发力的中文重黑体为第一主角：**Inter Display / Inter**（负责金属感大数字与英文型号，按拉丁前置规则排在字体栈首位）搭配 **Source Han Sans SC（思源黑体 Heavy `900` / Bold `700`）**（负责中文粗重笔画的大屏存在感）。
 
 | 角色 | 主字体（`family`） | 跨平台回退栈（`fallback`） | 字重 | 基准字号 | 允许区间 | 行高 | 字距（`tracking`） | 用途 |
 |---|---|---|---:|---:|---|---:|---:|---|
-| `display` | `Source Han Sans SC, Inter Display` | `Microsoft YaHei, Segoe UI, PingFang SC, sans-serif` | `900` | `96px` | `80–128px` | `1.08` | `-0.02em` | 发布会封面大字、章节页大字报、核心主张 |
-| `heading` | `Source Han Sans SC, Inter` | `Microsoft YaHei, Segoe UI, PingFang SC, sans-serif` | `700` | `48px` | `44–56px` | `1.20` | `-0.015em` | 特性页结论标题、对比页总命题 |
-| `body` | `Source Han Sans SC, Inter` | `Microsoft YaHei, Segoe UI, PingFang SC, sans-serif` | `400` | `24px` | `22–28px` | `1.55` | `0.0em` | 简短规格说明、舞台阐述（每块 ≤ 30 字） |
+| `display` | `Inter Display, Source Han Sans SC` | `Segoe UI, Microsoft YaHei, PingFang SC, sans-serif` | `900` | `96px` | `80–128px` | `1.08` | `-0.02em` | 发布会封面大字、章节页大字报、核心主张 |
+| `heading` | `Inter, Source Han Sans SC` | `Segoe UI, Microsoft YaHei, PingFang SC, sans-serif` | `700` | `48px` | `44–56px` | `1.20` | `-0.015em` | 特性页结论标题、对比页总命题 |
+| `body` | `Inter, Source Han Sans SC` | `Segoe UI, Microsoft YaHei, PingFang SC, sans-serif` | `400` | `24px` | `22–28px` | `1.55` | `0.0em` | 简短规格说明、舞台阐述（每块 ≤ 30 字） |
 | `numeric` | `Inter Display, Source Han Sans SC` | `Segoe UI, Arial, sans-serif` | `800` | `136px` | `112–156px` | `0.96` | `-0.03em` | 震撼数字页（如 `1000 km`、`2.8×`、`120 TOPS`） |
 | `caption` | `Inter, Source Han Sans SC` | `Segoe UI, Microsoft YaHei, sans-serif` | `500` | `16px` | `16–18px` | `1.40` | `0.06em` | 顶部章节代号、指标单位副注、实验室口径 |
 
@@ -60,6 +60,7 @@ C07=650  C08=745  C09=840  C10=935  C11=1030 C12=1125
 2. **大字报短句**：`display` 标题严格控制在 6–14 个汉字内（1–2 行），让大屏视觉冲击在 1 秒内命中。
 3. **居中仪式感与左齐清晰度分工**：封面、章节页、超大数字冲击页、收尾页用**中心轴对称居中**；左右图文页、数据对比页切回**左对齐**以利扫描。
 4. **深底文字亮度控制**：正文用 `#F8FAFC`（高对比），辅助解释用 `#94A3B8`（7.76:1），确保在暗场与微光上永远锐利可读。
+5. **纯文字页大屏体量与垂直平衡（`three-pillar` / `timeline` / `two-column-compare`）**：当页面无大图且正文合计 ≤ 40 个汉字时，正文必须提升至 **`≥ 24px`**（24–28px）；主体内容块在安全区（`y: 64..656`）内垂直居中或向下锚定至 `y ≈ 520..580`（避免所有文字挤在上半屏、下半屏 ≥ 35% 死空），并可按 DNA 为每栏配 64–96px 超大序号或引入 1 件 M8 3D 透明抠图锚定视觉重心。
 
 ---
 

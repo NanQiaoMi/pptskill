@@ -11,9 +11,7 @@
       <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <g id="bg" data-pptx-role="background" data-pptx-bounds="0 0 1280 720">
-    <rect x="0" y="0" width="1280" height="720" fill="#07090F"/>
-  </g>
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#07090F"/>
   <g id="stage-backdrop" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">
     <image href="images/xingheng-cover.jpg" x="0" y="0" width="1280" height="720" preserveAspectRatio="xMidYMid slice"/>
     <rect x="0" y="0" width="1280" height="720" fill="url(#coverStageGlow)"/>
@@ -23,7 +21,7 @@
     <text x="640" y="98" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" letter-spacing="3.5" fill="#22D3EE">2026 星衡秋季旗舰发布会</text>
   </g>
   <g id="headline" data-pptx-bounds="160 128 960 212">
-    <text x="640" y="224" text-anchor="middle" font-family="'Source Han Sans SC', 'Inter Display', sans-serif" font-size="96" font-weight="900" letter-spacing="-2" fill="#F8FAFC">
+    <text x="640" y="224" text-anchor="middle" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="96" font-weight="900" letter-spacing="-2" fill="#F8FAFC">
       <tspan x="640" dy="0">星衡 X3</tspan>
       <tspan x="640" dy="92" font-size="52" font-weight="700" letter-spacing="-0.8" fill="#F8FAFC">智驾算力，越级而生</tspan>
     </text>

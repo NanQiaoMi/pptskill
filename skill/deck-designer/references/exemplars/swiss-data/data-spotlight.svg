@@ -21,7 +21,7 @@
     <rect x="446" y="176" width="1" height="400" fill="#D4D4D8"/>
   </g>
 
-  <g id="chart" data-pptx-role="chart" data-pptx-bounds="468 176 748 400">
+  <g id="chart" data-pptx-bounds="468 176 748 400">
     <text x="468" y="212" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">早高峰方式分担率（%）</text>
 
     <!-- Subtle vertical reference gridlines (20%, 40%, 60%) -->

@@ -21,8 +21,9 @@
 | 栏数 / 栏距 | 默认 12 栏、栏距 20px、单栏宽 75px（**以风格 DNA `grid` 覆盖**） |
 | 基线 | 8px；所有 y 坐标尽量取 8 的倍数 |
 | 模块间距 | 24 / 32 / 48px 三档；默认 32px |
-| 正文字号（`body`） | **≥ 22px**（推荐 `22–28px`，按 `style.json` `type.roles.body` 设定） |
+| 正文字号（`body`） | **≥ 22px**（推荐 `22–28px`，按 `style.json` `type.roles.body` 设定；**纯文字页正文合计 ≤ 40 个汉字时，正文须 ≥ 24px**） |
 | 最小可读字号（`caption`） | **≥ 16px**（硬下限 `16px`；仅 `footer`/`page-number` 页码豁免至 `≥ 12px`） |
+| 纯文字页垂直平衡 | 非 `statement` 的纯文字原型（如 `three-pillar`、`timeline`、`two-column-compare`）严禁把全部内容挤在安全区顶部 55% 而让下半屏 ≥ 35% 空置；须将内容块垂直居中/向下锚定至 `y ≈ 520–580`，必要时按风格 DNA 加入 1 张配图或大号序号（`48–96px`）稳住大屏重心（受 `deck_lint.py` `CONTENT_VERTICAL_BALANCE` 检查） |
 
 12 栏的起点：
 
@@ -440,6 +441,8 @@ skill/deck-designer/references/exemplars/<style_id>/<archetype>.{svg,png,md}
 
 每栏最多：标题 8 字 + 正文 20 字；三栏合计不超过 84 字。
 
+> **1280×720 大屏纯文字平衡指引**：若三栏合计正文 ≤ 40 个汉字，正文须提至 **`≥ 24px`**（24–28px），并将三栏内容块（含大号序号 `48–80px` 或细线横排三行）在安全区内垂直居中/向下锚定至 `y ≈ 520–580`，或按风格 DNA 配 1 张纪实图/3D 抠图，杜绝“上半屏挤满、下半屏全空”。
+
 ### 图片安全区
 
 每栏可放 40×40 线性图标，位于栏顶；图标必须同一套线宽与圆角。
@@ -486,6 +489,8 @@ skill/deck-designer/references/exemplars/<style_id>/<archetype>.{svg,png,md}
 | `source` | `800 504 400 40` |
 
 时间轴轴线建议 `y=352`，作为 decoration；节点圆点直径 12px。
+
+> **1280×720 大屏纯文字平衡指引**：时间轴若仅有简短节点说明（合计正文 ≤ 40 个汉字），节点正文须 **`≥ 24px`**；可采用上下交错节点、增大时间轴纵跨度（或底部结论/里程碑锚点落至 `y ≈ 520–580`），必要时按风格 DNA 加入大号阶段年份（`48–72px`）或 1 张配图，防止所有内容堆在安全区顶部 55% 以内。
 
 ### 图片安全区
 
@@ -839,7 +844,7 @@ skill/deck-designer/references/exemplars/<style_id>/<archetype>.{svg,png,md}
 ## 17. `table-matrix`
 
 **沟通任务**：展示多维比较、优先级、评分、能力矩阵。
-**范例页**：`references/exemplars/<style_id>/table-matrix.{png,svg,md}`（坐标蓝图以所选风格 DNA 网格覆盖；`swiss-data` / `editorial-magazine` 采用经典三线表 + `tabular-nums` 右对齐数字）
+**范例页**：`references/exemplars/<style_id>/table-matrix.{png,svg,md}`（坐标蓝图以所选风格 DNA 网格覆盖；`swiss-data` / `editorial-magazine` 采用经典三线表 + `'Inter'` `text-anchor="end"` 右对齐数字）
 
 | 项目 | 规范 |
 |---|---|

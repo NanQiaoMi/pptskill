@@ -224,6 +224,15 @@
       "type": "string",
       "minLength": 1
     },
+    "cutout_direction": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional material/lighting direction for kind='cutout' transparent assets (never includes backdrop or shadow instructions)."
+    },
+    "image_edge_fade": {
+      "type": "boolean",
+      "description": "Style-level default for photo perimeter edge feathering in image_pipeline.py select (overridable per image or via --edge-fade/--no-edge-fade)."
+    },
     "motion_language": {
       "type": "string",
       "enum": ["apple", "material", "claude"]

@@ -205,16 +205,16 @@ SVG_03 = SVG_HEADER.format(role="content") + """
     <text x="80" y="168" font-size="40" font-weight="bold" fill="#111111">清晰来自三个动作</text>
   </g>
   <g id="p1" data-pptx-bounds="80 260 340 260">
-    <text x="80" y="320" font-size="20" fill="#111111">统一入口</text>
-    <text x="80" y="360" font-size="20" fill="#6B6B6B">把信息收进一个工作台。</text>
+    <text x="80" y="340" font-size="24" fill="#111111">统一入口</text>
+    <text x="80" y="420" font-size="24" fill="#6B6B6B">把信息收进一个工作台。</text>
   </g>
   <g id="p2" data-pptx-bounds="450 260 340 260">
-    <text x="450" y="320" font-size="20" fill="#111111">减少切换</text>
-    <text x="450" y="360" font-size="20" fill="#6B6B6B">让上下文留在原地。</text>
+    <text x="450" y="340" font-size="24" fill="#111111">减少切换</text>
+    <text x="450" y="420" font-size="24" fill="#6B6B6B">让上下文留在原地。</text>
   </g>
   <g id="p3" data-pptx-bounds="820 260 340 260">
-    <text x="820" y="320" font-size="20" fill="#111111">沉淀决策</text>
-    <text x="820" y="360" font-size="20" fill="#6B6B6B">会议结束即形成记录。</text>
+    <text x="820" y="340" font-size="24" fill="#111111">沉淀决策</text>
+    <text x="820" y="420" font-size="24" fill="#6B6B6B">会议结束即形成记录。</text>
   </g>
 </svg>
 """

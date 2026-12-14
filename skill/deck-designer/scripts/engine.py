@@ -724,6 +724,39 @@ def _calibration_sizes(style: dict[str, Any]) -> dict[str, int]:
     }
 
 
+CALIBRATION_ROLE_MAP: dict[str, str] = {
+    "body": "body",
+    "subtitle": "body",
+    "title": "heading",
+    "hero": "display",
+    "kicker": "caption",
+    "caption": "caption",
+}
+
+
+def _calibration_families(
+    style: dict[str, Any],
+    language: str,
+) -> dict[str, str]:
+    type_spec = style["type"]
+    default_family = (
+        str(type_spec["latin"])
+        if language.casefold().startswith("en")
+        else str(type_spec["cjk"])
+    )
+    roles_spec = type_spec.get("roles")
+    families: dict[str, str] = {}
+    for name in CALIBRATION_ROLES:
+        role_family = default_family
+        if isinstance(roles_spec, dict) and roles_spec:
+            mapped_key = CALIBRATION_ROLE_MAP.get(name, name)
+            spec = roles_spec.get(mapped_key)
+            if isinstance(spec, dict) and isinstance(spec.get("family"), str) and spec["family"].strip():
+                role_family = spec["family"].strip()
+        families[name] = role_family
+    return families
+
+
 def calibrate_typography(
     deck_dir: Path | str,
     *,
@@ -740,18 +773,14 @@ def calibrate_typography(
     if not style_file.is_absolute():
         style_file = (Path.cwd() / style_file).resolve()
     style = _load_valid_json(style_file, "style")
-    type_spec = style["type"]
     roles = _calibration_sizes(style)
     language = _deck_language(deck)
-    family = (
-        str(type_spec["latin"])
-        if language.casefold().startswith("en")
-        else str(type_spec["cjk"])
-    )
+    role_families = _calibration_families(style, language)
+    family = role_families["body"]
 
     arguments = ["calibrate", str(deck)]
     for name in CALIBRATION_ROLES:
-        arguments.extend(["--role", f"{name}:{family}:{roles[name]}"])
+        arguments.extend(["--role", f"{name}:{role_families[name]}:{roles[name]}"])
     result = _run_engine_script("text_measure.py", arguments)
 
     output_path = deck / "validation" / "typography_calibration.txt"
@@ -762,6 +791,7 @@ def calibrate_typography(
         "deck": str(deck),
         "path": str(output_path),
         "roles": roles,
+        "role_families": role_families,
         "family": family,
         "language": language,
         "stdout": result.stdout,
@@ -1256,8 +1286,9 @@ def authoring_brief(
                 "(e.g. `'Source Serif 4'`, `'Source Han Sans SC'`, `'Source Han Serif SC'`) MUST "
                 "be wrapped in single quotes inside SVG `font-family=\"...\"`; unquoted digits "
                 "cause headless Chrome to silently discard the entire declaration.",
-                "- **Tabular numerals**: set `font-variant-numeric=\"tabular-nums\"` on KPI / "
-                "table / chart numerals (and `text-anchor=\"end\"` for right-aligned table columns).",
+                "- **Numeric alignment**: use `'Inter'` + `text-anchor=\"end\"` for right-aligned "
+                "table / KPI / chart columns. **Do NOT write `font-variant-numeric`** in SVG "
+                "(it is not registered by the ppt-master engine contract and fails quality-check).",
             ]
         )
     else:
@@ -1339,7 +1370,8 @@ def authoring_brief(
             "- [ ] **`FONT_ROLE_MISMATCH`**: use only font families declared in `style.json` "
             "`type.roles` (properly single-quoted).",
             "- [ ] **`PROGRESS_BAR_DECOR`**: zero ornamental track+fill progress bars outside named "
-            "chart groups (`id=\"...-chart\"` or `data-pptx-role=\"chart\"`).",
+            "chart groups (`id=\"chart\"` or `id=\"<x>-chart\"`; do NOT write `data-pptx-role=\"chart\"`, "
+            "which is unregistered in the engine).",
             "- [ ] **No programmer art & Style-DNA-driven craft**: never fill empty halves with bare "
             "circles, empty boxes, or hand-drawn stick-figure icons. Only use icons (`engine.py "
             "sync-icons`), gradients, shadows, or M8 transparent cutouts when explicitly permitted "
@@ -2316,11 +2348,20 @@ def export_deck(
         fonts_dir=fonts_dir,
     )
 
+    latest_pptx = exported
+    if explicit_output is None:
+        stable_path = (deck / "exports" / f"{deck.name}.pptx").resolve()
+        if exported.resolve() != stable_path:
+            stable_path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(exported, stable_path)
+            latest_pptx = stable_path
+
     if return_report:
         return {
             "ok": True,
             "deck": str(deck),
             "pptx": str(exported),
+            "latest_pptx": str(latest_pptx),
             "with_notes": with_notes,
             "embed_fonts": embed_fonts,
             "bundle_fonts": bundle_fonts,
@@ -2478,7 +2519,9 @@ def g4_verify(
     if md_path is not None:
         md_file = Path(md_path).expanduser()
         if not md_file.is_absolute():
-            md_file = (deck / md_file).resolve()
+            md_file = (Path.cwd() / md_file).resolve()
+        else:
+            md_file = md_file.resolve()
         md_file.parent.mkdir(parents=True, exist_ok=True)
         md_file.write_text(
             vr_mod.render_markdown_section(vr_eval, vr_rounds, deck),
@@ -2699,6 +2742,9 @@ def _command_export(args: argparse.Namespace) -> int:
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return 0
     print(f"Exported PPTX: {report['pptx']}")
+    latest_pptx = report.get("latest_pptx")
+    if latest_pptx and latest_pptx != report["pptx"]:
+        print(f"Latest PPTX: {latest_pptx}")
     font_embed = report.get("font_embed") or {}
     status = font_embed.get("status", "skipped")
     if status == "embedded":

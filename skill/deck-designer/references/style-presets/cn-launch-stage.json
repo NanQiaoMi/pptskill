@@ -32,24 +32,24 @@
     "body_px": 24,
     "roles": {
       "display": {
-        "family": "Source Han Sans SC, Inter Display",
-        "fallback": "Microsoft YaHei, Segoe UI, PingFang SC, sans-serif",
+        "family": "Inter Display, Source Han Sans SC",
+        "fallback": "Segoe UI, Microsoft YaHei, PingFang SC, sans-serif",
         "weight": 900,
         "size_px": 96,
         "line_height": 1.08,
         "tracking": -0.02
       },
       "heading": {
-        "family": "Source Han Sans SC, Inter",
-        "fallback": "Microsoft YaHei, Segoe UI, PingFang SC, sans-serif",
+        "family": "Inter, Source Han Sans SC",
+        "fallback": "Segoe UI, Microsoft YaHei, PingFang SC, sans-serif",
         "weight": 700,
         "size_px": 48,
         "line_height": 1.2,
         "tracking": -0.015
       },
       "body": {
-        "family": "Source Han Sans SC, Inter",
-        "fallback": "Microsoft YaHei, Segoe UI, PingFang SC, sans-serif",
+        "family": "Inter, Source Han Sans SC",
+        "fallback": "Segoe UI, Microsoft YaHei, PingFang SC, sans-serif",
         "weight": 400,
         "size_px": 24,
         "line_height": 1.55,
@@ -75,6 +75,7 @@
   },
   "shape_language": "深色体育馆舞台、中心轴对称光带、受控径向冷光与超重黑大字报；极简光束线替代密集卡片边框",
   "image_direction": "Dramatic flagship hardware keynote stage photography on a deep obsidian dark studio backdrop (#07090F), sculpted dark anodized titanium and precision dark glass surfaces catching a single razor-clean cyan-blue rim light (#22D3EE) and subtle volumetric horizon haze, cinematic macro depth of field, monumental industrial presence, vast dark uncluttered negative space on the designated text edge for bright white typography, Apple/Huawei stadium launch aesthetic, zero cluttered props, zero multicolored neon rainbow, no text or watermarks.",
+  "image_edge_fade": true,
   "signature_moves": [
     "中心对称揭幕封面：96px 重黑主标题 + 地平线极光青细光带 + 柔和径向舞台聚光",
     "136px 震撼数字冲击页：单核心倍数居中，下方两条无框并排硬核参数",
