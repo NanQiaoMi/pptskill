@@ -1,0 +1,94 @@
+{
+  "name": "国内大厂发布会",
+  "description": "深邃曜石舞台、中心对称大字报、136px 震撼数字冲击与受控极光青光束及 3D 透明抠图主视觉。",
+  "preset": "cn-launch-stage",
+  "tier": "flagship",
+  "dna_doc": "references/styles/cn-launch-stage.md",
+  "engine": {
+    "visual_style": "dark-tech",
+    "mode": "showcase"
+  },
+  "palette": {
+    "bg": "#07090F",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8",
+    "accent": "#22D3EE",
+    "surface": "#101624",
+    "border": "#1E293B"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 80,
+    "margin_y": 64,
+    "gutter": 20,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter Display",
+    "cjk": "Source Han Sans SC",
+    "display": "Source Han Sans SC",
+    "title_weight": 900,
+    "scale": 1.48,
+    "body_px": 24,
+    "roles": {
+      "display": {
+        "family": "Source Han Sans SC, Inter Display",
+        "fallback": "Microsoft YaHei, Segoe UI, PingFang SC, sans-serif",
+        "weight": 900,
+        "size_px": 96,
+        "line_height": 1.08,
+        "tracking": -0.02
+      },
+      "heading": {
+        "family": "Source Han Sans SC, Inter",
+        "fallback": "Microsoft YaHei, Segoe UI, PingFang SC, sans-serif",
+        "weight": 700,
+        "size_px": 48,
+        "line_height": 1.2,
+        "tracking": -0.015
+      },
+      "body": {
+        "family": "Source Han Sans SC, Inter",
+        "fallback": "Microsoft YaHei, Segoe UI, PingFang SC, sans-serif",
+        "weight": 400,
+        "size_px": 24,
+        "line_height": 1.55,
+        "tracking": 0.0
+      },
+      "numeric": {
+        "family": "Inter Display, Source Han Sans SC",
+        "fallback": "Segoe UI, Arial, sans-serif",
+        "weight": 800,
+        "size_px": 136,
+        "line_height": 0.96,
+        "tracking": -0.03
+      },
+      "caption": {
+        "family": "Inter, Source Han Sans SC",
+        "fallback": "Segoe UI, Microsoft YaHei, sans-serif",
+        "weight": 500,
+        "size_px": 16,
+        "line_height": 1.4,
+        "tracking": 0.06
+      }
+    }
+  },
+  "shape_language": "深色体育馆舞台、中心轴对称光带、受控径向冷光与超重黑大字报；极简光束线替代密集卡片边框",
+  "image_direction": "Dramatic flagship hardware keynote stage photography on a deep obsidian dark studio backdrop (#07090F), sculpted dark anodized titanium and precision dark glass surfaces catching a single razor-clean cyan-blue rim light (#22D3EE) and subtle volumetric horizon haze, cinematic macro depth of field, monumental industrial presence, vast dark uncluttered negative space on the designated text edge for bright white typography, Apple/Huawei stadium launch aesthetic, zero cluttered props, zero multicolored neon rainbow, no text or watermarks.",
+  "signature_moves": [
+    "中心对称揭幕封面：96px 重黑主标题 + 地平线极光青细光带 + 柔和径向舞台聚光",
+    "136px 震撼数字冲击页：单核心倍数居中，下方两条无框并排硬核参数",
+    "章节大字报：220px 低透明底纹章号叠加 88px 重黑章节名与短光束",
+    "左 6 栏硬核规格 + 右 6 栏 M8 3D 透明抠图主视觉与聚光底晕",
+    "暗场双柱强反差对比：旧方案低亮度灰调 vs 新旗舰极光青高亮条"
+  ],
+  "forbidden": [
+    "禁止单页堆砌 4+ 个 SaaS 后台小卡片或卡片套卡片",
+    "禁止多色药丸标签轰炸页面",
+    "禁止正文小于 22px 或口径注脚小于 16px，单页文字块不超过 5 个",
+    "禁止在深色舞台上贴带白底或灰底矩形框的图片",
+    "禁止彩虹多色霓虹光效与无真实刻度的假进度条"
+  ],
+  "motion_language": "apple",
+  "reference_images": []
+}

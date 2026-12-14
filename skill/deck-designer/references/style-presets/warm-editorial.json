@@ -2,6 +2,7 @@
   "name": "暖色编辑",
   "description": "纸张底色、衬线标题与报刊式分栏，适合有观点、有叙事的长内容。",
   "preset": "warm-editorial",
+  "tier": "legacy",
   "engine": {
     "visual_style": "editorial",
     "mode": "narrative"

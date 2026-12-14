@@ -2,6 +2,7 @@
   "name": "学术清爽",
   "description": "白底、衬线正文与数据新闻式图表语法，适合研究报告、复盘与严谨论证。",
   "preset": "academic-clarity",
+  "tier": "legacy",
   "engine": {
     "visual_style": "data-journalism",
     "mode": "pyramid"

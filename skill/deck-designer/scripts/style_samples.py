@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Stage 4 / Gate G2 style sample generator.
 
-The module renders two canonical ppt-master Quick SVGs per style candidate
-(cover + content), writes a self-contained side-by-side comparison board, and
-can persist the selected style as ``<deck>/style.json``.
+The module renders canonical ppt-master Quick SVGs per style candidate
+(three slides per flagship style: cover, data/KPI, image+text; two slides
+per legacy style: cover + content), writes a self-contained side-by-side
+comparison board, and can persist the selected style as ``<deck>/style.json``.
 """
 
 from __future__ import annotations
@@ -26,13 +27,14 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 SKILL_DIR = SCRIPTS_DIR.parent
 PRESET_DIR = SKILL_DIR / "references" / "style-presets"
 
-DEFAULT_PRESETS = (
-    "swiss-minimal",
-    "warm-editorial",
-    "dark-tech",
+FLAGSHIP_PRESETS = (
+    "keynote-apple",
+    "editorial-magazine",
+    "swiss-data",
+    "cn-launch-stage",
 )
 
-ALL_PRESETS = (
+LEGACY_PRESETS = (
     "swiss-minimal",
     "warm-editorial",
     "dark-tech",
@@ -43,7 +45,16 @@ ALL_PRESETS = (
     "warm-humanist",
 )
 
+DEFAULT_PRESETS = (
+    "keynote-apple",
+    "editorial-magazine",
+    "swiss-data",
+)
+
+ALL_PRESETS = FLAGSHIP_PRESETS + LEGACY_PRESETS
+
 SAMPLE_FILES = ("01_cover.svg", "02_content.svg")
+FLAGSHIP_SAMPLE_FILES = ("01_cover.svg", "02_data.svg", "03_media.svg")
 
 PURPOSE_LABELS = {
     "product-launch": "产品发布",
@@ -421,12 +432,20 @@ def list_presets() -> list[str]:
     return names
 
 
+def is_flagship_style(style: dict[str, Any]) -> bool:
+    """Return True when a style dictionary declares tier == 'flagship'."""
+
+    return str(style.get("tier") or "legacy").casefold() == "flagship"
+
+
 def preset_info(name: str) -> dict[str, Any]:
     style = load_preset(name)
     return {
         "name": name,
         "display_name": style.get("name") or name,
         "description": style.get("description") or "",
+        "tier": str(style.get("tier") or "legacy"),
+        "dna_doc": style.get("dna_doc"),
         "visual_style": style.get("engine", {}).get("visual_style"),
         "mode": style.get("engine", {}).get("mode"),
         "motion_language": style.get("motion_language"),
@@ -632,6 +651,8 @@ def _rect(
     rx: float | None = None,
     stroke: str | None = None,
     stroke_width: float | None = None,
+    fill_opacity: float | None = None,
+    stroke_opacity: float | None = None,
 ) -> str:
     attributes = [
         f'x="{int(round(x))}"',
@@ -646,6 +667,10 @@ def _rect(
         attributes.append(f'stroke="{stroke}"')
     if stroke_width is not None:
         attributes.append(f'stroke-width="{stroke_width:g}"')
+    if fill_opacity is not None:
+        attributes.append(f'fill-opacity="{fill_opacity:g}"')
+    if stroke_opacity is not None:
+        attributes.append(f'stroke-opacity="{stroke_opacity:g}"')
     return f"<rect {' '.join(attributes)}/>"
 
 
@@ -657,6 +682,8 @@ def _circle(
     *,
     stroke: str | None = None,
     stroke_width: float | None = None,
+    fill_opacity: float | None = None,
+    stroke_opacity: float | None = None,
 ) -> str:
     attributes = [
         f'cx="{int(round(cx))}"',
@@ -668,6 +695,10 @@ def _circle(
         attributes.append(f'stroke="{stroke}"')
     if stroke_width is not None:
         attributes.append(f'stroke-width="{stroke_width:g}"')
+    if fill_opacity is not None:
+        attributes.append(f'fill-opacity="{fill_opacity:g}"')
+    if stroke_opacity is not None:
+        attributes.append(f'stroke-opacity="{stroke_opacity:g}"')
     return f"<circle {' '.join(attributes)}/>"
 
 
@@ -682,6 +713,8 @@ def _text(
     anchor: str | None = None,
     italic: bool = False,
     letter_spacing: float | None = None,
+    font_family: str | None = None,
+    opacity: float | None = None,
 ) -> str:
     attributes = [
         f'x="{int(round(x))}"',
@@ -689,14 +722,19 @@ def _text(
         f'font-size="{int(round(size))}"',
         f'fill="{fill}"',
     ]
+    if font_family:
+        escaped_family = xml_escape(font_family, {'"': "&quot;"})
+        attributes.append(f'font-family="{escaped_family}"')
     if weight is not None:
         attributes.append(f'font-weight="{weight}"')
     if anchor:
         attributes.append(f'text-anchor="{anchor}"')
     if italic:
         attributes.append('font-style="italic"')
-    if letter_spacing is not None:
+    if letter_spacing is not None and abs(letter_spacing) > 1e-6:
         attributes.append(f'letter-spacing="{letter_spacing:g}"')
+    if opacity is not None:
+        attributes.append(f'opacity="{opacity:g}"')
     return f"<text {' '.join(attributes)}>{xml_escape(str(value))}</text>"
 
 
@@ -711,6 +749,8 @@ def _text_lines(
     weight: str | int | None = None,
     anchor: str | None = None,
     italic: bool = False,
+    letter_spacing: float | None = None,
+    font_family: str | None = None,
 ) -> str:
     visible = [line for line in lines if line]
     if not visible:
@@ -722,12 +762,17 @@ def _text_lines(
         f'font-size="{int(round(size))}"',
         f'fill="{fill}"',
     ]
+    if font_family:
+        escaped_family = xml_escape(font_family, {'"': "&quot;"})
+        attributes.append(f'font-family="{escaped_family}"')
     if weight is not None:
         attributes.append(f'font-weight="{weight}"')
     if anchor:
         attributes.append(f'text-anchor="{anchor}"')
     if italic:
         attributes.append('font-style="italic"')
+    if letter_spacing is not None and abs(letter_spacing) > 1e-6:
+        attributes.append(f'letter-spacing="{letter_spacing:g}"')
     spans = "".join(
         f'<tspan x="{int(round(x))}" dy="{step}">{xml_escape(line)}</tspan>'
         for line in visible[1:]
@@ -746,11 +791,11 @@ def _text_width(value: str, size: float) -> float:
     width = 0.0
     for character in value:
         if character.isspace():
-            width += size * 0.32
+            width += size * 0.34
         elif _is_cjk(character):
-            width += size
+            width += size * 1.08
         else:
-            width += size * 0.56
+            width += size * 0.58
     return width
 
 
@@ -771,6 +816,64 @@ _WORD_TOKEN_RE = re.compile(
     r"[A-Za-z0-9]+(?:[._/+%#-][A-Za-z0-9]+)*|\s+|.",
     re.UNICODE,
 )
+_NO_LINE_START_PUNCT = frozenset("。，、；：！？）》」』）】.,;:!?%‰")
+
+
+def _needs_css_font_quotes(name: str) -> bool:
+    tokens = name.split()
+    if not tokens:
+        return False
+    for token in tokens:
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_-]*", token):
+            return True
+    return False
+
+
+def _rebalance_two_lines(
+    text: str,
+    tokens: list[str],
+    width: float,
+    size: float,
+) -> list[str] | None:
+    total_w = _text_width(text, size)
+    # 1. Prefer a clean punctuation split when both halves fit and look balanced.
+    for sep in ("：", ":", "，", "、", "—", " · "):
+        idx = text.find(sep)
+        if 2 <= idx <= len(text) - 3:
+            left = text[: idx + len(sep)].strip()
+            right = text[idx + len(sep) :].strip()
+            if not left or not right or right[0] in _NO_LINE_START_PUNCT:
+                continue
+            lw = _text_width(left, size)
+            rw = _text_width(right, size)
+            if (
+                lw <= width
+                and rw <= width
+                and min(lw, rw) >= total_w * 0.24
+            ):
+                return [left, right]
+
+    # 2. Otherwise search for a balanced split avoiding orphans & line-start punctuation.
+    non_space_indices = [i for i, tok in enumerate(tokens) if not tok.isspace()]
+    best_pair: tuple[str, str] | None = None
+    best_diff = float("inf")
+    for split_pos in non_space_indices[1:]:
+        left = "".join(tokens[:split_pos]).strip()
+        right = "".join(tokens[split_pos:]).strip()
+        if not left or not right:
+            continue
+        if right[0] in _NO_LINE_START_PUNCT:
+            continue
+        if len(right) <= 2 or len(left) <= 2:
+            continue
+        lw = _text_width(left, size)
+        rw = _text_width(right, size)
+        if lw <= width and rw <= width and abs(lw - rw) < best_diff:
+            best_diff = abs(lw - rw)
+            best_pair = (left, right)
+    if best_pair is not None:
+        return [best_pair[0], best_pair[1]]
+    return None
 
 
 def _wrap_text(
@@ -783,7 +886,27 @@ def _wrap_text(
     text = re.sub(r"\s+", " ", str(value or "")).strip()
     if not text:
         return [""]
+    if _text_width(text, size) <= width:
+        return [text]
+
     tokens = _WORD_TOKEN_RE.findall(text)
+
+    # For 2-line blocks, prefer clean punctuation breaks immediately.
+    if max_lines == 2 and _text_width(text, size) <= width * 1.96:
+        for sep in ("：", ":", "，", "—", " · "):
+            idx = text.find(sep)
+            if 2 <= idx <= len(text) - 3:
+                left = text[: idx + len(sep)].strip()
+                right = text[idx + len(sep) :].strip()
+                if (
+                    left
+                    and right
+                    and right[0] not in _NO_LINE_START_PUNCT
+                    and _text_width(left, size) <= width
+                    and _text_width(right, size) <= width
+                ):
+                    return [left, right]
+
     lines: list[str] = []
     current = ""
     for token in tokens:
@@ -792,11 +915,21 @@ def _wrap_text(
                 current += " "
             continue
         candidate = (current + token).strip()
+        # Allow tiny punctuation overhang so closing punctuation never orphans onto the next line.
+        if token in _NO_LINE_START_PUNCT and current and _text_width(candidate, size) <= width + size * 0.6:
+            current = candidate
+            continue
         if not current or _text_width(candidate, size) <= width:
             current = candidate
             continue
-        lines.append(current.strip())
-        current = token
+        if token in _NO_LINE_START_PUNCT and len(current) >= 2:
+            # Pull the preceding character down with the punctuation instead of starting with punctuation.
+            carry = current[-1]
+            lines.append(current[:-1].strip())
+            current = carry + token
+        else:
+            lines.append(current.strip())
+            current = token
         if len(lines) == max_lines:
             current = (lines[-1] + " " + current).strip()
             lines[-1] = _truncate_to_width(current, width, size)
@@ -813,50 +946,38 @@ def _wrap_text(
             )
     if not lines:
         lines = [text]
-    if len(lines) == 2 and max_lines == 2:
+
+    # Rebalance 2-line wraps when the second line is an orphan or starts mid-phrase awkwardly.
+    if len(lines) == 2 and not lines[-1].endswith("…"):
         second = lines[1].strip()
-        if len(second) <= 2 and len(lines[0]) >= 6:
-            # Prefer a natural punctuation break before falling back to balanced split.
-            combined = text
-            for sep in ("：", ":", "，", "、", " · "):
-                idx = combined.find(sep)
-                if 2 <= idx <= len(combined) - 3:
-                    left = combined[: idx + len(sep)].strip()
-                    right = combined[idx + len(sep) :].strip()
-                    if (
-                        _text_width(left, size) <= width
-                        and _text_width(right, size) <= width
-                    ):
-                        lines = [left, right]
-                        break
-            else:
-                non_space = [tok for tok in tokens if not tok.isspace()]
-                best_pair: tuple[str, str] | None = None
-                best_diff = float("inf")
-                for split_idx in range(1, len(non_space)):
-                    pos = 0
-                    seen_ns = 0
-                    for i, tok in enumerate(tokens):
-                        if not tok.isspace():
-                            if seen_ns == split_idx:
-                                pos = i
-                                break
-                            seen_ns += 1
-                    left = "".join(tokens[:pos]).strip()
-                    right = "".join(tokens[pos:]).strip()
-                    if not left or not right or len(right) <= 2:
-                        continue
-                    lw = _text_width(left, size)
-                    rw = _text_width(right, size)
-                    if lw <= width and rw <= width and abs(lw - rw) < best_diff:
-                        best_diff = abs(lw - rw)
-                        best_pair = (left, right)
-                if best_pair is not None:
-                    lines = [best_pair[0], best_pair[1]]
+        if len(second) <= 3 or (second and second[0] in _NO_LINE_START_PUNCT):
+            rebalanced = _rebalance_two_lines(text, tokens, width, size)
+            if rebalanced is not None:
+                lines = rebalanced
+
     return [
         _truncate_to_width(line, width, size)
         for line in lines[:max_lines]
     ]
+
+
+def _fit_wrapped_lines(
+    value: str,
+    width: float,
+    max_size: int,
+    *,
+    min_size: int,
+    max_lines: int = 2,
+) -> tuple[int, list[str]]:
+    """Step font size down gently (never below min_size) to avoid mid-word ellipsis truncation."""
+
+    size = max_size
+    while size >= min_size:
+        lines = _wrap_text(value, width, size, max_lines=max_lines)
+        if not any(line.endswith("…") for line in lines):
+            return size, lines
+        size -= 2
+    return min_size, _wrap_text(value, width, min_size, max_lines=max_lines)
 
 
 def _one_line(value: str, width: float, size: float) -> str:
@@ -877,31 +998,117 @@ def _path_underline(x1: int, y1: int, x2: int, y2: int, color: str, width: int) 
     )
 
 
+def _role_spec(style: dict[str, Any], role_name: str) -> dict[str, Any]:
+    type_spec = style.get("type") if isinstance(style.get("type"), dict) else {}
+    roles = type_spec.get("roles") if isinstance(type_spec.get("roles"), dict) else {}
+    spec = roles.get(role_name)
+    return spec if isinstance(spec, dict) else {}
+
+
+def _join_font_faces(*parts: Any) -> str:
+    faces: list[str] = []
+    seen: set[str] = set()
+    for part in parts:
+        if isinstance(part, list):
+            raw_items = [str(item) for item in part]
+        elif isinstance(part, str):
+            raw_items = part.split(",")
+        else:
+            raw_items = []
+        for raw in raw_items:
+            cleaned = raw.strip().strip("'\"")
+            if not cleaned:
+                continue
+            key = cleaned.casefold()
+            if key in seen:
+                continue
+            seen.add(key)
+            formatted = f"'{cleaned}'" if _needs_css_font_quotes(cleaned) else cleaned
+            faces.append(formatted)
+    return ", ".join(faces)
+
+
+def _role_font_stack(style: dict[str, Any], role_name: str) -> str:
+    spec = _role_spec(style, role_name)
+    stack = _join_font_faces(spec.get("family"), spec.get("fallback"))
+    if stack:
+        return stack
+    return canonical_font_stack(style)
+
+
+def _role_size(style: dict[str, Any], role_name: str, fallback: int) -> int:
+    spec = _role_spec(style, role_name)
+    value = spec.get("size_px")
+    return int(value) if isinstance(value, int) and value > 0 else fallback
+
+
+def _role_weight(style: dict[str, Any], role_name: str, fallback: str | int) -> str | int:
+    spec = _role_spec(style, role_name)
+    value = spec.get("weight")
+    if isinstance(value, (int, str)) and value != "":
+        return value
+    return fallback
+
+
+def _role_tracking_px(style: dict[str, Any], role_name: str, size_px: float) -> float | None:
+    spec = _role_spec(style, role_name)
+    tracking = spec.get("tracking")
+    if isinstance(tracking, (int, float)):
+        px = round(float(tracking) * float(size_px), 2)
+        return px if abs(px) >= 0.05 else None
+    return None
+
+
+def _role_line_step(style: dict[str, Any], role_name: str, size_px: float, fallback_ratio: float = 1.3) -> int:
+    spec = _role_spec(style, role_name)
+    ratio = spec.get("line_height")
+    effective = float(ratio) if isinstance(ratio, (int, float)) and ratio > 0 else fallback_ratio
+    return int(round(size_px * effective))
+
+
+_STRUCTURAL_ROLE_RE = re.compile(
+    r'data-pptx-role="(?:background|decoration|header|footer|page-number|watermark|logo|chrome)"'
+)
+
+
 def _svg_document(
     style: dict[str, Any],
     sample: SampleContent,
     role: str,
     body: str,
+    *,
+    defs: str = "",
+    font_stack: str | None = None,
 ) -> str:
     palette = _palette(style)
-    font_stack = canonical_font_stack(style)
-    font_attribute = xml_escape(font_stack, {'"': "&quot;"})
-    bounds_values = [
-        tuple(int(value) for value in match.groups())
-        for match in re.finditer(
+    resolved_stack = font_stack or (
+        _role_font_stack(style, "body")
+        if is_flagship_style(style)
+        else canonical_font_stack(style)
+    )
+    font_attribute = xml_escape(resolved_stack, {'"': "&quot;"})
+    bounds_values: list[tuple[int, int, int, int]] = []
+    for match in re.finditer(r"<g\b[^>]*>", body):
+        tag = match.group(0)
+        if _STRUCTURAL_ROLE_RE.search(tag):
+            continue
+        bounds_match = re.search(
             r'data-pptx-bounds="(-?\d+) (-?\d+) (\d+) (\d+)"',
-            body,
+            tag,
         )
-    ]
+        if bounds_match:
+            bounds_values.append(tuple(int(value) for value in bounds_match.groups()))
     _bounds_disjoint(bounds_values)
     language = sample.language if re.fullmatch(
         r"[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*",
         sample.language,
     ) else "zh-CN"
+    defs_block = f"  <defs>\n{defs.rstrip()}\n  </defs>\n" if defs.strip() else ""
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" '
         f'lang="{xml_escape(language)}" data-pptx-page-role="{role}" '
         f'font-family="{font_attribute}">\n'
+        f"{defs_block}"
         f'  <rect id="bg" data-pptx-role="background" x="0" y="0" '
         f'width="1280" height="720" fill="{palette["bg"]}"/>\n'
         f"{body}\n"
@@ -1715,6 +1922,1463 @@ def _humanist_content(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", body)
 
 
+# ---------------------------------------------------------------------------
+# Flagship DNA sample builders (3 slides per style: cover, data/KPI, media+text)
+# ---------------------------------------------------------------------------
+
+
+def _flagship_apple_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    f_display = _role_font_stack(style, "display")
+    f_body = _role_font_stack(style, "body")
+    f_caption = _role_font_stack(style, "caption")
+    s_display = min(_role_size(style, "display", 88), 84)
+    s_body = max(_role_size(style, "body", 24), 24)
+    s_caption = max(_role_size(style, "caption", 16), 16)
+    w_display = _role_weight(style, "display", 700)
+    w_body = _role_weight(style, "body", 400)
+    w_caption = _role_weight(style, "caption", 500)
+
+    title_lines = _wrap_text(sample.title, 960, s_display, max_lines=2)
+    title_step = _role_line_step(style, "display", s_display, 1.12)
+    title_y = 304 if len(title_lines) == 1 else 264
+    sub_y = 452 if len(title_lines) == 1 else 456
+    subtitle_lines = _wrap_text(sample.subtitle, 760, s_body, max_lines=2)
+
+    footer_label = "KEYNOTE · GALLERY STAGE" if english else "苹果发布会式 · 画廊极简舞台"
+    body = "\n".join(
+        [
+            _group(
+                "kicker",
+                (280, 124, 720, 40),
+                _text(
+                    640,
+                    152,
+                    s_caption,
+                    p["muted"],
+                    _one_line(sample.kicker, 640, s_caption),
+                    weight=w_caption,
+                    anchor="middle",
+                    font_family=f_caption,
+                    letter_spacing=_role_tracking_px(style, "caption", s_caption),
+                ),
+            ),
+            _group(
+                "headline",
+                (100, 184, 1080, 224),
+                _text_lines(
+                    640,
+                    title_y,
+                    s_display,
+                    p["text"],
+                    title_lines,
+                    line_step=title_step,
+                    weight=w_display,
+                    anchor="middle",
+                    font_family=f_display,
+                    letter_spacing=_role_tracking_px(style, "display", s_display),
+                ),
+            ),
+            _group(
+                "subtitle",
+                (200, 420, 880, 104),
+                _text_lines(
+                    640,
+                    sub_y,
+                    s_body,
+                    p["muted"],
+                    subtitle_lines,
+                    line_step=_role_line_step(style, "body", s_body, 1.48),
+                    weight=w_body,
+                    anchor="middle",
+                    font_family=f_body,
+                ),
+            ),
+            _group(
+                "accent-anchor",
+                (580, 540, 120, 24),
+                _rect(608, 550, 64, 3, p["accent"]),
+                extra_attrs='data-pptx-role="decoration"',
+            ),
+            _group(
+                "meta",
+                (280, 608, 720, 44),
+                _text(
+                    640,
+                    636,
+                    s_caption,
+                    p["muted"],
+                    footer_label,
+                    weight=w_caption,
+                    anchor="middle",
+                    font_family=f_caption,
+                ),
+            ),
+        ]
+    )
+    return _svg_document(style, sample, "cover", body)
+
+
+def _flagship_apple_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    f_heading = _role_font_stack(style, "heading")
+    f_body = _role_font_stack(style, "body")
+    f_numeric = _role_font_stack(style, "numeric")
+    f_caption = _role_font_stack(style, "caption")
+    s_heading = min(_role_size(style, "heading", 48), 44)
+    s_body = max(_role_size(style, "body", 24), 22)
+    s_numeric = min(_role_size(style, "numeric", 128), 124)
+    s_caption = max(_role_size(style, "caption", 16), 16)
+
+    headline = _one_line(sample.points[0] or sample.content_heading, 1040, s_heading)
+    takeaway = _wrap_text(
+        sample.points[1]
+        or (
+            "Measured end-to-end throughput on identical hardware workloads."
+            if english
+            else "同等真实工作负载下，核心决策与交付效率跃升。"
+        ),
+        440,
+        s_body,
+        max_lines=2,
+    )
+    bar_rows = (
+        ("新一代架构" if not english else "Next-Gen", "3.2×", 380, p["accent"], p["text"], p["accent"]),
+        ("上一代基线" if not english else "Previous Gen", "1.0×", 120, p["border"], p["muted"], p["muted"]),
+        ("传统流程" if not english else "Legacy Flow", "0.7×", 84, p["border"], p["muted"], p["muted"]),
+    )
+    chart_lines: list[str] = []
+    for idx, (label, val, bar_w, bar_fill, lbl_fill, val_fill) in enumerate(bar_rows):
+        row_y = 228 + idx * 108
+        chart_lines.extend(
+            [
+                _text(
+                    652,
+                    row_y,
+                    22,
+                    lbl_fill,
+                    label,
+                    weight=600 if idx == 0 else 400,
+                    font_family=f_body,
+                ),
+                _rect(652, row_y + 18, bar_w, 12, bar_fill),
+                _text(
+                    652 + bar_w + 18,
+                    row_y + 32,
+                    26 if idx == 0 else 22,
+                    val_fill,
+                    val,
+                    weight=700 if idx == 0 else 500,
+                    font_family=f_numeric,
+                ),
+            ]
+        )
+
+    source_text = (
+        "Benchmark · Internal lab measurement, n = 420 workflows"
+        if english
+        else "实测口径 · 同等任务集基准测试（n = 420，无卡片直接标注）"
+    )
+    body = "\n".join(
+        [
+            _group(
+                "heading",
+                (100, 72, 1080, 96),
+                _text(
+                    100,
+                    128,
+                    s_heading,
+                    p["text"],
+                    headline,
+                    weight=_role_weight(style, "heading", 600),
+                    font_family=f_heading,
+                    letter_spacing=_role_tracking_px(style, "heading", s_heading),
+                ),
+            ),
+            _group(
+                "metric",
+                (100, 208, 480, 184),
+                _text(
+                    100,
+                    336,
+                    s_numeric,
+                    p["accent"],
+                    "3.2×",
+                    weight=_role_weight(style, "numeric", 700),
+                    font_family=f_numeric,
+                    letter_spacing=_role_tracking_px(style, "numeric", s_numeric),
+                ),
+            ),
+            _group(
+                "insight",
+                (100, 396, 480, 136),
+                _text_lines(
+                    100,
+                    436,
+                    s_body,
+                    p["text"],
+                    takeaway,
+                    line_step=_role_line_step(style, "body", s_body, 1.5),
+                    weight=_role_weight(style, "body", 400),
+                    font_family=f_body,
+                ),
+            ),
+            _group(
+                "chart",
+                (652, 196, 528, 356),
+                "\n".join(chart_lines),
+            ),
+            _group(
+                "source",
+                (100, 608, 1080, 44),
+                _rect(100, 608, 1080, 1, p["border"])
+                + "\n"
+                + _text(
+                    100,
+                    640,
+                    s_caption,
+                    p["muted"],
+                    source_text,
+                    weight=_role_weight(style, "caption", 500),
+                    font_family=f_caption,
+                ),
+            ),
+        ]
+    )
+    return _svg_document(style, sample, "content", body)
+
+
+def _flagship_apple_media(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    f_heading = _role_font_stack(style, "heading")
+    f_body = _role_font_stack(style, "body")
+    f_numeric = _role_font_stack(style, "numeric")
+    f_caption = _role_font_stack(style, "caption")
+    s_heading = min(_role_size(style, "heading", 48), 46)
+    s_body = max(_role_size(style, "body", 24), 22)
+    s_caption = max(_role_size(style, "caption", 16), 16)
+
+    s_heading, media_title = _fit_wrapped_lines(
+        sample.points[2] or sample.title,
+        480,
+        s_heading,
+        min_size=36,
+        max_lines=2,
+    )
+    media_body = _wrap_text(
+        sample.subtitle,
+        460,
+        s_body,
+        max_lines=3,
+    )
+    defs = """    <radialGradient id="appleStageLight" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="64%" stop-color="#ECECF0" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#F5F5F7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="appleAluminumBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="35%" stop-color="#E8E8ED"/>
+      <stop offset="72%" stop-color="#D2D2D7"/>
+      <stop offset="100%" stop-color="#AEAEB2"/>
+    </linearGradient>
+    <linearGradient id="appleDarkGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D1D1F"/>
+      <stop offset="55%" stop-color="#27272B"/>
+      <stop offset="100%" stop-color="#111113"/>
+    </linearGradient>
+    <linearGradient id="appleScreenSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0066CC" stop-opacity="0.28"/>
+      <stop offset="45%" stop-color="#60A5FA" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#1D1D1F" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="appleStandNeck" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C7C7CC"/>
+      <stop offset="42%" stop-color="#F2F2F7"/>
+      <stop offset="78%" stop-color="#D1D1D6"/>
+      <stop offset="100%" stop-color="#AEAEB2"/>
+    </linearGradient>"""
+    # Minimalist milled-aluminum studio display resting seamlessly on the #F5F5F7 cyclorama (no card!)
+    sculpture = "\n".join(
+        [
+            _circle(928, 344, 268, "url(#appleStageLight)"),
+            '<ellipse cx="928" cy="540" rx="188" ry="12" fill="#1D1D1F" fill-opacity="0.08"/>',
+            # Precision aluminum stand foot & tapered neck
+            '<path d="M846 534 L1010 534 L1022 540 L834 540 Z" fill="url(#appleAluminumBody)"/>',
+            '<path d="M902 448 L954 448 L962 534 L894 534 Z" fill="url(#appleStandNeck)"/>',
+            # Ultra-thin unibody aluminum studio display profile
+            '<rect x="692" y="168" width="472" height="292" rx="10" fill="url(#appleAluminumBody)" stroke="#D2D2D7" stroke-width="1"/>',
+            '<rect x="702" y="178" width="452" height="272" rx="4" fill="url(#appleDarkGlass)"/>',
+            # Subtle specular sweep & minimalist floating horizon curve inside the glass
+            '<polygon points="702,178 968,178 824,450 702,450" fill="url(#appleScreenSheen)"/>',
+            '<path d="M740 364 C832 292, 956 268, 1116 322" fill="none" stroke="#0066CC" stroke-width="2.5" stroke-opacity="0.88"/>',
+            '<path d="M740 388 C848 330, 976 318, 1116 354" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.24"/>',
+            _circle(928, 190, 2, "#5C5C61"),
+            _text(
+                928,
+                596,
+                s_caption,
+                p["muted"],
+                "STUDIO PRODUCT STAGE · ZERO BORDER" if english else "摄影级实物舞台区 · 浅景深自然融入",
+                weight=500,
+                anchor="middle",
+                font_family=f_caption,
+            ),
+        ]
+    )
+    spec1_lbl = "Quiet Whitespace" if english else "画廊留白占比"
+    spec2_lbl = "Visual Focus" if english else "单页核心焦点"
+    body = "\n".join(
+        [
+            _group(
+                "product-stage",
+                (624, 72, 584, 560),
+                sculpture,
+                extra_attrs='data-pptx-role="decoration"',
+            ),
+            _group(
+                "kicker",
+                (100, 112, 460, 36),
+                _text(
+                    100,
+                    138,
+                    s_caption,
+                    p["accent"],
+                    _one_line(sample.kicker, 440, s_caption),
+                    weight=600,
+                    font_family=f_caption,
+                ),
+            ),
+            _group(
+                "headline",
+                (100, 168, 508, 144),
+                _text_lines(
+                    100,
+                    220,
+                    s_heading,
+                    p["text"],
+                    media_title,
+                    line_step=_role_line_step(style, "heading", s_heading, 1.2),
+                    weight=_role_weight(style, "heading", 600),
+                    font_family=f_heading,
+                    letter_spacing=_role_tracking_px(style, "heading", s_heading),
+                ),
+            ),
+            _group(
+                "body",
+                (100, 336, 508, 136),
+                _text_lines(
+                    100,
+                    372,
+                    s_body,
+                    p["muted"],
+                    media_body,
+                    line_step=_role_line_step(style, "body", s_body, 1.55),
+                    weight=_role_weight(style, "body", 400),
+                    font_family=f_body,
+                ),
+            ),
+            _group(
+                "specs",
+                (100, 504, 460, 112),
+                "\n".join(
+                    [
+                        _rect(100, 504, 420, 1, p["border"]),
+                        _text(100, 558, 34, p["text"], "55%", weight=700, font_family=f_numeric),
+                        _text(100, 592, s_caption, p["muted"], spec1_lbl, weight=500, font_family=f_caption),
+                        _text(312, 558, 34, p["accent"], "01", weight=700, font_family=f_numeric),
+                        _text(312, 592, s_caption, p["muted"], spec2_lbl, weight=500, font_family=f_caption),
+                    ]
+                ),
+            ),
+        ]
+    )
+    return _svg_document(style, sample, "content", body, defs=defs)
+
+
+def _flagship_editorial_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    f_display = _role_font_stack(style, "display")
+    f_body = _role_font_stack(style, "body")
+    f_numeric = _role_font_stack(style, "numeric")
+    f_caption = _role_font_stack(style, "caption")
+    s_display = min(_role_size(style, "display", 76), 72)
+    s_body = max(_role_size(style, "body", 22), 22)
+    s_caption = max(_role_size(style, "caption", 16), 16)
+
+    title_lines = _wrap_text(sample.title, 700, s_display, max_lines=2)
+    subtitle_lines = _wrap_text(sample.subtitle, 680, s_body + 2, max_lines=2)
+    side_note = _wrap_text(
+        sample.points[0] or sample.subtitle,
+        320,
+        s_body,
+        max_lines=3,
+    )
+    masthead_left = "THE EDITORIAL REVIEW" if english else "杂志编辑风 · 深度专刊"
+    masthead_right = "ISSUE 04 — 2026"
+    body = "\n".join(
+        [
+            _group(
+                "masthead",
+                (84, 40, 1112, 56),
+                "\n".join(
+                    [
+                        _text(84, 70, s_caption, p["accent"], masthead_left, weight=600, font_family=f_caption, letter_spacing=1.2),
+                        _text(1196, 70, s_caption, p["muted"], masthead_right, weight=500, anchor="end", font_family=f_caption, letter_spacing=1.0),
+                        _rect(84, 88, 1112, 2, p["text"]),
+                    ]
+                ),
+            ),
+            _group(
+                "kicker",
+                (84, 128, 700, 40),
+                _text(
+                    84,
+                    156,
+                    s_caption,
+                    p["accent"],
+                    _one_line(sample.kicker, 640, s_caption),
+                    weight=600,
+                    font_family=f_caption,
+                    letter_spacing=0.8,
+                ),
+            ),
+            _group(
+                "headline",
+                (84, 184, 716, 200),
+                _text_lines(
+                    84,
+                    256,
+                    s_display,
+                    p["text"],
+                    title_lines,
+                    line_step=_role_line_step(style, "display", s_display, 1.15),
+                    weight=_role_weight(style, "display", 600),
+                    font_family=f_display,
+                    letter_spacing=_role_tracking_px(style, "display", s_display),
+                )
+                + "\n"
+                + _rect(84, 376, 72, 3, p["accent"]),
+            ),
+            _group(
+                "standfirst",
+                (84, 412, 716, 136),
+                _text_lines(
+                    84,
+                    456,
+                    s_body + 2,
+                    p["muted"],
+                    subtitle_lines,
+                    line_step=38,
+                    weight=400,
+                    font_family=f_body,
+                ),
+            ),
+            _group(
+                "column-rule",
+                (826, 120, 4, 480),
+                _rect(828, 120, 1, 480, p["border"]),
+                extra_attrs='data-pptx-role="decoration"',
+            ),
+            _group(
+                "sidebar",
+                (856, 128, 340, 464),
+                "\n".join(
+                    [
+                        _text(856, 240, 112, p["accent"], "01", weight=600, font_family=f_numeric),
+                        _rect(856, 280, 340, 1, p["border"]),
+                        _text(856, 320, s_caption, p["muted"], "LEAD ESSAY" if english else "本期核心观点", weight=600, font_family=f_caption, letter_spacing=1.2),
+                        _text_lines(856, 368, s_body, p["text"], side_note, line_step=36, weight=400, font_family=f_body),
+                    ]
+                ),
+            ),
+            _group(
+                "folio",
+                (84, 620, 1112, 44),
+                "\n".join(
+                    [
+                        _rect(84, 620, 1112, 1, p["border"]),
+                        _text(84, 652, s_caption, p["muted"], "8+4 ASYMMETRIC EDITORIAL GRID · NO CARDS" if english else "8+4 不对称书刊网格 · 衬线大字与细线", weight=500, font_family=f_caption),
+                        _text(1196, 652, s_caption, p["muted"], "01 / 03", weight=500, anchor="end", font_family=f_caption),
+                    ]
+                ),
+            ),
+        ]
+    )
+    return _svg_document(style, sample, "cover", body)
+
+
+def _flagship_editorial_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    f_heading = _role_font_stack(style, "heading")
+    f_body = _role_font_stack(style, "body")
+    f_numeric = _role_font_stack(style, "numeric")
+    f_caption = _role_font_stack(style, "caption")
+    s_heading = min(_role_size(style, "heading", 44), 44)
+    s_body = max(_role_size(style, "body", 22), 22)
+    s_numeric = min(_role_size(style, "numeric", 108), 108)
+    s_caption = max(_role_size(style, "caption", 16), 16)
+
+    headline = _one_line(sample.points[0] or sample.content_heading, 1080, s_heading)
+    narrative = _wrap_text(
+        sample.points[1]
+        or (
+            "Structured async memos replace two-thirds of status syncs without losing context."
+            if english
+            else "高质量书面备忘录能直接替代三分之二以上的例行同步会议。"
+        ),
+        340,
+        s_body,
+        max_lines=3,
+    )
+    bars = (
+        ("Q1", 28, 108, p["border"]),
+        ("Q2", 42, 162, p["border"]),
+        ("Q3", 53, 204, p["border"]),
+        ("Q4", 68, 264, p["accent"]),
+    )
+    chart_parts: list[str] = [
+        _text(
+            492,
+            216,
+            22,
+            p["text"],
+            "Deep-work share by quarter (%)" if english else "各季度深度专注时间占比（%）",
+            weight=600,
+            font_family=f_heading,
+        ),
+        _rect(492, 520, 704, 2, p["text"]),
+    ]
+    for idx, (lbl, pct, bar_h, fill) in enumerate(bars):
+        bx = 532 + idx * 168
+        by = 520 - bar_h
+        chart_parts.extend(
+            [
+                _rect(bx, by, 88, bar_h, fill),
+                _text(
+                    bx + 44,
+                    by - 14,
+                    24 if idx == 3 else 20,
+                    p["accent"] if idx == 3 else p["muted"],
+                    f"{pct}%",
+                    weight=600,
+                    anchor="middle",
+                    font_family=f_numeric,
+                ),
+                _text(
+                    bx + 44,
+                    552,
+                    s_caption,
+                    p["text"] if idx == 3 else p["muted"],
+                    lbl,
+                    weight=600 if idx == 3 else 500,
+                    anchor="middle",
+                    font_family=f_caption,
+                ),
+            ]
+        )
+
+    body = "\n".join(
+        [
+            _group(
+                "header",
+                (84, 52, 1112, 116),
+                "\n".join(
+                    [
+                        _text(84, 76, s_caption, p["accent"], "DATA ESSAY · FIG. 01" if english else "杂志数据专页 · FIG. 01", weight=600, font_family=f_caption, letter_spacing=1.2),
+                        _text(84, 136, s_heading, p["text"], headline, weight=600, font_family=f_heading),
+                        _rect(84, 160, 1112, 2, p["text"]),
+                    ]
+                ),
+            ),
+            _group(
+                "stat-column",
+                (84, 196, 352, 384),
+                "\n".join(
+                    [
+                        _text(84, 304, s_numeric, p["accent"], "68%", weight=600, font_family=f_numeric),
+                        _rect(84, 336, 64, 2, p["accent"]),
+                        _text_lines(84, 384, s_body, p["text"], narrative, line_step=36, weight=400, font_family=f_body),
+                    ]
+                ),
+            ),
+            _group(
+                "divider",
+                (456, 196, 4, 384),
+                _rect(458, 196, 1, 384, p["border"]),
+                extra_attrs='data-pptx-role="decoration"',
+            ),
+            _group(
+                "chart",
+                (492, 188, 704, 392),
+                "\n".join(chart_parts),
+            ),
+            _group(
+                "folio",
+                (84, 620, 1112, 44),
+                "\n".join(
+                    [
+                        _rect(84, 620, 1112, 1, p["border"]),
+                        _text(84, 652, s_caption, p["muted"], "Source: 2026 Editorial Field Study, n = 1,240" if english else "资料来源：2026 异步工作田野研究（样本量 n = 1,240）", weight=500, font_family=f_caption),
+                        _text(1196, 652, s_caption, p["muted"], "02 / 03", weight=500, anchor="end", font_family=f_caption),
+                    ]
+                ),
+            ),
+        ]
+    )
+    return _svg_document(style, sample, "content", body)
+
+
+def _flagship_editorial_media(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    f_heading = _role_font_stack(style, "heading")
+    f_body = _role_font_stack(style, "body")
+    f_caption = _role_font_stack(style, "caption")
+    s_heading = min(_role_size(style, "heading", 44), 42)
+    s_body = max(_role_size(style, "body", 22), 22)
+    s_caption = max(_role_size(style, "caption", 16), 16)
+
+    s_heading, spread_title = _fit_wrapped_lines(
+        sample.points[2] or sample.title,
+        452,
+        s_heading,
+        min_size=32,
+        max_lines=2,
+    )
+    spread_body = _wrap_text(sample.subtitle, 452, s_body, max_lines=3)
+    quote_lines = _wrap_text(
+        sample.points[0]
+        or ("Good writing slows the rush and sharpens the decision." if english else "慢下来的纸面节奏，让真正重要的判断浮出水面。"),
+        388,
+        22,
+        max_lines=2,
+    )
+    defs = """    <linearGradient id="edVessel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C05543"/>
+      <stop offset="44%" stop-color="#A63D2F"/>
+      <stop offset="100%" stop-color="#76261B"/>
+    </linearGradient>
+    <linearGradient id="edWallLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7EFE2"/>
+      <stop offset="100%" stop-color="#DFD2BC"/>
+    </linearGradient>"""
+    # Right-bleed warm sunlit editorial still-life composition (no borders, rx=0!)
+    photo_art = "\n".join(
+        [
+            _rect(576, 0, 704, 620, "url(#edWallLight)"),
+            # Late-afternoon architectural window light cast across warm plaster wall
+            '<polygon points="576,0 956,0 792,468 576,468" fill="#FAF4E8" fill-opacity="0.58"/>',
+            '<polygon points="1032,0 1280,0 1280,468 896,468" fill="#CEBEA4" fill-opacity="0.46"/>',
+            '<polygon points="576,340 1280,192 1280,468 576,468" fill="#C7B59A" fill-opacity="0.34"/>',
+            # Subtle framed sunlit linen recess on background wall
+            '<rect x="652" y="72" width="168" height="236" fill="#EFE6D6" stroke="#D5C6AE" stroke-width="1"/>',
+            # Tactile warm oak tabletop + directional cast shadow
+            _rect(576, 468, 704, 152, "#BCAA8E"),
+            _rect(576, 468, 704, 3, "#A89375"),
+            '<polygon points="992,474 1280,474 1280,536 920,510" fill="#8C775C" fill-opacity="0.28"/>',
+            '<ellipse cx="964" cy="484" rx="116" ry="14" fill="#7D6950" fill-opacity="0.34"/>',
+            # Sculptural terracotta ceramic vessel with curved shoulder & lip
+            '<path d="M892 480 C888 386, 912 330, 964 330 C1016 330, 1040 386, 1036 480 Z" fill="url(#edVessel)"/>',
+            '<path d="M926 334 C934 316, 938 296, 936 276 L992 276 C990 296, 994 316, 1002 334 Z" fill="#8A3024"/>',
+            '<rect x="930" y="272" width="68" height="7" fill="#B5493A"/>',
+            # Organic dried eucalyptus stems & muted olive-charcoal foliage
+            '<path d="M964 272 C966 208, 1006 154, 1068 108" fill="none" stroke="#4D453B" stroke-width="2.2"/>',
+            '<path d="M964 272 C950 218, 918 172, 874 134" fill="none" stroke="#4D453B" stroke-width="1.8"/>',
+            '<path d="M964 272 C978 228, 984 186, 976 140" fill="none" stroke="#5F584F" stroke-width="1.5"/>',
+            '<ellipse cx="1028" cy="144" rx="22" ry="9" transform="rotate(-32 1028 144)" fill="#5E5A4F" fill-opacity="0.82"/>',
+            '<ellipse cx="1002" cy="188" rx="19" ry="8" transform="rotate(-18 1002 188)" fill="#6D675B" fill-opacity="0.72"/>',
+            '<ellipse cx="904" cy="166" rx="20" ry="8" transform="rotate(26 904 166)" fill="#5E5A4F" fill-opacity="0.76"/>',
+            '<ellipse cx="932" cy="204" rx="17" ry="7" transform="rotate(36 932 204)" fill="#6D675B" fill-opacity="0.68"/>',
+            '<ellipse cx="978" cy="158" rx="15" ry="7" transform="rotate(-76 978 158)" fill="#5E5A4F" fill-opacity="0.72"/>',
+            # Stacked linen monograph book resting on tabletop (editorial detail)
+            '<rect x="632" y="512" width="212" height="34" fill="#F5F0E6"/>',
+            '<rect x="632" y="546" width="212" height="10" fill="#DED3C0"/>',
+            '<rect x="632" y="512" width="12" height="44" fill="#A63D2F"/>',
+            '<rect x="656" y="492" width="164" height="20" fill="#EDE5D6"/>',
+        ]
+    )
+    body = "\n".join(
+        [
+            _group(
+                "bleed-photo",
+                (576, 0, 704, 620),
+                photo_art,
+                extra_attrs='data-pptx-role="decoration"',
+            ),
+            _group(
+                "kicker",
+                (84, 64, 448, 36),
+                _text(
+                    84,
+                    90,
+                    s_caption,
+                    p["accent"],
+                    "FEATURE SPREAD · 03" if english else "跨页特写 · 5+7 图文出血",
+                    weight=600,
+                    font_family=f_caption,
+                    letter_spacing=1.2,
+                ),
+            ),
+            _group(
+                "headline",
+                (84, 120, 456, 152),
+                _text_lines(
+                    84,
+                    168,
+                    s_heading,
+                    p["text"],
+                    spread_title,
+                    line_step=_role_line_step(style, "heading", s_heading, 1.22),
+                    weight=600,
+                    font_family=f_heading,
+                )
+                + "\n"
+                + _rect(84, 260, 56, 3, p["accent"]),
+            ),
+            _group(
+                "body",
+                (84, 296, 456, 152),
+                _text_lines(
+                    84,
+                    332,
+                    s_body,
+                    p["text"],
+                    spread_body,
+                    line_step=_role_line_step(style, "body", s_body, 1.65),
+                    weight=400,
+                    font_family=f_body,
+                ),
+            ),
+            _group(
+                "pull-quote",
+                (84, 476, 456, 144),
+                "\n".join(
+                    [
+                        _rect(84, 476, 456, 144, p["surface"]),
+                        _rect(84, 476, 4, 144, p["accent"]),
+                        _text_lines(
+                            112,
+                            524,
+                            22,
+                            p["text"],
+                            quote_lines,
+                            line_step=34,
+                            weight=600,
+                            font_family=f_heading,
+                        ),
+                        _text(
+                            112,
+                            598,
+                            s_caption,
+                            p["muted"],
+                            "— EDITORIAL PULL QUOTE" if english else "— 编辑部摘录 · 直角浅亚麻衬底",
+                            weight=500,
+                            font_family=f_caption,
+                        ),
+                    ]
+                ),
+            ),
+            _group(
+                "photo-caption",
+                (576, 636, 620, 40),
+                _text(
+                    576,
+                    664,
+                    s_caption,
+                    p["muted"],
+                    "FIG. 02 — Warm window-lit editorial still life, bleeding to edge."
+                    if english
+                    else "FIG. 02 — 自然窗光胶片静物摄影，向右与顶边出血构图",
+                    weight=500,
+                    font_family=f_caption,
+                ),
+            ),
+        ]
+    )
+    return _svg_document(style, sample, "content", body, defs=defs)
+
+
+def _flagship_swiss_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    f_display = _role_font_stack(style, "display")
+    f_body = _role_font_stack(style, "body")
+    f_numeric = _role_font_stack(style, "numeric")
+    f_caption = _role_font_stack(style, "caption")
+    s_display = min(_role_size(style, "display", 72), 70)
+    s_body = max(_role_size(style, "body", 22), 22)
+    s_caption = max(_role_size(style, "caption", 16), 16)
+
+    title_lines = _wrap_text(sample.title, 740, s_display, max_lines=2)
+    subtitle_lines = _wrap_text(sample.subtitle, 720, s_body + 2, max_lines=2)
+    body = "\n".join(
+        [
+            _group(
+                "signal",
+                (64, 52, 740, 56),
+                _rect(64, 52, 56, 6, p["accent"])
+                + "\n"
+                + _text(
+                    64,
+                    92,
+                    s_caption,
+                    p["muted"],
+                    _one_line(sample.kicker, 680, s_caption),
+                    weight=600,
+                    font_family=f_caption,
+                    letter_spacing=0.6,
+                ),
+            ),
+            _group(
+                "headline",
+                (64, 148, 748, 224),
+                _text_lines(
+                    64,
+                    224,
+                    s_display,
+                    p["text"],
+                    title_lines,
+                    line_step=_role_line_step(style, "display", s_display, 1.12),
+                    weight=700,
+                    font_family=f_display,
+                    letter_spacing=_role_tracking_px(style, "display", s_display),
+                ),
+            ),
+            _group(
+                "subtitle",
+                (64, 404, 740, 128),
+                _text_lines(
+                    64,
+                    444,
+                    s_body + 2,
+                    p["muted"],
+                    subtitle_lines,
+                    line_step=36,
+                    weight=400,
+                    font_family=f_body,
+                ),
+            ),
+            _group(
+                "grid-rule",
+                (846, 52, 4, 536),
+                _rect(848, 52, 1, 536, p["border"]),
+                extra_attrs='data-pptx-role="decoration"',
+            ),
+            _group(
+                "meta-column",
+                (872, 52, 344, 528),
+                "\n".join(
+                    [
+                        _text(872, 82, s_caption, p["accent"], "SWISS DATA / BRIEF 2026", weight=700, font_family=f_caption, letter_spacing=0.8),
+                        _text(872, 232, 112, p["accent"], "01", weight=700, font_family=f_numeric),
+                        _rect(872, 320, 344, 2, p["text"]),
+                        _text(872, 356, s_caption, p["muted"], "GRID SYSTEM" if english else "网格基准", weight=500, font_family=f_caption),
+                        _text(872, 392, 22, p["text"], "12 COLS · 74px · 0px RX", weight=700, font_family=f_body),
+                        _rect(872, 420, 344, 1, p["border"]),
+                        _text(872, 456, s_caption, p["muted"], "METHOD" if english else "信息准则", weight=500, font_family=f_caption),
+                        _text(872, 492, 22, p["text"], "DIRECT LABELS ONLY" if english else "直接标注 · 零多余图例", weight=700, font_family=f_body),
+                        _rect(872, 520, 344, 1, p["border"]),
+                    ]
+                ),
+            ),
+            _group(
+                "footer-rule",
+                (64, 608, 1152, 56),
+                "\n".join(
+                    [
+                        _rect(64, 608, 1152, 2, p["text"]),
+                        _text(64, 644, s_caption, p["muted"], "SWISS DATA JOURNALISM · FLUSH LEFT · ZERO SHADOWS" if english else "瑞士数据新闻体系 · 严格左对齐 · 零阴影零圆角", weight=500, font_family=f_caption),
+                        _text(1216, 644, s_caption, p["muted"], "01 / 03", weight=600, anchor="end", font_family=f_caption),
+                    ]
+                ),
+            ),
+        ]
+    )
+    return _svg_document(style, sample, "cover", body)
+
+
+def _flagship_swiss_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    f_heading = _role_font_stack(style, "heading")
+    f_body = _role_font_stack(style, "body")
+    f_numeric = _role_font_stack(style, "numeric")
+    f_caption = _role_font_stack(style, "caption")
+    s_heading = min(_role_size(style, "heading", 44), 40)
+    s_body = max(_role_size(style, "body", 22), 22)
+    s_numeric = min(_role_size(style, "numeric", 96), 96)
+    s_caption = max(_role_size(style, "caption", 16), 16)
+
+    headline = _one_line(sample.points[0] or sample.content_heading, 1120, s_heading)
+    takeaway = _wrap_text(
+        sample.points[1]
+        or (
+            "Switching overhead accounts for 64% of lost team focus across all sampled groups."
+            if english
+            else "跨工具切换损耗占全部时间流失的 64%，远高于单一会议本身。"
+        ),
+        360,
+        s_body,
+        max_lines=3,
+    )
+    rows = (
+        ("跨工具检索" if not english else "Tool Switching", 64, 416, p["accent"], p["text"], p["accent"]),
+        ("例行同步会" if not english else "Status Syncs", 41, 266, p["text"], p["text"], p["text"]),
+        ("版本返工" if not english else "Version Rework", 28, 182, "#A1A1AA", p["muted"], p["muted"]),
+        ("审批等待" if not english else "Approval Lag", 16, 104, "#D4D4D8", p["muted"], p["muted"]),
+    )
+    chart_parts: list[str] = [
+        _text(
+            472,
+            196,
+            s_caption,
+            p["muted"],
+            "MEASURED REDUCTION BY CATEGORY (%) — DIRECT LABELS" if english else "各项损耗实测降幅（%）— 末端直接标注，无独立图例框",
+            weight=600,
+            font_family=f_caption,
+        ),
+        _rect(672, 224, 2, 336, p["text"]),
+    ]
+    for idx, (label, pct, bar_w, bar_fill, lbl_fill, val_fill) in enumerate(rows):
+        ry = 244 + idx * 80
+        chart_parts.extend(
+            [
+                _text(472, ry + 24, 22, lbl_fill, label, weight=700 if idx == 0 else 400, font_family=f_body),
+                _rect(674, ry + 2, bar_w, 28, bar_fill),
+                _text(
+                    674 + bar_w + 14,
+                    ry + 24,
+                    22,
+                    val_fill,
+                    f"{pct}%",
+                    weight=700 if idx <= 1 else 500,
+                    font_family=f_numeric,
+                ),
+            ]
+        )
+
+    body = "\n".join(
+        [
+            _group(
+                "header",
+                (64, 48, 1152, 96),
+                "\n".join(
+                    [
+                        _rect(64, 48, 40, 4, p["accent"]),
+                        _text(64, 108, s_heading, p["text"], headline, weight=700, font_family=f_heading),
+                        _rect(64, 136, 1152, 2, p["text"]),
+                    ]
+                ),
+            ),
+            _group(
+                "kpi-column",
+                (64, 168, 360, 400),
+                "\n".join(
+                    [
+                        _text(64, 268, s_numeric, p["accent"], "-64%", weight=700, font_family=f_numeric),
+                        _text_lines(64, 332, s_body, p["text"], takeaway, line_step=34, weight=400, font_family=f_body),
+                        _rect(64, 496, 356, 1, p["border"]),
+                        _text(64, 532, s_caption, p["muted"], "BASELINE: 2025 Q4 = 100" if english else "基准口径：2025 Q4 = 100（等宽数字对齐）", weight=500, font_family=f_caption),
+                    ]
+                ),
+            ),
+            _group(
+                "col-rule",
+                (442, 168, 4, 400),
+                _rect(444, 168, 1, 400, p["border"]),
+                extra_attrs='data-pptx-role="decoration"',
+            ),
+            _group(
+                "chart",
+                (472, 168, 744, 400),
+                "\n".join(chart_parts),
+            ),
+            _group(
+                "source",
+                (64, 600, 1152, 56),
+                "\n".join(
+                    [
+                        _rect(64, 600, 1152, 1, p["border"]),
+                        _text(64, 636, s_caption, p["muted"], "Source: Internal Telemetry Audit, 2026 Q2 (n = 420 teams)" if english else "数据来源：2026 Q2 团队效率实测审计（n = 420）", weight=500, font_family=f_caption),
+                        _text(1216, 636, s_caption, p["muted"], "02 / 03", weight=600, anchor="end", font_family=f_caption),
+                    ]
+                ),
+            ),
+        ]
+    )
+    return _svg_document(style, sample, "content", body)
+
+
+def _flagship_swiss_media(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    f_heading = _role_font_stack(style, "heading")
+    f_body = _role_font_stack(style, "body")
+    f_numeric = _role_font_stack(style, "numeric")
+    f_caption = _role_font_stack(style, "caption")
+    s_heading = min(_role_size(style, "heading", 44), 40)
+    s_body = max(_role_size(style, "body", 22), 22)
+    s_caption = max(_role_size(style, "caption", 16), 16)
+
+    headline = _one_line(sample.points[2] or sample.title, 1120, s_heading)
+    analysis = _wrap_text(sample.subtitle, 540, s_body, max_lines=3)
+    # Stark Swiss monochrome architectural geometry + one sharp signal-red structural beam (rx=0, no shadows!)
+    arch_photo = "\n".join(
+        [
+            _rect(652, 168, 564, 392, "#18181B"),
+            '<polygon points="652,168 1036,168 880,560 652,560" fill="#27272A"/>',
+            '<polygon points="940,168 1216,168 1216,440 820,440" fill="#F4F4F5"/>',
+            '<polygon points="820,440 1216,440 1216,560 760,560" fill="#D4D4D8"/>',
+            _rect(720, 224, 420, 2, "#0F0F10"),
+            _rect(720, 296, 420, 2, "#0F0F10"),
+            _rect(720, 368, 420, 2, "#0F0F10"),
+            _rect(940, 168, 2, 392, "#0F0F10"),
+            _rect(1080, 168, 2, 392, "#0F0F10"),
+            _rect(652, 434, 564, 12, p["accent"]),
+        ]
+    )
+    table_rows = (
+        ("单页字数上限" if not english else "Words / Slide", "≤ 90", p["text"]),
+        ("强调色数量" if not english else "Accent Colors", "01", p["accent"]),
+        ("圆角与阴影" if not english else "Radius / Shadow", "0px / None", p["text"]),
+    )
+    table_parts: list[str] = [
+        _rect(64, 344, 552, 2, p["text"]),
+        _rect(64, 346, 552, 42, p["surface"]),
+        _text(76, 374, s_caption, p["muted"], "METRIC" if english else "版面参数", weight=700, font_family=f_caption),
+        _text(604, 374, s_caption, p["muted"], "SPEC" if english else "硬性阈值", weight=700, anchor="end", font_family=f_caption),
+        _rect(64, 388, 552, 1, p["text"]),
+    ]
+    for idx, (k, v, v_color) in enumerate(table_rows):
+        ty = 428 + idx * 52
+        table_parts.extend(
+            [
+                _text(76, ty, 22, p["text"], k, weight=400, font_family=f_body),
+                _text(604, ty, 22, v_color, v, weight=700, anchor="end", font_family=f_numeric),
+            ]
+        )
+        if idx < len(table_rows) - 1:
+            table_parts.append(_rect(64, ty + 16, 552, 1, p["border"]))
+    table_parts.append(_rect(64, 558, 552, 2, p["text"]))
+
+    body = "\n".join(
+        [
+            _group(
+                "header",
+                (64, 48, 1152, 96),
+                "\n".join(
+                    [
+                        _rect(64, 48, 40, 4, p["accent"]),
+                        _text(64, 108, s_heading, p["text"], headline, weight=700, font_family=f_heading),
+                        _rect(64, 136, 1152, 2, p["text"]),
+                    ]
+                ),
+            ),
+            _group(
+                "analysis",
+                (64, 168, 552, 148),
+                _text_lines(
+                    64,
+                    204,
+                    s_body,
+                    p["text"],
+                    analysis,
+                    line_step=_role_line_step(style, "body", s_body, 1.55),
+                    weight=400,
+                    font_family=f_body,
+                ),
+            ),
+            _group(
+                "three-line-table",
+                (64, 340, 552, 228),
+                "\n".join(table_parts),
+            ),
+            _group(
+                "arch-media",
+                (652, 168, 564, 392),
+                arch_photo,
+                extra_attrs='data-pptx-role="decoration"',
+            ),
+            _group(
+                "caption",
+                (64, 592, 1152, 64),
+                "\n".join(
+                    [
+                        _rect(64, 592, 1152, 1, p["border"]),
+                        _text(64, 628, s_caption, p["muted"], "Swiss 3-line table + monochrome architectural frame" if english else "瑞士三线表 + 高对比黑白建筑摄影构图（严格直角）", weight=500, font_family=f_caption),
+                        _text(1216, 628, s_caption, p["muted"], "FIG. 03 · 03 / 03", weight=600, anchor="end", font_family=f_caption),
+                    ]
+                ),
+            ),
+        ]
+    )
+    return _svg_document(style, sample, "content", body)
+
+
+def _flagship_cn_launch_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    f_display = _role_font_stack(style, "display")
+    f_body = _role_font_stack(style, "body")
+    f_caption = _role_font_stack(style, "caption")
+    s_display = min(_role_size(style, "display", 96), 88)
+    s_body = max(_role_size(style, "body", 24), 24)
+    s_caption = max(_role_size(style, "caption", 16), 16)
+
+    title_lines = _wrap_text(sample.title, 980, s_display, max_lines=2)
+    title_step = _role_line_step(style, "display", s_display, 1.12)
+    title_y = 308 if len(title_lines) == 1 else 264
+    defs = f"""    <radialGradient id="stageCoverHalo" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="{p["accent"]}" stop-opacity="0.18"/>
+      <stop offset="48%" stop-color="#1D4ED8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="{p["bg"]}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="horizonBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{p["accent"]}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{p["accent"]}" stop-opacity="1"/>
+      <stop offset="100%" stop-color="{p["accent"]}" stop-opacity="0"/>
+    </linearGradient>"""
+    body = "\n".join(
+        [
+            _group(
+                "stage-light",
+                (0, 0, 1280, 720),
+                _rect(0, 0, 1280, 720, "url(#stageCoverHalo)")
+                + "\n"
+                + _rect(240, 444, 800, 2, "url(#horizonBeam)"),
+                extra_attrs='data-pptx-role="decoration"',
+            ),
+            _group(
+                "kicker",
+                (280, 96, 720, 40),
+                _text(
+                    640,
+                    124,
+                    s_caption,
+                    p["accent"],
+                    _one_line(sample.kicker, 640, s_caption),
+                    weight=600,
+                    anchor="middle",
+                    font_family=f_caption,
+                    letter_spacing=1.6,
+                ),
+            ),
+            _group(
+                "headline",
+                (100, 180, 1080, 232),
+                _text_lines(
+                    640,
+                    title_y,
+                    s_display,
+                    p["text"],
+                    title_lines,
+                    line_step=title_step,
+                    weight=_role_weight(style, "display", 900),
+                    anchor="middle",
+                    font_family=f_display,
+                    letter_spacing=_role_tracking_px(style, "display", s_display),
+                ),
+            ),
+            _group(
+                "subtitle",
+                (200, 476, 880, 88),
+                _text(
+                    640,
+                    516,
+                    s_body + 2,
+                    p["muted"],
+                    _one_line(sample.subtitle, 820, s_body + 2),
+                    weight=400,
+                    anchor="middle",
+                    font_family=f_body,
+                ),
+            ),
+            _group(
+                "stage-meta",
+                (280, 616, 720, 44),
+                _text(
+                    640,
+                    644,
+                    s_caption,
+                    p["muted"],
+                    "FLAGSHIP LAUNCH STAGE · 2026" if english else "旗舰新品发布会 · 深色中心舞台",
+                    weight=500,
+                    anchor="middle",
+                    font_family=f_caption,
+                    letter_spacing=1.2,
+                ),
+            ),
+        ]
+    )
+    return _svg_document(style, sample, "cover", body, defs=defs)
+
+
+def _flagship_cn_launch_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    f_heading = _role_font_stack(style, "heading")
+    f_body = _role_font_stack(style, "body")
+    f_numeric = _role_font_stack(style, "numeric")
+    f_caption = _role_font_stack(style, "caption")
+    s_heading = min(_role_size(style, "heading", 48), 40)
+    s_body = max(_role_size(style, "body", 24), 22)
+    s_numeric = min(_role_size(style, "numeric", 136), 136)
+    s_caption = max(_role_size(style, "caption", 16), 16)
+
+    punchline = _one_line(sample.points[0] or sample.content_heading, 960, s_heading)
+    defs = f"""    <radialGradient id="kpiStageGlow" cx="50%" cy="38%" r="44%">
+      <stop offset="0%" stop-color="{p["accent"]}" stop-opacity="0.20"/>
+      <stop offset="55%" stop-color="#1D4ED8" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="{p["bg"]}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="kpiBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{p["border"]}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{p["accent"]}" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="{p["border"]}" stop-opacity="0"/>
+    </linearGradient>"""
+    body = "\n".join(
+        [
+            _group(
+                "kpi-glow",
+                (0, 0, 1280, 720),
+                _rect(0, 0, 1280, 720, "url(#kpiStageGlow)")
+                + "\n"
+                + _rect(220, 444, 840, 1, "url(#kpiBeam)")
+                + "\n"
+                + _rect(640, 480, 1, 92, p["border"]),
+                extra_attrs='data-pptx-role="decoration"',
+            ),
+            _group(
+                "kicker",
+                (340, 76, 600, 36),
+                _text(
+                    640,
+                    102,
+                    s_caption,
+                    p["accent"],
+                    "BREAKTHROUGH PERFORMANCE" if english else "旗舰核心突破 · 震撼数字冲击",
+                    weight=600,
+                    anchor="middle",
+                    font_family=f_caption,
+                    letter_spacing=1.6,
+                ),
+            ),
+            _group(
+                "hero-metric",
+                (160, 140, 960, 208),
+                _text(
+                    640,
+                    294,
+                    s_numeric,
+                    p["accent"],
+                    "2.8×",
+                    weight=_role_weight(style, "numeric", 800),
+                    anchor="middle",
+                    font_family=f_numeric,
+                    letter_spacing=_role_tracking_px(style, "numeric", s_numeric),
+                ),
+            ),
+            _group(
+                "punchline",
+                (140, 356, 1000, 72),
+                _text(
+                    640,
+                    404,
+                    s_heading,
+                    p["text"],
+                    punchline,
+                    weight=_role_weight(style, "heading", 700),
+                    anchor="middle",
+                    font_family=f_heading,
+                ),
+            ),
+            _group(
+                "sub-stat-left",
+                (180, 476, 400, 108),
+                _text(380, 524, 38, p["text"], "14 ms", weight=800, anchor="middle", font_family=f_numeric)
+                + "\n"
+                + _text(380, 566, s_body, p["muted"], "End-to-End Latency" if english else "端到端响应延迟", weight=400, anchor="middle", font_family=f_body),
+            ),
+            _group(
+                "sub-stat-right",
+                (700, 476, 400, 108),
+                _text(900, 524, 38, p["text"], "-42%", weight=800, anchor="middle", font_family=f_numeric)
+                + "\n"
+                + _text(900, 566, s_body, p["muted"], "Peak Power Draw" if english else "同等负载峰值功耗", weight=400, anchor="middle", font_family=f_body),
+            ),
+            _group(
+                "lab-note",
+                (200, 620, 880, 40),
+                _text(
+                    640,
+                    648,
+                    s_caption,
+                    p["muted"],
+                    "Lab test vs. previous generation flagship · 25°C ambient"
+                    if english
+                    else "测试口径：实验室同等持续高负载对比上一代旗舰平台（无卡片大屏规范）",
+                    weight=500,
+                    anchor="middle",
+                    font_family=f_caption,
+                ),
+            ),
+        ]
+    )
+    return _svg_document(style, sample, "content", body, defs=defs)
+
+
+def _flagship_cn_launch_media(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    f_heading = _role_font_stack(style, "heading")
+    f_body = _role_font_stack(style, "body")
+    f_numeric = _role_font_stack(style, "numeric")
+    f_caption = _role_font_stack(style, "caption")
+    s_heading = min(_role_size(style, "heading", 48), 46)
+    s_body = max(_role_size(style, "body", 24), 24)
+    s_caption = max(_role_size(style, "caption", 16), 16)
+
+    s_heading, media_title = _fit_wrapped_lines(
+        sample.points[2] or sample.title,
+        520,
+        s_heading,
+        min_size=36,
+        max_lines=2,
+    )
+    media_body = _wrap_text(sample.subtitle, 500, s_body, max_lines=3)
+    defs = f"""    <radialGradient id="cutoutSpot" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="{p["accent"]}" stop-opacity="0.26"/>
+      <stop offset="52%" stop-color="#1D4ED8" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="{p["bg"]}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="prismTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="prismLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#07090F"/>
+    </linearGradient>
+    <linearGradient id="prismRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{p["accent"]}" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>"""
+    # Floating 3D titanium-glass core (M8 cutout stage simulation — zero outer rectangle box!)
+    cutout_stage = "\n".join(
+        [
+            _circle(940, 344, 248, "url(#cutoutSpot)"),
+            '<ellipse cx="940" cy="540" rx="164" ry="18" fill="#22D3EE" fill-opacity="0.14"/>',
+            '<polygon points="940,148 1104,242 940,336 776,242" fill="url(#prismTop)" stroke="#22D3EE" stroke-width="1.5" stroke-opacity="0.75"/>',
+            '<polygon points="776,242 940,336 940,504 776,410" fill="url(#prismLeft)" stroke="#334155" stroke-width="1.5"/>',
+            '<polygon points="1104,242 940,336 940,504 1104,410" fill="url(#prismRight)" stroke="#22D3EE" stroke-width="1.5" stroke-opacity="0.8"/>',
+            '<polygon points="940,214 1024,262 940,310 856,262" fill="#22D3EE" fill-opacity="0.22" stroke="#F8FAFC" stroke-width="1.2" stroke-opacity="0.7"/>',
+            _circle(940, 262, 16, "#22D3EE"),
+            _text(
+                940,
+                596,
+                s_caption,
+                p["muted"],
+                "3D TRANSPARENT CUTOUT STAGE (M8)" if english else "3D 透明抠图主视觉区（复用 M8 管线 · 无矩形底框）",
+                weight=500,
+                anchor="middle",
+                font_family=f_caption,
+            ),
+        ]
+    )
+    body = "\n".join(
+        [
+            _group(
+                "cutout-hero",
+                (664, 72, 548, 560),
+                cutout_stage,
+                extra_attrs='data-pptx-role="decoration"',
+            ),
+            _group(
+                "kicker",
+                (80, 96, 500, 36),
+                _rect(80, 110, 44, 3, p["accent"])
+                + "\n"
+                + _text(138, 120, s_caption, p["accent"], _one_line(sample.kicker, 420, s_caption), weight=600, font_family=f_caption, letter_spacing=1.2),
+            ),
+            _group(
+                "headline",
+                (80, 152, 540, 152),
+                _text_lines(
+                    80,
+                    206,
+                    s_heading,
+                    p["text"],
+                    media_title,
+                    line_step=_role_line_step(style, "heading", s_heading, 1.22),
+                    weight=_role_weight(style, "heading", 700),
+                    font_family=f_heading,
+                    letter_spacing=_role_tracking_px(style, "heading", s_heading),
+                ),
+            ),
+            _group(
+                "body",
+                (80, 324, 520, 136),
+                _text_lines(
+                    80,
+                    360,
+                    s_body,
+                    p["muted"],
+                    media_body,
+                    line_step=_role_line_step(style, "body", s_body, 1.55),
+                    weight=400,
+                    font_family=f_body,
+                ),
+            ),
+            _group(
+                "specs",
+                (80, 488, 520, 124),
+                "\n".join(
+                    [
+                        _rect(80, 488, 500, 1, p["border"]),
+                        _text(80, 546, 36, p["text"], "120 TOPS", weight=800, font_family=f_numeric),
+                        _text(80, 584, s_caption, p["muted"], "On-Device Compute" if english else "端侧峰值算力", weight=500, font_family=f_caption),
+                        _text(340, 546, 36, p["accent"], "4 nm", weight=800, font_family=f_numeric),
+                        _text(340, 584, s_caption, p["muted"], "Flagship Process" if english else "旗舰架构制程", weight=500, font_family=f_caption),
+                    ]
+                ),
+            ),
+        ]
+    )
+    return _svg_document(style, sample, "content", body, defs=defs)
+
+
+_FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
+    "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
+    "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
+    "swiss-data": (_flagship_swiss_cover, _flagship_swiss_data, _flagship_swiss_media),
+    "cn-launch-stage": (_flagship_cn_launch_cover, _flagship_cn_launch_data, _flagship_cn_launch_media),
+}
+
+_FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
+    "photo-editorial": "keynote-apple",
+    "editorial": "editorial-magazine",
+    "data-journalism": "swiss-data",
+    "swiss-minimal": "swiss-data",
+    "dark-tech": "cn-launch-stage",
+    "glassmorphism": "cn-launch-stage",
+}
+
+
+def _flagship_triplet(style: dict[str, Any]) -> tuple[Any, Any, Any]:
+    preset = str(style.get("preset") or "").strip().casefold()
+    if preset in _FLAGSHIP_BUILDERS:
+        return _FLAGSHIP_BUILDERS[preset]
+    visual_style = str(style.get("engine", {}).get("visual_style") or "").strip().casefold()
+    mapped = _FLAGSHIP_BY_VISUAL_STYLE.get(visual_style, "keynote-apple")
+    return _FLAGSHIP_BUILDERS[mapped]
+
+
 _COVER_BUILDERS = {
     "swiss-minimal": _swiss_cover,
     "editorial": _editorial_cover,
@@ -1739,15 +3403,70 @@ _CONTENT_BUILDERS = {
 
 
 def render_cover_svg(style: dict[str, Any], sample: SampleContent) -> str:
+    if is_flagship_style(style):
+        return _flagship_triplet(style)[0](style, sample)
     visual_style = str(style.get("engine", {}).get("visual_style") or "")
     builder = _COVER_BUILDERS.get(visual_style, _swiss_cover)
     return builder(style, sample)
 
 
+def render_data_svg(style: dict[str, Any], sample: SampleContent) -> str:
+    return _flagship_triplet(style)[1](style, sample)
+
+
+def render_media_svg(style: dict[str, Any], sample: SampleContent) -> str:
+    return _flagship_triplet(style)[2](style, sample)
+
+
 def render_content_svg(style: dict[str, Any], sample: SampleContent) -> str:
+    if is_flagship_style(style):
+        return render_data_svg(style, sample)
     visual_style = str(style.get("engine", {}).get("visual_style") or "")
     builder = _CONTENT_BUILDERS.get(visual_style, _swiss_content)
     return builder(style, sample)
+
+
+def render_style_slides(
+    style: dict[str, Any],
+    sample: SampleContent,
+) -> list[dict[str, str]]:
+    """Render all G2 preview slides for one style (3 for flagship, 2 for legacy)."""
+
+    if is_flagship_style(style):
+        return [
+            {
+                "id": "cover",
+                "label": "Cover",
+                "file": FLAGSHIP_SAMPLE_FILES[0],
+                "svg": render_cover_svg(style, sample),
+            },
+            {
+                "id": "data",
+                "label": "Data / KPI",
+                "file": FLAGSHIP_SAMPLE_FILES[1],
+                "svg": render_data_svg(style, sample),
+            },
+            {
+                "id": "media",
+                "label": "Image + Text",
+                "file": FLAGSHIP_SAMPLE_FILES[2],
+                "svg": render_media_svg(style, sample),
+            },
+        ]
+    return [
+        {
+            "id": "cover",
+            "label": "Cover",
+            "file": SAMPLE_FILES[0],
+            "svg": render_cover_svg(style, sample),
+        },
+        {
+            "id": "content",
+            "label": "Content",
+            "file": SAMPLE_FILES[1],
+            "svg": render_content_svg(style, sample),
+        },
+    ]
 
 
 BOARD_CSS = """
@@ -1780,6 +3499,12 @@ h1 { margin: 10px 0 8px; font-size: clamp(30px, 3vw, 52px); line-height: 1.1; le
 .badge { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--board-line); background: var(--board-panel); color: var(--board-muted); padding: 9px 13px; border-radius: 999px; font-size: 13px; white-space: nowrap; }
 .badge strong { color: var(--board-text); }
 .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.board.board-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tier-pill { display: inline-block; margin-top: 7px; margin-right: 6px; padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.tier-pill.flagship { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.35); }
+.tier-pill.legacy { background: rgba(148, 163, 184, 0.12); color: var(--board-muted); border: 1px solid var(--board-line); }
+.dna-list { margin: 0; padding-left: 16px; color: var(--board-text); font-size: 12px; line-height: 1.65; }
+.dna-list li { margin-bottom: 4px; }
 .candidate { background: var(--board-panel); border: 1px solid var(--board-line); border-radius: 22px; padding: 20px; box-shadow: 0 18px 60px rgba(0,0,0,0.24); }
 .candidate.selected { border-color: rgba(52, 211, 153, 0.65); box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.12), 0 18px 60px rgba(0,0,0,0.24); }
 .candidate-head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 18px; }
@@ -1881,25 +3606,43 @@ def _panel_html(
     palette = _palette(style)
     slug = html.escape(str(entry["slug"]), quote=True)
     selected = entry["slug"] == selected_slug
+    tier = str(style.get("tier") or "legacy").casefold()
+    tier_label = "FLAGSHIP DNA" if tier == "flagship" else "LEGACY"
+    tier_html = f'<span class="tier-pill {html.escape(tier)}">{tier_label}</span>'
     selected_html = (
         '<span class="selected-pill">已选定 / SELECTED</span>'
         if selected
         else ""
     )
-    cover_svg = entry.get("cover_svg") or ""
-    content_svg = entry.get("content_svg") or ""
-    if not cover_svg:
-        cover_svg = '<div class="preview-empty">Cover SVG 尚未生成</div>'
-    if not content_svg:
-        content_svg = '<div class="preview-empty">Content SVG 尚未生成</div>'
+
+    slides = entry.get("slides")
+    empty_placeholder = '<div class="preview-empty">SVG 尚未生成</div>'
+    if isinstance(slides, list) and slides:
+        figures_html = "".join(
+            (
+                "<figure>"
+                f"<figcaption><span>{html.escape(str(slide.get('label') or slide.get('id') or 'Slide'))}</span>"
+                f"<span>{html.escape(str(slide.get('file') or ''))}</span></figcaption>"
+                f"{slide.get('svg') or empty_placeholder}"
+                "</figure>"
+            )
+            for slide in slides
+        )
+    else:
+        cover_svg = entry.get("cover_svg") or '<div class="preview-empty">Cover SVG 尚未生成</div>'
+        content_svg = entry.get("content_svg") or '<div class="preview-empty">Content SVG 尚未生成</div>'
+        figures_html = (
+            f"<figure><figcaption><span>Cover</span><span>01_cover.svg</span></figcaption>{cover_svg}</figure>"
+            f"<figure><figcaption><span>Content</span><span>02_content.svg</span></figcaption>{content_svg}</figure>"
+        )
 
     swatch_names = (
         ("bg", "背景", palette["bg"]),
         ("text", "正文", palette["text"]),
         ("muted", "次级", palette["muted"]),
         ("accent", "强调", palette["accent"]),
-        ("surface", "卡片", palette["surface"]),
-        ("border", "描边", palette["border"]),
+        ("surface", "表面", palette["surface"]),
+        ("border", "细线", palette["border"]),
     )
     swatches = "".join(
         (
@@ -1924,27 +3667,64 @@ def _panel_html(
         for row in contrast_rows
     )
 
-    scale = _type_scale(style)
-    scale_html = "".join(
-        (
-            '<div class="scale-row">'
-            f'<span class="scale-name">{name}</span>'
-            f'<span class="scale-size">{size}px</span>'
-            "</div>"
-        )
-        for name, size in (
-            ("Hero", scale["hero"]),
-            ("Title", scale["title"]),
-            ("Subtitle", scale["subtitle"]),
-            ("Body", scale["body"]),
-            ("Kicker", scale["kicker"]),
-            ("Caption", scale["caption"]),
-        )
-    )
-
     type_spec = style.get("type") if isinstance(style.get("type"), dict) else {}
+    roles = type_spec.get("roles") if isinstance(type_spec.get("roles"), dict) else None
+    if roles:
+        scale_html = "".join(
+            (
+                '<div class="scale-row">'
+                f'<span class="scale-name">{name.title()}</span>'
+                f'<span class="scale-size">{roles[name]["size_px"]}px · w{roles[name]["weight"]}</span>'
+                "</div>"
+            )
+            for name in ("display", "heading", "body", "numeric", "caption")
+            if isinstance(roles.get(name), dict)
+        )
+    else:
+        scale = _type_scale(style)
+        scale_html = "".join(
+            (
+                '<div class="scale-row">'
+                f'<span class="scale-name">{name}</span>'
+                f'<span class="scale-size">{size}px</span>'
+                "</div>"
+            )
+            for name, size in (
+                ("Hero", scale["hero"]),
+                ("Title", scale["title"]),
+                ("Subtitle", scale["subtitle"]),
+                ("Body", scale["body"]),
+                ("Kicker", scale["kicker"]),
+                ("Caption", scale["caption"]),
+            )
+        )
+
     font_pair = f"{type_spec.get('latin', '—')} + {type_spec.get('cjk', '—')}"
     engine_spec = style.get("engine") if isinstance(style.get("engine"), dict) else {}
+    grid_spec = style.get("grid") if isinstance(style.get("grid"), dict) else None
+    grid_row = ""
+    if grid_spec:
+        grid_text = (
+            f"{grid_spec.get('columns')} cols · "
+            f"margin {grid_spec.get('margin_x')}×{grid_spec.get('margin_y')}px · "
+            f"gutter {grid_spec.get('gutter')}px · baseline {grid_spec.get('baseline')}px"
+        )
+        grid_row = f'<div class="meta-row"><dt>grid</dt><dd>{html.escape(grid_text)}</dd></div>'
+    dna_row = ""
+    if style.get("dna_doc"):
+        dna_row = f'<div class="meta-row"><dt>dna_doc</dt><dd>{html.escape(str(style["dna_doc"]))}</dd></div>'
+
+    forbidden_section = ""
+    forbidden = style.get("forbidden") if isinstance(style.get("forbidden"), list) else []
+    if forbidden:
+        items_html = "".join(f"<li>{html.escape(str(item))}</li>" for item in forbidden[:4])
+        forbidden_section = (
+            '<section class="section">'
+            "<h3>Forbidden</h3>"
+            f'<ul class="dna-list">{items_html}</ul>'
+            "</section>"
+        )
+
     command = (
         'python skill/deck-designer/scripts/style_samples.py '
         f'"{deck}" --select "{entry["slug"]}"'
@@ -1956,18 +3736,11 @@ def _panel_html(
     <div>
       <h2>{html.escape(str(entry.get('name') or entry['slug']))}</h2>
       <p class="candidate-sub">{html.escape(str(entry['preset']))} · {html.escape(str(engine_spec.get('visual_style', '—')))} / {html.escape(str(engine_spec.get('mode', '—')))}</p>
-      {selected_html}
+      {tier_html}{selected_html}
     </div>
   </header>
   <div class="preview">
-    <figure>
-      <figcaption><span>Cover</span><span>01_cover.svg</span></figcaption>
-      {cover_svg}
-    </figure>
-    <figure>
-      <figcaption><span>Content</span><span>02_content.svg</span></figcaption>
-      {content_svg}
-    </figure>
+    {figures_html}
   </div>
   <section class="section">
     <h3>Palette</h3>
@@ -1985,6 +3758,8 @@ def _panel_html(
   <section class="section">
     <h3>Direction</h3>
     <dl class="meta-list">
+      {dna_row}
+      {grid_row}
       <div class="meta-row"><dt>visual_style</dt><dd>{html.escape(str(engine_spec.get('visual_style', '—')))}</dd></div>
       <div class="meta-row"><dt>mode</dt><dd>{html.escape(str(engine_spec.get('mode', '—')))}</dd></div>
       <div class="meta-row"><dt>motion_language</dt><dd>{html.escape(str(style.get('motion_language', '—')))}</dd></div>
@@ -1992,6 +3767,7 @@ def _panel_html(
       <div class="meta-row"><dt>image</dt><dd>{html.escape(str(style.get('image_direction', '—')))}</dd></div>
     </dl>
   </section>
+  {forbidden_section}
   <div class="command">
     <p>Select this style</p>
     <code>{html.escape(command)}</code>
@@ -2022,6 +3798,7 @@ def render_comparison_board(
     title = html.escape(sample.title)
     subtitle = html.escape(sample.subtitle)
     kicker = html.escape(sample.kicker)
+    board_class = "board board-four" if len(candidates) == 4 else "board"
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -2040,13 +3817,12 @@ def render_comparison_board(
     </div>
     <div class="badge"><strong>{len(candidates)}</strong> 个候选 · {selected_note}</div>
   </header>
-  <section class="board">
+  <section class="{board_class}">
   {panels}
   </section>
   <p class="footnote">
-    样稿使用真实内容占位，并以 ppt-master Quick 规范 SVG 生成；页面中的字体栈已替换为 PowerPoint 安全字体。
-    浏览器里的字体渲染可能与最终 PowerPoint 略有差异，最终以 G2 选定的 style.json 为准。
-    对比度按 WCAG 2.1 计算；强调色对背景通常用于装饰，不作为正文阅读门槛。
+    旗舰风格（Flagship DNA）每套展示 封面 + 数据/KPI + 图文 3 张样稿，严格遵循各自网格、字号角色（正文 ≥ 22px、图注 ≥ 16px）与禁用手法清单；
+    兼容预设（Legacy）展示 封面 + 内容 2 张样稿。对比度按 WCAG 2.1 计算。
   </p>
 </main>
 </body>
@@ -2054,17 +3830,39 @@ def render_comparison_board(
 """
 
 
+def _public_slide_meta(slides: Sequence[dict[str, Any]] | None) -> list[dict[str, str]]:
+    if not isinstance(slides, list):
+        return []
+    return [
+        {
+            "id": str(slide.get("id") or ""),
+            "label": str(slide.get("label") or ""),
+            "file": str(slide.get("file") or ""),
+            "path": str(slide.get("path") or ""),
+        }
+        for slide in slides
+        if isinstance(slide, dict)
+    ]
+
+
 def _public_candidate(entry: dict[str, Any]) -> dict[str, Any]:
-    return {
+    payload: dict[str, Any] = {
         "index": entry.get("index"),
         "slug": entry.get("slug"),
         "preset": entry.get("preset"),
         "name": entry.get("name"),
+        "tier": str((entry.get("style") or {}).get("tier") or entry.get("tier") or "legacy"),
         "source": entry.get("source"),
         "cover": entry.get("cover"),
         "content": entry.get("content"),
+        "slides": _public_slide_meta(entry.get("slides")),
         "style": copy.deepcopy(entry.get("style")),
     }
+    if entry.get("data"):
+        payload["data"] = entry.get("data")
+    if entry.get("media"):
+        payload["media"] = entry.get("media")
+    return payload
 
 
 def generate_style_samples(
@@ -2075,7 +3873,7 @@ def generate_style_samples(
     subtitle: str | None = None,
     points: Sequence[str] | str | None = None,
 ) -> dict[str, Any]:
-    """Generate cover/content SVGs and the side-by-side comparison board."""
+    """Generate style sample SVGs (3 per flagship, 2 per legacy) and G2 comparison board."""
 
     deck = Path(deck_dir).expanduser().resolve()
     deck.mkdir(parents=True, exist_ok=True)
@@ -2092,50 +3890,62 @@ def generate_style_samples(
     entries: list[dict[str, Any]] = []
     for candidate in resolved:
         slug = candidate["slug"]
+        style = candidate["style"]
         candidate_root = sample_root / slug
         svg_dir = candidate_root / "svg_output"
         validation_dir = candidate_root / "validation"
         svg_dir.mkdir(parents=True, exist_ok=True)
         validation_dir.mkdir(parents=True, exist_ok=True)
-        cover_svg = render_cover_svg(candidate["style"], sample)
-        content_svg = render_content_svg(candidate["style"], sample)
-        cover_path = svg_dir / SAMPLE_FILES[0]
-        content_path = svg_dir / SAMPLE_FILES[1]
-        cover_path.write_text(cover_svg, encoding="utf-8")
-        content_path.write_text(content_svg, encoding="utf-8")
-        entries.append(
-            {
-                "index": candidate["index"],
-                "slug": slug,
-                "preset": candidate["preset"],
-                "name": candidate["name"],
-                "source": candidate["source"],
-                "cover": str(cover_path),
-                "content": str(content_path),
-                "cover_svg": cover_svg,
-                "content_svg": content_svg,
-                "style": candidate["style"],
+
+        rendered_slides = render_style_slides(style, sample)
+        slide_entries: list[dict[str, Any]] = []
+        slide_by_id: dict[str, dict[str, Any]] = {}
+        for slide in rendered_slides:
+            slide_path = svg_dir / slide["file"]
+            slide_path.write_text(slide["svg"], encoding="utf-8")
+            record = {
+                "id": slide["id"],
+                "label": slide["label"],
+                "file": slide["file"],
+                "path": str(slide_path),
+                "svg": slide["svg"],
             }
-        )
+            slide_entries.append(record)
+            slide_by_id[slide["id"]] = record
+
+        cover_rec = slide_by_id["cover"]
+        second_rec = slide_by_id.get("content") or slide_by_id.get("data") or slide_entries[1]
+        data_rec = slide_by_id.get("data")
+        media_rec = slide_by_id.get("media")
+
+        entry: dict[str, Any] = {
+            "index": candidate["index"],
+            "slug": slug,
+            "preset": candidate["preset"],
+            "name": candidate["name"],
+            "tier": str(style.get("tier") or "legacy"),
+            "source": candidate["source"],
+            "cover": cover_rec["path"],
+            "content": second_rec["path"],
+            "cover_svg": cover_rec["svg"],
+            "content_svg": second_rec["svg"],
+            "slides": slide_entries,
+            "style": style,
+        }
+        if data_rec:
+            entry["data"] = data_rec["path"]
+            entry["data_svg"] = data_rec["svg"]
+        if media_rec:
+            entry["media"] = media_rec["path"]
+            entry["media_svg"] = media_rec["svg"]
+        entries.append(entry)
 
     manifest = {
         "version": 1,
         "deck": str(deck),
         "sample": sample.to_dict(),
         "selected": None,
-        "candidates": [
-            {
-                "index": entry["index"],
-                "slug": entry["slug"],
-                "preset": entry["preset"],
-                "name": entry["name"],
-                "source": entry["source"],
-                "cover": entry["cover"],
-                "content": entry["content"],
-                "style": entry["style"],
-            }
-            for entry in entries
-        ],
+        "candidates": [_public_candidate(entry) for entry in entries],
     }
     _write_json(sample_root / "candidates.json", manifest)
     index_path = sample_root / "index.html"
@@ -2195,13 +4005,29 @@ def _hydrate_entries(entries: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
     hydrated: list[dict[str, Any]] = []
     for entry in entries:
         item = copy.deepcopy(entry)
-        for key in ("cover", "content"):
+        for key in ("cover", "content", "data", "media"):
             path = item.get(key)
-            item[f"{key}_svg"] = (
-                Path(str(path)).read_text(encoding="utf-8")
-                if path and Path(str(path)).is_file()
-                else ""
-            )
+            if path:
+                item[f"{key}_svg"] = (
+                    Path(str(path)).read_text(encoding="utf-8")
+                    if Path(str(path)).is_file()
+                    else ""
+                )
+        raw_slides = item.get("slides")
+        if isinstance(raw_slides, list) and raw_slides:
+            hydrated_slides: list[dict[str, Any]] = []
+            for slide in raw_slides:
+                if not isinstance(slide, dict):
+                    continue
+                slide_copy = copy.deepcopy(slide)
+                slide_path = slide_copy.get("path")
+                slide_copy["svg"] = (
+                    Path(str(slide_path)).read_text(encoding="utf-8")
+                    if slide_path and Path(str(slide_path)).is_file()
+                    else ""
+                )
+                hydrated_slides.append(slide_copy)
+            item["slides"] = hydrated_slides
         item["style"] = _validate_style_dict(
             item.get("style") or {},
             f"candidate {item.get('index')}",
@@ -2237,22 +4063,47 @@ def select_style(
         resolved = _resolve_candidates(candidates, deck)
         entries = []
         for candidate in resolved:
+            style = candidate["style"]
             candidate_root = sample_root / candidate["slug"]
-            cover_path = candidate_root / "svg_output" / SAMPLE_FILES[0]
-            content_path = candidate_root / "svg_output" / SAMPLE_FILES[1]
-            entries.append(
-                {
+            svg_dir = candidate_root / "svg_output"
+            if is_flagship_style(style):
+                slides = [
+                    {"id": "cover", "label": "Cover", "file": FLAGSHIP_SAMPLE_FILES[0], "path": str(svg_dir / FLAGSHIP_SAMPLE_FILES[0])},
+                    {"id": "data", "label": "Data / KPI", "file": FLAGSHIP_SAMPLE_FILES[1], "path": str(svg_dir / FLAGSHIP_SAMPLE_FILES[1])},
+                    {"id": "media", "label": "Image + Text", "file": FLAGSHIP_SAMPLE_FILES[2], "path": str(svg_dir / FLAGSHIP_SAMPLE_FILES[2])},
+                ]
+                entry_dict: dict[str, Any] = {
                     "index": candidate["index"],
                     "slug": candidate["slug"],
                     "preset": candidate["preset"],
                     "name": candidate["name"],
+                    "tier": "flagship",
                     "source": candidate["source"],
-                    "cover": str(cover_path),
-                    "content": str(content_path),
-                    "story_style": None,
-                    "style": candidate["style"],
+                    "cover": slides[0]["path"],
+                    "content": slides[1]["path"],
+                    "data": slides[1]["path"],
+                    "media": slides[2]["path"],
+                    "slides": slides,
+                    "style": style,
                 }
-            )
+            else:
+                slides = [
+                    {"id": "cover", "label": "Cover", "file": SAMPLE_FILES[0], "path": str(svg_dir / SAMPLE_FILES[0])},
+                    {"id": "content", "label": "Content", "file": SAMPLE_FILES[1], "path": str(svg_dir / SAMPLE_FILES[1])},
+                ]
+                entry_dict = {
+                    "index": candidate["index"],
+                    "slug": candidate["slug"],
+                    "preset": candidate["preset"],
+                    "name": candidate["name"],
+                    "tier": "legacy",
+                    "source": candidate["source"],
+                    "cover": slides[0]["path"],
+                    "content": slides[1]["path"],
+                    "slides": slides,
+                    "style": style,
+                }
+            entries.append(entry_dict)
         entries = _hydrate_entries(entries)
         sample = (
             SampleContent.from_dict(manifest["sample"])
@@ -2283,19 +4134,7 @@ def select_style(
             "deck": str(deck),
             "sample": sample.to_dict(),
             "selected": selected["slug"],
-            "candidates": [
-                {
-                    "index": entry["index"],
-                    "slug": entry["slug"],
-                    "preset": entry["preset"],
-                    "name": entry["name"],
-                    "source": entry["source"],
-                    "cover": entry["cover"],
-                    "content": entry["content"],
-                    "style": entry["style"],
-                }
-                for entry in entries
-            ],
+            "candidates": [_public_candidate(entry) for entry in entries],
         }
     )
     _write_json(manifest_path, manifest)
@@ -2326,8 +4165,8 @@ def select_style(
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
-            "Generate three ppt-master Quick SVG style samples and a side-by-side "
-            "G2 comparison board."
+            "Generate G2 style sample SVGs (3 slides per flagship style, 2 per legacy) "
+            "and a side-by-side comparison board."
         )
     )
     parser.add_argument(
@@ -2339,7 +4178,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--presets",
         help=(
             "comma-separated preset names or style JSON paths; "
-            "default: swiss-minimal,warm-editorial,dark-tech"
+            "default: keynote-apple,editorial-magazine,swiss-data"
         ),
     )
     parser.add_argument(
@@ -2375,7 +4214,7 @@ def _print_preset_list(as_json: bool) -> None:
     print("Built-in style presets:")
     for info in infos:
         print(
-            f"- {info['name']}: {info['display_name']} "
+            f"- [{info['tier']}] {info['name']}: {info['display_name']} "
             f"({info['visual_style']} / {info['mode']}, "
             f"motion={info['motion_language']})"
         )
@@ -2384,10 +4223,16 @@ def _print_preset_list(as_json: bool) -> None:
 def _print_generation_summary(result: dict[str, Any], selection: dict[str, Any] | None) -> None:
     print(f"[OK] style samples: {result['index']}")
     for candidate in result.get("candidates", []):
+        slide_paths = [
+            slide["path"]
+            for slide in (candidate.get("slides") or [])
+            if slide.get("path")
+        ]
+        summary_paths = " | ".join(slide_paths) if slide_paths else f"{candidate['cover']} | {candidate['content']}"
         print(
             f"  {candidate['index']}. {candidate['slug']} "
-            f"({candidate['preset']}) -> "
-            f"{candidate['cover']} | {candidate['content']}"
+            f"({candidate['preset']}, {candidate.get('tier', 'legacy')}) -> "
+            f"{summary_paths}"
         )
     if selection:
         print(

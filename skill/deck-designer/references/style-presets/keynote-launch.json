@@ -2,6 +2,7 @@
   "name": "发布会揭幕",
   "description": "近黑舞台、玻璃感圆角面板与紫色光晕，用一个主角卡片聚焦发布时刻。",
   "preset": "keynote-launch",
+  "tier": "legacy",
   "engine": {
     "visual_style": "glassmorphism",
     "mode": "showcase"

@@ -26,6 +26,60 @@
       "type": "string",
       "minLength": 1
     },
+    "tier": {
+      "type": "string",
+      "enum": ["flagship", "legacy"]
+    },
+    "dna_doc": {
+      "type": "string",
+      "minLength": 1
+    },
+    "grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["columns", "margin_x", "margin_y", "gutter", "baseline"],
+      "properties": {
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 24
+        },
+        "margin_x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 240
+        },
+        "margin_y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 180
+        },
+        "gutter": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "baseline": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        }
+      }
+    },
+    "signature_moves": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "forbidden": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
     "engine": {
       "type": "object",
       "additionalProperties": false,
@@ -137,6 +191,28 @@
           "type": "integer",
           "minimum": 14,
           "maximum": 36
+        },
+        "roles": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["display", "heading", "body", "numeric", "caption"],
+          "properties": {
+            "display": {
+              "$ref": "#/$defs/type_role"
+            },
+            "heading": {
+              "$ref": "#/$defs/type_role"
+            },
+            "body": {
+              "$ref": "#/$defs/type_role"
+            },
+            "numeric": {
+              "$ref": "#/$defs/type_role"
+            },
+            "caption": {
+              "$ref": "#/$defs/type_role"
+            }
+          }
         }
       }
     },
@@ -164,6 +240,70 @@
     "color": {
       "type": "string",
       "pattern": "^#[0-9A-F]{6}$"
+    },
+    "type_role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "fallback", "weight", "size_px", "line_height", "tracking"],
+      "properties": {
+        "family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fallback": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          ]
+        },
+        "weight": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": ["normal", "bold"]
+            },
+            {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 900,
+              "multipleOf": 100
+            }
+          ]
+        },
+        "size_px": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 240
+        },
+        "line_height": {
+          "type": "number",
+          "minimum": 0.9,
+          "maximum": 2.4
+        },
+        "tracking": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": -0.1,
+              "maximum": 0.5
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        }
+      }
     }
   }
 }

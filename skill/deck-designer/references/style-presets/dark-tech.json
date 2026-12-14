@@ -2,6 +2,7 @@
   "name": "深色科技",
   "description": "深海军蓝黑、冷青强调色与仪表盘式信息块，适合产品与技术发布。",
   "preset": "dark-tech",
+  "tier": "legacy",
   "engine": {
     "visual_style": "dark-tech",
     "mode": "showcase"
