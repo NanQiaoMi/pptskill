@@ -1,5 +1,6 @@
 .venv/
 work/
+vendor/ppt-master/
 .env
 .env.*
 !.env.example

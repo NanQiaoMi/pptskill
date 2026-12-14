@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.11
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.11"
+          enable-cache: true
+
+      - name: Cache pinned vendor/ppt-master
+        uses: actions/cache@v4
+        with:
+          path: vendor/ppt-master
+          key: vendor-ppt-master-${{ hashFiles('scripts/fetch_vendor.py') }}
+
+      - name: Fetch pinned vendor/ppt-master
+        run: python3 scripts/fetch_vendor.py --check || python3 scripts/fetch_vendor.py
+
+      - name: Install Python 3.11 dependencies
+        run: |
+          uv venv --python 3.11 .venv
+          uv pip install --python .venv/bin/python --only-binary=:all: \
+            -r vendor/ppt-master/requirements.txt pytest jsonschema
+
+      - name: Verify engine integrity and environment
+        run: |
+          .venv/bin/python vendor/ppt-master/scripts/attribution_guard.py
+          .venv/bin/python skill/deck-designer/scripts/engine.py check-env
+
+      - name: Run pytest suite
+        run: .venv/bin/pytest -v

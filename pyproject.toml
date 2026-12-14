@@ -1,0 +1,9 @@
+[project]
+name = "deck-designer"
+version = "0.1.0"
+description = "Design-layer skill that drives the vendored ppt-master engine"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["skill/deck-designer/scripts"]
