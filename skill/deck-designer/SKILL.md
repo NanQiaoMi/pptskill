@@ -127,6 +127,7 @@ $PY "$SKILL_DIR/scripts/engine.py" check-env
 | ③ | 大纲 | `references/narrative-patterns.md` | `outline.md` | **⛔ G1** |
 | ④ | 风格 | `style_samples.py` | `style.json` | **⛔ G2** |
 | ⑤ | 分镜 | `archetypes.md` + `design-rules.md` | `storyboard.json`、`authoring-prompt.md` | — |
+| ⑤b | 生图（可选） | `image_pipeline.py`（`plan`/`generate`/`select`） | `images/candidates/*`、`images/<id>.png` | 2 候选择优 |
 | ⑥ | 画页 | ppt-master Quick + `engine.py` | `svg_output/*.svg`、`notes/*.md` | — |
 | ⑥b | 动效 | `motion_compile.py`、`preview_motion.py` | `animations.json`、`preview/index.html` | **⛔ G3** |
 | ⑦ | 导出 | `engine.py export` | `exports/*.pptx` | — |
@@ -323,6 +324,19 @@ $PY "$SKILL_DIR/scripts/engine.py" authoring-brief "$DECK"
 
 `calibrate` 根据 `style.json` 计算标题/正文/注脚字号锚点；
 `authoring-brief` 生成 `<deck>/authoring-prompt.md`——这是画页阶段**唯一权威规范**。
+
+### 阶段 ⑤b：配图生成与安全区后处理（当 `storyboard.json` 含 `images[]` 时）
+
+```bash
+$PY "$SKILL_DIR/scripts/image_pipeline.py" plan "$DECK" --json
+$PY "$SKILL_DIR/scripts/image_pipeline.py" generate "$DECK" --candidates 2 --json
+# 在浏览器打开 $DECK/images/candidates/index.html 比较 2 组候选并择优
+$PY "$SKILL_DIR/scripts/image_pipeline.py" select "$DECK" --choice <id>=<1|2> --update-storyboard --json
+```
+
+`image_pipeline.py` 默认接入 `.env` 中的本地 OpenAI 兼容网关（`http://localhost:8000/v1`，`gpt-image-2`），
+为每个槽位生成 2 张候选，并以 Pillow 按目标纵横比裁切、按 `safe_zone` 叠加背景色调柔和渐变遮罩，
+输出 `<deck>/images/<id>.png`；SVG 中须用 `<image href="../images/<id>.png" .../>` 引用且容器宽高比严格匹配。
 
 ### 阶段 ⑥：画页
 

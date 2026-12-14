@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Georgia, SimSun">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F6F1EA" />
+
+  <g id="folio" data-pptx-role="decoration" data-pptx-bounds="84 636 1112 44">
+    <line x1="84" y1="636" x2="1196" y2="636" stroke="#DFD7CC" stroke-width="1" />
+    <text x="84" y="664" font-size="14" fill="#635B54">为什么好文档胜过十场同步会议</text>
+    <text x="1196" y="664" font-size="14" text-anchor="end" fill="#635B54">03 / 04</text>
+  </g>
+
+  <g id="kicker" data-pptx-bounds="84 82 420 38">
+    <rect x="84" y="96" width="24" height="3" fill="#B84A27" />
+    <text x="120" y="105" font-size="20" font-weight="700" letter-spacing="1.6" fill="#635B54">02 / 写作即思考</text>
+  </g>
+
+  <g id="focus-stat" data-pptx-bounds="84 166 280 140">
+    <text x="84" y="264" font-size="96" font-weight="700" fill="#B84A27">68%</text>
+  </g>
+
+  <g id="support" data-pptx-bounds="84 320 1112 276">
+    <text x="84" y="360" font-size="28" font-weight="700" fill="#1E1B18">12 分钟静默阅读，胜过 30 分钟打断。</text>
+    <rect x="84" y="402" width="532" height="176" fill="#FFFDF9" stroke="#DFD7CC" stroke-width="1" />
+    <text x="114" y="450" font-size="20" font-weight="700" fill="#1E1B18">先写下来，逻辑自证</text>
+    <text x="114" y="492" font-size="20" fill="#635B54">1 页带取舍表的备忘录，<tspan x="114" dy="36">在会前先补全逻辑漏洞。</tspan></text>
+
+    <rect x="664" y="402" width="532" height="176" fill="#FFFDF9" stroke="#DFD7CC" stroke-width="1" />
+    <text x="694" y="450" font-size="20" font-weight="700" fill="#1E1B18">先读再议，共享语境</text>
+    <text x="694" y="492" font-size="20" fill="#635B54">跨时区同步完整上下文，<tspan x="694" dy="36">口头只讨论真正分歧点。</tspan></text>
+  </g>
+</svg>

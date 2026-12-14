@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="ending" font-family="Segoe UI, Microsoft YaHei">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0B0F17" />
+
+  <g id="folio" data-pptx-role="decoration" data-pptx-bounds="80 636 1120 44">
+    <line x1="80" y1="636" x2="1200" y2="636" stroke="#263248" stroke-width="1" />
+    <text x="80" y="664" font-size="14" fill="#94A3B8">2027 EDGE AI INFERENCE BENCHMARK</text>
+    <text x="1200" y="664" font-size="14" text-anchor="end" fill="#94A3B8">04 / 04</text>
+  </g>
+
+  <g id="kicker" data-pptx-bounds="80 116 420 36">
+    <rect x="80" y="128" width="22" height="4" rx="2" fill="#38BDF8" />
+    <text x="114" y="136" font-size="18" font-weight="700" letter-spacing="1.8" fill="#94A3B8">03 / ROLLOUT SCHEDULE</text>
+  </g>
+
+  <g id="headline" data-pptx-bounds="80 202 1080 110">
+    <text x="80" y="282" font-size="64" font-weight="700" fill="#F1F5F9">Deploy 2.4x faster at <tspan fill="#38BDF8">15W</tspan>.</text>
+  </g>
+
+  <g id="cta" data-pptx-bounds="80 356 1120 176">
+    <rect x="80" y="356" width="352" height="160" rx="12" fill="#151C2C" stroke="#263248" stroke-width="1" />
+    <text x="108" y="410" font-size="18" font-weight="700" fill="#38BDF8">Q1 2027</text>
+    <text x="108" y="460" font-size="24" font-weight="700" fill="#F1F5F9">SDK Freeze</text>
+
+    <rect x="464" y="356" width="352" height="160" rx="12" fill="#151C2C" stroke="#263248" stroke-width="1" />
+    <text x="492" y="410" font-size="18" font-weight="700" fill="#38BDF8">Q2 2027</text>
+    <text x="492" y="460" font-size="24" font-weight="700" fill="#F1F5F9">Pilot Fleet</text>
+
+    <rect x="848" y="356" width="352" height="160" rx="12" fill="#151C2C" stroke="#38BDF8" stroke-width="1.5" />
+    <text x="876" y="410" font-size="18" font-weight="700" fill="#38BDF8">Q3 2027</text>
+    <text x="876" y="460" font-size="24" font-weight="700" fill="#F1F5F9">Volume Rollout</text>
+  </g>
+</svg>

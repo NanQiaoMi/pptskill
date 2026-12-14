@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content" font-family="Segoe UI, Microsoft YaHei">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0B0F17" />
+
+  <g id="folio" data-pptx-role="decoration" data-pptx-bounds="80 636 1120 44">
+    <line x1="80" y1="636" x2="1200" y2="636" stroke="#263248" stroke-width="1" />
+    <text x="80" y="664" font-size="14" fill="#94A3B8">2027 EDGE AI INFERENCE BENCHMARK</text>
+    <text x="1200" y="664" font-size="14" text-anchor="end" fill="#94A3B8">03 / 04</text>
+  </g>
+
+  <g id="kicker" data-pptx-bounds="80 84 440 36">
+    <rect x="80" y="96" width="22" height="4" rx="2" fill="#38BDF8" />
+    <text x="114" y="104" font-size="18" font-weight="700" letter-spacing="1.8" fill="#94A3B8">02 / FUSED NPU PIPELINE</text>
+  </g>
+
+  <g id="latency-metric" data-pptx-bounds="80 148 1120 90" font-weight="700">
+    <text x="80" y="216" font-size="56" fill="#38BDF8">18 ms</text>
+    <text x="280" y="212" font-size="24" fill="#F1F5F9">locked by three hardware-compiler stages</text>
+  </g>
+
+  <g id="stage_1" data-pptx-bounds="80 286 352 290">
+    <rect x="80" y="286" width="352" height="290" rx="12" fill="#151C2C" stroke="#263248" stroke-width="1" />
+    <rect x="108" y="314" width="36" height="4" rx="2" fill="#38BDF8" />
+    <text x="108" y="352" font-size="18" font-weight="700" fill="#38BDF8">STAGE A</text>
+    <text x="108" y="396" font-size="24" font-weight="700" fill="#F1F5F9">INT4 Dequantization</text>
+    <text x="108" y="444" font-size="18" fill="#94A3B8">Weights stream directly<tspan x="108" dy="30">into MAC lanes without</tspan><tspan x="108" dy="30">DRAM round-trips (-62%).</tspan></text>
+  </g>
+
+  <g id="stage_2" data-pptx-bounds="464 286 352 290">
+    <rect x="464" y="286" width="352" height="290" rx="12" fill="#151C2C" stroke="#263248" stroke-width="1" />
+    <rect x="492" y="314" width="36" height="4" rx="2" fill="#38BDF8" />
+    <text x="492" y="352" font-size="18" font-weight="700" fill="#38BDF8">STAGE B</text>
+    <text x="492" y="396" font-size="24" font-weight="700" fill="#F1F5F9">32 MB Unified SRAM</text>
+    <text x="492" y="444" font-size="18" fill="#94A3B8">Hot KV blocks stay on-die<tspan x="492" dy="30">to hold deterministic 18 ms</tspan><tspan x="492" dy="30">under concurrent streams.</tspan></text>
+  </g>
+
+  <g id="stage_3" data-pptx-bounds="848 286 352 290">
+    <rect x="848" y="286" width="352" height="290" rx="12" fill="#151C2C" stroke="#263248" stroke-width="1" />
+    <rect x="876" y="314" width="36" height="4" rx="2" fill="#38BDF8" />
+    <text x="876" y="352" font-size="18" font-weight="700" fill="#38BDF8">STAGE C</text>
+    <text x="876" y="396" font-size="24" font-weight="700" fill="#F1F5F9">Thermal DVFS</text>
+    <text x="876" y="444" font-size="18" fill="#94A3B8">Pins sustained board draw<tspan x="876" dy="30">at 14.6W across 60-minute</tspan><tspan x="876" dy="30">continuous edge operation.</tspan></text>
+  </g>
+</svg>

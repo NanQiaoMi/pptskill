@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content" font-family="Segoe UI, Microsoft YaHei">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0B0F17" />
+
+  <g id="folio" data-pptx-role="decoration" data-pptx-bounds="80 636 1120 44">
+    <line x1="80" y1="636" x2="1200" y2="636" stroke="#263248" stroke-width="1" />
+    <text x="80" y="664" font-size="14" fill="#94A3B8">2027 EDGE AI INFERENCE BENCHMARK</text>
+    <text x="1200" y="664" font-size="14" text-anchor="end" fill="#94A3B8">02 / 04</text>
+  </g>
+
+  <g id="kicker" data-pptx-bounds="80 84 440 36">
+    <rect x="80" y="96" width="22" height="4" rx="2" fill="#38BDF8" />
+    <text x="114" y="104" font-size="16" font-weight="700" letter-spacing="1.8" fill="#94A3B8">01 / MEASURED BASELINE VS 2027</text>
+  </g>
+
+  <g id="metric" data-pptx-bounds="80 168 480 152">
+    <text x="80" y="274" font-size="104" font-weight="700" fill="#38BDF8">18 ms</text>
+  </g>
+
+  <g id="metric_label" data-pptx-bounds="80 330 520 84" font-size="26">
+    <text x="80" y="358" font-weight="700" fill="#F1F5F9">p99 time-to-first-token</text>
+    <text x="80" y="394" fill="#94A3B8">Down 58% from 43 ms in 2026.</text>
+  </g>
+
+  <g id="comparison" data-pptx-bounds="640 168 560 400">
+    <rect x="640" y="168" width="560" height="176" rx="12" fill="#151C2C" stroke="#263248" stroke-width="1" />
+    <text x="672" y="212" font-size="16" font-weight="700" fill="#94A3B8">2026 FP16 BASELINE</text>
+    <text x="672" y="262" font-size="26" font-weight="700" fill="#F1F5F9">43 ms p99 · 18 tok/s · 19.2W</text>
+    <rect x="672" y="294" width="496" height="10" rx="5" fill="#263248" />
+    <rect x="672" y="294" width="208" height="10" rx="5" fill="#94A3B8" />
+
+    <rect x="640" y="376" width="560" height="176" rx="12" fill="#151C2C" stroke="#38BDF8" stroke-width="1.5" />
+    <text x="672" y="420" font-size="16" font-weight="700" fill="#38BDF8">2027 INT4 + SRAM FUSION</text>
+    <text x="672" y="470" font-size="26" font-weight="700" fill="#F1F5F9">18 ms p99 · 43 tok/s · 14.6W</text>
+    <rect x="672" y="502" width="496" height="10" rx="5" fill="#263248" />
+    <rect x="672" y="502" width="496" height="10" rx="5" fill="#38BDF8" />
+  </g>
+</svg>

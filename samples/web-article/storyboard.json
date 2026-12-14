@@ -1,0 +1,191 @@
+{
+  "deck": "web-article-async-writing",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "claude",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "好文档胜过十场同步会",
+      "content": {
+        "kicker": "EDITORIAL ESSAY / ASYNC WORK",
+        "headline": "好文档，胜过十场同步会",
+        "subtitle": "把高频打断变成安静、可追溯的深度共识。"
+      },
+      "hierarchy": [
+        "headline",
+        "subtitle",
+        "kicker"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          },
+          {
+            "id": "kicker",
+            "role": "supporting"
+          },
+          {
+            "id": "folio",
+            "role": "decor"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "开场先提出反直觉判断：减少会议不是减少沟通，而是把沟通从口头即兴升级为书面深思。"
+    },
+    {
+      "id": "02_thesis",
+      "role": "content",
+      "archetype": "split-media",
+      "message": "68% 的同步对齐会可被异步备忘录替代",
+      "content": {
+        "kicker": "01 / 隐性时间税",
+        "headline": "68%",
+        "headline_label": "同步对齐会可被一页备忘录替代",
+        "support": "复盘 140 个迭代周期发现，日程表越满，真正沉淀下来的决策越少。"
+      },
+      "hierarchy": [
+        "headline",
+        "headline_label",
+        "support",
+        "kicker",
+        "visual"
+      ],
+      "density": "breathing",
+      "images": [
+        {
+          "id": "desk-notebook",
+          "role": "split-editorial-photo",
+          "prompt": "Minimalist sunlit oak desk with an open cream linen notebook and brass fountain pen, warm morning window shadows, calm editorial still life",
+          "safe_zone": "left",
+          "aspect": "3:4",
+          "path": "images/desk-notebook.png"
+        }
+      ],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "headline_label",
+            "role": "secondary"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          },
+          {
+            "id": "kicker",
+            "role": "supporting"
+          },
+          {
+            "id": "visual",
+            "role": "supporting"
+          },
+          {
+            "id": "folio",
+            "role": "decor"
+          }
+        ],
+        "transition": "default"
+      },
+      "morph_to_next": {
+        "headline": "focus-stat"
+      },
+      "notes": "强调 68% 这个比例来自 140 个真实迭代复盘，停留一秒让数字与右图一起落地。"
+    },
+    {
+      "id": "03_shift",
+      "role": "content",
+      "archetype": "statement",
+      "message": "写作即思考，12 分钟静默阅读胜过 30 分钟打断",
+      "content": {
+        "kicker": "02 / 写作即思考",
+        "headline": "68%",
+        "support": "用 12 分钟静默阅读一页备忘录，替代 30 分钟实时打断；作者被迫补全取舍表，跨时区读者获得完整上下文。"
+      },
+      "hierarchy": [
+        "focus-stat",
+        "support",
+        "kicker"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "focus-stat",
+            "role": "hero"
+          },
+          {
+            "id": "support",
+            "role": "secondary"
+          },
+          {
+            "id": "kicker",
+            "role": "supporting"
+          },
+          {
+            "id": "folio",
+            "role": "decor"
+          }
+        ],
+        "transition": "continuity"
+      },
+      "notes": "借由上一页的 68% 平滑过渡到方法论：省下来的时间不是空白，而是高质量的阅读与批注。"
+    },
+    {
+      "id": "04_closing",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "无一页备忘录不排期，前 10 分钟静默阅读",
+      "content": {
+        "kicker": "03 / 下一步规则",
+        "headline": "从下一份备忘录开始",
+        "cta": "会前无 1 页备忘录不排期 · 前 10 分钟全体静默批注 · 会后文档即事实源"
+      },
+      "hierarchy": [
+        "headline",
+        "cta",
+        "kicker"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "cta",
+            "role": "secondary"
+          },
+          {
+            "id": "kicker",
+            "role": "supporting"
+          },
+          {
+            "id": "folio",
+            "role": "decor"
+          }
+        ],
+        "transition": "section"
+      },
+      "notes": "用三条立即可执行的团队约定收尾，邀请负责人本周试点一次。"
+    }
+  ]
+}

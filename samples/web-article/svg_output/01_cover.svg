@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="cover" font-family="Georgia, SimSun">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F6F1EA" />
+
+  <g id="folio" data-pptx-role="decoration" data-pptx-bounds="84 64 1112 608">
+    <line x1="84" y1="88" x2="1196" y2="88" stroke="#DFD7CC" stroke-width="1" />
+    <line x1="84" y1="636" x2="1196" y2="636" stroke="#DFD7CC" stroke-width="1" />
+    <rect x="84" y="138" width="48" height="4" fill="#B84A27" />
+    <text x="84" y="664" font-size="14" fill="#635B54">ISSUE 04 · ASYNC WRITING ESSAY</text>
+    <text x="1196" y="664" font-size="14" text-anchor="end" fill="#635B54">01 / 04</text>
+  </g>
+
+  <g id="kicker" data-pptx-bounds="84 156 540 36">
+    <text x="84" y="180" font-size="16" font-weight="700" letter-spacing="2" fill="#635B54">EDITORIAL ESSAY / ASYNC WORK</text>
+  </g>
+
+  <g id="headline" data-pptx-bounds="84 236 960 190" fill="#1E1B18" font-size="68">
+    <text x="84" y="308">好文档，</text>
+    <text x="84" y="396">胜过十场同步会<tspan fill="#B84A27">。</tspan></text>
+  </g>
+
+  <g id="subtitle" data-pptx-bounds="84 466 840 60">
+    <text x="84" y="502" font-size="24" fill="#635B54">把高频口头打断变成安静、可追溯的深度共识。</text>
+  </g>
+</svg>

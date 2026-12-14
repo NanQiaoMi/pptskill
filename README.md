@@ -6,8 +6,7 @@
 分镜、动画编排和终审；读取文档、生成 SVG、写入原生动画与导出 PowerPoint 的“施工”
 交给固定版本的 **ppt-master v6.11.0**。
 
-**当前状态：M0–M6 已完成。** 端到端样例、三套动态语言、4 道审核关与全链路集成测试
-均已通过；M7（本地生图网关 + 3 份 AI 插图实样）准备进入下一阶段。
+**当前状态：M0–M7 已全部完成。** 端到端样例（纯文本 / 网页文章 / PDF 报告）、本地 `gpt-image-2` 配图管线、三套动态语言、4 道审核关与全链路集成测试均已通过；待用户按需在 PowerPoint 365 真机播放验收。
 
 ---
 
@@ -158,6 +157,7 @@ pptskill/
 │   │   ├── engine.py                    # 只读桥接 ppt-master + 完整性守卫
 │   │   ├── validate.py                  # JSON Schema + 语义校验
 │   │   ├── style_samples.py             # G2 三份样稿 + 对比页
+│   │   ├── image_pipeline.py            # M7 本地生图网关 + 2 候选择优 + 安全区后处理
 │   │   ├── motion_compile.py            # 分镜 + 动态语言 → animations.json
 │   │   ├── preview_motion.py            # G3 真实 SVG 动画预演
 │   │   ├── deck_lint.py                 # 节奏、密度、字号、对比度、动画纪律
@@ -172,12 +172,10 @@ pptskill/
 │   │   └── style-presets/*.json
 │   └── ...
 ├── vendor/ppt-master/                   # v6.11.0，只读，禁止修改
-├── samples/product-launch/              # 6 页端到端参考样例
-│   ├── input-doc.md
-│   ├── brief.json
-│   ├── outline.md
-│   ├── storyboard.json
-│   └── svg_output/*.svg
+├── samples/
+│   ├── product-launch/                  # 样例 1：纯文字 → swiss-minimal + apple（6 页）
+│   ├── web-article/                     # 样例 2：网页 HTML → warm-editorial + claude + AI 配图（4 页）
+│   └── pdf-report/                      # 样例 3：PDF 报告 → dark-tech + material + AI 配图（4 页）
 ├── tests/                               # 单元测试 + 全链路集成测试
 ├── docs/
 │   ├── blueprint.md
@@ -208,18 +206,15 @@ work/<deck>/
 
 ---
 
-## 7. 参考样例
+## 7. 参考样例（3 份端到端矩阵）
 
-`samples/product-launch/` 是一份 6 页、无图片的 FlowOS 2027 产品发布 deck，覆盖：
+仓库内置 3 份覆盖不同输入源、风格与动态语言的端到端参考样例：
 
-- 真实中文 briefing 文档与 `ingest --no-images`；
-- 6 页发布会叙事：封面 → 痛点 → 收益翻转 → 三支柱 → 四步迁移 → CTA；
-- `02_problem` 的 `11.4 小时` 通过 `focus-hours` Morph 延续到 `03_impact`；
-- `swiss-minimal` 规范 SVG（`#FAFAF7` 背景、`#FFFFFF` 卡片、`#E2E2DC` 细线、
-  `#111111` 主文字、`#575753` 次文字、`#E4572E` 强调色）；
-- apple / material / claude 三套动态语言重编译与 Keynote 降级；
-- 备注、`<p:timing>`、Selection Pane 的 `!!focus-hours` 配对；
-- `deck_lint` 0 error / 0 warning、6 张 1280×720 截图与触点表。
+| 样例目录 | 输入源 | 风格预设 | 动态语言 | AI 配图 | 页数 |
+|---|---|---|---|---|---|
+| `samples/product-launch/` | 纯文本 (`input-doc.md`) | `swiss-minimal` | `apple` | 无（纯矢量/数据图） | 6 |
+| `samples/web-article/` | 网页 HTML (`input-article.html`) | `warm-editorial` | `claude` | `desk-notebook.png`（3:4） | 4 |
+| `samples/pdf-report/` | PDF 报告 (`input-report.pdf`) | `dark-tech` | `material` | `edge-chip.png`（16:9） | 4 |
 
 最小回归命令：
 
@@ -266,16 +261,19 @@ work/<deck>/
 | M4 | 分镜与画页：版式原型、storyboard、SVG 对齐 | ✅ 完成 |
 | M5 | 动态语言：apple / material / claude、编译、G3 预演 | ✅ 完成 |
 | M6 | 质量闭环：deck lint、截图触点表、G4、全链路集成测试 | ✅ 完成 |
-| M7 | 本地生图网关 + 3 份 AI 插图端到端样例 + PowerPoint 365 真机验收 | ⏭ 下一阶段 |
+| M7 | 本地生图网关 + 3 份 AI 插图端到端样例 + 集成测试（待用户 PowerPoint 365 真机播放确认） | ✅ 实现完成 |
 
-### M7 准备
+### 本地生图管线（`image_pipeline.py`）
 
-`.env.example` 已提供本地 OpenAI 兼容生图网关模板，但默认未启用。下一阶段将：
+`.env.example` 已提供本地 OpenAI 兼容生图网关模板（默认 `http://localhost:8000/v1` + `gpt-image-2` + 2 候选择优）。常用命令：
 
-1. 接入本地生图网关并按页生成候选插图；
-2. 完成 3 份不同叙事与风格的真实 AI 插图 deck；
-3. 在 PowerPoint 365 真机播放，确认 Morph、动画节奏与备注；
-4. 继续把 `vendor/ppt-master/` 保持为未修改的只读依赖。
+```bash
+.venv/bin/python skill/deck-designer/scripts/image_pipeline.py plan "$DECK" --json
+.venv/bin/python skill/deck-designer/scripts/image_pipeline.py generate "$DECK" --candidates 2 --json
+.venv/bin/python skill/deck-designer/scripts/image_pipeline.py select "$DECK" --choice <id>=<1|2> --update-storyboard --json
+```
+
+`vendor/ppt-master/` 继续保持未修改的只读依赖。
 
 ---
 

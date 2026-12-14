@@ -1,0 +1,27 @@
+{
+  "purpose": "executive-briefing",
+  "audience": "产品与研发团队负责人，关注组织效率与沟通成本",
+  "duration_min": 10,
+  "slide_count": {
+    "min": 4,
+    "max": 6
+  },
+  "tone": "克制、编辑部专栏视角、理性温润",
+  "must_keep": [
+    "68% 同步对齐会可被异步备忘录替代",
+    "写作即思考",
+    "前 10 分钟静默阅读"
+  ],
+  "brand": {
+    "colors": [
+      "#B84A27"
+    ],
+    "fonts": [],
+    "logo": null
+  },
+  "delivery": {
+    "mode": "presenter",
+    "software": "PowerPoint 365"
+  },
+  "language": "zh-CN"
+}
