@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <defs>
+    <radialGradient id="afterGlow" cx="76%" cy="46%" r="36%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.16"/>
+      <stop offset="56%" stop-color="#1D4ED8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#07090F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="centerBeam" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="afterTopLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <g id="bg" data-pptx-role="background" data-pptx-bounds="0 0 1280 720">
+    <rect x="0" y="0" width="1280" height="720" fill="#07090F"/>
+  </g>
+  <g id="stage-dividers" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">
+    <rect x="0" y="0" width="1280" height="720" fill="url(#afterGlow)"/>
+    <line x1="80" y1="204" x2="584" y2="204" stroke="#1E293B" stroke-width="1"/>
+    <rect x="696" y="202" width="504" height="3" fill="url(#afterTopLine)"/>
+    <rect x="639" y="204" width="2" height="304" fill="url(#centerBeam)"/>
+    <line x1="80" y1="532" x2="1200" y2="532" stroke="#1E293B" stroke-width="1"/>
+  </g>
+  <g id="headline" data-pptx-bounds="80 68 1120 96">
+    <text x="80" y="128" font-family="'Source Han Sans SC', 'Inter', sans-serif" font-size="48" font-weight="700" letter-spacing="-0.8" fill="#F8FAFC">从分立堆叠，到全域一体</text>
+  </g>
+  <g id="before" data-pptx-bounds="80 220 504 292">
+    <text x="80" y="256" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="500" fill="#94A3B8">上一代分立域控</text>
+    <text x="80" y="348" font-family="'Inter Display', 'Inter', sans-serif" font-size="76" font-weight="900" letter-spacing="-2.5" fill="#94A3B8">68 ms</text>
+    <text x="80" y="424" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#94A3B8">
+      <tspan x="80" dy="0">4 颗独立芯片 · 跨板总线转发</tspan>
+      <tspan x="80" dy="44">115 W 功耗 · 独立液冷散热</tspan>
+    </text>
+  </g>
+  <g id="after" data-pptx-bounds="696 220 504 292">
+    <text x="696" y="256" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="700" fill="#22D3EE">星衡 X3 中央平台</text>
+    <text x="696" y="348" font-family="'Inter Display', 'Inter', sans-serif" font-size="76" font-weight="900" letter-spacing="-2.5" fill="#22D3EE">11.8 ms</text>
+    <text x="696" y="424" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#F8FAFC">
+      <tspan x="696" dy="0">单颗中央 SoC · 芯内直连</tspan>
+      <tspan x="696" dy="44">48 W 功耗 · 能效跃升 2.4 倍</tspan>
+    </text>
+  </g>
+  <g id="delta" data-pptx-bounds="80 552 1120 52">
+    <text x="80" y="588" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="700" fill="#F8FAFC"><tspan>响应提速 </tspan><tspan fill="#22D3EE">82%</tspan><tspan>，百公里智驾能耗直降 </tspan><tspan fill="#22D3EE">58%</tspan><tspan>。</tspan></text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="80 620 1120 36">
+    <text x="80" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#94A3B8">星衡 X3 · 示例对比数据（同等城市领航工况）</text>
+    <text x="1200" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#94A3B8">07 / 08</text>
+  </g>
+</svg>

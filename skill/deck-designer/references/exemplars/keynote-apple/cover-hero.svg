@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="cover" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <g id="bg" data-pptx-role="background" data-pptx-bounds="0 0 1280 720">
+    <rect x="0" y="0" width="1280" height="720" fill="#F5F5F7"/>
+  </g>
+  <g id="media" data-pptx-role="decoration" data-pptx-bounds="740 0 540 720">
+    <image href="images/lumen-hero.jpg" x="740" y="0" width="540" height="720" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+  <g id="kicker" data-pptx-bounds="100 120 420 32">
+    <text x="100" y="146" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="20" font-weight="500" letter-spacing="0.4" fill="#0066CC">Lumen S1</text>
+  </g>
+  <g id="headline" data-pptx-bounds="100 184 560 224">
+    <text x="100" y="272" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="88" font-weight="700" letter-spacing="-2.4" fill="#1D1D1F">
+      <tspan x="100" dy="0">光，终于</tspan>
+      <tspan x="100" dy="104">退回背景。</tspan>
+    </text>
+  </g>
+  <g id="subtitle" data-pptx-bounds="100 428 520 72">
+    <text x="100" y="462" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">全光谱桌面阅读灯 · 为深度阅读而生</text>
+  </g>
+  <g id="meta" data-pptx-bounds="100 596 420 36">
+    <text x="100" y="622" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">2026 春季新品发布</text>
+  </g>
+</svg>

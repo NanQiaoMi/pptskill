@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="ending" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <defs>
+    <radialGradient id="ringStageSpot" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="52%" stop-color="#1D4ED8" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#07090F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="closingBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g id="bg" data-pptx-role="background" data-pptx-bounds="0 0 1280 720">
+    <rect x="0" y="0" width="1280" height="720" fill="#07090F"/>
+  </g>
+  <g id="media" data-pptx-role="decoration" data-pptx-bounds="720 112 496 496">
+    <circle cx="968" cy="356" r="236" fill="url(#ringStageSpot)"/>
+    <image href="images/xingheng-ring-cutout.png" x="768" y="158" width="400" height="394" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+  <g id="closing-rule" data-pptx-role="decoration" data-pptx-bounds="80 392 480 12">
+    <rect x="80" y="396" width="420" height="2" fill="url(#closingBeam)"/>
+  </g>
+  <g id="headline" data-pptx-bounds="80 160 640 208">
+    <text x="80" y="244" font-family="'Source Han Sans SC', 'Inter Display', sans-serif" font-size="76" font-weight="900" letter-spacing="-1.8" fill="#F8FAFC">
+      <tspan x="80" dy="0">星衡 X3，</tspan>
+      <tspan x="80" dy="96">开启全域智驾</tspan>
+    </text>
+  </g>
+  <g id="cta" data-pptx-bounds="80 424 560 64">
+    <text x="80" y="468" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="30" font-weight="700" fill="#22D3EE">预约量产平台技术对接 ›</text>
+  </g>
+  <g id="contact" data-pptx-bounds="80 504 560 48">
+    <text x="80" y="538" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#94A3B8">xingheng-auto.example · 2026 Q4 正式量产交付</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="80 624 1120 32">
+    <text x="80" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#94A3B8">星衡智能科技 · 示例发布会演示稿</text>
+    <text x="1200" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#94A3B8">08 / 08</text>
+  </g>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <defs>
+    <radialGradient id="chipStageSpot" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.24"/>
+      <stop offset="52%" stop-color="#1D4ED8" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#07090F" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="chipFloorGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#0EA5E9" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#07090F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentRuleLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <g id="bg" data-pptx-role="background" data-pptx-bounds="0 0 1280 720">
+    <rect x="0" y="0" width="1280" height="720" fill="#07090F"/>
+  </g>
+  <g id="media" data-pptx-role="decoration" data-pptx-bounds="648 96 560 520">
+    <circle cx="928" cy="348" r="248" fill="url(#chipStageSpot)"/>
+    <ellipse cx="928" cy="542" rx="220" ry="26" fill="url(#chipFloorGlow)"/>
+    <image href="images/xingheng-chip-cutout.png" x="668" y="148" width="520" height="389" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+  <g id="accent-bar" data-pptx-role="decoration" data-pptx-bounds="80 104 96 12">
+    <rect x="80" y="108" width="64" height="4" rx="2" fill="url(#accentRuleLeft)"/>
+  </g>
+  <g id="headline" data-pptx-bounds="80 136 540 144">
+    <text x="80" y="192" font-family="'Source Han Sans SC', 'Inter', sans-serif" font-size="48" font-weight="900" letter-spacing="-0.8" fill="#F8FAFC">
+      <tspan x="80" dy="0">星核 SoC 芯片，</tspan>
+      <tspan x="80" dy="62">双核热备零接管</tspan>
+    </text>
+  </g>
+  <g id="body" data-pptx-bounds="80 304 520 120">
+    <text x="80" y="340" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#94A3B8">
+      <tspan x="80" dy="0">车规级异构神经网络引擎，单板同步处理</tspan>
+      <tspan x="80" dy="38">12 路高清视频与 4 颗激光雷达点云。</tspan>
+    </text>
+  </g>
+  <g id="specs" data-pptx-bounds="80 456 520 128">
+    <line x1="80" y1="456" x2="584" y2="456" stroke="#1E293B" stroke-width="1"/>
+    <text x="80" y="520" font-family="'Inter Display', 'Inter', sans-serif" font-size="36" font-weight="900" fill="#22D3EE">1024 TOPS</text>
+    <text x="80" y="558" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#94A3B8">端侧峰值算力</text>
+    <text x="348" y="520" font-family="'Inter Display', 'Inter', sans-serif" font-size="36" font-weight="900" fill="#F8FAFC">ASIL-D</text>
+    <text x="348" y="558" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#94A3B8">最高功能安全</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="80 624 1120 32">
+    <text x="80" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#94A3B8">星衡 X3 · 自研中央计算芯片</text>
+    <text x="1200" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#94A3B8">05 / 08</text>
+  </g>
+</svg>
