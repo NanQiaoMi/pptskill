@@ -1,0 +1,28 @@
+{
+  "name": "发布会揭幕",
+  "description": "近黑舞台、玻璃感圆角面板与紫色光晕，用一个主角卡片聚焦发布时刻。",
+  "preset": "keynote-launch",
+  "engine": {
+    "visual_style": "glassmorphism",
+    "mode": "showcase"
+  },
+  "palette": {
+    "bg": "#09090B",
+    "text": "#FAFAFA",
+    "muted": "#A1A1AA",
+    "accent": "#A855F7",
+    "surface": "#18181B",
+    "border": "#27272A"
+  },
+  "type": {
+    "latin": "Segoe UI",
+    "cjk": "Microsoft YaHei",
+    "title_weight": "bold",
+    "scale": 1.45,
+    "body_px": 24
+  },
+  "shape_language": "32px 大圆角玻璃卡片、居中构图、紫色药丸标签与光晕短线；单页只允许一个视觉主角",
+  "image_direction": "暗场产品渲染、局部高光或抽象光晕；避免复杂拼贴，让产品成为唯一焦点",
+  "motion_language": "apple",
+  "reference_images": []
+}

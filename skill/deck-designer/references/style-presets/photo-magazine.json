@@ -1,0 +1,28 @@
+{
+  "name": "杂志大图",
+  "description": "近黑底、满幅图片框与琥珀强调，视觉冲击强，适合品牌与发布会叙事。",
+  "preset": "photo-magazine",
+  "engine": {
+    "visual_style": "photo-editorial",
+    "mode": "showcase"
+  },
+  "palette": {
+    "bg": "#121212",
+    "text": "#FAFAFA",
+    "muted": "#A3A3A3",
+    "accent": "#F59E0B",
+    "surface": "#1E1E1E",
+    "border": "#333333"
+  },
+  "type": {
+    "latin": "Trebuchet MS",
+    "cjk": "Microsoft YaHei",
+    "title_weight": "bold",
+    "scale": 1.414,
+    "body_px": 24
+  },
+  "shape_language": "满幅竖向图片框、窄琥珀色边条、粗重标题与极简说明；直角为主",
+  "image_direction": "强叙事的电影感摄影，暗部丰富；人物或产品占据画面 60% 以上，允许大面积留黑",
+  "motion_language": "apple",
+  "reference_images": []
+}

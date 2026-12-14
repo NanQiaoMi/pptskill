@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://deck-designer.local/schemas/storyboard.schema.json",
+  "title": "Deck Designer Storyboard",
+  "description": "The complete slide-by-slide design intent consumed by ppt-master Quick authoring.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["deck", "canvas", "motion_language", "slides"],
+  "properties": {
+    "deck": {
+      "type": "string",
+      "minLength": 1
+    },
+    "canvas": {
+      "type": "string",
+      "enum": [
+        "ppt169",
+        "ppt43",
+        "wechat",
+        "xiaohongshu",
+        "moments",
+        "story",
+        "banner",
+        "a4"
+      ]
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+      "default": "zh-CN"
+    },
+    "motion_language": {
+      "type": "string",
+      "enum": ["apple", "material", "claude"]
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/slide"
+      }
+    }
+  },
+  "$defs": {
+    "slide": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "role",
+        "archetype",
+        "message",
+        "content",
+        "hierarchy",
+        "density",
+        "images",
+        "motion"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9]{2,3}_[a-z0-9_-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["cover", "toc", "section", "content", "ending"]
+        },
+        "archetype": {
+          "type": "string",
+          "enum": [
+            "cover-hero",
+            "section-break",
+            "statement",
+            "big-kpi",
+            "split-media",
+            "full-bleed-overlay",
+            "two-column-compare",
+            "three-pillar",
+            "timeline",
+            "process-flow",
+            "pull-quote",
+            "data-spotlight",
+            "feature-grid",
+            "before-after",
+            "editorial-spread",
+            "diagram-topology",
+            "table-matrix",
+            "callout-focus",
+            "summary-takeaways",
+            "closing-cta"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content": {
+          "type": "object"
+        },
+        "hierarchy": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "density": {
+          "type": "string",
+          "enum": ["anchor", "breathing", "dense"]
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/image"
+          }
+        },
+        "motion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["units", "transition"],
+          "properties": {
+            "units": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unit"
+              }
+            },
+            "transition": {
+              "type": "string",
+              "enum": ["default", "continuity", "section", "none"]
+            }
+          }
+        },
+        "morph_to_next": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["key", "to"],
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "to": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "morph_in": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "role"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "safe_zone": {
+          "type": "string"
+        },
+        "aspect": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      }
+    },
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "role"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "enum": ["hero", "secondary", "supporting", "decor"]
+        }
+      }
+    }
+  }
+}

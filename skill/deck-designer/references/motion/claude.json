@@ -1,0 +1,55 @@
+{
+  "id": "claude",
+  "name": "Claude Editorial Motion",
+  "description": "Editorial, unhurried pacing: long fades, generous stagger, and a quiet Morph only when an idea truly continues.",
+  "roles": {
+    "hero": {
+      "effect": "entrance_fade",
+      "duration": 0.8,
+      "decelerate": 0.6
+    },
+    "secondary": {
+      "effect": "entrance_fade",
+      "duration": 0.7,
+      "decelerate": 0.6
+    },
+    "supporting": {
+      "effect": "entrance_fade",
+      "duration": 0.6,
+      "decelerate": 0.6
+    },
+    "decor": {
+      "effect": "none"
+    }
+  },
+  "stagger": 0.14,
+  "trigger": "after-previous",
+  "transition": {
+    "default": {
+      "effect": "fade",
+      "duration": 0.7
+    },
+    "continuity": {
+      "effect": "morph",
+      "duration": 0.9
+    },
+    "section": {
+      "effect": "fade",
+      "duration": 0.95
+    }
+  },
+  "rules": {
+    "max_hero_per_slide": 1,
+    "max_consecutive_strong_transitions": 2,
+    "forbid": [
+      "entrance_bounce",
+      "entrance_spinner",
+      "emphasis_spin",
+      "entrance_fly",
+      "entrance_zoom",
+      "entrance_rise_up",
+      "entrance_whip",
+      "entrance_light_speed"
+    ]
+  }
+}

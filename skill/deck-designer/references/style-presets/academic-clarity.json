@@ -1,0 +1,29 @@
+{
+  "name": "学术清爽",
+  "description": "白底、衬线正文与数据新闻式图表语法，适合研究报告、复盘与严谨论证。",
+  "preset": "academic-clarity",
+  "engine": {
+    "visual_style": "data-journalism",
+    "mode": "pyramid"
+  },
+  "palette": {
+    "bg": "#FFFFFF",
+    "text": "#1A202C",
+    "muted": "#5A6577",
+    "accent": "#1D4ED8",
+    "surface": "#F8FAFC",
+    "border": "#CBD5E1"
+  },
+  "type": {
+    "latin": "Cambria",
+    "cjk": "SimSun",
+    "mono": "Consolas",
+    "title_weight": "bold",
+    "scale": 1.333,
+    "body_px": 26
+  },
+  "shape_language": "细网格、数据条、图注式编号；直角、无装饰阴影，强调可读性而不是戏剧性",
+  "image_direction": "图表优先；如用照片，选择中性色纪实图并附来源图注，避免抢过数据",
+  "motion_language": "claude",
+  "reference_images": []
+}

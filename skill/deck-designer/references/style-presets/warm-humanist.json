@@ -1,0 +1,28 @@
+{
+  "name": "温暖人文",
+  "description": "奶油纸色、衬线标题与手绘下划线，像一封写给观众的长信，适合文化与价值观叙事。",
+  "preset": "warm-humanist",
+  "engine": {
+    "visual_style": "ink-notes",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#FAF6F0",
+    "text": "#292524",
+    "muted": "#68605B",
+    "accent": "#C26D4A",
+    "surface": "#FFFFFF",
+    "border": "#E7DFD5"
+  },
+  "type": {
+    "latin": "Cambria",
+    "cjk": "KaiTi",
+    "title_weight": "normal",
+    "scale": 1.333,
+    "body_px": 25
+  },
+  "shape_language": "手绘感下划线、圆形编号、轻微不规则线条；保持直角版面，不要做成卡通贴纸",
+  "image_direction": "暖调胶片摄影、纸张纹理或手作细节；画面留白多，允许颗粒感",
+  "motion_language": "claude",
+  "reference_images": []
+}

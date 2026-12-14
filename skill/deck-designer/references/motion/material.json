@@ -1,0 +1,58 @@
+{
+  "id": "material",
+  "name": "Google Material 3 Motion",
+  "description": "Responsive Material pacing: a short rise-and-fade hero, compact fades for supporting layers, and directional section pushes.",
+  "roles": {
+    "hero": {
+      "effect": "entrance_rise_up",
+      "duration": 0.4,
+      "accelerate": 0.2,
+      "decelerate": 0.8
+    },
+    "secondary": {
+      "effect": "entrance_fade",
+      "duration": 0.32,
+      "accelerate": 0.15,
+      "decelerate": 0.75
+    },
+    "supporting": {
+      "effect": "entrance_fade",
+      "duration": 0.28,
+      "decelerate": 0.7
+    },
+    "decor": {
+      "effect": "none"
+    }
+  },
+  "stagger": 0.06,
+  "trigger": "after-previous",
+  "transition": {
+    "default": {
+      "effect": "fade",
+      "duration": 0.4
+    },
+    "continuity": {
+      "effect": "morph",
+      "duration": 0.65
+    },
+    "section": {
+      "effect": "push",
+      "duration": 0.45,
+      "effect_options": {
+        "direction": "right"
+      }
+    }
+  },
+  "rules": {
+    "max_hero_per_slide": 1,
+    "max_consecutive_strong_transitions": 2,
+    "forbid": [
+      "entrance_bounce",
+      "entrance_spinner",
+      "emphasis_spin",
+      "entrance_spiral",
+      "entrance_pinwheel",
+      "entrance_boomerang"
+    ]
+  }
+}

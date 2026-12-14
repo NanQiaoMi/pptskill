@@ -1,0 +1,28 @@
+{
+  "name": "柔和现代",
+  "description": "浅灰蓝底、靛蓝强调与大圆角卡片，亲和、清晰，适合教学与产品说明。",
+  "preset": "soft-modern",
+  "engine": {
+    "visual_style": "soft-rounded",
+    "mode": "instructional"
+  },
+  "palette": {
+    "bg": "#F8FAFC",
+    "text": "#0F172A",
+    "muted": "#526075",
+    "accent": "#4F46E5",
+    "surface": "#FFFFFF",
+    "border": "#E2E8F0"
+  },
+  "type": {
+    "latin": "Calibri",
+    "cjk": "Microsoft YaHei",
+    "title_weight": "bold",
+    "scale": 1.3,
+    "body_px": 24
+  },
+  "shape_language": "20px 圆角卡片、柔和圆形装饰、无明显阴影；模块之间用留白而非硬分割线",
+  "image_direction": "明亮、低对比的产品截图或柔和 3D 插画，圆角裁切，背景接近卡片色",
+  "motion_language": "material",
+  "reference_images": []
+}

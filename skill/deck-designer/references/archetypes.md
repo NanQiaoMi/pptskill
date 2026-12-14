@@ -1,0 +1,1069 @@
+# 版式原型手册（20 种）
+
+本文件是分镜阶段（⑤）的**构图权威**。`storyboard.json` 里的 `archetype` 必须使用
+`storyboard.schema.json` 中的精确 ID；画页阶段只负责在这个蓝图上落字、落图、落线，
+不得擅自改变版式原型、模块顺序或分组 ID。
+
+> 使用顺序：先在 `archetypes.md` 选版式 → 在 `design-rules.md` 核对密度、字号与对比度 →
+> 写入 `storyboard.json` → 用 `engine.py authoring-brief` 生成画页规范。
+
+---
+
+## 0. 画布与网格
+
+### 0.1 基本参数
+
+| 项目 | 规格 |
+|---|---|
+| 画布 | 16:9，`1280 × 720`，`viewBox="0 0 1280 720"` |
+| 安全区 | `x: 80..1200`，`y: 72..648` |
+| 外边距 | 左右 80px，上 72px，下 72px |
+| 栏数 | 12 栏 |
+| 单栏宽 | 75px |
+| 栏间距 | 20px |
+| 12 栏总宽 | `12 × 75 + 11 × 20 = 1120px` |
+| 基线 | 8px；所有 y 坐标尽量取 8 的倍数 |
+| 模块间距 | 24 / 32 / 48px 三档；默认 32px |
+| 正文字号 | 24px（可在 20–28px 之间按风格调整） |
+| 最小可读字号 | 16px；注释/来源可 12–14px，但不承载核心信息 |
+
+12 栏的起点：
+
+```text
+栏 01: x =  80   栏 02: x = 175   栏 03: x = 270   栏 04: x = 365
+栏 05: x = 460   栏 06: x = 555   栏 07: x = 650   栏 08: x = 745
+栏 09: x = 840   栏 10: x = 935   栏 11: x = 1030  栏 12: x = 1125
+```
+
+常用横向切分：
+
+| 区域 | y 范围 | 高度 | 用途 |
+|---|---|---|---|
+| 顶部呼吸带 | 72–104 | 32 | kicker / 章节眉眼 |
+| 标题区 | 104–240 | 136 | 一句话标题 |
+| 主内容区 | 240–560 | 320 | 图表、图片、卡片、正文 |
+| 结论/注释区 | 560–616 | 56 | 一句结论、来源、脚注 |
+| 页脚带 | 616–648 | 32 | 页码、品牌、页脚 |
+
+### 0.2 模块边界（`data-pptx-bounds`）
+
+每个 `motion.units[].id` 必须对应一个**直接根子元素**：
+
+```xml
+<g id="headline" data-pptx-bounds="80 112 1120 128"> ... </g>
+```
+
+- 四个数字依次是 `x y width height`，单位是画布像素。
+- 边界表示“构图占位”，不是裁剪框；文字仍可自然溢出，但视觉上应落在边界内。
+- 同一页所有普通模块的边界重叠不得超过 1px。
+- `data-pptx-role="background|decoration|header|footer|page-number|watermark|logo"`
+  的组可豁免重叠检查；Morph 的离屏起点可标 `data-pptx-morph-staging="true"`。
+- 不要把整页包进一个大 `<g>`；那会让动画和 Morph 失去语义。
+
+### 0.3 密度与字数
+
+本手册使用 **CJK 等效字**：
+
+- 1 个中日韩字符 = 1.0；
+- 1 个拉丁/数字词元 = 1.5（例如 `2027`、`AI`、`API` 各算 1.5）。
+
+每页总预算（包含标题、正文、标签、注释，不含页码/页脚/纯装饰）：
+
+| `density` | 总预算 | 适用 |
+|---|---:|---|
+| `anchor` | ≤ 50 | 封面、金句、单数字、章节页、收尾 |
+| `breathing` | ≤ 100 | 常规内容页、两栏对比、三支柱 |
+| `dense` | ≤ 180 | 表格、矩阵、流程图、信息图 |
+
+单行标题上限：**26 CJK 等效字**为舒适线；`deck_lint.py` 在 32 以上给 warning，
+45 以上给 error。超过 26 就应拆成“标题 + 副标题”，不要硬压字号。
+
+### 0.4 动态单元的通用纪律
+
+- 每页只能有 **1 个 `hero`**。
+- 语义单元按“阅读顺序”写进 `hierarchy`；动画编译器按该顺序错开入场。
+- 纯装饰用 `decor`，不写入 `animations.json`，保持静态。
+- 需要跨页延续的元素才做 Morph；每对相邻页最多 1 组 Morph 配对，最多 3 个元素。
+- Morph 源和目标都必须是各自页面的直接根 `<g id>`，且 `data-pptx-bounds` 有效。
+- 背景、页码、页脚、装饰线不参与 Morph。
+
+---
+
+## 1. `cover-hero`
+
+**沟通任务**：开场定调，让观众在 3 秒内知道“这是什么、为什么值得听”。
+
+| 项目 | 规范 |
+|---|---|
+| `data-pptx-page-role` | `cover` |
+| 推荐 `density` | `anchor` |
+| 主视觉 | 右侧 1/3 图片，或左侧大面积负空间 + 一条强调线 |
+| 阅读顺序 | kicker → headline → subtitle → meta |
+
+### 标准 `motion.units`
+
+| id | role | 说明 |
+|---|---|---|
+| `kicker` | `supporting` | 品类/场景/年份 |
+| `headline` | `hero` | 主张式标题，最多 16 CJK 等效字 |
+| `subtitle` | `secondary` | 一句解释，最多 28 字 |
+| `meta` | `supporting` | 讲者、日期、公司，最多 12 字 |
+| `media` | `decor` | 封面图，静态 |
+
+### 坐标蓝图
+
+| 模块 | `data-pptx-bounds` |
+|---|---|
+| `kicker` | `80 88 520 32` |
+| `headline` | `80 160 840 192` |
+| `subtitle` | `80 376 760 72` |
+| `meta` | `80 544 520 40` |
+| `media` | `936 128 264 400` |
+
+标题最多 2 行；副标题最多 2 行；`meta` 与标题左对齐，不居中。
+
+### 图片安全区
+
+- 右侧竖图：`x 936..1200, y 128..528`，建议 2:3 或 3:4。
+- 人脸/产品焦点放在图片上半部（y 128..360），避免被标题遮挡。
+- 若使用全宽图，必须加可读性遮罩，并把文字放到图片的“安静区”。
+
+### Morph 钩子
+
+- `headline` → 下一页 `headline` 或 `hero-number`，共享键 `hero-line`。
+- 只在两页文字含义连续时使用；不要为了“炫技”把封面标题 Morph 成无关图形。
+- 背景与 `media` 不参与 Morph。
+
+---
+
+## 2. `section-break`
+
+**沟通任务**：把长 deck 切成 3–5 个叙事章节，让观众知道“现在进入哪一段”。
+
+| 项目 | 规范 |
+|---|---|
+| `data-pptx-page-role` | `section` |
+| 推荐 `density` | `anchor` |
+| 主视觉 | 超大章节序号 + 一条竖线/横线；不放正文 |
+
+### 标准 `motion.units`
+
+| id | role | 说明 |
+|---|---|---|
+| `section-number` | `secondary` | 01 / 02 / 03，字号 96–160px |
+| `headline` | `hero` | 章节名，最多 14 字 |
+| `hint` | `supporting` | 一句过渡，最多 20 字 |
+
+### 坐标蓝图
+
+| 模块 | `data-pptx-bounds` |
+|---|---|
+| `section-number` | `80 152 320 160` |
+| `headline` | `80 336 1000 128` |
+| `hint` | `80 488 760 56` |
+
+### 图片安全区
+
+默认无图。若品牌要求，可在右侧 `x 900..1200, y 72..648` 放低对比纹理，
+透明度不高于 12%，且不能进入标题安全区。
+
+### Morph 钩子
+
+- `section-number` 可延续到下一章的同位置序号，但只在章节结构连续时；
+- `headline` 若与下一页首句完全相同，可配对为 `section-to-headline`；
+- 章节页到内容页默认用 `section` 转场（fade 0.9s），不要整页 Morph。
+
+---
+
+## 3. `statement`
+
+**沟通任务**：用一句话打穿一个判断，适合痛点、洞察、转折。
+
+| 项目 | 规范 |
+|---|---|
+| `data-pptx-page-role` | `content` |
+| 推荐 `density` | `anchor` 或 `breathing` |
+| 主视觉 | 左侧大字标题 + 一条短支撑句；大量留白 |
+
+### 标准 `motion.units`
+
+| id | role | 说明 |
+|---|---|---|
+| `kicker` | `supporting` | 问题/洞察/结论 |
+| `headline` | `hero` | 一句话主张，最多 18 字 |
+| `support` | `secondary` | 解释或数据，最多 30 字 |
+| `source` | `decor` | 来源，12–14px |
+
+### 坐标蓝图
+
+| 模块 | `data-pptx-bounds` |
+|---|---|
+| `kicker` | `80 96 320 32` |
+| `headline` | `80 160 1120 192` |
+| `support` | `80 384 900 96` |
+| `source` | `80 576 600 40` |
+
+### 图片安全区
+
+默认无图。若加背景图，只在右侧 `x 880..1200` 放低对比局部，不能压住标题。
+
+### Morph 钩子
+
+- `headline` → 下一页 `headline`，共享键 `statement-headline`；
+- 只允许文字内容相同或仅做“数字放大”的连续页；
+- `support` 不参与 Morph，避免长句变形。
+
+---
+
+## 4. `big-kpi`
+
+**沟通任务**：让一个数字成为全场记忆点，适合增长、效率、规模、节省。
+
+| 项目 | 规范 |
+|---|---|
+| `data-pptx-page-role` | `content` |
+| 推荐 `density` | `anchor` |
+| 主视觉 | 超大数字占左侧 60%，右侧放解释或小图 |
+
+### 标准 `motion.units`
+
+| id | role | 说明 |
+|---|---|---|
+| `metric` | `hero` | 数字 + 单位，最多 10 字 |
+| `label` | `secondary` | 数字指什么，最多 18 字 |
+| `context` | `supporting` | 对比/时间/口径，最多 28 字 |
+| `side-note` | `supporting` | 右侧解释或小图注 |
+| `source` | `decor` | 来源 |
+
+### 坐标蓝图
+
+| 模块 | `data-pptx-bounds` |
+|---|---|
+| `metric` | `80 120 760 240` |
+| `label` | `80 384 700 64` |
+| `context` | `80 472 760 80` |
+| `side-note` | `900 120 300 432` |
+| `source` | `80 576 900 32` |
+
+### 图片安全区
+
+- 右侧小图：`x 900..1200, y 120..552`，建议 1:1 或 4:5；
+- 不要把数字叠在复杂图片上；数字必须落在纯色或低纹理背景。
+
+### Morph 钩子
+
+- `metric` → 下一页 `metric` / `hero-number`，共享键 `hero-number`；
+- 下一页若把数字变成图表标题，可配 `metric` → `chart-title`；
+- Morph 时保持同一数字内容，不要从“90 分钟”变成“3 倍”这类语义跳变。
+
+---
+
+## 5. `split-media`
+
+**沟通任务**：左文右图，解释一个产品、场景、人物或案例。
+
+| 项目 | 规范 |
+|---|---|
+| `data-pptx-page-role` | `content` |
+| 推荐 `density` | `breathing` |
+| 主视觉 | 左 45% 文字，右 55% 图片；或镜像 |
+
+### 标准 `motion.units`
+
+| id | role | 说明 |
+|---|---|---|
+| `kicker` | `supporting` | 场景标签 |
+| `headline` | `hero` | 最多 18 字 |
+| `body` | `secondary` | 最多 50 字，2–3 行 |
+| `media` | `supporting` | 图片/产品图 |
+| `caption` | `decor` | 图注 |
+
+### 坐标蓝图
+
+| 模块 | `data-pptx-bounds` |
+|---|---|
+| `kicker` | `80 72 320 24` |
+| `headline` | `80 112 520 144` |
+| `body` | `80 264 520 240` |
+| `media` | `640 80 560 480` |
+| `caption` | `640 576 560 32` |
+
+### 图片安全区
+
+- 右侧图片 `x 640..1200, y 80..560`，建议 4:3 或 3:2；
+- 主体位于图片中心偏上，避免被图注压住；
+- 文字区与图片之间至少留 40px。
+
+### Morph 钩子
+
+- `headline` → 下一页 `headline`，共享键 `split-headline`；
+- 图片默认不 Morph；只有同一产品/人物在两页连续出现时才配 `media` → `media`。
+
+---
+
+## 6. `full-bleed-overlay`
+
+**沟通任务**：用一张强图片建立情绪，再压一句主张；适合开场、转折、案例高潮。
+
+| 项目 | 规范 |
+|---|---|
+| `data-pptx-page-role` | `content` |
+| 推荐 `density` | `anchor` |
+| 主视觉 | 全幅图片 + 可读性遮罩 + 左下角文字 |
+
+### 标准 `motion.units`
+
+| id | role | 说明 |
+|---|---|---|
+| `media` | `decor` | 全幅图，静态 |
+| `kicker` | `supporting` | 场景标签 |
+| `headline` | `hero` | 最多 16 字 |
+| `support` | `secondary` | 最多 28 字 |
+
+### 坐标蓝图
+
+| 模块 | `data-pptx-bounds` |
+|---|---|
+| `media` | `0 0 1280 720`（`data-pptx-role="decoration"`） |
+| `kicker` | `80 360 320 32` |
+| `headline` | `80 408 900 128` |
+| `support` | `80 552 760 56` |
+
+`media` 是唯一覆盖整页的模块，必须标记为
+`data-pptx-role="decoration"`；`engine.py verify_alignment` 会豁免结构组，
+其余文字模块之间仍然不得重叠。
+
+### 图片安全区
+
+- 图片铺满 `0 0 1280 720`；
+- 文字安全区 `x 80..920, y 360..608`；
+- 该区域内不能有高对比细节；必要时加 45–65% 黑色/深色遮罩；
+- 人脸、产品 logo、关键物件不要落在文字安全区。
+
+### Morph 钩子
+
+- 默认不 Morph 全幅图；
+- 若下一页是 `split-media` 且延续同一主体，可配 `media` → `media`，共享键 `case-image`；
+- `headline` 可延续到下一页 `headline`，但目标必须是纯色背景，否则文字变形会显脏。
+
+---
+
+## 7. `two-column-compare`
+
+**沟通任务**：对比旧/新、我们/他们、现状/目标、方案 A/B。
+
+| 项目 | 规范 |
+|---|---|
+| `data-pptx-page-role` | `content` |
+| 推荐 `density` | `breathing` |
+| 主视觉 | 左右等宽双栏 + 中央分隔线 + 底部结论 |
+
+### 标准 `motion.units`
+
+| id | role | 说明 |
+|---|---|---|
+| `headline` | `hero` | 对比命题，最多 16 字 |
+| `left` | `secondary` | 左栏标题 + 2–3 条 |
+| `right` | `secondary` | 右栏标题 + 2–3 条 |
+| `verdict` | `supporting` | 一句话结论，最多 22 字 |
+
+### 坐标蓝图
+
+| 模块 | `data-pptx-bounds` |
+|---|---|
+| `headline` | `80 88 1120 104` |
+| `left` | `80 232 520 288` |
+| `right` | `680 232 520 288` |
+| `verdict` | `80 552 1120 56` |
+
+中央分隔线建议 `x=616`，作为 decoration，不写进 units。
+
+### 图片安全区
+
+默认无图。若每栏顶部放图标，图标区 `64×64`，位于栏内左上角，
+不占用文字行；不要用两张不同风格的图库照片做“对比”。
+
+### Morph 钩子
+
+- `left` / `right` 不参与 Morph（栏内多段文字变形会乱）；
+- `headline` 可延续到下一页 `headline`；
+- 若下一页把两栏收束为一个结论，可把 `verdict` 作为目标组，共享键 `verdict-line`。
+
+---
+
+## 8. `three-pillar`
+
+**沟通任务**：把方法、能力、价值拆成三个并列支柱。
+
+| 项目 | 规范 |
+|---|---|
+| `data-pptx-page-role` | `content` |
+| 推荐 `density` | `breathing`（每条 1 行）或 `dense`（每条 2–3 行） |
+| 主视觉 | 三等分栏，栏间 56px 间距，标题在上，支柱在下 |
+
+### 标准 `motion.units`
+
+| id | role | 说明 |
+|---|---|---|
+| `headline` | `hero` | 最多 14 字 |
+| `p1` | `supporting` | 支柱 1：标题 + 1–2 行 |
+| `p2` | `supporting` | 支柱 2 |
+| `p3` | `supporting` | 支柱 3 |
+| `footnote` | `decor` | 来源/口径 |
+
+### 坐标蓝图
+
+| 模块 | `data-pptx-bounds` |
+|---|---|
+| `headline` | `80 88 1120 96` |
+| `p1` | `80 240 336 272` |
+| `p2` | `472 240 336 272` |
+| `p3` | `864 240 336 272` |
+| `footnote` | `80 552 1120 48` |
+
+每栏最多：标题 8 字 + 正文 20 字；三栏合计不超过 84 字。
+
+### 图片安全区
+
+每栏可放 40×40 线性图标，位于栏顶；图标必须同一套线宽与圆角。
+不要用三张不同色调的图库照片，那会破坏并列关系。
+
+### Morph 钩子
+
+- `p1`/`p2`/`p3` 若在下一页变成 `process-flow` 的三个步骤，可逐对配对，
+  共享键 `pillar-1`、`pillar-2`、`pillar-3`；
+- 只配标题文字，不要配整栏卡片；
+- 三对以上 Morph 会让节奏变慢，超过 3 个就改为 fade。
+
+---
+
+## 9. `timeline`
+
+**沟通任务**：讲发展历程、路线图、项目阶段、版本演进。
+
+| 项目 | 规范 |
+|---|---|
+| `data-pptx-page-role` | `content` |
+| 推荐 `density` | `breathing` 或 `dense` |
+| 主视觉 | 横向时间轴，4–5 个节点；节点上方年份，下方事件 |
+
+### 标准 `motion.units`
+
+| id | role | 说明 |
+|---|---|---|
+| `headline` | `hero` | 最多 16 字 |
+| `milestones` | `secondary` | 4–5 个节点整体 |
+| `callout` | `supporting` | 强调某个节点，最多 20 字 |
+| `source` | `decor` | 来源 |
+
+若需要逐节点入场，可拆成 `m1`–`m5`（`supporting`），但每页仍只能有一个 `hero`。
+
+### 坐标蓝图
+
+| 模块 | `data-pptx-bounds` |
+|---|---|
+| `headline` | `80 88 1120 96` |
+| `milestones` | `80 232 1120 240` |
+| `callout` | `80 504 520 72` |
+| `source` | `800 504 400 40` |
+
+时间轴轴线建议 `y=352`，作为 decoration；节点圆点直径 12px。
+
+### 图片安全区
+
+默认无图。若每节点配小图，图片统一 `96×96`，放在节点上方 `y 232..328`，
+不能压住年份与事件文字。
+
+### Morph 钩子
+
+- `milestones` 整体不作为 Morph 目标；若下一页是 `process-flow`，
+  只把当前强调节点 `callout` → 下一步骤配一对，共享键 `current-step`；
+- 时间轴本身跨页 Morph 会拉扯所有节点，禁止。
+
+---
+
+## 10. `process-flow`
+
+**沟通任务**：解释步骤、流程、机制、漏斗；强调先后关系。
+
+| 项目 | 规范 |
+|---|---|
+| `data-pptx-page-role` | `content` |
+| 推荐 `density` | `breathing` 或 `dense` |
+| 主视觉 | 3–5 个步骤横向排列，箭头/连线表示方向，底部写结果 |
+
+### 标准 `motion.units`
+
+| id | role | 说明 |
+|---|---|---|
+| `headline` | `hero` | 最多 14 字 |
+| `steps` | `secondary` | 步骤整体（或拆成 `s1`–`s5`） |
+| `outcome` | `supporting` | 结果/收益，最多 16 字 |
+| `footnote` | `decor` | 口径/来源 |
+
+### 坐标蓝图
+
+| 模块 | `data-pptx-bounds` |
+|---|---|
+| `headline` | `80 88 1120 96` |
+| `steps` | `80 248 1120 208` |
+| `outcome` | `80 488 1120 80` |
+| `footnote` | `80 592 1120 32` |
+
+4 步时单步宽 244px，间距 48px；5 步时单步宽 192px，间距 40px。
+每步：序号 20px + 步骤名 24px + 说明 18px，最多 3 行。
+
+### 图片安全区
+
+流程默认用图形与文字，不用照片。若必须放产品截图，统一 16:10，
+放在步骤下方，且不得改变步骤等宽关系。
+
+### Morph 钩子
+
+- `steps` 整体不 Morph；若下一页只放大其中一步，配 `s2` → `callout`，
+  共享键 `focus-step`；
+- 箭头与连线是 decoration，不参与 Morph。
+
+---
+
+## 11. `pull-quote`
+
+**沟通任务**：用客户原话、用户证言、专家观点制造可信度与停顿。
+
+| 项目 | 规范 |
+|---|---|
+| `data-pptx-page-role` | `content` |
+| 推荐 `density` | `breathing` |
+| 主视觉 | 大字引语 + 署名；引号作为低对比装饰 |
+
+### 标准 `motion.units`
+
+| id | role | 说明 |
+|---|---|---|
+| `kicker` | `supporting` | “客户说”/“现场反馈” |
+| `quote` | `hero` | 引语，最多 36 字 |
+| `attribution` | `secondary` | 姓名/职位/公司，最多 16 字 |
+| `source` | `decor` | 出处 |
+
+### 坐标蓝图
+
+| 模块 | `data-pptx-bounds` |
+|---|---|
+| `kicker` | `120 96 320 32` |
+| `quote` | `120 136 1040 240` |
+| `attribution` | `120 416 640 56` |
+| `source` | `120 576 800 40` |
+
+引语最多 3 行；行高 1.25–1.35；左对齐，不要居中成大段。
+
+### 图片安全区
+
+默认无图。若放人物头像，圆形 96px，位于署名左侧 `x 120..216, y 416..512`；
+引语区域不得叠图。
+
+### Morph 钩子
+
+- `quote` 若下一页继续同一观点，可 → `headline`，共享键 `quote-line`；
+- 只在文字不变时使用；引语换句就 fade，不要变形。
+
+---
+
+## 12. `data-spotlight`
+
+**沟通任务**：让一个关键数据 + 一张图共同说话；适合报告、复盘、增长分析。
+
+| 项目 | 规范 |
+|---|---|
+| `data-pptx-page-role` | `content` |
+| 推荐 `density` | `breathing` |
+| 主视觉 | 左侧大数字 + 一句洞察，右侧图表 |
+
+### 标准 `motion.units`
+
+| id | role | 说明 |
+|---|---|---|
+| `headline` | `secondary` | 页面标题，最多 16 字 |
+| `metric` | `hero` | 核心数字，最多 10 字 |
+| `insight` | `supporting` | 一句解释，最多 24 字 |
+| `chart` | `secondary` | 图表区 |
+| `source` | `decor` | 数据来源/口径 |
+
+### 坐标蓝图
+
+| 模块 | `data-pptx-bounds` |
+|---|---|
+| `headline` | `80 88 1120 88` |
+| `metric` | `80 208 480 176` |
+| `insight` | `80 416 480 96` |
+| `chart` | `608 208 592 272` |
+| `source` | `80 576 900 32` |
+
+图表只保留必要的轴线与标签；不要给每个数据点加数值，除非它是重点。
+
+### 图片安全区
+
+图表区 `x 608..1200, y 208..480`；图例放在图表上方或右侧，
+不能压住数据；图片型背景会让图表失真，默认不用。
+
+### Morph 钩子
+
+- `metric` → 下一页 `metric`，共享键 `hero-number`；
+- `chart` 若跨页展示同一张图的不同区间，可配 `chart` → `chart`，
+  共享键 `main-chart`；只允许一次，且两页图表尺寸变化不超过 1.5 倍。
+
+---
+
+## 13. `feature-grid`
+
+**沟通任务**：展示 4–6 个能力、功能、优势、目录项。
+
+| 项目 | 规范 |
+|---|---|
+| `data-pptx-page-role` | `content`（目录页可用 `toc`） |
+| 推荐 `density` | `breathing`（仅标题）或 `dense`（标题 + 说明） |
+| 主视觉 | 2×2 或 2×3 卡片网格，等宽等高，间距一致 |
+
+### 标准 `motion.units`
+
+| id | role | 说明 |
+|---|---|---|
+| `headline` | `hero` | 最多 14 字 |
+| `f1`–`f4` | `supporting` | 4 个功能卡片 |
+| `f5`–`f6` | `supporting` | 6 卡布局时追加 |
+| `footnote` | `decor` | 注释 |
+
+### 坐标蓝图
+
+4 卡（2×2，单片 520×152）：
+
+| 模块 | `data-pptx-bounds` |
+|---|---|
+| `headline` | `80 88 1120 96` |
+| `f1` | `80 224 520 152` |
+| `f2` | `680 224 520 152` |
+| `f3` | `80 408 520 152` |
+| `f4` | `680 408 520 152` |
+| `footnote` | `80 584 1120 32` |
+
+6 卡（3×2，单片 346×152，间距 41）：
+
+| 模块 | `data-pptx-bounds` |
+|---|---|
+| `f1` | `80 224 346 152` |
+| `f2` | `467 224 346 152` |
+| `f3` | `854 224 346 152` |
+| `f4` | `80 408 346 152` |
+| `f5` | `467 408 346 152` |
+| `f6` | `854 408 346 152` |
+
+4 卡表与 6 卡表是**二选一**，不要在同一页同时使用；6 卡布局沿用 4 卡表中的
+`headline` 与 `footnote` 行，只替换卡片区。两套卡片坐标不参与同一页的重叠检查。
+
+每卡：图标 32px + 标题 8 字 + 说明 18 字；卡片内边距 24px。
+
+### 图片安全区
+
+图标统一 32×32 线性图标，位于卡片左上或顶部居中；不使用照片。
+卡片底色用 `surface`，边框用 `border`，不要每卡一个颜色。
+
+### Morph 钩子
+
+- `f1`–`f4` 可整体 fade，不建议逐卡 Morph；
+- 若下一页深入讲某一项，配 `f2` → `callout`，共享键 `feature-focus`；
+- 卡片容器不 Morph，避免圆角/阴影插值出现脏边。
+
+---
+
+## 14. `before-after`
+
+**沟通任务**：展示改造前后、使用前后、旧流程与新流程的差异。
+
+| 项目 | 规范 |
+|---|---|
+| `data-pptx-page-role` | `content` |
+| 推荐 `density` | `breathing` |
+| 主视觉 | 左右两栏 + 中央箭头/分隔；顶部一句结论 |
+
+### 标准 `motion.units`
+
+| id | role | 说明 |
+|---|---|---|
+| `headline` | `hero` | 最多 14 字 |
+| `before` | `secondary` | 左栏：Before 标题 + 2–3 条 |
+| `after` | `secondary` | 右栏：After 标题 + 2–3 条 |
+| `delta` | `supporting` | 变化量/结论，最多 14 字 |
+
+### 坐标蓝图
+
+| 模块 | `data-pptx-bounds` |
+|---|---|
+| `headline` | `80 88 1120 96` |
+| `before` | `80 232 520 264` |
+| `after` | `680 232 520 264` |
+| `delta` | `80 520 1120 56` |
+
+`before` 使用低饱和灰阶，`after` 使用品牌色或更高对比；
+中央箭头放在 `x 600..680`，作为 decoration。
+
+### 图片安全区
+
+若两栏放截图，统一 16:10，宽 480px，放在栏内顶部 `y 232..532`；
+文字压在截图下方，不要覆盖截图关键 UI。
+
+### Morph 钩子
+
+- `before` / `after` 不 Morph；
+- `headline` 可延续；`delta` 若下一页是 `big-kpi`，可配 `delta` → `metric`，
+  共享键 `delta-number`。
+
+---
+
+## 15. `editorial-spread`
+
+**沟通任务**：杂志式长文、人物故事、深度案例；文字与图片并重。
+
+| 项目 | 规范 |
+|---|---|
+| `data-pptx-page-role` | `content` |
+| 推荐 `density` | `dense` |
+| 主视觉 | 左 45% 文字，右 55% 大图；标题可有衬线感 |
+
+### 标准 `motion.units`
+
+| id | role | 说明 |
+|---|---|---|
+| `kicker` | `supporting` | 栏目/人物标签 |
+| `headline` | `hero` | 最多 20 字，可 2 行 |
+| `standfirst` | `secondary` | 导语，最多 28 字 |
+| `body` | `supporting` | 正文，最多 60 字 |
+| `media` | `supporting` | 大图 |
+| `caption` | `decor` | 图注/摄影 |
+
+### 坐标蓝图
+
+| 模块 | `data-pptx-bounds` |
+|---|---|
+| `kicker` | `80 80 320 32` |
+| `headline` | `80 136 560 160` |
+| `standfirst` | `80 312 520 72` |
+| `body` | `80 408 520 160` |
+| `media` | `680 72 520 496` |
+| `caption` | `680 584 520 32` |
+
+正文单行不超过 34 个 CJK 字；最多 3 段；段间距 16px。
+
+### 图片安全区
+
+- 右侧图 `x 680..1200, y 72..568`，建议 4:5 或 3:2；
+- 人物视线朝向文字区时，文字区应留白更多；
+- 图注放在图片下方，不叠在图上。
+
+### Morph 钩子
+
+- `headline` → 下一页 `headline`，共享键 `editorial-headline`；
+- `media` 默认不 Morph；同一人物连续两页可配 `media` → `media`，
+  共享键 `portrait`，但两页裁切比例必须一致。
+
+---
+
+## 16. `diagram-topology`
+
+**沟通任务**：解释系统结构、组织关系、节点连接、生态。
+
+| 项目 | 规范 |
+|---|---|
+| `data-pptx-page-role` | `content` |
+| 推荐 `density` | `dense` |
+| 主视觉 | 左侧拓扑图，右侧图例/说明；连线清晰 |
+
+### 标准 `motion.units`
+
+| id | role | 说明 |
+|---|---|---|
+| `headline` | `hero` | 最多 14 字 |
+| `diagram` | `secondary` | 节点与连线整体 |
+| `legend` | `supporting` | 图例/角色说明 |
+| `note` | `supporting` | 一句结论 |
+| `source` | `decor` | 来源 |
+
+### 坐标蓝图
+
+| 模块 | `data-pptx-bounds` |
+|---|---|
+| `headline` | `80 80 1120 88` |
+| `diagram` | `80 200 880 336` |
+| `legend` | `984 200 216 240` |
+| `note` | `80 552 1120 48` |
+| `source` | `80 608 600 24` |
+
+节点标签最多 8 字；连线不穿过文字；箭头方向一致。
+
+### 图片安全区
+
+默认纯图形。若节点用 logo，统一 32×32，放在节点左侧；
+不要在同一张图里混用实拍、3D 和线性图标。
+
+### Morph 钩子
+
+- `diagram` 整体不 Morph；
+- 若下一页只放大一个节点，配 `node-api` → `callout`，共享键 `focus-node`；
+- 节点位置变化超过 200px 时不要 Morph，改用 fade + 重新构图。
+
+---
+
+## 17. `table-matrix`
+
+**沟通任务**：展示多维比较、优先级、评分、能力矩阵。
+
+| 项目 | 规范 |
+|---|---|
+| `data-pptx-page-role` | `content` |
+| 推荐 `density` | `dense` |
+| 主视觉 | 简洁表格；只保留横线或斑马纹，不用全网格 |
+
+### 标准 `motion.units`
+
+| id | role | 说明 |
+|---|---|---|
+| `headline` | `hero` | 最多 14 字 |
+| `table` | `secondary` | 表头 + 数据区 |
+| `note` | `supporting` | 一句解读，最多 22 字 |
+| `source` | `decor` | 来源 |
+
+### 坐标蓝图
+
+| 模块 | `data-pptx-bounds` |
+|---|---|
+| `headline` | `80 80 1120 80` |
+| `table` | `80 192 1120 336` |
+| `note` | `80 552 1120 40` |
+| `source` | `80 608 600 24` |
+
+行数 ≤ 6（含表头），列数 ≤ 4；单元格最多 8 字；
+数字右对齐，文字左对齐；重点行用一次强调色，不要每行都上色。
+
+### 图片安全区
+
+默认无图。若放缩略图列，统一 32×32，放在首列；
+不要让图片把表格行高撑得不一致。
+
+### Morph 钩子
+
+- 表格不 Morph；
+- `headline` 可延续；若下一页是 `data-spotlight`，
+  可把选中行的关键数字配为 `metric`，共享键 `row-metric`。
+
+---
+
+## 18. `callout-focus`
+
+**沟通任务**：从复杂信息中拎出一个重点、风险、机会、决策项。
+
+| 项目 | 规范 |
+|---|---|
+| `data-pptx-page-role` | `content` |
+| 推荐 `density` | `breathing` |
+| 主视觉 | 左侧大色块 callout + 一句解释；右侧补充说明 |
+
+### 标准 `motion.units`
+
+| id | role | 说明 |
+|---|---|---|
+| `kicker` | `supporting` | 风险/机会/决策 |
+| `headline` | `secondary` | 页面标题，最多 16 字 |
+| `callout` | `hero` | 重点句，最多 30 字 |
+| `detail` | `supporting` | 解释，最多 24 字 |
+| `side-note` | `supporting` | 右侧补充，最多 30 字 |
+
+### 坐标蓝图
+
+| 模块 | `data-pptx-bounds` |
+|---|---|
+| `kicker` | `80 96 320 32` |
+| `headline` | `80 152 1120 112` |
+| `callout` | `80 296 800 160` |
+| `detail` | `80 480 800 64` |
+| `side-note` | `920 296 280 248` |
+
+callout 底色用 accent 的 8–12% 浅色，文字仍用高对比深色；
+不要把白字压在亮黄/亮橙上。
+
+### 图片安全区
+
+默认无图。右侧 `side-note` 可放 1 个 48×48 图标或一张 280×160 小图；
+不能抢过 callout 的视觉权重。
+
+### Morph 钩子
+
+- `callout` → 下一页 `headline`，共享键 `focus-line`；
+- 只在文字相同或仅做强调层级变化时使用；
+- 色块容器不 Morph。
+
+---
+
+## 19. `summary-takeaways`
+
+**沟通任务**：收束 3 个结论，并给出下一步行动。
+
+| 项目 | 规范 |
+|---|---|
+| `data-pptx-page-role` | `content` |
+| 推荐 `density` | `breathing` |
+| 主视觉 | 左侧 3 条 takeaway，右侧 next action 卡片 |
+
+### 标准 `motion.units`
+
+| id | role | 说明 |
+|---|---|---|
+| `headline` | `hero` | 最多 14 字 |
+| `takeaways` | `secondary` | 3 条结论整体 |
+| `next-action` | `supporting` | 下一步，最多 14 字 |
+| `contact` | `supporting` | 联系人/链接 |
+| `note` | `decor` | 备注 |
+
+### 坐标蓝图
+
+| 模块 | `data-pptx-bounds` |
+|---|---|
+| `headline` | `80 88 1120 96` |
+| `takeaways` | `80 224 760 336` |
+| `next-action` | `880 224 320 160` |
+| `contact` | `880 416 320 120` |
+| `note` | `80 584 1120 32` |
+
+每条 takeaway：序号 + 一句 18 字以内；三条之间至少 24px。
+
+### 图片安全区
+
+默认无图。`next-action` 卡片内可放 32×32 图标；
+不要用三张不同图片对应三条结论。
+
+### Morph 钩子
+
+- `next-action` → 下一页 `cta`，共享键 `next-action`；
+- `headline` 可延续；`takeaways` 不整体 Morph。
+
+---
+
+## 20. `closing-cta`
+
+**沟通任务**：留下一个明确动作，让观众知道下一步做什么。
+
+| 项目 | 规范 |
+|---|---|
+| `data-pptx-page-role` | `ending` |
+| 推荐 `density` | `anchor` |
+| 主视觉 | 大标题 + CTA + 联系方式；可配品牌标记 |
+
+### 标准 `motion.units`
+
+| id | role | 说明 |
+|---|---|---|
+| `headline` | `hero` | 最多 14 字 |
+| `cta` | `secondary` | 行动指令，最多 10 字 |
+| `contact` | `supporting` | 邮箱/二维码/链接，最多 20 字 |
+| `mark` | `decor` | 品牌标记/图形 |
+| `note` | `decor` | 感谢/版权 |
+
+### 坐标蓝图
+
+| 模块 | `data-pptx-bounds` |
+|---|---|
+| `headline` | `80 152 760 144` |
+| `cta` | `80 336 640 80` |
+| `contact` | `80 464 640 72` |
+| `mark` | `920 152 280 280` |
+| `note` | `80 584 1120 32` |
+
+CTA 必须是一个动作（“预约演示”“扫码试用”“把决策写下来”），
+不要写“谢谢聆听”。
+
+### 图片安全区
+
+- 品牌标记区 `x 920..1200, y 152..432`；
+- 二维码若使用，统一 120×120，放在 `contact` 右侧；
+- 不要用全幅图压住 CTA。
+
+### Morph 钩子
+
+- `cta` 从 `summary-takeaways.next-action` 延续，共享键 `next-action`；
+- 默认收尾不再向后 Morph；最后一页禁止 `morph_to_next`。
+
+---
+
+## 21. 版式节奏与选择规则
+
+### 21.1 不可连续
+
+- 不允许连续 3 页使用同一 `archetype`；`deck_lint.py` 会报
+  `CONSECUTIVE_ARCHETYPE`（error）。
+- 连续 2 页同版式可以，但第二页应改变图片位置、栏宽或强调色，
+  让观众感知到“同构但不同页”。
+
+### 21.2 密度节奏
+
+推荐节奏：
+
+```text
+anchor → breathing → breathing → dense → breathing → anchor
+```
+
+- `dense` 之后必须跟 `breathing` 或 `anchor`；
+- 连续 `dense` 不超过 2 页；
+- 每 4–6 页内容插入 1 页 `section-break` 或 `statement` 作为呼吸点；
+- 封面、章节页、收尾页使用 `anchor`。
+
+### 21.3 版式与内容匹配
+
+| 内容意图 | 首选 | 备选 |
+|---|---|---|
+| 开场定调 | `cover-hero` | `full-bleed-overlay` |
+| 章节切换 | `section-break` | `statement` |
+| 一个判断 | `statement` | `pull-quote` |
+| 一个数字 | `big-kpi` | `data-spotlight` |
+| 产品/场景解释 | `split-media` | `editorial-spread` |
+| 情绪/案例高潮 | `full-bleed-overlay` | `pull-quote` |
+| 两方对比 | `two-column-compare` | `before-after` |
+| 三个并列 | `three-pillar` | `feature-grid` |
+| 时间演进 | `timeline` | `process-flow` |
+| 步骤/机制 | `process-flow` | `diagram-topology` |
+| 证言 | `pull-quote` | `statement` |
+| 数据 + 图表 | `data-spotlight` | `big-kpi` |
+| 4–6 个能力 | `feature-grid` | `three-pillar` |
+| 改造前后 | `before-after` | `two-column-compare` |
+| 深度故事 | `editorial-spread` | `split-media` |
+| 系统结构 | `diagram-topology` | `process-flow` |
+| 多维比较 | `table-matrix` | `two-column-compare` |
+| 强调一个重点 | `callout-focus` | `statement` |
+| 收束结论 | `summary-takeaways` | `three-pillar` |
+| 行动号召 | `closing-cta` | `statement` |
+
+### 21.4 目录页（`role: "toc"`）
+
+20 个原型中没有独立的 `toc` ID。目录页使用 `feature-grid` 或
+`summary-takeaways` 的构图，但根 `<svg>` 的
+`data-pptx-page-role` 必须写 `toc`，不要写 `content`。
+
+目录最多 6 项；每项“序号 + 章节名”，不超过 10 字；
+不要放长说明，目录的任务是让人扫读。
+
+---
+
+## 22. 交付前的自检
+
+逐页确认：
+
+- [ ] `archetype` 是本文档中的精确 ID；
+- [ ] `data-pptx-page-role` 与页面语义一致；
+- [ ] 每页只有 1 个 `hero`；
+- [ ] `motion.units[].id` 与 SVG 直接根 `<g id>` 一一对应；
+- [ ] 所有普通模块 `data-pptx-bounds` 互不重叠且不越界；
+- [ ] 总字数在 `density` 预算内，标题不超过 26 CJK 等效字；
+- [ ] 内容页字号不超过 3 档；
+- [ ] 文字与背景/卡片对比度达标；
+- [ ] 图片有明确安全区，主体不被文字压住；
+- [ ] Morph 只连接真正连续的内容；
+- [ ] 连续 3 页没有重复 `archetype`。
+
+若任何一项不通过，先回到 `storyboard.json` 改意图，再改 SVG；
+不要用缩小字号、压行距或加遮罩来掩盖结构问题。
