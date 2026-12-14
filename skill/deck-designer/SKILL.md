@@ -355,7 +355,7 @@ $PY "$SKILL_DIR/scripts/image_pipeline.py" select "$DECK" --choice <id>=<1|2> --
   SVG 内用 `<use data-icon="phosphor-duotone/<name>" .../>` 放置，画完后跑
   `$PY "$SKILL_DIR/scripts/engine.py" finalize "$DECK" --only embed-icons align-images`
   展开嵌入；严禁手搓 2–3 条线充当图标，严禁在右半屏画无意义的空心圆/空方块（Programmer Art），必须用数据图表、产品 UI 示意图、架构对比图或真实配图；
-- 善用原生 `<linearGradient>` / `<radialGradient>` 与统一光源 `feDropShadow` 提升层次感；卡片内部不得留下大面积死白空洞；
+- 善用原生 `<linearGradient>` / `<radialGradient>` 与统一光源 `feDropShadow` 提升层次感；配图优先依靠 `image_pipeline.py` 的边缘羽化融入背景，避免生硬的实线套框（具体手法见 `references/decoration.md`）；卡片内部不得留下大面积死白空洞；
 - 每个非 decor unit：直接根 `<g id="<unit id>" data-pptx-bounds="x y w h">`；
 - 普通模块 bounds 互不重叠、不越界；
 - 颜色大写 `#RRGGBB` 或 `none`（或 `url(#id)` 渐变）；
@@ -503,7 +503,7 @@ $PY "$SKILL_DIR/scripts/snapshot.py" "$DECK" \
 | ④/⑤ | `references/design-rules.md` §1–§3 | 字号、密度、颜色 |
 | ⑤ 分镜 | `references/archetypes.md` | 20 种版式、坐标、字数、Morph |
 | ⑤ 写 JSON | `schemas/storyboard.schema.json` | 字段与枚举 |
-| ⑥ 画页 | `<deck>/authoring-prompt.md` | **唯一画页规范** |
+| ⑥ 画页 | `<deck>/authoring-prompt.md` + `references/decoration.md` | **唯一画页规范**与装饰质感配方 |
 | ⑥ 技术拦截 | `references/qa-checklist.md` §1 | verify/quality 的通过标准 |
 | ⑥b 动效 | `references/motion/README.md` | 三套语言的纪律与选择 |
 | ⑦b 自检 | `references/design-rules.md` + `references/qa-checklist.md` | 规则、看图、报告模板 |

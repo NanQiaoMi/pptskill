@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageEnhance, ImageOps
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
@@ -263,6 +263,29 @@ def _read_json(path: Path) -> dict[str, Any]:
     return data
 
 
+def _hex_to_rgb(hex_color: str) -> tuple[int, int, int]:
+    cleaned = (hex_color or "").strip().lstrip("#")
+    if len(cleaned) != 6:
+        return (255, 255, 255)
+    try:
+        return (
+            int(cleaned[0:2], 16),
+            int(cleaned[2:4], 16),
+            int(cleaned[4:6], 16),
+        )
+    except ValueError:
+        return (255, 255, 255)
+
+
+def _relative_luminance(rgb: tuple[int, int, int]) -> float:
+    return (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255.0
+
+
+def _smoothstep(t: float) -> float:
+    clamped = max(0.0, min(1.0, t))
+    return clamped * clamped * (3.0 - 2.0 * clamped)
+
+
 def _compose_art_directed_prompt(
     *,
     subject_prompt: str,
@@ -270,16 +293,28 @@ def _compose_art_directed_prompt(
     safe_zone: str,
     role: str,
     palette_bg: str,
+    palette_accent: str = "",
 ) -> str:
+    luminance = _relative_luminance(_hex_to_rgb(palette_bg))
+    lighting_cue = (
+        "Soft diffused natural daylight, delicate organic shadows, airy editorial atmosphere"
+        if luminance >= 0.5
+        else "Moody studio rim lighting, deep low-key shadows, atmospheric depth"
+    )
     parts = [subject_prompt.strip().rstrip(".")]
     if image_direction.strip():
         parts.append(f"Art direction: {image_direction.strip().rstrip('.')}")
     if role.strip():
         parts.append(f"Visual role: {role.strip()}")
+    parts.append(
+        f"Lighting & lens: {lighting_cue}, shallow depth of field, subtle filmic grain, "
+        f"cohesive color harmony with background {palette_bg}"
+        + (f" and accent {palette_accent}" if palette_accent.strip() else "")
+    )
     if safe_zone.strip():
         parts.append(
-            f"Composition negative space: keep the {safe_zone.strip()} clean, "
-            f"low-contrast, and uncluttered for typography overlay (slide bg {palette_bg})"
+            f"Composition negative space: smoothly dissolve the {safe_zone.strip()} edge into "
+            f"clean, uncluttered, low-contrast negative space matching {palette_bg} for typography overlay"
         )
     parts.append("No embedded text, no letters, no labels, no watermarks, no logos")
     return ". ".join(part for part in parts if part) + "."
@@ -299,7 +334,9 @@ def build_image_plan(deck_dir: Path | str) -> list[ImagePlanItem]:
         raise ValueError(f"Invalid style.json: {'; '.join(st_res.errors)}")
 
     image_direction = str(style.get("image_direction") or "")
-    palette_bg = str((style.get("palette") or {}).get("bg") or "#FFFFFF")
+    palette = style.get("palette") or {}
+    palette_bg = str(palette.get("bg") or "#FFFFFF")
+    palette_accent = str(palette.get("accent") or "")
 
     items: list[ImagePlanItem] = []
     seen_ids: set[str] = set()
@@ -324,6 +361,7 @@ def build_image_plan(deck_dir: Path | str) -> list[ImagePlanItem]:
                 safe_zone=safe_zone,
                 role=role,
                 palette_bg=palette_bg,
+                palette_accent=palette_accent,
             )
             items.append(
                 ImagePlanItem(
@@ -346,18 +384,13 @@ def _prompt_hash(prompt: str, model: str, aspect: str) -> str:
     return hashlib.sha256(payload).hexdigest()[:16]
 
 
-def _hex_to_rgb(hex_color: str) -> tuple[int, int, int]:
-    cleaned = (hex_color or "").strip().lstrip("#")
-    if len(cleaned) != 6:
-        return (255, 255, 255)
-    try:
-        return (
-            int(cleaned[0:2], 16),
-            int(cleaned[2:4], 16),
-            int(cleaned[4:6], 16),
-        )
-    except ValueError:
-        return (255, 255, 255)
+def _apply_palette_harmony(image: Image.Image, bg_hex: str) -> Image.Image:
+    """Nudge photo contrast, saturation, and ambient tone toward the slide palette."""
+    rgb = image.convert("RGB")
+    rgb = ImageEnhance.Color(rgb).enhance(0.94)
+    rgb = ImageEnhance.Contrast(rgb).enhance(1.04)
+    tint = Image.new("RGB", rgb.size, _hex_to_rgb(bg_hex))
+    return Image.blend(rgb, tint, 0.06).convert("RGBA")
 
 
 def _apply_safe_zone_scrim(
@@ -375,21 +408,21 @@ def _apply_safe_zone_scrim(
         return image
 
     width, height = image.size
-    r, g, b = _hex_to_rgb(bg_hex)
-    # Use a gentle scrim matching the slide background tone so overlaid text stays legible.
-    luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255.0
-    max_alpha = 185 if luminance < 0.5 else 195
+    rgb = _hex_to_rgb(bg_hex)
+    r, g, b = rgb
+    luminance = _relative_luminance(rgb)
+    max_alpha = 215 if luminance < 0.5 else 205
 
     rgba = image.convert("RGBA")
     overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
 
     if "left" in tokens or "right" in tokens:
-        band_w = max(1, int(round(width * 0.44)))
+        band_w = max(1, int(round(width * 0.48)))
         strip = Image.new("RGBA", (band_w, 1))
         strip_pixels = []
         for x in range(band_w):
             t = 1.0 - (x / max(1, band_w - 1))
-            alpha = int(round(max_alpha * (t ** 1.55)))
+            alpha = int(round(max_alpha * _smoothstep(t)))
             strip_pixels.append((r, g, b, alpha))
         if "left" in tokens:
             strip.putdata(strip_pixels)
@@ -401,12 +434,12 @@ def _apply_safe_zone_scrim(
             overlay.alpha_composite(band, (width - band_w, 0))
 
     if "top" in tokens or "bottom" in tokens:
-        band_h = max(1, int(round(height * 0.40)))
+        band_h = max(1, int(round(height * 0.44)))
         strip = Image.new("RGBA", (1, band_h))
         strip_pixels = []
         for y in range(band_h):
             t = 1.0 - (y / max(1, band_h - 1))
-            alpha = int(round(max_alpha * (t ** 1.55)))
+            alpha = int(round(max_alpha * _smoothstep(t)))
             strip_pixels.append((r, g, b, alpha))
         if "top" in tokens:
             strip.putdata(strip_pixels)
@@ -420,6 +453,55 @@ def _apply_safe_zone_scrim(
     return Image.alpha_composite(rgba, overlay)
 
 
+def _apply_edge_feather(
+    image: Image.Image,
+    *,
+    bg_hex: str,
+    safe_zone: str = "",
+) -> Image.Image:
+    """Smoothly melt image perimeter edges into bg_hex so placements feel organic."""
+    tokens = {
+        tok
+        for tok in re.split(r"[\s,;/|_-]+", (safe_zone or "").lower())
+        if tok in _DIRECTION_TOKENS
+    }
+    width, height = image.size
+    r, g, b = _hex_to_rgb(bg_hex)
+    rgba = image.convert("RGBA")
+    overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+
+    left_w = max(8, int(round(width * (0.10 if "left" in tokens else 0.04))))
+    right_w = max(8, int(round(width * (0.10 if "right" in tokens else 0.04))))
+    top_h = max(8, int(round(height * (0.10 if "top" in tokens else 0.04))))
+    bottom_h = max(8, int(round(height * (0.10 if "bottom" in tokens else 0.04))))
+
+    for span, is_x, is_start in (
+        (left_w, True, True),
+        (right_w, True, False),
+        (top_h, False, True),
+        (bottom_h, False, False),
+    ):
+        pixels = []
+        for idx in range(span):
+            t = 1.0 - (idx / max(1, span - 1))
+            alpha = int(round(255 * _smoothstep(t)))
+            pixels.append((r, g, b, alpha))
+        if not is_start:
+            pixels.reverse()
+        if is_x:
+            strip = Image.new("RGBA", (span, 1))
+            strip.putdata(pixels)
+            band = strip.resize((span, height), Image.Resampling.NEAREST)
+            overlay.alpha_composite(band, (0 if is_start else width - span, 0))
+        else:
+            strip = Image.new("RGBA", (1, span))
+            strip.putdata(pixels)
+            band = strip.resize((width, span), Image.Resampling.NEAREST)
+            overlay.alpha_composite(band, (0, 0 if is_start else height - span))
+
+    return Image.alpha_composite(rgba, overlay)
+
+
 def postprocess_image(
     src_path: Path | str,
     dst_path: Path | str,
@@ -427,8 +509,9 @@ def postprocess_image(
     aspect: str = DEFAULT_ASPECT,
     safe_zone: str = "",
     bg_hex: str = "#FFFFFF",
+    edge_fade: bool = True,
 ) -> Path:
-    """Fit/crop image to canonical aspect dimensions, apply safe-zone scrim, and save PNG."""
+    """Fit/crop image to canonical aspect dimensions, harmonize palette, scrim, and save PNG."""
     _, target_size = normalize_aspect(aspect)
     src = Path(src_path)
     dst = Path(dst_path)
@@ -441,7 +524,10 @@ def postprocess_image(
             method=Image.Resampling.LANCZOS,
             centering=(0.5, 0.5),
         )
-    treated = _apply_safe_zone_scrim(fitted, safe_zone=safe_zone, bg_hex=bg_hex)
+    harmonized = _apply_palette_harmony(fitted, bg_hex=bg_hex)
+    treated = _apply_safe_zone_scrim(harmonized, safe_zone=safe_zone, bg_hex=bg_hex)
+    if edge_fade:
+        treated = _apply_edge_feather(treated, bg_hex=bg_hex, safe_zone=safe_zone)
     rgb = Image.new("RGB", target_size, _hex_to_rgb(bg_hex))
     rgb.paste(treated, mask=treated.split()[3])
     rgb.save(dst, format="PNG", optimize=True)
@@ -798,6 +884,7 @@ def select_candidates(
             aspect=item.aspect,
             safe_zone=item.safe_zone,
             bg_hex=bg_hex,
+            edge_fade=True,
         )
         selected[item.image_id] = dst_file
 

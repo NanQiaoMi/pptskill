@@ -1,10 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="cover" font-family="Georgia, SimSun">
+  <defs>
+    <radialGradient id="warmSunGlow" cx="0.82" cy="0.24" r="0.62" fx="0.82" fy="0.24">
+      <stop offset="0%" stop-color="#B84A27" stop-opacity="0.12" />
+      <stop offset="55%" stop-color="#E7C8B5" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#F6F1EA" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accentRule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B84A27" />
+      <stop offset="100%" stop-color="#DFD7CC" />
+    </linearGradient>
+  </defs>
+
   <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F6F1EA" />
 
-  <g id="folio" data-pptx-role="decoration" data-pptx-bounds="84 64 1112 608">
-    <line x1="84" y1="88" x2="1196" y2="88" stroke="#DFD7CC" stroke-width="1" />
+  <g id="folio" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">
+    <rect x="0" y="0" width="1280" height="720" fill="url(#warmSunGlow)" />
+    <line x1="84" y1="84" x2="1196" y2="84" stroke="#DFD7CC" stroke-width="1" />
     <line x1="84" y1="636" x2="1196" y2="636" stroke="#DFD7CC" stroke-width="1" />
-    <rect x="84" y="138" width="48" height="4" fill="#B84A27" />
+    <line x1="948" y1="84" x2="948" y2="636" stroke="#DFD7CC" stroke-width="1" stroke-opacity="0.55" />
+
+    <path d="M84,116 L84,100 L100,100" fill="none" stroke="#B84A27" stroke-width="1.5" stroke-opacity="0.65" />
+    <path d="M1180,100 L1196,100 L1196,116" fill="none" stroke="#B84A27" stroke-width="1.5" stroke-opacity="0.65" />
+    <path d="M84,604 L84,620 L100,620" fill="none" stroke="#DFD7CC" stroke-width="1.5" />
+    <path d="M1180,620 L1196,620 L1196,604" fill="none" stroke="#DFD7CC" stroke-width="1.5" />
+
+    <text x="976" y="340" font-size="200" font-weight="700" fill="#B84A27" fill-opacity="0.07">“</text>
+    <rect x="84" y="138" width="64" height="4" fill="url(#accentRule)" />
+    <rect x="976" y="454" width="180" height="104" fill="#FFFDF9" fill-opacity="0.7" stroke="#DFD7CC" stroke-width="1" />
+    <text x="996" y="492" font-size="13" font-weight="700" letter-spacing="1.4" fill="#B84A27">READING TIME</text>
+    <text x="996" y="528" font-size="22" font-weight="700" fill="#1E1B18">10 MIN</text>
+
     <text x="84" y="664" font-size="14" fill="#635B54">ISSUE 04 · ASYNC WRITING ESSAY</text>
     <text x="1196" y="664" font-size="14" text-anchor="end" fill="#635B54">01 / 04</text>
   </g>
@@ -13,12 +38,12 @@
     <text x="84" y="180" font-size="16" font-weight="700" letter-spacing="2" fill="#635B54">EDITORIAL ESSAY / ASYNC WORK</text>
   </g>
 
-  <g id="headline" data-pptx-bounds="84 236 960 190" fill="#1E1B18" font-size="68">
+  <g id="headline" data-pptx-bounds="84 236 820 190" fill="#1E1B18" font-size="68">
     <text x="84" y="308">好文档，</text>
     <text x="84" y="396">胜过十场同步会<tspan fill="#B84A27">。</tspan></text>
   </g>
 
-  <g id="subtitle" data-pptx-bounds="84 466 840 60">
+  <g id="subtitle" data-pptx-bounds="84 466 820 60">
     <text x="84" y="502" font-size="24" fill="#635B54">把高频口头打断变成安静、可追溯的深度共识。</text>
   </g>
 </svg>

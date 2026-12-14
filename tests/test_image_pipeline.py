@@ -44,9 +44,22 @@ def test_build_image_plan_composes_art_direction_and_safe_zone(tmp_path: Path) -
     assert item.target_size == (540, 720)
     assert item.safe_zone == "left"
     assert "Art direction:" in item.art_directed_prompt
-    assert "keep the left clean" in item.art_directed_prompt
+    assert "Soft diffused natural daylight" in item.art_directed_prompt
+    assert "smoothly dissolve the left edge" in item.art_directed_prompt
     assert "#F6F1EA" in item.art_directed_prompt
+    assert "#B84A27" in item.art_directed_prompt
     assert "No embedded text" in item.art_directed_prompt
+
+
+def test_build_image_plan_uses_dark_lighting_cues_for_dark_palette(
+    tmp_path: Path,
+) -> None:
+    deck = _make_deck(tmp_path, SAMPLE_PDF)
+    plan = image_pipeline.build_image_plan(deck)
+    assert len(plan) == 1
+    assert "Moody studio rim lighting" in plan[0].art_directed_prompt
+    assert "#0B0F17" in plan[0].art_directed_prompt
+    assert "#38BDF8" in plan[0].art_directed_prompt
 
 
 def test_normalize_aspect_variants_and_rejects_unknown() -> None:
@@ -138,11 +151,48 @@ def test_postprocess_image_applies_aspect_fit_and_safe_zone_scrim(
     with Image.open(dst) as out:
         assert out.size == (1280, 720)
         left_lum = ImageStat.Stat(out.crop((0, 0, 80, 720)).convert("L")).mean[0]
-        right_lum = ImageStat.Stat(
-            out.crop((1100, 0, 1280, 720)).convert("L")
+        interior_right_lum = ImageStat.Stat(
+            out.crop((900, 100, 1160, 620)).convert("L")
         ).mean[0]
         assert left_lum < 120
-        assert right_lum > 230
+        assert interior_right_lum > 215
+
+
+def test_postprocess_image_edge_fade_and_palette_harmony(tmp_path: Path) -> None:
+    src = tmp_path / "raw.png"
+    faded_dst = tmp_path / "faded.png"
+    sharp_dst = tmp_path / "sharp.png"
+    Image.new("RGB", (1600, 1000), (245, 245, 245)).save(src, format="PNG")
+
+    image_pipeline.postprocess_image(
+        src,
+        faded_dst,
+        aspect="16:9",
+        safe_zone="",
+        bg_hex="#0B0F17",
+        edge_fade=True,
+    )
+    image_pipeline.postprocess_image(
+        src,
+        sharp_dst,
+        aspect="16:9",
+        safe_zone="",
+        bg_hex="#0B0F17",
+        edge_fade=False,
+    )
+    with Image.open(faded_dst) as faded, Image.open(sharp_dst) as sharp:
+        # Outer 1px border of edge-faded image melts into bg_hex (#0B0F17 -> lum ~16).
+        faded_border_lum = ImageStat.Stat(
+            faded.crop((1276, 200, 1280, 520)).convert("L")
+        ).mean[0]
+        sharp_border_lum = ImageStat.Stat(
+            sharp.crop((1276, 200, 1280, 520)).convert("L")
+        ).mean[0]
+        # Interior of sharp image reflects gentle 6% palette harmony blend (<245).
+        sharp_center = sharp.getpixel((640, 360))
+        assert faded_border_lum < 40
+        assert sharp_border_lum > 215
+        assert sharp_center[0] < 240
 
 
 def test_select_candidates_postprocesses_and_updates_storyboard(
