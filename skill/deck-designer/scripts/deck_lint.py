@@ -72,6 +72,61 @@ FORBIDDEN_AMATEUR_EFFECTS = frozenset(
     }
 )
 
+# Anti-template aesthetic lint thresholds. Overridable per deck via
+# style.json `lint_overrides` (and tightened by style.json `forbidden` / `type.roles`).
+DEFAULT_LINT_CONFIG: dict[str, Any] = {
+    "min_caption_px": 16.0,
+    "min_body_px": 20.0,
+    "min_footer_px": 12.0,
+    "body_text_min_units": 8.0,
+    "max_text_blocks_warn": 6,
+    "max_text_blocks_error": 9,
+    "text_cluster_y_gap_px": 56.0,
+    "text_cluster_x_gap_px": 48.0,
+    "max_cards_per_slide": 3,
+    "nested_card_warn_depth": 2,
+    "nested_card_error_depth": 3,
+    "max_pill_tags_per_slide": 2,
+    "pill_max_height_px": 40.0,
+    "pill_min_rx_ratio": 0.4,
+    "kicker_max_slide_ratio": 0.30,
+    "kicker_max_font_px": 22.0,
+    "max_content_coverage": 0.65,
+    "safe_margin_x": 64.0,
+    "safe_margin_y": 48.0,
+    "max_consecutive_similar": 2,
+    "diversity_min_slides": 6,
+    "progress_bar_max_height_px": 24.0,
+    "progress_bar_min_width_px": 60.0,
+    "progress_bar_decor_severity": "warning",
+}
+
+_GENERIC_FONT_FAMILIES = frozenset(
+    {
+        "sans-serif",
+        "serif",
+        "monospace",
+        "cursive",
+        "fantasy",
+        "system-ui",
+        "ui-sans-serif",
+        "ui-serif",
+        "ui-monospace",
+        "emoji",
+        "math",
+        "fangsong",
+    }
+)
+_FULLWIDTH_RE = re.compile(
+    r"[\u3000-\u303f\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af\uff00-\uffef]"
+)
+_PAGE_NUMBER_RE = re.compile(r"^\s*\d{1,3}\s*/\s*\d{1,3}\s*$")
+_CHART_ID_TOKENS = ("chart", "graph", "plot", "histogram", "sparkline")
+_CHART_ROLES = frozenset({"chart", "data-viz", "graph"})
+_FOOTER_ID_TOKENS = ("footer", "page")
+_FOLIO_ID_TOKENS = ("folio", "margin-rule", "backdrop", "chrome")
+_KICKER_ID_TOKENS = ("kicker", "eyebrow")
+
 _CJK_RE = re.compile(
     r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af]"
 )
@@ -170,6 +225,58 @@ class _TextBox:
     ty: float
     sx: float
     sy: float
+
+
+@dataclass(frozen=True)
+class _TextLayout:
+    box: _TextBox
+    text: str
+    font_size: float
+    left: float
+    top: float
+    right: float
+    bottom: float
+    parent_group: ET.Element | None
+    in_decoration: bool
+
+    @property
+    def cx(self) -> float:
+        return (self.left + self.right) * 0.5
+
+    @property
+    def cy(self) -> float:
+        return (self.top + self.bottom) * 0.5
+
+
+@dataclass(frozen=True)
+class _RectInfo:
+    index: int
+    element: ET.Element
+    ancestors: tuple[ET.Element, ...]
+    left: float
+    top: float
+    right: float
+    bottom: float
+    rx: float
+    fill_raw: str | None
+    has_fill: bool
+    has_stroke: bool
+    in_decoration: bool
+    in_chart: bool
+    in_footer: bool
+    opacity: float
+
+    @property
+    def width(self) -> float:
+        return self.right - self.left
+
+    @property
+    def height(self) -> float:
+        return self.bottom - self.top
+
+    @property
+    def area(self) -> float:
+        return max(0.0, self.width) * max(0.0, self.height)
 
 
 def _local_name(tag: Any) -> str:
@@ -1366,6 +1473,1288 @@ def _check_animation_group_ids(
                 )
 
 
+def _element_transform(box: _TextBox) -> tuple[float, float, float, float]:
+    return _apply_transform(
+        box.element.get("transform"),
+        box.tx,
+        box.ty,
+        box.sx,
+        box.sy,
+    )
+
+
+def _rendered_font_size(box: _TextBox) -> float:
+    base = float(
+        _attribute_number(box.element, box.ancestors, "font-size", 16.0)
+        or 16.0
+    )
+    _tx, _ty, sx, sy = _element_transform(box)
+    ax, ay = abs(sx), abs(sy)
+    if ax > 0 and ay > 0:
+        scale = min(ax, ay)
+    elif ay > 0:
+        scale = ay
+    elif ax > 0:
+        scale = ax
+    else:
+        scale = 1.0
+    return base * scale
+
+
+def _effective_fill_opacity(box: _TextBox) -> float:
+    opacity = _effective_opacity(box)
+    fill_opacity = _attribute_number(box.element, box.ancestors, "fill-opacity")
+    if fill_opacity is not None:
+        opacity *= max(0.0, min(1.0, fill_opacity))
+    return opacity
+
+
+def _has_visible_fill(element: ET.Element, ancestors: tuple[ET.Element, ...]) -> tuple[bool, str | None]:
+    raw = _effective_attribute(element, ancestors, "fill")
+    if raw is None:
+        # SVG default fill is black when unset on shapes, unless ancestor sets fill="none".
+        return True, "#000000"
+    cleaned = raw.strip()
+    if not cleaned or cleaned.casefold() in {"none", "transparent"}:
+        return False, None
+    normalized = _normalize_color(cleaned)
+    return True, (normalized or cleaned)
+
+
+def _has_visible_stroke(element: ET.Element, ancestors: tuple[ET.Element, ...]) -> bool:
+    raw = _effective_attribute(element, ancestors, "stroke")
+    if not raw or raw.strip().casefold() in {"none", "transparent"}:
+        return False
+    width = _attribute_number(element, ancestors, "stroke-width", 1.0)
+    return width is None or width > 0
+
+
+def _is_in_role(
+    element: ET.Element,
+    ancestors: tuple[ET.Element, ...],
+    roles: frozenset[str],
+) -> bool:
+    for node in (*ancestors, element):
+        role = (_attribute(node, "data-pptx-role") or "").strip().casefold()
+        if role in roles:
+            return True
+    return False
+
+
+def _is_in_decoration(element: ET.Element, ancestors: tuple[ET.Element, ...]) -> bool:
+    return _is_in_role(element, ancestors, frozenset({"decoration"}))
+
+
+def _is_in_background(element: ET.Element, ancestors: tuple[ET.Element, ...]) -> bool:
+    return _is_in_role(element, ancestors, frozenset({"background"}))
+
+
+def _is_chart_group(element: ET.Element, ancestors: tuple[ET.Element, ...]) -> bool:
+    if _is_in_role(element, ancestors, _CHART_ROLES):
+        return True
+    for node in (*ancestors, element):
+        node_id = (node.get("id") or "").casefold()
+        node_class = (node.get("class") or "").casefold()
+        if any(token in node_id or token in node_class for token in _CHART_ID_TOKENS):
+            return True
+    return False
+
+
+def _is_footer_or_page_box(
+    box: _TextBox,
+    canvas_height: float,
+    text_y: float,
+    text_content: str = "",
+) -> bool:
+    if _is_in_role(box.element, box.ancestors, frozenset({"footer", "page-number"})):
+        return True
+    has_folio_or_decor = False
+    for node in (*box.ancestors, box.element):
+        node_id = (node.get("id") or "").casefold()
+        if any(token in node_id for token in _FOOTER_ID_TOKENS):
+            return True
+        if any(token in node_id for token in _FOLIO_ID_TOKENS):
+            has_folio_or_decor = True
+        if (_attribute(node, "data-pptx-role") or "").strip().casefold() == "decoration":
+            has_folio_or_decor = True
+    if has_folio_or_decor and text_y >= canvas_height - 90.0:
+        return True
+    if text_content and text_y >= canvas_height - 100.0 and _PAGE_NUMBER_RE.match(text_content):
+        return True
+    return False
+
+
+def _estimate_run_width(
+    text: str,
+    font_size: float,
+    letter_spacing: float = 0.0,
+) -> float:
+    if not text:
+        return 0.0
+    width = 0.0
+    for ch in text:
+        if _FULLWIDTH_RE.match(ch):
+            width += 1.0 * font_size
+        elif ch.isspace():
+            width += 0.3 * font_size
+        else:
+            width += 0.55 * font_size
+    if letter_spacing and len(text) > 1:
+        width += letter_spacing * (len(text) - 1)
+    return max(0.0, width)
+
+
+def _estimate_text_bbox(box: _TextBox) -> tuple[float, float, float, float]:
+    """Estimate a `<text>` element's canvas bounding box (left, top, right, bottom).
+
+    Uses CJK ≈ 1.0em, Latin ≈ 0.55em, and accounts for `<tspan>` line breaks
+    and accumulated SVG transforms.
+    """
+
+    element = box.element
+    ancestors = box.ancestors
+    base_x = _attribute_number(element, ancestors, "x", 0.0) or 0.0
+    base_y = _attribute_number(element, ancestors, "y", 0.0) or 0.0
+    base_fs = float(_attribute_number(element, ancestors, "font-size", 16.0) or 16.0)
+    base_ls = float(_attribute_number(element, ancestors, "letter-spacing", 0.0) or 0.0)
+    anchor = (_effective_attribute(element, ancestors, "text-anchor") or "start").strip().casefold()
+
+    # Collect horizontal line spans: (x_anchor, baseline_y, width, max_fs)
+    lines: list[list[Any]] = []
+    cur_x = base_x
+    cur_y = base_y
+
+    def add_segment(seg_text: str, fs: float, ls: float, new_line: bool) -> None:
+        cleaned = seg_text.replace("\n", " ").replace("\r", "")
+        if not cleaned.strip():
+            return
+        seg_w = _estimate_run_width(cleaned.strip() if new_line or not lines else cleaned, fs, ls)
+        if new_line or not lines:
+            lines.append([cur_x, cur_y, seg_w, fs])
+        else:
+            lines[-1][2] += seg_w
+            lines[-1][3] = max(lines[-1][3], fs)
+
+    if element.text:
+        add_segment(element.text, base_fs, base_ls, new_line=True)
+
+    for child in element:
+        if _local_name(child.tag) != "tspan":
+            continue
+        child_fs = float(_attribute_number(child, (*ancestors, element), "font-size", base_fs) or base_fs)
+        child_ls = float(_attribute_number(child, (*ancestors, element), "letter-spacing", base_ls) or base_ls)
+        cx_attr = _number(child.get("x"))
+        cy_attr = _number(child.get("y"))
+        cdx = _number(child.get("dx"), 0.0) or 0.0
+        cdy = _number(child.get("dy"), 0.0) or 0.0
+        starts_line = False
+        if cy_attr is not None:
+            cur_y = cy_attr
+            starts_line = True
+        elif cdy != 0.0:
+            cur_y += cdy
+            starts_line = True
+        if cx_attr is not None:
+            cur_x = cx_attr
+            if starts_line or not lines:
+                starts_line = True
+        if cdx != 0.0:
+            cur_x += cdx
+        tspan_text = _element_text(child)
+        if tspan_text:
+            add_segment(tspan_text, child_fs, child_ls, new_line=starts_line)
+        if child.tail:
+            add_segment(child.tail, base_fs, base_ls, new_line=False)
+
+    if not lines:
+        full_text = _element_text(element)
+        lines.append([base_x, base_y, _estimate_run_width(full_text, base_fs, base_ls), base_fs])
+
+    tx, ty, sx, sy = _element_transform(box)
+    min_x = math.inf
+    min_y = math.inf
+    max_x = -math.inf
+    max_y = -math.inf
+    for lx, ly, lw, lfs in lines:
+        if anchor == "middle":
+            x1, x2 = lx - lw * 0.5, lx + lw * 0.5
+        elif anchor == "end":
+            x1, x2 = lx - lw, lx
+        else:
+            x1, x2 = lx, lx + lw
+        y1 = ly - 0.85 * lfs
+        y2 = ly + 0.20 * lfs
+        px1 = tx + sx * x1
+        px2 = tx + sx * x2
+        py1 = ty + sy * y1
+        py2 = ty + sy * y2
+        min_x = min(min_x, px1, px2)
+        max_x = max(max_x, px1, px2)
+        min_y = min(min_y, py1, py2)
+        max_y = max(max_y, py1, py2)
+    return (min_x, min_y, max_x, max_y)
+
+
+def _union_rect_area(rects: list[tuple[float, float, float, float]]) -> float:
+    """Exact 2D union area of axis-aligned rectangles (x1, y1, x2, y2)."""
+
+    valid = [(x1, y1, x2, y2) for x1, y1, x2, y2 in rects if x2 > x1 and y2 > y1]
+    if not valid:
+        return 0.0
+    xs = sorted({coord for rect in valid for coord in (rect[0], rect[2])})
+    area = 0.0
+    for idx in range(len(xs) - 1):
+        left, right = xs[idx], xs[idx + 1]
+        dx = right - left
+        if dx <= 0:
+            continue
+        intervals = sorted(
+            (y1, y2) for x1, y1, x2, y2 in valid if x1 <= left and x2 >= right
+        )
+        if not intervals:
+            continue
+        merged_len = 0.0
+        cur_start, cur_end = intervals[0]
+        for start, end in intervals[1:]:
+            if start <= cur_end:
+                cur_end = max(cur_end, end)
+            else:
+                merged_len += cur_end - cur_start
+                cur_start, cur_end = start, end
+        merged_len += cur_end - cur_start
+        area += dx * merged_len
+    return area
+
+
+def _split_font_stack(raw: str) -> list[str]:
+    families: list[str] = []
+    for part in raw.split(","):
+        cleaned = part.strip().strip('"').strip("'").strip()
+        if cleaned:
+            families.append(cleaned)
+    return families
+
+
+def _extract_role_font_families(style: dict[str, Any] | None) -> set[str] | None:
+    if not isinstance(style, dict):
+        return None
+    type_cfg = style.get("type")
+    if not isinstance(type_cfg, dict):
+        return None
+    roles = type_cfg.get("roles")
+    if not isinstance(roles, dict) or not roles:
+        return None
+
+    allowed: set[str] = set()
+
+    def add_value(val: Any) -> None:
+        if isinstance(val, str):
+            for fam in _split_font_stack(val):
+                allowed.add(fam.casefold())
+        elif isinstance(val, list):
+            for item in val:
+                if isinstance(item, str):
+                    for fam in _split_font_stack(item):
+                        allowed.add(fam.casefold())
+
+    for spec in roles.values():
+        if isinstance(spec, str):
+            add_value(spec)
+        elif isinstance(spec, dict):
+            for key in (
+                "family",
+                "font_family",
+                "font",
+                "families",
+                "fallback",
+                "fallbacks",
+                "latin",
+                "cjk",
+                "mono",
+                "display",
+            ):
+                if key in spec:
+                    add_value(spec[key])
+    return allowed or None
+
+
+def _resolve_lint_config(style: dict[str, Any] | None) -> dict[str, Any]:
+    config: dict[str, Any] = dict(DEFAULT_LINT_CONFIG)
+    if not isinstance(style, dict):
+        return config
+
+    # 1. Optional type.roles min_px hints
+    type_cfg = style.get("type")
+    if isinstance(type_cfg, dict):
+        roles = type_cfg.get("roles")
+        if isinstance(roles, dict):
+            caption_spec = roles.get("caption")
+            if isinstance(caption_spec, dict):
+                cap_min = _number(caption_spec.get("min_px"))
+                if cap_min is not None and cap_min >= 10.0:
+                    config["min_caption_px"] = cap_min
+            body_spec = roles.get("body")
+            if isinstance(body_spec, dict):
+                body_min = _number(body_spec.get("min_px"))
+                if body_min is not None and body_min >= 12.0:
+                    config["min_body_px"] = body_min
+
+    # 2. Optional style.forbidden tightening (tolerates list[str] or dict)
+    forbidden_raw = style.get("forbidden")
+    forbidden_tokens: list[str] = []
+    if isinstance(forbidden_raw, list):
+        forbidden_tokens = [
+            item.strip().casefold()
+            for item in forbidden_raw
+            if isinstance(item, str) and item.strip()
+        ]
+    elif isinstance(forbidden_raw, dict):
+        forbidden_tokens = [
+            key.strip().casefold()
+            for key, enabled in forbidden_raw.items()
+            if isinstance(key, str) and enabled
+        ]
+    for token in forbidden_tokens:
+        norm = token.replace("_", "-")
+        if "pill" in norm or "badge" in norm:
+            config["max_pill_tags_per_slide"] = 0
+        if "nested" not in norm and ("card" in norm or "boxes" in norm):
+            config["max_cards_per_slide"] = 0
+        if "kicker" in norm or "eyebrow" in norm:
+            config["kicker_max_slide_ratio"] = 0.0
+
+    # 3. Explicit per-deck style.json `lint_overrides` always take precedence
+    overrides = style.get("lint_overrides")
+    if isinstance(overrides, dict):
+        for key, value in overrides.items():
+            if key not in config:
+                continue
+            default_val = config[key]
+            if isinstance(default_val, str) and isinstance(value, str):
+                if key == "progress_bar_decor_severity" and value not in SEVERITIES:
+                    continue
+                config[key] = value
+            elif isinstance(default_val, int) and not isinstance(default_val, bool):
+                num = _number(value)
+                if num is not None:
+                    config[key] = int(round(num))
+            elif isinstance(default_val, float):
+                num = _number(value)
+                if num is not None:
+                    config[key] = float(num)
+    return config
+
+
+def _collect_slide_geometry(
+    root: ET.Element,
+) -> tuple[list[_TextLayout], list[_RectInfo], tuple[float, float]]:
+    canvas_w, canvas_h = _canvas_size(root)
+    text_layouts: list[_TextLayout] = []
+    rects: list[_RectInfo] = []
+    rect_idx = 0
+
+    for box in _walk(root):
+        if box.hidden:
+            continue
+        tag = _local_name(box.element.tag)
+        if tag == "text":
+            text = _element_text(box.element)
+            if not text:
+                continue
+            if _effective_fill_opacity(box) < 0.15:
+                continue
+            left, top, right, bottom = _estimate_text_bbox(box)
+            baseline_y = (top + bottom) * 0.5
+            if _is_footer_or_page_box(box, canvas_h, baseline_y, text):
+                continue
+            parent_group = next(
+                (anc for anc in reversed(box.ancestors) if _local_name(anc.tag) == "g"),
+                None,
+            )
+            text_layouts.append(
+                _TextLayout(
+                    box=box,
+                    text=text,
+                    font_size=_rendered_font_size(box),
+                    left=left,
+                    top=top,
+                    right=right,
+                    bottom=bottom,
+                    parent_group=parent_group,
+                    in_decoration=_is_in_decoration(box.element, box.ancestors),
+                )
+            )
+        elif tag == "rect":
+            if _is_in_background(box.element, box.ancestors):
+                continue
+            w = _number(box.element.get("width"))
+            h = _number(box.element.get("height"))
+            if w is None or h is None or w <= 0 or h <= 0:
+                continue
+            x = _number(box.element.get("x"), 0.0) or 0.0
+            y = _number(box.element.get("y"), 0.0) or 0.0
+            tx, ty, sx, sy = _element_transform(box)
+            px1, px2 = tx + sx * x, tx + sx * (x + w)
+            py1, py2 = ty + sy * y, ty + sy * (y + h)
+            left, right = min(px1, px2), max(px1, px2)
+            top, bottom = min(py1, py2), max(py1, py2)
+            abs_w, abs_h = right - left, bottom - top
+            if abs_w < 1.0 or abs_h < 1.0:
+                continue
+            # Exclude full-bleed background/overlay rects
+            if abs_w >= 0.85 * canvas_w and abs_h >= 0.85 * canvas_h:
+                continue
+            has_fill, fill_raw = _has_visible_fill(box.element, box.ancestors)
+            has_stroke = _has_visible_stroke(box.element, box.ancestors)
+            if not has_fill and not has_stroke:
+                continue
+            rx_val = _number(box.element.get("rx"))
+            if rx_val is None:
+                rx_val = _number(box.element.get("ry"), 0.0) or 0.0
+            scale_r = min(abs(sx), abs(sy)) if sx and sy else 1.0
+            in_footer = _is_footer_or_page_box(box, canvas_h, (top + bottom) * 0.5)
+            rects.append(
+                _RectInfo(
+                    index=rect_idx,
+                    element=box.element,
+                    ancestors=box.ancestors,
+                    left=left,
+                    top=top,
+                    right=right,
+                    bottom=bottom,
+                    rx=abs(rx_val) * scale_r,
+                    fill_raw=fill_raw,
+                    has_fill=has_fill,
+                    has_stroke=has_stroke,
+                    in_decoration=_is_in_decoration(box.element, box.ancestors),
+                    in_chart=_is_chart_group(box.element, box.ancestors),
+                    in_footer=in_footer,
+                    opacity=_effective_fill_opacity(box),
+                )
+            )
+            rect_idx += 1
+
+    return text_layouts, rects, (canvas_w, canvas_h)
+
+
+def _rect_contains_text(rect: _RectInfo, layout: _TextLayout) -> bool:
+    tol = 2.0
+    if not (
+        rect.left - tol <= layout.cx <= rect.right + tol
+        and rect.top - tol <= layout.cy <= rect.bottom + tol
+    ):
+        return False
+    # Ensure at least half of the text bbox overlaps the rect so thin divider bars don't match.
+    ix1 = max(rect.left, layout.left)
+    iy1 = max(rect.top, layout.top)
+    ix2 = min(rect.right, layout.right)
+    iy2 = min(rect.bottom, layout.bottom)
+    if ix2 <= ix1 or iy2 <= iy1:
+        return False
+    text_area = max(1.0, (layout.right - layout.left) * (layout.bottom - layout.top))
+    overlap = (ix2 - ix1) * (iy2 - iy1)
+    return overlap / text_area >= 0.45
+
+
+def _classify_rects(
+    rects: list[_RectInfo],
+    text_layouts: list[_TextLayout],
+    config: dict[str, Any],
+) -> tuple[list[_RectInfo], list[_RectInfo], set[int]]:
+    """Classify non-footer rects into (card_rects, pill_rects, pill_text_indices)."""
+
+    pill_max_h = float(config["pill_max_height_px"])
+    pill_min_rx = float(config["pill_min_rx_ratio"])
+    cards: list[_RectInfo] = []
+    pills: list[_RectInfo] = []
+    pill_text_indices: set[int] = set()
+
+    for rect in rects:
+        if rect.in_footer:
+            continue
+        contained_indices = [
+            idx
+            for idx, layout in enumerate(text_layouts)
+            if _rect_contains_text(rect, layout)
+        ]
+        if not contained_indices:
+            continue
+        is_pill = (
+            12.0 <= rect.height <= pill_max_h
+            and rect.width >= rect.height
+            and rect.rx >= rect.height * pill_min_rx
+        )
+        if is_pill:
+            pills.append(rect)
+            pill_text_indices.update(contained_indices)
+        elif rect.width >= 40.0 and rect.height >= 36.0:
+            cards.append(rect)
+
+    return cards, pills, pill_text_indices
+
+
+def _check_min_font_size(
+    root: ET.Element,
+    slide_id: str,
+    config: dict[str, Any],
+    findings: list[LintFinding],
+) -> None:
+    _canvas_w, canvas_h = _canvas_size(root)
+    min_caption = float(config["min_caption_px"])
+    min_body = float(config["min_body_px"])
+    min_footer = float(config["min_footer_px"])
+    body_min_units = float(config["body_text_min_units"])
+
+    below_caption: list[tuple[float, str]] = []
+    below_body: list[tuple[float, str]] = []
+    below_footer: list[tuple[float, str]] = []
+
+    for box in _walk(root):
+        if box.hidden:
+            continue
+        tag = _local_name(box.element.tag)
+        if tag not in {"text", "tspan"}:
+            continue
+        # Only inspect tspan directly if it overrides font-size or transform.
+        if tag == "tspan" and _attribute(box.element, "font-size") is None and box.element.get("transform") is None:
+            continue
+        text = " ".join(
+            part.strip() for part in box.element.itertext() if part and part.strip()
+        )
+        if not text:
+            continue
+        if _effective_fill_opacity(box) < 0.15:
+            continue
+
+        size = _rendered_font_size(box)
+        _ax, ay = _text_anchor(box)
+        if _is_footer_or_page_box(box, canvas_h, ay, text):
+            if size + 1e-6 < min_footer:
+                below_footer.append((size, text[:40]))
+            continue
+
+        if size + 1e-6 < min_caption:
+            below_caption.append((size, text[:40]))
+        elif tag == "text" and size + 1e-6 < min_body:
+            # Skip short labels/captions and explicit kicker groups from body-size warning.
+            in_kicker = any(
+                any(tok in (node.get("id") or "").casefold() for tok in _KICKER_ID_TOKENS)
+                for node in (*box.ancestors, box.element)
+            )
+            if not in_kicker and cjk_equivalent_units(text) >= body_min_units:
+                below_body.append((size, text[:40]))
+
+    if below_caption:
+        smallest = min(size for size, _ in below_caption)
+        samples = [snippet for _, snippet in below_caption[:3]]
+        findings.append(
+            LintFinding(
+                code="MIN_FONT_SIZE",
+                severity="warning",
+                owning_layer="svg",
+                slide_id=slide_id,
+                message=(
+                    f"Slide {slide_id} has {len(below_caption)} visible text element(s) "
+                    f"below the {min_caption:g}px caption minimum (smallest {smallest:.1f}px, "
+                    f"e.g. {samples[0]!r}). Cut copy or simplify layout instead of shrinking text."
+                ),
+                details={
+                    "kind": "below_caption_min",
+                    "min_size_px": round(smallest, 2),
+                    "threshold_px": min_caption,
+                    "count": len(below_caption),
+                    "samples": samples,
+                },
+            )
+        )
+
+    if below_body:
+        smallest = min(size for size, _ in below_body)
+        samples = [snippet for _, snippet in below_body[:3]]
+        findings.append(
+            LintFinding(
+                code="MIN_FONT_SIZE",
+                severity="warning",
+                owning_layer="svg",
+                slide_id=slide_id,
+                message=(
+                    f"Slide {slide_id} has {len(below_body)} body text run(s) below "
+                    f"{min_body:g}px (smallest {smallest:.1f}px, e.g. {samples[0]!r}). "
+                    "Raise body copy to >= 20px and trim text rather than squeezing more in."
+                ),
+                details={
+                    "kind": "below_body_min",
+                    "min_size_px": round(smallest, 2),
+                    "threshold_px": min_body,
+                    "count": len(below_body),
+                    "samples": samples,
+                },
+            )
+        )
+
+    if below_footer:
+        smallest = min(size for size, _ in below_footer)
+        findings.append(
+            LintFinding(
+                code="MIN_FONT_SIZE",
+                severity="warning",
+                owning_layer="svg",
+                slide_id=slide_id,
+                message=(
+                    f"Slide {slide_id} footer/page-number text is {smallest:.1f}px, "
+                    f"below the {min_footer:g}px footer floor. Keep footer/folio text >= 12px."
+                ),
+                details={
+                    "kind": "below_footer_min",
+                    "min_size_px": round(smallest, 2),
+                    "threshold_px": min_footer,
+                    "count": len(below_footer),
+                },
+            )
+        )
+
+
+def _cluster_text_blocks(
+    text_layouts: list[_TextLayout],
+    pill_text_indices: set[int],
+    config: dict[str, Any],
+) -> list[list[_TextLayout]]:
+    """Cluster `<text>` elements into distinct visual text blocks by group & proximity."""
+
+    # Skip tiny pill-index badges (<=4 chars inside a pill rect) that share a parent group
+    # with real card copy, since pill clutter is tracked by PILL_TAG_COUNT.
+    groups_with_non_pill: set[int] = {
+        id(layout.parent_group)
+        for idx, layout in enumerate(text_layouts)
+        if idx not in pill_text_indices and layout.parent_group is not None
+    }
+    items = [
+        layout
+        for idx, layout in enumerate(text_layouts)
+        if not (
+            idx in pill_text_indices
+            and len(layout.text.strip()) <= 8
+            and layout.parent_group is not None
+            and id(layout.parent_group) in groups_with_non_pill
+        )
+    ]
+    n = len(items)
+    if n == 0:
+        return []
+
+    y_gap_cap = float(config["text_cluster_y_gap_px"])
+    x_gap_cap = float(config["text_cluster_x_gap_px"])
+    parent = list(range(n))
+
+    def find(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    def union(i: int, j: int) -> None:
+        ri, rj = find(i), find(j)
+        if ri != rj:
+            parent[ri] = rj
+
+    for i in range(n):
+        a = items[i]
+        for j in range(i + 1, n):
+            b = items[j]
+            # Never merge across different direct <g> parents when both have explicit groups.
+            if a.parent_group is not b.parent_group:
+                continue
+            max_fs = max(a.font_size, b.font_size)
+            horiz_gap = max(0.0, max(a.left, b.left) - min(a.right, b.right))
+            vert_gap = max(0.0, max(a.top, b.top) - min(a.bottom, b.bottom))
+            # Vertical stack in the same column
+            same_column = horiz_gap <= x_gap_cap
+            close_vertically = vert_gap <= max(y_gap_cap, 2.0 * max_fs)
+            # Horizontal pair on the same row
+            same_row = vert_gap <= max(12.0, 0.8 * max_fs)
+            close_horizontally = horiz_gap <= max(x_gap_cap, 2.5 * max_fs)
+            if (same_column and close_vertically) or (same_row and close_horizontally):
+                union(i, j)
+
+    clusters: dict[int, list[_TextLayout]] = {}
+    for idx, layout in enumerate(items):
+        clusters.setdefault(find(idx), []).append(layout)
+    return list(clusters.values())
+
+
+def _check_text_block_count(
+    slide_id: str,
+    clusters: list[list[_TextLayout]],
+    config: dict[str, Any],
+    findings: list[LintFinding],
+) -> None:
+    total = len(clusters)
+    warn_cap = int(config["max_text_blocks_warn"])
+    error_cap = int(config["max_text_blocks_error"])
+    if total <= warn_cap:
+        return
+    content_blocks = sum(
+        1 for cluster in clusters if any(not item.in_decoration for item in cluster)
+    )
+    severity = "error" if content_blocks > error_cap else "warning"
+    cap_note = (
+        " (capped at warning: excess blocks inside decoration group)"
+        if total > error_cap and severity == "warning"
+        else ""
+    )
+    findings.append(
+        LintFinding(
+            code="TEXT_BLOCK_COUNT",
+            severity=severity,
+            owning_layer="svg",
+            slide_id=slide_id,
+            message=(
+                f"Slide {slide_id} has {total} distinct text blocks "
+                f"(warn > {warn_cap}, error > {error_cap}){cap_note}. "
+                "Consolidate fragments into <= 6 clear blocks or split across slides."
+            ),
+            details={
+                "block_count": total,
+                "content_block_count": content_blocks,
+                "warn_limit": warn_cap,
+                "error_limit": error_cap,
+            },
+        )
+    )
+
+
+def _rect_encloses(outer: _RectInfo, inner: _RectInfo) -> bool:
+    tol = 2.0
+    return (
+        outer.left - tol <= inner.left
+        and inner.right <= outer.right + tol
+        and outer.top - tol <= inner.top
+        and inner.bottom <= outer.bottom + tol
+        and inner.area < 0.92 * outer.area
+    )
+
+
+def _check_cards_and_nesting(
+    slide_id: str,
+    cards: list[_RectInfo],
+    config: dict[str, Any],
+    findings: list[LintFinding],
+) -> list[_RectInfo]:
+    """Check CARD_COUNT and NESTED_CARD, returning top-level cards for structural signature."""
+
+    max_cards = int(config["max_cards_per_slide"])
+    if len(cards) > max_cards:
+        findings.append(
+            LintFinding(
+                code="CARD_COUNT",
+                severity="warning",
+                owning_layer="svg",
+                slide_id=slide_id,
+                message=(
+                    f"Slide {slide_id} has {len(cards)} card/container rects holding text "
+                    f"(limit {max_cards}). Replace boxed cards with open typography, "
+                    "hairline dividers, or asymmetric layout per style DNA."
+                ),
+                details={"card_count": len(cards), "limit": max_cards},
+            )
+        )
+
+    if not cards:
+        return []
+
+    depths: dict[int, int] = {}
+    has_parent: set[int] = set()
+
+    def card_depth(idx: int) -> int:
+        if idx in depths:
+            return depths[idx]
+        candidate = cards[idx]
+        parent_depths: list[int] = []
+        for other_idx, other in enumerate(cards):
+            if other_idx != idx and _rect_encloses(other, candidate):
+                has_parent.add(idx)
+                parent_depths.append(card_depth(other_idx))
+        depth = 1 + (max(parent_depths) if parent_depths else 0)
+        depths[idx] = depth
+        return depth
+
+    for idx in range(len(cards)):
+        card_depth(idx)
+
+    max_depth = max(depths.values(), default=0)
+    max_content_depth = max(
+        (depths[idx] for idx, card in enumerate(cards) if not card.in_decoration),
+        default=0,
+    )
+    warn_depth = int(config["nested_card_warn_depth"])
+    error_depth = int(config["nested_card_error_depth"])
+
+    if max_depth >= warn_depth:
+        nested_count = sum(1 for d in depths.values() if d >= warn_depth)
+        severity = "error" if max_content_depth >= error_depth else "warning"
+        cap_note = (
+            " (capped at warning: depth >= 3 inside decoration group)"
+            if max_depth >= error_depth and severity == "warning"
+            else ""
+        )
+        findings.append(
+            LintFinding(
+                code="NESTED_CARD",
+                severity=severity,
+                owning_layer="svg",
+                slide_id=slide_id,
+                message=(
+                    f"Slide {slide_id} nests container cards {max_depth} levels deep "
+                    f"({nested_count} nested box(es); warn >= {warn_depth}, error >= {error_depth}){cap_note}. "
+                    "Flatten to at most one surface level and let spacing/type carry hierarchy."
+                ),
+                details={
+                    "max_depth": max_depth,
+                    "max_content_depth": max_content_depth,
+                    "nested_count": nested_count,
+                    "warn_depth": warn_depth,
+                    "error_depth": error_depth,
+                },
+            )
+        )
+
+    return [card for idx, card in enumerate(cards) if idx not in has_parent]
+
+
+def _check_pill_tags(
+    slide_id: str,
+    pills: list[_RectInfo],
+    text_layouts: list[_TextLayout],
+    config: dict[str, Any],
+    findings: list[LintFinding],
+) -> None:
+    limit = int(config["max_pill_tags_per_slide"])
+    if len(pills) <= limit:
+        return
+    labels: list[str] = []
+    for pill in pills[:6]:
+        for layout in text_layouts:
+            if _rect_contains_text(pill, layout):
+                labels.append(layout.text[:24])
+                break
+    findings.append(
+        LintFinding(
+            code="PILL_TAG_COUNT",
+            severity="warning",
+            owning_layer="svg",
+            slide_id=slide_id,
+            message=(
+                f"Slide {slide_id} has {len(pills)} pill tags/badges (limit {limit}). "
+                "Drop pill capsules and use plain inline metadata or typographic labels."
+            ),
+            details={"pill_count": len(pills), "limit": limit, "labels": labels},
+        )
+    )
+
+
+def _check_whitespace_ratio(
+    root: ET.Element,
+    slide_id: str,
+    text_layouts: list[_TextLayout],
+    rects: list[_RectInfo],
+    canvas_size: tuple[float, float],
+    config: dict[str, Any],
+    findings: list[LintFinding],
+) -> None:
+    canvas_w, canvas_h = canvas_size
+    mx = float(config["safe_margin_x"])
+    my = float(config["safe_margin_y"])
+    safe_x1, safe_y1 = mx, my
+    safe_x2, safe_y2 = max(mx + 1.0, canvas_w - mx), max(my + 1.0, canvas_h - my)
+    safe_area = (safe_x2 - safe_x1) * (safe_y2 - safe_y1)
+    if safe_area <= 0:
+        return
+
+    clipped: list[tuple[float, float, float, float]] = []
+
+    def add_box(x1: float, y1: float, x2: float, y2: float) -> None:
+        cx1 = max(safe_x1, min(safe_x2, x1))
+        cy1 = max(safe_y1, min(safe_y2, y1))
+        cx2 = max(safe_x1, min(safe_x2, x2))
+        cy2 = max(safe_y1, min(safe_y2, y2))
+        if cx2 > cx1 and cy2 > cy1:
+            clipped.append((cx1, cy1, cx2, cy2))
+
+    for layout in text_layouts:
+        add_box(layout.left, layout.top, layout.right, layout.bottom)
+
+    for rect in rects:
+        if rect.in_footer or not rect.has_fill or rect.opacity < 0.15:
+            continue
+        add_box(rect.left, rect.top, rect.right, rect.bottom)
+
+    # Also include filled circles/ellipses (excluding background/footer/faint shapes)
+    for box in _walk(root):
+        if box.hidden or _is_in_background(box.element, box.ancestors):
+            continue
+        tag = _local_name(box.element.tag)
+        if tag not in {"circle", "ellipse"}:
+            continue
+        has_fill, _ = _has_visible_fill(box.element, box.ancestors)
+        if not has_fill or _effective_fill_opacity(box) < 0.15:
+            continue
+        cx = _number(box.element.get("cx"), 0.0) or 0.0
+        cy = _number(box.element.get("cy"), 0.0) or 0.0
+        if tag == "circle":
+            rx = ry = _number(box.element.get("r"), 0.0) or 0.0
+        else:
+            rx = _number(box.element.get("rx"), 0.0) or 0.0
+            ry = _number(box.element.get("ry"), 0.0) or 0.0
+        if rx <= 0 or ry <= 0:
+            continue
+        tx, ty, sx, sy = _element_transform(box)
+        px, py = tx + sx * cx, ty + sy * cy
+        arx, ary = abs(sx) * rx, abs(sy) * ry
+        if 2 * arx >= 0.85 * canvas_w and 2 * ary >= 0.85 * canvas_h:
+            continue
+        if _is_footer_or_page_box(box, canvas_h, py):
+            continue
+        add_box(px - arx, py - ary, px + arx, py + ary)
+
+    coverage = _union_rect_area(clipped) / safe_area
+    max_cov = float(config["max_content_coverage"])
+    if coverage > max_cov:
+        findings.append(
+            LintFinding(
+                code="WHITESPACE_RATIO",
+                severity="warning",
+                owning_layer="svg",
+                slide_id=slide_id,
+                message=(
+                    f"Slide {slide_id} covers {coverage:.0%} of the safe area "
+                    f"(limit {max_cov:.0%}, leaving only {1.0 - coverage:.0%} whitespace). "
+                    "Remove filled card containers or trim elements to restore breathing room."
+                ),
+                details={
+                    "coverage": round(coverage, 3),
+                    "whitespace_ratio": round(max(0.0, 1.0 - coverage), 3),
+                    "max_coverage": max_cov,
+                },
+            )
+        )
+
+
+def _check_progress_bar_decor(
+    slide_id: str,
+    rects: list[_RectInfo],
+    text_layouts: list[_TextLayout],
+    config: dict[str, Any],
+    findings: list[LintFinding],
+) -> None:
+    max_h = float(config["progress_bar_max_height_px"])
+    min_w = float(config["progress_bar_min_width_px"])
+    severity = str(config.get("progress_bar_decor_severity", "warning"))
+    if severity not in SEVERITIES:
+        severity = "warning"
+
+    bar_candidates = [
+        rect
+        for rect in rects
+        if rect.has_fill
+        and not rect.in_chart
+        and not rect.in_footer
+        and 4.0 <= rect.height <= max_h
+        and rect.width >= 8.0
+        and not any(_rect_contains_text(rect, layout) for layout in text_layouts)
+    ]
+
+    matched_tracks: list[_RectInfo] = []
+    seen_track_indices: set[int] = set()
+    for i, track in enumerate(bar_candidates):
+        if track.index in seen_track_indices:
+            continue
+        if track.width < min_w or (track.width / max(1.0, track.height)) < 4.0:
+            continue
+        for fill_bar in bar_candidates[i + 1 :]:
+            if abs(track.top - fill_bar.top) > 3.0:
+                continue
+            if abs(track.height - fill_bar.height) > 3.0:
+                continue
+            if fill_bar.left < track.left - 2.0 or fill_bar.right > track.right + 2.0:
+                continue
+            if fill_bar.width > track.width + 2.0:
+                continue
+            if track.fill_raw == fill_bar.fill_raw:
+                continue
+            seen_track_indices.add(track.index)
+            matched_tracks.append(track)
+            break
+
+    if matched_tracks:
+        findings.append(
+            LintFinding(
+                code="PROGRESS_BAR_DECOR",
+                severity=severity,
+                owning_layer="svg",
+                slide_id=slide_id,
+                message=(
+                    f"Slide {slide_id} contains {len(matched_tracks)} decorative progress-bar "
+                    "pair(s) outside any chart group. Drop ornamental progress bars or "
+                    "replace them with plain numbers or a properly labelled chart group."
+                ),
+                details={"count": len(matched_tracks)},
+            )
+        )
+
+
+def _check_font_role_mismatch(
+    root: ET.Element,
+    slide_id: str,
+    allowed_families: set[str] | None,
+    findings: list[LintFinding],
+) -> None:
+    if not allowed_families:
+        return
+    mismatched: list[str] = []
+    seen: set[str] = set()
+
+    def inspect_stack(raw: str | None) -> None:
+        if not raw:
+            return
+        for family in _split_font_stack(raw):
+            key = family.casefold()
+            if key in _GENERIC_FONT_FAMILIES or key in allowed_families or key in seen:
+                continue
+            seen.add(key)
+            mismatched.append(family)
+
+    checked_any = False
+    for box in _walk(root):
+        if box.hidden:
+            continue
+        if _local_name(box.element.tag) not in {"text", "tspan"}:
+            continue
+        if not _element_text(box.element):
+            continue
+        checked_any = True
+        inspect_stack(_effective_attribute(box.element, box.ancestors, "font-family"))
+
+    if not checked_any:
+        inspect_stack(_attribute(root, "font-family"))
+
+    if mismatched:
+        findings.append(
+            LintFinding(
+                code="FONT_ROLE_MISMATCH",
+                severity="warning",
+                owning_layer="svg",
+                slide_id=slide_id,
+                message=(
+                    f"Slide {slide_id} uses font family/families not defined in "
+                    f"style.json `type.roles`: {', '.join(mismatched)}. "
+                    "Switch to the typeface roles configured in style.json."
+                ),
+                details={
+                    "mismatched_families": mismatched,
+                    "allowed_families": sorted(allowed_families),
+                },
+            )
+        )
+
+
+def _slide_has_uppercase_latin_kicker(
+    text_layouts: list[_TextLayout],
+    canvas_height: float,
+    config: dict[str, Any],
+) -> str | None:
+    max_font = float(config["kicker_max_font_px"])
+    for layout in text_layouts:
+        if layout.font_size > max_font:
+            continue
+        in_kicker_group = any(
+            any(tok in (node.get("id") or "").casefold() for tok in _KICKER_ID_TOKENS)
+            for node in (*layout.box.ancestors, layout.box.element)
+        )
+        in_top_band = layout.top <= canvas_height * 0.30 and not layout.in_decoration
+        if not (in_kicker_group or in_top_band):
+            continue
+        text = layout.text.strip()
+        if not text or _CJK_RE.search(text):
+            continue
+        letters = [ch for ch in text if ch.isalpha() and ch.isascii()]
+        if len(letters) < 4:
+            continue
+        upper_ratio = sum(1 for ch in letters if ch.isupper()) / len(letters)
+        if upper_ratio >= 0.90:
+            return text
+    return None
+
+
+def _check_kicker_repetition(
+    kicker_slides: list[tuple[str, str]],
+    total_slides: int,
+    config: dict[str, Any],
+    findings: list[LintFinding],
+) -> None:
+    if total_slides <= 0 or not kicker_slides:
+        return
+    max_ratio = float(config["kicker_max_slide_ratio"])
+    ratio = len(kicker_slides) / total_slides
+    # Require >= 2 slides for repetition unless style explicitly forbids kickers (ratio == 0).
+    if max_ratio <= 0.0:
+        triggered = len(kicker_slides) >= 1
+    else:
+        triggered = len(kicker_slides) >= 2 and ratio > max_ratio
+    if not triggered:
+        return
+    slide_ids = [sid for sid, _ in kicker_slides]
+    samples = [txt[:40] for _, txt in kicker_slides[:3]]
+    findings.append(
+        LintFinding(
+            code="KICKER_REPETITION",
+            severity="warning",
+            owning_layer="svg",
+            slide_id=None,
+            message=(
+                f"{len(kicker_slides)}/{total_slides} slides ({ratio:.0%}) open with a small "
+                f"ALL-CAPS Latin kicker (limit {max_ratio:.0%}, e.g. {samples[0]!r}). "
+                "Drop repetitive eyebrows and let headline scale and page rhythm structure sections."
+            ),
+            details={
+                "slides": slide_ids,
+                "count": len(kicker_slides),
+                "total_slides": total_slides,
+                "ratio": round(ratio, 3),
+                "max_ratio": max_ratio,
+                "samples": samples,
+            },
+        )
+    )
+
+
+def _estimate_column_count(
+    top_cards: list[_RectInfo],
+    text_layouts: list[_TextLayout],
+    canvas_height: float,
+) -> int:
+    intervals: list[tuple[float, float]] = []
+    if top_cards:
+        intervals = [(card.left, card.right) for card in top_cards]
+    else:
+        body_texts = [
+            layout
+            for layout in text_layouts
+            if layout.top >= canvas_height * 0.28 and not layout.in_decoration
+        ]
+        intervals = [(layout.left, layout.right) for layout in body_texts]
+    if not intervals:
+        return 1
+    intervals.sort()
+    columns: list[list[float]] = []
+    for x1, x2 in intervals:
+        if not columns or x1 > columns[-1][1] - 12.0:
+            columns.append([x1, x2])
+        else:
+            columns[-1][1] = max(columns[-1][1], x2)
+    return min(4, len(columns))
+
+
+def _svg_structural_signature(
+    root: ET.Element,
+    top_cards: list[_RectInfo],
+    text_layouts: list[_TextLayout],
+    canvas_size: tuple[float, float],
+) -> str:
+    canvas_w, canvas_h = canvas_size
+    has_photo = False
+    for box in _walk(root):
+        if box.hidden or _local_name(box.element.tag) != "image":
+            continue
+        w = _number(box.element.get("width"), 0.0) or 0.0
+        h = _number(box.element.get("height"), 0.0) or 0.0
+        if w * h >= 40000.0 and not _is_in_decoration(box.element, box.ancestors):
+            has_photo = True
+            break
+    cols = _estimate_column_count(top_cards, text_layouts, canvas_h)
+    card_count = len(top_cards)
+    if card_count >= 1:
+        bucket = f"{min(card_count, 4)}{'+' if card_count >= 4 else ''}-cards"
+        return f"{bucket}:{cols}col:{'img' if has_photo else 'noimg'}"
+    max_fs = max((layout.font_size for layout in text_layouts), default=0.0)
+    scale_band = "giant" if max_fs >= 80.0 else "standard"
+    role = (root.get("data-pptx-page-role") or "content").strip().casefold()
+    return f"open:{role}:{cols}col:{scale_band}:{'img' if has_photo else 'noimg'}"
+
+
+def _check_archetype_diversity(
+    slides: list[dict[str, Any]],
+    signatures: list[tuple[str, str]],
+    config: dict[str, Any],
+    findings: list[LintFinding],
+) -> None:
+    # 1. Deck-level distinct archetype ratio for decks >= 6 slides
+    min_slides = int(config["diversity_min_slides"])
+    if len(slides) >= min_slides:
+        archetypes = [
+            str(slide.get("archetype")).strip()
+            for slide in slides
+            if isinstance(slide.get("archetype"), str) and str(slide.get("archetype")).strip()
+        ]
+        distinct = sorted(set(archetypes))
+        required = math.ceil(len(slides) / 2)
+        if len(distinct) < required:
+            findings.append(
+                LintFinding(
+                    code="ARCHETYPE_DIVERSITY",
+                    severity="warning",
+                    owning_layer="storyboard",
+                    slide_id=None,
+                    message=(
+                        f"Deck has {len(slides)} slides but only {len(distinct)} distinct "
+                        f"archetype(s) ({', '.join(distinct) or 'none'}); decks of "
+                        f">= {min_slides} slides need at least {required} distinct archetypes "
+                        "(ceil(n/2)). Vary layout archetypes in storyboard.json."
+                    ),
+                    details={
+                        "kind": "low_distinct_archetypes",
+                        "slide_count": len(slides),
+                        "distinct_count": len(distinct),
+                        "required": required,
+                        "archetypes": distinct,
+                    },
+                )
+            )
+
+    # 2. >= 3 consecutive structurally similar SVG slides
+    max_run = int(config["max_consecutive_similar"])
+    if len(signatures) > max_run:
+        start = 0
+        for idx in range(1, len(signatures) + 1):
+            same = idx < len(signatures) and signatures[idx][1] == signatures[idx - 1][1]
+            if same:
+                continue
+            run = signatures[start:idx]
+            if len(run) > max_run:
+                slide_ids = [sid for sid, _ in run]
+                sig = run[0][1]
+                findings.append(
+                    LintFinding(
+                        code="ARCHETYPE_DIVERSITY",
+                        severity="warning",
+                        owning_layer="storyboard",
+                        slide_id=slide_ids[0],
+                        message=(
+                            f"{len(run)} consecutive slides share the same visual layout "
+                            f"structure ({sig}): {', '.join(slide_ids)}. "
+                            "Break the repetition with a contrasting composition (e.g. open statement, split media, or big KPI)."
+                        ),
+                        details={
+                            "kind": "consecutive_similar_structure",
+                            "signature": sig,
+                            "slides": slide_ids,
+                            "run_length": len(run),
+                            "max_consecutive": max_run,
+                        },
+                    )
+                )
+            start = idx
+
+
 def _build_report(findings: list[LintFinding]) -> LintReport:
     errors = sum(1 for finding in findings if finding.severity == "error")
     warnings = sum(1 for finding in findings if finding.severity == "warning")
@@ -1423,6 +2812,8 @@ def lint_deck(deck_dir: Path | str) -> LintReport:
 
     style = _load_json(deck / "style.json")
     animations = _load_json(deck / "animations.json")
+    config = _resolve_lint_config(style)
+    allowed_role_fonts = _extract_role_font_families(style)
     slides = [
         slide
         for slide in storyboard.get("slides", [])
@@ -1440,6 +2831,9 @@ def lint_deck(deck_dir: Path | str) -> LintReport:
         else None
     )
     svg_dir = deck / "svg_output"
+    parsed_count = 0
+    kicker_slides: list[tuple[str, str]] = []
+    signatures: list[tuple[str, str]] = []
     for slide in slides:
         slide_id = str(slide.get("id"))
         svg_path = svg_dir / f"{slide_id}.svg"
@@ -1458,12 +2852,40 @@ def lint_deck(deck_dir: Path | str) -> LintReport:
                 )
             )
             continue
+        parsed_count += 1
         _check_density(storyboard, root, slide, findings)
         _check_font_hierarchy(root, slide, findings)
         _check_svg_contrast(root, slide_id, fallback_background, findings)
         _check_cutouts(deck, root, slide, findings)
 
+        # Anti-template aesthetic rules
+        text_layouts, rects, canvas_size = _collect_slide_geometry(root)
+        cards, pills, pill_text_indices = _classify_rects(rects, text_layouts, config)
+        clusters = _cluster_text_blocks(text_layouts, pill_text_indices, config)
+
+        _check_min_font_size(root, slide_id, config, findings)
+        _check_text_block_count(slide_id, clusters, config, findings)
+        top_cards = _check_cards_and_nesting(slide_id, cards, config, findings)
+        _check_pill_tags(slide_id, pills, text_layouts, config, findings)
+        _check_whitespace_ratio(
+            root, slide_id, text_layouts, rects, canvas_size, config, findings
+        )
+        _check_progress_bar_decor(slide_id, rects, text_layouts, config, findings)
+        _check_font_role_mismatch(root, slide_id, allowed_role_fonts, findings)
+
+        kicker_text = _slide_has_uppercase_latin_kicker(
+            text_layouts, canvas_size[1], config
+        )
+        if kicker_text is not None:
+            kicker_slides.append((slide_id, kicker_text))
+        signatures.append(
+            (slide_id, _svg_structural_signature(root, top_cards, text_layouts, canvas_size))
+        )
+
+    if parsed_count:
+        _check_kicker_repetition(kicker_slides, parsed_count, config, findings)
     if slides:
+        _check_archetype_diversity(slides, signatures, config, findings)
         _check_motion_discipline(storyboard, animations, style, findings)
         _check_alignment(deck, findings)
         _check_animation_group_ids(deck, storyboard, animations, findings)
