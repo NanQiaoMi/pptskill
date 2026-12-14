@@ -38,6 +38,11 @@ jobs:
           uv pip install --python .venv/bin/python \
             -r vendor/ppt-master/requirements.txt pytest jsonschema
 
+      - name: Install CJK fonts for headless Chrome SVG rendering
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+
       - name: Verify engine integrity and environment
         run: |
           .venv/bin/python vendor/ppt-master/scripts/attribution_guard.py
