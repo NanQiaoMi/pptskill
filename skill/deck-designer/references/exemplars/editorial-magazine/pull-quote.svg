@@ -1,0 +1,38 @@
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#F5F0E6" data-pptx-role="background"/>
+
+  <g id="masthead" data-pptx-role="header" data-pptx-bounds="84 44 716 48">
+    <text x="84" y="72" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="600" letter-spacing="1.2" fill="#A63D2F">卷二 · 人物口述</text>
+    <rect x="84" y="88" width="716" height="1" fill="#C9BFA9"/>
+  </g>
+
+  <g id="quote-glyph" data-pptx-role="decoration" data-pptx-bounds="76 104 120 156">
+    <text x="76" y="212" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="112" font-weight="600" fill="#A63D2F">“</text>
+  </g>
+
+  <g id="quote" data-pptx-bounds="84 204 716 244">
+    <text x="84" y="258" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="48" font-weight="600" letter-spacing="-0.6" fill="#1B1917">把一张竹纸做慢，<tspan x="84" dy="70">不是为了怀旧，而是让</tspan><tspan x="84" dy="70">双手重拾分寸感。</tspan></text>
+  </g>
+
+  <g id="attribution" data-pptx-bounds="84 476 716 112">
+    <rect x="84" y="480" width="64" height="2" fill="#1B1917"/>
+    <text x="84" y="524" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="600" fill="#1B1917">周明远 · 竹纸第四代守艺人<tspan x="84" dy="36" font-weight="400" fill="#5F584F">从业三十八年，老槽坊带徒十二人</tspan></text>
+  </g>
+
+  <g id="margin-note" data-pptx-bounds="844 64 352 516">
+    <rect x="844" y="64" width="352" height="516" fill="#EDE5D6"/>
+    <rect x="844" y="64" width="352" height="3" fill="#A63D2F"/>
+    <text x="876" y="118" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="600" fill="#A63D2F">手艺注脚</text>
+    <text x="876" y="238" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="96" font-weight="600" letter-spacing="-2" fill="#A63D2F">72</text>
+    <text x="988" y="238" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="500" fill="#5F584F">道古法工序</text>
+    <rect x="876" y="274" width="288" height="1" fill="#C9BFA9"/>
+    <text x="876" y="330" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#1B1917">砍竹沤料、抄纸焙干，<tspan x="876" dy="38">一刀竹纸历经七十二日。</tspan></text>
+    <text x="876" y="452" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#5F584F">年产手工纸四千二百刀，<tspan x="876" dy="38">书画工作室复购超七成。</tspan></text>
+  </g>
+
+  <g id="folio" data-pptx-role="footer" data-pptx-bounds="84 628 1112 40">
+    <rect x="84" y="628" width="1112" height="1" fill="#C9BFA9"/>
+    <text x="84" y="658" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5F584F">口述整理：青溪手工艺档案室（示例数据）</text>
+    <text x="1196" y="658" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5F584F">03 / 08</text>
+  </g>
+</svg>

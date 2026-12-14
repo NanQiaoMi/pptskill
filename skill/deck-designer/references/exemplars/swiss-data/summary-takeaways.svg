@@ -1,0 +1,43 @@
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="ending" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-role="background"/>
+
+  <g id="headline" data-pptx-bounds="64 48 1152 104">
+    <rect x="64" y="48" width="48" height="4" fill="#D92B2B"/>
+    <text x="64" y="112" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="44" font-weight="700" letter-spacing="-0.6" fill="#0F0F10">三项核心判断与下半年行动</text>
+    <rect x="64" y="140" width="1152" height="2" fill="#0F0F10"/>
+  </g>
+
+  <g id="takeaways" data-pptx-bounds="64 180 692 396">
+    <!-- Takeaway 01 -->
+    <text x="64" y="236" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="44" font-weight="700" fill="#D92B2B">01</text>
+    <text x="156" y="216" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">快线优先于密线<tspan x="156" dy="36" font-weight="400" fill="#52525B">直达快线最削减超长通勤。</tspan></text>
+    <rect x="64" y="292" width="692" height="1" fill="#D4D4D8"/>
+
+    <!-- Takeaway 02 -->
+    <text x="64" y="368" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="44" font-weight="700" fill="#0F0F10">02</text>
+    <text x="156" y="348" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">换乘决定上限<tspan x="156" dy="36" font-weight="400" fill="#52525B">3 分换乘多拉动 6% 客流。</tspan></text>
+    <rect x="64" y="424" width="692" height="1" fill="#D4D4D8"/>
+
+    <!-- Takeaway 03 -->
+    <text x="64" y="500" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="44" font-weight="700" fill="#0F0F10">03</text>
+    <text x="156" y="480" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">补齐西山短板<tspan x="156" dy="36" font-weight="400" fill="#52525B">准点仅 87.5%，须设潮汐道。</tspan></text>
+    <rect x="64" y="564" width="692" height="2" fill="#0F0F10"/>
+  </g>
+
+  <g id="next-action" data-pptx-bounds="792 184 424 382">
+    <rect x="792" y="184" width="424" height="382" fill="#F4F4F5"/>
+    <rect x="792" y="184" width="424" height="4" fill="#D92B2B"/>
+    <text x="824" y="240" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">优先动作</text>
+    <rect x="824" y="262" width="360" height="1" fill="#0F0F10"/>
+    <text x="824" y="314" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#0F0F10">Q3 · 西山潮汐道试点</text>
+    <text x="824" y="374" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#0F0F10">Q4 · 开放换乘数据集</text>
+    <rect x="824" y="432" width="360" height="1" fill="#D4D4D8"/>
+    <text x="824" y="484" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#52525B">报告下载<tspan x="824" dy="38" font-weight="700" fill="#0F0F10">data@mobility.example</tspan></text>
+  </g>
+
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 608 1152 52">
+    <rect x="64" y="608" width="1152" height="1" fill="#D4D4D8"/>
+    <text x="64" y="644" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#52525B">城市交通观测中心 · 2026 年度通勤结构报告完（示例数据）</text>
+    <text x="1216" y="644" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="600" fill="#52525B">08 / 08</text>
+  </g>
+</svg>

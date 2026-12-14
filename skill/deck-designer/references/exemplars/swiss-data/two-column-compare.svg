@@ -1,0 +1,61 @@
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-role="background"/>
+
+  <g id="headline" data-pptx-bounds="64 48 1152 104">
+    <rect x="64" y="48" width="48" height="4" fill="#D92B2B"/>
+    <text x="64" y="112" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="44" font-weight="700" letter-spacing="-0.6" fill="#0F0F10">城东新港快线开通后，轨道分担率五年翻倍</text>
+    <rect x="64" y="140" width="1152" height="2" fill="#0F0F10"/>
+  </g>
+
+  <g id="chart" data-pptx-role="chart" data-pptx-bounds="64 164 1152 420">
+    <text x="64" y="192" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="500" fill="#52525B">四大廊道早高峰轨道分担率变化（%）</text>
+
+    <!-- Column axis headers (well below subtitle, zero collision) -->
+    <text x="412" y="236" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">2021 年</text>
+    <text x="868" y="236" text-anchor="start" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">2026 年</text>
+
+    <!-- Two vertical timepoint axes (scale: 20% = y564, 75% = y256; y = 564 - (v - 20) * 5.6) -->
+    <rect x="420" y="252" width="2" height="320" fill="#0F0F10"/>
+    <rect x="858" y="252" width="2" height="320" fill="#0F0F10"/>
+
+    <!-- Subtle horizontal reference rules at 30%, 50%, 70% -->
+    <line x1="422" y1="508" x2="858" y2="508" stroke="#E4E4E7" stroke-width="1"/>
+    <line x1="422" y1="396" x2="858" y2="396" stroke="#E4E4E7" stroke-width="1"/>
+    <line x1="422" y1="284" x2="858" y2="284" stroke="#E4E4E7" stroke-width="1"/>
+
+    <!-- Context lines first (behind focal red line) -->
+    <!-- 中心商务区: 58% (y=351) -> 62% (y=329) -->
+    <line x1="421" y1="351" x2="859" y2="329" stroke="#52525B" stroke-width="2.5"/>
+    <circle cx="421" cy="351" r="5" fill="#52525B"/>
+    <circle cx="859" cy="329" r="5" fill="#52525B"/>
+    <text x="400" y="358" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#52525B">中心商务区　58%</text>
+    <text x="880" y="336" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="500" fill="#0F0F10">62%　中心商务区（+4 pp）</text>
+
+    <!-- 南湖科创园: 41% (y=446) -> 49% (y=402) -->
+    <line x1="421" y1="446" x2="859" y2="402" stroke="#71717A" stroke-width="2.5"/>
+    <circle cx="421" cy="446" r="5" fill="#71717A"/>
+    <circle cx="859" cy="402" r="5" fill="#71717A"/>
+    <text x="400" y="453" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#52525B">南湖科创园　41%</text>
+    <text x="880" y="409" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="500" fill="#52525B">49%　南湖科创园（+8 pp）</text>
+
+    <!-- 西山居住带: 27% (y=525) -> 33% (y=491) -->
+    <line x1="421" y1="525" x2="859" y2="491" stroke="#A1A1AA" stroke-width="2"/>
+    <circle cx="421" cy="525" r="5" fill="#A1A1AA"/>
+    <circle cx="859" cy="491" r="5" fill="#A1A1AA"/>
+    <text x="400" y="532" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#52525B">西山居住带　27%</text>
+    <text x="880" y="498" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#52525B">33%　西山居住带（+6 pp）</text>
+
+    <!-- Focal red line on top: 城东新港 34% (y=486) -> 70% (y=284) -->
+    <line x1="421" y1="486" x2="859" y2="284" stroke="#D92B2B" stroke-width="3.5"/>
+    <circle cx="421" cy="486" r="6" fill="#D92B2B"/>
+    <circle cx="859" cy="284" r="6" fill="#D92B2B"/>
+    <text x="400" y="493" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#D92B2B">城东新港　34%</text>
+    <text x="880" y="291" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#D92B2B">70%　城东新港（+36 pp）</text>
+  </g>
+
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 608 1152 52">
+    <rect x="64" y="608" width="1152" height="1" fill="#D4D4D8"/>
+    <text x="64" y="644" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#52525B">口径：2021 Q1 与 2026 Q1 工作日早高峰轨道占机动化出行比例对照（示例数据）</text>
+    <text x="1216" y="644" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="600" fill="#52525B">04 / 08</text>
+  </g>
+</svg>
