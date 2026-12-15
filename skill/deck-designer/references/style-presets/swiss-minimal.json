@@ -1,0 +1,29 @@
+{
+  "name": "瑞士极简",
+  "description": "严格网格、细线与大面积留白，用一处高饱和强调色建立秩序。",
+  "preset": "swiss-minimal",
+  "engine": {
+    "visual_style": "swiss-minimal",
+    "mode": "pyramid"
+  },
+  "palette": {
+    "bg": "#FAFAF7",
+    "text": "#111111",
+    "muted": "#575753",
+    "accent": "#E4572E",
+    "surface": "#FFFFFF",
+    "border": "#E2E2DC"
+  },
+  "type": {
+    "latin": "Segoe UI",
+    "cjk": "Microsoft YaHei",
+    "mono": "Consolas",
+    "title_weight": "bold",
+    "scale": 1.333,
+    "body_px": 24
+  },
+  "shape_language": "直角、1px 细线、无阴影；左对齐非对称网格，强调色只出现在规则线与索引号上",
+  "image_direction": "高对比黑白摄影或留白产品照，主体偏右，左侧保留文字安全区",
+  "motion_language": "apple",
+  "reference_images": []
+}

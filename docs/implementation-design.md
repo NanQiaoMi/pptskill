@@ -284,8 +284,10 @@ pptskill/                               # 我们的仓库（私有）
 
 ```text
 uv venv --python 3.11 .venv            # ppt-master 需要 3.10+，系统自带的是 3.9
-uv pip install -r vendor/ppt-master/requirements.txt
+uv pip install --python .venv/bin/python --only-binary=:all: -r vendor/ppt-master/requirements.txt pytest jsonschema
 ```
+
+> 注：本机为 macOS `x86_64` 且未装 Homebrew/OpenSSL，部分新版本包（如 `cryptography>=49`、`PyMuPDF>=2.0`）已不再提供 `macosx_x86_64` 预编译 wheel；加上 `--only-binary=:all:` 可让 `uv` 自动选取最新可用二进制 wheel（`cryptography 48.0.1`、`pymupdf 1.28.2` 等），几秒内安装完成。
 
 - ppt-master 固定在 v6.11.0，放在 `vendor/` 里。升级时整体替换，再跑一遍端到端样例。
 - 生图使用 `.env`：`OPENAI_BASE_URL=http://localhost:8000/v1`，接你的本地网关。本阶段先不启用。
@@ -309,23 +311,42 @@ uv pip install -r vendor/ppt-master/requirements.txt
 
 | 里程碑 | 内容 | 验收标准 |
 |---|---|---|
-| **M0 试跑**（进行中） | 安装 ppt-master，不生图做一份小 deck，验证 Quick 路线、动画配置、Morph | 能导出 pptx；搞清楚第 1 节的 ⚠ 问题 |
-| M1 骨架 | git 仓库（私有）、vendor 固定版本、uv 环境、engine.py、schemas、SKILL.md 主流程 | 能通过我们的 skill 调起 ppt-master 跑完一份 deck |
-| M2 内容链路 | 访谈、叙事结构、大纲、G1 | 一段文字 → 通过审核的 outline.md |
-| M3 风格 | 8 个风格预设、参考图提取、G2 样稿对比页 | 3 个候选在浏览器里并排显示，选定后生成 style.json |
-| M4 分镜与画页 | archetypes.md、storyboard 生成、交给 ppt-master 按分镜画页 | 页面结构与分镜一致，分组 id 与 units 对齐 |
-| M5 动态语言 | 三套语言、编译器、纪律检查、G3 动画预演页 | 单元测试通过，导出的 pptx 带正确的动画和 Morph |
-| M6 质量闭环 | deck_lint、截图、看图自检、G4 | 能发现并修复预先埋入的典型问题 |
-| M7 生图与样例 | 接入本地生图网关、3 份端到端样例 | 3 份样例全部完成；在 PowerPoint 里人工验收通过 |
+| **M0 试跑**（已完成 ✅） | 安装 ppt-master，不生图做一份小 deck，验证 Quick 路线、动画配置、Morph | 能导出 pptx；搞清楚第 1 节的 ⚠ 问题 |
+| **M1 骨架**（已完成 ✅） | git 仓库（私有）、vendor 固定版本、uv 环境、engine.py、schemas、SKILL.md 主流程 | 能通过我们的 skill 调起 ppt-master 跑完一份 deck |
+| **M2 内容链路**（已完成 ✅） | 访谈、叙事结构、大纲、G1 | 一段文字 → 通过审核的 outline.md |
+| **M3 风格**（已完成 ✅） | 8 个风格预设、参考图提取、G2 样稿对比页 | 3 个候选在浏览器里并排显示，选定后生成 style.json |
+| **M4 分镜与画页**（已完成 ✅） | archetypes.md、storyboard 生成、交给 ppt-master 按分镜画页 | 页面结构与分镜一致，分组 id 与 units 对齐 |
+| **M5 动态语言**（已完成 ✅） | 三套语言、编译器、纪律检查、G3 动画预演页 | 单元测试通过，导出的 pptx 带正确的动画和 Morph |
+| **M6 质量闭环**（已完成 ✅） | deck_lint、截图、看图自检、G4 | 能发现并修复预先埋入的典型问题 |
+| M7 生图与样例（待进入） | 接入本地生图网关、3 份端到端样例 | 3 份样例全部完成；在 PowerPoint 里人工验收通过 |
 
 ---
 
-## 12. M0 试跑结论
+## 12. M0 试跑结论（2026-12-12 实测通过）
 
-（试跑完成后填写）
+已在 `vendor/ppt-master`（v6.11.0，`attribution_guard.py` 校验 `exit 0`）与 `.venv`（CPython 3.11.18）上跑通 3 页无生图完整闭环，逐项结论如下：
+
+1. **第 1 节 ⚠ 核心验证（Quick 路线能否严格服从外部分镜）**：**完全可行，无需回退到 Default 的 `design_spec.md` / `spec_lock.md`。**
+   - `Quick Generate` 规范明确规定「明确的用户要求一律遵守」，且底层所有 CLI 工具（`text_measure.py calibrate`、`svg_quality_checker.py --quick-generate --canonical-authoring --stage final --json`、`animation_config.py list-groups|validate`、`total_md_split.py`、`svg_to_pptx.py --quick-generate --with-notes`）均直接对项目目录生效，完全不依赖 `design_spec.md` / `spec_lock.md`。
+   - 只要在交给画页步骤的规范中强制约束：根 `<svg>` 声明 `viewBox="0 0 1280 720"`、`lang="<BCP-47>"`、`data-pptx-page-role="<role>"` 与目标安全字体，且每个语义单元使用 `storyboard.slides[].motion.units[].id` 作为顶层 `<g id="...">` 并附带不重叠的 `data-pptx-bounds="x y w h"`，即可 0 error / 0 warning 通过 `--canonical-authoring` 检查并精确对接动画侧车。
+2. **`project_manager.py init` 目录命名细节**：
+   - `project_manager.py init <name> --dir <base> --format ppt169 --quick-generate` 默认会追加 `_ppt169_<YYYYMMDD>` 后缀；但后续检查器与导出器对目录名无强制要求。因此在 `engine.py init <deck_dir>` 中通过临时目录初始化再归位到精确的 `work/<deck>/` 路径，实测全程畅通。
+3. **动态语言参数与时间轴节拍（`animations.json`）**：
+   - `ppt-master` 完整支持 `effects[]` 数组、`duration`、`delay`、`accelerate`（0..1）、`decelerate`（0..1）、`trigger`（`after-previous` / `with-previous` / `on-click`）。
+   - 注意效果命名：`entrance_faded_zoom`、`entrance_rise_up`、`entrance_fade`、`entrance_float`、`entrance_bounce`、`entrance_spinner`、`emphasis_spin` 均为真实注册键（不存在 `entrance_float_in`）。
+   - **错开（stagger）精确编排方式**：若全部用 `after-previous`，后一个元素会等前一个完整播放完才开始；正确编译策略为每页层级第 1 个动画用 `after-previous`（`delay: 0`，转场结束后自动开场），同页后续层级用 `with-previous` 且 `delay = index * stagger`（如 `0.00s → 0.09s → 0.18s`），既自动触发又实现真正的重叠错峰节奏。
+4. **确定性 Morph 配对**：
+   - 目标页设置 `"transition": {"effect": "morph", "duration": 0.8}` 与 `"morph": {"from": "<上一页stem>", "pairs": {"<共享键>": {"from": "<源g_id>", "to": "<目标g_id>"}}}`，导出后已在 OOXML（`slide2.xml` / `slide3.xml`）实测确认：两端形状自动写入 `!!<共享键>`（如 `!!hero-number`）且转场写入带 `mc:AlternateContent` 兜底的 `p14:morph`。
+5. **跨平台字体可移植性约束**：
+   - `ppt-master` 默认面向跨平台 PowerPoint 校验字体可移植性：`PingFang SC` / `Helvetica Neue` 属于 macOS 预览别名，不能单独作为导出主字体名；SVG `font-family` 应使用跨平台安全组合（最多 1 个西文字体 + 1 个中文字体，如 `Segoe UI, Microsoft YaHei`、`Cambria, SimSun`、`Consolas, Microsoft YaHei`），浏览器预览页可在外层 CSS 补充苹方/Inter 等本机渲染回退。
+6. **无头截图方案验证（`snapshot.py`）**：
+   - 本机已安装 `Google Chrome`（`/Applications/Google Chrome.app`），实测通过 `--headless --disable-gpu --hide-scrollbars --window-size=1280,720 --screenshot=...` 包装零边距 HTML 渲染 SVG，单页约 0.4 秒即可稳定输出精确 `1280×720` PNG，无需额外安装 Playwright 浏览器内核或 Homebrew。
 
 ---
 
-## 13. 需要你确认的问题
+## 13. 需要你确认的问题（M7 阶段与真机验收前）
 
-（试跑完成后整理）
+M0–M6 核心实现已具备全部确定性结论，以下事项仅在进入 **M7（生图与人工真机验收）** 时需要关注：
+
+1. **PowerPoint 365 真机播放调优**：三套动态语言（`apple` / `material` / `claude`）的参数已按设计规范与 OOXML 行为树校准，M6 完成后建议在装有 PowerPoint 365 的机器上实际播放一次，确认 `decelerate` 与 `stagger` 体感是否需要微调。
+2. **M7 本地生图网关模型选择**：本机 `http://localhost:8000/v1` 已在线，进入 M7 接入生图时需确认默认调用的生图模型 ID（如 `gpt-image-2` 系列具体名称）及单页候选张数上限。

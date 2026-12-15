@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="ending" font-family="Segoe UI, Microsoft YaHei">
+  <defs>
+    <radialGradient id="closingGlow" cx="0.18" cy="0.72" r="0.6" fx="0.18" fy="0.72">
+      <stop offset="0%" stop-color="#E4572E" stop-opacity="0.25" />
+      <stop offset="55%" stop-color="#E4572E" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#0F1218" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ctaFill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E4572E" />
+      <stop offset="100%" stop-color="#F17044" />
+    </linearGradient>
+    <filter id="ctaGlow" x="-15%" y="-25%" width="130%" height="170%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#E4572E" flood-opacity="0.38" />
+    </filter>
+    <filter id="panelShadow" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.45" />
+    </filter>
+  </defs>
+
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0F1218" />
+
+  <g id="closing-backdrop" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">
+    <rect x="0" y="0" width="1280" height="720" fill="url(#closingGlow)" />
+    <line x1="76" y1="652" x2="1204" y2="652" stroke="#222836" stroke-width="1" />
+    <text x="76" y="684" font-size="14" font-weight="400" fill="#7D8699">FLOWOS 2027 · PRODUCT LAUNCH</text>
+    <text x="1204" y="684" font-size="14" font-weight="600" text-anchor="end" fill="#8C95A8">06 / 06</text>
+  </g>
+
+  <g id="kicker" data-pptx-bounds="76 84 360 40">
+    <rect x="76" y="84" width="332" height="36" rx="18" fill="#1A1F2B" stroke="#2C3446" stroke-width="1" />
+    <circle cx="98" cy="102" r="4.5" fill="#E4572E" />
+    <text x="114" y="107" font-size="14" font-weight="700" letter-spacing="1.8" fill="#F27A54">START SMALL / MOVE TOGETHER</text>
+  </g>
+
+  <g id="headline" data-pptx-bounds="76 168 548 188" fill="#F8F8F5" font-size="68" font-weight="700">
+    <text x="76" y="244">下一季，</text>
+    <text x="76" y="332">少切换一次<tspan fill="#E4572E">。</tspan></text>
+  </g>
+
+  <g id="cta" data-pptx-bounds="76 396 420 80">
+    <rect x="76" y="396" width="408" height="76" rx="14" fill="url(#ctaFill)" filter="url(#ctaGlow)" />
+    <text x="112" y="443" font-size="24" font-weight="700" fill="#FFFFFF">预约 2027 迁移工作坊</text>
+    <!-- icon: phosphor-duotone/arrow-right -->
+  <g transform="translate(424 420) scale(0.109375)" fill="#FFFFFF">
+    <path d="M216,128l-72,72V56Z" opacity="0.2" />
+    <path d="M221.66,122.34l-72-72A8,8,0,0,0,136,56v64H40a8,8,0,0,0,0,16h96v64a8,8,0,0,0,13.66,5.66l72-72A8,8,0,0,0,221.66,122.34ZM152,180.69V75.31L204.69,128Z" />
+  </g>
+  </g>
+
+  <g id="contact" data-pptx-bounds="76 516 510 92">
+    <text x="76" y="548" font-size="22" font-weight="600" fill="#E6EAF2">从 12 人试点开始，四周看见变化。</text>
+    <text x="76" y="586" font-size="18" font-weight="400" fill="#9AA3B5">hello@flowos.example  /  flowos.cn</text>
+  </g>
+
+  <g id="mark" data-pptx-role="decoration" data-pptx-bounds="672 118 532 486">
+    <rect x="672" y="118" width="532" height="486" rx="20" fill="#161B25" stroke="#2C3446" stroke-width="1.2" filter="url(#panelShadow)" />
+    <rect x="712" y="138" width="64" height="4" rx="2" fill="url(#ctaFill)" />
+
+    <text x="712" y="172" font-size="14" font-weight="700" letter-spacing="1.8" fill="#F27A54">PILOT WORKSHOP · 4 WEEKS</text>
+    <text x="712" y="216" font-size="28" font-weight="700" fill="#F8F8F5">12 人试点包含什么</text>
+    <line x1="712" y1="242" x2="1164" y2="242" stroke="#262E40" stroke-width="1" />
+
+    <!-- icon: phosphor-duotone/check-circle -->
+  <g transform="translate(712 270) scale(0.109375)" fill="#E4572E">
+    <path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2" />
+    <path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z" />
+  </g>
+    <text x="754" y="290" font-size="20" font-weight="700" fill="#F2F4F8">零迁移接入现有文档与素材</text>
+    <text x="754" y="316" font-size="15" font-weight="400" fill="#9AA3B5">保留团队既有习惯，48 小时内完成双向同步</text>
+
+    <!-- icon: phosphor-duotone/check-circle -->
+  <g transform="translate(712 356) scale(0.109375)" fill="#E4572E">
+    <path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2" />
+    <path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z" />
+  </g>
+    <text x="754" y="376" font-size="20" font-weight="700" fill="#F2F4F8">定制 1 条核心评审与发布流</text>
+    <text x="754" y="402" font-size="15" font-weight="400" fill="#9AA3B5">将想法、设计稿与决策记录收束到同一页面</text>
+
+    <!-- icon: phosphor-duotone/check-circle -->
+  <g transform="translate(712 442) scale(0.109375)" fill="#34D399">
+    <path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2" />
+    <path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z" />
+  </g>
+    <text x="754" y="462" font-size="20" font-weight="700" fill="#F2F4F8">第 4 周输出切换耗时复盘报告</text>
+    <text x="754" y="488" font-size="15" font-weight="400" fill="#9AA3B5">量化检索效率、返工率与深度聚焦时长增益</text>
+
+    <rect x="712" y="528" width="452" height="48" rx="12" fill="#1F2534" stroke="#2F384D" stroke-width="1" />
+    <circle cx="736" cy="552" r="5" fill="#34D399" />
+    <text x="754" y="558" font-size="15" font-weight="600" fill="#D8DEE9">2027 Q2 首批合作团队名额开放预约</text>
+  </g>
+</svg>

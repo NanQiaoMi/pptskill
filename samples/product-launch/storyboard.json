@@ -1,0 +1,303 @@
+{
+  "deck": "flowos-launch-2027",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "apple",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "FlowOS 2027 把创造流接回来",
+      "content": {
+        "kicker": "FLOWOS 2027 / PRODUCT LAUNCH",
+        "headline": "把创造流，接回来。",
+        "subtitle": "让想法、素材与决策共享同一条流。",
+        "meta": "2027 春季发布 · 设计与产品团队"
+      },
+      "hierarchy": [
+        "headline",
+        "subtitle",
+        "kicker",
+        "meta"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          },
+          {
+            "id": "kicker",
+            "role": "supporting"
+          },
+          {
+            "id": "meta",
+            "role": "supporting"
+          },
+          {
+            "id": "folio",
+            "role": "decor"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "用三秒定调：这不是又一个工具，而是一层把团队工作重新连起来的工作台。停顿一拍，再进入问题。"
+    },
+    {
+      "id": "02_problem",
+      "role": "content",
+      "archetype": "statement",
+      "message": "团队每周在工具缝隙里损失 11.4 小时",
+      "content": {
+        "kicker": "THE COST OF FRAGMENTATION",
+        "headline": "11.4 小时",
+        "headline_label": "每周，消失在工具切换里。",
+        "support": "在 9 个工具间跳转，找资料比做决定更久。",
+        "evidence": "37% 的返工来自决策记录与页面分离。"
+      },
+      "hierarchy": [
+        "headline",
+        "headline_label",
+        "support",
+        "evidence",
+        "kicker"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "support",
+            "role": "secondary"
+          },
+          {
+            "id": "kicker",
+            "role": "supporting"
+          },
+          {
+            "id": "margin-rule",
+            "role": "decor"
+          }
+        ],
+        "transition": "default"
+      },
+      "morph_to_next": {
+        "headline": {
+          "key": "focus-hours",
+          "to": "hero-metric"
+        }
+      },
+      "notes": "先让数字落地，不急着讲产品。停顿两秒，再说“切换”如何切碎判断。指向右侧留白，让观众自己感受时间成本。"
+    },
+    {
+      "id": "03_impact",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "同一个 11.4 小时，可以重新变成完整的创造时间",
+      "content": {
+        "kicker": "THE UPSIDE / 2027",
+        "metric": "11.4 小时",
+        "metric_label": "每周，回到创造里。",
+        "support": "同样的时间，用于判断与交付。",
+        "second_support": "少一次切换，多一次完整思考。"
+      },
+      "hierarchy": [
+        "hero-metric",
+        "metric_label",
+        "support",
+        "second_support",
+        "kicker"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "hero-metric",
+            "role": "hero"
+          },
+          {
+            "id": "support",
+            "role": "secondary"
+          },
+          {
+            "id": "kicker",
+            "role": "supporting"
+          },
+          {
+            "id": "margin-rule",
+            "role": "decor"
+          }
+        ],
+        "transition": "continuity"
+      },
+      "notes": "承接上一页的数字，用 Morph 把它从“损失”翻转为“收益”。只讲一个判断：时间不是被省下来，而是被还给了判断。"
+    },
+    {
+      "id": "04_pillars",
+      "role": "content",
+      "archetype": "three-pillar",
+      "message": "统一上下文、原生协作、可编排智能，共同重连创造流",
+      "content": {
+        "kicker": "THREE PILLARS / ONE FLOW",
+        "headline": "一根主线，三个支柱。",
+        "p1": "统一上下文",
+        "p2": "原生协作",
+        "p3": "可编排智能"
+      },
+      "hierarchy": [
+        "headline",
+        "p1",
+        "p2",
+        "p3",
+        "kicker"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "p1",
+            "role": "supporting"
+          },
+          {
+            "id": "p2",
+            "role": "supporting"
+          },
+          {
+            "id": "p3",
+            "role": "supporting"
+          },
+          {
+            "id": "kicker",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "三条是并列关系，语速一致；每条只讲一个结果，不展开技术实现。用同一节拍读完三个标题。"
+    },
+    {
+      "id": "05_workflow",
+      "role": "content",
+      "archetype": "process-flow",
+      "message": "接入、对齐、协作、度量，四步进入同一条流",
+      "content": {
+        "kicker": "ADOPTION PATH / FOUR STEPS",
+        "headline": "四步，进入同一条流。",
+        "s1": "接入",
+        "s2": "对齐",
+        "s3": "协作",
+        "s4": "度量",
+        "outcome": "两周试点，四周覆盖一个完整产品周期。"
+      },
+      "hierarchy": [
+        "headline",
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "outcome",
+        "kicker"
+      ],
+      "density": "dense",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "s1",
+            "role": "supporting"
+          },
+          {
+            "id": "s2",
+            "role": "supporting"
+          },
+          {
+            "id": "s3",
+            "role": "supporting"
+          },
+          {
+            "id": "s4",
+            "role": "supporting"
+          },
+          {
+            "id": "outcome",
+            "role": "secondary"
+          },
+          {
+            "id": "kicker",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "这是唯一的信息密集页。讲清节奏，不逐字念卡片；把“两周试点”作为可承诺的门槛，四周是完整周期。"
+    },
+    {
+      "id": "06_closing",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "从 12 人试点开始，四周看见协作变化",
+      "content": {
+        "kicker": "START SMALL / MOVE TOGETHER",
+        "headline": "下一季，少切换一次。",
+        "cta": "预约 2027 迁移工作坊",
+        "contact": "从 12 人试点开始，四周看见变化。",
+        "channel": "hello@flowos.example / flowos.cn"
+      },
+      "hierarchy": [
+        "headline",
+        "cta",
+        "contact",
+        "kicker"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "cta",
+            "role": "secondary"
+          },
+          {
+            "id": "contact",
+            "role": "supporting"
+          },
+          {
+            "id": "kicker",
+            "role": "supporting"
+          },
+          {
+            "id": "mark",
+            "role": "decor"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "明确下一步，不写“谢谢聆听”。提醒观众会后预约，用 12 人试点降低决策门槛；联系方式留在屏幕上。"
+    }
+  ]
+}

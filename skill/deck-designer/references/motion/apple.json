@@ -1,0 +1,54 @@
+{
+  "id": "apple",
+  "name": "Apple Keynote Motion",
+  "description": "Calm keynote pacing: a softly scaled hero, restrained fades for supporting content, and deliberate Morph continuity.",
+  "roles": {
+    "hero": {
+      "effect": "entrance_faded_zoom",
+      "duration": 0.6,
+      "decelerate": 0.9
+    },
+    "secondary": {
+      "effect": "entrance_fade",
+      "duration": 0.5,
+      "decelerate": 0.8
+    },
+    "supporting": {
+      "effect": "entrance_fade",
+      "duration": 0.4,
+      "decelerate": 0.8
+    },
+    "decor": {
+      "effect": "none"
+    }
+  },
+  "stagger": 0.09,
+  "trigger": "after-previous",
+  "transition": {
+    "default": {
+      "effect": "fade",
+      "duration": 0.5
+    },
+    "continuity": {
+      "effect": "morph",
+      "duration": 0.8
+    },
+    "section": {
+      "effect": "fade",
+      "duration": 0.9
+    }
+  },
+  "rules": {
+    "max_hero_per_slide": 1,
+    "max_consecutive_strong_transitions": 2,
+    "forbid": [
+      "entrance_bounce",
+      "entrance_spinner",
+      "emphasis_spin",
+      "entrance_fly",
+      "entrance_boomerang",
+      "entrance_pinwheel",
+      "entrance_whip"
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Segoe UI, Microsoft YaHei">
+  <defs>
+    <linearGradient id="barPrimary" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D94B22" />
+      <stop offset="100%" stop-color="#F27449" />
+    </linearGradient>
+    <filter id="cardSoft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#14161A" flood-opacity="0.07" />
+    </filter>
+  </defs>
+
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F6F5F0" />
+
+  <g id="margin-rule" data-pptx-role="decoration" data-pptx-bounds="76 640 1128 48">
+    <line x1="76" y1="652" x2="1204" y2="652" stroke="#E2E0D8" stroke-width="1" />
+    <text x="76" y="682" font-size="14" font-weight="400" fill="#6B6B65">FLOWOS 2027 · 团队协作效率基准调研</text>
+    <text x="1204" y="682" font-size="14" font-weight="600" text-anchor="end" fill="#6B6B65">02 / 06</text>
+  </g>
+
+  <g id="kicker" data-pptx-bounds="76 72 380 34">
+    <rect x="76" y="81" width="18" height="4" rx="2" fill="#E4572E" />
+    <text x="104" y="90" font-size="16" font-weight="700" letter-spacing="1.8" fill="#575753">THE COST OF FRAGMENTATION</text>
+  </g>
+
+  <g id="headline" data-pptx-bounds="76 156 456 158" font-weight="700">
+    <text x="76" y="252" font-size="92" fill="#E4572E">11.4 小时</text>
+    <text x="76" y="298" font-size="22" fill="#14161A">每周，消失在工具切换里。</text>
+  </g>
+
+  <g id="support" data-pptx-bounds="76 346 468 272">
+    <text x="76" y="378" font-size="22" font-weight="700" fill="#14161A">在 9 个工具间跳转，找资料比做决定更久。</text>
+    <text x="76" y="420" font-size="22" font-weight="400" fill="#575753">37% 的返工来自决策记录与页面分离。</text>
+
+    <rect x="76" y="472" width="220" height="132" rx="14" fill="#FFFFFF" stroke="#E6E4DC" stroke-width="1" filter="url(#cardSoft)" />
+    <rect x="96" y="492" width="28" height="4" rx="2" fill="#14161A" />
+    <text x="96" y="544" font-size="22" font-weight="700" fill="#14161A">9 个工具</text>
+    <text x="96" y="580" font-size="16" font-weight="400" fill="#575753">日均高频切换孤岛</text>
+
+    <rect x="316" y="472" width="224" height="132" rx="14" fill="#FFFFFF" stroke="#E6E4DC" stroke-width="1" filter="url(#cardSoft)" />
+    <rect x="336" y="492" width="28" height="4" rx="2" fill="#E4572E" />
+    <text x="336" y="544" font-size="22" font-weight="700" fill="#C23E19">37% 返工</text>
+    <text x="336" y="580" font-size="16" font-weight="400" fill="#575753">记录脱离上下文所致</text>
+  </g>
+
+  <g id="loss-chart" data-pptx-role="decoration" data-pptx-bounds="584 86 620 532">
+    <rect x="584" y="86" width="620" height="532" rx="18" fill="#FFFFFF" stroke="#E5E3DA" stroke-width="1" filter="url(#cardSoft)" />
+
+    <rect x="616" y="114" width="44" height="44" rx="12" fill="#FDF0EB" />
+    <!-- icon: phosphor-duotone/clock-countdown -->
+  <g transform="translate(626 124) scale(0.09375)" fill="#E4572E">
+    <path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2" />
+    <path d="M232,136.66A104.12,104.12,0,1,1,119.34,24,8,8,0,0,1,120.66,40,88.12,88.12,0,1,0,216,135.34,8,8,0,0,1,232,136.66ZM120,72v56a8,8,0,0,0,8,8h56a8,8,0,0,0,0-16H136V72a8,8,0,0,0-16,0Zm40-24a12,12,0,1,0-12-12A12,12,0,0,0,160,48Zm36,24a12,12,0,1,0-12-12A12,12,0,0,0,196,72Zm24,36a12,12,0,1,0-12-12A12,12,0,0,0,220,108Z" />
+  </g>
+    <text x="674" y="134" font-size="20" font-weight="700" fill="#14161A">每周 11.4h 碎片损耗拆解</text>
+    <text x="674" y="156" font-size="14" font-weight="400" fill="#6B6B65">单名产品 / 设计成员周均耗时（小时）</text>
+    <line x1="616" y1="178" x2="1172" y2="178" stroke="#EFECE4" stroke-width="1" />
+
+    <text x="616" y="216" font-size="16" font-weight="700" fill="#14161A">跨库检索文档与素材</text>
+    <text x="1172" y="216" font-size="16" font-weight="700" text-anchor="end" fill="#E4572E">4.2h · 37%</text>
+    <rect x="616" y="230" width="556" height="18" rx="9" fill="#F2F0E8" />
+    <rect x="616" y="230" width="448" height="18" rx="9" fill="url(#barPrimary)" />
+
+    <text x="616" y="288" font-size="16" font-weight="700" fill="#14161A">IM、邮件与会议重复同步</text>
+    <text x="1172" y="288" font-size="16" font-weight="700" text-anchor="end" fill="#14161A">3.5h · 31%</text>
+    <rect x="616" y="302" width="556" height="18" rx="9" fill="#F2F0E8" />
+    <rect x="616" y="302" width="374" height="18" rx="9" fill="#1E222B" />
+
+    <text x="616" y="360" font-size="16" font-weight="700" fill="#14161A">切换窗口重建思考上下文</text>
+    <text x="1172" y="360" font-size="16" font-weight="700" text-anchor="end" fill="#4B4F58">2.4h · 21%</text>
+    <rect x="616" y="374" width="556" height="18" rx="9" fill="#F2F0E8" />
+    <rect x="616" y="374" width="256" height="18" rx="9" fill="#636976" />
+
+    <text x="616" y="432" font-size="16" font-weight="700" fill="#14161A">版本错位与返工核对</text>
+    <text x="1172" y="432" font-size="16" font-weight="700" text-anchor="end" fill="#6B6B65">1.3h · 11%</text>
+    <rect x="616" y="446" width="556" height="18" rx="9" fill="#F2F0E8" />
+    <rect x="616" y="446" width="140" height="18" rx="9" fill="#A5AAB5" />
+
+    <line x1="616" y1="494" x2="1172" y2="494" stroke="#EFECE4" stroke-width="1" />
+    <text x="616" y="524" font-size="13" font-weight="700" letter-spacing="1.2" fill="#6B6B65">FRAGMENTED STACK (9 TOOLS)</text>
+
+    <rect x="616" y="540" width="68" height="30" rx="15" fill="#F6F5F0" stroke="#E2E0D8" stroke-width="1" />
+    <text x="650" y="560" font-size="13" font-weight="600" text-anchor="middle" fill="#4B4F58">文档</text>
+    <rect x="694" y="540" width="56" height="30" rx="15" fill="#F6F5F0" stroke="#E2E0D8" stroke-width="1" />
+    <text x="722" y="560" font-size="13" font-weight="600" text-anchor="middle" fill="#4B4F58">IM</text>
+    <rect x="760" y="540" width="68" height="30" rx="15" fill="#F6F5F0" stroke="#E2E0D8" stroke-width="1" />
+    <text x="794" y="560" font-size="13" font-weight="600" text-anchor="middle" fill="#4B4F58">看板</text>
+    <rect x="838" y="540" width="76" height="30" rx="15" fill="#F6F5F0" stroke="#E2E0D8" stroke-width="1" />
+    <text x="876" y="560" font-size="13" font-weight="600" text-anchor="middle" fill="#4B4F58">设计稿</text>
+    <rect x="924" y="540" width="68" height="30" rx="15" fill="#F6F5F0" stroke="#E2E0D8" stroke-width="1" />
+    <text x="958" y="560" font-size="13" font-weight="600" text-anchor="middle" fill="#4B4F58">网盘</text>
+    <rect x="1002" y="540" width="76" height="30" rx="15" fill="#F6F5F0" stroke="#E2E0D8" stroke-width="1" />
+    <text x="1040" y="560" font-size="13" font-weight="600" text-anchor="middle" fill="#4B4F58">评审表</text>
+    <rect x="1088" y="540" width="84" height="30" rx="15" fill="#FDF0EB" stroke="#F4B7A3" stroke-width="1" />
+    <text x="1130" y="560" font-size="13" font-weight="700" text-anchor="middle" fill="#E4572E">+3 孤岛</text>
+  </g>
+</svg>

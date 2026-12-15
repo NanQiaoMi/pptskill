@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://deck-designer.local/schemas/style.schema.json",
+  "title": "Deck Designer Style",
+  "description": "A selected style preset or a custom style extracted from references.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "preset",
+    "engine",
+    "palette",
+    "type",
+    "shape_language",
+    "image_direction",
+    "motion_language",
+    "reference_images"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "preset": {
+      "type": "string",
+      "minLength": 1
+    },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["visual_style", "mode"],
+      "properties": {
+        "visual_style": {
+          "type": "string",
+          "enum": [
+            "swiss-minimal",
+            "soft-rounded",
+            "glassmorphism",
+            "dark-tech",
+            "blueprint",
+            "editorial",
+            "photo-editorial",
+            "data-journalism",
+            "brutalist",
+            "memphis",
+            "zine",
+            "vintage-poster",
+            "paper-cut",
+            "sketch-notes",
+            "ink-notes",
+            "chalkboard",
+            "ink-wash",
+            "pixel-art",
+            "custom"
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "pyramid",
+            "narrative",
+            "instructional",
+            "showcase",
+            "briefing",
+            "custom"
+          ]
+        }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bg", "text", "muted", "accent"],
+      "properties": {
+        "bg": {
+          "$ref": "#/$defs/color"
+        },
+        "text": {
+          "$ref": "#/$defs/color"
+        },
+        "muted": {
+          "$ref": "#/$defs/color"
+        },
+        "accent": {
+          "$ref": "#/$defs/color"
+        },
+        "surface": {
+          "$ref": "#/$defs/color"
+        },
+        "border": {
+          "$ref": "#/$defs/color"
+        }
+      }
+    },
+    "type": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["latin", "cjk", "scale", "body_px"],
+      "properties": {
+        "latin": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cjk": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mono": {
+          "type": "string",
+          "minLength": 1
+        },
+        "display": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title_weight": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": ["normal", "bold"]
+            },
+            {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 900,
+              "multipleOf": 100
+            }
+          ]
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 1.1,
+          "maximum": 1.8
+        },
+        "body_px": {
+          "type": "integer",
+          "minimum": 14,
+          "maximum": 36
+        }
+      }
+    },
+    "shape_language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "image_direction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "motion_language": {
+      "type": "string",
+      "enum": ["apple", "material", "claude"]
+    },
+    "reference_images": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "$defs": {
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9A-F]{6}$"
+    }
+  }
+}
