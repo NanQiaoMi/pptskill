@@ -1,0 +1,220 @@
+{
+  "deck": "pdf-report-edge-ai-2027",
+  "canvas": "ppt169",
+  "language": "en-US",
+  "motion_language": "material",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "2.4x faster edge inference inside a 15W thermal envelope",
+      "content": {
+        "kicker": "BENCHMARK REPORT / Q4 2027",
+        "headline": "Edge AI at 15W.",
+        "subtitle": "2.4x throughput gain and 18 ms p99 latency on fused INT4 silicon."
+      },
+      "hierarchy": [
+        "headline",
+        "subtitle",
+        "kicker"
+      ],
+      "density": "anchor",
+      "images": [
+        {
+          "id": "edge-chip",
+          "role": "hero-backdrop",
+          "prompt": "Sleek dark matte edge AI accelerator silicon chip on right side with subtle cyan optical trace lines fading into deep dark navy void on the left",
+          "safe_zone": "left",
+          "aspect": "16:9",
+          "path": "images/edge-chip.png"
+        }
+      ],
+      "motion": {
+        "units": [
+          {
+            "id": "backdrop",
+            "role": "decor"
+          },
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          },
+          {
+            "id": "kicker",
+            "role": "supporting"
+          },
+          {
+            "id": "folio",
+            "role": "decor"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "Open with the headline result: 2.4x throughput inside a strict 15W thermal ceiling."
+    },
+    {
+      "id": "02_benchmark",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "p99 latency drops from 43 ms to 18 ms at 14.6W",
+      "content": {
+        "kicker": "01 / MEASURED BASELINE VS 2027",
+        "metric": "18 ms",
+        "metric_label": "p99 time-to-first-token (down from 43 ms)",
+        "comparison": "43 tok/s sustained throughput vs 18 tok/s in 2026 at 14.6W"
+      },
+      "hierarchy": [
+        "metric",
+        "metric_label",
+        "comparison",
+        "kicker"
+      ],
+      "density": "breathing",
+      "images": [
+        {
+          "id": "glass-cube",
+          "role": "decor-object",
+          "kind": "cutout",
+          "aspect": "1:1",
+          "prompt": "A small translucent glass cube floating at an angle with a glowing cyan micro-circuit core inside, crisp refractions, dark-tech product render",
+          "path": "images/glass-cube.png"
+        }
+      ],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "metric_label",
+            "role": "secondary"
+          },
+          {
+            "id": "comparison",
+            "role": "supporting"
+          },
+          {
+            "id": "kicker",
+            "role": "supporting"
+          },
+          {
+            "id": "folio",
+            "role": "decor"
+          }
+        ],
+        "transition": "default"
+      },
+      "morph_to_next": {
+        "metric": "latency-metric"
+      },
+      "notes": "Highlight the simultaneous 58% latency drop and power reduction from 19.2W to 14.6W."
+    },
+    {
+      "id": "03_architecture",
+      "role": "content",
+      "archetype": "process-flow",
+      "message": "Three hardware-compiler stages lock deterministic 18 ms latency",
+      "content": {
+        "kicker": "02 / FUSED NPU PIPELINE",
+        "headline": "18 ms",
+        "stage_1": "INT4 Dequant: -62% DRAM traffic",
+        "stage_2": "32 MB SRAM: deterministic KV cache",
+        "stage_3": "DVFS Scheduler: <15W sustained"
+      },
+      "hierarchy": [
+        "latency-metric",
+        "stage_1",
+        "stage_2",
+        "stage_3",
+        "kicker"
+      ],
+      "density": "dense",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "latency-metric",
+            "role": "hero"
+          },
+          {
+            "id": "stage_1",
+            "role": "secondary"
+          },
+          {
+            "id": "stage_2",
+            "role": "secondary"
+          },
+          {
+            "id": "stage_3",
+            "role": "secondary"
+          },
+          {
+            "id": "kicker",
+            "role": "supporting"
+          },
+          {
+            "id": "folio",
+            "role": "decor"
+          }
+        ],
+        "transition": "continuity"
+      },
+      "notes": "Walk left-to-right across the three stages explaining how each removes a memory or thermal bottleneck."
+    },
+    {
+      "id": "04_roadmap",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "Q1 SDK freeze through Q3 volume edge rollout",
+      "content": {
+        "kicker": "03 / ROLLOUT SCHEDULE",
+        "headline": "Deploy 2.4x faster at 15W.",
+        "cta": "Q1 SDK freeze  ->  Q2 pilot fleet  ->  Q3 volume edge rollout"
+      },
+      "hierarchy": [
+        "headline",
+        "cta",
+        "kicker"
+      ],
+      "density": "anchor",
+      "images": [
+        {
+          "id": "light-ribbon",
+          "role": "accent-shape",
+          "kind": "cutout",
+          "aspect": "16:9",
+          "prompt": "A flowing luminous cyan light ribbon sweeping in a gentle arc, glowing particle trail, holographic energy streak",
+          "path": "images/light-ribbon.png"
+        }
+      ],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "cta",
+            "role": "secondary"
+          },
+          {
+            "id": "kicker",
+            "role": "supporting"
+          },
+          {
+            "id": "folio",
+            "role": "decor"
+          }
+        ],
+        "transition": "section"
+      },
+      "notes": "Confirm the Q1 SDK freeze milestone and invite hardware partners to Q2 pilot validation."
+    }
+  ]
+}

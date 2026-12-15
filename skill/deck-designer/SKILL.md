@@ -127,6 +127,7 @@ $PY "$SKILL_DIR/scripts/engine.py" check-env
 | ③ | 大纲 | `references/narrative-patterns.md` | `outline.md` | **⛔ G1** |
 | ④ | 风格 | `style_samples.py` | `style.json` | **⛔ G2** |
 | ⑤ | 分镜 | `archetypes.md` + `design-rules.md` | `storyboard.json`、`authoring-prompt.md` | — |
+| ⑤b | 生图（可选） | `image_pipeline.py`（`plan`/`generate`/`select`） | `images/candidates/*`、`images/<id>.png` | 2 候选择优 |
 | ⑥ | 画页 | ppt-master Quick + `engine.py` | `svg_output/*.svg`、`notes/*.md` | — |
 | ⑥b | 动效 | `motion_compile.py`、`preview_motion.py` | `animations.json`、`preview/index.html` | **⛔ G3** |
 | ⑦ | 导出 | `engine.py export` | `exports/*.pptx` | — |
@@ -324,6 +325,29 @@ $PY "$SKILL_DIR/scripts/engine.py" authoring-brief "$DECK"
 `calibrate` 根据 `style.json` 计算标题/正文/注脚字号锚点；
 `authoring-brief` 生成 `<deck>/authoring-prompt.md`——这是画页阶段**唯一权威规范**。
 
+### 阶段 ⑤b：配图生成与安全区后处理（当 `storyboard.json` 含 `images[]` 时）
+
+```bash
+$PY "$SKILL_DIR/scripts/image_pipeline.py" plan "$DECK" --json
+$PY "$SKILL_DIR/scripts/image_pipeline.py" generate "$DECK" --candidates 2 --json
+# 在浏览器打开 $DECK/images/candidates/index.html 比较 2 组候选并择优
+$PY "$SKILL_DIR/scripts/image_pipeline.py" select "$DECK" --choice <id>=<1|2> --update-storyboard --json
+```
+
+`image_pipeline.py` 默认接入 `.env` 中的本地 OpenAI 兼容网关（`http://localhost:8000/v1`，`gpt-image-2`），
+为每个槽位生成 2 张候选，并以 Pillow 按目标纵横比裁切、按 `safe_zone` 叠加背景色调柔和渐变遮罩，
+输出 `<deck>/images/<id>.png`；SVG 中须用 `<image href="../images/<id>.png" .../>` 引用且容器宽高比严格匹配。
+
+**透明底装饰素材（`kind: "cutout"`）**：在 `images[]` 条目里写 `"kind": "cutout"`（角色建议
+`decor-object` 3D 物件/玻璃/植物，或 `accent-shape` 光斑/丝带/流体形状；`aspect` 默认 `1:1`，不需要 `safe_zone`）。
+- 生成：用 `DECK_CUTOUT_MODEL`（默认 `gpt-image-2.6`，可用 `--cutout-model` 覆盖），提示词**必定**附带透明底约束段落，
+  同时请求 `background=transparent`；
+- 校验：每张候选都检查真 alpha 通道、透明占比 ≥15%、边框 ≥80% 透明、无画进像素的假棋盘格；不合格先加强提示词重试 1 次，
+  再退到纯品红底 + 本地抠色；全部失败则报错，不会把假透明图交给你；
+- `select`：清理半透明雾边、裁到主体外留 4% 边距、长边缩到 ≤768，保留 RGBA，并回报实际像素尺寸；
+- 摆放：放进 `data-pptx-role="decoration"` 组，`<image>` 宽高比与回报尺寸一致，每页 ≤2 个，压到正文上时不透明度 ≤0.35
+  （`deck_lint.py` 的 `CUTOUT_*` 规则会检查），版式手法见 `references/decoration.md` §5。
+
 ### 阶段 ⑥：画页
 
 用 **ppt-master Quick 路线**，把 `authoring-prompt.md` 作为“用户的明确要求”交给它。
@@ -341,7 +365,7 @@ $PY "$SKILL_DIR/scripts/engine.py" authoring-brief "$DECK"
   SVG 内用 `<use data-icon="phosphor-duotone/<name>" .../>` 放置，画完后跑
   `$PY "$SKILL_DIR/scripts/engine.py" finalize "$DECK" --only embed-icons align-images`
   展开嵌入；严禁手搓 2–3 条线充当图标，严禁在右半屏画无意义的空心圆/空方块（Programmer Art），必须用数据图表、产品 UI 示意图、架构对比图或真实配图；
-- 善用原生 `<linearGradient>` / `<radialGradient>` 与统一光源 `feDropShadow` 提升层次感；卡片内部不得留下大面积死白空洞；
+- 善用原生 `<linearGradient>` / `<radialGradient>` 与统一光源 `feDropShadow` 提升层次感；配图优先依靠 `image_pipeline.py` 的边缘羽化融入背景，避免生硬的实线套框（具体手法见 `references/decoration.md`）；卡片内部不得留下大面积死白空洞；
 - 每个非 decor unit：直接根 `<g id="<unit id>" data-pptx-bounds="x y w h">`；
 - 普通模块 bounds 互不重叠、不越界；
 - 颜色大写 `#RRGGBB` 或 `none`（或 `url(#id)` 渐变）；
@@ -489,7 +513,7 @@ $PY "$SKILL_DIR/scripts/snapshot.py" "$DECK" \
 | ④/⑤ | `references/design-rules.md` §1–§3 | 字号、密度、颜色 |
 | ⑤ 分镜 | `references/archetypes.md` | 20 种版式、坐标、字数、Morph |
 | ⑤ 写 JSON | `schemas/storyboard.schema.json` | 字段与枚举 |
-| ⑥ 画页 | `<deck>/authoring-prompt.md` | **唯一画页规范** |
+| ⑥ 画页 | `<deck>/authoring-prompt.md` + `references/decoration.md` | **唯一画页规范**与装饰质感配方 |
 | ⑥ 技术拦截 | `references/qa-checklist.md` §1 | verify/quality 的通过标准 |
 | ⑥b 动效 | `references/motion/README.md` | 三套语言的纪律与选择 |
 | ⑦b 自检 | `references/design-rules.md` + `references/qa-checklist.md` | 规则、看图、报告模板 |

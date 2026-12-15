@@ -318,7 +318,7 @@ uv pip install --python .venv/bin/python --only-binary=:all: -r vendor/ppt-maste
 | **M4 分镜与画页**（已完成 ✅） | archetypes.md、storyboard 生成、交给 ppt-master 按分镜画页 | 页面结构与分镜一致，分组 id 与 units 对齐 |
 | **M5 动态语言**（已完成 ✅） | 三套语言、编译器、纪律检查、G3 动画预演页 | 单元测试通过，导出的 pptx 带正确的动画和 Morph |
 | **M6 质量闭环**（已完成 ✅） | deck_lint、截图、看图自检、G4 | 能发现并修复预先埋入的典型问题 |
-| M7 生图与样例（待进入） | 接入本地生图网关、3 份端到端样例 | 3 份样例全部完成；在 PowerPoint 里人工验收通过 |
+| **M7 生图与样例**（实现完成 ✅，待真机播放验收） | 接入本地 `gpt-image-2` 网关（`image_pipeline.py`）、3 份端到端样例（`product-launch` / `web-article` / `pdf-report`） | 3 份样例全链路集成测试通过；导出 `.pptx` 供 PowerPoint 365 播放验收 |
 
 ---
 

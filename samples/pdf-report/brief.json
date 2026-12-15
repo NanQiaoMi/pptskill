@@ -1,0 +1,27 @@
+{
+  "purpose": "technical-architecture",
+  "audience": "AI infrastructure & edge hardware engineering leads",
+  "duration_min": 12,
+  "slide_count": {
+    "min": 4,
+    "max": 6
+  },
+  "tone": "precise, quantitative, engineering-first",
+  "must_keep": [
+    "18 ms p99 latency",
+    "2.4x throughput gain",
+    "15W thermal envelope"
+  ],
+  "brand": {
+    "colors": [
+      "#38BDF8"
+    ],
+    "fonts": [],
+    "logo": null
+  },
+  "delivery": {
+    "mode": "presenter",
+    "software": "PowerPoint 365"
+  },
+  "language": "en-US"
+}

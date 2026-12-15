@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="Georgia, SimSun">
+  <defs>
+    <radialGradient id="shiftGlow" cx="0.18" cy="0.22" r="0.52">
+      <stop offset="0%" stop-color="#B84A27" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#F6F1EA" stop-opacity="0" />
+    </radialGradient>
+    <filter id="cardSoft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E1B18" flood-opacity="0.07" />
+    </filter>
+  </defs>
+
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F6F1EA" />
+
+  <g id="folio" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">
+    <rect x="0" y="0" width="1280" height="720" fill="url(#shiftGlow)" />
+    <text x="1040" y="250" font-size="140" font-weight="700" fill="#B84A27" fill-opacity="0.07">02</text>
+    <rect x="380" y="198" width="520" height="44" rx="22" fill="#FFFDF9" stroke="#DFD7CC" stroke-width="1" />
+    <text x="412" y="225" font-size="14" font-weight="700" fill="#B84A27">12 MIN 静默阅读</text>
+    <line x1="566" y1="220" x2="680" y2="220" stroke="#DFD7CC" stroke-width="1.5" />
+    <circle cx="566" cy="220" r="3" fill="#B84A27" />
+    <circle cx="680" cy="220" r="3" fill="#635B54" />
+    <text x="698" y="225" font-size="14" fill="#635B54">替代 30 MIN 同步打断</text>
+    <line x1="84" y1="636" x2="1196" y2="636" stroke="#DFD7CC" stroke-width="1" />
+    <text x="84" y="664" font-size="14" fill="#635B54">为什么好文档胜过十场同步会议</text>
+    <text x="1196" y="664" font-size="14" text-anchor="end" fill="#635B54">03 / 04</text>
+  </g>
+
+  <g id="kicker" data-pptx-bounds="84 82 420 38">
+    <rect x="84" y="96" width="24" height="3" fill="#B84A27" />
+    <text x="120" y="105" font-size="20" font-weight="700" letter-spacing="1.6" fill="#635B54">02 / 写作即思考</text>
+  </g>
+
+  <g id="focus-stat" data-pptx-bounds="84 166 280 140">
+    <text x="84" y="264" font-size="96" font-weight="700" fill="#B84A27">68%</text>
+  </g>
+
+  <g id="support" data-pptx-bounds="84 316 1112 284">
+    <text x="84" y="356" font-size="28" font-weight="700" fill="#1E1B18">12 分钟静默阅读，胜过 30 分钟打断。</text>
+
+    <rect x="84" y="396" width="532" height="190" rx="4" fill="#FFFDF9" stroke="#DFD7CC" stroke-width="1" filter="url(#cardSoft)" />
+    <rect x="84" y="396" width="532" height="4" fill="#B84A27" />
+    <rect x="114" y="424" width="40" height="40" rx="8" fill="#F7EAE3" />
+    <g transform="translate(123 433) scale(0.0859375)" fill="#B84A27">
+      <path d="M221.66,90.34,192,120,136,64l29.66-29.66a8,8,0,0,1,11.31,0L221.66,79A8,8,0,0,1,221.66,90.34Z" opacity="0.2" />
+      <path d="M227.32,73.37,182.63,28.69a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H216a8,8,0,0,0,0-16H115.32l112-112A16,16,0,0,0,227.32,73.37ZM79.32,188,164,103.31,180.69,120,96,204.69ZM68,176.69,51.31,160,136,75.31,152.69,92Zm-20,2.62L76.69,208H48Zm144-70.62L147.32,64l24-24L216,84.69Z" />
+    </g>
+    <text x="170" y="452" font-size="20" font-weight="700" fill="#1E1B18">先写下来，逻辑自证</text>
+    <text x="114" y="502" font-size="20" fill="#635B54">1 页带取舍表的备忘录，<tspan x="114" dy="36">在会前先补全逻辑漏洞。</tspan></text>
+
+    <rect x="664" y="396" width="532" height="190" rx="4" fill="#FFFDF9" stroke="#DFD7CC" stroke-width="1" filter="url(#cardSoft)" />
+    <rect x="664" y="396" width="532" height="4" fill="#1E1B18" />
+    <rect x="694" y="424" width="40" height="40" rx="8" fill="#EFECE6" />
+    <g transform="translate(703 433) scale(0.0859375)" fill="#1E1B18">
+      <path d="M232,56V200H160a32,32,0,0,0-32,32V88a32,32,0,0,1,32-32Z" opacity="0.2" />
+      <path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64ZM160,88h40a8,8,0,0,1,0,16H160a8,8,0,0,1,0-16Zm48,40a8,8,0,0,1-8,8H160a8,8,0,0,1,0-16h40A8,8,0,0,1,208,128Zm0,32a8,8,0,0,1-8,8H160a8,8,0,0,1,0-16h40A8,8,0,0,1,208,160Z" />
+    </g>
+    <text x="750" y="452" font-size="20" font-weight="700" fill="#1E1B18">先读再议，共享语境</text>
+    <text x="694" y="502" font-size="20" fill="#635B54">跨时区同步完整上下文，<tspan x="694" dy="36">口头只讨论真正分歧点。</tspan></text>
+  </g>
+</svg>

@@ -180,7 +180,35 @@ def _run_g2_and_storyboard_stages(deck: Path, presets: str) -> dict[str, Any]:
     return style_result
 
 
+def _cutout_ids(storyboard_path: Path) -> list[str]:
+    board = _read_json(storyboard_path)
+    return [
+        str(image["id"])
+        for slide in board["slides"]
+        for image in slide.get("images") or []
+        if image.get("kind") == "cutout"
+    ]
+
+
+def _assert_cutouts_transparent_in_pptx(package: zipfile.ZipFile, expected: int) -> None:
+    """M8: decorative cutouts must survive export as PNGs with real transparent pixels."""
+    import io
+
+    transparent_media = 0
+    for name in package.namelist():
+        if not name.startswith("ppt/media/") or not name.lower().endswith(".png"):
+            continue
+        with Image.open(io.BytesIO(package.read(name))) as media:
+            if "A" not in media.getbands():
+                continue
+            low, _high = media.getchannel("A").getextrema()
+            if low == 0:
+                transparent_media += 1
+    assert transparent_media >= expected, (transparent_media, expected)
+
+
 def _copy_canonical_svgs(deck: Path) -> None:
+    shutil.copytree(SAMPLE_DIR / "images", deck / "images", dirs_exist_ok=True)
     for slide_id in SLIDE_IDS:
         shutil.copy2(
             SAMPLE_DIR / "svg_output" / f"{slide_id}.svg",
@@ -408,6 +436,7 @@ def test_full_m0_to_m6_pipeline_end_to_end(tmp_path: Path) -> None:
     assert len(presentation.slides) == 6
 
     with zipfile.ZipFile(exported) as package:
+        _assert_cutouts_transparent_in_pptx(package, len(_cutout_ids(deck / "storyboard.json")))
         slide_xml = {
             slide_id: _pptx_slide_xml(package, number)
             for number, slide_id in enumerate(SLIDE_IDS, start=1)
@@ -608,6 +637,148 @@ def test_recompiling_motion_languages_and_software_downgrade_without_editing_svg
 
     # The architectural promise: motion and delivery changes never touch SVG.
     assert _svg_hashes(deck) == svg_hashes_before
+
+
+def _run_image_sample_pipeline(
+    tmp_path: Path,
+    *,
+    sample_name: str,
+    input_filename: str,
+    ingest_args: tuple[str, ...],
+    expected_motion: str,
+    expected_slide_ids: tuple[str, ...],
+    morph_key: str,
+    pic_slide_number: int,
+    expected_source_token: str,
+) -> None:
+    sample_dir = REPO_ROOT / "samples" / sample_name
+    deck = tmp_path / "work" / sample_name
+    _run_script(ENGINE, "init", deck, "--format", "ppt169")
+
+    ingest = _run_json(
+        ENGINE,
+        "ingest",
+        deck,
+        sample_dir / input_filename,
+        *ingest_args,
+        "--json",
+    )
+    assert ingest["ok"] is True
+    assert ingest["markdown"]
+    source_text = Path(ingest["markdown"][0]).read_text(encoding="utf-8")
+    assert expected_source_token in source_text
+
+    for name in ("brief.json", "outline.md", "style.json", "storyboard.json"):
+        shutil.copy2(sample_dir / name, deck / name)
+    _validate("brief", deck / "brief.json")
+    _validate("style", deck / "style.json")
+    _validate("storyboard", deck / "storyboard.json")
+
+    shutil.copytree(sample_dir / "images", deck / "images", dirs_exist_ok=True)
+    for slide_id in expected_slide_ids:
+        shutil.copy2(
+            sample_dir / "svg_output" / f"{slide_id}.svg",
+            deck / "svg_output" / f"{slide_id}.svg",
+        )
+
+    alignment = _run_json(ENGINE, "verify-alignment", deck, "--json")
+    assert alignment["ok"] is True, alignment
+    quality = _run_json(ENGINE, "quality-check", deck, "--stage", "final", "--json")
+    assert quality["ok"] is True, quality
+    report = _read_json(deck / "validation" / "svg_quality_report.json")
+    assert report["summary"]["errors"] == 0
+    assert report["summary"]["warnings"] == 0
+
+    _run_script(ENGINE, "sync-notes", deck)
+    compiled = _run_json(
+        MOTION_COMPILE,
+        deck,
+        "--brief",
+        deck / "brief.json",
+        "--style",
+        deck / "style.json",
+        "--json",
+    )
+    assert compiled["ok"] is True, compiled
+    assert compiled["motion"] == expected_motion
+    assert compiled["warnings"] == []
+    _run_script(ENGINE, "validate-animations", deck)
+
+    _run_script(PREVIEW_MOTION, deck)
+    assert (deck / "preview" / "index.html").is_file()
+
+    lint = _run_json(
+        DECK_LINT,
+        deck,
+        "--json",
+        "-o",
+        deck / "validation" / "deck_lint.json",
+        "--md",
+        deck / "qa-report.md",
+    )
+    assert lint["ok"] is True, lint
+    assert lint["summary"]["errors"] == 0
+    assert lint["summary"]["warnings"] == 0
+
+    snap = _run_json(SNAPSHOT, deck, "--contact-sheet", "--json")
+    assert snap["ok"] is True, snap
+    assert len(snap["images"]) == len(expected_slide_ids)
+    for image_path in snap["images"]:
+        with Image.open(image_path) as image:
+            assert image.size == (1280, 720)
+    assert Path(snap["contact_sheet"]).is_file()
+
+    pptx_out = deck / "exports" / f"{sample_name}.pptx"
+    _run_script(ENGINE, "export", deck, "--with-notes", "-o", pptx_out)
+    assert pptx_out.is_file()
+    presentation = Presentation(str(pptx_out))
+    assert len(presentation.slides) == len(expected_slide_ids)
+    for slide in presentation.slides:
+        assert slide.has_notes_slide
+        assert slide.notes_slide.notes_text_frame.text.strip()
+
+    with zipfile.ZipFile(pptx_out) as package:
+        media_files = [
+            name for name in package.namelist() if name.startswith("ppt/media/")
+        ]
+        assert media_files
+        assert "<p:pic" in _pptx_slide_xml(package, pic_slide_number)
+        cutouts = _cutout_ids(deck / "storyboard.json")
+        assert len(cutouts) >= 2
+        _assert_cutouts_transparent_in_pptx(package, len(cutouts))
+        for slide_no in range(1, len(expected_slide_ids) + 1):
+            assert "<p:timing" in _pptx_slide_xml(package, slide_no)
+        slide_3 = _pptx_slide_xml(package, 3)
+        assert f'name="!!{morph_key}"' in slide_3
+        assert "<p159:morph" in slide_3
+
+
+def test_web_article_sample_with_images_and_claude_motion(tmp_path: Path) -> None:
+    _run_image_sample_pipeline(
+        tmp_path,
+        sample_name="web-article",
+        input_filename="input-article.html",
+        ingest_args=(),
+        expected_motion="claude",
+        expected_slide_ids=("01_cover", "02_thesis", "03_shift", "04_closing"),
+        morph_key="focus-stat",
+        pic_slide_number=2,
+        expected_source_token="68%",
+    )
+
+
+def test_pdf_report_sample_with_images_and_material_motion(tmp_path: Path) -> None:
+    _run_image_sample_pipeline(
+        tmp_path,
+        sample_name="pdf-report",
+        input_filename="input-report.pdf",
+        ingest_args=("--no-images",),
+        expected_motion="material",
+        expected_slide_ids=("01_cover", "02_benchmark", "03_architecture", "04_roadmap"),
+        morph_key="latency-metric",
+        pic_slide_number=1,
+        expected_source_token="18 ms",
+    )
 
 
 def test_vendor_integrity_unchanged_after_full_suite() -> None:

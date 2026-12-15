@@ -40,6 +40,10 @@ DENSITY_BUDGETS = {
     "dense": 180.0,
 }
 DENSITY_ERROR_RATIO = 1.25
+CUTOUT_PER_SLIDE_LIMIT = 2
+CUTOUT_OVER_TEXT_MAX_OPACITY = 0.35
+CUTOUT_ASPECT_TOLERANCE = 0.03
+_XLINK_HREF = "{http://www.w3.org/1999/xlink}href"
 HEADLINE_WARNING_UNITS = 32.0
 HEADLINE_ERROR_UNITS = 45.0
 
@@ -573,6 +577,153 @@ def _append_unique(findings: list[LintFinding], finding: LintFinding) -> None:
     key = _finding_key(finding)
     if all(_finding_key(existing) != key for existing in findings):
         findings.append(finding)
+
+
+def _effective_opacity(box: _TextBox) -> float:
+    opacity = 1.0
+    for element in (*box.ancestors, box.element):
+        value = _number(_attribute(element, "opacity"))
+        if value is not None:
+            opacity *= max(0.0, min(1.0, value))
+    return opacity
+
+
+def _png_info(path: Path) -> tuple[tuple[int, int], bool] | None:
+    try:
+        from PIL import Image  # local import keeps the linter stdlib-only otherwise
+    except ImportError:  # pragma: no cover - Pillow is a declared dependency
+        return None
+    try:
+        with Image.open(path) as image:
+            has_alpha = "A" in image.getbands() or (
+                image.mode == "P" and "transparency" in image.info
+            )
+            return image.size, has_alpha
+    except OSError:
+        return None
+
+
+def _check_cutouts(
+    deck: Path,
+    root: ET.Element,
+    slide: dict[str, Any],
+    findings: list[LintFinding],
+) -> None:
+    """M8 rules for transparent decorative cutouts (storyboard images[].kind == "cutout")."""
+
+    slide_id = str(slide.get("id"))
+    cutouts = [
+        image
+        for image in slide.get("images") or []
+        if isinstance(image, dict) and image.get("kind") == "cutout"
+    ]
+    if not cutouts:
+        return
+    if len(cutouts) > CUTOUT_PER_SLIDE_LIMIT:
+        findings.append(
+            LintFinding(
+                code="CUTOUT_BUDGET",
+                severity="warning",
+                owning_layer="storyboard",
+                slide_id=slide_id,
+                message=(
+                    f"{len(cutouts)} decorative cutouts on one slide (limit "
+                    f"{CUTOUT_PER_SLIDE_LIMIT}); keep the strongest and drop the rest."
+                ),
+            )
+        )
+
+    by_name = {
+        Path(str(image.get("path") or f"images/{image.get('id')}.png")).name: image
+        for image in cutouts
+    }
+    text_points = [_text_anchor(box) for box in _visible_text_boxes(root)]
+    for box in _walk(root):
+        element = box.element
+        if _local_name(element.tag) != "image" or box.hidden:
+            continue
+        href = element.get("href") or element.get(_XLINK_HREF) or ""
+        image = by_name.get(Path(href).name) if href else None
+        if image is None:
+            continue
+        image_id = str(image.get("id"))
+        if not box.chrome:
+            findings.append(
+                LintFinding(
+                    code="CUTOUT_NOT_DECORATION",
+                    severity="error",
+                    owning_layer="svg",
+                    slide_id=slide_id,
+                    message=(
+                        f"cutout `{image_id}` must sit inside a "
+                        "`data-pptx-role=\"decoration\"` group so it never counts as content "
+                        "or receives a content animation."
+                    ),
+                )
+            )
+
+        x = _number(element.get("x"), 0.0) or 0.0
+        y = _number(element.get("y"), 0.0) or 0.0
+        width = _number(element.get("width"), 0.0) or 0.0
+        height = _number(element.get("height"), 0.0) or 0.0
+        png_path = (deck / "svg_output" / href).resolve()
+        info = _png_info(png_path) if png_path.is_file() else None
+        if info is not None:
+            (png_w, png_h), has_alpha = info
+            if not has_alpha:
+                findings.append(
+                    LintFinding(
+                        code="CUTOUT_NOT_TRANSPARENT",
+                        severity="error",
+                        owning_layer="storyboard",
+                        slide_id=slide_id,
+                        message=(
+                            f"cutout `{image_id}` ({png_path.name}) has no alpha channel; "
+                            "regenerate it with `image_pipeline.py generate` and select again."
+                        ),
+                    )
+                )
+            if width > 0 and height > 0 and png_w > 0 and png_h > 0:
+                drift = abs((width / height) / (png_w / png_h) - 1.0)
+                if drift > CUTOUT_ASPECT_TOLERANCE:
+                    findings.append(
+                        LintFinding(
+                            code="CUTOUT_ASPECT_MISMATCH",
+                            severity="error",
+                            owning_layer="svg",
+                            slide_id=slide_id,
+                            message=(
+                                f"cutout `{image_id}` is placed at {width:g}x{height:g} but the "
+                                f"trimmed PNG is {png_w}x{png_h}; match the PNG ratio."
+                            ),
+                            details={"svg_ratio": round(width / height, 4), "png_ratio": round(png_w / png_h, 4)},
+                        )
+                    )
+
+        opacity = _effective_opacity(box)
+        if opacity <= CUTOUT_OVER_TEXT_MAX_OPACITY or width <= 0 or height <= 0:
+            continue
+        left = box.tx + box.sx * x
+        top = box.ty + box.sy * y
+        right = left + box.sx * width
+        bottom = top + box.sy * height
+        covered = sum(
+            1 for px, py in text_points if left <= px <= right and top <= py <= bottom
+        )
+        if covered:
+            findings.append(
+                LintFinding(
+                    code="CUTOUT_OVER_TEXT",
+                    severity="warning",
+                    owning_layer="svg",
+                    slide_id=slide_id,
+                    message=(
+                        f"cutout `{image_id}` covers {covered} text anchor(s) at opacity "
+                        f"{opacity:.2f}; move it off the text block or drop it to "
+                        f"<= {CUTOUT_OVER_TEXT_MAX_OPACITY} opacity."
+                    ),
+                )
+            )
 
 
 def _check_consecutive_archetypes(
@@ -1310,6 +1461,7 @@ def lint_deck(deck_dir: Path | str) -> LintReport:
         _check_density(storyboard, root, slide, findings)
         _check_font_hierarchy(root, slide, findings)
         _check_svg_contrast(root, slide_id, fallback_background, findings)
+        _check_cutouts(deck, root, slide, findings)
 
     if slides:
         _check_motion_discipline(storyboard, animations, style, findings)

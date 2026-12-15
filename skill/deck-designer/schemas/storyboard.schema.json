@@ -185,6 +185,12 @@
           "type": "string",
           "minLength": 1
         },
+        "kind": {
+          "type": "string",
+          "enum": ["photo", "cutout"],
+          "default": "photo",
+          "description": "photo = opaque art-directed image with safe-zone scrim and edge feather; cutout = transparent-background decorative asset (real alpha channel)."
+        },
         "prompt": {
           "type": "string"
         },

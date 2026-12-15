@@ -1,0 +1,29 @@
+{
+  "name": "深色科技 (Material 3 动效)",
+  "description": "深海军蓝黑面板、冷青强调色与空间连续动效，适合技术基准报告与架构演进。",
+  "preset": "dark-tech",
+  "engine": {
+    "visual_style": "dark-tech",
+    "mode": "showcase"
+  },
+  "palette": {
+    "bg": "#0B0F17",
+    "text": "#F1F5F9",
+    "muted": "#94A3B8",
+    "accent": "#38BDF8",
+    "surface": "#151C2C",
+    "border": "#263248"
+  },
+  "type": {
+    "latin": "Segoe UI",
+    "cjk": "Microsoft YaHei",
+    "mono": "Consolas",
+    "title_weight": "bold",
+    "scale": 1.4,
+    "body_px": 24
+  },
+  "shape_language": "深色面板、窄强调条、硬朗数据卡片与细边框；圆角克制，信息密度中等",
+  "image_direction": "Deep obsidian dark-tech 3D silicon processor and cyan photonic circuit traces on dark navy background, subtle studio rim light",
+  "motion_language": "material",
+  "reference_images": []
+}

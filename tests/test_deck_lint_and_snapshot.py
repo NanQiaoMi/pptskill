@@ -779,3 +779,74 @@ def test_snapshot_cli_json(tmp_path: Path):
     assert payload["ok"] is True
     assert payload["backend"] == "chrome"
     assert payload["contact_sheet"]
+
+
+# ---------------------------------------------------------------------------
+# M8: transparent cutout placement rules
+# ---------------------------------------------------------------------------
+
+
+def _cutout_deck(tmp_path: Path, svg_02: str, *, cutouts: int = 1, rgba: bool = True) -> Path:
+    board = json.loads(json.dumps(STORYBOARD))
+    board["slides"][1]["images"] = [
+        {
+            "id": f"orb{idx}",
+            "role": "decor-object",
+            "kind": "cutout",
+            "prompt": "glass orb",
+            "path": f"images/orb{idx}.png",
+        }
+        for idx in range(1, cutouts + 1)
+    ]
+    deck = write_deck(tmp_path, storyboard=board, svgs={**SVGS, "02_problem.svg": svg_02})
+    (deck / "images").mkdir()
+    for idx in range(1, cutouts + 1):
+        if rgba:
+            Image.new("RGBA", (400, 300), (0, 0, 0, 0)).save(deck / "images" / f"orb{idx}.png")
+        else:
+            Image.new("RGB", (400, 300), (255, 255, 255)).save(deck / "images" / f"orb{idx}.png")
+    return deck
+
+
+def _svg_02_with(decor: str) -> str:
+    return SVG_02.replace("</svg>", decor + "\n</svg>")
+
+
+def _codes(report: deck_lint.LintReport) -> set[str]:
+    return {finding.code for finding in report.findings}
+
+
+def test_well_placed_cutout_passes_lint(tmp_path: Path):
+    svg = _svg_02_with(
+        '<g id="decor-orb" data-pptx-role="decoration" data-pptx-bounds="960 420 240 180">'
+        '<image href="../images/orb1.png" x="960" y="420" width="240" height="180" '
+        'preserveAspectRatio="xMidYMid meet"/></g>'
+    )
+    report = deck_lint.lint_deck(_cutout_deck(tmp_path, svg))
+    assert not any(code.startswith("CUTOUT_") for code in _codes(report)), [
+        f.to_dict() for f in report.findings
+    ]
+
+
+def test_faint_cutout_behind_text_is_allowed(tmp_path: Path):
+    svg = _svg_02_with(
+        '<g id="decor-glow" data-pptx-role="decoration">'
+        '<image href="../images/orb1.png" x="40" y="100" width="640" height="480" opacity="0.3"/></g>'
+    )
+    report = deck_lint.lint_deck(_cutout_deck(tmp_path, svg))
+    assert "CUTOUT_OVER_TEXT" not in _codes(report)
+
+
+def test_cutout_rule_violations_are_attributed(tmp_path: Path):
+    svg = _svg_02_with(
+        '<g id="orb-loose">'
+        '<image href="../images/orb1.png" x="40" y="100" width="400" height="400"/></g>'
+    )
+    report = deck_lint.lint_deck(_cutout_deck(tmp_path, svg, cutouts=3, rgba=False))
+    keys = finding_keys(report)
+    assert ("CUTOUT_NOT_DECORATION", "error", "svg") in keys
+    assert ("CUTOUT_NOT_TRANSPARENT", "error", "storyboard") in keys
+    assert ("CUTOUT_ASPECT_MISMATCH", "error", "svg") in keys
+    assert ("CUTOUT_OVER_TEXT", "warning", "svg") in keys
+    assert ("CUTOUT_BUDGET", "warning", "storyboard") in keys
+    assert not report.ok

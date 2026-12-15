@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content" font-family="Segoe UI, Microsoft YaHei">
+  <defs>
+    <radialGradient id="archGlow" cx="0.50" cy="0.24" r="0.60">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#0B0F17" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="darkCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#192235" />
+      <stop offset="100%" stop-color="#121826" />
+    </linearGradient>
+    <filter id="cardSoft" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0B0F17" />
+
+  <g id="folio" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">
+    <rect x="0" y="0" width="1280" height="720" fill="url(#archGlow)" />
+    <text x="1060" y="236" font-size="140" font-weight="700" fill="#38BDF8" fill-opacity="0.06">02</text>
+    <line x1="432" y1="430" x2="464" y2="430" stroke="#38BDF8" stroke-width="2" />
+    <polygon points="458,425 466,430 458,435" fill="#38BDF8" />
+    <line x1="816" y1="430" x2="848" y2="430" stroke="#38BDF8" stroke-width="2" />
+    <polygon points="842,425 850,430 842,435" fill="#38BDF8" />
+    <line x1="80" y1="636" x2="1200" y2="636" stroke="#263248" stroke-width="1" />
+    <text x="80" y="664" font-size="14" fill="#94A3B8">2027 EDGE AI INFERENCE BENCHMARK</text>
+    <text x="1200" y="664" font-size="14" text-anchor="end" fill="#94A3B8">03 / 04</text>
+  </g>
+
+  <g id="kicker" data-pptx-bounds="80 84 440 36">
+    <rect x="80" y="96" width="22" height="4" rx="2" fill="#38BDF8" />
+    <text x="114" y="104" font-size="18" font-weight="700" letter-spacing="1.8" fill="#94A3B8">02 / FUSED NPU PIPELINE</text>
+  </g>
+
+  <g id="latency-metric" data-pptx-bounds="80 148 1120 90" font-weight="700">
+    <text x="80" y="216" font-size="56" fill="#38BDF8">18 ms</text>
+    <text x="280" y="212" font-size="24" fill="#F1F5F9">locked by three hardware-compiler stages</text>
+  </g>
+
+  <g id="stage_1" data-pptx-bounds="80 286 352 290">
+    <rect x="80" y="286" width="352" height="290" rx="12" fill="url(#darkCard)" stroke="#263248" stroke-width="1" filter="url(#cardSoft)" />
+    <rect x="80" y="286" width="352" height="4" rx="2" fill="#38BDF8" />
+    <rect x="108" y="314" width="42" height="42" rx="10" fill="#122840" />
+    <g transform="translate(118 324) scale(0.0859375)" fill="#38BDF8">
+      <path d="M200,48H56a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H200a8,8,0,0,0,8-8V56A8,8,0,0,0,200,48ZM152,152H104V104h48Z" opacity="0.2" />
+      <path d="M152,96H104a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V104A8,8,0,0,0,152,96Zm-8,48H112V112h32Zm88,0H216V112h16a8,8,0,0,0,0-16H216V56a16,16,0,0,0-16-16H160V24a8,8,0,0,0-16,0V40H112V24a8,8,0,0,0-16,0V40H56A16,16,0,0,0,40,56V96H24a8,8,0,0,0,0,16H40v32H24a8,8,0,0,0,0,16H40v40a16,16,0,0,0,16,16H96v16a8,8,0,0,0,16,0V216h32v16a8,8,0,0,0,16,0V216h40a16,16,0,0,0,16-16V160h16a8,8,0,0,0,0-16Zm-32,56H56V56H200v95.87s0,.09,0,.13,0,.09,0,.13V200Z" />
+    </g>
+    <text x="164" y="341" font-size="18" font-weight="700" fill="#38BDF8">STAGE A</text>
+    <text x="108" y="396" font-size="24" font-weight="700" fill="#F1F5F9">INT4 Dequantization</text>
+    <text x="108" y="444" font-size="18" fill="#94A3B8">Weights stream directly<tspan x="108" dy="30">into MAC lanes without</tspan><tspan x="108" dy="30">DRAM round-trips (-62%).</tspan></text>
+  </g>
+
+  <g id="stage_2" data-pptx-bounds="464 286 352 290">
+    <rect x="464" y="286" width="352" height="290" rx="12" fill="url(#darkCard)" stroke="#263248" stroke-width="1" filter="url(#cardSoft)" />
+    <rect x="464" y="286" width="352" height="4" rx="2" fill="#38BDF8" />
+    <rect x="492" y="314" width="42" height="42" rx="10" fill="#122840" />
+    <g transform="translate(502 324) scale(0.0859375)" fill="#38BDF8">
+      <path d="M224,80l-96,56L32,80l96-56Z" opacity="0.2" />
+      <path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z" />
+    </g>
+    <text x="548" y="341" font-size="18" font-weight="700" fill="#38BDF8">STAGE B</text>
+    <text x="492" y="396" font-size="24" font-weight="700" fill="#F1F5F9">32 MB Unified SRAM</text>
+    <text x="492" y="444" font-size="18" fill="#94A3B8">Hot KV blocks stay on-die<tspan x="492" dy="30">to hold deterministic 18 ms</tspan><tspan x="492" dy="30">under concurrent streams.</tspan></text>
+  </g>
+
+  <g id="stage_3" data-pptx-bounds="848 286 352 290">
+    <rect x="848" y="286" width="352" height="290" rx="12" fill="url(#darkCard)" stroke="#263248" stroke-width="1" filter="url(#cardSoft)" />
+    <rect x="848" y="286" width="352" height="4" rx="2" fill="#38BDF8" />
+    <rect x="876" y="314" width="42" height="42" rx="10" fill="#122840" />
+    <g transform="translate(886 324) scale(0.0859375)" fill="#38BDF8">
+      <path d="M160,138V48a32,32,0,0,0-64,0v90a56,56,0,1,0,64,0Zm-32,70a24,24,0,1,1,24-24A24,24,0,0,1,128,208Z" opacity="0.2" />
+      <path d="M136,153V88a8,8,0,0,0-16,0v65a32,32,0,1,0,16,0Zm-8,47a16,16,0,1,1,16-16A16,16,0,0,1,128,200Zm40-66V48a40,40,0,0,0-80,0v86a64,64,0,1,0,80,0Zm-40,98a48,48,0,0,1-27.42-87.4A8,8,0,0,0,104,138V48a24,24,0,0,1,48,0v90a8,8,0,0,0,3.42,6.56A48,48,0,0,1,128,232Z" />
+    </g>
+    <text x="932" y="341" font-size="18" font-weight="700" fill="#38BDF8">STAGE C</text>
+    <text x="876" y="396" font-size="24" font-weight="700" fill="#F1F5F9">Thermal DVFS</text>
+    <text x="876" y="444" font-size="18" fill="#94A3B8">Pins sustained board draw<tspan x="876" dy="30">at 14.6W across 60-minute</tspan><tspan x="876" dy="30">continuous edge operation.</tspan></text>
+  </g>
+</svg>

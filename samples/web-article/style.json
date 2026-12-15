@@ -1,0 +1,29 @@
+{
+  "name": "暖色编辑",
+  "description": "纸张底色、衬线标题与报刊式分栏，适合有观点、有叙事的长内容。",
+  "preset": "warm-editorial",
+  "engine": {
+    "visual_style": "editorial",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#F6F1EA",
+    "text": "#1E1B18",
+    "muted": "#635B54",
+    "accent": "#B84A27",
+    "surface": "#FFFDF9",
+    "border": "#DFD7CC"
+  },
+  "type": {
+    "latin": "Georgia",
+    "cjk": "SimSun",
+    "display": "Georgia",
+    "title_weight": "normal",
+    "scale": 1.36,
+    "body_px": 26
+  },
+  "shape_language": "衬线大字、细分隔线、编辑栏式编号；无圆角、无阴影，允许不对称留白",
+  "image_direction": "暖调胶片质感静物与极简书桌微距摄影，纸张与木质色调，柔和自然窗光",
+  "motion_language": "claude",
+  "reference_images": []
+}

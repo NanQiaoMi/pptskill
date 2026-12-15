@@ -11,10 +11,10 @@
 
 - **语言与环境**：Python 3.11+（`uv` 管理 `.venv`）、`pytest`、`jsonschema`、`python-pptx`、`Pillow`、`PyMuPDF`、`lxml`、无头 Google Chrome / Chromium。
 - **目录地图**：
-  - `skill/deck-designer/`：Skill 主体（`SKILL.md`、`schemas/`、`scripts/`、`references/`）
+  - `skill/deck-designer/`：Skill 主体（`SKILL.md`、`schemas/`、`scripts/` 含 `image_pipeline.py`、`references/`）
   - `scripts/fetch_vendor.py`：固定版本拉取与完整性校验脚本
   - `vendor/ppt-master/`：只读引擎（被 `.gitignore` 忽略，不提交入 Git）
-  - `samples/product-launch/`：6 页端到端参考样例
+  - `samples/`：`product-launch/`（纯文本+apple）、`web-article/`（HTML+claude+配图）、`pdf-report/`（PDF+material+配图）
   - `tests/`：单元与全链路集成测试
   - `docs/`：`blueprint.md`、`implementation-design.md`、`m0-m6-execution-plan.md`、`DECISIONS.md`
   - `.github/workflows/ci.yml`：PR 与 `main` 分支 CI 门禁
