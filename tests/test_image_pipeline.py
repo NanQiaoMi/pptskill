@@ -23,13 +23,22 @@ SAMPLE_PDF = Path(__file__).resolve().parents[1] / "samples" / "pdf-report"
 
 
 def _make_deck(tmp_path: Path, sample_dir: Path) -> Path:
+    """Copy a sample deck keeping only its photo slots; cutout tests add their own."""
     deck = tmp_path / "deck"
     deck.mkdir(parents=True, exist_ok=True)
-    for name in ("brief.json", "style.json", "storyboard.json"):
+    for name in ("brief.json", "style.json"):
         (deck / name).write_text(
             (sample_dir / name).read_text(encoding="utf-8"),
             encoding="utf-8",
         )
+    board = json.loads((sample_dir / "storyboard.json").read_text(encoding="utf-8"))
+    for slide in board["slides"]:
+        slide["images"] = [
+            image for image in slide.get("images") or [] if image.get("kind") != "cutout"
+        ]
+    (deck / "storyboard.json").write_text(
+        json.dumps(board, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     return deck
 
 

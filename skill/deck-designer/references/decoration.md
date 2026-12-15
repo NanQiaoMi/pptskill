@@ -106,6 +106,7 @@
 ```
 
 - 抠图用 `preserveAspectRatio="xMidYMid meet"`，宽高比严格等于 `select` 回报的 PNG 尺寸（`CUTOUT_ASPECT_MISMATCH`）；
+- 降低不透明度时把 `opacity` 写在 `<image>` 上，不要写在 `<g>` 上（引擎会对组级透明度报保真度警告）；
 - 不加边框、不加 `feDropShadow`（素材自带光影，再加阴影会出现矩形阴影）；
 - 每页 ≤2 个；同一 deck 的物件材质与光源方向保持一致。
 

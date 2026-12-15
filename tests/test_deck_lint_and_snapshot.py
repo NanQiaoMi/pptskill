@@ -830,8 +830,8 @@ def test_well_placed_cutout_passes_lint(tmp_path: Path):
 
 def test_faint_cutout_behind_text_is_allowed(tmp_path: Path):
     svg = _svg_02_with(
-        '<g id="decor-glow" data-pptx-role="decoration" opacity="0.3">'
-        '<image href="../images/orb1.png" x="40" y="100" width="640" height="480"/></g>'
+        '<g id="decor-glow" data-pptx-role="decoration">'
+        '<image href="../images/orb1.png" x="40" y="100" width="640" height="480" opacity="0.3"/></g>'
     )
     report = deck_lint.lint_deck(_cutout_deck(tmp_path, svg))
     assert "CUTOUT_OVER_TEXT" not in _codes(report)
