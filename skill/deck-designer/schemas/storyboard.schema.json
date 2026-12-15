@@ -189,13 +189,31 @@
           "type": "string",
           "enum": ["photo", "cutout"],
           "default": "photo",
-          "description": "photo = opaque art-directed image with safe-zone scrim and edge feather; cutout = transparent-background decorative asset (real alpha channel)."
+          "description": "photo = opaque art-directed image (saved as JPEG with optional safe-zone scrim and configurable edge feather); cutout = transparent-background decorative PNG asset (real alpha channel)."
         },
         "prompt": {
-          "type": "string"
+          "type": "string",
+          "description": "Subject and composition prompt only; do NOT paste style.json image_direction here because image_pipeline.py injects it automatically."
         },
         "safe_zone": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "",
+            "none",
+            "left",
+            "right",
+            "top",
+            "bottom",
+            "top-left",
+            "top-right",
+            "bottom-left",
+            "bottom-right"
+          ],
+          "description": "Edge reserved for text overlay (left/right/top/bottom or corner pair). Use '' or 'none' when no text overlays the image; empty/'none' skips the negative-space prompt clause and disables edge fade by default."
+        },
+        "edge_fade": {
+          "type": "boolean",
+          "description": "Optional per-image override for perimeter edge feathering into style.palette.bg. When omitted, defaults to false for full-bleed images, empty/'none' safe_zone, or styles with image_edge_fade=false."
         },
         "aspect": {
           "type": "string"

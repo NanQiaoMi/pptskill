@@ -72,7 +72,7 @@ $PY "$SKILL_DIR/scripts/engine.py" validate-animations "$DECK"
 | 检查 | 通过条件 |
 |---|---|
 | `check-env` | Python ≥3.10、引擎 6.11.0、attribution guard 0、核心依赖齐全 |
-| `quality-check --stage final` | 退出码 0；`validation/svg_quality_report.json` 中 `errors == 0` |
+| `quality-check --stage final` | 退出码 0；`validation/svg_quality_report.json` 中 `errors == 0`（注：旗舰风格使用本地 OFL 字体如 `'Inter'` / `'Source Serif 4'` 时，每页出现非阻断 `[WARN] non-PPT-safe typeface` 为预期提示，将在 `engine.py export` 字体嵌入步骤解决） |
 | `verify-alignment` | `ok == true`；页数与 storyboard 一致；每个非 decor unit 是直接根 `<g id>` |
 | `validate-animations` | 退出码 0；`animations.json` 合法 |
 | attribution guard | 退出码 0；vendor 无改动 |
@@ -117,7 +117,9 @@ $PY "$SKILL_DIR/scripts/deck_lint.py" "$DECK" \
 - `--md` 写一份 Gate G4 Markdown 报告骨架；
 - `--no-output` 可关闭 JSON 落盘。
 
-### 2.2 五类规则
+### 2.2 规则总表
+
+#### 基础设计纪律
 
 | Code | 严重度 | `owning_layer` | 典型修复 |
 |---|---|---|---|
@@ -134,6 +136,24 @@ $PY "$SKILL_DIR/scripts/deck_lint.py" "$DECK" \
 | `CUTOUT_OVER_TEXT` | warning | `svg` | 不透明度 >0.35 的抠图压住正文锚点；移开或降到 ≤0.35 |
 | `CUTOUT_BUDGET` | warning | `storyboard` | 单页抠图 >2 个；只保留最有力的 |
 
+#### 反模板 / 审美纪律规则（Anti-Template Aesthetics）
+
+默认阈值集中在 `deck_lint.py` 的 `DEFAULT_LINT_CONFIG`，可由 `style.json` 中的 `forbidden`、`type.roles` 自动收紧，或由 `lint_overrides` 按风格 DNA 显式覆盖。
+
+| Code | 严重度 | 默认阈值 | `owning_layer` | 按风格 DNA 修复（不要藏掉规则） |
+|---|---|---|---|---|
+| `MIN_FONT_SIZE` | warning | 注释/可见字 <16px；正文段 <20px；页脚/页码 <12px（识别 `footer`/`page` 组，≥12px 豁免；计入祖先字号与 `transform scale`） | `svg` | **删字、拆页或改用更简洁版式**，把正文拉回 ≥20px、标签 ≥16px；不要用缩放组缩小字号，也不要把正文塞进 `footer` 组躲避检查 |
+| `TEXT_BLOCK_COUNT` | warning / error | 单页独立文本块 >6 warning，>9 error（按组与空间邻近聚类） | `svg` | **合并零碎信息或拆成两页**，每页只留 ≤6 个清晰阅读单元（如“标题 + 主体 + 1 条支撑”）；不要把 10 块仪表盘文字硬塞进 `decoration` 组 |
+| `CARD_COUNT` | warning | 含文字的容器矩形 >3 张/页（若 `style.forbidden` 禁用卡片则上限为 0） | `svg` | **撤掉“万事皆卡片”的盒子网格**；按所选风格 DNA 改用开放排版、细分隔线、编号分栏、左右图文分割或大数字锚点 |
+| `NESTED_CARD` | warning / error | 容器套容器（深度 ≥2 warning，正文深度 ≥3 error） | `svg` | **拍平嵌套盒子**，最多保留 1 层表面容器；用字号反差、留白和细线表达次级指标，不要“大卡片里套小卡片” |
+| `PILL_TAG_COUNT` | warning | 含文字的胶囊标签（`h ≤ 40` 且 `rx ≥ 0.4h`）>2 个/页（`style.forbidden` 禁用胶囊时上限为 0） | `svg` | **去掉多余胶囊徽章**；改成纯文本元数据、行内分隔点（`·`）或无边框序号，避免 SaaS 后台观感 |
+| `KICKER_REPETITION` | warning | 整份 deck 超过 30% 页面出现小号全大写英文眉标（deck 级检查） | `svg` | **删掉模板化的全大写英文眉标**（如每页顶部的 `THE COST OF ...`）；仅在章节转折页按需保留，其余页直接用主标题和版式节奏开场 |
+| `WHITESPACE_RATIO` | warning | 安全区内文字 + 实心形状并集覆盖率 >65%（排除全幅底色与 `<image>`） | `svg` | **主动释放 ≥35% 呼吸留白**：去掉整块实心底板、删去次要元素、扩大页边距与区块间距，让留白成为构图结构 |
+| `CONTENT_VERTICAL_BALANCE` | warning | 非 `statement` / 封面 / 章节 / 收尾页全部内容挤在安全区顶部 55% 以内且底部 ≥35% 空置 | `svg` | **消除“上重下空”**：将主体块在安全区垂直居中/下沉锚定，短正文（≤40 汉字）字号提至 `≥ 24px`，或按风格 DNA 配一张配图/大号序号平衡下半画布 |
+| `ARCHETYPE_DIVERSITY` | warning | 连续 ≥3 页 SVG 版式结构雷同；或 ≥6 页 deck 的去重 `archetype` 少于 `ceil(n/2)` | `storyboard` | 回到 `storyboard.json` 调整节奏：穿插 `statement`、大数字、图文分栏、章节留白页；不要只改 `archetype` 名字却仍画同一种三栏卡片 |
+| `FONT_ROLE_MISMATCH` | warning | 当 `style.json` 定义 `type.roles` 时，SVG 使用了未在任何角色 `family`/`fallback` 中声明的字体 | `svg` | **对齐 `style.json` 的 `type.roles`**，替换为风格指定的西文/中文/等宽字体，不要在个别页面临时换字体 |
+| `PROGRESS_BAR_DECOR` | warning | 非图表组内出现装饰性“轨道 + 填充”进度条矩形对 | `svg` | **移除纯装饰进度条**；若表达真实数据，请放入命名清晰的图表组（`id="chart"` 或 `id="...-chart"`，不要写 `data-pptx-role="chart"`）并补齐刻度/数值，否则直接用醒目数字呈现 |
+
 ### 2.3 如何处理 finding
 
 每条 finding 都必须回答三个问题：
@@ -147,9 +167,11 @@ $PY "$SKILL_DIR/scripts/deck_lint.py" "$DECK" \
 - 看到 `TEXT_DENSITY_EXCEEDED` 就把字号从 24 调到 18；
 - 看到 `LOW_CONTRAST` 就给文字加描边或阴影；
 - 看到 `BOUNDS_OVERLAP` 就给嵌套组加 bounds；
-- 看到 `GROUP_ID_MISMATCH` 就改 `animations.json` 的组名，而不是补 SVG 组。
+- 看到 `GROUP_ID_MISMATCH` 就改 `animations.json` 的组名，而不是补 SVG 组；
+- 看到 `CARD_COUNT` / `NESTED_CARD` / `PILL_TAG_COUNT` / `PROGRESS_BAR_DECOR` 就去改 `style.json` 的 `lint_overrides` 把阈值调高，或把整块 SaaS 仪表盘塞进 `data-pptx-role="decoration"` 来“消警”；
+- 看到 `ARCHETYPE_DIVERSITY` 就只改 `storyboard.json` 的 `archetype` 字段名，却不换 SVG 构图。
 
-这些都会把问题藏起来，而不是修好。
+这些都会把问题藏起来，而不是修好。**正确修法永远是按风格 DNA 改构图、减元素、提字号、留空白。**
 
 ### 2.4 warning 的处置
 
@@ -518,6 +540,9 @@ $PY "$REPO_ROOT/vendor/ppt-master/scripts/attribution_guard.py"
 | `FONT_HIERARCHY_TOO_MANY_SIZES` | 图表标签/注释也算字号 | 合并标签字号，或把图表标签设为 chrome |
 | `CONSECUTIVE_ARCHETYPE` | 连续 3 页同版式 | 换版式或插入 `statement`/`section-break` |
 | `MOTION_DISCIPLINE` 连续强转场 | Morph/push 连用 | 插入 fade 页或改成 default |
+| `CARD_COUNT` / `NESTED_CARD` / `PILL_TAG_COUNT` | 模板化 SaaS 卡片套卡片与胶囊堆砌 | 按风格 DNA 撤掉多余盒子与胶囊，改用开放排版、细线与留白 |
+| `KICKER_REPETITION` / `PROGRESS_BAR_DECOR` | 每页全大写英文眉标或装饰进度条 | 删去重复眉标与假进度条；真实数据放进 `...-chart` 图表组 |
+| `WHITESPACE_RATIO` / `TEXT_BLOCK_COUNT` | 单页铺满色块或碎文本块过多 | 删减次要块、拆页或去掉满铺底板，留出 ≥35% 留白 |
 | 导出成功但动画不对 | animations 与 SVG 组不匹配 | 先 `verify-alignment`，再 `validate-animations` |
 
 ---

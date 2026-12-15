@@ -5,6 +5,7 @@ import os
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pytest
@@ -14,10 +15,19 @@ import style_samples
 from validate import validate_file, wcag_contrast_ratio
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-PRESET_DIR = REPO_ROOT / "skill" / "deck-designer" / "references" / "style-presets"
-SAMPLES_SCRIPT = REPO_ROOT / "skill" / "deck-designer" / "scripts" / "style_samples.py"
+SKILL_DIR = REPO_ROOT / "skill" / "deck-designer"
+PRESET_DIR = SKILL_DIR / "references" / "style-presets"
+STYLES_DNA_DIR = SKILL_DIR / "references" / "styles"
+SAMPLES_SCRIPT = SKILL_DIR / "scripts" / "style_samples.py"
 
-PRESET_NAMES = (
+FLAGSHIP_NAMES = (
+    "keynote-apple",
+    "editorial-magazine",
+    "swiss-data",
+    "cn-launch-stage",
+)
+
+LEGACY_NAMES = (
     "swiss-minimal",
     "warm-editorial",
     "dark-tech",
@@ -28,7 +38,68 @@ PRESET_NAMES = (
     "warm-humanist",
 )
 
-EXPECTED = {
+ALL_PRESET_NAMES = FLAGSHIP_NAMES + LEGACY_NAMES
+
+EXPECTED_FLAGSHIP = {
+    "keynote-apple": {
+        "visual_style": "photo-editorial",
+        "mode": "showcase",
+        "bg": "#F5F5F7",
+        "text": "#1D1D1F",
+        "muted": "#5C5C61",
+        "accent": "#0066CC",
+        "surface": "#FFFFFF",
+        "border": "#D2D2D7",
+        "latin": "Inter Display",
+        "cjk": "Source Han Sans SC",
+        "motion": "apple",
+        "dna_doc": "references/styles/keynote-apple.md",
+    },
+    "editorial-magazine": {
+        "visual_style": "editorial",
+        "mode": "narrative",
+        "bg": "#F5F0E6",
+        "text": "#1B1917",
+        "muted": "#5F584F",
+        "accent": "#A63D2F",
+        "surface": "#EDE5D6",
+        "border": "#C9BFA9",
+        "latin": "Source Serif 4",
+        "cjk": "Source Han Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/editorial-magazine.md",
+    },
+    "swiss-data": {
+        "visual_style": "data-journalism",
+        "mode": "pyramid",
+        "bg": "#FFFFFF",
+        "text": "#0F0F10",
+        "muted": "#52525B",
+        "accent": "#D92B2B",
+        "surface": "#F4F4F5",
+        "border": "#D4D4D8",
+        "latin": "Inter",
+        "cjk": "Source Han Sans SC",
+        "motion": "material",
+        "dna_doc": "references/styles/swiss-data.md",
+    },
+    "cn-launch-stage": {
+        "visual_style": "dark-tech",
+        "mode": "showcase",
+        "bg": "#07090F",
+        "text": "#F8FAFC",
+        "muted": "#94A3B8",
+        "accent": "#22D3EE",
+        "surface": "#101624",
+        "border": "#1E293B",
+        "latin": "Inter Display",
+        "cjk": "Source Han Sans SC",
+        "motion": "apple",
+        "dna_doc": "references/styles/cn-launch-stage.md",
+    },
+}
+
+EXPECTED_LEGACY = {
     "swiss-minimal": {
         "visual_style": "swiss-minimal",
         "mode": "pyramid",
@@ -217,7 +288,7 @@ def write_json(path: Path, data) -> Path:
 
 def build_deck(base: Path) -> Path:
     deck = base / "sample-deck"
-    deck.mkdir()
+    deck.mkdir(parents=True, exist_ok=True)
     write_json(deck / "brief.json", BRIEF)
     (deck / "outline.md").write_text(OUTLINE, encoding="utf-8")
     return deck
@@ -237,7 +308,7 @@ def run_cli(*arguments: str) -> subprocess.CompletedProcess[str]:
     )
 
 
-@pytest.mark.parametrize("name", PRESET_NAMES)
+@pytest.mark.parametrize("name", ALL_PRESET_NAMES)
 def test_preset_files_exist_and_validate_cleanly(name: str):
     path = PRESET_DIR / f"{name}.json"
     assert path.is_file(), name
@@ -247,11 +318,62 @@ def test_preset_files_exist_and_validate_cleanly(name: str):
     assert result.warnings == []
 
 
-@pytest.mark.parametrize("name", PRESET_NAMES)
-def test_preset_matches_curated_contract(name: str):
+@pytest.mark.parametrize("name", FLAGSHIP_NAMES)
+def test_flagship_preset_contract_and_dna_fields(name: str):
     data = json.loads((PRESET_DIR / f"{name}.json").read_text(encoding="utf-8"))
-    expected = EXPECTED[name]
+    expected = EXPECTED_FLAGSHIP[name]
     assert data["preset"] == name
+    assert data["tier"] == "flagship"
+    assert data["dna_doc"] == expected["dna_doc"]
+    assert (SKILL_DIR / data["dna_doc"]).is_file()
+    assert data["engine"]["visual_style"] == expected["visual_style"]
+    assert data["engine"]["mode"] == expected["mode"]
+    for key in ("bg", "text", "muted", "accent", "surface", "border"):
+        assert data["palette"][key] == expected[key]
+    assert data["type"]["latin"] == expected["latin"]
+    assert data["type"]["cjk"] == expected["cjk"]
+    assert data["type"]["body_px"] >= 22
+    assert data["motion_language"] == expected["motion"]
+    assert data["reference_images"] == []
+
+    # Grid & role hierarchy
+    grid = data["grid"]
+    assert grid["columns"] == 12
+    assert grid["margin_x"] > 0 and grid["margin_y"] > 0 and grid["gutter"] > 0
+    roles = data["type"]["roles"]
+    assert set(roles.keys()) == {"display", "heading", "body", "numeric", "caption"}
+    assert roles["body"]["size_px"] >= 22
+    assert roles["caption"]["size_px"] >= 16
+    assert roles["display"]["size_px"] > roles["heading"]["size_px"] > roles["body"]["size_px"]
+    assert len(data["signature_moves"]) >= 5
+    assert len(data["forbidden"]) >= 4
+    assert len(data["image_direction"]) >= 120
+
+
+@pytest.mark.parametrize("name", FLAGSHIP_NAMES)
+def test_flagship_dna_docs_contain_measurable_sections(name: str):
+    doc_path = STYLES_DNA_DIR / f"{name}.md"
+    assert doc_path.is_file(), doc_path
+    text = doc_path.read_text(encoding="utf-8")
+    assert "1280" in text and "720" in text
+    for role in ("display", "heading", "body", "numeric", "caption"):
+        assert role in text
+    assert "image_pipeline.py" in text
+    assert "archetypes.md" in text
+    # At least 5 signature moves with coordinate sketches
+    moves = re.findall(r"^###\s+母题\s*[1-9]", text, flags=re.MULTILINE)
+    assert len(moves) >= 5, f"{name} has only {len(moves)} signature moves"
+    assert "禁用" in text and "Forbidden" in text
+    assert "图表" in text
+    assert "动效" in text
+
+
+@pytest.mark.parametrize("name", LEGACY_NAMES)
+def test_legacy_preset_matches_curated_contract(name: str):
+    data = json.loads((PRESET_DIR / f"{name}.json").read_text(encoding="utf-8"))
+    expected = EXPECTED_LEGACY[name]
+    assert data["preset"] == name
+    assert data["tier"] == "legacy"
     assert data["engine"]["visual_style"] == expected["visual_style"]
     assert data["engine"]["mode"] == expected["mode"]
     for key in ("bg", "text", "muted", "accent", "surface", "border"):
@@ -264,19 +386,25 @@ def test_preset_matches_curated_contract(name: str):
     assert 14 <= data["type"]["body_px"] <= 36
 
 
-def test_preset_readme_documents_extraction_rules():
+def test_preset_readme_documents_flagship_legacy_and_extraction_rules():
     readme = (PRESET_DIR / "README.md").read_text(encoding="utf-8")
     assert "参考图提取规范" in readme
     assert "text" in readme and "4.5:1" in readme
-    for name in PRESET_NAMES:
+    assert "tier: \"flagship\"" in readme
+    assert "tier: \"legacy\"" in readme
+    for name in ALL_PRESET_NAMES:
         assert f"{name}.json" in readme
 
 
 def test_list_presets_and_load_preset():
     names = style_samples.list_presets()
-    assert tuple(names) == PRESET_NAMES
-    style = style_samples.load_preset("swiss-minimal")
-    assert style["preset"] == "swiss-minimal"
+    assert tuple(names) == ALL_PRESET_NAMES
+    flagship = style_samples.load_preset("keynote-apple")
+    assert flagship["preset"] == "keynote-apple"
+    assert flagship["tier"] == "flagship"
+    legacy = style_samples.load_preset("swiss-minimal")
+    assert legacy["preset"] == "swiss-minimal"
+    assert legacy["tier"] == "legacy"
     assert style_samples.load_preset(PRESET_DIR / "dark-tech.json")["preset"] == "dark-tech"
     with pytest.raises(style_samples.StyleSampleError):
         style_samples.load_preset("does-not-exist")
@@ -285,19 +413,29 @@ def test_list_presets_and_load_preset():
 def test_list_presets_cli():
     result = run_cli("--list-presets")
     assert result.returncode == 0, result.stderr
-    for name in PRESET_NAMES:
+    for name in ALL_PRESET_NAMES:
         assert name in result.stdout
     payload = json.loads(run_cli("--list-presets", "--json").stdout)
     assert payload["ok"] is True
-    assert [item["name"] for item in payload["presets"]] == list(PRESET_NAMES)
+    assert [item["name"] for item in payload["presets"]] == list(ALL_PRESET_NAMES)
+    tiers = {item["name"]: item["tier"] for item in payload["presets"]}
+    for name in FLAGSHIP_NAMES:
+        assert tiers[name] == "flagship"
+    for name in LEGACY_NAMES:
+        assert tiers[name] == "legacy"
 
 
-def test_generate_samples_api_extracts_content_and_passes_engine(tmp_path):
+def test_generate_samples_defaults_to_flagship_triplet_and_passes_engine(tmp_path):
     deck = build_deck(tmp_path)
     result = style_samples.generate_style_samples(deck)
 
     assert result["ok"] is True
     assert len(result["candidates"]) == 3
+    assert [c["slug"] for c in result["candidates"]] == [
+        "keynote-apple",
+        "editorial-magazine",
+        "swiss-data",
+    ]
     assert result["sample"]["title"] == "让复杂的工作变简单"
     assert result["sample"]["subtitle"] == "用更少的切换，把每次会议都带回决策。"
     assert result["sample"]["kicker"] == "产品发布"
@@ -309,38 +447,141 @@ def test_generate_samples_api_extracts_content_and_passes_engine(tmp_path):
 
     index = deck / "style_samples" / "index.html"
     html = index.read_text(encoding="utf-8")
-    assert html.count("<svg") == 6
+    # 3 flagship candidates × 3 slides each = 9 embedded SVGs
+    assert html.count("<svg") == 9
     for candidate in result["candidates"]:
+        assert candidate["tier"] == "flagship"
         assert candidate["slug"] in html
         assert candidate["preset"] in html
-        cover = Path(candidate["cover"])
-        content = Path(candidate["content"])
-        assert cover.is_file() and content.is_file()
-        cover_svg = cover.read_text(encoding="utf-8")
-        content_svg = content.read_text(encoding="utf-8")
-        assert 'viewBox="0 0 1280 720"' in cover_svg
-        assert 'data-pptx-page-role="cover"' in cover_svg
-        assert 'data-pptx-page-role="content"' in content_svg
-        assert '<rect id="bg" data-pptx-role="background"' in cover_svg
-        assert 'data-pptx-bounds="' in cover_svg
-        for svg in (cover_svg, content_svg):
+        assert len(candidate["slides"]) == 3
+        assert [s["file"] for s in candidate["slides"]] == [
+            "01_cover.svg",
+            "02_data.svg",
+            "03_media.svg",
+        ]
+        for slide in candidate["slides"]:
+            svg_path = Path(slide["path"])
+            assert svg_path.is_file()
+            svg = svg_path.read_text(encoding="utf-8")
+            assert 'viewBox="0 0 1280 720"' in svg
+            assert '<rect id="bg" data-pptx-role="background"' in svg
+            assert 'data-pptx-bounds="' in svg
             for color in re.findall(r"#[0-9A-Fa-f]{6}", svg):
                 assert color == color.upper(), f"lowercase hex color: {color}"
-        candidate_dir = cover.parents[1]
+        candidate_dir = Path(candidate["cover"]).parents[1]
         quality = engine.quality_check(candidate_dir, stage="final")
         assert quality["ok"], quality["stdout"] + quality["stderr"]
 
-    swiss_ratio = wcag_contrast_ratio("#111111", "#FAFAF7")
-    assert f"{swiss_ratio:.2f}:1" in html
+    apple_ratio = wcag_contrast_ratio("#1D1D1F", "#F5F5F7")
+    assert f"{apple_ratio:.2f}:1" in html
     assert "WCAG Contrast" in html
     assert "Typography Scale" in html
     assert "visual_style" in html
     assert "motion_language" in html
+    assert "Forbidden" in html
     assert "--select" in html
 
 
-def test_cli_generates_and_selects_valid_style(tmp_path):
+def test_all_four_flagship_samples_pass_quality_and_forbidden_smoke_checks(tmp_path):
     deck = build_deck(tmp_path)
+    result = style_samples.generate_style_samples(
+        deck,
+        candidates=FLAGSHIP_NAMES,
+    )
+    assert result["ok"] is True
+    assert len(result["candidates"]) == 4
+
+    index_html = (deck / "style_samples" / "index.html").read_text(encoding="utf-8")
+    assert index_html.count("<svg") == 12
+    assert "board-four" in index_html
+
+    bg_colors: set[str] = set()
+    for candidate in result["candidates"]:
+        slug = candidate["slug"]
+        bg_colors.add(candidate["style"]["palette"]["bg"])
+        candidate_dir = Path(candidate["cover"]).parents[1]
+        quality = engine.quality_check(candidate_dir, stage="final")
+        assert quality["ok"], f"{slug} failed quality_check:\n{quality['stdout']}\n{quality['stderr']}"
+
+        for slide in candidate["slides"]:
+            svg_text = Path(slide["path"]).read_text(encoding="utf-8")
+            # No SVG blur/drop-shadow filter hacks
+            assert "<filter" not in svg_text
+            assert "feDropShadow" not in svg_text
+            assert "feGaussianBlur" not in svg_text
+
+            root = ET.fromstring(svg_text)
+            # Every text element in flagship samples must be >= 16px
+            for elem in root.iter():
+                tag = elem.tag.split("}")[-1]
+                if tag == "text":
+                    size_attr = elem.attrib.get("font-size")
+                    if size_attr is not None:
+                        assert float(size_attr) >= 16.0, (
+                            f"{slug}/{slide['file']} text below 16px: {size_attr}"
+                        )
+                    family = elem.attrib.get("font-family", "")
+                    if "Source Serif 4" in family:
+                        assert "'Source Serif 4'" in family, (
+                            "font family containing digits must be CSS-quoted"
+                        )
+
+            # Forbidden-pattern smoke checks on non-decoration content groups
+            for g in root.findall(".//{http://www.w3.org/2000/svg}g"):
+                role = g.attrib.get("data-pptx-role", "")
+                if role == "decoration":
+                    continue
+                rects = g.findall("{http://www.w3.org/2000/svg}rect")
+                for rect in rects:
+                    rx_val = float(rect.attrib.get("rx", "0") or 0)
+                    # No SaaS pill tags (rx >= 12) or rounded cards in content groups
+                    assert rx_val < 12, (
+                        f"{slug}/{slide['file']} group {g.attrib.get('id')} has pill/card rx={rx_val}"
+                    )
+                    if slug in ("swiss-data", "editorial-magazine"):
+                        assert rx_val == 0, (
+                            f"{slug}/{slide['file']} must use sharp rx=0 corners, got rx={rx_val}"
+                        )
+                # No nested card containers (two large bordered rects in one content group)
+                bordered_boxes = [
+                    r for r in rects
+                    if r.attrib.get("stroke")
+                    and float(r.attrib.get("width", "0")) >= 120
+                    and float(r.attrib.get("height", "0")) >= 80
+                ]
+                assert len(bordered_boxes) == 0, (
+                    f"{slug}/{slide['file']} group {g.attrib.get('id')} uses SaaS card box"
+                )
+
+    # All 4 flagship styles must have distinct canvas backgrounds
+    assert len(bg_colors) == 4
+
+
+def test_cli_generates_and_selects_valid_flagship_and_legacy_style(tmp_path):
+    # Flagship CLI select
+    flagship_deck = build_deck(tmp_path / "flagship")
+    flagship_deck_result = run_cli(
+        str(flagship_deck),
+        "--presets",
+        "keynote-apple,editorial-magazine,cn-launch-stage",
+        "--select",
+        "3",
+        "--json",
+    )
+    assert flagship_deck_result.returncode == 0, flagship_deck_result.stderr
+    f_payload = json.loads(flagship_deck_result.stdout)
+    assert f_payload["ok"] is True
+    assert f_payload["selection"]["slug"] == "cn-launch-stage"
+    f_style = json.loads((flagship_deck / "style.json").read_text(encoding="utf-8"))
+    assert f_style["preset"] == "cn-launch-stage"
+    assert f_style["tier"] == "flagship"
+    f_validation = validate_file(flagship_deck / "style.json", "style")
+    assert f_validation.ok is True and f_validation.warnings == []
+
+    # Legacy CLI select still works with 2 slides per candidate
+    legacy_root = tmp_path / "legacy"
+    legacy_root.mkdir()
+    deck = build_deck(legacy_root)
     result = run_cli(
         str(deck),
         "--presets",
@@ -353,6 +594,7 @@ def test_cli_generates_and_selects_valid_style(tmp_path):
     payload = json.loads(result.stdout)
     assert payload["ok"] is True
     assert len(payload["candidates"]) == 3
+    assert all(len(c["slides"]) == 2 for c in payload["candidates"])
     assert payload["selection"]["slug"] == "warm-editorial"
     style_path = deck / "style.json"
     assert style_path.is_file()
@@ -364,6 +606,7 @@ def test_cli_generates_and_selects_valid_style(tmp_path):
     assert style["preset"] == "warm-editorial"
     assert style["engine"]["visual_style"] == "editorial"
     html = (deck / "style_samples" / "index.html").read_text(encoding="utf-8")
+    assert html.count("<svg") == 6
     assert "SELECTED" in html
 
 
@@ -371,13 +614,16 @@ def test_select_after_generation_without_regenerating(tmp_path):
     deck = build_deck(tmp_path)
     first = style_samples.generate_style_samples(deck)
     assert first["ok"] is True
-    result = run_cli(str(deck), "--select", "dark-tech", "--json")
+    result = run_cli(str(deck), "--select", "swiss-data", "--json")
     assert result.returncode == 0, result.stderr
     payload = json.loads(result.stdout)
-    assert payload["selection"]["slug"] == "dark-tech"
+    assert payload["selection"]["slug"] == "swiss-data"
     style = json.loads((deck / "style.json").read_text(encoding="utf-8"))
-    assert style["preset"] == "dark-tech"
-    assert (deck / "style_samples" / "swiss-minimal" / "svg_output" / "01_cover.svg").is_file()
+    assert style["preset"] == "swiss-data"
+    assert style["tier"] == "flagship"
+    assert (deck / "style_samples" / "keynote-apple" / "svg_output" / "01_cover.svg").is_file()
+    assert (deck / "style_samples" / "keynote-apple" / "svg_output" / "02_data.svg").is_file()
+    assert (deck / "style_samples" / "keynote-apple" / "svg_output" / "03_media.svg").is_file()
 
 
 def test_custom_style_path_candidate(tmp_path):
@@ -413,7 +659,7 @@ def test_generation_accepts_english_brief_and_override_points(tmp_path):
     write_json(deck / "brief.json", brief)
     result = style_samples.generate_style_samples(
         deck,
-        candidates=("swiss-minimal",),
+        candidates=("keynote-apple", "swiss-minimal"),
         points="One clear entry point|Fewer meetings|Reusable records",
     )
     assert result["sample"]["language"] == "en-US"
@@ -423,4 +669,48 @@ def test_generation_accepts_english_brief_and_override_points(tmp_path):
         "Fewer meetings",
         "Reusable records",
     ]
-    assert result["candidates"][0]["slug"] == "swiss-minimal"
+    assert [c["slug"] for c in result["candidates"]] == ["keynote-apple", "swiss-minimal"]
+    assert len(result["candidates"][0]["slides"]) == 3
+    assert len(result["candidates"][1]["slides"]) == 2
+
+
+def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
+    cjk_first_names = ("source han", "noto sans sc", "noto serif sc", "microsoft yahei", "simsun", "pingfang")
+    expected_edge_fade = {
+        "editorial-magazine": False,
+        "swiss-data": False,
+        "keynote-apple": False,
+        "cn-launch-stage": True,
+    }
+    for name in FLAGSHIP_NAMES:
+        data = json.loads((PRESET_DIR / f"{name}.json").read_text(encoding="utf-8"))
+        assert data.get("image_edge_fade") is expected_edge_fade[name], name
+        for role_name, role_spec in data["type"]["roles"].items():
+            first_face = role_spec["family"].split(",")[0].strip().casefold()
+            assert not any(tok in first_face for tok in cjk_first_names), (
+                f"{name}.type.roles.{role_name}.family must be Latin-first, got {role_spec['family']!r}"
+            )
+
+
+def test_select_does_not_overwrite_three_style_comparison_board(tmp_path):
+    deck = build_deck(tmp_path)
+    first = style_samples.generate_style_samples(
+        deck,
+        candidates=("keynote-apple", "editorial-magazine", "swiss-data"),
+    )
+    assert first["ok"] is True
+    index_path = deck / "style_samples" / "index.html"
+    original_html = index_path.read_text(encoding="utf-8")
+    assert original_html.count("<svg") == 9
+
+    # 1. --select alone preserves the 3-style comparison board verbatim
+    r1 = run_cli(str(deck), "--select", "editorial-magazine", "--json")
+    assert r1.returncode == 0, r1.stderr
+    assert index_path.read_text(encoding="utf-8") == original_html
+    assert json.loads((deck / "style.json").read_text(encoding="utf-8"))["preset"] == "editorial-magazine"
+
+    # 2. Even passing --presets <chosen> --select <chosen> after generation preserves the 3-style board
+    r2 = run_cli(str(deck), "--presets", "swiss-data", "--select", "swiss-data", "--json")
+    assert r2.returncode == 0, r2.stderr
+    assert index_path.read_text(encoding="utf-8") == original_html
+    assert json.loads((deck / "style.json").read_text(encoding="utf-8"))["preset"] == "swiss-data"

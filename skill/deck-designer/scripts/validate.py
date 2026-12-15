@@ -64,6 +64,21 @@ MACOS_ONLY_FONTS = frozenset(
         "hiragino sans",
     }
 )
+FLAGSHIP_OFL_FONTS = frozenset(
+    {
+        "inter",
+        "inter display",
+        "source serif 4",
+        "source han sans sc",
+        "source han serif sc",
+        "noto sans sc",
+        "noto serif sc",
+    }
+)
+GENERIC_FONT_FAMILIES = frozenset({"sans-serif", "serif", "monospace"})
+TYPE_ROLE_NAMES = ("display", "heading", "body", "numeric", "caption")
+FLAGSHIP_MIN_BODY_PX = 22
+FLAGSHIP_MIN_CAPTION_PX = 16
 
 _HEX_COLOR_RE = re.compile(r"^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$")
 _SLIDE_ID_RE = re.compile(r"^([0-9]{2,3})_[a-z0-9_-]+$")
@@ -181,6 +196,11 @@ def detect_kind(data: dict[str, Any], path: Path | None = None) -> str:
 
 
 def _font_faces(value: Any) -> list[str]:
+    if isinstance(value, list):
+        faces: list[str] = []
+        for item in value:
+            faces.extend(_font_faces(item))
+        return faces
     if not isinstance(value, str):
         return []
     return [
@@ -194,9 +214,32 @@ def _check_font_portability(style: dict[str, Any], result: ValidationResult) -> 
     type_spec = style.get("type")
     if not isinstance(type_spec, dict):
         return
+    is_flagship = style.get("tier") == "flagship"
+    allowed_flagship = PPT_SAFE_FONTS | FLAGSHIP_OFL_FONTS
     for field_name in ("latin", "cjk"):
         faces = _font_faces(type_spec.get(field_name))
         if not faces:
+            continue
+        if is_flagship:
+            if all(face in allowed_flagship for face in faces):
+                continue
+            unsafe = [
+                face
+                for face in faces
+                if face in MACOS_ONLY_FONTS and face not in FLAGSHIP_OFL_FONTS
+            ]
+            if unsafe:
+                result.warnings.append(
+                    f"style.type.{field_name} uses macOS-only font alias(es) "
+                    f"{unsafe}; flagship styles should use bundled OFL fonts "
+                    "with PPT-safe fallbacks"
+                )
+            else:
+                result.warnings.append(
+                    f"style.type.{field_name} font {type_spec.get(field_name)!r} is not "
+                    "in the flagship OFL or PPT-safe font list; verify it is bundled "
+                    "or installed on the delivery machine"
+                )
             continue
         unsafe = [face for face in faces if face in MACOS_ONLY_FONTS]
         safe = [face for face in faces if face in PPT_SAFE_FONTS]
@@ -211,6 +254,96 @@ def _check_font_portability(style: dict[str, Any], result: ValidationResult) -> 
                 f"style.type.{field_name} font {type_spec.get(field_name)!r} is not "
                 "in the PPT-safe cross-platform face list; verify it is installed "
                 "on the delivery machine"
+            )
+
+
+def _check_style_dna(data: dict[str, Any], result: ValidationResult) -> None:
+    tier = data.get("tier") or "legacy"
+    is_flagship = tier == "flagship"
+    type_spec = data.get("type") if isinstance(data.get("type"), dict) else {}
+    roles = type_spec.get("roles")
+    grid = data.get("grid")
+    forbidden = data.get("forbidden")
+
+    if is_flagship:
+        if not isinstance(roles, dict):
+            result.errors.append(
+                "flagship style must define style.type.roles "
+                "(display, heading, body, numeric, caption)"
+            )
+        if not isinstance(grid, dict):
+            result.errors.append("flagship style must define style.grid")
+        if not isinstance(forbidden, list) or not forbidden:
+            result.errors.append(
+                "flagship style must define a non-empty style.forbidden list"
+            )
+        body_px = type_spec.get("body_px")
+        if isinstance(body_px, int) and body_px < FLAGSHIP_MIN_BODY_PX:
+            result.errors.append(
+                f"flagship style.type.body_px ({body_px}) must be >= "
+                f"{FLAGSHIP_MIN_BODY_PX}"
+            )
+        signature_moves = data.get("signature_moves")
+        if not isinstance(signature_moves, list) or not signature_moves:
+            result.warnings.append(
+                "flagship style should define a non-empty style.signature_moves list"
+            )
+        dna_doc = data.get("dna_doc")
+        if not isinstance(dna_doc, str) or not dna_doc.strip():
+            result.warnings.append("flagship style should specify style.dna_doc")
+
+    if isinstance(roles, dict):
+        body_role = roles.get("body")
+        if isinstance(body_role, dict):
+            body_size = body_role.get("size_px")
+            if isinstance(body_size, int) and body_size < FLAGSHIP_MIN_BODY_PX:
+                result.errors.append(
+                    f"style.type.roles.body.size_px ({body_size}) must be >= "
+                    f"{FLAGSHIP_MIN_BODY_PX}"
+                )
+        caption_role = roles.get("caption")
+        if isinstance(caption_role, dict):
+            caption_size = caption_role.get("size_px")
+            if isinstance(caption_size, int) and caption_size < FLAGSHIP_MIN_CAPTION_PX:
+                result.errors.append(
+                    f"style.type.roles.caption.size_px ({caption_size}) must be >= "
+                    f"{FLAGSHIP_MIN_CAPTION_PX}"
+                )
+        for role_name in TYPE_ROLE_NAMES:
+            role_spec = roles.get(role_name)
+            if not isinstance(role_spec, dict):
+                continue
+            fallback_faces = _font_faces(role_spec.get("fallback"))
+            has_safe_fallback = any(
+                face in PPT_SAFE_FONTS or face in GENERIC_FONT_FAMILIES
+                for face in fallback_faces
+            )
+            if not has_safe_fallback:
+                result.warnings.append(
+                    f"style.type.roles.{role_name}.fallback should include a "
+                    "cross-platform PPT-safe or generic font fallback"
+                )
+
+    if isinstance(grid, dict):
+        columns = grid.get("columns")
+        margin_x = grid.get("margin_x")
+        margin_y = grid.get("margin_y")
+        gutter = grid.get("gutter")
+        if (
+            isinstance(columns, int)
+            and isinstance(margin_x, int)
+            and isinstance(gutter, int)
+        ):
+            usable_width = 1280 - 2 * margin_x - (columns - 1) * gutter
+            if usable_width <= 0:
+                result.errors.append(
+                    "style.grid leaves no positive column width on a 1280px canvas "
+                    f"(columns={columns}, margin_x={margin_x}, gutter={gutter})"
+                )
+        if isinstance(margin_y, int) and 2 * margin_y >= 720:
+            result.errors.append(
+                f"style.grid.margin_y ({margin_y}) leaves no positive content height "
+                "on a 720px canvas"
             )
 
 
@@ -273,6 +406,7 @@ def _check_style(data: dict[str, Any], result: ValidationResult) -> None:
                     f"{surface_contrast:.2f}:1 is below the required 4.5:1"
                 )
 
+    _check_style_dna(data, result)
     _check_font_portability(data, result)
 
 

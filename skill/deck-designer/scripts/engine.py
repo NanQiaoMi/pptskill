@@ -33,6 +33,35 @@ SKILL_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = SKILL_DIR.parents[1]
 VENDORED_ENGINE = REPO_ROOT / "vendor" / "ppt-master"
 HOME_ENGINE = Path.home() / ".claude" / "skills" / "ppt-master"
+STYLES_DNA_DIR = SKILL_DIR / "references" / "styles"
+DEFAULT_EXEMPLARS_DIR = SKILL_DIR / "references" / "exemplars"
+EXEMPLAR_FULL_SVG_MAX_BYTES = 12 * 1024
+EXEMPLAR_EXCERPT_MAX_CHARS = 6000
+FLAGSHIP_PRESETS = (
+    "keynote-apple",
+    "editorial-magazine",
+    "swiss-data",
+    "cn-launch-stage",
+)
+TYPOGRAPHY_ROLE_ORDER = ("display", "heading", "body", "numeric", "caption")
+GENERIC_CSS_FONT_FAMILIES = frozenset(
+    {
+        "sans-serif",
+        "serif",
+        "monospace",
+        "cursive",
+        "fantasy",
+        "system-ui",
+        "ui-sans-serif",
+        "ui-serif",
+        "ui-monospace",
+        "-apple-system",
+        "blinkmacsystemfont",
+        "emoji",
+        "math",
+        "fangsong",
+    }
+)
 
 CANVAS_VIEWBOXES: dict[str, tuple[float, float, float, float]] = {
     "ppt169": (0.0, 0.0, 1280.0, 720.0),
@@ -344,6 +373,22 @@ def check_environment(engine_dir: Path | None = None) -> dict[str, Any]:
             "Chrome/Chromium was not found; SVG snapshot rendering will be unavailable"
         )
 
+    fonts_dir = (REPO_ROOT / ".fonts").resolve()
+    font_files = (
+        sorted(
+            path.name
+            for path in fonts_dir.iterdir()
+            if path.is_file() and path.suffix.lower() in {".ttf", ".otf"}
+        )
+        if fonts_dir.is_dir()
+        else []
+    )
+    if not font_files:
+        warnings_out.append(
+            f"Local OFL fonts directory is missing or empty ({fonts_dir}); "
+            "run scripts/fetch_fonts.sh to enable flagship font rendering and PPTX embedding"
+        )
+
     return {
         "ok": not errors,
         "python": {
@@ -354,6 +399,11 @@ def check_environment(engine_dir: Path | None = None) -> dict[str, Any]:
         "engine": engine_report,
         "imports": imports,
         "chrome": {"path": chrome, "found": chrome is not None},
+        "fonts": {
+            "dir": str(fonts_dir),
+            "available": bool(font_files),
+            "count": len(font_files),
+        },
         "errors": errors,
         "warnings": warnings_out,
     }
@@ -542,6 +592,97 @@ def _deck_language(deck: Path) -> str:
     return "zh-CN"
 
 
+def is_flagship_style(style: dict[str, Any] | None) -> bool:
+    """Return True when a style uses flagship tier or explicit type.roles."""
+
+    if not isinstance(style, dict):
+        return False
+    if str(style.get("tier") or "").casefold() == "flagship":
+        return True
+    type_spec = style.get("type")
+    if isinstance(type_spec, dict):
+        roles = type_spec.get("roles")
+        if isinstance(roles, dict) and bool(roles):
+            return True
+    return False
+
+
+def quote_font_family_name(name: str) -> str:
+    """Single-quote a concrete CSS/SVG font family name; keep generics unquoted."""
+
+    cleaned = name.strip().strip("'\"")
+    if not cleaned:
+        return ""
+    if cleaned.casefold() in GENERIC_CSS_FONT_FAMILIES:
+        return cleaned
+    escaped = cleaned.replace("\\", "\\\\").replace("'", "\\'")
+    return f"'{escaped}'"
+
+
+def format_quoted_font_stack(*parts: Any) -> str:
+    """Join font family strings/lists into a deduplicated, properly quoted CSS/SVG stack."""
+
+    faces: list[str] = []
+    seen: set[str] = set()
+    for part in parts:
+        if isinstance(part, list):
+            raw_items = [str(item) for item in part]
+        elif isinstance(part, str):
+            raw_items = part.split(",")
+        else:
+            raw_items = []
+        for raw in raw_items:
+            cleaned = raw.strip().strip("'\"")
+            if not cleaned:
+                continue
+            key = cleaned.casefold()
+            if key in seen:
+                continue
+            seen.add(key)
+            formatted = quote_font_family_name(cleaned)
+            if formatted:
+                faces.append(formatted)
+    return ", ".join(faces)
+
+
+def role_font_stacks(style: dict[str, Any]) -> dict[str, str]:
+    """Return quoted OFL + cross-platform fallback font stacks for every role in style.type.roles."""
+
+    type_spec = style.get("type")
+    if not isinstance(type_spec, dict):
+        return {}
+    roles = type_spec.get("roles")
+    if not isinstance(roles, dict) or not roles:
+        return {}
+
+    ordered_keys: list[str] = [
+        role for role in TYPOGRAPHY_ROLE_ORDER if role in roles
+    ]
+    for role in roles:
+        if role not in ordered_keys:
+            ordered_keys.append(role)
+
+    stacks: dict[str, str] = {}
+    for role in ordered_keys:
+        spec = roles.get(role)
+        if isinstance(spec, str):
+            stack = format_quoted_font_stack(spec)
+        elif isinstance(spec, dict):
+            stack = format_quoted_font_stack(
+                spec.get("family"),
+                spec.get("font_family"),
+                spec.get("latin"),
+                spec.get("cjk"),
+                spec.get("fallback"),
+                spec.get("fallbacks"),
+            )
+        else:
+            stack = ""
+        if stack:
+            stacks[role] = stack
+    return stacks
+
+
 def _calibration_sizes(style: dict[str, Any]) -> dict[str, int]:
     type_spec = style.get("type")
     if not isinstance(type_spec, dict):
@@ -552,6 +693,27 @@ def _calibration_sizes(style: dict[str, Any]) -> dict[str, int]:
         raise ValueError("style.type.body_px must be an integer")
     if not isinstance(scale, (int, float)):
         raise ValueError("style.type.scale must be a number")
+    roles = type_spec.get("roles")
+    if is_flagship_style(style) and isinstance(roles, dict) and roles:
+        def _role_px(name: str, default: int) -> int:
+            spec = roles.get(name)
+            if isinstance(spec, dict) and isinstance(spec.get("size_px"), int):
+                return int(spec["size_px"])
+            return default
+
+        body_px = max(22, _role_px("body", body))
+        title_px = _role_px("heading", round(body_px * scale**2))
+        hero_px = _role_px("display", round(body_px * scale**3))
+        caption_px = max(16, _role_px("caption", max(16, round(body_px * 0.72))))
+        subtitle_px = max(body_px + 4, round((body_px + title_px) / 2))
+        return {
+            "body": body_px,
+            "subtitle": subtitle_px,
+            "title": title_px,
+            "hero": hero_px,
+            "kicker": caption_px,
+            "caption": caption_px,
+        }
     return {
         "body": body,
         "subtitle": round(body * scale),
@@ -560,6 +722,39 @@ def _calibration_sizes(style: dict[str, Any]) -> dict[str, int]:
         "kicker": max(14, round(body / scale)),
         "caption": max(12, round(body * 0.65)),
     }
+
+
+CALIBRATION_ROLE_MAP: dict[str, str] = {
+    "body": "body",
+    "subtitle": "body",
+    "title": "heading",
+    "hero": "display",
+    "kicker": "caption",
+    "caption": "caption",
+}
+
+
+def _calibration_families(
+    style: dict[str, Any],
+    language: str,
+) -> dict[str, str]:
+    type_spec = style["type"]
+    default_family = (
+        str(type_spec["latin"])
+        if language.casefold().startswith("en")
+        else str(type_spec["cjk"])
+    )
+    roles_spec = type_spec.get("roles")
+    families: dict[str, str] = {}
+    for name in CALIBRATION_ROLES:
+        role_family = default_family
+        if isinstance(roles_spec, dict) and roles_spec:
+            mapped_key = CALIBRATION_ROLE_MAP.get(name, name)
+            spec = roles_spec.get(mapped_key)
+            if isinstance(spec, dict) and isinstance(spec.get("family"), str) and spec["family"].strip():
+                role_family = spec["family"].strip()
+        families[name] = role_family
+    return families
 
 
 def calibrate_typography(
@@ -578,18 +773,14 @@ def calibrate_typography(
     if not style_file.is_absolute():
         style_file = (Path.cwd() / style_file).resolve()
     style = _load_valid_json(style_file, "style")
-    type_spec = style["type"]
     roles = _calibration_sizes(style)
     language = _deck_language(deck)
-    family = (
-        str(type_spec["latin"])
-        if language.casefold().startswith("en")
-        else str(type_spec["cjk"])
-    )
+    role_families = _calibration_families(style, language)
+    family = role_families["body"]
 
     arguments = ["calibrate", str(deck)]
     for name in CALIBRATION_ROLES:
-        arguments.extend(["--role", f"{name}:{family}:{roles[name]}"])
+        arguments.extend(["--role", f"{name}:{role_families[name]}:{roles[name]}"])
     result = _run_engine_script("text_measure.py", arguments)
 
     output_path = deck / "validation" / "typography_calibration.txt"
@@ -600,6 +791,7 @@ def calibrate_typography(
         "deck": str(deck),
         "path": str(output_path),
         "roles": roles,
+        "role_families": role_families,
         "family": family,
         "language": language,
         "stdout": result.stdout,
@@ -618,10 +810,38 @@ def _safe_face(value: Any, fallback: str) -> str:
     return fallback
 
 
-def canonical_font_stack(style: dict[str, Any]) -> str:
+def canonical_font_stack(style: dict[str, Any], *, role: str = "body") -> str:
+    """Return the canonical SVG font-family stack for a style.
+
+    - Flagship styles (or any style defining ``type.roles``): emit single-quoted
+      OFL stacks from ``type.roles[role]`` (falling back to ``body``) with
+      cross-platform fallbacks, keeping CSS generic families unquoted.
+    - Legacy presets: project ``type.latin`` / ``type.cjk`` onto PPT-safe
+      Windows/cross-platform faces (e.g. ``Segoe UI, Microsoft YaHei``).
+    """
+
     type_spec = style.get("type", {})
     if not isinstance(type_spec, dict):
         type_spec = {}
+
+    if is_flagship_style(style):
+        stacks = role_font_stacks(style)
+        if role in stacks:
+            return stacks[role]
+        if "body" in stacks:
+            return stacks["body"]
+        if stacks:
+            return next(iter(stacks.values()))
+        fallback_stack = format_quoted_font_stack(
+            type_spec.get("latin"),
+            type_spec.get("cjk"),
+            "Segoe UI",
+            "Microsoft YaHei",
+            "sans-serif",
+        )
+        if fallback_stack:
+            return fallback_stack
+
     latin = _safe_face(type_spec.get("latin"), "Segoe UI")
     cjk = _safe_face(type_spec.get("cjk"), "Microsoft YaHei")
     stack = [latin]
@@ -645,6 +865,27 @@ def _markdown_fence(text: str, language: str = "") -> str:
     return f"```{language}\n{text.rstrip()}\n```"
 
 
+def _demote_markdown_headings(text: str, levels: int = 2) -> str:
+    """Demote Markdown headings outside fenced code blocks so embedded docs nest cleanly."""
+
+    out: list[str] = []
+    in_fence = False
+    for line in text.splitlines():
+        stripped = line.lstrip()
+        if stripped.startswith("```"):
+            in_fence = not in_fence
+            out.append(line)
+            continue
+        if not in_fence:
+            match = re.match(r"^(#{1,6})(\s+.+)$", line)
+            if match:
+                new_level = min(6, len(match.group(1)) + levels)
+                out.append("#" * new_level + match.group(2))
+                continue
+        out.append(line)
+    return "\n".join(out)
+
+
 def _visual_style_excerpt(visual_style: str) -> str:
     """Read-only lookup of the vendored ppt-master visual-style reference."""
 
@@ -660,15 +901,159 @@ def _visual_style_excerpt(visual_style: str) -> str:
     return ref_path.read_text(encoding="utf-8").strip()
 
 
+def _display_path(path: Path) -> str:
+    """Prefer a readable repo-relative path when inside REPO_ROOT."""
+
+    resolved = path.resolve()
+    try:
+        return str(resolved.relative_to(REPO_ROOT.resolve()))
+    except ValueError:
+        return str(resolved)
+
+
+def _resolve_style_dna_path(style: dict[str, Any], deck: Path) -> Path | None:
+    """Locate the Style DNA Markdown doc referenced by style.json or preset."""
+
+    dna_doc = style.get("dna_doc")
+    if isinstance(dna_doc, str) and dna_doc.strip():
+        raw = Path(dna_doc.strip()).expanduser()
+        if raw.is_absolute():
+            if raw.is_file():
+                return raw.resolve()
+        else:
+            for root in (
+                SKILL_DIR,
+                SKILL_DIR / "references",
+                deck,
+                REPO_ROOT,
+                Path.cwd(),
+            ):
+                candidate = (root / raw).resolve()
+                if candidate.is_file():
+                    return candidate
+
+    preset = style.get("preset")
+    if isinstance(preset, str) and preset.strip():
+        candidate = (STYLES_DNA_DIR / f"{preset.strip()}.md").resolve()
+        if candidate.is_file():
+            return candidate
+    return None
+
+
+def _style_id_candidates(style: dict[str, Any]) -> list[str]:
+    candidates: list[str] = []
+    preset = style.get("preset")
+    if isinstance(preset, str) and preset.strip():
+        candidates.append(preset.strip())
+    engine_spec = style.get("engine")
+    if isinstance(engine_spec, dict):
+        visual_style = engine_spec.get("visual_style")
+        if (
+            isinstance(visual_style, str)
+            and visual_style.strip()
+            and visual_style.strip() not in candidates
+        ):
+            candidates.append(visual_style.strip())
+    return candidates
+
+
+def _find_exemplar_bundle(
+    exemplars_dir: Path,
+    style_ids: list[str],
+    archetype: str,
+) -> dict[str, Any] | None:
+    """Look up <exemplars_dir>/<style_id>/<archetype>.{svg,png,md}."""
+
+    if not archetype or not exemplars_dir.is_dir():
+        return None
+    for style_id in style_ids:
+        style_dir = exemplars_dir / style_id
+        if not style_dir.is_dir():
+            continue
+        svg_path = style_dir / f"{archetype}.svg"
+        png_path = style_dir / f"{archetype}.png"
+        md_path = style_dir / f"{archetype}.md"
+        if not md_path.is_file():
+            alt_md = style_dir / f"{archetype}.notes.md"
+            if alt_md.is_file():
+                md_path = alt_md
+        found_svg = svg_path.resolve() if svg_path.is_file() else None
+        found_png = png_path.resolve() if png_path.is_file() else None
+        found_md = md_path.resolve() if md_path.is_file() else None
+        if found_svg or found_png or found_md:
+            return {
+                "style_id": style_id,
+                "archetype": archetype,
+                "svg": found_svg,
+                "png": found_png,
+                "md": found_md,
+            }
+    return None
+
+
+def _exemplar_svg_snippet(svg_path: Path) -> tuple[str, bool, int]:
+    """Return (svg_or_excerpt, truncated, total_bytes) for an exemplar SVG."""
+
+    raw_bytes = svg_path.read_bytes()
+    total_bytes = len(raw_bytes)
+    text = raw_bytes.decode("utf-8", errors="replace").strip()
+    if total_bytes <= EXEMPLAR_FULL_SVG_MAX_BYTES:
+        return text, False, total_bytes
+
+    # Large SVG (> ~12 KB): emit structural anchor summary + opening key excerpt
+    summary_lines: list[str] = []
+    try:
+        root = ET.fromstring(text)
+        vb = root.get("viewBox", "")
+        role = root.get("data-pptx-page-role", "")
+        ff = root.get("font-family", "")
+        summary_lines.append(
+            f"<!-- Structural summary: viewBox={vb!r} role={role!r} font-family={ff!r} -->"
+        )
+        for child in root:
+            tag = _local_name(child.tag)
+            cid = child.get("id") or ""
+            bounds = child.get("data-pptx-bounds") or ""
+            prole = child.get("data-pptx-role") or ""
+            if tag in {"g", "rect"} and (cid or bounds or prole):
+                attrs = " ".join(
+                    part
+                    for part in (
+                        f'id="{cid}"' if cid else "",
+                        f'data-pptx-role="{prole}"' if prole else "",
+                        f'data-pptx-bounds="{bounds}"' if bounds else "",
+                    )
+                    if part
+                )
+                summary_lines.append(f"<!--   <{tag} {attrs}/> -->")
+    except ET.ParseError:
+        pass
+
+    excerpt_lines: list[str] = list(summary_lines)
+    char_budget = EXEMPLAR_EXCERPT_MAX_CHARS
+    used = sum(len(line) + 1 for line in excerpt_lines)
+    for line in text.splitlines():
+        if used + len(line) + 1 > char_budget:
+            break
+        excerpt_lines.append(line)
+        used += len(line) + 1
+    excerpt_lines.append(
+        f"<!-- ... truncated ({total_bytes:,} bytes total); "
+        f"read full SVG at {_display_path(svg_path)} ... -->"
+    )
+    return "\n".join(excerpt_lines), True, total_bytes
+
+
 def authoring_brief(
     deck_dir: Path | str,
     *,
     output_path: Path | str | None = None,
+    exemplars_dir: Path | str | None = None,
 ) -> Path:
     """Write the authoritative page-authoring specification for Quick SVG work."""
 
     deck = _resolve_deck_path(deck_dir, must_exist=True)
-    brief = _load_valid_json(deck / "brief.json", "brief")
+    _load_valid_json(deck / "brief.json", "brief")
     style = _load_valid_json(deck / "style.json", "style")
     storyboard = _load_valid_json(deck / "storyboard.json", "storyboard")
 
@@ -680,9 +1065,23 @@ def authoring_brief(
     width, height = viewbox[2], viewbox[3]
 
     language = str(storyboard.get("language", "zh-CN"))
-    font_stack = canonical_font_stack(style)
+    flagship = is_flagship_style(style)
+    font_stack = canonical_font_stack(style, role="body")
+    role_stacks = role_font_stacks(style)
     palette = style["palette"]
     typography = style["type"]
+    preset_id = str(style.get("preset") or "custom")
+    tier = str(style.get("tier") or ("flagship" if flagship else "legacy"))
+    dna_path = _resolve_style_dna_path(style, deck)
+    dna_text = dna_path.read_text(encoding="utf-8").strip() if dna_path else ""
+
+    resolved_exemplars_dir = (
+        Path(exemplars_dir).expanduser().resolve()
+        if exemplars_dir is not None
+        else DEFAULT_EXEMPLARS_DIR.resolve()
+    )
+    style_ids = _style_id_candidates(style)
+
     calibration_path = deck / "validation" / "typography_calibration.txt"
     calibration = (
         calibration_path.read_text(encoding="utf-8")
@@ -693,6 +1092,36 @@ def authoring_brief(
     counterpart_slides = {
         slide["id"]: slide for slide in storyboard["slides"]
     }
+
+    # Collect archetypes in first-seen order along with slides using them
+    archetype_slides: dict[str, list[str]] = {}
+    for slide in storyboard["slides"]:
+        arch = str(slide["archetype"])
+        archetype_slides.setdefault(arch, []).append(str(slide["id"]))
+
+    exemplar_by_archetype: dict[str, dict[str, Any] | None] = {
+        arch: _find_exemplar_bundle(resolved_exemplars_dir, style_ids, arch)
+        for arch in archetype_slides
+    }
+
+    if flagship:
+        font_contract_line = (
+            f"- Flagship OFL root font stack (`type.roles.body`): `{font_stack}`. "
+            "Put it as `font-family` on the root `<svg>`, and apply the exact per-role "
+            "quoted stacks from Section 3 (`display`, `heading`, `body`, `numeric`, "
+            "`caption`) on matching `<text>` elements. **Always single-quote concrete "
+            "family names** (especially `'Source Serif 4'`, `'Source Han Sans SC'`, "
+            "`'Source Han Serif SC'`), keeping CSS generics (`sans-serif`, `serif`) "
+            "unquoted. Local `.fonts/` files are loaded automatically by `snapshot.py` "
+            "and subset-embedded into `.pptx` on `engine.py export`."
+        )
+    else:
+        font_contract_line = (
+            f"- PPT-safe font stack: `{font_stack}`. Put it as "
+            "`font-family` on the root `<svg>`. Use at most one Latin and one CJK "
+            "face; never write `PingFang SC`, `Helvetica Neue`, `Inter`, or another "
+            "macOS-only preview alias in the SVG."
+        )
 
     lines: list[str] = [
         f"# Authoring Brief — {storyboard['deck']}",
@@ -708,10 +1137,7 @@ def authoring_brief(
         f"`viewBox=\"{viewbox_text}\"` and no root transform.",
         f"- Deck language `{language}`: every root `<svg>` MUST carry "
         f"`lang=\"{language}\"`.",
-        f"- PPT-safe font stack: `{font_stack}`. Put it as "
-        "`font-family` on the root `<svg>`. Use at most one Latin and one CJK "
-        "face; never write `PingFang SC`, `Helvetica Neue`, `Inter`, or another "
-        "macOS-only preview alias in the SVG.",
+        font_contract_line,
         "- Required root shape:",
         "",
         _markdown_fence(
@@ -734,34 +1160,169 @@ def authoring_brief(
         "properties. Never use `<style>`, `class`, `mask`, `@font-face`, CSS "
         "variables, blend modes, or HTML named entities such as `&mdash;`.",
         "- Every color MUST be an uppercase six-digit hex value in the form "
-        "`#RRGGBB`, or the literal `none`.",
+        "`#RRGGBB`, or the literal `none` (or `url(#id)` for Style-DNA-permitted "
+        "gradients).",
         "- Keep all meaning-bearing copy as live SVG `<text>`, not paths or "
         "images. Use direct `font-size`, `font-weight`, `letter-spacing`, "
         "and `fill` attributes.",
         "- Do not create `design_spec.md` or `spec_lock.md`; this is the "
         "Quick route and the storyboard is the design authority.",
         "",
-        "## 2. Palette and typography anchors",
+        "## 2. Style DNA & visual direction",
         "",
-        "| Token | Value |",
+        "| Field | Value |",
         "|---|---|",
+        f"| `preset` | `{preset_id}` |",
+        f"| `tier` | `{tier}` |",
+        f"| `engine.visual_style` | `{style.get('engine', {}).get('visual_style', '')}` |",
+        f"| `engine.mode` | `{style.get('engine', {}).get('mode', '')}` |",
+        f"| `motion_language` | `{style.get('motion_language', '')}` |",
     ]
+    if dna_path:
+        lines.append(f"| `dna_doc` | `{_display_path(dna_path)}` |")
+
+    grid = style.get("grid")
+    if isinstance(grid, dict) and grid:
+        lines.extend(
+            [
+                "",
+                "### Grid tokens (overrides default 12-column blueprint)",
+                "",
+                "| Parameter | Value |",
+                "|---|---:|",
+            ]
+        )
+        for key in ("columns", "margin_x", "margin_y", "gutter", "baseline"):
+            if key in grid:
+                lines.append(f"| `{key}` | `{grid[key]}` |")
+
+    lines.extend(
+        [
+            "",
+            "### Palette tokens",
+            "",
+            "| Token | Value |",
+            "|---|---|",
+        ]
+    )
     for token in ("bg", "text", "muted", "accent", "surface", "border"):
         value = palette.get(token)
         if value:
             lines.append(f"| `{token}` | `{value}` |")
+
+    shape_language = str(style.get("shape_language") or "").strip()
+    image_direction = str(style.get("image_direction") or "").strip()
+    signature_moves = style.get("signature_moves")
+    forbidden_list = style.get("forbidden")
+
+    lines.append("")
+    if shape_language:
+        lines.append(f"- **Shape language**: {shape_language}")
+    if image_direction:
+        lines.append(f"- **Image direction**: {image_direction}")
+    if isinstance(signature_moves, list) and signature_moves:
+        lines.extend(["", "### Signature moves (`style.json`)", ""])
+        for move in signature_moves:
+            lines.append(f"- {move}")
+    if isinstance(forbidden_list, list) and forbidden_list:
+        lines.extend(["", "### Forbidden list (`style.json` — hard DO NOTs)", ""])
+        for item in forbidden_list:
+            lines.append(f"- {item}")
+
+    if dna_text:
+        lines.extend(
+            [
+                "",
+                f"### Full Style DNA specification (`{_display_path(dna_path)}`)",
+                "",
+                _demote_markdown_headings(dna_text, levels=2),
+            ]
+        )
+    else:
+        visual_style_name = str(style.get("engine", {}).get("visual_style", ""))
+        style_excerpt = _visual_style_excerpt(visual_style_name)
+        if style_excerpt:
+            lines.extend(
+                [
+                    "",
+                    f"### Engine visual-style reference (`{visual_style_name}`)",
+                    "",
+                    style_excerpt,
+                ]
+            )
+
     lines.extend(
         [
             "",
-            f"- Body: `{typography['body_px']}px`; type scale: "
-            f"`{typography['scale']}`.",
-            f"- Latin family: `{typography['latin']}`; CJK family: "
-            f"`{typography['cjk']}`.",
-            "- The exported SVG stack above is the portable projection of "
-            "those families; local browser previews may add a CSS fallback in "
-            "the surrounding HTML, never inside the SVG.",
+            "## 3. Typography rules & role font-family stacks",
+            "",
         ]
     )
+    if role_stacks:
+        roles_raw = typography.get("roles", {})
+        lines.extend(
+            [
+                "Use these exact single-quoted `font-family` stacks from `style.json` `type.roles`:",
+                "",
+                "| Role | Exact SVG `font-family` stack | Weight | Size (px) | Line-height | Tracking (em) |",
+                "|---|---|---:|---:|---:|---:|",
+            ]
+        )
+        for role_name, stack_str in role_stacks.items():
+            spec = roles_raw.get(role_name, {})
+            if not isinstance(spec, dict):
+                spec = {}
+            weight = spec.get("weight", "—")
+            size_px = spec.get("size_px", "—")
+            lh = spec.get("line_height", "—")
+            tracking = spec.get("tracking", "—")
+            lines.append(
+                f"| `{role_name}` | `{stack_str}` | `{weight}` | `{size_px}` | `{lh}` | `{tracking}` |"
+            )
+        lines.extend(
+            [
+                "",
+                "- **Blink quoting rule (critical)**: family names containing spaces or digits "
+                "(e.g. `'Source Serif 4'`, `'Source Han Sans SC'`, `'Source Han Serif SC'`) MUST "
+                "be wrapped in single quotes inside SVG `font-family=\"...\"`; unquoted digits "
+                "cause headless Chrome to silently discard the entire declaration.",
+                "- **Numeric alignment**: use `'Inter'` + `text-anchor=\"end\"` for right-aligned "
+                "table / KPI / chart columns. **Do NOT write `font-variant-numeric`** in SVG "
+                "(it is not registered by the ppt-master engine contract and fails quality-check).",
+            ]
+        )
+    else:
+        lines.extend(
+            [
+                f"- Body: `{typography['body_px']}px`; type scale: `{typography['scale']}`.",
+                f"- Latin family: `{typography['latin']}`; CJK family: `{typography['cjk']}`.",
+                f"- Portable SVG stack: `{font_stack}`.",
+            ]
+        )
+
+    lines.extend(
+        [
+            "",
+            "### Typography craft summary (`references/typography.md`)",
+            "",
+            "- **Hard minimums (@1280×720)**: `body >= 22px` (recommended `22–28px`), "
+            "`caption` / labels / sources `>= 16px` (only `footer` / `page-number` chrome "
+            "exempt down to `>= 12px`). Never shrink font size or apply `transform=\"scale(...)\"` "
+            "to squeeze excess copy.",
+            "- **Role-based hierarchy**: keep content slides to `<= 3` distinct content font "
+            "sizes with `>= 1.25×` jumps (`display` 72–140px, `heading` 40–56px, `body` 22–28px, "
+            "`numeric` 48–136px, `caption` 16–18px).",
+            "- **Line height & tracking**: CJK `body` line-height `1.50–1.70`, `heading` "
+            "`1.20–1.32`, `display` `1.10–1.25`; CJK `display` tracking `-0.01em` to `-0.02em`, "
+            "uppercase Latin captions `+0.04em` to `+0.08em`, `body` tracking `0`.",
+            "- **Bilingual spacing & CJK line breaking**: keep 1 space between CJK and "
+            "Latin/digits (`提升 38% 效率`), no space next to full-width CJK punctuation; "
+            "manually break `<tspan>` at `18–28` CJK chars/line for body, prevent orphan/widow "
+            "lines (1–3 chars), and obey CJK punctuation rules (no `，。、；：？！）」》】%` at "
+            "line start; no `（「《【` at line end).",
+        ]
+    )
+
     if calibration:
         lines.extend(
             [
@@ -784,53 +1345,117 @@ def authoring_brief(
     lines.extend(
         [
             "",
-            "## 2.5 Visual craft & anti-mediocrity standards",
+            "## 4. Anti-template & Style-DNA craft checklist",
             "",
-            "- **No programmer art**: never fill empty canvas halves with "
-            "random bare circles, empty squares, disconnected dashed lines, "
-            "or hand-drawn 3-line stick-figure icons. Every visual region must "
-            "carry real information: a data chart (bars/donuts/progress), a "
-            "product UI schematic, a structured before/after architecture "
-            "diagram, or an editorial photograph/illustration.",
-            "- **Real icon library**: sync icons from the bundled 12,027-icon "
-            "library (`engine.py sync-icons <deck> phosphor-duotone/<name>` or "
-            "`tabler-outline/<name>`), place them with `<use data-icon=\"...\" "
-            "x=\"...\" y=\"...\" width=\"...\" height=\"...\" fill=\"#...\"/>`, "
-            "and expand them via `engine.py finalize <deck> --only embed-icons`.",
-            "- **Light/dark pacing contrast**: avoid making every slide an "
-            "identical pale-white page. Use deep ink/charcoal anchor surfaces "
-            "(for cover, dramatic turn/impact, or closing CTA) alternating with "
-            "crisp light content surfaces so the deck breathes with editorial "
-            "tension, while keeping WCAG contrast >= 4.5:1 for body and >= 3.0:1 "
-            "for large display text.",
-            "- **Native SVG craft (`svg-effects.md`)**: use subtle "
-            "`<linearGradient>` / `<radialGradient>` in `<defs>` for depth or "
-            "ambient hero glow, one consistent `feDropShadow` elevation for "
-            "raised focal cards/CTAs, pill badges, and hairline dividers.",
-            "- **Card ergonomics**: never leave >35% dead white void inside a "
-            "card. Pair each card's title and core claim with concrete "
-            "micro-evidence (metric bar, deliverable tag, or concise proof).",
-            "- **Purposeful Morph**: when a slide uses `morph_to_next`, give "
-            "the shared `!!<key>` object a clear spatial shift or scale change "
-            "between slides so the motion tells a visual transformation story.",
+            "These rules mirror `deck_lint.py`'s aesthetic checks and `references/visual-review.md` "
+            "hard caps. Every design decision is governed by the active Style DNA above — never "
+            "fall back to generic SaaS dashboard templates:",
+            "",
+            "- [ ] **`MIN_FONT_SIZE`**: body `>= 22px` (lint warns `< 20px`), visible captions/labels "
+            "`>= 16px`, footer/page-number `>= 12px`.",
+            "- [ ] **`TEXT_BLOCK_COUNT`**: `<= 6` independent reading blocks per slide (error `> 9`); "
+            "merge fragments or split slides instead of building multi-widget dashboards.",
+            "- [ ] **`CARD_COUNT`**: `<= 3` text-bearing container rectangles per slide — and **`0`** "
+            "whenever the Style DNA forbids cards (e.g. `keynote-apple`, `editorial-magazine`). "
+            "Prefer open typography, hairline rules, asymmetric columns, and breathing whitespace.",
+            "- [ ] **`NESTED_CARD`**: **`0`** nested containers (never place cards inside cards).",
+            "- [ ] **`PILL_TAG_COUNT`**: `<= 2` pill badges per slide — and **`0`** when forbidden by "
+            "Style DNA; use plain metadata text or inline `·` separators instead.",
+            "- [ ] **`KICKER_REPETITION`**: avoid repeating small ALL-CAPS English eyebrow kickers "
+            "on `> 30%` of slides; open directly with headlines and composition rhythm.",
+            "- [ ] **`WHITESPACE_RATIO`**: keep content coverage `<= 65%` of the safe area (`>= 35%` "
+            "deliberate whitespace; higher on `anchor` slides and `keynote-apple`).",
+            "- [ ] **`ARCHETYPE_DIVERSITY`**: do not repeat the same layout structure across 3+ "
+            "consecutive slides; use `>= ceil(n/2)` distinct archetypes on 6+ slide decks.",
+            "- [ ] **`FONT_ROLE_MISMATCH`**: use only font families declared in `style.json` "
+            "`type.roles` (properly single-quoted).",
+            "- [ ] **`PROGRESS_BAR_DECOR`**: zero ornamental track+fill progress bars outside named "
+            "chart groups (`id=\"chart\"` or `id=\"<x>-chart\"`; do NOT write `data-pptx-role=\"chart\"`, "
+            "which is unregistered in the engine).",
+            "- [ ] **No programmer art & Style-DNA-driven craft**: never fill empty halves with bare "
+            "circles, empty boxes, or hand-drawn stick-figure icons. Only use icons (`engine.py "
+            "sync-icons`), gradients, shadows, or M8 transparent cutouts when explicitly permitted "
+            "by the Style DNA (e.g. `cn-launch-stage` uses controlled radial stage glow + 3D "
+            "cutouts; `editorial-magazine` and `swiss-data` forbid drop shadows and gradients).",
+            "- [ ] **Purposeful Morph**: when `morph_to_next` is specified, give the shared `!!<key>` "
+            "element a clear spatial shift or scale transformation between adjacent slides.",
+            "",
+            "## 5. Reference exemplars (per archetype used in this deck)",
+            "",
+            "> **Quality bar**: Open and visually inspect every matching exemplar PNG below "
+            "before authoring slides of that archetype. **Match this quality bar; adapt the "
+            "layout, spacing, and typography to this deck's content — do not copy exemplar "
+            "text or numbers.**",
+            "",
         ]
     )
-    visual_style_name = str(style.get("engine", {}).get("visual_style", ""))
-    style_excerpt = _visual_style_excerpt(visual_style_name)
-    if style_excerpt:
-        lines.extend(
-            [
-                "",
-                f"### Engine visual-style reference (`{visual_style_name}`)",
-                "",
-                style_excerpt,
-            ]
+
+    for arch, slide_ids in archetype_slides.items():
+        used_by = ", ".join(f"`{sid}`" for sid in slide_ids)
+        lines.append(f"### Archetype `{arch}` (used by: {used_by})")
+        lines.append("")
+        bundle = exemplar_by_archetype.get(arch)
+        if not bundle:
+            expected_rel = f"references/exemplars/{preset_id}/{arch}.{{svg,png,md}}"
+            lines.extend(
+                [
+                    f"- No exemplar found for style `{preset_id}` / archetype `{arch}` "
+                    f"(expected `{expected_rel}`).",
+                    "- **Fallback**: follow Section 2 Style DNA grid, signature moves, and "
+                    "forbidden list together with `references/archetypes.md`.",
+                    "",
+                ]
+            )
+            continue
+
+        lines.append(f"- Matched exemplar: `{bundle['style_id']}/{bundle['archetype']}`")
+        if bundle["png"]:
+            lines.append(
+                f"- **Inspect PNG before authoring**: `{_display_path(bundle['png'])}` "
+                f"(`{bundle['png']}`)"
+            )
+        if bundle["svg"]:
+            lines.append(f"- Exemplar SVG: `{_display_path(bundle['svg'])}`")
+        if bundle["md"]:
+            lines.append(f"- Rationale doc: `{_display_path(bundle['md'])}`")
+        lines.append(
+            "- **Instruction**: Match this quality bar; adapt layout, proportion, and "
+            "restraint to your storyboard — do not copy exemplar text."
         )
+
+        if bundle["md"]:
+            rationale_text = bundle["md"].read_text(encoding="utf-8", errors="replace").strip()
+            if rationale_text:
+                lines.extend(
+                    [
+                        "",
+                        "#### Exemplar rationale",
+                        "",
+                        rationale_text,
+                    ]
+                )
+
+        if bundle["svg"]:
+            svg_snippet, truncated, total_bytes = _exemplar_svg_snippet(bundle["svg"])
+            heading = (
+                f"#### Exemplar SVG excerpt ({total_bytes:,} bytes total — see full file at "
+                f"`{_display_path(bundle['svg'])}`)"
+                if truncated
+                else f"#### Exemplar SVG source ({total_bytes:,} bytes)"
+            )
+            lines.extend(
+                [
+                    "",
+                    heading,
+                    "",
+                    _markdown_fence(svg_snippet, "xml"),
+                ]
+            )
+        lines.append("")
 
     lines.extend(
         [
-            "",
-            "## 3. Grouping, bounds, and Morph rules",
+            "## 6. Grouping, bounds, and Morph rules",
             "",
             "- Every entry in `slides[].motion.units[]` MUST become a "
             "**direct root child** `<g id=\"<unit id>\">` whose id is exactly "
@@ -860,13 +1485,14 @@ def authoring_brief(
             "- Do not add `data-pptx-bounds` to a nested group to hide an "
             "overlap. Repair the zone geometry instead.",
             "",
-            "## 4. Slide roster and per-slide specification",
+            "## 7. Slide roster and per-slide specification",
             "",
         ]
     )
 
     for slide in storyboard["slides"]:
         slide_id = str(slide["id"])
+        arch = str(slide["archetype"])
         units = slide["motion"].get("units", [])
         content_json = json.dumps(
             slide.get("content", {}),
@@ -874,12 +1500,23 @@ def authoring_brief(
             indent=2,
             sort_keys=True,
         )
+        bundle = exemplar_by_archetype.get(arch)
+        exemplar_line = (
+            f"- Reference exemplar PNG: `{_display_path(bundle['png'])}`"
+            if bundle and bundle.get("png")
+            else (
+                f"- Reference exemplar SVG: `{_display_path(bundle['svg'])}`"
+                if bundle and bundle.get("svg")
+                else "- Reference exemplar: _(none — follow Style DNA + `references/archetypes.md`)_"
+            )
+        )
         lines.extend(
             [
                 f"### `{slide_id}.svg`",
                 "",
                 f"- Role: `{slide['role']}`",
-                f"- Archetype: `{slide['archetype']}`",
+                f"- Archetype: `{arch}`",
+                exemplar_line,
                 f"- Density: `{slide['density']}`",
                 f"- Core message: {slide['message']}",
                 f"- Root role: "
@@ -1015,21 +1652,29 @@ def authoring_brief(
 
     lines.extend(
         [
-            "## 5. Completion gates",
+            "## 8. Completion gates (G3 & G4)",
             "",
             "1. Write exactly one SVG per storyboard slide, named `<slide.id>.svg`.",
             "2. Keep every direct-root animation unit id exactly equal to the storyboard.",
             "3. Keep all ordinary module bounds disjoint by more than 1px.",
-            "4. Run the canonical Quick quality gate before export:",
+            "4. Run the technical gates (`--stage final` quality check + alignment):",
             "",
             "```bash",
-            "python <engine>/scripts/svg_quality_checker.py <deck_dir> "
-            "--quick-generate --canonical-authoring --stage final --json",
+            "python skill/deck-designer/scripts/engine.py quality-check <deck_dir> --stage final --json",
+            "python skill/deck-designer/scripts/engine.py verify-alignment <deck_dir> --json",
             "```",
             "",
-            "5. Run `python skill/deck-designer/scripts/engine.py "
-            "verify-alignment <deck_dir>`.",
-            "6. The page is not complete while either gate reports an error.",
+            "5. After motion compilation (`G3`) and export (`engine.py export`, which automatically "
+            "subset-embeds local OFL fonts), run Gate G4:",
+            "   - `deck_lint.py <deck_dir> --json -o validation/deck_lint.json --md qa-report.md` "
+            "(0 errors; fix or explicitly justify aesthetic warnings in `qa-report.md`)",
+            "   - `snapshot.py <deck_dir> --contact-sheet --json` (loads local `.fonts/`)",
+            "   - `visual_review.py packet <deck_dir>` → inspect `thumbnail_strip_25pct.png` and "
+            "side-by-side PNGs → write evidence-backed `scores.json` → `visual_review.py record` "
+            "→ `visual_review.py check` (must PASS: page avg >= 4.0, min dim >= 3, deck avg >= 4.2; "
+            "max 2 automatic rework rounds by `owning_layer`, then hand to user).",
+            "   - Shortcut: `engine.py g4-prepare <deck_dir>` runs Layer 1 + `deck_lint` + "
+            "`snapshot` + `visual_review packet`; `engine.py g4-verify <deck_dir>` checks full G4 PASS.",
             "",
         ]
     )
@@ -1547,13 +2192,117 @@ def _exported_path(
     return None
 
 
+def _load_local_script(module_name: str) -> Any:
+    """Import a sibling script from skill/deck-designer/scripts."""
+
+    scripts_dir = str(Path(__file__).resolve().parent)
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    return importlib.import_module(module_name)
+
+
+def _postprocess_exported_fonts(
+    pptx_path: Path,
+    deck: Path,
+    *,
+    embed_fonts: bool = True,
+    bundle_fonts: bool = False,
+    fonts_dir: Path | str | None = None,
+) -> dict[str, Any]:
+    """Run fonts.embed_pptx (and/or font bundling) gracefully after export."""
+
+    if not embed_fonts and not bundle_fonts:
+        return {
+            "status": "disabled",
+            "reason": "font embedding disabled via --no-embed-fonts",
+            "input_pptx": str(pptx_path),
+            "output_pptx": str(pptx_path),
+            "warnings": [],
+            "parts": [],
+            "bundle": None,
+        }
+
+    try:
+        fonts_mod = _load_local_script("fonts")
+    except Exception as exc:
+        warning = f"fonts.py could not be imported ({exc}); skipped font post-processing"
+        return {
+            "status": "skipped",
+            "reason": warning,
+            "input_pptx": str(pptx_path),
+            "output_pptx": str(pptx_path),
+            "warnings": [warning],
+            "parts": [],
+            "bundle": None,
+        }
+
+    if embed_fonts:
+        try:
+            return dict(
+                fonts_mod.embed_pptx(
+                    pptx_path,
+                    deck_dir=deck,
+                    fonts_dir=fonts_dir,
+                    bundle=bundle_fonts,
+                )
+            )
+        except Exception as exc:
+            warning = f"font embedding skipped due to error: {exc}"
+            return {
+                "status": "skipped",
+                "reason": warning,
+                "input_pptx": str(pptx_path),
+                "output_pptx": str(pptx_path),
+                "warnings": [warning],
+                "parts": [],
+                "bundle": None,
+            }
+
+    # --no-embed-fonts with --bundle-fonts: skip PPTX EOT embedding, only bundle TTFs
+    resolved_dir = fonts_mod.default_fonts_dir(fonts_dir)
+    resolution = fonts_mod.resolve(deck, fonts_dir=resolved_dir)
+    if not resolution.available or not resolution.fonts:
+        reason = (
+            f"local fonts unavailable for bundling ({resolved_dir})"
+            if not resolution.available
+            else "no local OFL fonts matched style.json or SVGs for bundling"
+        )
+        return {
+            "status": "disabled",
+            "reason": f"font embedding disabled via --no-embed-fonts; {reason}",
+            "input_pptx": str(pptx_path),
+            "output_pptx": str(pptx_path),
+            "warnings": [reason],
+            "parts": [],
+            "bundle": None,
+        }
+    bundle_info = fonts_mod.write_font_bundle(
+        resolution.fonts,
+        deck / "exports" / "fonts",
+        fonts_dir=resolved_dir,
+    )
+    return {
+        "status": "disabled",
+        "reason": "font embedding disabled via --no-embed-fonts; fonts bundled only",
+        "input_pptx": str(pptx_path),
+        "output_pptx": str(pptx_path),
+        "warnings": [],
+        "parts": [],
+        "bundle": bundle_info,
+    }
+
+
 def export_deck(
     deck_dir: Path | str,
     *,
     output: Path | str | None = None,
     notes: bool | None = None,
-) -> Path:
-    """Export a native PPTX through svg_to_pptx.py --quick-generate."""
+    embed_fonts: bool = True,
+    bundle_fonts: bool = False,
+    fonts_dir: Path | str | None = None,
+    return_report: bool = False,
+) -> Path | dict[str, Any]:
+    """Export a native PPTX through svg_to_pptx.py --quick-generate and embed fonts."""
 
     deck = _resolve_deck_path(deck_dir, must_exist=True)
     explicit_output: Path | None = None
@@ -1590,7 +2339,210 @@ def export_deck(
             stderr=result.stderr,
             returncode=result.returncode,
         )
+
+    font_report = _postprocess_exported_fonts(
+        exported,
+        deck,
+        embed_fonts=embed_fonts,
+        bundle_fonts=bundle_fonts,
+        fonts_dir=fonts_dir,
+    )
+
+    latest_pptx = exported
+    if explicit_output is None:
+        stable_path = (deck / "exports" / f"{deck.name}.pptx").resolve()
+        if exported.resolve() != stable_path:
+            stable_path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(exported, stable_path)
+            latest_pptx = stable_path
+
+    if return_report:
+        return {
+            "ok": True,
+            "deck": str(deck),
+            "pptx": str(exported),
+            "latest_pptx": str(latest_pptx),
+            "with_notes": with_notes,
+            "embed_fonts": embed_fonts,
+            "bundle_fonts": bundle_fonts,
+            "font_embed": font_report,
+        }
     return exported
+
+
+def g4_prepare(
+    deck_dir: Path | str,
+    *,
+    exemplars_dir: Path | str | None = None,
+    local_fonts: bool = True,
+    fonts_dir: Path | str | None = None,
+) -> dict[str, Any]:
+    """Run automated Gate G4 preparation: Layer 1 -> deck_lint -> snapshot -> visual_review packet."""
+
+    deck = _resolve_deck_path(deck_dir, must_exist=True)
+    errors: list[str] = []
+    warnings_out: list[str] = []
+
+    # Layer 1: technical & SVG contract
+    qc = quality_check(deck, stage="final")
+    if not qc["ok"]:
+        errors.append(f"quality-check --stage final failed (rc={qc['returncode']})")
+
+    alignment = verify_alignment(deck)
+    if not alignment.ok:
+        errors.extend(f"verify-alignment: {err}" for err in alignment.errors)
+
+    anim_report: dict[str, Any] | None = None
+    if (deck / "animations.json").is_file():
+        anim_report = validate_animations(deck)
+        if not anim_report["ok"]:
+            errors.append(
+                f"validate-animations failed (rc={anim_report['returncode']})"
+            )
+
+    # Layer 2: design & anti-template lint
+    deck_lint_mod = _load_local_script("deck_lint")
+    lint_report = deck_lint_mod.lint_deck(deck)
+    lint_json_path = deck / "validation" / "deck_lint.json"
+    lint_json_path.parent.mkdir(parents=True, exist_ok=True)
+    lint_json_path.write_text(
+        json.dumps(lint_report.to_dict(), ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    qa_report_path = deck / "qa-report.md"
+    qa_report_path.write_text(
+        deck_lint_mod.render_markdown_report(lint_report, deck),
+        encoding="utf-8",
+    )
+    if not lint_report.ok:
+        errors.append(
+            f"deck_lint reported {lint_report.summary['errors']} error(s)"
+        )
+    lint_warnings = [
+        f.to_dict() for f in lint_report.findings if f.severity == "warning"
+    ]
+    if lint_warnings:
+        warnings_out.append(
+            f"deck_lint reported {len(lint_warnings)} warning(s) — fix or "
+            "explicitly justify each aesthetic warning in qa-report.md"
+        )
+
+    # Layer 3a: headless Chrome screenshots with local fonts
+    snapshot_mod = _load_local_script("snapshot")
+    snap_result = snapshot_mod.render_snapshots(
+        deck,
+        contact_sheet=True,
+        local_fonts=local_fonts,
+        fonts_dir=fonts_dir,
+    )
+    if not snap_result.ok:
+        errors.extend(f"snapshot: {err}" for err in snap_result.errors)
+    warnings_out.extend(snap_result.warnings)
+
+    # Layer 3b: visual review packet (side-by-side exemplar comparisons + 25% strip)
+    packet_info: dict[str, Any] | None = None
+    if snap_result.ok:
+        vr_mod = _load_local_script("visual_review")
+        packet_res = vr_mod.build_review_packet(
+            deck,
+            exemplars_dir=exemplars_dir,
+        )
+        packet_info = packet_res.to_dict()
+        if not packet_res.ok:
+            errors.extend(f"visual_review packet: {err}" for err in packet_res.errors)
+    else:
+        errors.append("visual_review packet skipped because snapshot rendering failed")
+
+    return {
+        "ok": not errors,
+        "deck": str(deck),
+        "layer1": {
+            "quality_check_ok": qc["ok"],
+            "quality_report": qc["report"],
+            "alignment_ok": alignment.ok,
+            "animations_ok": anim_report["ok"] if anim_report is not None else None,
+        },
+        "layer2": {
+            "ok": lint_report.ok,
+            "errors": lint_report.summary["errors"],
+            "warnings": lint_report.summary["warnings"],
+            "by_code": lint_report.summary["by_code"],
+            "deck_lint_json": str(lint_json_path),
+            "qa_report_md": str(qa_report_path),
+            "aesthetic_warnings": lint_warnings,
+        },
+        "layer3": {
+            "snapshot": snap_result.to_dict(),
+            "review_packet": packet_info,
+        },
+        "errors": errors,
+        "warnings": warnings_out,
+        "next_steps": [
+            "1. Inspect validation/review_packet/thumbnail_strip_25pct.png and each <slide_id>.png side-by-side comparison.",
+            "2. Fill validation/review_packet/scores_template.json -> scores.json following references/visual-review.md.",
+            "3. Run: visual_review.py record <deck_dir> --input <deck_dir>/validation/review_packet/scores.json",
+            "4. Run: visual_review.py check <deck_dir> --md <deck_dir>/validation/visual_review.md (or engine.py g4-verify <deck_dir>).",
+            "5. If FAIL: rework strictly by owning_layer (max 2 automatic rounds), then hand to user.",
+        ],
+    }
+
+
+def g4_verify(
+    deck_dir: Path | str,
+    *,
+    md_path: Path | str | None = None,
+) -> dict[str, Any]:
+    """Verify full Gate G4 pass: attribution guard + Layer 1 + deck_lint + visual_review check."""
+
+    deck = _resolve_deck_path(deck_dir, must_exist=True)
+    errors: list[str] = []
+
+    run_attribution_guard()
+
+    qc = quality_check(deck, stage="final")
+    if not qc["ok"]:
+        errors.append(f"quality-check --stage final failed (rc={qc['returncode']})")
+
+    alignment = verify_alignment(deck)
+    if not alignment.ok:
+        errors.extend(f"verify-alignment: {err}" for err in alignment.errors)
+
+    deck_lint_mod = _load_local_script("deck_lint")
+    lint_report = deck_lint_mod.lint_deck(deck)
+    if not lint_report.ok:
+        errors.append(
+            f"deck_lint reported {lint_report.summary['errors']} error(s)"
+        )
+
+    vr_mod = _load_local_script("visual_review")
+    passed, vr_eval, vr_rounds = vr_mod.check_review(deck)
+    if md_path is not None:
+        md_file = Path(md_path).expanduser()
+        if not md_file.is_absolute():
+            md_file = (Path.cwd() / md_file).resolve()
+        else:
+            md_file = md_file.resolve()
+        md_file.parent.mkdir(parents=True, exist_ok=True)
+        md_file.write_text(
+            vr_mod.render_markdown_section(vr_eval, vr_rounds, deck),
+            encoding="utf-8",
+        )
+    if not passed:
+        errors.append(
+            f"visual_review check FAILED (deck_avg={vr_eval.get('deck_avg')}, "
+            f"reasons={vr_eval.get('reasons')})"
+        )
+
+    return {
+        "ok": not errors,
+        "deck": str(deck),
+        "attribution_guard_ok": True,
+        "quality_check_ok": qc["ok"],
+        "alignment_ok": alignment.ok,
+        "deck_lint": lint_report.summary,
+        "visual_review": vr_eval,
+        "errors": errors,
+    }
 
 
 def _print_environment(report: dict[str, Any]) -> None:
@@ -1616,6 +2568,16 @@ def _print_environment(report: dict[str, Any]) -> None:
         "Chrome: "
         + (str(chrome["path"]) if chrome["found"] else "not found (warning)")
     )
+    fonts_info = report.get("fonts")
+    if isinstance(fonts_info, dict):
+        if fonts_info.get("available"):
+            print(
+                f"Local fonts: {fonts_info['count']} file(s) ({fonts_info['dir']})"
+            )
+        else:
+            print(
+                f"Local fonts: not found (warning; run scripts/fetch_fonts.sh)"
+            )
     for error in report["errors"]:
         print(f"ERROR: {error}")
     for warning in report["warnings"]:
@@ -1674,7 +2636,11 @@ def _command_calibrate(args: argparse.Namespace) -> int:
 
 
 def _command_authoring_brief(args: argparse.Namespace) -> int:
-    path = authoring_brief(args.deck_dir, output_path=args.output)
+    path = authoring_brief(
+        args.deck_dir,
+        output_path=args.output,
+        exemplars_dir=args.exemplars,
+    )
     print(f"Authoring brief written: {path}")
     return 0
 
@@ -1762,13 +2728,113 @@ def _command_export(args: argparse.Namespace) -> int:
         notes = True
     elif args.no_notes:
         notes = False
-    path = export_deck(
+    report = export_deck(
         args.deck_dir,
         output=args.output,
         notes=notes,
+        embed_fonts=not args.no_embed_fonts,
+        bundle_fonts=args.bundle_fonts,
+        fonts_dir=args.fonts_dir,
+        return_report=True,
     )
-    print(f"Exported PPTX: {path}")
+    assert isinstance(report, dict)
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 0
+    print(f"Exported PPTX: {report['pptx']}")
+    latest_pptx = report.get("latest_pptx")
+    if latest_pptx and latest_pptx != report["pptx"]:
+        print(f"Latest PPTX: {latest_pptx}")
+    font_embed = report.get("font_embed") or {}
+    status = font_embed.get("status", "skipped")
+    if status == "embedded":
+        parts = font_embed.get("parts") or []
+        delta = font_embed.get("delta_bytes", 0)
+        vendor_ok = font_embed.get("vendor_contract_ok")
+        print(
+            f"Fonts embedded: {len(parts)} part(s) (+{delta} bytes, "
+            f"theme_rewrites={font_embed.get('theme_rewrites', 0)}, "
+            f"slide_rewrites={font_embed.get('slide_rewrites', 0)}, "
+            f"vendor_contract_ok={vendor_ok})"
+        )
+    elif status == "disabled":
+        print(f"Fonts: skipped ({font_embed.get('reason', '--no-embed-fonts')})")
+    else:
+        print(f"Fonts: skipped ({font_embed.get('reason', 'local fonts unavailable')})")
+    bundle = font_embed.get("bundle")
+    if isinstance(bundle, dict) and bundle.get("bundle_dir"):
+        files = bundle.get("files") or []
+        print(
+            f"Fonts bundled: {len(files)} TTF(s) + OFL.txt + 安装字体说明.md -> "
+            f"{bundle['bundle_dir']}"
+        )
     return 0
+
+
+def _command_g4_prepare(args: argparse.Namespace) -> int:
+    report = g4_prepare(
+        args.deck_dir,
+        exemplars_dir=args.exemplars,
+        local_fonts=not args.no_local_fonts,
+        fonts_dir=args.fonts_dir,
+    )
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+    else:
+        l1 = report["layer1"]
+        l2 = report["layer2"]
+        l3 = report["layer3"]
+        print(
+            f"Layer 1: quality_check={'OK' if l1['quality_check_ok'] else 'FAIL'}, "
+            f"alignment={'OK' if l1['alignment_ok'] else 'FAIL'}"
+        )
+        print(
+            f"Layer 2 (deck_lint): {'OK' if l2['ok'] else 'FAIL'} "
+            f"(errors={l2['errors']}, warnings={l2['warnings']})"
+        )
+        snap = l3["snapshot"]
+        print(
+            f"Layer 3a (snapshot): {'OK' if snap['ok'] else 'FAIL'} "
+            f"({len(snap['images'])} image(s), local_fonts={snap.get('local_fonts_loaded')})"
+        )
+        pkt = l3["review_packet"]
+        if isinstance(pkt, dict):
+            print(f"Layer 3b (review packet): {pkt.get('packet_dir')}")
+        for warning in report["warnings"]:
+            print(f"WARNING: {warning}")
+        for error in report["errors"]:
+            print(f"ERROR: {error}")
+        if report["ok"]:
+            print("Next steps:")
+            for step in report["next_steps"]:
+                print(f"  {step}")
+        print(f"G4 PREPARE: {'OK' if report['ok'] else 'FAIL'}")
+    return 0 if report["ok"] else 1
+
+
+def _command_g4_verify(args: argparse.Namespace) -> int:
+    report = g4_verify(
+        args.deck_dir,
+        md_path=args.md,
+    )
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+    else:
+        print(f"Attribution guard: OK")
+        print(f"Quality check (final): {'OK' if report['quality_check_ok'] else 'FAIL'}")
+        print(f"Verify alignment: {'OK' if report['alignment_ok'] else 'FAIL'}")
+        dl = report["deck_lint"]
+        print(f"Deck lint: errors={dl['errors']}, warnings={dl['warnings']}")
+        vr = report["visual_review"]
+        if isinstance(vr, dict):
+            print(
+                f"Visual review: {'PASS' if vr.get('passed') else 'FAIL'} "
+                f"(deck_avg={vr.get('deck_avg')}, round={vr.get('round')})"
+            )
+        for error in report["errors"]:
+            print(f"ERROR: {error}")
+        print(f"GATE G4: {'PASS' if report['ok'] else 'FAIL'}")
+    return 0 if report["ok"] else 1
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -1802,10 +2868,16 @@ def build_parser() -> argparse.ArgumentParser:
 
     authoring = subparsers.add_parser(
         "authoring-brief",
-        help="Generate the page-authoring specification",
+        help="Generate the page-authoring specification (DNA + exemplars + fonts)",
     )
     authoring.add_argument("deck_dir")
     authoring.add_argument("-o", "--output", type=Path, default=None)
+    authoring.add_argument(
+        "--exemplars",
+        type=Path,
+        default=None,
+        help="Optional override for exemplars directory (default: references/exemplars)",
+    )
     authoring.set_defaults(func=_command_authoring_brief)
 
     verify = subparsers.add_parser(
@@ -1860,13 +2932,53 @@ def build_parser() -> argparse.ArgumentParser:
     animations.add_argument("deck_dir")
     animations.set_defaults(func=_command_validate_animations)
 
-    export = subparsers.add_parser("export", help="Export a native PPTX")
+    export = subparsers.add_parser(
+        "export",
+        help="Export a native PPTX (embeds local OFL fonts by default)",
+    )
     export.add_argument("deck_dir")
     export.add_argument("-o", "--output", type=Path, default=None)
     notes_group = export.add_mutually_exclusive_group()
     notes_group.add_argument("--with-notes", action="store_true")
     notes_group.add_argument("--no-notes", action="store_true")
+    export.add_argument(
+        "--no-embed-fonts",
+        action="store_true",
+        help="Skip post-export PPTX font subset embedding",
+    )
+    export.add_argument(
+        "--bundle-fonts",
+        action="store_true",
+        help="Also write exports/fonts/ with full TTFs, OFL.txt, and 安装字体说明.md",
+    )
+    export.add_argument(
+        "--fonts-dir",
+        type=Path,
+        default=None,
+        help="Override local fonts directory (default: .fonts/)",
+    )
+    export.add_argument("--json", action="store_true")
     export.set_defaults(func=_command_export)
+
+    g4_prep = subparsers.add_parser(
+        "g4-prepare",
+        help="Run G4 automated checks: Layer 1 -> deck_lint -> snapshot -> visual_review packet",
+    )
+    g4_prep.add_argument("deck_dir")
+    g4_prep.add_argument("--exemplars", type=Path, default=None)
+    g4_prep.add_argument("--no-local-fonts", action="store_true")
+    g4_prep.add_argument("--fonts-dir", type=Path, default=None)
+    g4_prep.add_argument("--json", action="store_true")
+    g4_prep.set_defaults(func=_command_g4_prepare)
+
+    g4_ver = subparsers.add_parser(
+        "g4-verify",
+        help="Verify full Gate G4 pass (guard + Layer 1 + deck_lint + visual_review check)",
+    )
+    g4_ver.add_argument("deck_dir")
+    g4_ver.add_argument("--md", type=Path, default=None)
+    g4_ver.add_argument("--json", action="store_true")
+    g4_ver.set_defaults(func=_command_g4_verify)
 
     return parser
 

@@ -50,7 +50,7 @@ def test_build_image_plan_composes_art_direction_and_safe_zone(tmp_path: Path) -
     assert item.slide_id == "02_thesis"
     assert item.image_id == "desk-notebook"
     assert item.aspect == "3:4"
-    assert item.target_size == (540, 720)
+    assert item.target_size == (1080, 1440)
     assert item.safe_zone == "left"
     assert "Art direction:" in item.art_directed_prompt
     assert "Soft diffused natural daylight" in item.art_directed_prompt
@@ -72,9 +72,9 @@ def test_build_image_plan_uses_dark_lighting_cues_for_dark_palette(
 
 
 def test_normalize_aspect_variants_and_rejects_unknown() -> None:
-    assert image_pipeline.normalize_aspect(None) == ("16:9", (1280, 720))
-    assert image_pipeline.normalize_aspect("16x9") == ("16:9", (1280, 720))
-    assert image_pipeline.normalize_aspect("3/4") == ("3:4", (540, 720))
+    assert image_pipeline.normalize_aspect(None) == ("16:9", (1920, 1080))
+    assert image_pipeline.normalize_aspect("16x9") == ("16:9", (1920, 1080))
+    assert image_pipeline.normalize_aspect("3/4") == ("3:4", (1080, 1440))
     with pytest.raises(ValueError, match="Unsupported image aspect"):
         image_pipeline.normalize_aspect("21:9")
 
@@ -158,10 +158,10 @@ def test_postprocess_image_applies_aspect_fit_and_safe_zone_scrim(
     )
     assert result_path == dst
     with Image.open(dst) as out:
-        assert out.size == (1280, 720)
-        left_lum = ImageStat.Stat(out.crop((0, 0, 80, 720)).convert("L")).mean[0]
+        assert out.size == (1920, 1080)
+        left_lum = ImageStat.Stat(out.crop((0, 0, 120, 1080)).convert("L")).mean[0]
         interior_right_lum = ImageStat.Stat(
-            out.crop((900, 100, 1160, 620)).convert("L")
+            out.crop((1350, 150, 1740, 930)).convert("L")
         ).mean[0]
         assert left_lum < 120
         assert interior_right_lum > 215
@@ -190,15 +190,16 @@ def test_postprocess_image_edge_fade_and_palette_harmony(tmp_path: Path) -> None
         edge_fade=False,
     )
     with Image.open(faded_dst) as faded, Image.open(sharp_dst) as sharp:
-        # Outer 1px border of edge-faded image melts into bg_hex (#0B0F17 -> lum ~16).
+        w, h = faded.size
+        # Outer 4px border of edge-faded image melts into bg_hex (#0B0F17 -> lum ~16).
         faded_border_lum = ImageStat.Stat(
-            faded.crop((1276, 200, 1280, 520)).convert("L")
+            faded.crop((w - 4, 200, w, h - 200)).convert("L")
         ).mean[0]
         sharp_border_lum = ImageStat.Stat(
-            sharp.crop((1276, 200, 1280, 520)).convert("L")
+            sharp.crop((w - 4, 200, w, h - 200)).convert("L")
         ).mean[0]
         # Interior of sharp image reflects gentle 6% palette harmony blend (<245).
-        sharp_center = sharp.getpixel((640, 360))
+        sharp_center = sharp.getpixel((w // 2, h // 2))
         assert faded_border_lum < 40
         assert sharp_border_lum > 215
         assert sharp_center[0] < 240
@@ -227,13 +228,13 @@ def test_select_candidates_postprocesses_and_updates_storyboard(
     )
     assert sel.ok, sel.errors
     assert sel.storyboard_updated is True
-    out_img = deck / "images" / "desk-notebook.png"
+    out_img = deck / "images" / "desk-notebook.jpg"
     assert out_img.is_file()
     with Image.open(out_img) as img:
-        assert img.size == (540, 720)
+        assert img.size == (1080, 1440)
 
     updated_sb = json.loads((deck / "storyboard.json").read_text(encoding="utf-8"))
-    assert updated_sb["slides"][1]["images"][0]["path"] == "images/desk-notebook.png"
+    assert updated_sb["slides"][1]["images"][0]["path"] == "images/desk-notebook.jpg"
 
 
 def test_cli_plan_and_select_roundtrip(tmp_path: Path) -> None:
@@ -286,7 +287,7 @@ def test_cli_plan_and_select_roundtrip(tmp_path: Path) -> None:
     sel_data = json.loads(sel_cmd.stdout)
     assert sel_data["ok"] is True
     assert sel_data["storyboard_updated"] is True
-    assert (deck / "images" / "edge-chip.png").is_file()
+    assert (deck / "images" / "edge-chip.jpg").is_file()
 
 
 # ---------------------------------------------------------------------------
@@ -527,11 +528,12 @@ def test_select_cutout_trims_keeps_alpha_and_reports_size(tmp_path: Path) -> Non
         assert abs(width - height) <= 2
         assert width < 600  # trimmed to the orb plus padding, not the 1254 canvas
         assert image.getpixel((0, 0))[3] == 0
-    with Image.open(deck / "images" / "edge-chip.png") as photo:
-        assert photo.mode == "RGB" and photo.size == (1280, 720)
+    with Image.open(deck / "images" / "edge-chip.jpg") as photo:
+        assert photo.mode == "RGB" and photo.size == (1920, 1080)
     board = json.loads((deck / "storyboard.json").read_text(encoding="utf-8"))
     paths = {img["id"]: img.get("path") for s in board["slides"] for img in s.get("images", [])}
     assert paths["glass-orb"] == "images/glass-orb.png"
+    assert paths["edge-chip"] == "images/edge-chip.jpg"
 
 
 def test_select_rejects_non_transparent_cutout_candidate(tmp_path: Path) -> None:
@@ -545,3 +547,175 @@ def test_select_rejects_non_transparent_cutout_candidate(tmp_path: Path) -> None
     assert not sel.ok
     assert any("not transparent" in e for e in sel.errors)
     assert "edge-chip" in sel.selected
+
+
+# ---------------------------------------------------------------------------
+# M9-T9: configurable edge_fade, prompt dedup/cutout isolation, 2x JPEG, safe_zone enum
+# ---------------------------------------------------------------------------
+
+PRESETS_DIR = Path(__file__).resolve().parents[1] / "skill" / "deck-designer" / "references" / "style-presets"
+
+
+def _make_custom_deck(tmp_path: Path, preset_name: str, images: list[dict]) -> Path:
+    deck = tmp_path / f"deck-{preset_name}"
+    deck.mkdir(parents=True, exist_ok=True)
+    style = json.loads((PRESETS_DIR / f"{preset_name}.json").read_text(encoding="utf-8"))
+    (deck / "style.json").write_text(json.dumps(style, ensure_ascii=False, indent=2), encoding="utf-8")
+    board = {
+        "deck": f"test-{preset_name}",
+        "canvas": "ppt169",
+        "language": "zh-CN",
+        "motion_language": style["motion_language"],
+        "slides": [
+            {
+                "id": "01_cover",
+                "role": "cover",
+                "archetype": "cover-hero",
+                "message": "测试封面页",
+                "content": {"headline": "测试封面"},
+                "hierarchy": ["headline"],
+                "density": "anchor",
+                "images": images,
+                "motion": {
+                    "units": [{"id": "headline", "role": "hero"}],
+                    "transition": "default",
+                },
+            }
+        ],
+    }
+    (deck / "storyboard.json").write_text(json.dumps(board, ensure_ascii=False, indent=2), encoding="utf-8")
+    return deck
+
+
+def test_edge_fade_config_precedence_style_storyboard_safe_zone_and_cli(tmp_path: Path) -> None:
+    # 1. editorial-magazine defaults image_edge_fade=False even with safe_zone='left'
+    deck_ed = _make_custom_deck(
+        tmp_path / "ed",
+        "editorial-magazine",
+        [
+            {"id": "ed-sharp", "role": "split-photo", "aspect": "4:3", "safe_zone": "left", "prompt": "Wooden desk with tea cup"},
+            {"id": "ed-forced", "role": "split-photo", "aspect": "4:3", "safe_zone": "left", "edge_fade": True, "prompt": "Ceramic vase"},
+        ],
+    )
+    cand_dir = deck_ed / "images" / "candidates"
+    cand_dir.mkdir(parents=True)
+    Image.new("RGB", (1448, 1086), (30, 30, 30)).save(cand_dir / "ed-sharp_c1.png")
+    Image.new("RGB", (1448, 1086), (30, 30, 30)).save(cand_dir / "ed-forced_c1.png")
+
+    plan_ed = {item.image_id: item for item in image_pipeline.build_image_plan(deck_ed)}
+    assert plan_ed["ed-sharp"].edge_fade is False
+    assert plan_ed["ed-forced"].edge_fade is True
+
+    sel = image_pipeline.select_candidates(deck_ed, auto_first=True, update_storyboard=True)
+    assert sel.ok, sel.errors
+    assert sel.sizes["ed-sharp"] == (1440, 1080)
+    with Image.open(deck_ed / "images" / "ed-sharp.jpg") as img:
+        assert img.format == "JPEG"
+        assert img.size == (1440, 1080)
+        # Right edge should remain dark (not faded toward cream #F5F0E6)
+        right_lum = ImageStat.Stat(img.crop((1434, 300, 1440, 780)).convert("L")).mean[0]
+        assert right_lum < 80
+    with Image.open(deck_ed / "images" / "ed-forced.jpg") as img:
+        # Right edge faded into cream #F5F0E6 (~240 lum)
+        right_lum = ImageStat.Stat(img.crop((1434, 300, 1440, 780)).convert("L")).mean[0]
+        assert right_lum > 180
+
+    # CLI --no-edge-fade overrides per-image edge_fade=True
+    rc = image_pipeline.main(["select", str(deck_ed), "--auto-first", "--no-edge-fade"])
+    assert rc == 0
+    with Image.open(deck_ed / "images" / "ed-forced.jpg") as img:
+        right_lum = ImageStat.Stat(img.crop((1434, 300, 1440, 780)).convert("L")).mean[0]
+        assert right_lum < 80
+
+    # 2. cn-launch-stage defaults True when safe_zone set, False for full-bleed or safe_zone='none'
+    deck_cn = _make_custom_deck(
+        tmp_path / "cn",
+        "cn-launch-stage",
+        [
+            {"id": "stage-soft", "role": "hero-visual", "aspect": "16:9", "safe_zone": "top", "prompt": "Dark titanium chassis"},
+            {"id": "stage-none", "role": "hero-visual", "aspect": "16:9", "safe_zone": "none", "prompt": "Dark lens"},
+            {"id": "stage-bleed", "role": "full-bleed-backdrop", "aspect": "16:9", "safe_zone": "top", "prompt": "Dark horizon"},
+        ],
+    )
+    plan_cn = {item.image_id: item for item in image_pipeline.build_image_plan(deck_cn)}
+    assert plan_cn["stage-soft"].edge_fade is True
+    assert plan_cn["stage-none"].edge_fade is False
+    assert plan_cn["stage-bleed"].edge_fade is False
+
+
+def test_prompt_assembly_dedup_none_safe_zone_and_cutout_isolation(tmp_path: Path) -> None:
+    cn_style = json.loads((PRESETS_DIR / "cn-launch-stage.json").read_text(encoding="utf-8"))
+    direction = cn_style["image_direction"]
+    deck = _make_custom_deck(
+        tmp_path,
+        "cn-launch-stage",
+        [
+            {
+                "id": "p-dedup",
+                "role": "hero-visual",
+                "aspect": "16:9",
+                "safe_zone": "none",
+                "prompt": f"Sculpted processor core. {direction}",
+            },
+            {
+                "id": "c-core",
+                "role": "hero-cutout",
+                "kind": "cutout",
+                "aspect": "1:1",
+                "prompt": "Floating dark anodized chip module with translucent cyan edge",
+            },
+        ],
+    )
+    plan = {item.image_id: item for item in image_pipeline.build_image_plan(deck)}
+
+    # Deduplication & safe_zone='none' skipped
+    photo_prompt = plan["p-dedup"].art_directed_prompt
+    assert photo_prompt.lower().count("dramatic flagship hardware keynote stage photography") == 1
+    assert "smoothly dissolve" not in photo_prompt
+    assert "Composition negative space" not in photo_prompt
+    assert plan["p-dedup"].safe_zone == ""
+
+    # Cutout does NOT inherit photographic backdrop/haze direction
+    cutout_prompt = plan["c-core"].art_directed_prompt
+    assert "obsidian dark studio backdrop" not in cutout_prompt.lower()
+    assert "horizon haze" not in cutout_prompt.lower()
+    assert "Material & lighting:" in cutout_prompt
+    assert "#22D3EE" in cutout_prompt
+    assert cutout_prompt.rstrip(".").endswith(image_pipeline.TRANSPARENCY_CLAUSE)
+
+
+def test_storyboard_schema_validates_safe_zone_enum_and_edge_fade() -> None:
+    import validate
+
+    base_sb = {
+        "deck": "sz-test",
+        "canvas": "ppt169",
+        "motion_language": "claude",
+        "slides": [
+            {
+                "id": "01_cover",
+                "role": "cover",
+                "archetype": "cover-hero",
+                "message": "test",
+                "content": {},
+                "hierarchy": ["headline"],
+                "density": "anchor",
+                "images": [
+                    {
+                        "id": "hero",
+                        "role": "hero-visual",
+                        "safe_zone": "top-left",
+                        "edge_fade": False,
+                    }
+                ],
+                "motion": {"units": [{"id": "headline", "role": "hero"}], "transition": "default"},
+            }
+        ],
+    }
+    assert validate.validate_data("storyboard", base_sb).ok is True
+
+    bad_sb = json.loads(json.dumps(base_sb))
+    bad_sb["slides"][0]["images"][0]["safe_zone"] = "center"
+    bad_res = validate.validate_data("storyboard", bad_sb)
+    assert bad_res.ok is False
+    assert any("safe_zone" in err for err in bad_res.errors)

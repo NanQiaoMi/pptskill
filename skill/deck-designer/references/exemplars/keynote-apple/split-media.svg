@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F5F7"/>
+  <g id="media" data-pptx-role="decoration" data-pptx-bounds="0 0 960 720">
+    <image href="images/lumen-craft.jpg" x="0" y="0" width="960" height="720" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+  <g id="headline" data-pptx-bounds="652 144 528 144">
+    <text x="652" y="200" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="48" font-weight="700" letter-spacing="-0.8" fill="#1D1D1F">
+      <tspan x="652" dy="0">整块航空铝，</tspan>
+      <tspan x="652" dy="62">一次铣削成型。</tspan>
+    </text>
+  </g>
+  <g id="body" data-pptx-bounds="652 312 508 112">
+    <text x="652" y="348" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">
+      <tspan x="652" dy="0">定制液压阻尼转轴与无级触控调光条</tspan>
+      <tspan x="652" dy="38">隐入机身线条，指尖轻滑即刻贴合环境光。</tspan>
+    </text>
+  </g>
+  <g id="specs" data-pptx-bounds="652 456 508 112">
+    <line x1="652" y1="456" x2="1160" y2="456" stroke="#D2D2D7" stroke-width="1"/>
+    <text x="652" y="516" font-family="'Inter Display', 'Inter', sans-serif" font-size="36" font-weight="700" fill="#0066CC">4.2 mm</text>
+    <text x="652" y="552" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">超薄光学导光板</text>
+    <text x="916" y="516" font-family="'Inter Display', 'Inter', sans-serif" font-size="36" font-weight="700" fill="#1D1D1F">680 g</text>
+    <text x="916" y="552" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">航空铝整机配重</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="100 624 1080 32">
+    <text x="1180" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">05 / 08</text>
+  </g>
+</svg>

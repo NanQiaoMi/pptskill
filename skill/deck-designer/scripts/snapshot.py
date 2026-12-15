@@ -43,6 +43,7 @@ class SnapshotResult:
     warnings: list[str] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
     pptx_images: list[Path] = field(default_factory=list)
+    local_fonts_loaded: bool = False
 
     def to_dict(self) -> dict[str, object]:
         return {
@@ -55,6 +56,7 @@ class SnapshotResult:
             "warnings": list(self.warnings),
             "errors": list(self.errors),
             "pptx_images": [str(path) for path in self.pptx_images],
+            "local_fonts_loaded": self.local_fonts_loaded,
         }
 
 
@@ -110,17 +112,95 @@ def _inline_svg(svg_text: str) -> str:
     return text.strip()
 
 
-def _html_wrapper(svg_text: str, width: int, height: int) -> str:
+GENERIC_CSS_FAMILIES = frozenset(
+    {
+        "serif",
+        "sans-serif",
+        "monospace",
+        "cursive",
+        "fantasy",
+        "system-ui",
+        "-apple-system",
+        "blinkmacsystemfont",
+        "ui-serif",
+        "ui-sans-serif",
+        "ui-monospace",
+    }
+)
+
+
+def _quote_font_family_value(value: str) -> str:
+    """Quote family names containing spaces or digits so Blink never drops them."""
+    parts: list[str] = []
+    for raw in value.split(","):
+        token = raw.strip()
+        if not token:
+            continue
+        if (token.startswith("'") and token.endswith("'")) or (
+            token.startswith('"') and token.endswith('"')
+        ):
+            parts.append(token)
+            continue
+        if token.casefold() in GENERIC_CSS_FAMILIES:
+            parts.append(token)
+            continue
+        if re.search(r"[\s0-9]", token):
+            escaped = token.replace("\\", "\\\\").replace("'", "\\'")
+            parts.append(f"'{escaped}'")
+        else:
+            parts.append(token)
+    return ", ".join(parts)
+
+
+def _normalize_svg_font_families(svg_text: str) -> str:
+    """Normalize SVG font-family attributes in the HTML wrapper copy for Chrome."""
+    return re.sub(
+        r'font-family="([^"]+)"',
+        lambda m: f'font-family="{_quote_font_family_value(m.group(1))}"',
+        svg_text,
+    )
+
+
+def _load_local_font_css(
+    deck_dir: Path | None,
+    *,
+    local_fonts: bool = True,
+    fonts_dir: Path | str | None = None,
+) -> str:
+    if not local_fonts:
+        return ""
+    try:
+        from fonts import build_font_face_css
+    except Exception:
+        return ""
+    try:
+        return build_font_face_css(deck_dir, fonts_dir=fonts_dir)
+    except Exception:
+        return ""
+
+
+def _html_wrapper(
+    svg_text: str,
+    width: int,
+    height: int,
+    *,
+    font_css: str = "",
+) -> str:
+    inlined = _inline_svg(svg_text)
+    if font_css:
+        inlined = _normalize_svg_font_families(inlined)
+    font_block = f"{font_css}\n" if font_css else ""
     return (
         "<!doctype html>\n"
         "<html><head><meta charset=\"utf-8\">"
         "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
         "<style>"
+        f"{font_block}"
         "html,body{margin:0;padding:0;overflow:hidden;background:#FFFFFF;}"
         f"body>svg{{display:block;width:{width}px;height:{height}px;}}"
         "img{display:block;}"
         "</style></head><body>\n"
-        f"{_inline_svg(svg_text)}\n"
+        f"{inlined}\n"
         "</body></html>\n"
     )
 
@@ -171,6 +251,8 @@ def _chrome_command(
     width: int,
     height: int,
     profile_dir: Path,
+    *,
+    virtual_time_budget_ms: int = 1500,
 ) -> list[str]:
     command = [
         chrome,
@@ -186,7 +268,7 @@ def _chrome_command(
         "--disable-extensions",
         "--disable-background-networking",
         "--allow-file-access-from-files",
-        "--virtual-time-budget=1500",
+        f"--virtual-time-budget={virtual_time_budget_ms}",
     ]
     if sys.platform.startswith("linux"):
         command.append("--no-sandbox")
@@ -203,6 +285,8 @@ def _render_svg_with_chrome(
     profile_dir: Path,
     warnings: list[str],
     errors: list[str],
+    *,
+    font_css: str = "",
 ) -> Path | None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     if output_path.exists():
@@ -222,7 +306,7 @@ def _render_svg_with_chrome(
         os.close(descriptor)
         wrapper_path = Path(raw_path)
         wrapper_path.write_text(
-            _html_wrapper(svg_text, width, height),
+            _html_wrapper(svg_text, width, height, font_css=font_css),
             encoding="utf-8",
         )
         command = _chrome_command(
@@ -232,6 +316,7 @@ def _render_svg_with_chrome(
             width,
             height,
             profile_dir,
+            virtual_time_budget_ms=2000 if font_css else 1500,
         )
         try:
             completed = subprocess.run(
@@ -494,6 +579,8 @@ def render_snapshots(
     output_dir: Path | str | None = None,
     contact_sheet: bool = False,
     pptx_path: Path | str | None = None,
+    local_fonts: bool = True,
+    fonts_dir: Path | str | None = None,
 ) -> SnapshotResult:
     """Render every SVG page to PNG and optionally build a contact sheet."""
 
@@ -518,6 +605,13 @@ def render_snapshots(
     )
     snapshots_dir.mkdir(parents=True, exist_ok=True)
 
+    font_css = _load_local_font_css(
+        deck,
+        local_fonts=local_fonts,
+        fonts_dir=fonts_dir,
+    )
+    result.local_fonts_loaded = bool(font_css)
+
     chrome = _find_chrome()
     if svg_files and not chrome:
         result.errors.append(
@@ -541,6 +635,7 @@ def render_snapshots(
                     profile_dir,
                     result.warnings,
                     result.errors,
+                    font_css=font_css,
                 )
                 if rendered is not None:
                     result.images.append(rendered)
@@ -613,6 +708,17 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--no-local-fonts",
+        action="store_true",
+        help="Disable @font-face injection from local .fonts/ directory",
+    )
+    parser.add_argument(
+        "--fonts-dir",
+        type=Path,
+        default=None,
+        help="Optional override for the local fonts directory (default: <repo>/.fonts)",
+    )
+    parser.add_argument(
         "--json",
         action="store_true",
         help="Print a machine-readable SnapshotResult",
@@ -628,6 +734,8 @@ def main(argv: list[str] | None = None) -> int:
         output_dir=args.output,
         contact_sheet=args.contact_sheet,
         pptx_path=args.pptx,
+        local_fonts=not args.no_local_fonts,
+        fonts_dir=args.fonts_dir,
     )
     if args.json:
         print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))

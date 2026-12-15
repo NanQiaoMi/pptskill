@@ -6,14 +6,20 @@
 
 ## 1. 环境光晕与卡片质感（`<defs>`）
 
-严禁使用 CSS `<style>` 或 `class`；所有渐变与柔影全部写在根 `<svg>` 的 `<defs>` 内并用 `url(#id)` 引用。
+> **风格 DNA 硬门禁（必须先核对 `style.json` `forbidden`）**：
+> - **`editorial-magazine`、`swiss-data`**：**严禁**使用 `<radialGradient>` 环境光晕、线性卡片渐变与 `feDropShadow` 阴影。
+> - **`keynote-apple`**：**严禁**卡片容器、硬边框、阴影与装饰性光晕（坚持扁平浅银灰画廊舞台）。
+> - **`cn-launch-stage`**：允许在主数字或 3D 主视觉正后方放 1 枚受控径向冷光与地平线光带（见风格 DNA §3）；禁止给抠图或卡片加矩形投影。
+> - 以下卡片渐变与投影配方**仅限明确允许渐变/阴影/卡片的经典预设（`tier: "legacy"`）**。
 
-### 1.1 柔和环境光晕（`<radialGradient>`）
+严禁使用 CSS `<style>` 或 `class`；所有允许使用的渐变与柔影全部写在根 `<svg>` 的 `<defs>` 内并用 `url(#id)` 引用。
 
-- **浅色纸张/编辑风**：在视觉焦点（如右上角、主数字背后）铺一层极淡的暖色径向光晕（`stop-opacity="0.10" → "0"`），打破纯白/纯米白大面积死板感。
-- **深色科技风**：在主图形或核心 KPI 后方铺冷青/主强调色径向微光（`stop-opacity="0.22" → "0"`），营造景深而非霓虹刺眼感。
+### 1.1 柔和环境光晕（`<radialGradient>` — 仅限允许渐变的风格）
 
-### 1.2 卡片微渐变与统一光源柔影
+- **深色发布会/科技风（`cn-launch-stage` / 允许渐变的 legacy 深色预设）**：在主图形或核心 KPI 后方铺冷青/主强调色径向微光（`stop-opacity="0.18–0.22" → "0"`），营造景深而非霓虹刺眼感。
+- **允许渐变的经典浅色预设（`tier: "legacy"` 如 `warm-editorial`）**：可在视觉焦点铺一层极淡暖色光晕（`stop-opacity="0.10" → "0"`）；**旗舰 `editorial-magazine`、`swiss-data`、`keynote-apple` 严禁使用**。
+
+### 1.2 卡片微渐变与统一光源柔影（仅限允许卡片与阴影的经典预设）
 
 ```xml
 <linearGradient id="cardSurface" x1="0" y1="0" x2="0" y2="1">
@@ -63,17 +69,22 @@
 
 ---
 
-## 4. 图片自然融入（消除“硬贴图感”）
+## 4. 图片自然融入与裁切边界（可配置 `edge_fade`）
 
-使用 `image_pipeline.py select`（默认 `edge_fade=True`）后，图片已具备：
+使用 `image_pipeline.py select` 后，普通照片（`kind: "photo"`）会自动按 2× Retina 分辨率裁切并保存为 JPEG（`images/<id>.jpg`），具备：
 - 与画布背景色协同的微调色（6% 氛围融合 + 柔和对比度）；
-- 基于 cubic smoothstep 的 `safe_zone` 渐变压暗/提亮保护区；
-- 四周平滑羽化渐隐至页面背景色。
+- 当 `safe_zone` 为 `left`/`right`/`top`/`bottom`（或角组合）时，基于 cubic smoothstep 叠加保护区渐变压暗/提亮；
+- **边缘羽化（`edge_fade`）按风格 DNA 与槽位配置决定，不再一刀切强制开启**：
+  - 旗舰 `editorial-magazine`、`swiss-data`、`keynote-apple` 默认 `image_edge_fade: false`——保留**锐利 90° 直角裁切或无羽化出血边**，契合杂志印刷与画廊摄影质感；
+  - `cn-launch-stage` 默认 `image_edge_fade: true`（当设置 `safe_zone` 时柔和融入 `#07090F` 暗场）；
+  - 任何风格下，全幅/出血图（`role` 含 `bleed`）或 `safe_zone` 为空/`"none"` 时，默认关闭羽化；
+  - 可在 `storyboard.json` 单个槽位写 `"edge_fade": true/false`，或在命令行用 `--edge-fade` / `--no-edge-fade` 显式覆盖。
 
 因此**在 SVG 内摆图时**：
-1. **分栏/半幅插图**：优先去掉 `1px` 四边硬框，让羽化边缘直接融入纸张或深色画布，只在图片角落用细 `L` 角标或极简 `FIG. 01` 图注轻轻定锚（放进 `data-pptx-role="decoration"`）。
-2. **全幅背景图**：放进 `<g id="backdrop" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">`，配合安全区文字即可获得零缝隙融合。
-3. **严格等比**：`<image width height>` 必须与导出 PNG 的真实纵横比一致，并保持 `preserveAspectRatio="xMidYMid slice"`。
+1. **杂志/画廊直角与出血图（`edge_fade=false`）**：直接贴齐网格栏线或向画布边缘出血，不加圆角与厚重阴影；图注放在图外（≥ 16px）。
+2. **暗场/柔边插图（`edge_fade=true`）**：去掉 `1px` 四边硬框，让羽化边缘自然融入背景色。
+3. **全幅背景图**：放进 `<g id="backdrop" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">`，配合 `safe_zone` 保护区即可获得清晰文字可读性。
+4. **严格等比**：`<image width height>` 必须与导出图片（`images/<id>.jpg`）的真实纵横比一致，并保持 `preserveAspectRatio="xMidYMid slice"`。
 
 ---
 
@@ -84,7 +95,7 @@
 ### 5.1 写提示词
 
 - 只描述**一个**主体和材质，例如 `frosted glass torus with soft teal inner glow`、`three translucent ribbon swooshes in warm terracotta`、`small ceramic plant pot with eucalyptus sprigs`；
-- 颜色交给流水线（自动注入 `palette.accent` / `palette.muted`），不要写背景色；透明底约束段落也由流水线自动追加；
+- 颜色与抠图专属材质灯光由流水线根据 `palette` 自动注入（不会注入含背景/地平线的摄影 `image_direction`），不要写背景色；透明底约束段落也由流水线自动追加；
 - 风格与 deck 一致：编辑风用纸、陶瓷、植物、黄铜；科技风用玻璃、金属、发光体、几何体。
 
 ### 5.2 摆放配方

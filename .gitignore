@@ -1,6 +1,8 @@
 .venv/
+.fonts/
 work/
 vendor/ppt-master/
+.fonts/
 .env
 .env.*
 !.env.example

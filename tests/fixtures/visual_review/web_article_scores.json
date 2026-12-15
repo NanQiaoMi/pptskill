@@ -1,0 +1,192 @@
+{
+  "reviewer": "agent-vision-audit",
+  "notes": "对 samples/web-article（暖色编辑 warm-editorial）渲染 PNG 的首轮真实视觉评审。全套虽配色克制且图2摄影质量佳，但后三页反复出现带阴影白卡片+顶色条+圆角图标徽章及图3药丸胶囊，直接违背 warm-editorial 无圆角无阴影的编辑风 DNA，整体呈明显模板感，不达交付阈值。",
+  "slides": {
+    "01_cover": {
+      "scores": {
+        "focal_hierarchy": {
+          "score": 3,
+          "observation": "左侧两行大标题“好文档，胜过十场同步会。”占据主视觉，但右侧同时堆叠超大淡色双引号、纸飞机抠图和白底 READING TIME 10 MIN 卡片，无引用语境的淡引号分散了右栏焦点。"
+        },
+        "whitespace_breathing": {
+          "score": 3,
+          "observation": "外边距充裕，但标题右缘（x≈580）与右侧细竖线（x≈940）之间形成一块偏空的中间过渡带，右栏三件元素纵向堆叠略显零碎。"
+        },
+        "grid_alignment": {
+          "score": 4,
+          "observation": "左栏眉眼、主标题、副标题与左下页脚严格共享同一左对齐轴线；顶部与底部细分割线及四角裁切线框构图齐整。"
+        },
+        "typography_craft": {
+          "score": 3,
+          "observation": "标题短促且句号用赤陶色点睛，但 style.json 指定 SimSun 衬线在渲染中回退为无衬线黑体，与粗体 Georgia 英文眉眼及 10 MIN 风格割裂，副标题字号偏轻。"
+        },
+        "color_restraint": {
+          "score": 4,
+          "observation": "严格控制在暖纸底、深墨文与少量赤陶强调色（顶短线、句号、READING TIME），明暗对比干净可读。"
+        },
+        "image_integration": {
+          "score": 3,
+          "observation": "右侧纸飞机透明抠图边缘干净、纸张暖色与底色协调，但夹在淡引号与方形白卡之间，略显独立贴纸感。"
+        },
+        "style_consistency": {
+          "score": 3,
+          "observation": "细线与裁切角标有杂志封面意向，但右侧方框 READING TIME 小组件、装饰引号及中文无衬线回退让页面偏离纯粹暖色编辑风。"
+        },
+        "distance_legibility": {
+          "score": 4,
+          "observation": "缩到 25% 缩略图条时，两行主标题与右侧纸飞机剪影在 2 秒内清晰可辨，仅副标题与 10 MIN 标签偏淡。"
+        }
+      },
+      "overall_note": "四页中相对干净的封面页，但右侧信息卡片与无意义引号削弱了编辑风纯粹度，中文衬线未落地导致模板感仍明显。",
+      "rework": [
+        {
+          "owning_layer": "authoring",
+          "dimension": "style_consistency",
+          "action": "删除右侧无语义淡引号与白底 READING TIME 卡片，改用纯细线与编辑栏排布，放大主标题与纸飞机的非对称张力。"
+        },
+        {
+          "owning_layer": "style",
+          "dimension": "typography_craft",
+          "action": "核查中文衬线字体栈在渲染环境中的回退表现，确保中英文标题气质统一。"
+        }
+      ]
+    },
+    "02_thesis": {
+      "scores": {
+        "focal_hierarchy": {
+          "score": 3,
+          "observation": "左上赤陶色 68% 与右侧暖光书桌摄影构成分栏焦点，但左下角厚重的带阴影白卡片抢走了主数据的注意力，使左栏被拆成两段竞争区域。"
+        },
+        "whitespace_breathing": {
+          "score": 3,
+          "observation": "左右分栏大结构尚可，但左下白卡片内部仅两行灰字却留出大块底白，淡色大号 01 水印悬在 68% 与竖线之间显得多余。"
+        },
+        "grid_alignment": {
+          "score": 3,
+          "observation": "左栏文字对齐整齐，但右图左下角赤陶裁切角标直接压穿底部页脚水平分割线，右上角标也紧贴 FIG. 01 图注。"
+        },
+        "typography_craft": {
+          "score": 3,
+          "observation": "粗体 Georgia 68% 与无衬线黑体中文副标题、卡片内粗体 140 混排质感不统一，正文行距偏松散。"
+        },
+        "color_restraint": {
+          "score": 4,
+          "observation": "赤陶强调色与木桌暖光呼应良好，主文与卡片文字对比度清晰，未引入杂色。"
+        },
+        "image_integration": {
+          "score": 4,
+          "observation": "右侧暖光木桌与笔记本摄影画质细腻，四边向暖纸底色自然羽化融合，是全套品质最高的视觉资产，仅四角裁切线略微打断柔边。"
+        },
+        "style_consistency": {
+          "score": 2,
+          "observation": "style.json 明确要求无圆角、无阴影的编辑栏样式，但左下却放置带投影的白卡片、粗顶色条与圆角图标底块，滑入典型 SaaS/AI 模板感。"
+        },
+        "distance_legibility": {
+          "score": 4,
+          "observation": "25% 缩略图下 68% 大数字与右侧暖光书桌图一眼可辨，分栏剪影明确。"
+        }
+      },
+      "overall_note": "右侧羽化摄影出色，但左下带阴影顶条白卡与角标压页脚线直接拉低了风格一致性与细节品质。",
+      "rework": [
+        {
+          "owning_layer": "authoring",
+          "dimension": "style_consistency",
+          "action": "移除左下带投影白卡片与圆角图标底块，改为 1px 细上分隔线直接承托编辑正文；移走压穿页脚线的右图裁切角标。"
+        }
+      ]
+    },
+    "03_shift": {
+      "scores": {
+        "focal_hierarchy": {
+          "score": 2,
+          "observation": "作为 statement 原型页，顶部却并排塞入重复的 68%、白色药丸胶囊、超大淡色 02，下方又铺开两张等大带阴影白卡片，全页缺乏唯一视觉主角。"
+        },
+        "whitespace_breathing": {
+          "score": 3,
+          "observation": "底部两张白卡片高度过大，每张卡内仅两行短字导致下半区大面积死白空洞。"
+        },
+        "grid_alignment": {
+          "score": 3,
+          "observation": "左缘与两栏卡片底边齐平，但中间白色药丸胶囊在 68% 与 02 之间水平位置悬空，未对齐任何栏目基准线。"
+        },
+        "typography_craft": {
+          "score": 2,
+          "observation": "一页混杂眉眼、超大 68%、胶囊内极小对比字（约 13-14px 拥挤难读）、粗体中文主张与双卡标题正文，字阶与气质失控。"
+        },
+        "color_restraint": {
+          "score": 3,
+          "observation": "未越出基础色板，但左卡赤陶顶条、右卡黑顶条的区分缺乏明确语义，视觉显得刻意拼凑。"
+        },
+        "image_integration": {
+          "score": 3,
+          "observation": "纯排版页无配图；两枚线性小图标清晰，但套在浅色圆角方块底徽章里显得像通用 UI 控件而非编辑版式。"
+        },
+        "style_consistency": {
+          "score": 2,
+          "observation": "同时出现圆角药丸胶囊（12 MIN 静默阅读—替代 30 MIN 同步打断）、带阴影顶条双白卡与圆角图标徽章，属于典型的 SaaS 仪表盘/AI 模板感，严重违背暖色编辑 DNA。"
+        },
+        "distance_legibility": {
+          "score": 3,
+          "observation": "25% 缩略图下仅 68% 可读，中间药丸胶囊完全糊成细白条，底部双卡剪影与前后页高度雷同。"
+        }
+      },
+      "overall_note": "全套最弱的一页：statement 原型被做成了药丸标签+双阴影白卡的 SaaS 模板页，违背 style DNA 且缺乏焦点。",
+      "rework": [
+        {
+          "owning_layer": "storyboard",
+          "dimension": "focal_hierarchy",
+          "action": "回归纯粹 statement 原型，明确单一核心大字主张，去掉与第 2 页重复的 68% 或改为聚焦“12 分钟 vs 30 分钟”单焦点对照。"
+        },
+        {
+          "owning_layer": "authoring",
+          "dimension": "style_consistency",
+          "action": "彻底删除药丸胶囊与带阴影双白卡，改用报刊两栏无框细线排版与大字阶主主张，消除极小字号。"
+        }
+      ]
+    },
+    "04_closing": {
+      "scores": {
+        "focal_hierarchy": {
+          "score": 3,
+          "observation": "上方主标题“从下一份备忘录开始。”与咖啡杯较醒目，但下方三张等大带阴影白卡体量偏重，使收尾锚点页退化为普通三列特性页。"
+        },
+        "whitespace_breathing": {
+          "score": 2,
+          "observation": "三张高大白卡片每张仅放一枚小图标和一句 8 字短语，卡内留出超过一半的死白空洞，卡片下方到页脚又空出大段无意留白。"
+        },
+        "grid_alignment": {
+          "score": 4,
+          "observation": "三栏卡片等宽等高、栏距均匀，左缘与标题及页脚严格对齐。"
+        },
+        "typography_craft": {
+          "score": 3,
+          "observation": "文案精炼无断行问题，但三张卡只用单一粗细排布且 Georgia 数字与中文无衬线风格割裂，缺乏收尾仪式感。"
+        },
+        "color_restraint": {
+          "score": 3,
+          "observation": "整体色板克制，但三张卡顶条呈赤陶/黑/赤陶交替，缺少语义依据。"
+        },
+        "image_integration": {
+          "score": 3,
+          "observation": "右上陶瓷咖啡杯透明抠图质感自然，但悬空漂浮在淡色 03 水印旁，缺少视觉落脚点。"
+        },
+        "style_consistency": {
+          "score": 2,
+          "observation": "连续第三页重复带阴影白卡+厚顶色条+圆角图标底块的通用模板套路，违背 warm-editorial 无圆角无阴影的编辑风格。"
+        },
+        "distance_legibility": {
+          "score": 3,
+          "observation": "25% 缩略图下主标题与咖啡杯可见，但下方三张空洞白卡退化为三块苍白矩形，且 2/3/4 页整体缩略图节奏单调雷同。"
+        }
+      },
+      "overall_note": "收尾页变成三张半空的带阴影白卡片，既破坏了 anchor 密度留白张力，也坐实了全套后三页的模板重复感。",
+      "rework": [
+        {
+          "owning_layer": "authoring",
+          "dimension": "whitespace_breathing",
+          "action": "取消三张高大阴影白卡，改用紧凑的三条横排细线清单或深色锚点底收尾，消除卡内大面积死白并拉开全套明暗节奏。"
+        }
+      ]
+    }
+  }
+}

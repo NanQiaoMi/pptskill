@@ -1,0 +1,26 @@
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#F5F0E6" data-pptx-role="background"/>
+
+  <g id="masthead" data-pptx-role="header" data-pptx-bounds="84 44 1112 48">
+    <text x="84" y="72" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="600" letter-spacing="1.2" fill="#A63D2F">卷四 · 编辑观察</text>
+    <text x="1196" y="72" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5F584F">青溪样本</text>
+    <rect x="84" y="88" width="1112" height="1" fill="#C9BFA9"/>
+  </g>
+
+  <g id="headline" data-pptx-bounds="84 168 1112 224">
+    <text x="84" y="256" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="72" font-weight="600" letter-spacing="-1.2" fill="#1B1917">小城真正的竞争力，<tspan x="84" dy="96">在于留住<tspan fill="#A63D2F">「慢」</tspan>的耐心。</tspan></text>
+  </g>
+
+  <g id="commentary" data-pptx-bounds="84 424 1112 152">
+    <rect x="84" y="428" width="1112" height="2" fill="#1B1917"/>
+    <text x="84" y="486" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="600" fill="#A63D2F">编者评述</text>
+    <rect x="368" y="458" width="1" height="84" fill="#C9BFA9"/>
+    <text x="404" y="486" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#1B1917">当访客愿住三晚学做一只粗陶茶杯，<tspan x="404" dy="38">手艺便从展柜标本重回日常经济。</tspan></text>
+  </g>
+
+  <g id="folio" data-pptx-role="footer" data-pptx-bounds="84 628 1112 40">
+    <rect x="84" y="628" width="1112" height="1" fill="#C9BFA9"/>
+    <text x="84" y="658" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5F584F">青溪季刊 · 卷四：慢的经济学</text>
+    <text x="1196" y="658" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5F584F">06 / 08</text>
+  </g>
+</svg>

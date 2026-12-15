@@ -205,16 +205,16 @@ SVG_03 = SVG_HEADER.format(role="content") + """
     <text x="80" y="168" font-size="40" font-weight="bold" fill="#111111">清晰来自三个动作</text>
   </g>
   <g id="p1" data-pptx-bounds="80 260 340 260">
-    <text x="80" y="320" font-size="20" fill="#111111">统一入口</text>
-    <text x="80" y="360" font-size="20" fill="#6B6B6B">把信息收进一个工作台。</text>
+    <text x="80" y="340" font-size="24" fill="#111111">统一入口</text>
+    <text x="80" y="420" font-size="24" fill="#6B6B6B">把信息收进一个工作台。</text>
   </g>
   <g id="p2" data-pptx-bounds="450 260 340 260">
-    <text x="450" y="320" font-size="20" fill="#111111">减少切换</text>
-    <text x="450" y="360" font-size="20" fill="#6B6B6B">让上下文留在原地。</text>
+    <text x="450" y="340" font-size="24" fill="#111111">减少切换</text>
+    <text x="450" y="420" font-size="24" fill="#6B6B6B">让上下文留在原地。</text>
   </g>
   <g id="p3" data-pptx-bounds="820 260 340 260">
-    <text x="820" y="320" font-size="20" fill="#111111">沉淀决策</text>
-    <text x="820" y="360" font-size="20" fill="#6B6B6B">会议结束即形成记录。</text>
+    <text x="820" y="340" font-size="24" fill="#111111">沉淀决策</text>
+    <text x="820" y="420" font-size="24" fill="#6B6B6B">会议结束即形成记录。</text>
   </g>
 </svg>
 """
@@ -779,6 +779,63 @@ def test_snapshot_cli_json(tmp_path: Path):
     assert payload["ok"] is True
     assert payload["backend"] == "chrome"
     assert payload["contact_sheet"]
+
+
+def test_snapshot_local_fonts_flag_and_wrapper(tmp_path: Path):
+    deck = tmp_path / "snapshot-local-fonts"
+    (deck / "svg_output").mkdir(parents=True)
+    svg_with_serif = SVG_01.replace(
+        'font-family="Segoe UI, Microsoft YaHei"',
+        'font-family="Source Serif 4, Noto Serif SC"',
+    )
+    (deck / "svg_output" / "01_cover.svg").write_text(
+        svg_with_serif,
+        encoding="utf-8",
+    )
+
+    # Create a tiny local font fixture dir so this test runs offline
+    fonts_dir = tmp_path / "fonts"
+    fonts_dir.mkdir()
+    (fonts_dir / "SourceSerif4-Regular.ttf").write_bytes(b"placeholder")
+    (fonts_dir / "NotoSerifSC-Regular.ttf").write_bytes(b"placeholder")
+
+    font_css = snapshot._load_local_font_css(
+        deck,
+        local_fonts=True,
+        fonts_dir=fonts_dir,
+    )
+    assert "@font-face{" in font_css
+    assert "font-family:'Source Serif 4';" in font_css
+    assert "font-display:block;" in font_css
+    assert snapshot._load_local_font_css(
+        deck,
+        local_fonts=False,
+        fonts_dir=fonts_dir,
+    ) == ""
+
+    wrapper = snapshot._html_wrapper(svg_with_serif, 1280, 720, font_css=font_css)
+    assert "@font-face{" in wrapper
+    assert "font-family=\"'Source Serif 4', 'Noto Serif SC'\"" in wrapper
+
+    # CLI --no-local-fonts disables local font loading
+    completed = subprocess.run(
+        [
+            sys.executable,
+            "-B",
+            str(SNAPSHOT_SCRIPT),
+            str(deck),
+            "--no-local-fonts",
+            "--json",
+        ],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=False,
+    )
+    assert completed.returncode == 0, completed.stderr + completed.stdout
+    payload = json.loads(completed.stdout)
+    assert payload["ok"] is True
+    assert payload["local_fonts_loaded"] is False
 
 
 # ---------------------------------------------------------------------------

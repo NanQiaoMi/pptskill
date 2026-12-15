@@ -2,6 +2,7 @@
   "name": "柔和现代",
   "description": "浅灰蓝底、靛蓝强调与大圆角卡片，亲和、清晰，适合教学与产品说明。",
   "preset": "soft-modern",
+  "tier": "legacy",
   "engine": {
     "visual_style": "soft-rounded",
     "mode": "instructional"

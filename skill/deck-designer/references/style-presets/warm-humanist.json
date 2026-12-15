@@ -2,6 +2,7 @@
   "name": "温暖人文",
   "description": "奶油纸色、衬线标题与手绘下划线，像一封写给观众的长信，适合文化与价值观叙事。",
   "preset": "warm-humanist",
+  "tier": "legacy",
   "engine": {
     "visual_style": "ink-notes",
     "mode": "narrative"

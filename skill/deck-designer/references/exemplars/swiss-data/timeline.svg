@@ -1,0 +1,53 @@
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-role="background"/>
+
+  <g id="headline" data-pptx-bounds="64 48 1152 104">
+    <rect x="64" y="48" width="48" height="4" fill="#D92B2B"/>
+    <text x="64" y="112" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="44" font-weight="700" letter-spacing="-0.6" fill="#0F0F10">五年路网演进：三次关键提速</text>
+    <rect x="64" y="140" width="1152" height="2" fill="#0F0F10"/>
+  </g>
+
+  <g id="milestones" data-pptx-bounds="64 200 1152 340">
+    <!-- Highlight phase background (2024-2026 fast-track period, flat rx=0, balanced padding) -->
+    <rect x="636" y="212" width="580" height="316" fill="#F4F4F5"/>
+    <rect x="636" y="212" width="580" height="3" fill="#D92B2B"/>
+
+    <!-- Horizontal precision timeline axis -->
+    <rect x="64" y="372" width="572" height="2" fill="#0F0F10"/>
+    <rect x="636" y="371" width="580" height="4" fill="#D92B2B"/>
+
+    <!-- Node 1: 2021 (x=64, w=260) -->
+    <rect x="64" y="367" width="12" height="12" fill="#0F0F10"/>
+    <rect x="69" y="379" width="1" height="20" fill="#0F0F10"/>
+    <text x="64" y="300" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="44" font-weight="700" fill="#52525B">44.6 分</text>
+    <text x="64" y="352" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#52525B">2021</text>
+    <text x="64" y="422" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">骨干初成<tspan x="64" dy="38" font-weight="400" fill="#52525B">新区仍依赖地面公交</tspan></text>
+
+    <!-- Node 2: 2023 (x=358, w=260) -->
+    <rect x="358" y="367" width="12" height="12" fill="#0F0F10"/>
+    <rect x="363" y="379" width="1" height="20" fill="#0F0F10"/>
+    <text x="358" y="300" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="44" font-weight="700" fill="#0F0F10">42.1 分</text>
+    <text x="358" y="352" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">2023</text>
+    <text x="358" y="422" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">微循环接驳<tspan x="358" dy="38" font-weight="400" fill="#52525B">重点站通 5 分接驳</tspan></text>
+
+    <!-- Node 3: 2024 (x=652, w=260) -->
+    <rect x="652" y="367" width="12" height="12" fill="#D92B2B"/>
+    <rect x="657" y="379" width="1" height="20" fill="#D92B2B"/>
+    <text x="652" y="300" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="44" font-weight="700" fill="#D92B2B">39.8 分</text>
+    <text x="652" y="352" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">2024</text>
+    <text x="652" y="422" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">快线贯通<tspan x="652" dy="38" font-weight="400" fill="#52525B">城东启用大站直达</tspan></text>
+
+    <!-- Node 4: 2026 (x=946, w=254) -->
+    <rect x="946" y="367" width="12" height="12" fill="#D92B2B"/>
+    <rect x="951" y="379" width="1" height="20" fill="#D92B2B"/>
+    <text x="946" y="300" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="44" font-weight="700" fill="#D92B2B">38.4 分</text>
+    <text x="946" y="352" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">2026</text>
+    <text x="946" y="422" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">同台换乘<tspan x="946" dy="38" font-weight="400" fill="#52525B">82% 站点 3 分换乘</tspan></text>
+  </g>
+
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 608 1152 52">
+    <rect x="64" y="608" width="1152" height="1" fill="#D4D4D8"/>
+    <text x="64" y="644" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#52525B">口径：四都市圈年度工作日单程平均通勤时耗与路网里程碑对照（示例数据）</text>
+    <text x="1216" y="644" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="600" fill="#52525B">07 / 08</text>
+  </g>
+</svg>

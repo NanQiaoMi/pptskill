@@ -2,14 +2,16 @@
 """M7/M8 local OpenAI-compatible image generation, candidate picking, and Pillow postprocessing.
 
 Image kinds (storyboard images[].kind):
-  photo  — opaque art-directed image; select applies palette harmony, safe-zone scrim
-           and edge feather, then flattens onto style.palette.bg.
-  cutout — transparent-background decorative asset (M8). The prompt always carries an
-           explicit transparency clause and the request passes background=transparent.
+  photo  — opaque art-directed image; select applies palette harmony, optional safe-zone
+           scrim and configurable edge feather, flattens onto style.palette.bg, and saves
+           a Retina-ready JPEG (images/<id>.jpg).
+  cutout — transparent-background decorative asset (M8). The prompt carries cutout-specific
+           material/lighting guidance (never photographic backdrop/haze direction) plus an
+           explicit transparency clause, and the request passes background=transparent.
            Every candidate is verified to have a real alpha channel (no painted
            checkerboard); failures retry once with a stronger clause, then fall back to a
            flat magenta plate that is chroma-keyed locally. select trims to the visible
-           subject and keeps RGBA.
+           subject and keeps RGBA PNG (images/<id>.png).
 
 Stages:
   1. plan     — Build art-directed prompts from storyboard.json + style.json.
@@ -66,13 +68,16 @@ MIN_VISIBLE_RATIO = 0.03
 MIN_CLEAR_BORDER_RATIO = 0.80
 
 ASPECT_DIMENSIONS: dict[str, tuple[int, int]] = {
-    "16:9": (1280, 720),
-    "4:3": (960, 720),
-    "3:2": (1080, 720),
-    "1:1": (720, 720),
-    "3:4": (540, 720),
+    "16:9": (1920, 1080),
+    "4:3": (1440, 1080),
+    "3:2": (1620, 1080),
+    "1:1": (1080, 1080),
+    "3:4": (1080, 1440),
 }
 
+PHOTO_JPEG_QUALITY = 90
+SHARP_EDGE_FLAGSHIP_PRESETS = frozenset({"editorial-magazine", "swiss-data", "keynote-apple"})
+_FULL_BLEED_ROLE_TOKENS = ("full-bleed", "full_bleed", "fullbleed", "bleed")
 _DIRECTION_TOKENS = ("left", "right", "top", "bottom")
 
 
@@ -88,6 +93,8 @@ class ImagePlanItem:
     target_size: tuple[int, int]
     existing_path: str | None = None
     kind: str = "photo"
+    edge_fade: bool = False
+    storyboard_edge_fade: bool | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -100,6 +107,7 @@ class ImagePlanItem:
             "safe_zone": self.safe_zone,
             "aspect": self.aspect,
             "target_size": list(self.target_size),
+            "edge_fade": self.edge_fade,
             "existing_path": self.existing_path,
         }
 
@@ -328,6 +336,59 @@ def _smoothstep(t: float) -> float:
     return clamped * clamped * (3.0 - 2.0 * clamped)
 
 
+def _already_contains_direction(subject_prompt: str, image_direction: str) -> bool:
+    subj_norm = re.sub(r"\s+", " ", subject_prompt.strip()).casefold()
+    dir_norm = re.sub(r"\s+", " ", image_direction.strip().rstrip(".")).casefold()
+    if not subj_norm or not dir_norm:
+        return False
+    if dir_norm in subj_norm:
+        return True
+    if len(dir_norm) >= 60 and dir_norm[:60] in subj_norm:
+        return True
+    return False
+
+
+def _normalize_safe_zone(raw: str | None) -> str:
+    cleaned = str(raw or "").strip()
+    if cleaned.casefold() in ("", "none"):
+        return ""
+    return cleaned
+
+
+def resolve_edge_fade(
+    *,
+    style: dict[str, Any] | None,
+    safe_zone: str,
+    role: str = "",
+    storyboard_edge_fade: bool | None = None,
+    cli_edge_fade: bool | None = None,
+) -> bool:
+    """Resolve whether photo perimeter edge feathering should run.
+
+    Precedence:
+      1. CLI override (--edge-fade / --no-edge-fade)
+      2. Storyboard per-image images[].edge_fade
+      3. Full-bleed role or empty/'none' safe_zone -> False
+      4. Style-level style.json image_edge_fade
+      5. Fallback: False for sharp flagship presets, True otherwise
+    """
+    if cli_edge_fade is not None:
+        return bool(cli_edge_fade)
+    if storyboard_edge_fade is not None:
+        return bool(storyboard_edge_fade)
+    normalized_sz = _normalize_safe_zone(safe_zone)
+    role_lower = (role or "").strip().casefold()
+    if not normalized_sz or any(tok in role_lower for tok in _FULL_BLEED_ROLE_TOKENS):
+        return False
+    if isinstance(style, dict):
+        if isinstance(style.get("image_edge_fade"), bool):
+            return bool(style["image_edge_fade"])
+        preset = str(style.get("preset") or "").strip().casefold()
+        if preset in SHARP_EDGE_FLAGSHIP_PRESETS:
+            return False
+    return True
+
+
 def _compose_art_directed_prompt(
     *,
     subject_prompt: str,
@@ -344,7 +405,7 @@ def _compose_art_directed_prompt(
         else "Moody studio rim lighting, deep low-key shadows, atmospheric depth"
     )
     parts = [subject_prompt.strip().rstrip(".")]
-    if image_direction.strip():
+    if image_direction.strip() and not _already_contains_direction(subject_prompt, image_direction):
         parts.append(f"Art direction: {image_direction.strip().rstrip('.')}")
     if role.strip():
         parts.append(f"Visual role: {role.strip()}")
@@ -353,9 +414,10 @@ def _compose_art_directed_prompt(
         f"cohesive color harmony with background {palette_bg}"
         + (f" and accent {palette_accent}" if palette_accent.strip() else "")
     )
-    if safe_zone.strip():
+    normalized_sz = _normalize_safe_zone(safe_zone)
+    if normalized_sz:
         parts.append(
-            f"Composition negative space: smoothly dissolve the {safe_zone.strip()} edge into "
+            f"Composition negative space: smoothly dissolve the {normalized_sz} edge into "
             f"clean, uncluttered, low-contrast negative space matching {palette_bg} for typography overlay"
         )
     parts.append("No embedded text, no letters, no labels, no watermarks, no logos")
@@ -381,18 +443,31 @@ CHROMA_CLAUSE = (
 def _compose_cutout_prompt(
     *,
     subject_prompt: str,
-    image_direction: str,
+    image_direction: str = "",
+    cutout_direction: str = "",
     role: str,
     palette_bg: str,
     palette_accent: str = "",
     palette_muted: str = "",
 ) -> str:
-    """Art-directed prompt for a transparent decorative cutout (always ends with the alpha clause)."""
+    """Art-directed prompt for a transparent decorative cutout (never injects photo backdrop direction)."""
+    del image_direction  # Photographic backdrop/horizon direction conflicts with alpha transparency.
     luminance = _relative_luminance(_hex_to_rgb(palette_bg))
     surface_cue = "a light paper-toned slide" if luminance >= 0.5 else "a deep dark slide"
     parts = [subject_prompt.strip().rstrip(".")]
-    if image_direction.strip():
-        parts.append(f"Art direction: {image_direction.strip().rstrip('.')}")
+    if cutout_direction.strip():
+        parts.append(f"Material & lighting: {cutout_direction.strip().rstrip('.')}")
+    elif luminance < 0.5:
+        accent_hint = f"accented with a razor-clean {palette_accent.strip()} rim highlight" if palette_accent.strip() else "with a crisp studio rim highlight"
+        parts.append(
+            "Material & lighting: sculpted dark anodized metal and precision frosted glass micro-texture, "
+            f"{accent_hint}, clean self-contained studio specular highlights on the object only"
+        )
+    else:
+        parts.append(
+            "Material & lighting: tactile matte editorial object finish (ceramic, brushed metal, warm paper, "
+            "or natural botanical detail), soft neutral diffused studio lighting on the object only, crisp silhouette"
+        )
     if role.strip():
         parts.append(f"Visual role: {role.strip()} (decorative cutout asset)")
     colors = [c for c in (palette_accent.strip(), palette_muted.strip()) if c]
@@ -422,6 +497,7 @@ def build_image_plan(deck_dir: Path | str) -> list[ImagePlanItem]:
         raise ValueError(f"Invalid style.json: {'; '.join(st_res.errors)}")
 
     image_direction = str(style.get("image_direction") or "")
+    cutout_direction = str(style.get("cutout_direction") or "")
     palette = style.get("palette") or {}
     palette_bg = str(palette.get("bg") or "#FFFFFF")
     palette_accent = str(palette.get("accent") or "")
@@ -445,13 +521,15 @@ def build_image_plan(deck_dir: Path | str) -> list[ImagePlanItem]:
                 raw_prompt = (
                     f"Editorial visual illustration representing: {slide.get('message', slide_id)}"
                 )
-            safe_zone = str(img.get("safe_zone") or "").strip()
+            safe_zone = _normalize_safe_zone(img.get("safe_zone"))
+            storyboard_edge_fade = img.get("edge_fade") if isinstance(img.get("edge_fade"), bool) else None
             if kind == "cutout":
                 aspect, target_size = normalize_aspect(img.get("aspect") or DEFAULT_CUTOUT_ASPECT)
                 safe_zone = ""
+                effective_edge_fade = False
                 art_prompt = _compose_cutout_prompt(
                     subject_prompt=raw_prompt,
-                    image_direction=image_direction,
+                    cutout_direction=cutout_direction,
                     role=role,
                     palette_bg=palette_bg,
                     palette_accent=palette_accent,
@@ -459,6 +537,12 @@ def build_image_plan(deck_dir: Path | str) -> list[ImagePlanItem]:
                 )
             else:
                 aspect, target_size = normalize_aspect(img.get("aspect"))
+                effective_edge_fade = resolve_edge_fade(
+                    style=style,
+                    safe_zone=safe_zone,
+                    role=role,
+                    storyboard_edge_fade=storyboard_edge_fade,
+                )
                 art_prompt = _compose_art_directed_prompt(
                     subject_prompt=raw_prompt,
                     image_direction=image_direction,
@@ -479,6 +563,8 @@ def build_image_plan(deck_dir: Path | str) -> list[ImagePlanItem]:
                     target_size=target_size,
                     existing_path=img.get("path"),
                     kind=kind,
+                    edge_fade=effective_edge_fade,
+                    storyboard_edge_fade=storyboard_edge_fade,
                 )
             )
     return items
@@ -614,9 +700,9 @@ def postprocess_image(
     aspect: str = DEFAULT_ASPECT,
     safe_zone: str = "",
     bg_hex: str = "#FFFFFF",
-    edge_fade: bool = True,
+    edge_fade: bool = False,
 ) -> Path:
-    """Fit/crop image to canonical aspect dimensions, harmonize palette, scrim, and save PNG."""
+    """Fit/crop image to canonical 2x aspect dimensions, harmonize palette, scrim, and save JPEG/PNG."""
     _, target_size = normalize_aspect(aspect)
     src = Path(src_path)
     dst = Path(dst_path)
@@ -630,12 +716,16 @@ def postprocess_image(
             centering=(0.5, 0.5),
         )
     harmonized = _apply_palette_harmony(fitted, bg_hex=bg_hex)
-    treated = _apply_safe_zone_scrim(harmonized, safe_zone=safe_zone, bg_hex=bg_hex)
+    normalized_sz = _normalize_safe_zone(safe_zone)
+    treated = _apply_safe_zone_scrim(harmonized, safe_zone=normalized_sz, bg_hex=bg_hex)
     if edge_fade:
-        treated = _apply_edge_feather(treated, bg_hex=bg_hex, safe_zone=safe_zone)
+        treated = _apply_edge_feather(treated, bg_hex=bg_hex, safe_zone=normalized_sz)
     rgb = Image.new("RGB", target_size, _hex_to_rgb(bg_hex))
     rgb.paste(treated, mask=treated.split()[3])
-    rgb.save(dst, format="PNG", optimize=True)
+    if dst.suffix.lower() in (".jpg", ".jpeg"):
+        rgb.save(dst, format="JPEG", quality=PHOTO_JPEG_QUALITY, optimize=True, progressive=True)
+    else:
+        rgb.save(dst, format="PNG", optimize=True)
     return dst
 
 
@@ -1231,8 +1321,9 @@ def select_candidates(
     choices: dict[str, int] | None = None,
     auto_first: bool = False,
     update_storyboard: bool = False,
+    edge_fade: bool | None = None,
 ) -> ImageSelectionResult:
-    """Post-process chosen candidate images into images/<id>.png."""
+    """Post-process chosen candidate images into images/<id>.jpg (photo) or images/<id>.png (cutout)."""
     deck = Path(deck_dir).resolve()
     plan = build_image_plan(deck)
     style = _read_json(deck / "style.json")
@@ -1284,8 +1375,8 @@ def select_candidates(
             errors.append(f"Candidate file missing: {src_file}")
             continue
 
-        dst_file = deck / "images" / f"{item.image_id}.png"
         if item.kind == "cutout":
+            dst_file = deck / "images" / f"{item.image_id}.png"
             report = check_transparency(src_file)
             if not report.ok:
                 errors.append(
@@ -1295,13 +1386,21 @@ def select_candidates(
                 continue
             _, size = postprocess_cutout(src_file, dst_file)
         else:
+            dst_file = deck / "images" / f"{item.image_id}.jpg"
+            use_edge_fade = resolve_edge_fade(
+                style=style,
+                safe_zone=item.safe_zone,
+                role=item.role,
+                storyboard_edge_fade=item.storyboard_edge_fade,
+                cli_edge_fade=edge_fade,
+            )
             postprocess_image(
                 src_file,
                 dst_file,
                 aspect=item.aspect,
                 safe_zone=item.safe_zone,
                 bg_hex=bg_hex,
-                edge_fade=True,
+                edge_fade=use_edge_fade,
             )
             size = item.target_size
         selected[item.image_id] = dst_file
@@ -1315,7 +1414,7 @@ def select_candidates(
             for img in slide.get("images") or []:
                 img_id = str(img["id"])
                 if img_id in selected:
-                    img["path"] = f"images/{img_id}.png"
+                    img["path"] = f"images/{selected[img_id].name}"
         sb_res = validate.validate_data("storyboard", storyboard)
         if not sb_res.ok:
             errors.append(f"Updated storyboard failed validation: {'; '.join(sb_res.errors)}")
@@ -1377,11 +1476,26 @@ def _build_parser() -> argparse.ArgumentParser:
     p_gen.add_argument("--force", action="store_true")
     p_gen.add_argument("--json", action="store_true")
 
-    p_sel = sub.add_parser("select", help="Post-process selected candidates into images/<id>.png")
+    p_sel = sub.add_parser("select", help="Post-process selected candidates into images/<id>.{jpg,png}")
     p_sel.add_argument("deck_dir")
     p_sel.add_argument("--choice", action="append", default=[])
     p_sel.add_argument("--auto-first", action="store_true")
     p_sel.add_argument("--update-storyboard", action="store_true")
+    fade_group = p_sel.add_mutually_exclusive_group()
+    fade_group.add_argument(
+        "--edge-fade",
+        dest="edge_fade",
+        action="store_true",
+        default=None,
+        help="Force perimeter edge feathering on selected photo images",
+    )
+    fade_group.add_argument(
+        "--no-edge-fade",
+        dest="edge_fade",
+        action="store_false",
+        default=None,
+        help="Disable perimeter edge feathering (sharp 90-degree / bleed edges)",
+    )
     p_sel.add_argument("--json", action="store_true")
 
     return parser
@@ -1435,6 +1549,7 @@ def main(argv: list[str] | None = None) -> int:
                 choices=parsed_choices,
                 auto_first=args.auto_first,
                 update_storyboard=args.update_storyboard,
+                edge_fade=args.edge_fade,
             )
             if args.json:
                 print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))

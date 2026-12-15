@@ -2,6 +2,7 @@
   "name": "瑞士极简",
   "description": "严格网格、细线与大面积留白，用一处高饱和强调色建立秩序。",
   "preset": "swiss-minimal",
+  "tier": "legacy",
   "engine": {
     "visual_style": "swiss-minimal",
     "mode": "pyramid"

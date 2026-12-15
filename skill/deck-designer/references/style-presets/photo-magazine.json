@@ -2,6 +2,7 @@
   "name": "杂志大图",
   "description": "近黑底、满幅图片框与琥珀强调，视觉冲击强，适合品牌与发布会叙事。",
   "preset": "photo-magazine",
+  "tier": "legacy",
   "engine": {
     "visual_style": "photo-editorial",
     "mode": "showcase"

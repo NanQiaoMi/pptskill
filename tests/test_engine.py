@@ -514,3 +514,503 @@ def test_vendor_tree_has_no_tracked_modifications():
     )
     assert result.returncode == 0, result.stderr
     assert result.stdout.strip() == ""
+
+
+# ---------------------------------------------------------------------------
+# M9 T6 Integration tests: flagship font quoting, DNA + exemplar authoring
+# brief, default font embedding / bundling / graceful skip, and G4 gate wiring
+# ---------------------------------------------------------------------------
+
+PRESET_DIR = REPO_ROOT / "skill" / "deck-designer" / "references" / "style-presets"
+
+
+def _load_preset(name: str) -> dict:
+    return json.loads((PRESET_DIR / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def _import_test_fonts_helper():
+    tests_dir = str(Path(__file__).resolve().parent)
+    if tests_dir not in sys.path:
+        sys.path.insert(0, tests_dir)
+    import test_fonts  # type: ignore
+
+    return test_fonts
+
+
+def _build_flagship_editorial_deck(base_dir: Path) -> Path:
+    """Create a valid 2-slide editorial-magazine deck for M9 integration tests."""
+    deck = engine.init_deck(base_dir / "editorial-deck")
+    style = _load_preset("editorial-magazine")
+    brief = dict(BRIEF)
+    brief["slide_count"] = {"min": 2, "max": 3}
+    storyboard = {
+        "deck": "editorial-m9-test",
+        "canvas": "ppt169",
+        "language": "zh-CN",
+        "motion_language": "claude",
+        "slides": [
+            {
+                "id": "01_cover",
+                "role": "cover",
+                "archetype": "cover-hero",
+                "message": "把创造流接回来",
+                "content": {
+                    "headline": "把创造流接回来",
+                    "subtitle": "编辑部季刊测试样本",
+                },
+                "hierarchy": ["headline", "subtitle"],
+                "density": "anchor",
+                "images": [],
+                "motion": {
+                    "units": [
+                        {"id": "headline", "role": "hero"},
+                        {"id": "subtitle", "role": "secondary"},
+                    ],
+                    "transition": "default",
+                },
+                "notes": "开场定调，先留白再展开观点。",
+            },
+            {
+                "id": "02_metric",
+                "role": "content",
+                "archetype": "big-kpi",
+                "message": "每周找回 8 小时专注时间",
+                "content": {
+                    "metric": "8.2h",
+                    "label": "每周找回深度创作时间",
+                },
+                "hierarchy": ["metric", "label"],
+                "density": "anchor",
+                "images": [],
+                "motion": {
+                    "units": [
+                        {"id": "metric", "role": "hero"},
+                        {"id": "label", "role": "secondary"},
+                    ],
+                    "transition": "default",
+                },
+                "notes": "数字本身即主角。",
+            },
+        ],
+    }
+    write_json(deck / "brief.json", brief)
+    write_json(deck / "style.json", style)
+    write_json(deck / "storyboard.json", storyboard)
+
+    body_stack = engine.canonical_font_stack(style, role="body")
+    display_stack = engine.canonical_font_stack(style, role="display")
+    numeric_stack = engine.canonical_font_stack(style, role="numeric")
+
+    svg_cover = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="cover" font-family="{body_stack}">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F0E6"/>
+  <g id="headline" data-pptx-bounds="84 152 716 200">
+    <text x="84" y="248" font-family="{display_stack}" font-size="76" font-weight="600" fill="#1B1917">把创造流接回来</text>
+  </g>
+  <g id="subtitle" data-pptx-bounds="84 392 640 80">
+    <text x="84" y="440" font-family="{body_stack}" font-size="24" font-weight="400" fill="#5F584F">编辑部季刊排版与字体嵌入测试</text>
+  </g>
+</svg>
+"""
+    svg_kpi = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="{body_stack}">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F0E6"/>
+  <g id="metric" data-pptx-bounds="84 160 600 180">
+    <text x="84" y="296" font-family="{numeric_stack}" font-size="108" font-weight="600" fill="#A63D2F">8.2h</text>
+  </g>
+  <g id="label" data-pptx-bounds="84 384 680 96">
+    <text x="84" y="432" font-family="{body_stack}" font-size="26" font-weight="400" fill="#1B1917">每周找回深度创作时间</text>
+  </g>
+</svg>
+"""
+    (deck / "svg_output" / "01_cover.svg").write_text(svg_cover, encoding="utf-8")
+    (deck / "svg_output" / "02_metric.svg").write_text(svg_kpi, encoding="utf-8")
+    engine.sync_notes(deck)
+    quality = engine.quality_check(deck, stage="final")
+    assert quality["ok"], quality["stdout"] + quality["stderr"]
+    return deck
+
+
+def test_canonical_font_stack_flagship_quoting_and_legacy_preserved():
+    for preset_name in engine.FLAGSHIP_PRESETS:
+        style = _load_preset(preset_name)
+        assert engine.is_flagship_style(style) is True
+        body_stack = engine.canonical_font_stack(style)
+        assert body_stack
+        assert "'" in body_stack
+        # Generic CSS families must remain unquoted
+        for generic in ("sans-serif", "serif", "monospace"):
+            assert f"'{generic}'" not in body_stack
+        stacks = engine.role_font_stacks(style)
+        assert {"display", "heading", "body", "numeric", "caption"} <= set(stacks)
+
+    editorial = _load_preset("editorial-magazine")
+    display_stack = engine.canonical_font_stack(editorial, role="display")
+    assert "'Source Serif 4'" in display_stack
+    assert "'Source Han Serif SC'" in display_stack
+    assert "'Georgia'" in display_stack
+    assert display_stack.endswith(", serif")
+
+    body_stack = engine.canonical_font_stack(editorial, role="body")
+    assert "'Source Han Sans SC'" in body_stack
+    assert "'Inter'" in body_stack
+    assert body_stack.endswith(", sans-serif")
+
+    # Legacy presets must retain exact unquoted PPT-safe projection
+    swiss_legacy = _load_preset("swiss-minimal")
+    assert engine.is_flagship_style(swiss_legacy) is False
+    assert engine.canonical_font_stack(swiss_legacy) == "Segoe UI, Microsoft YaHei"
+
+    warm_legacy = _load_preset("warm-editorial")
+    assert engine.is_flagship_style(warm_legacy) is False
+    assert engine.canonical_font_stack(warm_legacy) == "Georgia, SimSun"
+
+
+def test_authoring_brief_flagship_injects_dna_exemplars_fonts_and_anti_template(tmp_path):
+    from PIL import Image
+
+    deck = _build_flagship_editorial_deck(tmp_path)
+    # Add a 3rd slide whose archetype has NO exemplar to test graceful fallback
+    sb = json.loads((deck / "storyboard.json").read_text(encoding="utf-8"))
+    sb["slides"].append(
+        {
+            "id": "03_thesis",
+            "role": "content",
+            "archetype": "statement",
+            "message": "好排版先做减法",
+            "content": {"headline": "好排版先做减法", "support": "删掉无意义装饰"},
+            "hierarchy": ["headline", "support"],
+            "density": "anchor",
+            "images": [],
+            "motion": {
+                "units": [
+                    {"id": "headline", "role": "hero"},
+                    {"id": "support", "role": "secondary"},
+                ],
+                "transition": "default",
+            },
+            "notes": "收束观点。",
+        }
+    )
+    write_json(deck / "storyboard.json", sb)
+
+    # Create fixture exemplars: small cover-hero (<12KB), large big-kpi (>12KB), missing statement
+    exemplars_root = tmp_path / "exemplars"
+    ex_dir = exemplars_root / "editorial-magazine"
+    ex_dir.mkdir(parents=True)
+
+    small_svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" '
+        'data-pptx-page-role="cover" font-family="\'Source Han Sans SC\', \'Inter\'">\n'
+        '  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F0E6"/>\n'
+        '  <g id="headline" data-pptx-bounds="84 152 716 200"><text x="84" y="240" font-size="76">EXEMPLAR_SMALL_MARKER</text></g>\n'
+        "</svg>\n"
+    )
+    (ex_dir / "cover-hero.svg").write_text(small_svg, encoding="utf-8")
+    Image.new("RGB", (160, 90), (245, 240, 230)).save(ex_dir / "cover-hero.png")
+    (ex_dir / "cover-hero.md").write_text(
+        "RATIONALE_COVER_MARKER: 8+4 asymmetric masthead with 1px rules and zero cards.\n",
+        encoding="utf-8",
+    )
+
+    # Large SVG (> 12 KB) to trigger excerpt truncation
+    filler = "\n".join(
+        f'  <!-- padding line {idx:04d} {"x" * 60} -->' for idx in range(200)
+    )
+    large_svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" '
+        'data-pptx-page-role="content">\n'
+        '  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F0E6"/>\n'
+        '  <g id="metric" data-pptx-bounds="84 160 600 180"><text x="84" y="280" font-size="108">92%</text></g>\n'
+        f"{filler}\n"
+        "  <!-- TAIL_MARKER_SHOULD_NOT_APPEAR -->\n"
+        "</svg>\n"
+    )
+    assert len(large_svg.encode("utf-8")) > engine.EXEMPLAR_FULL_SVG_MAX_BYTES
+    (ex_dir / "big-kpi.svg").write_text(large_svg, encoding="utf-8")
+    (ex_dir / "big-kpi.md").write_text(
+        "RATIONALE_KPI_MARKER: Single 108px serif numeral paired with restrained commentary.\n",
+        encoding="utf-8",
+    )
+
+    brief_path = engine.authoring_brief(deck, exemplars_dir=exemplars_root)
+    text = brief_path.read_text(encoding="utf-8")
+
+    # (a) Style DNA injected (grid, type roles, signature moves, forbidden, image direction)
+    assert "## 2. Style DNA & visual direction" in text
+    assert "references/styles/editorial-magazine.md" in text
+    assert "margin_x" in text
+    assert "Kinfolk and Monocle" in text
+    assert "禁止圆角 SaaS 卡片" in text
+    assert "报眉通栏 + 8+4 不对称封面" in text
+
+    # (b) Exemplars: small SVG embedded in full, large SVG truncated with path, missing falls back cleanly
+    assert "Match this quality bar" in text
+    assert "do not copy exemplar text" in text
+    assert "EXEMPLAR_SMALL_MARKER" in text
+    assert "RATIONALE_COVER_MARKER" in text
+    assert "cover-hero.png" in text
+    assert "RATIONALE_KPI_MARKER" in text
+    assert "truncated" in text
+    assert "TAIL_MARKER_SHOULD_NOT_APPEAR" not in text
+    assert "No exemplar found for style `editorial-magazine` / archetype `statement`" in text
+
+    # (c) Typography rules & exact quoted role stacks
+    assert "## 3. Typography rules & role font-family stacks" in text
+    assert "'Source Serif 4', 'Source Han Serif SC'" in text
+    assert "'Inter', 'Source Han Sans SC'" in text
+    assert "body >= 22px" in text
+    assert "Do NOT write `font-variant-numeric`" in text
+    assert 'text-anchor="end"' in text
+    assert 'do NOT write `data-pptx-role="chart"`' in text
+
+    # (d) Anti-template checklist & removal of old card/pill forcing prose
+    assert "## 4. Anti-template & Style-DNA craft checklist" in text
+    for code in (
+        "MIN_FONT_SIZE",
+        "TEXT_BLOCK_COUNT",
+        "CARD_COUNT",
+        "NESTED_CARD",
+        "PILL_TAG_COUNT",
+        "KICKER_REPETITION",
+        "WHITESPACE_RATIO",
+        "ARCHETYPE_DIVERSITY",
+        "FONT_ROLE_MISMATCH",
+        "PROGRESS_BAR_DECOR",
+    ):
+        assert code in text, code
+    assert "raised focal cards/CTAs, pill badges" not in text
+    assert "metric bar, deliverable tag" not in text
+
+    # Verify CLI --exemplars flag works identically
+    cli_out = tmp_path / "cli-brief.md"
+    proc = run_engine_cli(
+        "authoring-brief",
+        str(deck),
+        "--exemplars",
+        str(exemplars_root),
+        "-o",
+        str(cli_out),
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert "EXEMPLAR_SMALL_MARKER" in cli_out.read_text(encoding="utf-8")
+
+
+def test_export_embeds_fonts_with_fixture_fonts_bundles_and_skips_gracefully(tmp_path):
+    test_fonts = _import_test_fonts_helper()
+    fixture_fonts = test_fonts.create_fixture_fonts_dir(tmp_path)
+    deck = _build_flagship_editorial_deck(tmp_path)
+
+    # 1. Default export with fixture fonts + --bundle-fonts -> embeds EOT 2.2 & writes exports/fonts/
+    out_embedded = deck / "exports" / "editorial-embedded.pptx"
+    report = engine.export_deck(
+        deck,
+        output=out_embedded,
+        notes=True,
+        embed_fonts=True,
+        bundle_fonts=True,
+        fonts_dir=fixture_fonts,
+        return_report=True,
+    )
+    assert isinstance(report, dict)
+    assert report["ok"] is True
+    embed = report["font_embed"]
+    assert embed["status"] == "embedded", embed
+    assert embed["vendor_contract_ok"] is True
+    assert len(embed["parts"]) >= 2
+
+    with ZipFile(out_embedded) as pkg:
+        names = set(pkg.namelist())
+        fnt_parts = [n for n in names if n.startswith("ppt/fonts/") and n.endswith(".fntdata")]
+        assert fnt_parts
+        pres_xml = pkg.read("ppt/presentation.xml").decode("utf-8")
+        assert 'embedTrueTypeFonts="1"' in pres_xml
+        assert "embeddedFontLst" in pres_xml
+        theme_xml = pkg.read("ppt/theme/theme1.xml").decode("utf-8")
+        assert "Source Serif 4" in theme_xml or "Inter" in theme_xml
+        assert "Noto Serif SC" in theme_xml or "Noto Sans SC" in theme_xml
+
+    bundle = embed["bundle"]
+    assert bundle is not None
+    bundle_dir = Path(bundle["bundle_dir"])
+    assert bundle_dir.is_dir()
+    assert (bundle_dir / "OFL.txt").is_file()
+    assert (bundle_dir / "安装字体说明.md").is_file()
+    assert list(bundle_dir.glob("*.ttf"))
+
+    # 2. CLI --no-embed-fonts --json -> skips embedding cleanly
+    out_no_embed = deck / "exports" / "editorial-no-embed.pptx"
+    proc_no = run_engine_cli(
+        "export",
+        str(deck),
+        "-o",
+        str(out_no_embed),
+        "--no-embed-fonts",
+        "--json",
+    )
+    assert proc_no.returncode == 0, proc_no.stderr
+    payload_no = json.loads(proc_no.stdout)
+    assert payload_no["font_embed"]["status"] == "disabled"
+    with ZipFile(out_no_embed) as pkg:
+        assert not [n for n in pkg.namelist() if n.startswith("ppt/fonts/")]
+
+    # 3. CLI with missing/empty fonts dir -> graceful skip (exit 0)
+    empty_fonts = tmp_path / "empty-fonts"
+    empty_fonts.mkdir()
+    out_skip = deck / "exports" / "editorial-skip.pptx"
+    proc_skip = run_engine_cli(
+        "export",
+        str(deck),
+        "-o",
+        str(out_skip),
+        "--fonts-dir",
+        str(empty_fonts),
+        "--json",
+    )
+    assert proc_skip.returncode == 0, proc_skip.stderr
+    payload_skip = json.loads(proc_skip.stdout)
+    assert payload_skip["font_embed"]["status"] == "skipped"
+    assert out_skip.is_file()
+
+
+def test_g4_prepare_and_g4_verify_gate_wiring(tmp_path):
+    deck = _build_flagship_editorial_deck(tmp_path)
+    prep = engine.g4_prepare(deck)
+    assert prep["ok"] is True, prep["errors"]
+    assert prep["layer1"]["quality_check_ok"] is True
+    assert prep["layer1"]["alignment_ok"] is True
+    assert prep["layer2"]["ok"] is True
+    assert Path(prep["layer2"]["deck_lint_json"]).is_file()
+    assert Path(prep["layer2"]["qa_report_md"]).is_file()
+    assert (deck / "snapshots" / "contact_sheet.png").is_file()
+    packet_dir = deck / "validation" / "review_packet"
+    assert (packet_dir / "thumbnail_strip_25pct.png").is_file()
+    assert (packet_dir / "scores_template.json").is_file()
+
+    # Before recording visual_review.json, g4-verify must fail cleanly
+    before = engine.g4_verify(deck)
+    assert before["ok"] is False
+
+    # Record a valid passing visual review round and verify g4-verify passes
+    scripts_dir = str(REPO_ROOT / "skill" / "deck-designer" / "scripts")
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    import visual_review
+
+    scores_payload = {
+        "reviewer": "test-agent",
+        "slides": {
+            slide_id: {
+                "scores": {
+                    dim: {
+                        "score": 4,
+                        "observation": f"{slide_id} {dim}: verified clean spacing, strong contrast, and aligned editorial hierarchy in rendered PNG.",
+                    }
+                    for dim in visual_review.DIMENSION_KEYS
+                },
+                "overall_note": "Clean editorial layout with deliberate whitespace and crisp hierarchy.",
+                "rework": [],
+            }
+            for slide_id in ("01_cover", "02_metric")
+        },
+    }
+    # Boost one dimension to 5 per slide so deck_avg >= 4.2
+    for slide_id in ("01_cover", "02_metric"):
+        scores_payload["slides"][slide_id]["scores"]["whitespace_breathing"]["score"] = 5
+        scores_payload["slides"][slide_id]["scores"]["focal_hierarchy"]["score"] = 5
+
+    scores_file = packet_dir / "scores.json"
+    write_json(scores_file, scores_payload)
+    visual_review.record_review(deck, scores_file)
+
+    after = engine.g4_verify(deck, md_path=deck / "validation" / "visual_review.md")
+    assert after["ok"] is True, after["errors"]
+    assert (deck / "validation" / "visual_review.md").is_file()
+
+
+def test_calibrate_flagship_uses_per_role_families(tmp_path):
+    deck = _build_flagship_editorial_deck(tmp_path)
+    cal = engine.calibrate_typography(deck)
+    assert cal["ok"] is True
+    assert cal["role_families"]["body"] == "Inter, Source Han Sans SC"
+    assert cal["role_families"]["subtitle"] == "Inter, Source Han Sans SC"
+    assert cal["role_families"]["caption"] == "Inter, Source Han Sans SC"
+    assert cal["role_families"]["kicker"] == "Inter, Source Han Sans SC"
+    assert cal["role_families"]["title"] == "Source Serif 4, Source Han Serif SC"
+    assert cal["role_families"]["hero"] == "Source Serif 4, Source Han Serif SC"
+    text = Path(cal["path"]).read_text(encoding="utf-8")
+    assert "body | Inter, Source Han Sans SC |" in text
+    assert "title | Source Serif 4, Source Han Serif SC |" in text
+    assert "hero | Source Serif 4, Source Han Serif SC |" in text
+
+
+def test_export_writes_stable_latest_copy_in_exports(authored_deck, tmp_path):
+    deck = tmp_path / "my-stable-deck"
+    shutil.copytree(authored_deck, deck)
+    report = engine.export_deck(deck, notes=True, embed_fonts=False, return_report=True)
+    assert isinstance(report, dict)
+    assert report["ok"] is True
+    exported = Path(report["pptx"])
+    latest = Path(report["latest_pptx"])
+    assert exported.is_file()
+    assert latest == (deck / "exports" / "my-stable-deck.pptx").resolve()
+    assert latest.is_file()
+    assert len(Presentation(str(latest)).slides) == 2
+
+
+def test_g4_verify_and_visual_review_check_resolve_relative_md_same_way(tmp_path, monkeypatch):
+    work_dir = tmp_path / "work"
+    work_dir.mkdir()
+    deck = _build_flagship_editorial_deck(work_dir)
+    prep = engine.g4_prepare(deck)
+    assert prep["ok"] is True, prep["errors"]
+
+    scripts_dir = str(REPO_ROOT / "skill" / "deck-designer" / "scripts")
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    import visual_review
+
+    scores_payload = {
+        "reviewer": "test-agent",
+        "slides": {
+            slide_id: {
+                "scores": {
+                    dim: {
+                        "score": 5 if dim in ("whitespace_breathing", "focal_hierarchy") else 4,
+                        "observation": f"{slide_id} {dim}: clean editorial spacing and hierarchy.",
+                    }
+                    for dim in visual_review.DIMENSION_KEYS
+                },
+                "overall_note": "Clean editorial layout with balanced whitespace.",
+                "rework": [],
+            }
+            for slide_id in ("01_cover", "02_metric")
+        },
+    }
+    scores_file = deck / "validation" / "review_packet" / "scores.json"
+    write_json(scores_file, scores_payload)
+    visual_review.record_review(deck, scores_file)
+
+    monkeypatch.chdir(tmp_path)
+    rel_deck = Path("work") / deck.name
+    rel_g4_md = rel_deck / "validation" / "vr_from_g4.md"
+    rel_cli_md = rel_deck / "validation" / "vr_from_cli.md"
+    rel_ext_g4 = Path("reports") / "ext_g4.md"
+    rel_ext_cli = Path("reports") / "ext_cli.md"
+
+    res_g4 = engine.g4_verify(rel_deck, md_path=rel_g4_md)
+    assert res_g4["ok"] is True, res_g4["errors"]
+    assert (tmp_path / rel_g4_md).is_file()
+    assert not (deck / "work").exists()
+
+    rc_cli = visual_review.main(["check", str(rel_deck), "--md", str(rel_cli_md)])
+    assert rc_cli == 0
+    assert (tmp_path / rel_cli_md).is_file()
+    assert not (deck / "work").exists()
+
+    res_ext = engine.g4_verify(rel_deck, md_path=rel_ext_g4)
+    assert res_ext["ok"] is True
+    assert (tmp_path / rel_ext_g4).is_file()
+
+    rc_ext = visual_review.main(["check", str(rel_deck), "--md", str(rel_ext_cli)])
+    assert rc_ext == 0
+    assert (tmp_path / rel_ext_cli).is_file()
+

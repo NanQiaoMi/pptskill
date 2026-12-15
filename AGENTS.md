@@ -4,27 +4,33 @@
 
 `deck-designer` 是一个面向 Claude Code 的演示文稿设计师 Skill：将文档、笔记、网页或主题转化为设计感强、可编辑的原生 `.pptx`。
 
-- **设计层（本项目维护）**：`skill/deck-designer/` — 负责访谈（`brief.json`）、叙事大纲（`outline.md` / G1）、风格预设与样稿对比（`style.json` / G2）、分镜（`storyboard.json`）、三套动态语言编译（`apple` / `material` / `claude` → `animations.json`）与浏览器动画预演（G3）、设计规则检查与无头 Chrome 截图自检（`deck_lint.py` + `snapshot.py` / G4）。
+- **设计层（本项目维护）**：`skill/deck-designer/` — 负责访谈（`brief.json`）、叙事大纲（`outline.md` / G1）、旗舰风格 DNA 与样稿对比（`style.json` / G2）、分镜（`storyboard.json`）、三套动态语言编译（`apple` / `material` / `claude` → `animations.json`）与浏览器动画预演（G3）、生图与透明抠图（`image_pipeline.py`）、OFL 字体子集嵌入/回写（`fonts.py`）、反模板设计规则检查（`deck_lint.py`）、无头 Chrome 截图（`snapshot.py`）与 8 维视觉评审闭环（`visual_review.py` / G4）。
 - **渲染与导出引擎（只读依赖）**：`vendor/ppt-master/`（固定版本 `hugohe3/ppt-master@v6.11.0`，commit `f2f03da8f81bea8eec6ab680809fcf106cb20041`）— 通过 `scripts/fetch_vendor.py` 拉取与校验，负责文档解析、SVG 技术质检、写入原生 `<p:timing>` 动画与 Morph、导出原生 `.pptx`。
 
 ## 2. 技术栈与目录结构
 
-- **语言与环境**：Python 3.11+（`uv` 管理 `.venv`）、`pytest`、`jsonschema`、`python-pptx`、`Pillow`、`PyMuPDF`、`lxml`、无头 Google Chrome / Chromium。
+- **语言与环境**：Python 3.11+（`uv` 管理 `.venv`）、`pytest`、`jsonschema`、`python-pptx`、`Pillow`、`PyMuPDF`、`lxml`、`fontTools`、无头 Google Chrome / Chromium。
 - **目录地图**：
-  - `skill/deck-designer/`：Skill 主体（`SKILL.md`、`schemas/`、`scripts/` 含 `image_pipeline.py`、`references/`）
-  - `scripts/fetch_vendor.py`：固定版本拉取与完整性校验脚本
-  - `vendor/ppt-master/`：只读引擎（被 `.gitignore` 忽略，不提交入 Git）
-  - `samples/`：`product-launch/`（纯文本+apple）、`web-article/`（HTML+claude+配图）、`pdf-report/`（PDF+material+配图）
-  - `tests/`：单元与全链路集成测试
-  - `docs/`：`blueprint.md`、`implementation-design.md`、`m0-m6-execution-plan.md`、`DECISIONS.md`
+  - `skill/deck-designer/`：Skill 主体
+    - `SKILL.md`：7 阶段 + 审核关主控编排说明
+    - `schemas/`：`brief`、`style`、`motion`、`storyboard`、`visual_review` JSON Schema
+    - `scripts/`：`validate.py`、`engine.py`、`style_samples.py`、`motion_compile.py`、`preview_motion.py`、`image_pipeline.py`、`fonts.py`、`deck_lint.py`、`snapshot.py`、`visual_review.py`
+    - `references/`：访谈/叙事/版式/排版/装饰/规则/自检规范；`styles/*.md` 与 `style-presets/{keynote-apple,editorial-magazine,swiss-data,cn-launch-stage}.json`（4 套旗舰风格 DNA）及 legacy 预设；`exemplars/`（4 套 × 8 张 = 32 张范例页）；`motion/{apple,material,claude}.json`；`visual-review.md`、`typography.md`
+  - `scripts/`：`fetch_vendor.py`（固定版本引擎拉取与校验）、`fetch_fonts.sh`（按 `fonts.lock.json` 拉取并校验 OFL 字体到 `.fonts/`）
+  - `fonts.lock.json`：Inter、Source Serif 4、Noto Sans SC、Noto Serif SC 等 OFL 字体锁定清单
+  - `.fonts/` / `vendor/ppt-master/`：本地字体与只读引擎（均被 `.gitignore` 忽略，不提交入 Git）
+  - `samples/`：`product-launch/`（纯文本+apple+抠图）、`web-article/`（HTML+claude+配图+抠图）、`pdf-report/`（PDF+material+配图+抠图）
+  - `tests/`：单元与全链路集成测试（含反模板 lint、字体嵌入、范例页与视觉评审测试）
+  - `docs/`：`blueprint.md`、`implementation-design.md`、`m0-m6-execution-plan.md`、`m9-aesthetic-plan.md`、`DECISIONS.md`、`spikes/`
   - `.github/workflows/ci.yml`：PR 与 `main` 分支 CI 门禁
 
 ## 3. 常用命令
 
 ```bash
-# 拉取并校验只读引擎
+# 拉取并校验只读引擎与 OFL 字体
 python3 scripts/fetch_vendor.py
 python3 scripts/fetch_vendor.py --check
+./scripts/fetch_fonts.sh
 
 # 环境与引擎完整性检查
 .venv/bin/python vendor/ppt-master/scripts/attribution_guard.py
@@ -40,6 +46,6 @@ python3 scripts/fetch_vendor.py --check
 ## 4. 禁止事项（Red Lines）
 
 1. **严禁修改 `vendor/ppt-master/`**：不得修改、新增或删除其中任何文件；任何修改都会导致官方 `attribution_guard.py` 校验失败。
-2. **严禁提交运行产物与密钥**：不得把 `.venv/`、`work/`、`vendor/ppt-master/`、`.env`、真实 API Key 或 `__pycache__/` 提交进 Git（环境变量只提供 `.env.example`）。
+2. **严禁提交运行产物与密钥**：不得把 `.venv/`、`work/`、`vendor/ppt-master/`、`.fonts/`、`.env`、真实 API Key 或 `__pycache__/` 提交进 Git（环境变量只提供 `.env.example`）。
 3. **严禁直推主分支或擅自合并 PR**：所有代码、配置和文档改动通过功能分支与 PR 交付，CI 全绿并经用户确认后再合并。
 4. **保持两层文件边界**：所有对页面、样式、动画的修复都在 `outline.md` / `style.json` / `storyboard.json` / `svg_output/*.svg` 层完成，不要手改 `animations.json` 或绕过 `engine.py` 直接改动 `vendor/`。

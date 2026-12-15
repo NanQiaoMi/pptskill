@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="cover" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <defs>
+    <radialGradient id="coverStageGlow" cx="50%" cy="32%" r="46%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.14"/>
+      <stop offset="52%" stop-color="#1D4ED8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#07090F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="coverHorizonBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#07090F"/>
+  <g id="stage-backdrop" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">
+    <image href="images/xingheng-cover.jpg" x="0" y="0" width="1280" height="720" preserveAspectRatio="xMidYMid slice"/>
+    <rect x="0" y="0" width="1280" height="720" fill="url(#coverStageGlow)"/>
+    <rect x="340" y="346" width="600" height="2" fill="url(#coverHorizonBeam)"/>
+  </g>
+  <g id="kicker" data-pptx-bounds="320 72 640 36">
+    <text x="640" y="98" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" letter-spacing="3.5" fill="#22D3EE">2026 星衡秋季旗舰发布会</text>
+  </g>
+  <g id="headline" data-pptx-bounds="160 128 960 212">
+    <text x="640" y="224" text-anchor="middle" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="96" font-weight="900" letter-spacing="-2" fill="#F8FAFC">
+      <tspan x="640" dy="0">星衡 X3</tspan>
+      <tspan x="640" dy="92" font-size="52" font-weight="700" letter-spacing="-0.8" fill="#F8FAFC">智驾算力，越级而生</tspan>
+    </text>
+  </g>
+  <g id="subtitle" data-pptx-bounds="240 364 800 48">
+    <text x="640" y="396" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#94A3B8">新一代全域车载智能计算平台</text>
+  </g>
+</svg>

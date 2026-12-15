@@ -41,3 +41,23 @@
   3. `brief.delivery.software` 不以 `PowerPoint` 开头时，`motion_compile.py` 自动将 `morph` 转场降级为默认 `fade` 并记录 warning。
 - **排除方案**：在 SVG 中直接使用 `PingFang SC` / `Inter`；或同页全部使用 `after-previous`（会导致前一个完全播完才播下一个）；或对 Keynote/WPS 强行输出无效 Morph。
 - **理由**：保证 `svg_quality_checker.py --canonical-authoring` 零警告通过、实际播放节奏贴合 Apple / Material / Claude 动效设计，且在非 PowerPoint 环境下退化优雅可控。
+
+## ADR-006：OFL 字体子集嵌入（EOT 2.2）+ 导出后 `<a:ea>`/`theme1.xml` 回写 + 随包兜底
+
+- **状态**：已采纳（M9 Wave 0–2 实现；真机 PowerPoint 打开待最终复核）
+- **决策**：
+  1. 通过 `scripts/fetch_fonts.sh` 与 `fonts.lock.json` 获取可安装嵌入（OFL-1.1、`fsType=0`）的静态 TrueType 字体（Inter、Source Serif 4、Noto Sans SC、Noto Serif SC）至 `.fonts/`（不入库）；无头截图阶段由 `snapshot.py` 注入带引号字体名的 `@font-face` 渲染。
+  2. 在 `engine.py export` 之后，由 `fonts.py` 对 `.pptx` 执行后处理：将 `ppt/theme/theme1.xml` 及 slide XML 中的 `<a:ea>` / `<a:latin>` 回写为 `style.json` 声明的目标字体（抵消只读引擎 `FONT_FALLBACK_WIN` 对 Noto Sans/Serif SC 静默映射为微软雅黑/宋体的行为），并用 `fontTools` 按全 deck 字符集子集化后封装为 W3C EOT 2.2 `.fntdata` 写入 `p:embeddedFontLst`。
+  3. 同时支持随包字体输出（`--bundle-fonts`）以兼容不支持 PPTX 内嵌字体的 Apple Keynote，以及作为真机 PowerPoint 若不生效时的零返工回退方案。
+- **排除方案**：在 `.pptx` 中裸塞 `.ttf` 或 Word `.odttf`；修改 `vendor/ppt-master` 字体映射表；强迫用户全量手装字体且不做嵌入式封装。
+- **理由**：实测 CJK 子集化 EOT 仅增约 135–173 KB，既可保持只读引擎零改动，又能兼顾自动加载与 Keynote/二次编辑兜底。
+
+## ADR-007：4 套旗舰风格 DNA、反模板 Lint 与 8 维视觉评审闭环
+
+- **状态**：已采纳（M9 Wave 1–3 实现；A6 用户 G4 终审待拍板）
+- **决策**：
+  1. 将旧 8 套仅靠换色板的预设标记为 `tier: legacy`，G2 默认收敛为 4 套带完整“风格 DNA”的旗舰预设：`keynote-apple`、`editorial-magazine`、`swiss-data`、`cn-launch-stage`（各自包含网格、字号阶梯、构图母题、禁用手法、图像/图表与动效约束，以及 8 张入库 `references/exemplars/` few-shot 范例页）。
+  2. 在 `deck_lint.py` 新增反模板量化规则（如 `MIN_FONT_SIZE`、`TEXT_BLOCK_COUNT`、`CARD_COUNT`、`NESTED_CARD`、`PILL_TAG_COUNT`、`KICKER_REPETITION`、`WHITESPACE_RATIO`、`ARCHETYPE_DIVERSITY`、`FONT_ROLE_MISMATCH`、`CONTENT_VERTICAL_BALANCE`）。
+  3. 在 G4 流程接入 `visual_review.py` 8 维视觉评审（焦点/层级、留白、网格对齐、字体经营、色彩克制、图像质量与融合、风格一致性、远看可读性），不达标则按 `owning_layer` 回到上层修复，而非在结果上临时补丁。
+- **排除方案**：继续沿用“色板换皮 + 仅查技术合规”的旧预设和纯规则检查。
+- **理由**：仅靠技术合规（对比度/不越界）仍会高频产出“SaaS 卡片堆砌+小字块”的平庸模板页；风格 DNA + 范例页 few-shot + 反模板 lint + 视觉评审把设计师审美品位固化进可重复执行的工作流。
