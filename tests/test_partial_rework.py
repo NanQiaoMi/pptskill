@@ -17,10 +17,13 @@ if str(SCRIPTS_DIR) not in sys.path:
 from PIL import Image  # noqa: E402
 
 import deck_lint  # noqa: E402
+import engine  # noqa: E402
 import slide_selector  # noqa: E402
 import snapshot  # noqa: E402
+import visual_review  # noqa: E402
 
 SAMPLE_PRODUCT = Path(__file__).resolve().parents[1] / "samples" / "product-launch"
+SAMPLE_WEB = Path(__file__).resolve().parents[1] / "samples" / "web-article"
 SLIDES = ["01_cover", "02_problem", "03_impact", "04_pillars", "05_closing"]
 
 
@@ -186,3 +189,133 @@ def test_deck_lint_slides_filters_findings_and_handles_invalid_selector(
     bad = deck_lint.lint_deck(deck, slides="does-not-exist")
     assert bad.ok is False
     assert any(f.code == "INVALID_SLIDE_SELECTOR" for f in bad.findings)
+
+
+def _slide_review_entry(score: int, *, note: str = "结构清晰，图文留白与对比度均衡。") -> dict:
+    return {
+        "scores": {
+            spec.key: {
+                "score": score,
+                "observation": f"观察到 {spec.zh_name} 表现稳定，标题与版心对齐一致。",
+            }
+            for spec in visual_review.DIMENSIONS
+        },
+        "overall_note": note,
+        "rework": [],
+    }
+
+
+def test_visual_review_packet_slides_and_merge_previous(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    deck = _copy_sample_deck(tmp_path, SAMPLE_WEB)
+    snaps = deck / "snapshots"
+    snaps.mkdir(parents=True, exist_ok=True)
+    for stem in ["01_cover", "02_thesis", "03_shift", "04_closing"]:
+        Image.new("RGB", (640, 360), (245, 240, 232)).save(
+            snaps / f"{stem}.png", format="PNG"
+        )
+
+    full_pkt = visual_review.build_review_packet(deck)
+    assert full_pkt.ok is True, full_pkt.errors
+    assert len(full_pkt.rebuilt_slides) == 4
+    assert full_pkt.reused_slides == []
+
+    # Round 1: 03_shift fails (score=2), others pass (score=4)
+    r1_path = deck / "r1_scores.json"
+    r1_path.write_text(
+        json.dumps(
+            {
+                "reviewer": "qa-agent",
+                "slides": {
+                    "01_cover": _slide_review_entry(4),
+                    "02_thesis": _slide_review_entry(5),
+                    "03_shift": _slide_review_entry(2, note="左列字号偏小且对比度不足。"),
+                    "04_closing": _slide_review_entry(4),
+                },
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    r1 = visual_review.record_review(deck, r1_path)
+    assert r1.ok is True, r1.errors
+    assert r1.evaluation is not None and r1.evaluation["passed"] is False
+
+    # Partial packet rebuild only composes 03_shift
+    composed: list[str] = []
+    orig_compose = visual_review._compose_slide_review_image
+
+    def spy_compose(*args, **kwargs):
+        composed.append(kwargs.get("slide_id") or "")
+        return orig_compose(*args, **kwargs)
+
+    monkeypatch.setattr(visual_review, "_compose_slide_review_image", spy_compose)
+    partial_pkt = visual_review.build_review_packet(deck, slides="03")
+    assert partial_pkt.ok is True, partial_pkt.errors
+    assert composed == ["03_shift"]
+    assert partial_pkt.rebuilt_slides == ["03_shift"]
+    assert partial_pkt.reused_slides == ["01_cover", "02_thesis", "04_closing"]
+    assert partial_pkt.template_json is not None
+    tpl = json.loads(partial_pkt.template_json.read_text(encoding="utf-8"))
+    assert list(tpl["slides"].keys()) == ["03_shift"]
+    assert "--merge-previous" in partial_pkt.packet_md.read_text(encoding="utf-8")
+
+    # Round 2: submit ONLY 03_shift with --merge-previous
+    r2_partial = deck / "r2_partial.json"
+    r2_partial.write_text(
+        json.dumps(
+            {
+                "slides": {
+                    "03_shift": _slide_review_entry(5, note="重绘后层级分明，远看清晰。"),
+                }
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    r2 = visual_review.record_review(deck, r2_partial, merge_previous=True)
+    assert r2.ok is True, r2.errors
+    assert r2.round_number == 2
+    assert r2.evaluation is not None
+    assert r2.evaluation["passed"] is True
+    assert r2.evaluation["slides"]["02_thesis"]["page_avg"] == 5.0
+    assert r2.evaluation["slides"]["03_shift"]["page_avg"] == 5.0
+    assert r2.evaluation["slides"]["01_cover"]["page_avg"] == 4.0
+
+    # Missing previous round fails cleanly
+    fresh_deck = _copy_sample_deck(tmp_path / "fresh", SAMPLE_WEB)
+    bad_merge = visual_review.record_review(fresh_deck, r2_partial, merge_previous=True)
+    assert bad_merge.ok is False
+    assert any("no existing visual review" in e for e in bad_merge.errors)
+
+
+def test_engine_authoring_brief_and_verify_alignment_slides(tmp_path: Path) -> None:
+    deck = _copy_sample_deck(tmp_path, SAMPLE_PRODUCT)
+    (deck / "style.json").write_text(
+        (SAMPLE_WEB / "style.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    brief_out = deck / "rework-brief.md"
+    written = engine.authoring_brief(
+        deck, output_path=brief_out, slides="03"
+    )
+    assert written == brief_out
+    text = brief_out.read_text(encoding="utf-8")
+    assert "Scope: **partial rework** (`1/6 (03_impact)`)" in text
+    assert "### `03_impact.svg`" in text
+    assert "### `01_cover.svg`" not in text
+    # Adjacent morph continuity from 02_problem is preserved!
+    assert "Morph continuity from the previous page" in text
+    assert "02_problem.svg" in text
+
+    # Delete an unselected SVG; verify_alignment --slides 03 still passes!
+    (deck / "svg_output" / "01_cover.svg").unlink()
+    partial_align = engine.verify_alignment(deck, slides="03")
+    assert partial_align.ok is True, partial_align.errors
+    assert [s["id"] for s in partial_align.slides] == ["03_impact"]
+
+    full_align = engine.verify_alignment(deck)
+    assert full_align.ok is False

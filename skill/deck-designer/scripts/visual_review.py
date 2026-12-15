@@ -15,10 +15,12 @@ on explicit quality thresholds.
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import math
 import re
 import sys
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -26,7 +28,13 @@ from typing import Any
 
 from jsonschema import Draft202012Validator
 
-SKILL_DIR = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from slide_selector import format_slide_scope, resolve_slide_ids  # noqa: E402
+
+SKILL_DIR = SCRIPTS_DIR.parent
 REPO_ROOT = SKILL_DIR.parent.parent
 SCHEMA_PATH = SKILL_DIR / "schemas" / "visual_review.schema.json"
 RUBRIC_DOC_PATH = SKILL_DIR / "references" / "visual-review.md"
@@ -600,6 +608,8 @@ def _render_packet_markdown(
     thumbnail_strip: Path,
     slide_entries: list[dict[str, Any]],
     template_payload: dict[str, Any],
+    scope_label: str | None = None,
+    merge_hint: bool = False,
 ) -> str:
     matched_count = sum(1 for item in slide_entries if item["exemplar_path"] is not None)
     lines: list[str] = [
@@ -610,10 +620,16 @@ def _render_packet_markdown(
         f"- Slides: `{len(slide_entries)}`（匹配参考范本 `{matched_count}/{len(slide_entries)}` 页）",
         f"- Exemplars dir: `{exemplars_dir}`",
         f"- Full rubric: `{RUBRIC_DOC_PATH}`",
-        "",
-        "## 1. 风格 DNA 摘要（Style DNA）",
-        "",
     ]
+    if scope_label:
+        lines.append(f"- Scope: **partial** (`{scope_label}`)")
+    lines.extend(
+        [
+            "",
+            "## 1. 风格 DNA 摘要（Style DNA）",
+            "",
+        ]
+    )
 
     if style is None:
         lines.append("- 未找到 `style.json`（已容错跳过；请按通用专业演示标准评审）。")
@@ -745,7 +761,11 @@ def _render_packet_markdown(
             "可复制下方 JSON（或直接编辑同目录 `scores_template.json` 另存为 `scores.json`），填完后运行：",
             "",
             "```bash",
-            f"python skill/deck-designer/scripts/visual_review.py record {deck} --input {deck / DEFAULT_PACKET_DIR / 'scores.json'}",
+            (
+                f"python skill/deck-designer/scripts/visual_review.py record {deck} "
+                f"--input {deck / DEFAULT_PACKET_DIR / 'scores.json'}"
+                + (" --merge-previous" if merge_hint else "")
+            ),
             f"python skill/deck-designer/scripts/visual_review.py check {deck} --md {deck / DEFAULT_MD_SECTION}",
             "```",
             "",
@@ -768,6 +788,8 @@ class PacketResult:
     slide_images: list[Path] = field(default_factory=list)
     exemplars_matched: int = 0
     errors: list[str] = field(default_factory=list)
+    rebuilt_slides: list[str] = field(default_factory=list)
+    reused_slides: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -779,6 +801,8 @@ class PacketResult:
             "slide_images": [str(p) for p in self.slide_images],
             "exemplars_matched": self.exemplars_matched,
             "errors": list(self.errors),
+            "rebuilt_slides": list(self.rebuilt_slides),
+            "reused_slides": list(self.reused_slides),
         }
 
 
@@ -786,6 +810,7 @@ def build_review_packet(
     deck_dir: Path | str,
     *,
     exemplars_dir: Path | str | None = None,
+    slides: str | Sequence[str] | None = None,
 ) -> PacketResult:
     """Build validation/review_packet/ from snapshots/*.png, storyboard, style, and exemplars."""
     deck = Path(deck_dir).expanduser().resolve()
@@ -810,8 +835,8 @@ def build_review_packet(
             ],
         )
 
-    slides, storyboard = _discover_slides(deck)
-    if not slides:
+    all_slides, storyboard = _discover_slides(deck)
+    if not all_slides:
         return PacketResult(
             ok=False,
             packet_dir=packet_dir,
@@ -821,8 +846,23 @@ def build_review_packet(
             ],
         )
 
+    selected_ids: list[str] | None = None
+    selected_set: set[str] | None = None
+    if slides is not None:
+        try:
+            selected_ids = resolve_slide_ids(
+                [str(s["id"]) for s in all_slides], slides
+            )
+            selected_set = set(selected_ids)
+        except ValueError as exc:
+            return PacketResult(
+                ok=False,
+                packet_dir=packet_dir,
+                errors=[str(exc)],
+            )
+
     missing_snapshots: list[str] = []
-    for slide in slides:
+    for slide in all_slides:
         snap = snapshots_dir / f"{slide['id']}.png"
         if not snap.is_file():
             missing_snapshots.append(str(snap))
@@ -861,9 +901,11 @@ def build_review_packet(
 
     slide_entries: list[dict[str, Any]] = []
     slide_images: list[Path] = []
+    rebuilt_slides: list[str] = []
+    reused_slides: list[str] = []
     exemplars_matched = 0
 
-    for slide in slides:
+    for slide in all_slides:
         slide_id = str(slide["id"])
         archetype = str(slide.get("archetype") or "unknown")
         snap_path = snapshots_dir / f"{slide_id}.png"
@@ -874,14 +916,19 @@ def build_review_packet(
             exemplars_matched += 1
 
         review_png = packet_dir / f"{slide_id}.png"
-        _compose_slide_review_image(
-            snap_path,
-            review_png,
-            slide_id=slide_id,
-            archetype=archetype,
-            exemplar_png=exemplar_path,
-            exemplar_label=exemplar_label,
-        )
+        if selected_set is None or slide_id in selected_set or not review_png.is_file():
+            _compose_slide_review_image(
+                snap_path,
+                review_png,
+                slide_id=slide_id,
+                archetype=archetype,
+                exemplar_png=exemplar_path,
+                exemplar_label=exemplar_label,
+            )
+            rebuilt_slides.append(slide_id)
+        else:
+            reused_slides.append(slide_id)
+
         slide_images.append(review_png)
         slide_entries.append(
             {
@@ -902,18 +949,30 @@ def build_review_packet(
     thumbnail_strip = packet_dir / "thumbnail_strip_25pct.png"
     _compose_thumbnail_strip(slide_entries, thumbnail_strip, deck_name=deck_name)
 
-    template_payload = _build_scores_template([entry["id"] for entry in slide_entries])
+    template_ids = (
+        selected_ids
+        if selected_ids is not None
+        else [entry["id"] for entry in slide_entries]
+    )
+    template_payload = _build_scores_template(template_ids)
     template_json = packet_dir / "scores_template.json"
     template_json.write_text(
         json.dumps(template_payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
 
+    scope_label = (
+        format_slide_scope(selected_ids, len(slide_entries))
+        if selected_ids is not None
+        else None
+    )
+
     manifest_path = packet_dir / "manifest.json"
-    manifest_payload = {
+    manifest_payload: dict[str, Any] = {
         "generated_at": _utc_now_iso(),
         "deck": deck_name,
         "deck_dir": str(deck),
+        "scope": "partial" if selected_ids is not None else "full",
         "style_ids": style_ids,
         "exemplars_dir": str(resolved_exemplars_dir),
         "thumbnail_strip": str(thumbnail_strip),
@@ -929,6 +988,8 @@ def build_review_packet(
             for item in slide_entries
         ],
     }
+    if selected_ids is not None:
+        manifest_payload["selected_slides"] = list(selected_ids)
     manifest_path.write_text(
         json.dumps(manifest_payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
@@ -945,6 +1006,8 @@ def build_review_packet(
             thumbnail_strip=thumbnail_strip,
             slide_entries=slide_entries,
             template_payload=template_payload,
+            scope_label=scope_label,
+            merge_hint=selected_ids is not None,
         ),
         encoding="utf-8",
     )
@@ -958,6 +1021,8 @@ def build_review_packet(
         slide_images=slide_images,
         exemplars_matched=exemplars_matched,
         errors=errors,
+        rebuilt_slides=rebuilt_slides,
+        reused_slides=reused_slides,
     )
 
 
@@ -1239,9 +1304,87 @@ class RecordResult:
         }
 
 
+def _merge_previous_round_scores(
+    deck: Path,
+    payload: Any,
+    review_path: Path,
+) -> tuple[dict[str, Any] | None, list[str]]:
+    """Merge partial-rework slide scores onto the latest recorded round."""
+    if not isinstance(payload, dict):
+        return None, ["scores JSON root must be an object"]
+    partial_slides = payload.get("slides")
+    if not isinstance(partial_slides, dict) or not partial_slides:
+        return None, ["slides must be a non-empty object keyed by slide id"]
+
+    if not review_path.is_file():
+        return None, [
+            f"cannot merge previous round: no existing visual review recorded at {review_path}"
+        ]
+    try:
+        history = _load_json(review_path)
+    except (OSError, json.JSONDecodeError) as exc:
+        return None, [f"cannot parse existing visual review {review_path}: {exc}"]
+
+    rounds = history.get("rounds") if isinstance(history, dict) else None
+    if not isinstance(rounds, list) or not rounds:
+        return None, [
+            f"cannot merge previous round: no recorded rounds found in {review_path}"
+        ]
+    prev_round = rounds[-1]
+    prev_slides = prev_round.get("slides") if isinstance(prev_round, dict) else None
+    if not isinstance(prev_slides, dict) or not prev_slides:
+        return None, ["cannot merge previous round: latest round has no slides"]
+
+    expected_slides, _ = _discover_slides(deck)
+    expected_ids = [str(s["id"]) for s in expected_slides] or list(prev_slides.keys())
+    expected_set = set(expected_ids)
+
+    unknown = sorted(sid for sid in partial_slides if sid not in expected_set)
+    if unknown:
+        return None, [
+            f"unknown slide id(s) {', '.join(unknown)} "
+            f"(expected one of: {', '.join(expected_ids)})"
+        ]
+
+    merged_slides: dict[str, Any] = {}
+    for sid in expected_ids:
+        if sid in partial_slides:
+            merged_slides[sid] = copy.deepcopy(partial_slides[sid])
+        elif sid in prev_slides and isinstance(prev_slides[sid], dict):
+            prev_entry = prev_slides[sid]
+            merged_slides[sid] = {
+                "scores": copy.deepcopy(prev_entry.get("scores", {})),
+                "overall_note": str(prev_entry.get("overall_note", "")),
+                "rework": [
+                    {
+                        "owning_layer": item["owning_layer"],
+                        **({"dimension": item["dimension"]} if item.get("dimension") else {}),
+                        "action": item["action"],
+                    }
+                    for item in (prev_entry.get("rework") or [])
+                    if isinstance(item, dict)
+                ],
+            }
+        else:
+            return None, [
+                f"cannot merge previous round: slide '{sid}' missing from both "
+                "input and previous round"
+            ]
+
+    merged: dict[str, Any] = {"slides": merged_slides}
+    reviewer = payload.get("reviewer") or prev_round.get("reviewer")
+    if isinstance(reviewer, str) and reviewer.strip():
+        merged["reviewer"] = reviewer.strip()
+    if isinstance(payload.get("notes"), str):
+        merged["notes"] = payload["notes"]
+    return merged, []
+
+
 def record_review(
     deck_dir: Path | str,
     scores_path: Path | str,
+    *,
+    merge_previous: bool = False,
 ) -> RecordResult:
     """Validate scores JSON and append a new round to validation/visual_review.json."""
     deck = Path(deck_dir).expanduser().resolve()
@@ -1274,6 +1417,18 @@ def record_review(
             review_path=review_path,
             errors=[f"cannot parse scores JSON {input_path}: {exc}"],
         )
+
+    if merge_previous:
+        merged_payload, merge_errors = _merge_previous_round_scores(
+            deck, payload, review_path
+        )
+        if merge_errors or merged_payload is None:
+            return RecordResult(
+                ok=False,
+                review_path=review_path,
+                errors=merge_errors,
+            )
+        payload = merged_payload
 
     errors, warnings = validate_scores_payload(deck, payload)
     if errors:
@@ -1653,6 +1808,11 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Override exemplars directory (default: skill/deck-designer/references/exemplars)",
     )
+    p_packet.add_argument(
+        "--slides",
+        default=None,
+        help="Only rebuild side-by-side PNGs and scores template for selected slides (e.g. '03,05')",
+    )
     p_packet.add_argument("--json", action="store_true", help="Print JSON summary to stdout")
 
     p_record = sub.add_parser(
@@ -1666,6 +1826,11 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         required=True,
         help="Path to filled scores JSON",
+    )
+    p_record.add_argument(
+        "--merge-previous",
+        action="store_true",
+        help="Merge partial-rework slide scores onto the latest recorded round",
     )
     p_record.add_argument("--json", action="store_true", help="Print JSON summary to stdout")
 
@@ -1700,7 +1865,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.command == "packet":
-        result = build_review_packet(args.deck_dir, exemplars_dir=args.exemplars)
+        result = build_review_packet(
+            args.deck_dir,
+            exemplars_dir=args.exemplars,
+            slides=args.slides,
+        )
         if args.json:
             print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
         else:
@@ -1711,7 +1880,8 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  Template: {result.template_json}")
                 print(
                     f"  Slide images: {len(result.slide_images)} "
-                    f"(exemplars matched: {result.exemplars_matched})"
+                    f"(rebuilt={len(result.rebuilt_slides)}, reused={len(result.reused_slides)}, "
+                    f"exemplars matched: {result.exemplars_matched})"
                 )
             else:
                 for err in result.errors:
@@ -1719,7 +1889,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if result.ok else 1
 
     if args.command == "record":
-        result = record_review(args.deck_dir, args.input_file)
+        result = record_review(
+            args.deck_dir,
+            args.input_file,
+            merge_previous=args.merge_previous,
+        )
         if args.json:
             print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
         else:
