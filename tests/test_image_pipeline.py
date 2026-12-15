@@ -50,7 +50,7 @@ def test_build_image_plan_composes_art_direction_and_safe_zone(tmp_path: Path) -
     assert item.slide_id == "02_thesis"
     assert item.image_id == "desk-notebook"
     assert item.aspect == "3:4"
-    assert item.target_size == (540, 720)
+    assert item.target_size == (1080, 1440)
     assert item.safe_zone == "left"
     assert "Art direction:" in item.art_directed_prompt
     assert "Soft diffused natural daylight" in item.art_directed_prompt
@@ -228,13 +228,13 @@ def test_select_candidates_postprocesses_and_updates_storyboard(
     )
     assert sel.ok, sel.errors
     assert sel.storyboard_updated is True
-    out_img = deck / "images" / "desk-notebook.png"
+    out_img = deck / "images" / "desk-notebook.jpg"
     assert out_img.is_file()
     with Image.open(out_img) as img:
-        assert img.size == (540, 720)
+        assert img.size == (1080, 1440)
 
     updated_sb = json.loads((deck / "storyboard.json").read_text(encoding="utf-8"))
-    assert updated_sb["slides"][1]["images"][0]["path"] == "images/desk-notebook.png"
+    assert updated_sb["slides"][1]["images"][0]["path"] == "images/desk-notebook.jpg"
 
 
 def test_cli_plan_and_select_roundtrip(tmp_path: Path) -> None:
@@ -287,7 +287,7 @@ def test_cli_plan_and_select_roundtrip(tmp_path: Path) -> None:
     sel_data = json.loads(sel_cmd.stdout)
     assert sel_data["ok"] is True
     assert sel_data["storyboard_updated"] is True
-    assert (deck / "images" / "edge-chip.png").is_file()
+    assert (deck / "images" / "edge-chip.jpg").is_file()
 
 
 # ---------------------------------------------------------------------------
