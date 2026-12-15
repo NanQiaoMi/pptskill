@@ -1,0 +1,27 @@
+{
+  "id": "ops-review",
+  "label": "季度经营复盘",
+  "shape_focus": ["quantity", "comparison", "hierarchy", "process"],
+  "full_render": true,
+  "brief": {
+    "title": "青岚咖啡 2026 Q3 经营复盘",
+    "purpose": "exec-report",
+    "audience": "董事会成员与 CEO（决策者，时间紧，要结论）",
+    "duration_min": 12,
+    "slide_count": {"min": 8, "max": 10},
+    "tone": "克制、有结论、数据说话",
+    "must_keep": [
+      "Q3 总营收 1.86 亿元，同比增长 14.2%，目标完成率 90.7%",
+      "堂食同店销售额同比下降 6.8%",
+      "外卖占比 34.1%，同比 +31.5%；小程序自提同比 +48.2%",
+      "末位 38 家直营门店日均 146 杯，合计亏损 1,240 万元",
+      "30 天复购率从 34% 降到 29%",
+      "Q4 三项行动：改造 38 家低效门店、两周上新拉复购、重谈外卖佣金",
+      "需董事会决策：暂停新开直营门店，批准 2,800 万元改造预算"
+    ],
+    "brand": {"colors": [], "fonts": [], "logo": null},
+    "delivery": {"mode": "presenter", "software": "PowerPoint 365"},
+    "language": "zh-CN",
+    "notes": "董事会季度会，投影 + 会后发 PDF；结论先行。"
+  }
+}

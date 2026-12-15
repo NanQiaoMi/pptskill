@@ -1,0 +1,485 @@
+{
+  "schema_version": 1,
+  "deck": "eval-ops-review",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-15T18:02:49Z",
+      "reviewer": "claude-opus-5.5",
+      "notes": "M12 基线第一轮评审（不返工），按 visual-review.md：干净但无惊喜记 3 分。",
+      "input_file": "/private/tmp/claude-501/s/361711448633/scratchpad/bl/scores-ops-review.json",
+      "exemplars_used": {
+        "01_cover": "swiss-data/cover-hero",
+        "02_revenue": "swiss-data/big-kpi",
+        "03_channels": "swiss-data/data-spotlight",
+        "04_delivery_margin": "swiss-data/two-column-compare",
+        "05_weak_stores": null,
+        "06_retention": "swiss-data/data-spotlight",
+        "07_costs": "swiss-data/two-column-compare",
+        "08_q4_actions": "swiss-data/table-matrix",
+        "09_decision": null
+      },
+      "warnings": [
+        "slide '04_delivery_margin' is below threshold (avg=3.75, min=3) with empty rework[]; check will infer owning_layer from lowest dimensions.",
+        "slide '07_costs' is below threshold (avg=3.62, min=3) with empty rework[]; check will infer owning_layer from lowest dimensions."
+      ],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "72px 双行结论标题是唯一主角，右栏红色 Q3 抢了一点视线"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左 8 栏与右 4 栏之间留白充足，底部 1/4 略空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "所有文字锁在 x=64 与 x=868 栏线，竖向细线分隔清楚"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "标题、28px 副题、16px 元数据三级清楚"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有红色色块与 Q3 两处信号红"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "纯排版页，评估线条/视觉载体：只有色块与细线，无配图，载体偏少"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "符合 swiss-data 母题 1，但右栏没有范例的图片，偏空"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "缩略图下结论标题清晰可读"
+            }
+          },
+          "overall_note": "均分 4.12；干净但偏模板化的维度：image_integration。72px 双行结论标题是唯一主角，右栏红色 Q3 抢了一点视线。",
+          "rework": [],
+          "page_avg": 4.12,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_revenue": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "160px 1.86 亿元一眼即读，层级明确"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上半区饱满，底部两组副数字之间留白合理"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "主数字与副数字锁左栏，右侧 652 起点对齐网格"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "数字用 Inter 粗体，单位缩小处理到位"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "-6.8% 用红色强调，主数字用黑，克制"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "纯排版页，评估线条/视觉载体：仅 2px 通栏线"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "接近 big-kpi 范例的结构"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "25% 缩略图仍能读出 1.86 亿元"
+            }
+          },
+          "overall_note": "均分 4.12；干净但偏模板化的维度：image_integration。160px 1.86 亿元一眼即读，层级明确。",
+          "rework": [],
+          "page_avg": 4.12,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_channels": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "34.1% 与红色外卖条形成双重焦点但互相呼应"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左 4 右 8 分栏，图表区留白适中"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "条形起点、标签与数值严格对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "标题 44/数字 96/正文 22 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "仅外卖条与 34.1% 使用信号红"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "直接标注横柱图干净，无图例框"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与 data-spotlight 范例几乎同构，风格一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "条形与百分比在缩略图中可读"
+            }
+          },
+          "overall_note": "均分 4.38；干净但偏模板化的维度：无。34.1% 与红色外卖条形成双重焦点但互相呼应。",
+          "rework": [],
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_delivery_margin": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 3,
+              "observation": "两栏数字权重相同，没有一个绝对主角，-7 个百分点只靠颜色突出"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左栏下方空了一行，两栏不对称"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两栏顶线与行线对齐网格"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "48px 数字 + 22px 说明，层级清楚"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有一处信号红"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "纯排版页，评估视觉载体：仅横线，相比范例的斜率图缺少数据图形"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "干净的瑞士双栏，但像默认模板，没有惊喜"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "大数字在缩略图中可读"
+            }
+          },
+          "overall_note": "均分 3.75；干净但偏模板化的维度：focal_hierarchy, image_integration。两栏数字权重相同，没有一个绝对主角，-7 个百分点只靠颜色突出。",
+          "rework": [],
+          "page_avg": 3.75,
+          "min_score": 3,
+          "passed": false,
+          "fail_reasons": [
+            "page_avg 3.75 < 4.0"
+          ]
+        },
+        "05_weak_stores": {
+          "archetype": "callout-focus",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1,240 万元红色大字是唯一焦点"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "浅灰面板右侧留出空白，呼吸感好"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "面板与正文锁左栏"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "112/44/24 三级字号"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红色只用于数字与左侧竖条"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "纯排版页，评估视觉载体：灰底面板 + 红竖条符合 callout 规范"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "符合 swiss callout-focus 适配说明"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "缩略图下数字醒目"
+            }
+          },
+          "overall_note": "均分 4.12；干净但偏模板化的维度：image_integration。1,240 万元红色大字是唯一焦点。",
+          "rework": [],
+          "page_avg": 4.12,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_retention": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "29% 与新品太少红条呼应，主次清楚"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左右分栏留白合理，图表下方略空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "条形与标签对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "三级字号清楚"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "仅焦点项使用信号红"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "横柱图直接标注，干净"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与 03 页同构，保持一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "条形长度与百分比可读"
+            }
+          },
+          "overall_note": "均分 4.25；干净但偏模板化的维度：无。29% 与新品太少红条呼应，主次清楚。",
+          "rework": [],
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_costs": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 3,
+              "observation": "两栏四个数字权重接近，主角不明"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "行间距拉大后留白均匀"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "网格对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "字号层级清楚"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "+22% 一处红色"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "纯排版页，评估视觉载体：只有横线，缺少图形"
+            },
+            "style_consistency": {
+              "score": 3,
+              "observation": "与 04 页结构完全相同，节奏重复，像模板"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "数字可读"
+            }
+          },
+          "overall_note": "均分 3.62；干净但偏模板化的维度：focal_hierarchy, image_integration, style_consistency。两栏四个数字权重接近，主角不明。",
+          "rework": [],
+          "page_avg": 3.62,
+          "min_score": 3,
+          "passed": false,
+          "fail_reasons": [
+            "page_avg 3.62 < 4.0"
+          ]
+        },
+        "08_q4_actions": {
+          "archetype": "table-matrix",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "红色目标列形成视觉焦点"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "三线表行距宽松"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三列严格左对齐，表头三线规范"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "22px 正文 + 16px 表头"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "目标列统一红色，略多"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "纯排版页，评估视觉载体：三线表本身即载体"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "符合瑞士三线表母题 5"
+            },
+            "distance_legibility": {
+              "score": 3,
+              "observation": "22px 表格文字在缩略图中偏小"
+            }
+          },
+          "overall_note": "均分 4.00；干净但偏模板化的维度：image_integration, distance_legibility。红色目标列形成视觉焦点。",
+          "rework": [],
+          "page_avg": 4.0,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_decision": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "64px 标题 + 两条决策项层级清楚"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "下半区留白充足"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "编号与文字对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "三级字号"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "编号红色克制"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "纯排版页，评估视觉载体：仅通栏线"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "符合 closing 适配"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "决策项远距离可读"
+            }
+          },
+          "overall_note": "均分 4.00；干净但偏模板化的维度：image_integration。64px 标题 + 两条决策项层级清楚。",
+          "rework": [],
+          "page_avg": 4.0,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "FAIL",
+        "passed": false,
+        "slide_count": 9,
+        "passing_slides": 7,
+        "failing_slides": 2,
+        "deck_avg": 4.04,
+        "min_dimension_score": 3,
+        "reasons": [
+          "2/9 slide(s) failed per-slide thresholds (page_avg >= 4.0, min_dim >= 3): 04_delivery_margin, 07_costs",
+          "deck_avg 4.04 < 4.2"
+        ],
+        "failing_by_layer": {
+          "authoring": [
+            {
+              "slide_id": "04_delivery_margin",
+              "page_avg": 3.75,
+              "min_score": 3,
+              "dimension": null,
+              "action": "提升低分维度（focal_hierarchy=3, image_integration=3）— 回到对应页 `svg_output/<slide_id>.svg` 精修构图、网格对齐、字号断行、留白与风格手法。",
+              "fail_reasons": [
+                "page_avg 3.75 < 4.0"
+              ]
+            },
+            {
+              "slide_id": "07_costs",
+              "page_avg": 3.62,
+              "min_score": 3,
+              "dimension": null,
+              "action": "提升低分维度（focal_hierarchy=3, image_integration=3, style_consistency=3）— 回到对应页 `svg_output/<slide_id>.svg` 精修构图、网格对齐、字号断行、留白与风格手法。",
+              "fail_reasons": [
+                "page_avg 3.62 < 4.0"
+              ]
+            }
+          ],
+          "image": [
+            {
+              "slide_id": "04_delivery_margin",
+              "page_avg": 3.75,
+              "min_score": 3,
+              "dimension": null,
+              "action": "提升低分维度（focal_hierarchy=3, image_integration=3）— 回到 `image_pipeline.py` 重生/重选配图或抠图，修正安全区、色调与构图。",
+              "fail_reasons": [
+                "page_avg 3.75 < 4.0"
+              ]
+            },
+            {
+              "slide_id": "07_costs",
+              "page_avg": 3.62,
+              "min_score": 3,
+              "dimension": null,
+              "action": "提升低分维度（focal_hierarchy=3, image_integration=3, style_consistency=3）— 回到 `image_pipeline.py` 重生/重选配图或抠图，修正安全区、色调与构图。",
+              "fail_reasons": [
+                "page_avg 3.62 < 4.0"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

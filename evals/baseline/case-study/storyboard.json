@@ -1,0 +1,389 @@
+{
+  "deck": "eval-case-study",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "claude",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "禾川物流把拣货错误率降到了千分之一。",
+      "content": {
+        "kicker": "客户案例 · 仓储",
+        "headline": "禾川物流：拣货错误率降到千分之一",
+        "subtitle": "灯光拣选 + 扫码复核的 16 周改造"
+      },
+      "hierarchy": [
+        "kicker",
+        "headline",
+        "subtitle"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "kicker",
+            "role": "supporting"
+          },
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          }
+        ],
+        "transition": "none"
+      },
+      "notes": "先报结果，再讲过程。"
+    },
+    {
+      "id": "02_client",
+      "role": "content",
+      "archetype": "split-media",
+      "message": "禾川是华东第三方仓储服务商，日均出库 9 万单。",
+      "content": {
+        "headline": "华东第三方仓储服务商",
+        "stats": [
+          {
+            "value": "6 座",
+            "label": "仓库"
+          },
+          {
+            "value": "18 万㎡",
+            "label": "总面积"
+          },
+          {
+            "value": "120+",
+            "label": "电商品牌"
+          },
+          {
+            "value": "9 万单",
+            "label": "日均出库"
+          }
+        ]
+      },
+      "hierarchy": [
+        "media",
+        "headline",
+        "stats"
+      ],
+      "density": "breathing",
+      "images": [
+        {
+          "id": "warehouse",
+          "role": "media",
+          "kind": "photo",
+          "aspect": "4:3",
+          "safe_zone": "none",
+          "prompt": "Wide documentary photo of a large modern e-commerce warehouse aisle with tall shelving, workers picking parcels, natural light"
+        }
+      ],
+      "motion": {
+        "units": [
+          {
+            "id": "media",
+            "role": "supporting"
+          },
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "stats",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "规模越大，错误的代价越高。"
+    },
+    {
+      "id": "03_problem",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "双十一期间拣货错误率达 1.2%，退换货成本超 340 万元。",
+      "content": {
+        "metric": "1.2%",
+        "label": "2025 双十一拣货错误率",
+        "sub_stats": [
+          {
+            "value": "340 万元",
+            "label": "当季退换货成本"
+          },
+          {
+            "value": "3 家",
+            "label": "品牌客户提出终止合作"
+          }
+        ]
+      },
+      "hierarchy": [
+        "metric",
+        "label",
+        "sub_stats"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "label",
+            "role": "secondary"
+          },
+          {
+            "id": "sub_stats",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "每 1,000 单就有 12 单发错货。"
+    },
+    {
+      "id": "04_pain_quote",
+      "role": "content",
+      "archetype": "pull-quote",
+      "message": "运营团队每天都在处理投诉。",
+      "content": {
+        "quote": "那段时间每天早上第一件事就是看投诉群，整个团队都在救火。",
+        "attribution": "周岚 · 禾川物流运营总监"
+      },
+      "hierarchy": [
+        "quote",
+        "attribution"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "quote",
+            "role": "hero"
+          },
+          {
+            "id": "attribution",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "让听众感受问题的分量。"
+    },
+    {
+      "id": "05_root_causes",
+      "role": "content",
+      "archetype": "three-pillar",
+      "message": "错误来自纸质拣货单、临时工比例高和相似 SKU 相邻。",
+      "content": {
+        "headline": "错误从哪里来",
+        "pillars": [
+          {
+            "title": "纸质拣货单",
+            "body": "拣货员靠记忆找库位"
+          },
+          {
+            "title": "临时工占比超 60%",
+            "body": "旺季培训只有半天"
+          },
+          {
+            "title": "相似 SKU 相邻",
+            "body": "同款不同色，极易拿错"
+          }
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "pillars"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "pillars",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "三个根源对应三项方案。"
+    },
+    {
+      "id": "06_solution",
+      "role": "content",
+      "archetype": "process-flow",
+      "message": "亮灯指引、扫码复核、相似 SKU 分区，分两期上线。",
+      "content": {
+        "headline": "三项改造，分两期上线",
+        "steps": [
+          {
+            "title": "灯光拣选",
+            "body": "库位亮灯，按灯取货"
+          },
+          {
+            "title": "扫码复核",
+            "body": "出库前逐件扫码，不符即报警"
+          },
+          {
+            "title": "相似 SKU 分区",
+            "body": "同款不同色间隔至少两个货位"
+          }
+        ],
+        "phases": "一期 2 座仓库 6 周 · 二期全部 6 座 10 周"
+      },
+      "hierarchy": [
+        "headline",
+        "steps",
+        "phases"
+      ],
+      "density": "dense",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "steps",
+            "role": "hero"
+          },
+          {
+            "id": "phases",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "2026 年 3 月启动。"
+    },
+    {
+      "id": "07_results",
+      "role": "content",
+      "archetype": "before-after",
+      "message": "错误率从 1.2% 降到 0.1%，效率、培训和成本同步改善。",
+      "content": {
+        "headline": "改造前后（2026 年 6–9 月 vs 上年同期）",
+        "rows": [
+          {
+            "metric": "拣货错误率",
+            "before": "1.2%",
+            "after": "0.1%"
+          },
+          {
+            "metric": "人均每小时拣货件数",
+            "before": "85",
+            "after": "132"
+          },
+          {
+            "metric": "新人上岗培训",
+            "before": "4 小时",
+            "after": "40 分钟"
+          },
+          {
+            "metric": "季度退换货成本",
+            "before": "340 万元",
+            "after": "46 万元"
+          }
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "rows"
+      ],
+      "density": "dense",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "rows",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "逐行讲，停在错误率。"
+    },
+    {
+      "id": "08_quote_after",
+      "role": "content",
+      "archetype": "pull-quote",
+      "message": "新人当天上岗且错误率更低，2 家欲解约品牌已续约。",
+      "content": {
+        "quote": "现在新人第一天下午就能上岗，错误率反而比老员工以前还低。",
+        "attribution": "周岚 · 禾川物流运营总监",
+        "support": "此前提出终止合作的 3 家品牌中，2 家已续约"
+      },
+      "hierarchy": [
+        "quote",
+        "attribution",
+        "support"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "quote",
+            "role": "hero"
+          },
+          {
+            "id": "attribution",
+            "role": "secondary"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "情绪回落到人。"
+    },
+    {
+      "id": "09_next",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "禾川计划 2027 年把系统接入退货入库流程。",
+      "content": {
+        "headline": "下一步：退货入库",
+        "support": "2027 年，禾川计划把同一套系统接入退货入库流程。"
+      },
+      "hierarchy": [
+        "headline",
+        "support"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "support",
+            "role": "secondary"
+          }
+        ],
+        "transition": "section"
+      },
+      "notes": "留出问答时间。"
+    }
+  ]
+}

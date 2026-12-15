@@ -1,0 +1,337 @@
+{
+  "deck": "eval-launch",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "apple",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "声屿发布新一代降噪耳机 Aria。",
+      "content": {
+        "kicker": "声屿 2026 发布会",
+        "headline": "声屿 Aria",
+        "subtitle": "听清你想听的声音"
+      },
+      "hierarchy": [
+        "kicker",
+        "headline",
+        "subtitle"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "kicker",
+            "role": "supporting"
+          },
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          }
+        ],
+        "transition": "none"
+      },
+      "notes": "暗场，产品名先不解释。"
+    },
+    {
+      "id": "02_commute",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "城市通勤者每天约 72 分钟处在 75–85 分贝的车厢噪声中。",
+      "content": {
+        "metric": "72 分钟",
+        "label": "城市通勤者每天在地铁和公交上",
+        "sub": "车厢噪声 75–85 分贝，相当于站在吸尘器旁"
+      },
+      "hierarchy": [
+        "metric",
+        "label",
+        "sub"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "label",
+            "role": "secondary"
+          },
+          {
+            "id": "sub",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "让观众想象自己的通勤。"
+    },
+    {
+      "id": "03_volume",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "58% 的通勤用户习惯把音量开到 70% 以上。",
+      "content": {
+        "headline": "噪声越大，我们把音量调得越高",
+        "metric": "58%",
+        "label": "通勤用户习惯把音量开到 70% 以上"
+      },
+      "hierarchy": [
+        "headline",
+        "metric",
+        "label"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "label",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "这是我们想解决的问题。"
+    },
+    {
+      "id": "04_reveal",
+      "role": "content",
+      "archetype": "statement",
+      "message": "我们不做更响的耳机，而做让你不需要调大音量的耳机。",
+      "content": {
+        "headline": "我们不想做一副更响的耳机",
+        "support": "我们想做一副，让你不需要调大音量的耳机。"
+      },
+      "hierarchy": [
+        "headline",
+        "support"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "support",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "全场唯一揭示时刻，停顿。"
+    },
+    {
+      "id": "05_anc",
+      "role": "content",
+      "archetype": "split-media",
+      "message": "每秒采样 4,800 次环境声，地铁场景最高降噪 52 分贝。",
+      "content": {
+        "headline": "自适应降噪",
+        "metric": "52 分贝",
+        "label": "地铁场景最高降噪深度",
+        "body": "每秒采样环境声 4,800 次"
+      },
+      "hierarchy": [
+        "media",
+        "headline",
+        "metric",
+        "label",
+        "body"
+      ],
+      "density": "breathing",
+      "images": [
+        {
+          "id": "aria-cutout",
+          "role": "media",
+          "kind": "cutout",
+          "aspect": "1:1",
+          "safe_zone": "none",
+          "prompt": "A pair of matte fog-white true wireless earbuds floating at a slight angle, soft studio rim light, product hero"
+        }
+      ],
+      "motion": {
+        "units": [
+          {
+            "id": "media",
+            "role": "supporting"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "label",
+            "role": "supporting"
+          },
+          {
+            "id": "body",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "产品第一次完整亮相。"
+    },
+    {
+      "id": "06_features",
+      "role": "content",
+      "archetype": "feature-grid",
+      "message": "安静音量提醒、长续航、轻量与再生材料共同构成 Aria。",
+      "content": {
+        "headline": "每个细节，都为了更安静",
+        "items": [
+          {
+            "title": "安静音量提醒",
+            "body": "音量超 70% 时先提升降噪"
+          },
+          {
+            "title": "11 小时续航",
+            "body": "配合充电盒总计 40 小时"
+          },
+          {
+            "title": "快充",
+            "body": "充电 10 分钟，可用 3 小时"
+          },
+          {
+            "title": "4.6 克",
+            "body": "单耳重量，比上一代轻 18%"
+          },
+          {
+            "title": "65% 再生塑料",
+            "body": "外壳材料"
+          }
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "items"
+      ],
+      "density": "dense",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "items",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "快速过，不逐条念。"
+    },
+    {
+      "id": "07_result",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "200 名通勤者连续使用四周，平均收听音量下降 23%。",
+      "content": {
+        "metric": "-23%",
+        "label": "平均收听音量",
+        "sub": "200 名通勤者，连续使用四周内测"
+      },
+      "hierarchy": [
+        "metric",
+        "label",
+        "sub"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "label",
+            "role": "secondary"
+          },
+          {
+            "id": "sub",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "一个数字，证明主张。"
+    },
+    {
+      "id": "08_price",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "Aria 售价 899 元，首发两周 799 元，5 月 20 日开售。",
+      "content": {
+        "headline": "声屿 Aria",
+        "price": "899 元 · 首发两周 799 元",
+        "cta": "5 月 20 日起，官方商城与线下门店开售",
+        "colors": "雾白 · 岩灰 · 海盐蓝",
+        "closing": "愿你在城市的喧嚣里，也能听清自己想听的声音。"
+      },
+      "hierarchy": [
+        "headline",
+        "price",
+        "cta",
+        "colors",
+        "closing"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "price",
+            "role": "hero"
+          },
+          {
+            "id": "cta",
+            "role": "secondary"
+          },
+          {
+            "id": "colors",
+            "role": "supporting"
+          },
+          {
+            "id": "closing",
+            "role": "supporting"
+          }
+        ],
+        "transition": "section"
+      },
+      "notes": "念完结尾句，灯光亮起。"
+    }
+  ]
+}

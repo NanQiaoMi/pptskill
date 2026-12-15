@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="ending" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <g id="headline" data-pptx-bounds="64 52 1152 236">
+    <rect x="64" y="56" width="48" height="6" fill="#D92B2B"/>
+    <text x="64" y="176" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="64" font-weight="700" letter-spacing="-1.6" fill="#0F0F10">需要董事会今天<tspan x="64" dy="80">决定两件事</tspan></text>
+  </g>
+  <g id="cta" data-pptx-bounds="64 312 1152 280">
+    <rect x="64" y="320" width="1152" height="2" fill="#0F0F10"/>
+    <text x="64" y="412" font-family="'Inter', 'Source Han Sans SC', 'Consolas', 'Segoe UI', 'Arial', sans-serif" font-size="48" font-weight="700" fill="#D92B2B">01</text>
+    <text x="160" y="408" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="32" font-weight="700" fill="#0F0F10">Q4 暂停新开直营门店</text>
+    <rect x="64" y="448" width="1152" height="1" fill="#D4D4D8"/>
+    <text x="64" y="540" font-family="'Inter', 'Source Han Sans SC', 'Consolas', 'Segoe UI', 'Arial', sans-serif" font-size="48" font-weight="700" fill="#D92B2B">02</text>
+    <text x="160" y="536" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="32" font-weight="700" fill="#0F0F10">批准 2,800 万元门店改造预算</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 608 1152 52">
+    <rect x="64" y="608" width="1152" height="1" fill="#D4D4D8"/>
+    <text x="64" y="644" font-family="'Inter', 'Source Han Sans SC', 'Consolas', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#52525B">请董事会表决后进入讨论</text>
+    <text x="1216" y="644" font-family="'Inter', 'Source Han Sans SC', 'Consolas', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#52525B" text-anchor="end">09 / 09</text>
+  </g>
+</svg>

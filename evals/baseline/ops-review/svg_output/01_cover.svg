@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="cover" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <g id="kicker" data-pptx-bounds="64 52 748 56">
+    <rect x="64" y="56" width="48" height="6" fill="#D92B2B"/>
+    <text x="64" y="96" font-family="'Inter', 'Source Han Sans SC', 'Consolas', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#52525B" letter-spacing="0.8">2026 Q3 经营复盘 · 董事会</text>
+  </g>
+  <g id="headline" data-pptx-bounds="64 140 748 200">
+    <text x="64" y="216" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="72" font-weight="700" letter-spacing="-1.8" fill="#0F0F10">增长靠外卖，<tspan x="64" dy="88">堂食在失血</tspan></text>
+  </g>
+  <g id="subtitle" data-pptx-bounds="64 364 748 140">
+    <text x="64" y="420" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="28" font-weight="400" fill="#52525B">营收 1.86 亿元，同比 +14.2%；<tspan x="64" dy="48">建议 Q4 暂停新开直营门店。</tspan></text>
+  </g>
+  <g id="grid-rule" data-pptx-role="decoration" data-pptx-bounds="834 56 4 532">
+    <rect x="836" y="56" width="1" height="532" fill="#D4D4D8"/>
+  </g>
+  <g id="meta" data-pptx-role="decoration" data-pptx-bounds="868 140 348 444">
+    <text x="868" y="260" font-family="'Inter', 'Source Han Sans SC', 'Consolas', 'Segoe UI', 'Arial', sans-serif" font-size="112" font-weight="700" fill="#D92B2B" letter-spacing="-3">Q3</text>
+    <rect x="868" y="440" width="348" height="1" fill="#D4D4D8"/>
+    <text x="868" y="480" font-family="'Inter', 'Source Han Sans SC', 'Consolas', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#52525B">门店</text>
+    <text x="868" y="540" font-family="'Inter', 'Source Han Sans SC', 'Consolas', 'Segoe UI', 'Arial', sans-serif" font-size="48" font-weight="700" fill="#0F0F10">412 家</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 608 1152 52">
+    <rect x="64" y="608" width="1152" height="1" fill="#D4D4D8"/>
+    <text x="64" y="644" font-family="'Inter', 'Source Han Sans SC', 'Consolas', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#52525B">青岚咖啡 · 董事会季度会 · 内部资料</text>
+    <text x="1216" y="644" font-family="'Inter', 'Source Han Sans SC', 'Consolas', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#52525B" text-anchor="end">01 / 09</text>
+  </g>
+</svg>

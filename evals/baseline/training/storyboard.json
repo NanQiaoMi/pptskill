@@ -1,0 +1,459 @@
+{
+  "deck": "eval-training",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "apple",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "学完能独立完成一次低风险变更发布。",
+      "content": {
+        "kicker": "新员工培训 · 工程",
+        "headline": "如何安全地发布一次线上变更",
+        "subtitle": "适用于入职 30 天内的工程师"
+      },
+      "hierarchy": [
+        "kicker",
+        "headline",
+        "subtitle"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "kicker",
+            "role": "supporting"
+          },
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          }
+        ],
+        "transition": "none"
+      },
+      "notes": "说明学习目标：今天结束时，每人完成一次沙箱发布。"
+    },
+    {
+      "id": "02_why",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "去年 47 次线上事故中 29 次由变更引起，其中 21 次跳过了流程。",
+      "content": {
+        "metric": "62%",
+        "label": "线上事故由变更引起",
+        "sub_stats": [
+          {
+            "value": "29 / 47",
+            "label": "去年变更引起的事故"
+          },
+          {
+            "value": "21 次",
+            "label": "跳过了至少一步流程"
+          }
+        ]
+      },
+      "hierarchy": [
+        "metric",
+        "label",
+        "sub_stats"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "label",
+            "role": "secondary"
+          },
+          {
+            "id": "sub_stats",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "数字说明流程的价值，不是为了吓人。"
+    },
+    {
+      "id": "03_principle",
+      "role": "content",
+      "archetype": "statement",
+      "message": "发布流程的目的不是慢，而是让出错时损失可控。",
+      "content": {
+        "headline": "流程不是为了慢",
+        "support": "而是为了让出错时，损失可控。"
+      },
+      "hierarchy": [
+        "headline",
+        "support"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "support",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "过渡到五步法。"
+    },
+    {
+      "id": "04_five_steps",
+      "role": "content",
+      "archetype": "process-flow",
+      "message": "每次发布都走五步：变更单、审查、预发、灰度、观察。",
+      "content": {
+        "headline": "发布五步法",
+        "steps": [
+          {
+            "title": "写变更单",
+            "body": "改了什么、影响谁、如何回滚"
+          },
+          {
+            "title": "代码审查",
+            "body": "至少 1 人批准"
+          },
+          {
+            "title": "预发验证",
+            "body": "自动回归约 15 分钟 + 手动走核心路径"
+          },
+          {
+            "title": "灰度发布",
+            "body": "5% → 50% → 全量"
+          },
+          {
+            "title": "发布后观察",
+            "body": "全量后 2 小时盯告警"
+          }
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "steps"
+      ],
+      "density": "dense",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "steps",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "先给全景，后面逐步展开关键步骤。"
+    },
+    {
+      "id": "05_review_rule",
+      "role": "content",
+      "archetype": "two-column-compare",
+      "message": "普通变更 1 人批准，涉及支付、鉴权、数据迁移的需要 2 人且含模块负责人。",
+      "content": {
+        "headline": "审查人数看风险",
+        "left": {
+          "title": "普通变更",
+          "points": [
+            "至少 1 名同组工程师批准"
+          ]
+        },
+        "right": {
+          "title": "支付 · 鉴权 · 数据迁移",
+          "points": [
+            "需要 2 名批准",
+            "其中 1 名是模块负责人"
+          ]
+        }
+      },
+      "hierarchy": [
+        "headline",
+        "left",
+        "right"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "left",
+            "role": "secondary"
+          },
+          {
+            "id": "right",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "没有回滚方案的变更单不会被批准。"
+    },
+    {
+      "id": "06_canary",
+      "role": "content",
+      "archetype": "timeline",
+      "message": "灰度按 5% 观察 30 分钟、50% 再观察 30 分钟、最后全量。",
+      "content": {
+        "headline": "灰度：先小后大，每步都等",
+        "steps": [
+          {
+            "label": "5% 流量",
+            "body": "观察 30 分钟"
+          },
+          {
+            "label": "50% 流量",
+            "body": "再观察 30 分钟"
+          },
+          {
+            "label": "全量",
+            "body": "之后 2 小时不下班"
+          }
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "steps"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "steps",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "观察时间不够就全量，是常见错误之一。"
+    },
+    {
+      "id": "07_red_lines",
+      "role": "content",
+      "archetype": "three-pillar",
+      "message": "三条红线不可越过：周五与节前不发布、窗口内不改库结构、回滚无需批准。",
+      "content": {
+        "headline": "三条红线",
+        "pillars": [
+          {
+            "title": "时间",
+            "body": "周五 16:00 后、节假日前一天不发布"
+          },
+          {
+            "title": "数据库",
+            "body": "发布窗口内不改表结构"
+          },
+          {
+            "title": "回滚",
+            "body": "不需要任何人批准"
+          }
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "pillars"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "pillars",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "紧急修复例外需值班经理批准。"
+    },
+    {
+      "id": "08_thresholds",
+      "role": "content",
+      "archetype": "table-matrix",
+      "message": "错误率、P99 延迟、核心转化任一超过阈值即回滚。",
+      "content": {
+        "headline": "看到这些，立即回滚",
+        "rows": [
+          {
+            "metric": "错误率",
+            "threshold": "上升超过 0.5 个百分点"
+          },
+          {
+            "metric": "P99 延迟",
+            "threshold": "上升超过 20%"
+          },
+          {
+            "metric": "核心转化（下单、支付）",
+            "threshold": "下降超过 1%"
+          }
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "rows"
+      ],
+      "density": "dense",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "rows",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "阈值打印出来贴在工位。"
+    },
+    {
+      "id": "09_mistakes",
+      "role": "content",
+      "archetype": "before-after",
+      "message": "别因改动小跳过预发、别缩短灰度观察、别先查因后回滚。",
+      "content": {
+        "headline": "三个常见错误",
+        "before": [
+          "改动很小，跳过预发",
+          "观察不够就全量",
+          "先查原因再回滚"
+        ],
+        "after": [
+          "去年 8 次事故来自一行配置",
+          "每一步都等满 30 分钟",
+          "先回滚，再复盘"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "before",
+        "after"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "before",
+            "role": "supporting"
+          },
+          {
+            "id": "after",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "用去年真实事故举例。"
+    },
+    {
+      "id": "10_rollback_first",
+      "role": "content",
+      "archetype": "callout-focus",
+      "message": "出问题时正确顺序永远是先回滚、再复盘。",
+      "content": {
+        "headline": "先回滚，再复盘",
+        "support": "先止血，再查因。怀疑有问题，就回滚。"
+      },
+      "hierarchy": [
+        "headline",
+        "support"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "support",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "全场最重要的一句话。"
+    },
+    {
+      "id": "11_practice",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "用最后 10 分钟在沙箱完成一次发布并触发一次回滚。",
+      "content": {
+        "headline": "现在，动手发布一次",
+        "cta": [
+          "在沙箱环境完成完整发布",
+          "故意触发一次回滚"
+        ],
+        "meta": "练习时间 10 分钟"
+      },
+      "hierarchy": [
+        "headline",
+        "cta",
+        "meta"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "cta",
+            "role": "secondary"
+          },
+          {
+            "id": "meta",
+            "role": "supporting"
+          }
+        ],
+        "transition": "section"
+      },
+      "notes": "助教巡场。"
+    }
+  ]
+}

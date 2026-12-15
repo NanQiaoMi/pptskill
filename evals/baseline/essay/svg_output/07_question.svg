@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F0E6"/>
+  <g id="masthead" data-pptx-role="header" data-pptx-bounds="84 44 1112 48">
+    <text x="84" y="72" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#A63D2F" letter-spacing="1.2">慢一点的工具</text>
+    <text x="1196" y="72" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#5F584F" text-anchor="end">五、给设计者的问题</text>
+    <rect x="84" y="88" width="1112" height="1" fill="#C9BFA9"/>
+  </g>
+  <g id="kicker" data-pptx-bounds="84 128 1112 56">
+    <text x="84" y="168" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="24" font-weight="600" fill="#A63D2F">设计评审时，多问一个问题</text>
+  </g>
+  <g id="question" data-pptx-bounds="84 200 1112 200">
+    <text x="84" y="280" font-family="'Source Serif 4', 'Source Han Serif SC', 'Georgia', 'SimSun', 'Songti SC', serif" font-size="64" font-weight="600" fill="#1B1917" letter-spacing="-1">这一步省掉之后，<tspan x="84" dy="92">用户还有机会改主意吗？</tspan></text>
+  </g>
+  <g id="support" data-pptx-bounds="84 432 1112 120">
+    <rect x="84" y="436" width="1112" height="2" fill="#1B1917"/>
+    <text x="84" y="500" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="24" font-weight="400" fill="#5F584F">如果答案是没有，这一步也许不该省。</text>
+  </g>
+  <g id="folio" data-pptx-role="footer" data-pptx-bounds="84 628 1112 40">
+    <rect x="84" y="628" width="1112" height="1" fill="#C9BFA9"/>
+    <text x="84" y="658" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#5F584F">林澄 · 行业分享会观点演讲</text>
+    <text x="1196" y="658" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#5F584F" text-anchor="end">07 / 08</text>
+  </g>
+</svg>

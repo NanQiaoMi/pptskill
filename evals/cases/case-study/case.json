@@ -1,0 +1,27 @@
+{
+  "id": "case-study",
+  "label": "客户案例",
+  "shape_focus": ["comparison", "quote", "causal", "quantity"],
+  "full_render": false,
+  "brief": {
+    "title": "禾川物流：拣货错误率降到千分之一",
+    "purpose": "case-study",
+    "audience": "潜在客户的仓储与运营负责人",
+    "duration_min": 10,
+    "slide_count": {"min": 7, "max": 9},
+    "tone": "可信、具体、有人情味",
+    "must_keep": [
+      "禾川：6 座仓库、18 万平方米、日均出库 9 万单",
+      "双十一拣货错误率 1.2%，退换货成本 340 万元，3 家品牌提出终止合作",
+      "三个根源：纸质拣货单、临时工占比超 60%、相似 SKU 相邻",
+      "方案：灯光拣选、扫码复核、相似 SKU 分区；一期 2 座仓库 6 周、二期全部 6 座 10 周",
+      "结果：错误率 1.2% → 0.1%，人均每小时 85 → 132 件，培训 4 小时 → 40 分钟，退换货成本 340 万 → 46 万",
+      "周岚引语：现在新人第一天下午就能上岗",
+      "3 家欲终止合作的品牌中 2 家已续约"
+    ],
+    "brand": {"colors": [], "fonts": [], "logo": null},
+    "delivery": {"mode": "presenter", "software": "PowerPoint 365"},
+    "language": "zh-CN",
+    "notes": "销售拜访时由解决方案顾问讲解，也会作为阅读材料发给客户。"
+  }
+}

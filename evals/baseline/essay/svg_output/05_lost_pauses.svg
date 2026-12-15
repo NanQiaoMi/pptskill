@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F0E6"/>
+  <g id="masthead" data-pptx-role="header" data-pptx-bounds="84 44 1112 48">
+    <text x="84" y="72" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#A63D2F" letter-spacing="1.2">慢一点的工具</text>
+    <text x="1196" y="72" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#5F584F" text-anchor="end">三、我们消灭的停顿</text>
+    <rect x="84" y="88" width="1112" height="1" fill="#C9BFA9"/>
+  </g>
+  <g id="headline" data-pptx-bounds="84 112 1112 80">
+    <text x="84" y="168" font-family="'Source Serif 4', 'Source Han Serif SC', 'Georgia', 'SimSun', 'Songti SC', serif" font-size="44" font-weight="600" fill="#1B1917" letter-spacing="-0.4">我们消灭了哪些好的停顿</text>
+  </g>
+  <g id="items" data-pptx-bounds="84 224 716 340">
+    <rect x="84" y="228" width="716" height="2" fill="#1B1917"/>
+    <text x="84" y="300" font-family="'Source Serif 4', 'Source Han Serif SC', 'Georgia', 'SimSun', 'Songti SC', serif" font-size="28" font-weight="600" fill="#1B1917">一键转发</text>
+    <text x="300" y="300" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="24" font-weight="400" fill="#5F584F">几秒抵达上千人，没人停下来核实</text>
+    <rect x="84" y="340" width="716" height="1" fill="#C9BFA9"/>
+    <text x="84" y="416" font-family="'Source Serif 4', 'Source Han Serif SC', 'Georgia', 'SimSun', 'Songti SC', serif" font-size="28" font-weight="600" fill="#1B1917">无限滚动</text>
+    <text x="300" y="416" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="24" font-weight="400" fill="#5F584F">没有了翻页，也就没有了结束点</text>
+    <rect x="84" y="456" width="716" height="1" fill="#C9BFA9"/>
+    <text x="84" y="532" font-family="'Source Serif 4', 'Source Han Serif SC', 'Georgia', 'SimSun', 'Songti SC', serif" font-size="28" font-weight="600" fill="#1B1917">自动补全</text>
+    <text x="300" y="532" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="24" font-weight="400" fill="#5F584F">替我们写完句子，也替我们选了措辞</text>
+  </g>
+  <g id="conclusion" data-pptx-bounds="844 224 352 340">
+    <rect x="844" y="228" width="352" height="2" fill="#A63D2F"/>
+    <text x="844" y="320" font-family="'Source Serif 4', 'Source Han Serif SC', 'Georgia', 'SimSun', 'Songti SC', serif" font-size="28" font-weight="600" fill="#1B1917">单独看都合理，<tspan x="844" dy="48">合在一起，</tspan><tspan x="844" dy="48">我们越来越少</tspan><tspan x="844" dy="48">“想一想再做”。</tspan></text>
+  </g>
+  <g id="folio" data-pptx-role="footer" data-pptx-bounds="84 628 1112 40">
+    <rect x="84" y="628" width="1112" height="1" fill="#C9BFA9"/>
+    <text x="84" y="658" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#5F584F">林澄 · 行业分享会观点演讲</text>
+    <text x="1196" y="658" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#5F584F" text-anchor="end">05 / 08</text>
+  </g>
+</svg>

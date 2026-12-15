@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="ending" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F0E6"/>
+  <g id="quote-glyph" data-pptx-role="decoration" data-pptx-bounds="76 64 120 156">
+    <text x="76" y="172" font-family="'Source Serif 4', 'Source Han Serif SC', 'Georgia', 'SimSun', 'Songti SC', serif" font-size="112" font-weight="600" fill="#A63D2F">“</text>
+  </g>
+  <g id="quote" data-pptx-bounds="84 168 1112 244">
+    <text x="84" y="268" font-family="'Source Serif 4', 'Source Han Serif SC', 'Georgia', 'SimSun', 'Songti SC', serif" font-size="88" font-weight="600" fill="#1B1917" letter-spacing="-1.6">快是手艺，<tspan x="84" dy="112">慢是分寸。</tspan></text>
+  </g>
+  <g id="attribution" data-pptx-bounds="84 420 716 56">
+    <rect x="84" y="424" width="64" height="2" fill="#1B1917"/>
+    <text x="84" y="464" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="24" font-weight="600" fill="#1B1917">老师傅</text>
+  </g>
+  <g id="context" data-pptx-bounds="84 500 1112 96">
+    <text x="84" y="540" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="24" font-weight="400" fill="#5F584F">好工具的价值，不在于让你一直不停，<tspan x="84" dy="40">而在于让你在该停的地方停下来。</tspan></text>
+  </g>
+  <g id="folio" data-pptx-role="footer" data-pptx-bounds="84 628 1112 40">
+    <rect x="84" y="628" width="1112" height="1" fill="#C9BFA9"/>
+    <text x="84" y="658" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#5F584F">林澄 · 行业分享会观点演讲</text>
+    <text x="1196" y="658" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#5F584F" text-anchor="end">08 / 08</text>
+  </g>
+</svg>

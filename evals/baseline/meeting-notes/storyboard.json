@@ -1,0 +1,269 @@
+{
+  "deck": "eval-meeting-notes",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "material",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "本周产品会结论：日活下滑找到主因，已定四项待办。",
+      "content": {
+        "kicker": "周三产品会 · 会议纪要",
+        "headline": "日活下滑，找到主因",
+        "subtitle": "三个问题、四项待办"
+      },
+      "hierarchy": [
+        "kicker",
+        "headline",
+        "subtitle"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "kicker",
+            "role": "supporting"
+          },
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          }
+        ],
+        "transition": "none"
+      },
+      "notes": "阅读版，给没参会的人。"
+    },
+    {
+      "id": "02_dau",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "App 日活 3.2 万，比前一周掉 9%，主要在安卓。",
+      "content": {
+        "metric": "3.2 万",
+        "label": "App 日活，比前一周 -9%",
+        "sub": "下滑主要在安卓，iOS 基本持平"
+      },
+      "hierarchy": [
+        "metric",
+        "label",
+        "sub"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "label",
+            "role": "secondary"
+          },
+          {
+            "id": "sub",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "先看结果。"
+    },
+    {
+      "id": "03_checkin",
+      "role": "content",
+      "archetype": "before-after",
+      "message": "4.8 版把打卡入口挪到二级菜单，打卡人数腰斩。",
+      "content": {
+        "headline": "打卡入口一挪，打卡人数腰斩",
+        "before": {
+          "label": "入口在首页",
+          "value": "1.1 万人打卡"
+        },
+        "after": {
+          "label": "4.8 版挪到二级菜单",
+          "value": "约 5,400 人"
+        },
+        "note": "同期竞品有活动，也有影响，但入口是最大原因"
+      },
+      "hierarchy": [
+        "headline",
+        "before",
+        "after",
+        "note"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "before",
+            "role": "supporting"
+          },
+          {
+            "id": "after",
+            "role": "hero"
+          },
+          {
+            "id": "note",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "挪入口的原因是首页太挤，需要和首页改版一起考虑。"
+    },
+    {
+      "id": "04_membership",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "付费转化率 1.8%，低于行业约 3%，决定 A/B 测试价格前置。",
+      "content": {
+        "headline": "付费转化 1.8%，低于行业",
+        "metric": "1.8%",
+        "compare": "行业约 3%",
+        "detail": "付费会员 2,870 人；付费页要划 4 屏才见价格",
+        "decision": "A/B：方案 B 价格放第一屏，跑两周"
+      },
+      "hierarchy": [
+        "headline",
+        "metric",
+        "compare",
+        "detail",
+        "decision"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "compare",
+            "role": "supporting"
+          },
+          {
+            "id": "detail",
+            "role": "supporting"
+          },
+          {
+            "id": "decision",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "担心直接放价格吓跑人，所以用 A/B 验证。"
+    },
+    {
+      "id": "05_sync",
+      "role": "content",
+      "archetype": "callout-focus",
+      "message": "同步投诉上周 46 条，是平时的 4 倍多，周五前修复。",
+      "content": {
+        "headline": "同步投诉激增",
+        "metric": "46 条",
+        "support": "上周投诉（平时约 10 条）；服务器迁移后遗症，周五前修复并发公告"
+      },
+      "hierarchy": [
+        "headline",
+        "metric",
+        "support"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "修完要发公告。"
+    },
+    {
+      "id": "06_todos",
+      "role": "ending",
+      "archetype": "table-matrix",
+      "message": "四项待办各有负责人和截止时间，首页改版和 Q4 目标下周再议。",
+      "content": {
+        "headline": "四项待办",
+        "rows": [
+          {
+            "owner": "小雯",
+            "task": "打卡入口回首页方案（两版）",
+            "due": "周五"
+          },
+          {
+            "owner": "阿杰",
+            "task": "付费页 A/B 上线",
+            "due": "下周一"
+          },
+          {
+            "owner": "老周",
+            "task": "修复同步问题并发公告",
+            "due": "周五"
+          },
+          {
+            "owner": "Mia",
+            "task": "约设计开首页改版会",
+            "due": "下周二"
+          }
+        ],
+        "pending": "待议：Q4 日活目标 4 万是否调整（下周）"
+      },
+      "hierarchy": [
+        "headline",
+        "rows",
+        "pending"
+      ],
+      "density": "dense",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "rows",
+            "role": "hero"
+          },
+          {
+            "id": "pending",
+            "role": "supporting"
+          }
+        ],
+        "transition": "section"
+      },
+      "notes": "下次会：下周三同一时间。"
+    }
+  ]
+}

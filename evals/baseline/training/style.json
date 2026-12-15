@@ -1,0 +1,96 @@
+{
+  "name": "苹果发布会式",
+  "description": "画廊级浅银灰舞台、48–62% 呼吸留白与 88–128px 巨字尺度反差，一页一件事，零卡片零边框。",
+  "preset": "keynote-apple",
+  "tier": "flagship",
+  "dna_doc": "references/styles/keynote-apple.md",
+  "engine": {
+    "visual_style": "photo-editorial",
+    "mode": "showcase"
+  },
+  "palette": {
+    "bg": "#F5F5F7",
+    "text": "#1D1D1F",
+    "muted": "#5C5C61",
+    "accent": "#0066CC",
+    "surface": "#FFFFFF",
+    "border": "#D2D2D7"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 100,
+    "margin_y": 80,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter Display",
+    "cjk": "Source Han Sans SC",
+    "display": "Inter Display",
+    "title_weight": 700,
+    "scale": 1.45,
+    "body_px": 24,
+    "roles": {
+      "display": {
+        "family": "Inter Display, Source Han Sans SC",
+        "fallback": "Inter, Segoe UI, Microsoft YaHei, PingFang SC, sans-serif",
+        "weight": 700,
+        "size_px": 88,
+        "line_height": 1.08,
+        "tracking": -0.025
+      },
+      "heading": {
+        "family": "Inter, Source Han Sans SC",
+        "fallback": "Segoe UI, Microsoft YaHei, PingFang SC, sans-serif",
+        "weight": 600,
+        "size_px": 48,
+        "line_height": 1.18,
+        "tracking": -0.015
+      },
+      "body": {
+        "family": "Inter, Source Han Sans SC",
+        "fallback": "Segoe UI, Microsoft YaHei, PingFang SC, sans-serif",
+        "weight": 400,
+        "size_px": 24,
+        "line_height": 1.55,
+        "tracking": 0.0
+      },
+      "numeric": {
+        "family": "Inter Display, Inter",
+        "fallback": "Segoe UI, Arial, sans-serif",
+        "weight": 700,
+        "size_px": 128,
+        "line_height": 1.0,
+        "tracking": -0.03
+      },
+      "caption": {
+        "family": "Inter, Source Han Sans SC",
+        "fallback": "Segoe UI, Microsoft YaHei, PingFang SC, sans-serif",
+        "weight": 500,
+        "size_px": 16,
+        "line_height": 1.4,
+        "tracking": 0.01
+      }
+    }
+  },
+  "shape_language": "无卡片、无边框、无阴影；靠 12 栏宽边距与极简 1px 发丝线建立画廊级呼吸秩序",
+  "image_direction": "Minimalist industrial-design studio photography of precision hardware or architectural objects resting on a seamless matte cool-alabaster cyclorama (#F5F5F7), sculpted with soft overhead diffused skylight and a gentle directional rim highlight, shallow depth of field, razor-sharp material micro-texture in brushed aluminum, frosted glass, and anodized matte finish, ultra-clean uncluttered negative space occupying at least 45% of the frame for typography, quiet gallery mood, no props clutter, no harsh neon, no text or watermarks.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "居中巨字声明：88–120px 标题位于黄金区，四周 55%+ 留白，零装饰框线",
+    "左 5 栏纯文 + 右 7 栏无框实物渲染自然融入 #F5F5F7 画廊底",
+    "128px 单巨字 KPI 搭配 2–3 条无框直接标注比例横条",
+    "无卡片三列纯排版对比：仅用顶部 1px 发丝线分隔，绝不画白卡片",
+    "全幅摄影 + 底部安静安全区单句主张"
+  ],
+  "forbidden": [
+    "禁止在文字块背后使用带圆角、描边或阴影的卡片容器",
+    "禁止使用药丸标签（rx >= 12 的胶囊徽章）",
+    "禁止无真实定量刻度的装饰性进度条",
+    "禁止同时使用超过 1 个高饱和强调色",
+    "禁止正文小于 22px 或图注小于 16px",
+    "禁止嵌套容器或卡片套卡片"
+  ],
+  "motion_language": "apple",
+  "reference_images": []
+}

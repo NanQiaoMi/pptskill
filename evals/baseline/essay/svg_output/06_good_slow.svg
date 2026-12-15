@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F0E6"/>
+  <g id="masthead" data-pptx-role="header" data-pptx-bounds="84 44 1112 48">
+    <text x="84" y="72" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#A63D2F" letter-spacing="1.2">慢一点的工具</text>
+    <text x="1196" y="72" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#5F584F" text-anchor="end">四、好的慢</text>
+    <rect x="84" y="88" width="1112" height="1" fill="#C9BFA9"/>
+  </g>
+  <g id="headline" data-pptx-bounds="84 112 1112 80">
+    <text x="84" y="168" font-family="'Source Serif 4', 'Source Han Serif SC', 'Georgia', 'SimSun', 'Songti SC', serif" font-size="44" font-weight="600" fill="#1B1917" letter-spacing="-0.4">好的慢，长什么样</text>
+  </g>
+  <g id="pillars" data-pptx-bounds="84 224 1112 360">
+    <rect x="84" y="228" width="1112" height="2" fill="#1B1917"/>
+    <text x="84" y="284" font-family="'Source Serif 4', 'Georgia', 'Cambria', 'Times New Roman', serif" font-size="44" font-weight="600" fill="#A63D2F">01</text>
+    <text x="196" y="276" font-family="'Source Serif 4', 'Source Han Serif SC', 'Georgia', 'SimSun', 'Songti SC', serif" font-size="28" font-weight="600" fill="#1B1917">只在不可逆之前</text>
+    <text x="196" y="316" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="24" font-weight="400" fill="#5F584F">而不是在每一个动作之前</text>
+    <rect x="196" y="344" width="1000" height="1" fill="#C9BFA9"/>
+    <text x="84" y="396" font-family="'Source Serif 4', 'Georgia', 'Cambria', 'Times New Roman', serif" font-size="44" font-weight="600" fill="#A63D2F">02</text>
+    <text x="196" y="388" font-family="'Source Serif 4', 'Source Han Serif SC', 'Georgia', 'SimSun', 'Songti SC', serif" font-size="28" font-weight="600" fill="#1B1917">给信息，不只给按钮</text>
+    <text x="196" y="428" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="24" font-weight="400" fill="#5F584F">“会发给 1,200 人”胜过“确定发送吗”</text>
+    <rect x="196" y="456" width="1000" height="1" fill="#C9BFA9"/>
+    <text x="84" y="508" font-family="'Source Serif 4', 'Georgia', 'Cambria', 'Times New Roman', serif" font-size="44" font-weight="600" fill="#A63D2F">03</text>
+    <text x="196" y="500" font-family="'Source Serif 4', 'Source Han Serif SC', 'Georgia', 'SimSun', 'Songti SC', serif" font-size="28" font-weight="600" fill="#1B1917">熟手可跳过</text>
+    <text x="196" y="540" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="24" font-weight="400" fill="#5F584F">但新手不会意外跳过</text>
+  </g>
+  <g id="folio" data-pptx-role="footer" data-pptx-bounds="84 628 1112 40">
+    <rect x="84" y="628" width="1112" height="1" fill="#C9BFA9"/>
+    <text x="84" y="658" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#5F584F">林澄 · 行业分享会观点演讲</text>
+    <text x="1196" y="658" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#5F584F" text-anchor="end">06 / 08</text>
+  </g>
+</svg>
