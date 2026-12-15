@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">
+  <defs>
+    <radialGradient id="timelineGlow" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.14" />
+      <stop offset="56%" stop-color="#1D4ED8" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#07090F" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="axisBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.95" />
+      <stop offset="65%" stop-color="#0EA5E9" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#1E293B" stop-opacity="0.40" />
+    </linearGradient>
+  </defs>
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#07090F" />
+  <g id="stage-axis" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">
+    <rect x="0" y="0" width="1280" height="720" fill="url(#timelineGlow)" />
+    <rect x="80" y="308" width="1120" height="2" fill="url(#axisBeam)" />
+    <circle cx="88" cy="309" r="7" fill="#22D3EE" />
+    <circle cx="380" cy="309" r="7" fill="#22D3EE" />
+    <circle cx="672" cy="309" r="7" fill="#22D3EE" />
+    <circle cx="964" cy="309" r="7" fill="#22D3EE" />
+    <line x1="80" y1="440" x2="1200" y2="440" stroke="#1E293B" stroke-width="1" />
+  </g>
+  <g id="headline" data-pptx-bounds="80 72 1120 96">
+    <text x="80" y="132" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="48" font-weight="700" letter-spacing="-0.8" fill="#F8FAFC">不换专业工具，四步平稳迁移</text>
+  </g>
+  <g id="milestones" data-pptx-bounds="80 220 1120 172">
+    <text x="80" y="276" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="48" font-weight="900" fill="#22D3EE"><tspan>01</tspan><tspan dx="14" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="32" font-weight="700" fill="#F8FAFC">接入</tspan></text>
+    <text x="80" y="372" font-size="24" font-weight="400" fill="#94A3B8">连接现有文档与素材</text>
+
+    <text x="372" y="276" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="48" font-weight="900" fill="#22D3EE"><tspan>02</tspan><tspan dx="14" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="32" font-weight="700" fill="#F8FAFC">对齐</tspan></text>
+    <text x="372" y="372" font-size="24" font-weight="400" fill="#94A3B8">统一叙事、评审与交付</text>
+
+    <text x="664" y="276" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="48" font-weight="900" fill="#22D3EE"><tspan>03</tspan><tspan dx="14" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="32" font-weight="700" fill="#F8FAFC">协作</tspan></text>
+    <text x="664" y="372" font-size="24" font-weight="400" fill="#94A3B8">评论与决策同页发生</text>
+
+    <text x="956" y="276" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="48" font-weight="900" fill="#22D3EE"><tspan>04</tspan><tspan dx="14" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="32" font-weight="700" fill="#F8FAFC">度量</tspan></text>
+    <text x="956" y="372" font-size="24" font-weight="400" fill="#94A3B8">每周回看切换与返工</text>
+  </g>
+  <g id="callout" data-pptx-bounds="80 470 1120 100">
+    <text x="80" y="508" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="32" font-weight="700" fill="#F8FAFC">从 12 人试点开始，四周看见协作变化</text>
+    <text x="80" y="552" font-size="24" font-weight="400" fill="#94A3B8">两周完成 12 人试点 · 四周覆盖完整产品周期</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="80 620 1120 36" fill="#94A3B8" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500">
+    <text x="80" y="646">FlowOS 2027 · 迁移路径</text>
+    <text x="1200" y="646" text-anchor="end">07 / 08</text>
+  </g>
+</svg>

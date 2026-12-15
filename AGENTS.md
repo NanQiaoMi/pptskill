@@ -19,7 +19,7 @@
   - `scripts/`：`fetch_vendor.py`（固定版本引擎拉取与校验）、`fetch_fonts.sh`（按 `fonts.lock.json` 拉取并校验 OFL 字体到 `.fonts/`）
   - `fonts.lock.json`：Inter、Source Serif 4、Noto Sans SC、Noto Serif SC 等 OFL 字体锁定清单
   - `.fonts/` / `vendor/ppt-master/`：本地字体与只读引擎（均被 `.gitignore` 忽略，不提交入 Git）
-  - `samples/`：`product-launch/`（纯文本+apple+抠图）、`web-article/`（HTML+claude+配图+抠图）、`pdf-report/`（PDF+material+配图+抠图）
+  - `samples/`：`product-launch/`（纯文本+apple+抠图）、`web-article/`（HTML+claude+配图+抠图）、`pdf-report/`（PDF+material+配图+抠图）；旗舰基准 `flowos-stage/`（cn-launch-stage）、`async-essay/`（editorial-magazine），lint 须 0 告警
   - `tests/`：单元与全链路集成测试（含反模板 lint、字体嵌入、范例页与视觉评审测试）
   - `docs/`：`blueprint.md`、`implementation-design.md`、`m0-m6-execution-plan.md`、`m9-aesthetic-plan.md`、`DECISIONS.md`、`spikes/`
   - `.github/workflows/ci.yml`：PR 与 `main` 分支 CI 门禁

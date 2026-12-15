@@ -1,0 +1,457 @@
+{
+  "deck": "FlowOS 2027 春季发布会",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "apple",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "FlowOS 2027 正式发布——面向设计与产品团队的统一创造工作台。",
+      "content": {
+        "kicker": "2027 春季产品发布会",
+        "headline": "FlowOS 2027",
+        "slogan": "把创造流，接回来",
+        "subtitle": "统一创造工作台 · 面向设计与产品团队负责人"
+      },
+      "hierarchy": [
+        "kicker",
+        "headline",
+        "subtitle"
+      ],
+      "density": "anchor",
+      "images": [
+        {
+          "id": "cover-stage",
+          "role": "background",
+          "kind": "photo",
+          "aspect": "16:9",
+          "safe_zone": "top",
+          "prompt": "Minimalist sculpted dark anodized titanium and smoked frosted glass architectural ribbon bridge spanning horizontally across only the bottom one-third of the frame, catching a single razor-thin luminous cyan rim light along its crest above a dark mirror stage floor; the upper two-thirds of the frame are completely pure deep obsidian darkness (#07090F) with zero objects for clean white headline text",
+          "path": "images/cover-stage.png"
+        }
+      ],
+      "motion": {
+        "units": [
+          {
+            "id": "media",
+            "role": "decor"
+          },
+          {
+            "id": "kicker",
+            "role": "supporting"
+          },
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          }
+        ],
+        "transition": "none"
+      },
+      "notes": "暗场大屏亮起，停顿两秒让观众聚焦主视觉与副标题。开场不介绍功能，直接抛出提问：过去一周，你的团队有多少时间真正花在了创造上？"
+    },
+    {
+      "id": "02_time_lost",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "设计与产品团队每人每周白白消耗 11.4 小时在工具缝隙里，相当于失去 1.4 个完整工作日。",
+      "content": {
+        "metric": "11.4",
+        "unit": "小时 / 周",
+        "label": "每人每周消失在工具缝隙里的工作时间",
+        "sub_stats": [
+          {
+            "value": "1.4 天",
+            "label": "按 8 小时折算净损失"
+          },
+          {
+            "value": "42 家团队",
+            "label": "318 人 · 36 个项目追踪"
+          }
+        ],
+        "source": "消耗在找文件、对齐版本与重复解释上下文"
+      },
+      "hierarchy": [
+        "metric",
+        "label",
+        "sub-stats"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "label",
+            "role": "secondary"
+          },
+          {
+            "id": "sub-stats",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "先亮出 11.4 小时这个具体数字，强调这不是估算，而是追踪 42 家创意与产品团队、318 名知识工作者、36 个真实全流程项目得出的稳定结论。按 8 小时工作日折算，团队每周失去约 1.4 个完整工作日。"
+    },
+    {
+      "id": "03_switching_cost",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "不是工具不够多，而是工具间的缝隙导致高频无效切换与 37% 的项目返工。",
+      "content": {
+        "headline": "不是工具不够多，是缝隙太宽",
+        "metric": "61%",
+        "insight": "日均在 9 个工具间切换约 1,200 次；更贵的损失，是判断被打断后重回状态的成本。",
+        "chart_items": [
+          {
+            "label": "与同一件事相关的界面切换占比",
+            "value": 61,
+            "display": "61%"
+          },
+          {
+            "label": "源于决策与页面分离的项目返工",
+            "value": 37,
+            "display": "37%"
+          }
+        ],
+        "footnote": "42 家创意与产品团队、318 人调研 · 日均跨 9 个工具发生约 1,200 次界面切换"
+      },
+      "hierarchy": [
+        "headline",
+        "metric",
+        "insight",
+        "chart"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "insight",
+            "role": "supporting"
+          },
+          {
+            "id": "chart",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "从时间损失推进到质量损失。每天在 9 个工具间跳转约 1,200 次，其中 61% 其实是在处理同一件事；37% 的项目返工，源于决策记录没有和对应页面留在同一个地方。更贵的损失是判断被打断后重新进入状态的成本。"
+    },
+    {
+      "id": "04_reveal",
+      "role": "content",
+      "archetype": "split-media",
+      "message": "不要继续优化切换，FlowOS 2027 把上下文、协作和决策收进同一个连续工作台。",
+      "content": {
+        "headline": "不要继续优化切换，直接把创造流接回来",
+        "body": "FlowOS 2027 不试图替代每一个专业工具；它把上下文、协作和决策收进连续工作台。",
+        "specs": [
+          {
+            "value": "统一工作台",
+            "label": "上下文、协作与决策同源"
+          },
+          {
+            "value": "回到放大器",
+            "label": "不替代现有专业工具"
+          }
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "body",
+        "specs"
+      ],
+      "density": "breathing",
+      "images": [
+        {
+          "id": "flowos-core",
+          "role": "hero-cutout",
+          "kind": "cutout",
+          "aspect": "1:1",
+          "prompt": "sculptural precision dark anodized titanium and frosted smoked glass multi-layered architectural prism monolith representing a unified creative workflow, with a single sleek luminous cyan light stream threading continuously through three aligned translucent glass plates, dramatic studio rim light from upper right, ultra-clean flagship industrial hardware 3D product render, crisp outer silhouette, no text or watermarks",
+          "path": "images/flowos-core.png"
+        }
+      ],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "body",
+            "role": "secondary"
+          },
+          {
+            "id": "specs",
+            "role": "supporting"
+          },
+          {
+            "id": "media",
+            "role": "decor"
+          }
+        ],
+        "transition": "section"
+      },
+      "notes": "全场唯一一次“揭示时刻”，用慢转场留出停顿。FlowOS 2027 不试图替代每一个专业工具，而是把团队共同使用的上下文、协作与决策收进一个连续的工作台，让专业工具回到放大器位置，不再成为信息孤岛。"
+    },
+    {
+      "id": "05_three_pillars",
+      "role": "content",
+      "archetype": "three-pillar",
+      "message": "当上下文统一、协作原地发生、重复整理交由智能，团队得以把注意力还给判断与创造。",
+      "content": {
+        "headline": "把上下文、协作与决策连成一条线",
+        "pillars": [
+          {
+            "num": "01",
+            "title": "统一上下文",
+            "desc": "文档、素材与对话同源。任何页面都能回答：判断来自哪里、谁改过、影响什么。"
+          },
+          {
+            "num": "02",
+            "title": "原生协作",
+            "desc": "评论、版本与决策同页汇合。告别截图与转录，讨论结束决策即附着在改动旁。"
+          },
+          {
+            "num": "03",
+            "title": "可编排智能",
+            "desc": "自动归档素材、生成评审摘要并回写任务。智能负责搬运整理，最终判断归人。"
+          }
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "p1",
+            "role": "supporting"
+          },
+          {
+            "id": "p2",
+            "role": "supporting"
+          },
+          {
+            "id": "p3",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "面向设计与产品负责人，用结果语言而不是架构术语讲清三项核心能力：统一上下文保证每页可追溯，原生协作消灭会后二次整理，可编排智能接管搬运但把最终判断留给人。"
+    },
+    {
+      "id": "06_proven_impact",
+      "role": "content",
+      "archetype": "before-after",
+      "message": "与传统割裂切换相比，FlowOS 2027 试点团队在切换、等待、复用与满意度四项指标上获得可量化改善。",
+      "content": {
+        "headline": "减少缝隙之后，试点实测变化",
+        "before_title": "传统多工具割裂协作",
+        "before_items": [
+          "日均 9 个工具、约 1,200 次界面切换",
+          "每人每周 11.4 小时找文件与对齐版本",
+          "37% 项目返工源于决策记录与页面分离"
+        ],
+        "after_title": "FlowOS 2027 试点实测",
+        "after_metrics": [
+          {
+            "value": "-35%",
+            "label": "工具切换次数下降"
+          },
+          {
+            "value": "-42%",
+            "label": "决策到执行等待缩短"
+          },
+          {
+            "value": "2.1×",
+            "label": "项目素材复用率提升"
+          },
+          {
+            "value": "+18 分",
+            "label": "协作满意度提升（100 分制）"
+          }
+        ],
+        "delta": "效率与判断力同时回归，所有数据均来自试点实测口径"
+      },
+      "hierarchy": [
+        "headline",
+        "before",
+        "after",
+        "delta"
+      ],
+      "density": "dense",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "before",
+            "role": "secondary"
+          },
+          {
+            "id": "after",
+            "role": "secondary"
+          },
+          {
+            "id": "delta",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "用左右强反差对照呼应开场痛点：切换次数下降 35%，决策到执行等待缩短 42%，项目素材复用率提升至 2.1 倍，试点团队 100 分制协作满意度提升 18 分。"
+    },
+    {
+      "id": "07_migration_path",
+      "role": "content",
+      "archetype": "timeline",
+      "message": "无需推翻现有专业工具，通过接入、对齐、协作、度量四步即可两周完成 12 人试点、四周覆盖完整产品周期。",
+      "content": {
+        "headline": "不换专业工具，四步平稳迁移",
+        "steps": [
+          {
+            "num": "01",
+            "title": "接入",
+            "desc": "连接现有文档与素材，不改习惯工具"
+          },
+          {
+            "num": "02",
+            "title": "对齐",
+            "desc": "一套模板统一叙事、评审与交付格式"
+          },
+          {
+            "num": "03",
+            "title": "协作",
+            "desc": "评论、决策与版本同页发生"
+          },
+          {
+            "num": "04",
+            "title": "度量",
+            "desc": "每周回看切换、返工与决策耗时"
+          }
+        ],
+        "callout": "从 12 人试点开始，四周看见协作变化",
+        "cadence": "两周完成 12 人试点 · 四周覆盖完整产品周期"
+      },
+      "hierarchy": [
+        "headline",
+        "milestones",
+        "callout"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "milestones",
+            "role": "secondary"
+          },
+          {
+            "id": "callout",
+            "role": "supporting"
+          },
+          {
+            "id": "source",
+            "role": "decor"
+          }
+        ],
+        "transition": "default"
+      },
+      "morph_to_next": {
+        "callout": {
+          "key": "pilot-cta",
+          "to": "headline"
+        }
+      },
+      "notes": "回应团队负责人对迁移阻力的顾虑：第一步接入就不动原有专业工具，按接入、对齐、协作、度量四步推进，两周跑通 12 人试点，四周覆盖一个完整产品周期。"
+    },
+    {
+      "id": "08_closing",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "立即预约 FlowOS 2027 迁移工作坊，从 12 人试点开始四周看见协作变化。",
+      "content": {
+        "kicker": "FLOWOS 2027 · 迁移工作坊",
+        "headline": "从 12 人试点开始，四周看见协作变化",
+        "cta": "预约 FlowOS 2027 迁移工作坊",
+        "contact": "hello@flowos.example  ｜  flowos.cn"
+      },
+      "hierarchy": [
+        "headline",
+        "cta",
+        "contact"
+      ],
+      "density": "anchor",
+      "images": [
+        {
+          "id": "closing-ring",
+          "role": "accent-cutout",
+          "kind": "cutout",
+          "aspect": "1:1",
+          "prompt": "minimalist sculpted dark obsidian glass and brushed dark titanium continuous Mobius torus ring with a subtle razor-thin luminous cyan inner rim reflection, dramatic studio lighting from upper right, ultra-clean flagship industrial hardware 3D render, crisp clean silhouette, no text or watermarks",
+          "path": "images/closing-ring.png"
+        }
+      ],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "cta",
+            "role": "secondary"
+          },
+          {
+            "id": "contact",
+            "role": "supporting"
+          },
+          {
+            "id": "media",
+            "role": "decor"
+          }
+        ],
+        "transition": "continuity"
+      },
+      "notes": "承接上一页的试点节奏，画面定格在清晰行动邀请：邀请设计与产品负责人现场或会后预约 12 人迁移工作坊，联系 hello@flowos.example 或访问 flowos.cn。"
+    }
+  ]
+}

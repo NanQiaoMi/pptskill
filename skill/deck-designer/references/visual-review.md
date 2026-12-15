@@ -207,6 +207,7 @@ visual_review.py check <deck_dir> [--md validation/visual_review.md]
 3. **范本基准上限（Exemplar Ceiling）**：
    - 当评审包中存在匹配的参考范本（`exemplars/<style_id>/<archetype>.png`）时，将当前页与范本并排对比。
    - **任何维度不得无理由高于参考范本水准**；如果你确信当前页在某一维度确实做得比范本更好，必须在对应 `observation` 中明确写出“优于范本之处”的可见对比事实（例如：“优于范本：本页主数字字距与右下留白比例更克制，且图像羽化边界比范本更自然”）。
+   - **lint 量化封顶（由 `record` 强制执行）**：`deck_lint` 对某页报 `CONTENT_VERTICAL_BALANCE`（底部空置 ≥27% 或中段空带 ≥19% 安全区高度）或 `WHITESPACE_RATIO`（覆盖率 >65%）时，该页 `whitespace_breathing` **≤ 3**；分数超出封顶时 `record` 直接报错拒绝写入。几何量化已经测出空洞，评审者不能用“有意留白”把它说成 5 分。
 4. **模板感硬封顶（Hard Caps）**：
    - “SaaS 仪表盘感（卡片套卡片 + 药丸标签 + 进度条）”→ `style_consistency ≤ 2`（除非 DNA 明确要求）；
    - Programmer Art（空心圆/空方块占位图）→ `focal_hierarchy ≤ 2` 且 `image_integration ≤ 2`；

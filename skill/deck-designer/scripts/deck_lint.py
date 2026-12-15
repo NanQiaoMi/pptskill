@@ -105,8 +105,11 @@ DEFAULT_LINT_CONFIG: dict[str, Any] = {
     "progress_bar_max_height_px": 24.0,
     "progress_bar_min_width_px": 60.0,
     "progress_bar_decor_severity": "warning",
-    "vertical_balance_max_top_ratio": 0.55,
-    "vertical_balance_min_bottom_empty_ratio": 0.35,
+    # Calibrated against the 32 flagship exemplars (max bottom-empty 0.25,
+    # max internal gap 0.16 of the safe height): anything beyond reads as a hole.
+    "vertical_balance_max_top_ratio": 0.75,
+    "vertical_balance_min_bottom_empty_ratio": 0.27,
+    "vertical_balance_max_internal_gap_ratio": 0.19,
 }
 
 _GENERIC_FONT_FAMILIES = frozenset(
@@ -2505,33 +2508,12 @@ def _check_whitespace_ratio(
         )
 
 
-def _check_content_vertical_balance(
+def _content_y_spans(
     root: ET.Element,
-    slide: dict[str, Any],
     text_layouts: list[_TextLayout],
     rects: list[_RectInfo],
-    canvas_size: tuple[float, float],
-    config: dict[str, Any],
-    style: dict[str, Any] | None,
-    findings: list[LintFinding],
-) -> None:
-    """Warn when non-statement slide content sits entirely in the top 55% with >= 35% empty bottom."""
-
-    archetype = str(slide.get("archetype") or "").strip().casefold()
-    if archetype in _VERTICAL_BALANCE_EXEMPT_ARCHETYPES:
-        return
-
-    _canvas_w, canvas_h = canvas_size
-    margin_y = float(config["safe_margin_y"])
-    if isinstance(style, dict) and isinstance(style.get("grid"), dict):
-        grid_my = _number(style["grid"].get("margin_y"))
-        if grid_my is not None and 0.0 <= grid_my < canvas_h * 0.35:
-            margin_y = grid_my
-    safe_y1 = margin_y
-    safe_y2 = max(margin_y + 1.0, canvas_h - margin_y)
-    safe_h = safe_y2 - safe_y1
-    if safe_h <= 0:
-        return
+) -> list[tuple[float, float]]:
+    """Vertical extents of content (non-chrome text, rects, images, shapes, rules)."""
 
     y_spans: list[tuple[float, float]] = []
     for layout in text_layouts:
@@ -2573,6 +2555,39 @@ def _check_content_vertical_balance(
                 p1, p2 = ty + sy * y1_raw, ty + sy * y2_raw
                 y_spans.append((min(p1, p2), max(p1, p2)))
 
+    return y_spans
+
+
+def _check_content_vertical_balance(
+    root: ET.Element,
+    slide: dict[str, Any],
+    text_layouts: list[_TextLayout],
+    rects: list[_RectInfo],
+    canvas_size: tuple[float, float],
+    config: dict[str, Any],
+    style: dict[str, Any] | None,
+    findings: list[LintFinding],
+) -> None:
+    """Warn when non-statement content leaves a large empty bottom band or an internal hole."""
+
+    archetype = str(slide.get("archetype") or "").strip().casefold()
+    if archetype in _VERTICAL_BALANCE_EXEMPT_ARCHETYPES:
+        return
+
+    _canvas_w, canvas_h = canvas_size
+    margin_y = float(config["safe_margin_y"])
+    if isinstance(style, dict) and isinstance(style.get("grid"), dict):
+        grid_my = _number(style["grid"].get("margin_y"))
+        if grid_my is not None and 0.0 <= grid_my < canvas_h * 0.35:
+            margin_y = grid_my
+    safe_y1 = margin_y
+    safe_y2 = max(margin_y + 1.0, canvas_h - margin_y)
+    safe_h = safe_y2 - safe_y1
+    if safe_h <= 0:
+        return
+
+    y_spans = _content_y_spans(root, text_layouts, rects)
+
     if not y_spans:
         return
 
@@ -2603,8 +2618,51 @@ def _check_content_vertical_balance(
                     "safe_y2": round(safe_y2, 1),
                     "top_band_ratio": round(rel_bottom, 3),
                     "bottom_empty_ratio": round(bottom_empty, 3),
+                    "kind": "bottom_empty",
                     "max_top_ratio": max_top_ratio,
                     "min_bottom_empty": min_bottom_empty,
+                },
+            )
+        )
+
+    max_gap_ratio = float(config.get("vertical_balance_max_internal_gap_ratio", 1.0))
+    clipped = sorted(
+        (max(top, safe_y1), min(bottom, safe_y2))
+        for top, bottom in y_spans
+        if bottom > safe_y1 and top < safe_y2
+    )
+    merged: list[list[float]] = []
+    for top, bottom in clipped:
+        if merged and top <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], bottom)
+        else:
+            merged.append([top, bottom])
+    gap_px, gap_top = 0.0, 0.0
+    for upper, lower in zip(merged, merged[1:]):
+        if lower[0] - upper[1] > gap_px:
+            gap_px, gap_top = lower[0] - upper[1], upper[1]
+    gap_ratio = gap_px / safe_h
+    if gap_ratio >= max_gap_ratio - 1e-9:
+        slide_id = str(slide.get("id"))
+        findings.append(
+            LintFinding(
+                code="CONTENT_VERTICAL_BALANCE",
+                severity="warning",
+                owning_layer="svg",
+                slide_id=slide_id,
+                message=(
+                    f"Slide {slide_id} ({archetype or 'content'}) has an empty horizontal band of "
+                    f"{gap_px:.0f}px ({gap_ratio:.0%} of the safe height) starting at y={gap_top:.0f}. "
+                    "Close the gap: tighten the rhythm between title and body, enlarge the "
+                    "content block, or move the anchor element so the page reads as one composition."
+                ),
+                details={
+                    "kind": "internal_gap",
+                    "archetype": archetype,
+                    "gap_px": round(gap_px, 1),
+                    "gap_top_y": round(gap_top, 1),
+                    "gap_ratio": round(gap_ratio, 3),
+                    "max_internal_gap_ratio": max_gap_ratio,
                 },
             )
         )

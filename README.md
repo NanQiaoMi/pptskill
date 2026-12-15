@@ -217,7 +217,9 @@ pptskill/
 ├── samples/
 │   ├── product-launch/                  # 样例 1：纯文字 → swiss-minimal + apple（6 页）
 │   ├── web-article/                     # 样例 2：网页 HTML → warm-editorial + claude + AI 配图（4 页）
-│   └── pdf-report/                      # 样例 3：PDF 报告 → dark-tech + material + AI 配图（4 页）
+│   ├── pdf-report/                      # 样例 3：PDF 报告 → dark-tech + material + AI 配图（4 页）
+│   ├── flowos-stage/                    # 旗舰样例：发布会文稿 → cn-launch-stage + apple（8 页）
+│   └── async-essay/                     # 旗舰样例：文章 → editorial-magazine + claude + AI 摄影（8 页）
 ├── tests/                               # 单元测试 + 全链路集成测试
 ├── docs/
 │   ├── blueprint.md
@@ -257,6 +259,15 @@ work/<deck>/
 | `samples/product-launch/` | 纯文本 (`input-doc.md`) | `swiss-minimal` | `apple` | 无（纯矢量/数据图） | 6 |
 | `samples/web-article/` | 网页 HTML (`input-article.html`) | `warm-editorial` | `claude` | `desk-notebook.png`（3:4） | 4 |
 | `samples/pdf-report/` | PDF 报告 (`input-report.pdf`) | `dark-tech` | `material` | `edge-chip.png`（16:9） | 4 |
+
+另有 2 份**旗舰风格样例**，由只读 `SKILL.md` 的冷启动 Agent 产出，经 M11 审美收尾返工后作为质量基准（`deck_lint` 必须 0 错误 0 警告，视觉评审结果见各自 `validation/visual_review.md`，总览图见 `snapshots/contact_sheet.png`）：
+
+| 样例目录 | 输入源 | 风格 | 动态语言 | 配图 | 页数 |
+|---|---|---|---|---|---|
+| `samples/flowos-stage/` | 发布会文稿 (`input-doc.md`) | `cn-launch-stage` | `apple` | 3D 主视觉与抠图（内嵌于 SVG） | 8 |
+| `samples/async-essay/` | 文章 (`input-article.md`) | `editorial-magazine` | `claude` | 编辑摄影（内嵌于 SVG） | 8 |
+
+上面 3 份旧样例使用 `tier: legacy` 预设，保留为集成测试输入。
 
 最小回归命令：
 

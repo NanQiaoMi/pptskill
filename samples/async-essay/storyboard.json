@@ -1,0 +1,440 @@
+{
+  "deck": "async-essay",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "claude",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "好文档不是会议的附属品，而是比高频同步对齐会更高效的决策引擎。",
+      "content": {
+        "kicker": "内部读书会 · 专题分享",
+        "headline": "为什么好文档胜过十场同步会议",
+        "subtitle": "工程与产品团队三年观察：从实时打断转向异步深度对齐",
+        "meta": "会议室讨论与会后异步阅读版"
+      },
+      "hierarchy": [
+        "kicker",
+        "headline",
+        "subtitle",
+        "meta"
+      ],
+      "density": "anchor",
+      "images": [
+        {
+          "id": "cover-desk",
+          "role": "media",
+          "kind": "photo",
+          "aspect": "3:4",
+          "safe_zone": "none",
+          "prompt": "Vertical editorial still-life photograph of an open cream cotton-paper notebook, a slim dark fountain pen, and a warm terracotta stoneware coffee cup resting on a natural oak desk beside soft sunlit linen curtains, late-afternoon window shadows across the wood grain, serene unhurried focus",
+          "path": "images/cover-desk.png"
+        }
+      ],
+      "motion": {
+        "units": [
+          {
+            "id": "kicker",
+            "role": "supporting"
+          },
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          },
+          {
+            "id": "meta",
+            "role": "supporting"
+          },
+          {
+            "id": "media",
+            "role": "decor"
+          }
+        ],
+        "transition": "none"
+      },
+      "notes": "开场停顿 3 秒，把问题抛给大家：打开本周日历，半小时一场的对齐会占了多少格？今天借这篇短文，重新审视同步会议与异步文档的边界。"
+    },
+    {
+      "id": "02_meeting_paradox",
+      "role": "content",
+      "archetype": "split-media",
+      "message": "过去三年工程与产品团队中，日程表被半小时对齐会填满，但推动项目的真实决策越来越少。",
+      "content": {
+        "kicker": "卷一 · 现状观察",
+        "headline": "日程表越满，推动项目的决策越少",
+        "body": "过去三年里，工程与产品团队反复出现同一现象：日程表被半小时一场的对齐会填满，沟通表面上马不停蹄，真正推动项目前进的决策却越来越少。",
+        "metric_left": "3 年",
+        "metric_left_label": "工程与产品团队观察",
+        "metric_right": "30 分钟",
+        "metric_right_label": "高频对齐会单场时长",
+        "caption": "图 01 · 半小时一格的同步会议填满日程"
+      },
+      "hierarchy": [
+        "media",
+        "kicker",
+        "headline",
+        "body",
+        "metrics"
+      ],
+      "density": "breathing",
+      "images": [
+        {
+          "id": "meeting-room",
+          "role": "media",
+          "kind": "photo",
+          "aspect": "4:3",
+          "safe_zone": "none",
+          "prompt": "Candid documentary photograph taken from slightly outside a warm timber-and-glass studio meeting room, three engineers and product designers quietly seated around a long oak table with open laptops and paper notebooks during back-to-back afternoon sync meetings, subtle reflective pause, soft natural daylight through tall windows, muted warm film tones",
+          "path": "images/meeting-room.png"
+        }
+      ],
+      "motion": {
+        "units": [
+          {
+            "id": "media",
+            "role": "supporting"
+          },
+          {
+            "id": "kicker",
+            "role": "supporting"
+          },
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "body",
+            "role": "secondary"
+          },
+          {
+            "id": "metrics",
+            "role": "supporting"
+          },
+          {
+            "id": "caption",
+            "role": "decor"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "这是许多研发与产品团队的日常切片。先共鸣现状，不急着下判断——真正值得追问的是：这些半小时对齐会里，有多少其实根本不需要实时同步？"
+    },
+    {
+      "id": "03_replaceable_stat",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "复盘 140 个产品迭代周期后发现，68% 的同步对齐会可被结构清晰的异步备忘录替代。",
+      "content": {
+        "kicker": "卷一 · 迭代复盘",
+        "headline": "超过三分之二的同步会，本可写成异步备忘录",
+        "metric": "68%",
+        "insight": "复盘 140 个产品迭代周期：68% 的同步对齐会可由结构清晰的异步备忘录替代，其余 32% 才需实时讨论。",
+        "chart_labels": {
+          "replaceable": "可被异步备忘录替代",
+          "remaining": "其余同步会议"
+        },
+        "source": "数据口径：140 个产品迭代周期复盘（原文数据）"
+      },
+      "hierarchy": [
+        "headline",
+        "metric",
+        "insight",
+        "chart"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "insight",
+            "role": "supporting"
+          },
+          {
+            "id": "chart",
+            "role": "secondary"
+          },
+          {
+            "id": "source",
+            "role": "decor"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "停在 68% 这个数字上。140 个产品迭代周期不是偶发个案，意味着超过三分之二的同步会本质上是在用昂贵的实时带宽传递完全可以书面化的信息。"
+    },
+    {
+      "id": "04_hidden_taxes",
+      "role": "content",
+      "archetype": "two-column-compare",
+      "message": "同步会议征收两笔隐性税：把注意力切成 30 分钟碎片，并迫使不善即兴发言的成员沉默。",
+      "content": {
+        "kicker": "卷一 · 隐性代价",
+        "headline": "同步会议正在征收两笔隐性税",
+        "left_index": "01",
+        "left_title": "30 分钟注意力碎片",
+        "left_body": "同步会议把每个人的注意力切成 30 分钟的碎片，深度思考在刚进入状态时便被迫中断。",
+        "right_index": "02",
+        "right_title": "不善即兴者的沉默",
+        "right_body": "实时抢麦的发言节奏偏向临场反应，迫使不善即兴发言的成员在关键讨论中保持沉默。",
+        "verdict": "真正昂贵的不是会议室工时，而是深度注意力与多元声音的同时折损。"
+      },
+      "hierarchy": [
+        "headline",
+        "left",
+        "right",
+        "verdict"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "left",
+            "role": "secondary"
+          },
+          {
+            "id": "right",
+            "role": "secondary"
+          },
+          {
+            "id": "verdict",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "计算会议成本不能只看人头乘以时长。更隐蔽的损失有两笔：一是把整块时间切碎为 30 分钟，二是把深思熟虑但不善临场辩论的声音消音。"
+    },
+    {
+      "id": "05_thinking_quote",
+      "role": "content",
+      "archetype": "pull-quote",
+      "message": "用实时打断代替深度阅读，表面上沟通变快了，实际上思考变浅了。",
+      "content": {
+        "kicker": "卷一 · 核心论断",
+        "quote": "当团队用实时打断代替深度阅读，表面上沟通变快了，实际上思考变浅了。",
+        "attribution": "一、同步会议的隐性税",
+        "attribution_sub": "摘自《为什么好文档胜过十场同步会议》",
+        "margin_label": "复盘注脚",
+        "margin_metric": "140",
+        "margin_unit": "个迭代周期",
+        "margin_body_1": "三年工程与产品团队观察，68% 对齐会可转为异步。",
+        "margin_body_2": "实时打断制造速度错觉，深度阅读才撑起真决策。"
+      },
+      "hierarchy": [
+        "quote",
+        "attribution",
+        "margin-note"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "quote",
+            "role": "hero"
+          },
+          {
+            "id": "attribution",
+            "role": "secondary"
+          },
+          {
+            "id": "margin-note",
+            "role": "supporting"
+          }
+        ],
+        "transition": "section"
+      },
+      "notes": "在这里停顿 5 秒，让听众自己完整读完这句话。它点破了整篇文章的转折点：团队真正该优化的不是沟通速度，而是思考深度。"
+    },
+    {
+      "id": "06_writing_reading",
+      "role": "content",
+      "archetype": "editorial-spread",
+      "message": "1 页纸数据备忘录倒逼作者补全逻辑漏洞，12 分钟异步静默阅读让跨时区成员获得一致上下文。",
+      "content": {
+        "kicker": "卷二 · 写作与阅读",
+        "headline": "写作即思考，阅读即对齐",
+        "standfirst": "把模糊口头共识落成 1 页纸，发出前就补全逻辑漏洞。",
+        "body": "一份带有明确反对意见与取舍表的数据备忘录，迫使作者先把逻辑推演到底。一次异步静默阅读平均只需 12 分钟，却能让跨时区成员获得完全一致的上下文。",
+        "caption": "图 02 · 一页纸数据备忘录与静默阅读批注"
+      },
+      "hierarchy": [
+        "headline",
+        "standfirst",
+        "body",
+        "media"
+      ],
+      "density": "breathing",
+      "images": [
+        {
+          "id": "memo-reading",
+          "role": "media",
+          "kind": "photo",
+          "aspect": "4:3",
+          "safe_zone": "none",
+          "prompt": "Intimate documentary editorial photograph of a person's hands quietly reading and making neat handwritten margin annotations with a dark ink pen on a single printed paper memo laid on a warm natural oak desk, diagonal afternoon window sunlight casting soft shadows across the page, calm deep focus, authentic analog workspace texture",
+          "path": "images/memo-reading.png"
+        }
+      ],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "standfirst",
+            "role": "secondary"
+          },
+          {
+            "id": "body",
+            "role": "supporting"
+          },
+          {
+            "id": "media",
+            "role": "supporting"
+          },
+          {
+            "id": "caption",
+            "role": "decor"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "注意一写一读的协同：写作阶段要求明确写出反对意见与取舍表，把口头含糊逼成硬逻辑；阅读阶段只需 12 分钟，就能跨越时区让每个人拿到完全一致的上下文。"
+    },
+    {
+      "id": "07_three_rules",
+      "role": "content",
+      "archetype": "three-pillar",
+      "message": "从明天起在会前、会中、会后执行三条具体规则，让文档成为团队唯一事实源。",
+      "content": {
+        "kicker": "卷三 · 团队约定",
+        "headline": "从明天开始的三条规则",
+        "p1": {
+          "index": "01",
+          "stage": "会前设门禁",
+          "rule": "会前无 1 页备忘录，不排期任何超过 3 人的决策会。"
+        },
+        "p2": {
+          "index": "02",
+          "stage": "会中先静读",
+          "rule": "前 10 分钟全体静默阅读与批注，再针对分歧点口头讨论。"
+        },
+        "p3": {
+          "index": "03",
+          "stage": "会后留真源",
+          "rule": "会后只沉淀结论与负责人，让文档成为唯一事实源。"
+        },
+        "footnote": "三、从明天开始的三条规则 · 原文实践清单"
+      },
+      "hierarchy": [
+        "headline",
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "p1",
+            "role": "supporting"
+          },
+          {
+            "id": "p2",
+            "role": "supporting"
+          },
+          {
+            "id": "p3",
+            "role": "supporting"
+          },
+          {
+            "id": "footnote",
+            "role": "decor"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "三条规则构成一个极简闭环：会前设 1 页备忘录门禁，会中用前 10 分钟静默阅读把口头时间只留给分歧点，会后只留结论与负责人，让文档真正成为唯一事实源。"
+    },
+    {
+      "id": "08_closing_action",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "把下一场超过 3 人的决策会，先写成一份 1 页纸备忘录。",
+      "content": {
+        "kicker": "读书会实践倡议",
+        "headline": "下一场决策会，先写一页纸。",
+        "cta_title": "从明天起，试行异步备忘录",
+        "cta_sub": "先留出 10 分钟静默阅读，再针对分歧点讨论。",
+        "contact": "公司内部读书会 · 工程与产品团队",
+        "contact_sub": "原文：《为什么好文档胜过十场同步会议》",
+        "caption": "图 03 · 静默阅读与书面沉淀"
+      },
+      "hierarchy": [
+        "headline",
+        "cta",
+        "contact"
+      ],
+      "density": "anchor",
+      "images": [
+        {
+          "id": "closing-memo",
+          "role": "media",
+          "kind": "photo",
+          "aspect": "3:4",
+          "safe_zone": "none",
+          "prompt": "Vertical editorial still-life photograph of a single neatly printed sheet of cream paper resting beside a classic dark fountain pen and a warm unglazed terracotta cup on a weathered wooden desk in morning window light, gentle leaf shadows on a plaster wall behind, quiet clarity and fresh start",
+          "path": "images/closing-memo.png"
+        }
+      ],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "cta",
+            "role": "secondary"
+          },
+          {
+            "id": "contact",
+            "role": "supporting"
+          },
+          {
+            "id": "media",
+            "role": "decor"
+          }
+        ],
+        "transition": "section"
+      },
+      "notes": "开放讨论收尾：请大家各自挑出本周最该改成 1 页备忘录的一场同步会，明天就在小组里试行三条规则。"
+    }
+  ]
+}

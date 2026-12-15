@@ -204,17 +204,23 @@ SVG_03 = SVG_HEADER.format(role="content") + """
   <g id="headline" data-pptx-bounds="80 110 1120 80">
     <text x="80" y="168" font-size="40" font-weight="bold" fill="#111111">清晰来自三个动作</text>
   </g>
-  <g id="p1" data-pptx-bounds="80 260 340 260">
-    <text x="80" y="340" font-size="24" fill="#111111">统一入口</text>
-    <text x="80" y="420" font-size="24" fill="#6B6B6B">把信息收进一个工作台。</text>
+  <g id="p1" data-pptx-bounds="80 260 340 160">
+    <text x="80" y="300" font-size="28" fill="#111111">统一入口</text>
+    <text x="80" y="360" font-size="24" fill="#6B6B6B">把信息收进一个工作台。</text>
+    <text x="80" y="400" font-size="24" fill="#6B6B6B">统一检索与权限。</text>
   </g>
-  <g id="p2" data-pptx-bounds="450 260 340 260">
-    <text x="450" y="340" font-size="24" fill="#111111">减少切换</text>
-    <text x="450" y="420" font-size="24" fill="#6B6B6B">让上下文留在原地。</text>
+  <g id="p2" data-pptx-bounds="450 260 340 160">
+    <text x="450" y="300" font-size="28" fill="#111111">减少切换</text>
+    <text x="450" y="360" font-size="24" fill="#6B6B6B">让上下文留在原地。</text>
+    <text x="450" y="400" font-size="24" fill="#6B6B6B">切换次数减半。</text>
   </g>
-  <g id="p3" data-pptx-bounds="820 260 340 260">
-    <text x="820" y="340" font-size="24" fill="#111111">沉淀决策</text>
-    <text x="820" y="420" font-size="24" fill="#6B6B6B">会议结束即形成记录。</text>
+  <g id="p3" data-pptx-bounds="820 260 340 160">
+    <text x="820" y="300" font-size="28" fill="#111111">沉淀决策</text>
+    <text x="820" y="360" font-size="24" fill="#6B6B6B">会议结束即形成记录。</text>
+    <text x="820" y="400" font-size="24" fill="#6B6B6B">结论可被追溯。</text>
+  </g>
+  <g id="takeaway" data-pptx-bounds="80 470 1120 80">
+    <text x="80" y="520" font-size="28" font-weight="bold" fill="#111111">三件事做到，会议就能少一半。</text>
   </g>
 </svg>
 """

@@ -1031,6 +1031,37 @@ def _load_schema_validator() -> Draft202012Validator:
     return Draft202012Validator(schema)
 
 
+# Lint findings that put a hard ceiling on a review dimension. A model reviewer
+# tends to grade its own pages generously; when the geometry check has already
+# measured a hole or a crowded page, the matching score may not exceed the cap
+# until the SVG is fixed (M9 cold start: two pages with 30% empty bottoms were
+# self-scored 4+/5 on whitespace).
+LINT_SCORE_CAPS: dict[str, tuple[str, int]] = {
+    "CONTENT_VERTICAL_BALANCE": ("whitespace_breathing", 3),
+    "WHITESPACE_RATIO": ("whitespace_breathing", 3),
+}
+
+
+def _lint_score_caps(deck: Path) -> tuple[dict[str, list[tuple[str, int, str]]], str | None]:
+    """Return {slide_id: [(dimension, cap, lint_code)]} from a fresh deck_lint pass."""
+    try:
+        import deck_lint  # noqa: PLC0415 - optional, sibling script
+
+        report = deck_lint.lint_deck(deck, include_deck_rules=False)
+    except Exception as exc:  # pragma: no cover - defensive: never block on lint crash
+        return {}, f"deck_lint unavailable, lint-based score caps skipped: {exc}"
+    caps: dict[str, list[tuple[str, int, str]]] = {}
+    for finding in report.findings:
+        rule = LINT_SCORE_CAPS.get(finding.code)
+        if rule is None or not finding.slide_id:
+            continue
+        entry = (rule[0], rule[1], finding.code)
+        bucket = caps.setdefault(str(finding.slide_id), [])
+        if entry not in bucket:
+            bucket.append(entry)
+    return caps, None
+
+
 def validate_scores_payload(
     deck: Path,
     payload: Any,
@@ -1067,9 +1098,22 @@ def validate_scores_payload(
             if slide_id not in slides_obj:
                 errors.append(f"missing review entry for slide '{slide_id}'")
 
+    lint_caps, lint_warning = _lint_score_caps(deck)
+    if lint_warning:
+        warnings.append(lint_warning)
+
     for slide_id, entry in slides_obj.items():
         if not isinstance(entry, dict):
             continue
+        entry_scores = entry.get("scores")
+        for dim_key, cap, code in lint_caps.get(str(slide_id), []):
+            dim_val = entry_scores.get(dim_key) if isinstance(entry_scores, dict) else None
+            raw = dim_val.get("score") if isinstance(dim_val, dict) else None
+            if isinstance(raw, int) and not isinstance(raw, bool) and raw > cap:
+                errors.append(
+                    f"slide '{slide_id}'.{dim_key}.score = {raw} but deck_lint reports {code} on this "
+                    f"slide; score it <= {cap} (or fix the SVG and re-run deck_lint) before recording"
+                )
         overall_note = entry.get("overall_note")
         if not isinstance(overall_note, str) or _is_placeholder(overall_note):
             errors.append(
