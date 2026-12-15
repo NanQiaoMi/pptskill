@@ -23,11 +23,18 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-SKILL_DIR = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from slide_selector import resolve_slide_ids  # noqa: E402
+
+SKILL_DIR = SCRIPTS_DIR.parent
 DEFAULT_SIZE = (1280, 720)
 CONTACT_COLUMNS = 3
 
@@ -44,6 +51,8 @@ class SnapshotResult:
     errors: list[str] = field(default_factory=list)
     pptx_images: list[Path] = field(default_factory=list)
     local_fonts_loaded: bool = False
+    rendered_slides: list[str] = field(default_factory=list)
+    reused_slides: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, object]:
         return {
@@ -57,6 +66,8 @@ class SnapshotResult:
             "errors": list(self.errors),
             "pptx_images": [str(path) for path in self.pptx_images],
             "local_fonts_loaded": self.local_fonts_loaded,
+            "rendered_slides": list(self.rendered_slides),
+            "reused_slides": list(self.reused_slides),
         }
 
 
@@ -581,8 +592,9 @@ def render_snapshots(
     pptx_path: Path | str | None = None,
     local_fonts: bool = True,
     fonts_dir: Path | str | None = None,
+    slides: str | Sequence[str] | None = None,
 ) -> SnapshotResult:
-    """Render every SVG page to PNG and optionally build a contact sheet."""
+    """Render SVG pages to PNG and optionally build a contact sheet."""
 
     deck = Path(deck_dir).expanduser().resolve()
     result = SnapshotResult(ok=False)
@@ -598,6 +610,15 @@ def render_snapshots(
     if not svg_files:
         result.errors.append(f"no SVG pages found in {svg_dir}")
 
+    selected_set: set[str] | None = None
+    if slides is not None and svg_files:
+        try:
+            selected_ids = resolve_slide_ids([path.stem for path in svg_files], slides)
+            selected_set = set(selected_ids)
+        except ValueError as exc:
+            result.errors.append(str(exc))
+            return result
+
     snapshots_dir = (
         _resolve_deck_relative(deck, output_dir)
         if output_dir is not None
@@ -612,33 +633,78 @@ def render_snapshots(
     )
     result.local_fonts_loaded = bool(font_css)
 
-    chrome = _find_chrome()
-    if svg_files and not chrome:
+    if svg_files:
+        if selected_set is None:
+            to_render = list(svg_files)
+        else:
+            to_render = [
+                svg_path
+                for svg_path in svg_files
+                if svg_path.stem in selected_set
+                or (
+                    contact_sheet
+                    and not (snapshots_dir / f"{svg_path.stem}.png").is_file()
+                )
+            ]
+    else:
+        to_render = []
+
+    chrome = _find_chrome() if to_render else None
+    if to_render and not chrome:
         result.errors.append(
             "Chrome/Chromium not found; cannot render SVG snapshots. "
             "Install Chrome or set CHROME_BIN."
         )
-    if chrome and svg_files:
+    if chrome and to_render:
         with tempfile.TemporaryDirectory(
             prefix="deck-snapshot-profile-"
         ) as profile:
             profile_dir = Path(profile)
             for svg_path in svg_files:
-                width, height = _svg_size(svg_path)
                 output_path = snapshots_dir / f"{svg_path.stem}.png"
-                rendered = _render_svg_with_chrome(
-                    chrome,
-                    svg_path,
-                    output_path,
-                    width,
-                    height,
-                    profile_dir,
-                    result.warnings,
-                    result.errors,
-                    font_css=font_css,
-                )
-                if rendered is not None:
-                    result.images.append(rendered)
+                is_selected = selected_set is None or svg_path.stem in selected_set
+                if is_selected:
+                    width, height = _svg_size(svg_path)
+                    rendered = _render_svg_with_chrome(
+                        chrome,
+                        svg_path,
+                        output_path,
+                        width,
+                        height,
+                        profile_dir,
+                        result.warnings,
+                        result.errors,
+                        font_css=font_css,
+                    )
+                    if rendered is not None:
+                        result.images.append(rendered)
+                        result.rendered_slides.append(svg_path.stem)
+                elif contact_sheet:
+                    if output_path.is_file():
+                        result.images.append(output_path)
+                        result.reused_slides.append(svg_path.stem)
+                    else:
+                        result.warnings.append(
+                            f"missing cached snapshot for {svg_path.stem}; "
+                            "rendering so contact sheet is complete"
+                        )
+                        width, height = _svg_size(svg_path)
+                        rendered = _render_svg_with_chrome(
+                            chrome,
+                            svg_path,
+                            output_path,
+                            width,
+                            height,
+                            profile_dir,
+                            result.warnings,
+                            result.errors,
+                            font_css=font_css,
+                        )
+                        if rendered is not None:
+                            result.images.append(rendered)
+                            result.rendered_slides.append(svg_path.stem)
+                elif output_path.is_file():
+                    result.reused_slides.append(svg_path.stem)
 
     if pptx_path is not None:
         source = _resolve_deck_relative(deck, pptx_path)
@@ -719,6 +785,14 @@ def build_parser() -> argparse.ArgumentParser:
         help="Optional override for the local fonts directory (default: <repo>/.fonts)",
     )
     parser.add_argument(
+        "--slides",
+        default=None,
+        help=(
+            "Only re-render selected slides (e.g. '03,05' or '2-4' or '03_impact'); "
+            "with --contact-sheet, reuses cached PNGs for unselected slides"
+        ),
+    )
+    parser.add_argument(
         "--json",
         action="store_true",
         help="Print a machine-readable SnapshotResult",
@@ -736,6 +810,7 @@ def main(argv: list[str] | None = None) -> int:
         pptx_path=args.pptx,
         local_fonts=not args.no_local_fonts,
         fonts_dir=args.fonts_dir,
+        slides=args.slides,
     )
     if args.json:
         print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))

@@ -378,7 +378,24 @@ $PY "$SKILL_DIR/scripts/engine.py" g4-verify "$DECK" --md "$DECK/validation/visu
 - 若 Layer 1 / Layer 2 有 error、审美 warning 未解决、或 `visual_review.py check` 为 **FAIL**：
   - 严格按 `owning_layer` 回到对应层修改（见第 7 节），**严禁跨层打补丁**，严禁调宽 `lint_overrides` 或塞进 `decoration` 掩盖问题；
   - 仅重跑受影响页的下游链路，**务必先刷新终检报告再重新导出**（防止 `export` 撞上 `stale quality report` 报错）：
-    - 一键返工链（修改 SVG 后）：`engine.py finalize` → `engine.py g4-prepare`（内含 `quality-check --stage final`、`verify-alignment`、`deck_lint`、`snapshot`、`visual_review packet`）→ `engine.py export --with-notes` → `preview_motion.py`（刷新 `preview/index.html`）→ 下一轮 `visual_review`；
+    - **局部增量返工链（只改 1–2 页时优先使用，免去全套无头渲染与全量打分）**：
+      ```bash
+      # 1) 按需输出目标页重绘规范并校验对齐
+      $PY "$SKILL_DIR/scripts/engine.py" authoring-brief "$DECK" --slides 03,05
+      # ... 重绘 svg_output/<slide>.svg 后：
+      $PY "$SKILL_DIR/scripts/engine.py" verify-alignment "$DECK" --slides 03,05 --json
+      $PY "$SKILL_DIR/scripts/engine.py" quality-check "$DECK" --stage final --json
+      # 2) 聚焦检查、增量截图（复用未改页 PNG 拼新总览）与局部评审包
+      $PY "$SKILL_DIR/scripts/deck_lint.py" "$DECK" --slides 03,05 --json
+      $PY "$SKILL_DIR/scripts/snapshot.py" "$DECK" --slides 03,05 --contact-sheet --json
+      $PY "$SKILL_DIR/scripts/visual_review.py" packet "$DECK" --slides 03,05
+      # 3) 只填目标页分数后合并上一轮并复核，最后整包重导出
+      $PY "$SKILL_DIR/scripts/visual_review.py" record "$DECK" \
+        --input "$DECK/validation/review_packet/scores.json" --merge-previous
+      $PY "$SKILL_DIR/scripts/visual_review.py" check "$DECK" --md "$DECK/validation/visual_review.md"
+      $PY "$SKILL_DIR/scripts/engine.py" export "$DECK" --with-notes
+      ```
+    - 全量一键返工链（大范围改动或使用了 `finalize`）：`engine.py finalize` → `engine.py g4-prepare`（内含 `quality-check --stage final`、`verify-alignment`、`deck_lint`、`snapshot`、`visual_review packet`）→ `engine.py export --with-notes` → `preview_motion.py`（刷新 `preview/index.html`）→ 下一轮 `visual_review`；
     - 若改动了动效（`storyboard.json` `motion`）：先重跑 `motion_compile.py` → `validate-animations` → `preview_motion.py`，再 `g4-prepare` → `export`；
   - **最多自动返工 2 轮**；2 轮后仍不通过，停止自动返工，把最新 `qa-report.md`、`visual_review.md` 与截图交给用户拍板。
 

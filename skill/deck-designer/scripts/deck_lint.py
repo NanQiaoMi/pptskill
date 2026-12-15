@@ -19,12 +19,18 @@ import json
 import math
 import re
 import sys
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterator
 from xml.etree import ElementTree as ET
 
-from validate import wcag_contrast_ratio
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from slide_selector import resolve_slide_ids  # noqa: E402
+from validate import wcag_contrast_ratio  # noqa: E402
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
 MOTION_REFERENCE_DIR = SKILL_DIR / "references" / "motion"
@@ -2920,7 +2926,12 @@ def _check_archetype_diversity(
             start = idx
 
 
-def _build_report(findings: list[LintFinding]) -> LintReport:
+def _build_report(
+    findings: list[LintFinding],
+    *,
+    scope: str = "full",
+    selected_slides: list[str] | None = None,
+) -> LintReport:
     errors = sum(1 for finding in findings if finding.severity == "error")
     warnings = sum(1 for finding in findings if finding.severity == "warning")
     by_code: dict[str, int] = {}
@@ -2933,18 +2944,26 @@ def _build_report(findings: list[LintFinding]) -> LintReport:
         )
         layer_summary[finding.severity] = layer_summary.get(finding.severity, 0) + 1
         layer_summary["total"] += 1
-    summary = {
+    summary: dict[str, Any] = {
         "errors": errors,
         "warnings": warnings,
         "total": len(findings),
         "ok": errors == 0,
+        "scope": scope,
         "by_code": dict(sorted(by_code.items())),
         "by_layer": dict(sorted(by_layer.items())),
     }
+    if selected_slides is not None:
+        summary["selected_slides"] = list(selected_slides)
     return LintReport(ok=errors == 0, findings=findings, summary=summary)
 
 
-def lint_deck(deck_dir: Path | str) -> LintReport:
+def lint_deck(
+    deck_dir: Path | str,
+    *,
+    slides: str | Sequence[str] | None = None,
+    include_deck_rules: bool = True,
+) -> LintReport:
     """Lint a deck directory and return every actionable design finding."""
 
     deck = Path(deck_dir).expanduser().resolve()
@@ -2979,14 +2998,38 @@ def lint_deck(deck_dir: Path | str) -> LintReport:
     animations = _load_json(deck / "animations.json")
     config = _resolve_lint_config(style)
     allowed_role_fonts = _extract_role_font_families(style)
-    slides = [
+    slides_list = [
         slide
         for slide in storyboard.get("slides", [])
         if isinstance(slide, dict)
     ] if isinstance(storyboard.get("slides"), list) else []
 
-    if slides:
-        _check_consecutive_archetypes(slides, findings)
+    selected_ids: list[str] | None = None
+    if slides is not None:
+        available_ids = [
+            str(slide["id"]) for slide in slides_list if slide.get("id")
+        ]
+        if not available_ids:
+            svg_dir_fallback = deck / "svg_output"
+            if svg_dir_fallback.is_dir():
+                available_ids = sorted(
+                    p.stem for p in svg_dir_fallback.glob("*.svg") if p.is_file()
+                )
+        try:
+            selected_ids = resolve_slide_ids(available_ids, slides)
+        except ValueError as exc:
+            findings.append(
+                LintFinding(
+                    code="INVALID_SLIDE_SELECTOR",
+                    severity="error",
+                    owning_layer="svg",
+                    message=str(exc),
+                )
+            )
+            return _build_report(findings, scope="partial", selected_slides=[])
+
+    if slides_list:
+        _check_consecutive_archetypes(slides_list, findings)
     _check_style_contrast(style, findings)
 
     palette = style.get("palette") if isinstance(style, dict) else None
@@ -2999,7 +3042,7 @@ def lint_deck(deck_dir: Path | str) -> LintReport:
     parsed_count = 0
     kicker_slides: list[tuple[str, str]] = []
     signatures: list[tuple[str, str]] = []
-    for slide in slides:
+    for slide in slides_list:
         slide_id = str(slide.get("id"))
         svg_path = svg_dir / f"{slide_id}.svg"
         if not svg_path.is_file():
@@ -3052,13 +3095,27 @@ def lint_deck(deck_dir: Path | str) -> LintReport:
 
     if parsed_count:
         _check_kicker_repetition(kicker_slides, parsed_count, config, findings)
-    if slides:
-        _check_archetype_diversity(slides, signatures, config, findings)
+    if slides_list:
+        _check_archetype_diversity(slides_list, signatures, config, findings)
         _check_motion_discipline(storyboard, animations, style, findings)
         _check_alignment(deck, findings)
         _check_animation_group_ids(deck, storyboard, animations, findings)
 
-    return _build_report(findings)
+    if selected_ids is not None:
+        selected_set = set(selected_ids)
+        findings = [
+            f
+            for f in findings
+            if (f.slide_id in selected_set)
+            or (include_deck_rules and f.slide_id is None)
+        ]
+        return _build_report(
+            findings, scope="partial", selected_slides=selected_ids
+        )
+
+    if not include_deck_rules:
+        findings = [f for f in findings if f.slide_id is not None]
+    return _build_report(findings, scope="full")
 
 
 def _repair_guidance(layer: str) -> str:
@@ -3084,6 +3141,9 @@ def render_markdown_report(
     ]
     if deck_dir is not None:
         lines.append(f"- Deck: `{Path(deck_dir).expanduser().resolve()}`")
+    if report.summary.get("scope") == "partial":
+        selected_list = ", ".join(report.summary.get("selected_slides") or [])
+        lines.append(f"- Scope: **partial** (`{selected_list or 'none'}`)")
     lines.extend(
         [
             f"- Automated lint: **{status}**",
@@ -3243,6 +3303,16 @@ def build_parser() -> argparse.ArgumentParser:
             "inside deck_dir"
         ),
     )
+    parser.add_argument(
+        "--slides",
+        default=None,
+        help="Focus findings on selected slides (e.g. '03,05' or '2-4')",
+    )
+    parser.add_argument(
+        "--no-deck-rules",
+        action="store_true",
+        help="Exclude whole-deck findings (slide_id is None) when linting",
+    )
     return parser
 
 
@@ -3250,7 +3320,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     deck = args.deck_dir.expanduser().resolve()
-    report = lint_deck(deck)
+    report = lint_deck(
+        deck,
+        slides=args.slides,
+        include_deck_rules=not args.no_deck_rules,
+    )
 
     if not args.no_output:
         output = (
