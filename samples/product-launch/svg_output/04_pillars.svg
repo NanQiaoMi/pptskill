@@ -19,8 +19,8 @@
     <text x="984" y="143" font-size="14" font-weight="700" fill="#4B4F58">ARCHITECTURE · 3 PILLARS</text>
   </g>
 
-  <g id="decor-coral-glow" data-pptx-role="decoration" data-pptx-bounds="20 0 540 360" opacity="0.3">
-    <image href="../images/coral-glow.png" x="20" y="0" width="540" height="360" preserveAspectRatio="xMidYMid meet" />
+  <g id="decor-coral-glow" data-pptx-role="decoration" data-pptx-bounds="20 0 540 360">
+    <image href="../images/coral-glow.png" x="20" y="0" width="540" height="360" opacity="0.3" preserveAspectRatio="xMidYMid meet" />
   </g>
 
   <g id="kicker" data-pptx-bounds="76 68 380 32">
