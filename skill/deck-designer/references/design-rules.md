@@ -364,6 +364,7 @@ entrance_spiral
 - [ ] **拒绝药丸标签与装饰进度条（`PILL_TAG_COUNT` / `PROGRESS_BAR_DECOR`）**：单页胶囊标签 ≤ 2（风格禁用时为 0），改用纯文本元数据或 `·` 分隔；严禁在非图表组外画装饰性“轨道+填充”进度条，真实数据须放入命名图表组（`id="chart"` / `id="...-chart"`，**不要写 `data-pptx-role="chart"`**，只读引擎未注册该 role）；
 - [ ] **控制阅读单元与眉题重复（`TEXT_BLOCK_COUNT` / `KICKER_REPETITION`）**：单页独立文本块 ≤ 6（>9 报错）；全大写英文眉题全 deck 占比 ≤ 30%，不要每页顶部机械套用 `THE COST OF ...`；
 - [ ] **释放结构性留白与跨页多样性（`WHITESPACE_RATIO` / `ARCHETYPE_DIVERSITY`）**：安全区内容覆盖率 ≤ 65%（保留 ≥ 35% 呼吸留白）；连续 3 页不得呈雷同版式结构，≥ 6 页 deck 去重原型数 ≥ `ceil(n/2)`；
+- [ ] **页面读成一个整体（`CONTENT_VERTICAL_BALANCE`）**：内容页底部空置 < 27% 安全区高度，内容之间不出现 ≥ 19% 安全区高度的整条空带（标题与主体、主体与底部锚点行之间尤其注意）；
 - [ ] **禁止无信息几何瞎拼图（Programmer Art）**：严禁在右半屏堆砌空心圆、空白方块、无意义虚线或手搓火柴棍图标；每个视觉区域必须承载真实信息——直接标注图表、纪实/产品摄影、结构图或风格匹配的 M8 透明抠图。仅在风格 DNA 允许图标时使用 `engine.py sync-icons` + `finalize --only embed-icons`；
 - [ ] **按风格 DNA 克制使用光效与明暗**：`editorial-magazine` 与 `swiss-data` 严禁阴影与渐变；`keynote-apple` 坚持浅银灰画廊舞台、零卡片零边框；`cn-launch-stage` 使用深色曜石舞台、受控径向光晕与 M8 3D 透明抠图——绝不把一种风格的特效强加给另一种风格；
 - [ ] **有意义的 Morph**：Morph 延续对象在前后两页之间必须产生清晰的**位移、缩放或版面角色转换**，不要停在完全相同的坐标与字号原地不动。

@@ -149,7 +149,7 @@ $PY "$SKILL_DIR/scripts/deck_lint.py" "$DECK" \
 | `PILL_TAG_COUNT` | warning | 含文字的胶囊标签（`h ≤ 40` 且 `rx ≥ 0.4h`）>2 个/页（`style.forbidden` 禁用胶囊时上限为 0） | `svg` | **去掉多余胶囊徽章**；改成纯文本元数据、行内分隔点（`·`）或无边框序号，避免 SaaS 后台观感 |
 | `KICKER_REPETITION` | warning | 整份 deck 超过 30% 页面出现小号全大写英文眉标（deck 级检查） | `svg` | **删掉模板化的全大写英文眉标**（如每页顶部的 `THE COST OF ...`）；仅在章节转折页按需保留，其余页直接用主标题和版式节奏开场 |
 | `WHITESPACE_RATIO` | warning | 安全区内文字 + 实心形状并集覆盖率 >65%（排除全幅底色与 `<image>`） | `svg` | **主动释放 ≥35% 呼吸留白**：去掉整块实心底板、删去次要元素、扩大页边距与区块间距，让留白成为构图结构 |
-| `CONTENT_VERTICAL_BALANCE` | warning | 非 `statement` / 封面 / 章节 / 收尾页全部内容挤在安全区顶部 55% 以内且底部 ≥35% 空置 | `svg` | **消除“上重下空”**：将主体块在安全区垂直居中/下沉锚定，短正文（≤40 汉字）字号提至 `≥ 24px`，或按风格 DNA 配一张配图/大号序号平衡下半画布 |
+| `CONTENT_VERTICAL_BALANCE` | warning | 非 `statement` / 封面 / 章节 / 收尾页出现大块空带：① **底部空洞**——内容止于安全区 75% 以内且底部 ≥27% 空置（`details.kind=bottom_empty`）；② **中段断层**——相邻内容之间存在 ≥19% 安全区高度的整条空带（`details.kind=internal_gap`）。阈值按 32 张旗舰范例页校准（范例最大值分别为 25% / 16%） | `svg` | **让页面读成一个整体构图**：底部空洞→主体块垂直居中/下沉锚定，短正文提至 `≥ 24px`，或按风格 DNA 配图/大号序号平衡下半画布；中段断层→收紧标题与正文的节奏间距，把孤立的底部锚点行上移贴近主体，或放大主体内容块填满中段 |
 | `ARCHETYPE_DIVERSITY` | warning | 连续 ≥3 页 SVG 版式结构雷同；或 ≥6 页 deck 的去重 `archetype` 少于 `ceil(n/2)` | `storyboard` | 回到 `storyboard.json` 调整节奏：穿插 `statement`、大数字、图文分栏、章节留白页；不要只改 `archetype` 名字却仍画同一种三栏卡片 |
 | `FONT_ROLE_MISMATCH` | warning | 当 `style.json` 定义 `type.roles` 时，SVG 使用了未在任何角色 `family`/`fallback` 中声明的字体 | `svg` | **对齐 `style.json` 的 `type.roles`**，替换为风格指定的西文/中文/等宽字体，不要在个别页面临时换字体 |
 | `PROGRESS_BAR_DECOR` | warning | 非图表组内出现装饰性“轨道 + 填充”进度条矩形对 | `svg` | **移除纯装饰进度条**；若表达真实数据，请放入命名清晰的图表组（`id="chart"` 或 `id="...-chart"`，不要写 `data-pptx-role="chart"`）并补齐刻度/数值，否则直接用醒目数字呈现 |

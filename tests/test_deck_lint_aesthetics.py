@@ -838,3 +838,113 @@ def test_content_vertical_balance_flags_top_heavy_non_statement_and_exempts_stat
         [_slide_capsule("01_stmt", "content", "statement", ["headline", "p1", "p2", "p3"])],
     )
     assert _by_code(deck_lint.lint_deck(deck_stmt), "CONTENT_VERTICAL_BALANCE") == []
+
+
+def _three_pillar_svg(pillar_title_y: int, body_y: int, extra: str = "") -> str:
+    pillars = "".join(
+        f"""
+  <g id="p{i}" data-pptx-bounds="{x} {pillar_title_y - 40} 320 {body_y - pillar_title_y + 60}">
+    <text x="{x}" y="{pillar_title_y}" font-size="28" font-weight="700" fill="#111111">支柱{i}</text>
+    <text x="{x}" y="{body_y}" font-size="24" fill="#575753">短正文说明。</text>
+  </g>"""
+        for i, x in ((1, 80), (2, 460), (3, 840))
+    )
+    return (
+        SVG_OPEN.format(role="content", font_family="Segoe UI, Microsoft YaHei")
+        + """
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FAFAF7"/>
+  <g id="headline" data-pptx-bounds="80 80 960 80">
+    <text x="80" y="140" font-size="44" font-weight="700" fill="#111111">三大核心支柱</text>
+  </g>"""
+        + pillars
+        + extra
+        + "\n</svg>\n"
+    )
+
+
+def test_content_vertical_balance_flags_moderate_bottom_hole(tmp_path: Path) -> None:
+    # Content ends around 65% of the safe area: the old 55%/35% gate missed this
+    # (FlowOS 05 in the M9 cold start), the calibrated 75%/27% gate catches it.
+    deck = _build_deck(
+        tmp_path / "bottom-hole",
+        {"01_pillars.svg": _three_pillar_svg(380, 480)},
+        [_slide_capsule("01_pillars", "content", "three-pillar", ["headline", "p1", "p2", "p3"])],
+    )
+    matches = _by_code(deck_lint.lint_deck(deck), "CONTENT_VERTICAL_BALANCE")
+    kinds = {m.details["kind"] for m in matches}
+    assert "bottom_empty" in kinds, [m.to_dict() for m in matches]
+    bottom = next(m for m in matches if m.details["kind"] == "bottom_empty")
+    assert 0.27 <= bottom.details["bottom_empty_ratio"] < 0.35
+
+
+def test_content_vertical_balance_flags_internal_gap(tmp_path: Path) -> None:
+    # Title on top, pillars right below, a lone anchor line far down: the page
+    # reaches the bottom, but a band of empty canvas splits it in two (FlowOS 07).
+    anchor = """
+  <g id="takeaway" data-pptx-bounds="80 560 1120 40">
+    <text x="80" y="590" font-size="24" font-weight="700" fill="#111111">从试点开始。</text>
+  </g>"""
+    deck = _build_deck(
+        tmp_path / "gap",
+        {"01_pillars.svg": _three_pillar_svg(240, 300, anchor)},
+        [
+            _slide_capsule(
+                "01_pillars", "content", "three-pillar", ["headline", "p1", "p2", "p3", "takeaway"]
+            )
+        ],
+    )
+    matches = _by_code(deck_lint.lint_deck(deck), "CONTENT_VERTICAL_BALANCE")
+    assert [m.details["kind"] for m in matches] == ["internal_gap"], [m.to_dict() for m in matches]
+    assert matches[0].details["gap_ratio"] >= 0.19
+
+
+def test_content_vertical_balance_accepts_balanced_three_pillar(tmp_path: Path) -> None:
+    anchor = """
+  <g id="takeaway" data-pptx-bounds="80 500 1120 40">
+    <text x="80" y="530" font-size="24" font-weight="700" fill="#111111">三件事做到，会议就能少一半。</text>
+  </g>"""
+    deck = _build_deck(
+        tmp_path / "balanced",
+        {"01_pillars.svg": _three_pillar_svg(280, 400, anchor)},
+        [
+            _slide_capsule(
+                "01_pillars", "content", "three-pillar", ["headline", "p1", "p2", "p3", "takeaway"]
+            )
+        ],
+    )
+    assert _by_code(deck_lint.lint_deck(deck), "CONTENT_VERTICAL_BALANCE") == []
+
+
+EXEMPLARS_DIR = REPO_ROOT / "skill" / "deck-designer" / "references" / "exemplars"
+
+
+@pytest.mark.parametrize(
+    "svg_path",
+    sorted(EXEMPLARS_DIR.glob("*/*.svg")),
+    ids=lambda p: f"{p.parent.name}/{p.stem}",
+)
+def test_flagship_exemplars_pass_vertical_balance(svg_path: Path) -> None:
+    """The thresholds are calibrated on the exemplars: none of them may trip the rule."""
+    import xml.etree.ElementTree as ET
+
+    root = ET.parse(svg_path).getroot()
+    text_layouts, rects, canvas = deck_lint._collect_slide_geometry(root)
+    findings: list[deck_lint.LintFinding] = []
+    deck_lint._check_content_vertical_balance(
+        root,
+        {"id": svg_path.stem, "archetype": svg_path.stem},
+        text_layouts,
+        rects,
+        canvas,
+        dict(deck_lint.DEFAULT_LINT_CONFIG),
+        None,
+        findings,
+    )
+    assert findings == [], [f.to_dict() for f in findings]
+
+
+@pytest.mark.parametrize("sample_name", ["flowos-stage", "async-essay"])
+def test_flagship_samples_lint_fully_clean(sample_name: str) -> None:
+    """Flagship-style samples (M11) are the quality bar: zero errors and zero warnings."""
+    report = deck_lint.lint_deck(SAMPLES_DIR / sample_name)
+    assert report.findings == [], [f.to_dict() for f in report.findings]

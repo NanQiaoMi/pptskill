@@ -579,3 +579,42 @@ def test_packet_renders_cjk_banner_with_cjk_font_not_tofu(tmp_path: Path) -> Non
         banner = strip.crop((0, 0, strip.width, 38)).convert("L")
         assert banner.getextrema()[1] > 180
 
+
+
+_TOP_HEAVY_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FAFAF7"/>
+  <g id="headline" data-pptx-bounds="80 80 960 80">
+    <text x="80" y="140" font-size="44" font-weight="700" fill="#111111">只占上半屏的内容页</text>
+  </g>
+  <g id="body" data-pptx-bounds="80 200 600 120">
+    <text x="80" y="248" font-size="24" fill="#575753">下半屏是一整块没有意图的空洞。</text>
+  </g>
+</svg>
+"""
+
+
+@pytest.mark.parametrize("whitespace_score, ok", [(4, False), (3, True)])
+def test_record_caps_whitespace_score_when_lint_finds_vertical_hole(
+    tmp_path: Path, whitespace_score: int, ok: bool
+) -> None:
+    storyboard = copy.deepcopy(BASE_STORYBOARD)
+    storyboard["slides"][1]["archetype"] = "three-pillar"
+    deck = _make_deck(tmp_path, storyboard=storyboard)
+    svg_dir = deck / "svg_output"
+    svg_dir.mkdir()
+    (svg_dir / "02_detail.svg").write_text(_TOP_HEAVY_SVG, encoding="utf-8")
+
+    detail_scores = {spec.key: 5 for spec in visual_review.DIMENSIONS}
+    detail_scores["whitespace_breathing"] = whitespace_score
+    payload = _make_payload(
+        {"01_cover": _make_slide_scores(5), "02_detail": _make_slide_scores(detail_scores)}
+    )
+    scores_file = tmp_path / "scores.json"
+    scores_file.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+
+    res = visual_review.record_review(deck, scores_file)
+    assert res.ok is ok, res.errors
+    if not ok:
+        joined = "\n".join(res.errors)
+        assert "02_detail" in joined and "CONTENT_VERTICAL_BALANCE" in joined
+        assert "01_cover" not in joined

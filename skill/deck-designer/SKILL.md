@@ -355,6 +355,7 @@ $PY "$SKILL_DIR/scripts/visual_review.py" packet "$DECK"
    - 严格执行硬封顶（SaaS 卡片套卡片+药丸+进度条 → `style_consistency ≤ 2`；Programmer Art → `focal_hierarchy ≤ 2` & `image_integration ≤ 2`；25% 读不清主旨 → `distance_legibility ≤ 2`）；
    - 单页均分 ≥ 4.5 须写明具体过人之处；有范例对照时不得无理由高于范例水准；
    - 未达标页必须填写 `rework`（指明 `owning_layer` 与可执行动作）。
+   - **lint 量化封顶（`record` 强制执行）**：`deck_lint` 对某页报 `CONTENT_VERTICAL_BALANCE`（底部空洞/中段断层）或 `WHITESPACE_RATIO` 时，该页 `whitespace_breathing` 不得高于 3，否则 `record` 直接拒绝；先修 SVG 消除告警再给高分。
 4. 记录并校验结果：
 
 ```bash

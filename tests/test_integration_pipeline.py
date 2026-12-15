@@ -913,11 +913,11 @@ def test_flagship_editorial_end_to_end_with_dna_exemplars_fonts_and_g4(
     (deck / "svg_output" / "02_kpi.svg").write_text(
         f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content" font-family="{body_ff}">
   <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F0E6"/>
-  <g id="metric" data-pptx-bounds="84 160 520 180">
-    <text x="84" y="296" font-family="{numeric_ff}" font-size="108" font-weight="600" fill="#A63D2F">68%</text>
+  <g id="metric" data-pptx-bounds="84 280 520 160">
+    <text x="84" y="400" font-family="{numeric_ff}" font-size="108" font-weight="600" fill="#A63D2F">68%</text>
   </g>
-  <g id="label" data-pptx-bounds="84 384 680 96">
-    <text x="84" y="432" font-size="26" font-weight="400" fill="#1B1917">同步例会可被一页决策文档替代</text>
+  <g id="label" data-pptx-bounds="84 472 680 80">
+    <text x="84" y="520" font-size="26" font-weight="400" fill="#1B1917">同步例会可被一页决策文档替代</text>
   </g>
 </svg>
 """,
