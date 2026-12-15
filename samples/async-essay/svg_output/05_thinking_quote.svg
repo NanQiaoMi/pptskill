@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#F5F0E6" data-pptx-role="background" />
+
+  <g id="masthead" data-pptx-role="header" data-pptx-bounds="84 44 716 48">
+    <text x="84" y="72" font-size="16" font-weight="600" letter-spacing="1.2" fill="#A63D2F">卷一 · 核心论断</text>
+    <rect x="84" y="88" width="716" height="1" fill="#C9BFA9" />
+  </g>
+
+  <g id="quote-glyph" data-pptx-role="decoration" data-pptx-bounds="76 104 120 156">
+    <text x="76" y="212" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="112" font-weight="600" fill="#A63D2F">“</text>
+  </g>
+
+  <g id="quote" data-pptx-bounds="84 204 716 248">
+    <text x="84" y="256" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="42" font-weight="600" letter-spacing="-0.5" fill="#1B1917">当团队用实时打断代替深度阅读，<tspan x="84" dy="68">表面上沟通变快了，</tspan><tspan x="84" dy="68">实际上思考变浅了。</tspan></text>
+  </g>
+
+  <g id="attribution" data-pptx-bounds="84 476 716 112">
+    <rect x="84" y="480" width="64" height="2" fill="#1B1917" />
+    <text x="84" y="524" font-size="22" font-weight="600" fill="#1B1917">一、同步会议的隐性税<tspan x="84" dy="36" font-weight="400" fill="#5F584F">原文核心论断</tspan></text>
+  </g>
+
+  <g id="margin-note" data-pptx-bounds="844 64 352 516">
+    <rect x="844" y="64" width="352" height="516" fill="#EDE5D6" />
+    <rect x="844" y="64" width="352" height="3" fill="#A63D2F" />
+    <text x="876" y="118" font-size="22" font-weight="600" fill="#A63D2F">复盘注脚</text>
+    <text x="876" y="218" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="84" font-weight="600" letter-spacing="-2" fill="#A63D2F">140</text>
+    <text x="876" y="264" font-size="22" font-weight="500" fill="#5F584F">个产品迭代周期</text>
+    <rect x="876" y="294" width="288" height="1" fill="#C9BFA9" />
+    <text x="876" y="346" font-size="22" font-weight="400" fill="#1B1917">三年团队观察，<tspan x="876" dy="38">68% 对齐可转异步。</tspan></text>
+    <text x="876" y="458" font-size="22" font-weight="400" fill="#5F584F">速度错觉之外，<tspan x="876" dy="38">深度阅读驱动决策。</tspan></text>
+  </g>
+
+  <g id="folio" data-pptx-role="footer" data-pptx-bounds="84 628 1112 40">
+    <rect x="84" y="628" width="1112" height="1" fill="#C9BFA9" />
+    <text x="84" y="658" font-size="16" font-weight="500" fill="#5F584F">摘自《为什么好文档胜过十场同步会议》· 内部读书会</text>
+    <text x="1196" y="658" text-anchor="end" font-size="16" font-weight="500" fill="#5F584F">05 / 08</text>
+  </g>
+</svg>
