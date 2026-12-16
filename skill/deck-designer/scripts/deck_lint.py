@@ -3182,6 +3182,58 @@ def _check_copy_discipline(
         )
 
 
+def _check_archetype_content_fit(
+    deck: Path,
+    slides: list[dict[str, Any]],
+    selected: list[str] | None,
+    findings: list[LintFinding],
+) -> None:
+    """M12.2: the archetype must be fillable by the content units the slide references."""
+    content_map = _load_json(deck / "content_map.json")
+    if not isinstance(content_map, dict):
+        return
+    import archetype_fit  # noqa: PLC0415
+
+    units_by_id = {
+        str(unit.get("id")): unit
+        for unit in content_map.get("units", []) or []
+        if isinstance(unit, dict)
+    }
+    for slide in slides:
+        slide_id = str(slide.get("id"))
+        if selected is not None and slide_id not in selected:
+            continue
+        hard, soft = archetype_fit.check_slide(slide, units_by_id)
+        archetype = str(slide.get("archetype"))
+        for problem in hard:
+            findings.append(
+                LintFinding(
+                    code="ARCHETYPE_CONTENT_FIT",
+                    severity="error",
+                    owning_layer="storyboard",
+                    slide_id=slide_id,
+                    message=(
+                        f"Slide {slide_id} uses `{archetype}` but its content cannot fill it: {problem}. "
+                        "Pick another archetype (`engine.py suggest-archetypes`) or change content_units."
+                    ),
+                    details={"archetype": archetype, "content_units": slide.get("content_units"), "kind": "hard"},
+                )
+            )
+        if soft and not hard:
+            findings.append(
+                LintFinding(
+                    code="ARCHETYPE_CONTENT_FIT",
+                    severity="warning",
+                    owning_layer="storyboard",
+                    slide_id=slide_id,
+                    message=(
+                        f"Slide {slide_id}: {soft}. Check the choice; if it is deliberate, say why in `fit_reason`."
+                    ),
+                    details={"archetype": archetype, "content_units": slide.get("content_units"), "kind": "soft"},
+                )
+            )
+
+
 def _load_fact_numbers(deck: Path) -> set[str] | None:
     """Absolute numeric values found in the deck's sources, or None when no content map exists."""
     content_map = _load_json(deck / "content_map.json")
@@ -3318,6 +3370,7 @@ def lint_deck(
 
     if slides_list:
         _check_consecutive_archetypes(slides_list, findings)
+        _check_archetype_content_fit(deck, slides_list, selected_ids, findings)
     _check_style_contrast(style, findings)
 
     palette = style.get("palette") if isinstance(style, dict) else None

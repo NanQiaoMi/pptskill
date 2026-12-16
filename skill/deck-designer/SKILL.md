@@ -264,6 +264,7 @@ $PY "$SKILL_DIR/scripts/validate.py" style "$DECK/style.json"
 - 连续 3 页不可同 `archetype`，≥ 6 页 deck 去重原型数 ≥ `ceil(n/2)`；
 - 密度预算：`anchor ≤ 50` / `breathing ≤ 100` / `dense ≤ 180`（CJK 等效字）；
 - `motion.units[].id` 即 SVG 直接根 `<g id>`；仅在相邻页有真实语义延续时写 `morph_to_next`，最后一页禁止 `morph_to_next`。
+- **原型要合身**（M12）：先跑 `$PY "$SKILL_DIR/scripts/engine.py" suggest-archetypes "$DECK"`，它按每页内容单元的形状、风格 DNA 首选/避用与节奏规则给出前 3 名及理由（只作建议）。选定后在该页写 `fit_reason`（一句话：为什么这个原型装得下这页内容）；硬约束见 `archetypes.md` §21.5（如 `three-pillar` 必须恰好 3 点、`big-kpi` 必须有数字），违反会被 `ARCHETYPE_CONTENT_FIT` 报 error；
 - **每页写文案计划**（M12）：`content_units` 抄大纲的 `- 内容单元：`；内容页写 `copy`——`headline`（断言式、一行 ≤ 26 字）、`hero`（这一页唯一的主角：一个带单位的数字，或一个短语）、`emphasis`（主角外至多 2 处强调色）。主角必须是全页最大的字，并列栏也要分出主次；
 - **推算数字要登记**：页面上任何不是原文逐字出现的数字（合计、差值、比例），在该页 `derived` 写 `{"value": "16", "expr": "6 + 10", "from": ["u07"]}`；`validate` 会核算算式，`deck_lint` 的 `FACT_TRACE` 会拦下没出处的数字；
 - **标题断行**：标题或大字超过一行时，用 `$PY "$SKILL_DIR/scripts/content_analyze.py" linebreak "<文本>" --max <每行字数>` 取语义断行建议（不在数字与单位间断、不让标点起行、不留 1–3 字孤行）。

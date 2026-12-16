@@ -1069,6 +1069,8 @@ def _copy_spec_lines(slide: dict[str, Any]) -> list[str]:
             lines.append("- Accent emphasis: none besides the hero")
     if slide.get("content_units"):
         lines.append("- Content units: " + ", ".join(f"`{u}`" for u in slide["content_units"]))
+    if slide.get("fit_reason"):
+        lines.append(f"- Why this archetype: {slide['fit_reason']}")
     for item in slide.get("derived") or []:
         if isinstance(item, dict):
             lines.append(f"- Derived number allowed: `{item.get('value')}` = `{item.get('expr')}`")
@@ -2709,6 +2711,17 @@ def _command_calibrate(args: argparse.Namespace) -> int:
     return 0
 
 
+def _command_suggest_archetypes(args: argparse.Namespace) -> int:
+    import archetype_fit  # noqa: PLC0415
+
+    argv = [str(args.deck_dir)]
+    if args.json:
+        argv.append("--json")
+    if args.output:
+        argv.extend(["-o", str(args.output)])
+    return archetype_fit.main(argv)
+
+
 def _command_authoring_brief(args: argparse.Namespace) -> int:
     path = authoring_brief(
         args.deck_dir,
@@ -3055,6 +3068,15 @@ def build_parser() -> argparse.ArgumentParser:
     g4_prep.add_argument("--fonts-dir", type=Path, default=None)
     g4_prep.add_argument("--json", action="store_true")
     g4_prep.set_defaults(func=_command_g4_prepare)
+
+    suggest_cmd = subparsers.add_parser(
+        "suggest-archetypes",
+        help="Rank top-3 archetypes per outline page from content_map shapes, Style DNA and rhythm",
+    )
+    suggest_cmd.add_argument("deck_dir")
+    suggest_cmd.add_argument("--json", action="store_true")
+    suggest_cmd.add_argument("-o", "--output", type=Path, default=None)
+    suggest_cmd.set_defaults(func=_command_suggest_archetypes)
 
     g4_ver = subparsers.add_parser(
         "g4-verify",
