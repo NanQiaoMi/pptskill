@@ -1050,6 +1050,19 @@ def _exemplar_svg_snippet(svg_path: Path) -> tuple[str, bool, int]:
     return "\n".join(excerpt_lines), True, total_bytes
 
 
+# Feeling → concrete design means (mirrors references/design-rules.md §2.6).
+FEELING_MEANS: dict[str, str] = {
+    "震撼": "一个超大主角（数字 ≥ 136px 或单句 ≥ 72px），周围留白 ≥ 40%，其余文字全部降到辅助字号",
+    "冷静": "单色或近单色，细线分隔，严格左对齐，字重不超过两档，不用强调色块",
+    "权威": "清晰网格与直接标注的数据，来源/口径写在页脚，标题是结论句",
+    "温暖": "暖色或人像/生活影像，较大行距，圆润而不卡通，语气词保留",
+    "紧张": "高对比（强调色只给风险数字），留白收紧，对比或下滑方向一眼可见",
+    "释然": "从紧到松：前一页的压力在这一页被解答，留白放大，强调色转为中性或正向色",
+    "好奇": "先抛问题或悬念，答案留到下一页或用 Morph 揭示，画面留出未完成的空位",
+    "专注": "单一信息块居中或沿阅读线展开，去掉一切装饰与次要信息，步骤编号清楚",
+}
+
+
 def _copy_spec_lines(slide: dict[str, Any]) -> list[str]:
     """Per-slide copy plan (M12.3): headline, hero, emphasis and derived numbers."""
     lines: list[str] = []
@@ -1071,6 +1084,17 @@ def _copy_spec_lines(slide: dict[str, Any]) -> list[str]:
         lines.append("- Content units: " + ", ".join(f"`{u}`" for u in slide["content_units"]))
     if slide.get("fit_reason"):
         lines.append(f"- Why this archetype: {slide['fit_reason']}")
+    intent = slide.get("design_intent")
+    if isinstance(intent, dict):
+        feeling = str(intent.get("feeling", ""))
+        lines.append(
+            f"- **Design intent**: the audience should feel **{feeling}**; focal = `{intent.get('focal', '')}`; "
+            f"reading path `{intent.get('reading_path', '')}`; whitespace `{intent.get('whitespace', '')}`"
+        )
+        if feeling in FEELING_MEANS:
+            lines.append(f"  - How to get there: {FEELING_MEANS[feeling]}")
+        if intent.get("note"):
+            lines.append(f"  - Note: {intent['note']}")
     for item in slide.get("derived") or []:
         if isinstance(item, dict):
             lines.append(f"- Derived number allowed: `{item.get('value')}` = `{item.get('expr')}`")
@@ -1436,6 +1460,9 @@ def authoring_brief(
             "columns must not compete at the same size.",
             "- [ ] **`EMPHASIS_OVERUSE`**: besides the hero, at most 2 text runs in the accent colour "
             "(`copy.emphasis`); charts may highlight their focal series.",
+            "- [ ] **Design intent**: on slides with `design_intent`, the focal element, reading path "
+            "and whitespace match the intent, and the page delivers the stated feeling with the listed "
+            "means; the visual review checks this per slide (unmet → `focal_hierarchy <= 3`).",
             "- [ ] **`FACT_TRACE`**: every number on the page (footers included) appears in the source "
             "material verbatim, or is listed in the slide's `derived` with its arithmetic `expr`. "
             "Never invent years, sample sizes or rounded variants.",

@@ -285,6 +285,54 @@
           "minLength": 1,
           "description": "Why this archetype fits the referenced content units (one sentence; see `engine.py suggest-archetypes`)."
         },
+        "design_intent": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "focal",
+            "feeling",
+            "reading_path",
+            "whitespace"
+          ],
+          "description": "What the audience should feel on this slide, written before drawing (M12.4). Reviewed per slide; an unmet intent caps focal_hierarchy at 3.",
+          "properties": {
+            "focal": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The focal element; should equal copy.hero when copy exists."
+            },
+            "feeling": {
+              "type": "string",
+              "enum": [
+                "震撼",
+                "冷静",
+                "权威",
+                "温暖",
+                "紧张",
+                "释然",
+                "好奇",
+                "专注"
+              ]
+            },
+            "reading_path": {
+              "type": "string",
+              "pattern": "^[A-Za-z_\\u4e00-\\u9fff]+(\\s*(→|->)\\s*[A-Za-z_\\u4e00-\\u9fff]+){1,4}$",
+              "description": "e.g. hero→headline→support"
+            },
+            "whitespace": {
+              "type": "string",
+              "enum": [
+                "generous",
+                "balanced",
+                "compact"
+              ],
+              "description": "Must agree with density: anchor→generous/balanced, breathing→balanced/generous, dense→compact/balanced."
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
         "notes": {
           "type": "string"
         }

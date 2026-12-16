@@ -227,10 +227,13 @@ $PY "$SKILL_DIR/scripts/content_analyze.py" validate "$DECK" --final
 | `swiss-data` | 瑞士极简 / 数据新闻：严格 12 栏左对齐、黑白+信号红、直接标注图表 | Inter（数值列 `text-anchor="end"`）+ 思源黑体 SC | `material` |
 | `cn-launch-stage` | 国内大厂发布会：深邃曜石舞台、中心大字报、136px 数字与 3D 抠图 | Inter Display + 思源黑体 SC Heavy | `apple` |
 
-运行 `style_samples.py` 生成 3 套差异明显的旗舰样稿（每套 3 张：封面 + 数据/KPI 页 + 图文页；可一次指定全部 4 套）：
+运行 `style_samples.py` 生成 3 套差异明显的旗舰样稿（每套 3 张：封面 + 数据/KPI 页 + 图文页；可一次指定全部 4 套）。
+**默认候选按内容推荐**（M12）：读 `brief.json` 与 `content_map.json`（用途、数据密度、引语占比、语气、交付方式）给 4 套旗舰打分，生成前 3 名，第 1 名在对比板上标「★ 按内容推荐」并写明理由；规则见 `references/style-presets/recommend.md`。向用户展示时先说推荐哪套、为什么，再让用户自己选：
 
 ```bash
-# 默认生成 keynote-apple, editorial-magazine, swiss-data（发布会场景可换入 cn-launch-stage）
+# 只看排名与理由（不生成样稿）
+$PY "$SKILL_DIR/scripts/style_samples.py" "$DECK" --recommend
+# 默认：生成按内容推荐的前 3 名（无 brief / content_map 时为 keynote-apple, editorial-magazine, swiss-data）
 $PY "$SKILL_DIR/scripts/style_samples.py" "$DECK"
 # 或指定全部 4 套旗舰
 $PY "$SKILL_DIR/scripts/style_samples.py" "$DECK" \
@@ -266,6 +269,7 @@ $PY "$SKILL_DIR/scripts/validate.py" style "$DECK/style.json"
 - `motion.units[].id` 即 SVG 直接根 `<g id>`；仅在相邻页有真实语义延续时写 `morph_to_next`，最后一页禁止 `morph_to_next`。
 - **原型要合身**（M12）：先跑 `$PY "$SKILL_DIR/scripts/engine.py" suggest-archetypes "$DECK"`，它按每页内容单元的形状、风格 DNA 首选/避用与节奏规则给出前 3 名及理由（只作建议）。选定后在该页写 `fit_reason`（一句话：为什么这个原型装得下这页内容）；硬约束见 `archetypes.md` §21.5（如 `three-pillar` 必须恰好 3 点、`big-kpi` 必须有数字），违反会被 `ARCHETYPE_CONTENT_FIT` 报 error；
 - **每页写文案计划**（M12）：`content_units` 抄大纲的 `- 内容单元：`；内容页写 `copy`——`headline`（断言式、一行 ≤ 26 字）、`hero`（这一页唯一的主角：一个带单位的数字，或一个短语）、`emphasis`（主角外至多 2 处强调色）。主角必须是全页最大的字，并列栏也要分出主次；
+- **先写设计意图再画**（M12）：内容页写 `design_intent`——`focal`（与 `copy.hero` 一致）、`feeling`（震撼 / 冷静 / 权威 / 温暖 / 紧张 / 释然 / 好奇 / 专注 选 1）、`reading_path`（如 `hero→headline→support`）、`whitespace`（须与 `density` 一致）。每种感觉对应的设计手段见 `design-rules.md` §2.6，`authoring-brief` 会逐页注入；视觉评审逐页核对意图是否达成，未达成时 `focal_hierarchy ≤ 3`。整套的感觉要有起伏，不要每页都"震撼"；
 - **推算数字要登记**：页面上任何不是原文逐字出现的数字（合计、差值、比例），在该页 `derived` 写 `{"value": "16", "expr": "6 + 10", "from": ["u07"]}`；`validate` 会核算算式，`deck_lint` 的 `FACT_TRACE` 会拦下没出处的数字；
 - **标题断行**：标题或大字超过一行时，用 `$PY "$SKILL_DIR/scripts/content_analyze.py" linebreak "<文本>" --max <每行字数>` 取语义断行建议（不在数字与单位间断、不让标点起行、不留 1–3 字孤行）。
 

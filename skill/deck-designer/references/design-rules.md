@@ -148,6 +148,26 @@ anchor → breathing → breathing → dense → breathing → anchor
 
 ---
 
+### 2.6 设计意图：感觉 → 设计手段（M12）
+
+分镜每页可写 `design_intent`：`focal`（焦点，应与 `copy.hero` 一致）、`feeling`（下表 8 个词选 1）、
+`reading_path`（如 `hero→headline→support`）与 `whitespace`（`generous` / `balanced` / `compact`，
+须与 `density` 一致：anchor → generous/balanced，breathing → balanced/generous，dense → compact/balanced）。
+画页时按下表落地；评审逐页核对"意图是否达成"，未达成时该页 `focal_hierarchy` 封顶 3 分。
+
+| 感觉 | 设计手段 |
+|---|---|
+| 震撼 | 一个超大主角（数字 ≥ 136px 或单句 ≥ 72px），周围留白 ≥ 40%，其余文字全部降到辅助字号 |
+| 冷静 | 单色或近单色，细线分隔，严格左对齐，字重不超过两档，不用强调色块 |
+| 权威 | 清晰网格与直接标注的数据，来源/口径写在页脚，标题是结论句 |
+| 温暖 | 暖色或人像/生活影像，较大行距，圆润而不卡通，语气词保留 |
+| 紧张 | 高对比（强调色只给风险数字），留白收紧，对比或下滑方向一眼可见 |
+| 释然 | 从紧到松：前一页的压力在这一页被解答，留白放大，强调色转为中性或正向色 |
+| 好奇 | 先抛问题或悬念，答案留到下一页或用 Morph 揭示，画面留出未完成的空位 |
+| 专注 | 单一信息块居中或沿阅读线展开，去掉一切装饰与次要信息，步骤编号清楚 |
+
+一份 deck 的感觉要有起伏：连续几页都是"震撼"，等于没有震撼；"紧张"之后通常接"释然"或"权威"。
+
 ## 3. 颜色与对比度
 
 ### 3.1 WCAG 对比度

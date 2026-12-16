@@ -5,7 +5,9 @@
   "description": "Per-slide 8-dimension visual review scores with concrete observations and layer-targeted rework actions.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["slides"],
+  "required": [
+    "slides"
+  ],
   "properties": {
     "reviewer": {
       "type": "string",
@@ -38,12 +40,21 @@
     },
     "owningLayer": {
       "type": "string",
-      "enum": ["outline", "storyboard", "style", "authoring", "image"]
+      "enum": [
+        "outline",
+        "storyboard",
+        "style",
+        "authoring",
+        "image"
+      ]
     },
     "dimensionScore": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["score", "observation"],
+      "required": [
+        "score",
+        "observation"
+      ],
       "properties": {
         "score": {
           "type": "integer",
@@ -59,7 +70,10 @@
     "reworkItem": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["owning_layer", "action"],
+      "required": [
+        "owning_layer",
+        "action"
+      ],
       "properties": {
         "owning_layer": {
           "$ref": "#/$defs/owningLayer"
@@ -76,7 +90,11 @@
     "slideReview": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["scores", "overall_note", "rework"],
+      "required": [
+        "scores",
+        "overall_note",
+        "rework"
+      ],
       "properties": {
         "scores": {
           "type": "object",
@@ -92,14 +110,30 @@
             "distance_legibility"
           ],
           "properties": {
-            "focal_hierarchy": { "$ref": "#/$defs/dimensionScore" },
-            "whitespace_breathing": { "$ref": "#/$defs/dimensionScore" },
-            "grid_alignment": { "$ref": "#/$defs/dimensionScore" },
-            "typography_craft": { "$ref": "#/$defs/dimensionScore" },
-            "color_restraint": { "$ref": "#/$defs/dimensionScore" },
-            "image_integration": { "$ref": "#/$defs/dimensionScore" },
-            "style_consistency": { "$ref": "#/$defs/dimensionScore" },
-            "distance_legibility": { "$ref": "#/$defs/dimensionScore" }
+            "focal_hierarchy": {
+              "$ref": "#/$defs/dimensionScore"
+            },
+            "whitespace_breathing": {
+              "$ref": "#/$defs/dimensionScore"
+            },
+            "grid_alignment": {
+              "$ref": "#/$defs/dimensionScore"
+            },
+            "typography_craft": {
+              "$ref": "#/$defs/dimensionScore"
+            },
+            "color_restraint": {
+              "$ref": "#/$defs/dimensionScore"
+            },
+            "image_integration": {
+              "$ref": "#/$defs/dimensionScore"
+            },
+            "style_consistency": {
+              "$ref": "#/$defs/dimensionScore"
+            },
+            "distance_legibility": {
+              "$ref": "#/$defs/dimensionScore"
+            }
           }
         },
         "overall_note": {
@@ -110,6 +144,24 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/reworkItem"
+          }
+        },
+        "intent": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "met",
+            "observation"
+          ],
+          "description": "Per-slide check of storyboard design_intent (required when the slide declares one).",
+          "properties": {
+            "met": {
+              "type": "boolean"
+            },
+            "observation": {
+              "type": "string",
+              "minLength": 1
+            }
           }
         }
       }
