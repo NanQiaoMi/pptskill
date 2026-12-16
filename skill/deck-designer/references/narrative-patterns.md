@@ -6,11 +6,11 @@ G1 的审核对象是 `outline.md`。用户在 G1 只回答两个问题：**这�
 
 ## 1. 从材料到大纲的 6 步
 
-1. **提炼一句话主张。** 用一句不超过 30 字的话回答「听众听完应该相信什么」。这句话不是标题，而是整份 deck 的论证目标。
-2. **列出证据清单。** 把数据、案例、引用、演示、对比分别写成短句；标出来源和 `brief.must_keep`。
+1. **提炼一句话主张。** 用一句不超过 30 字的话回答「听众听完应该相信什么」。这句话不是标题，而是整份 deck 的论证目标；写进 `content_map.json` 的 `deck.thesis`。
+2. **列出证据清单。** 证据清单就是 `content_map.json` 里 `weight` 为 `core` / `support` 的单元：数据、案例、引用、演示、对比各有 `shape`，`must_keep` 已标好序号。不要另写一份，直接引用单元 ID。
 3. **选一个叙事框架。** 按 `brief.purpose` 和听众的心理起点选择，不按个人偏好选择。
 4. **先分幕，再分页。** 用 3–5 个段落（开场、问题、方案、证据、行动）做骨架，再决定每幕需要几页。
-5. **一页只写一个观点。** 页面标题就是观点句，不是主题词；支撑内容只服务这个观点。
+5. **一页只写一个观点。** 页面标题就是观点句，不是主题词；支撑内容只服务这个观点。每页用 `- 内容单元：` 写明它用了哪些单元，版式原型优先按单元的 `shape` 选。
 6. **做节奏检查。** 标出每页密度（`anchor` / `breathing` / `dense`），避免连续三页高密度或同一版式。
 
 ## 2. 六种叙事框架
@@ -244,6 +244,7 @@ G1 的审核对象是 `outline.md`。用户在 G1 只回答两个问题：**这�
 
 - 角色：cover
 - 版式原型：cover-hero
+- 内容单元：{thesis_unit_ids}
 - 核心观点：{cover_message}
 - 屏幕文字：
   - 标题：{cover_title}
@@ -254,6 +255,7 @@ G1 的审核对象是 `outline.md`。用户在 G1 只回答两个问题：**这�
 
 - 角色：content
 - 版式原型：{archetype}
+- 内容单元：{unit_ids}
 - 核心观点：{one_sentence_message}
 - 屏幕文字：
   - 标题：{headline}
@@ -264,6 +266,7 @@ G1 的审核对象是 `outline.md`。用户在 G1 只回答两个问题：**这�
 
 - 角色：content
 - 版式原型：{archetype}
+- 内容单元：{unit_ids}
 - 核心观点：{one_sentence_message}
 - 屏幕文字：
   - 标题：{headline}
@@ -274,6 +277,7 @@ G1 的审核对象是 `outline.md`。用户在 G1 只回答两个问题：**这�
 
 - 角色：content
 - 版式原型：{archetype}
+- 内容单元：{unit_ids}
 - 核心观点：{one_sentence_message}
 - 屏幕文字：
   - 标题：{headline}
@@ -284,6 +288,7 @@ G1 的审核对象是 `outline.md`。用户在 G1 只回答两个问题：**这�
 
 - 角色：content
 - 版式原型：{archetype}
+- 内容单元：{unit_ids}
 - 核心观点：{one_sentence_message}
 - 屏幕文字：
   - 标题：{headline}
@@ -294,6 +299,7 @@ G1 的审核对象是 `outline.md`。用户在 G1 只回答两个问题：**这�
 
 - 角色：content
 - 版式原型：{archetype}
+- 内容单元：{unit_ids}
 - 核心观点：{one_sentence_message}
 - 屏幕文字：
   - 标题：{headline}
@@ -304,6 +310,7 @@ G1 的审核对象是 `outline.md`。用户在 G1 只回答两个问题：**这�
 
 - 角色：content
 - 版式原型：{archetype}
+- 内容单元：{unit_ids}
 - 核心观点：{one_sentence_message}
 - 屏幕文字：
   - 标题：{headline}
@@ -348,6 +355,7 @@ G1 的审核对象是 `outline.md`。用户在 G1 只回答两个问题：**这�
   - 叙事/图文/对比：`split-media`、`editorial-spread`、`two-column-compare`、`before-after`、`three-pillar`、`callout-focus`、`summary-takeaways`
   - 结构/数据/流程：`data-spotlight`、`table-matrix`、`timeline`、`process-flow`、`diagram-topology`、`feature-grid`
 - `核心观点` 必须是一句完整判断，不能写「介绍产品」「背景说明」。
+- `内容单元` 写 `content_map.json` 的单元 ID，逗号分隔，例如 `u03, u07`。封面、章节页、收尾页可以省略；内容页必须写。`content_analyze.py validate --final` 会核对 ID 是否存在、所有 `must_keep` 单元是否都被某页引用。
 - `屏幕文字` 只写观众会在页面上看到的文字；不要把讲稿全文塞进来。
 - `备注` 写给演讲者的提示，可以是停顿、转场或补充解释；不要与屏幕文字重复。
 - 页标题里的 `｜` 用来分隔页名与密度，例如 `03 问题放大｜dense`。

@@ -13,13 +13,14 @@
 - **目录地图**：
   - `skill/deck-designer/`：Skill 主体
     - `SKILL.md`：7 阶段 + 审核关主控编排说明
-    - `schemas/`：`brief`、`style`、`motion`、`storyboard`、`visual_review` JSON Schema
-    - `scripts/`：`validate.py`、`engine.py`、`slide_selector.py`、`style_samples.py`、`motion_compile.py`、`preview_motion.py`、`image_pipeline.py`、`fonts.py`、`deck_lint.py`、`snapshot.py`、`visual_review.py`
+    - `schemas/`：`brief`、`content_map`、`style`、`motion`、`storyboard`、`visual_review` JSON Schema
+    - `scripts/`：`validate.py`、`content_analyze.py`（阶段 ②b 内容地图）、`engine.py`、`slide_selector.py`、`style_samples.py`、`motion_compile.py`、`preview_motion.py`、`image_pipeline.py`、`fonts.py`、`deck_lint.py`、`snapshot.py`、`visual_review.py`
     - `references/`：访谈/叙事/版式/排版/装饰/规则/自检规范；`styles/*.md` 与 `style-presets/{keynote-apple,editorial-magazine,swiss-data,cn-launch-stage}.json`（4 套旗舰风格 DNA）及 legacy 预设；`exemplars/`（4 套 × 8 张 = 32 张范例页）；`motion/{apple,material,claude}.json`；`visual-review.md`、`typography.md`
   - `scripts/`：`fetch_vendor.py`（固定版本引擎拉取与校验）、`fetch_fonts.sh`（按 `fonts.lock.json` 拉取并校验 OFL 字体到 `.fonts/`）
   - `fonts.lock.json`：Inter、Source Serif 4、Noto Sans SC、Noto Serif SC 等 OFL 字体锁定清单
   - `.fonts/` / `vendor/ppt-master/`：本地字体与只读引擎（均被 `.gitignore` 忽略，不提交入 Git）
   - `samples/`：`product-launch/`（纯文本+apple+抠图）、`web-article/`（HTML+claude+配图+抠图）、`pdf-report/`（PDF+material+配图+抠图）；旗舰基准 `flowos-stage/`（cn-launch-stage）、`async-essay/`（editorial-magazine），lint 须 0 告警
+  - `evals/`：M12 评测集（6 份虚构材料）、`run_eval.py` 评分脚本与 M12 前基线
   - `tests/`：单元与全链路集成测试（含反模板 lint、字体嵌入、范例页与视觉评审测试）
   - `docs/`：`blueprint.md`、`implementation-design.md`、`m0-m6-execution-plan.md`、`m9-aesthetic-plan.md`、`DECISIONS.md`、`spikes/`
   - `.github/workflows/ci.yml`：PR 与 `main` 分支 CI 门禁
