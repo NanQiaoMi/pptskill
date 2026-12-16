@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F0E6"/>
+  <g id="masthead" data-pptx-role="header" data-pptx-bounds="84 44 1112 48">
+    <text x="84" y="72" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#A63D2F" letter-spacing="1.2">慢一点的工具</text>
+    <text x="1196" y="72" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#5F584F" text-anchor="end">二、摩擦不全是坏事</text>
+    <rect x="84" y="88" width="1112" height="1" fill="#C9BFA9"/>
+  </g>
+  <g id="headline" data-pptx-bounds="84 112 1112 80">
+    <text x="84" y="168" font-family="'Source Serif 4', 'Source Han Serif SC', 'Georgia', 'SimSun', 'Songti SC', serif" font-size="44" font-weight="600" fill="#1B1917" letter-spacing="-0.4">有些摩擦，是故意留下的</text>
+  </g>
+  <g id="pillars" data-pptx-bounds="84 224 1112 372">
+    <rect x="84" y="232" width="344" height="2" fill="#1B1917"/>
+    <text x="84" y="296" font-family="'Source Serif 4', 'Georgia', 'Cambria', 'Times New Roman', serif" font-size="44" font-weight="600" fill="#A63D2F">01</text>
+    <text x="84" y="360" font-family="'Source Serif 4', 'Source Han Serif SC', 'Georgia', 'SimSun', 'Songti SC', serif" font-size="28" font-weight="600" fill="#1B1917">撤回倒计时</text>
+    <text x="84" y="408" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="24" font-weight="400" fill="#5F584F">发出去之前，还能反悔</text>
+    <rect x="468" y="232" width="344" height="2" fill="#1B1917"/>
+    <text x="468" y="296" font-family="'Source Serif 4', 'Georgia', 'Cambria', 'Times New Roman', serif" font-size="44" font-weight="600" fill="#A63D2F">02</text>
+    <text x="468" y="360" font-family="'Source Serif 4', 'Source Han Serif SC', 'Georgia', 'SimSun', 'Songti SC', serif" font-size="28" font-weight="600" fill="#1B1917">删除确认</text>
+    <text x="468" y="408" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="24" font-weight="400" fill="#5F584F">不可逆之前，再看一眼</text>
+    <rect x="852" y="232" width="344" height="2" fill="#1B1917"/>
+    <text x="852" y="296" font-family="'Source Serif 4', 'Georgia', 'Cambria', 'Times New Roman', serif" font-size="44" font-weight="600" fill="#A63D2F">03</text>
+    <text x="852" y="360" font-family="'Source Serif 4', 'Source Han Serif SC', 'Georgia', 'SimSun', 'Songti SC', serif" font-size="28" font-weight="600" fill="#1B1917">代码审查</text>
+    <text x="852" y="408" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="24" font-weight="400" fill="#5F584F">上线之前，多一双眼睛</text>
+    <rect x="84" y="500" width="1112" height="1" fill="#C9BFA9"/>
+    <text x="84" y="548" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="24" font-weight="400" fill="#1B1917">它们存在的理由不是效率，<tspan x="84" dy="40">而是让人在不可逆的动作之前，多想一秒。</tspan></text>
+  </g>
+  <g id="folio" data-pptx-role="footer" data-pptx-bounds="84 628 1112 40">
+    <rect x="84" y="628" width="1112" height="1" fill="#C9BFA9"/>
+    <text x="84" y="658" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#5F584F">林澄 · 行业分享会观点演讲</text>
+    <text x="1196" y="658" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#5F584F" text-anchor="end">04 / 08</text>
+  </g>
+</svg>

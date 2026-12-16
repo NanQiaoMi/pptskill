@@ -1,0 +1,467 @@
+{
+  "schema_version": 1,
+  "deck": "eval-essay",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-15T18:02:49Z",
+      "reviewer": "claude-opus-5.5",
+      "notes": "M12 基线第一轮评审（不返工），按 visual-review.md：干净但无惊喜记 3 分。",
+      "input_file": "/private/tmp/claude-501/s/361711448633/scratchpad/bl/scores-essay.json",
+      "exemplars_used": {
+        "01_cover": "editorial-magazine/cover-hero",
+        "02_speed": "editorial-magazine/statement",
+        "03_craftsman": "editorial-magazine/pull-quote",
+        "04_good_friction": null,
+        "05_lost_pauses": "editorial-magazine/editorial-spread",
+        "06_good_slow": null,
+        "07_question": null,
+        "08_closing": "editorial-magazine/pull-quote"
+      },
+      "warnings": [
+        "slide '03_craftsman' is below threshold (avg=3.88, min=3) with empty rework[]; check will infer owning_layer from lowest dimensions.",
+        "slide '04_good_friction' is below threshold (avg=3.62, min=3) with empty rework[]; check will infer owning_layer from lowest dimensions.",
+        "slide '05_lost_pauses' is below threshold (avg=3.88, min=3) with empty rework[]; check will infer owning_layer from lowest dimensions.",
+        "slide '06_good_slow' is below threshold (avg=3.88, min=3) with empty rework[]; check will infer owning_layer from lowest dimensions."
+      ],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "104px 宋体标题是主角"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "大量留白，呼吸感强"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "左栏锁 x=84，右侧竖线分隔"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "衬线标题 + 无衬线副题搭配得当"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "仅红色 kicker 一处强调"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "纯排版页，评估视觉载体：浅色大字“慢”作装饰融合自然"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "符合杂志封面气质"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "标题在缩略图中清晰"
+            }
+          },
+          "overall_note": "均分 4.38；干净但偏模板化的维度：无。104px 宋体标题是主角。",
+          "rework": [],
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_speed": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "72px 双行陈述 + 红色“快”字焦点明确"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上下分区留白合理"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "左栏与竖线对齐范例"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "衬线标题与 24px 正文对比清楚"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有“快”与左侧小标签用红"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "纯排版页，评估视觉载体：只有分隔线"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "接近 statement 范例"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "缩略图可读"
+            }
+          },
+          "overall_note": "均分 4.00；干净但偏模板化的维度：image_integration。72px 双行陈述 + 红色“快”字焦点明确。",
+          "rework": [],
+          "page_avg": 4.0,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_craftsman": {
+          "archetype": "pull-quote",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "60px 引语是主角"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右侧 1/3 完全空白，构图偏左"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "左栏对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "引号、引语、署名三级清楚"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只用于引号"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "纯排版页，评估视觉载体：缺少范例中的侧栏注脚，画面较单薄"
+            },
+            "style_consistency": {
+              "score": 3,
+              "observation": "比范例少了 margin-note，杂志感偏弱"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "引语可读"
+            }
+          },
+          "overall_note": "均分 3.88；干净但偏模板化的维度：image_integration, style_consistency。60px 引语是主角。",
+          "rework": [],
+          "page_avg": 3.88,
+          "min_score": 3,
+          "passed": false,
+          "fail_reasons": [
+            "page_avg 3.88 < 4.0"
+          ]
+        },
+        "04_good_friction": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 3,
+              "observation": "三栏完全等权，标题之外没有主角"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "三栏与底部结论之间留白均匀"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三栏顶线严格等宽"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "编号衬线 + 标题 + 正文三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红色编号三处，略多"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "纯排版页，评估视觉载体：只有顶线"
+            },
+            "style_consistency": {
+              "score": 3,
+              "observation": "像通用三栏模板，杂志感弱"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "缩略图可读"
+            }
+          },
+          "overall_note": "均分 3.62；干净但偏模板化的维度：focal_hierarchy, image_integration, style_consistency。三栏完全等权，标题之外没有主角。",
+          "rework": [],
+          "page_avg": 3.62,
+          "min_score": 3,
+          "passed": false,
+          "fail_reasons": [
+            "page_avg 3.62 < 4.0"
+          ]
+        },
+        "05_lost_pauses": {
+          "archetype": "editorial-spread",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "右侧衬线结论形成落点"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左右 8+4 分栏留白合理"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "行线与栏线对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "衬线小标题 + 正文层级清楚"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红色顶线一处"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "纯排版页，评估视觉载体：线条为主"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "接近 editorial-spread 构图"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "可读"
+            }
+          },
+          "overall_note": "均分 3.88；干净但偏模板化的维度：image_integration。右侧衬线结论形成落点。",
+          "rework": [],
+          "page_avg": 3.88,
+          "min_score": 3,
+          "passed": false,
+          "fail_reasons": [
+            "page_avg 3.88 < 4.0"
+          ]
+        },
+        "06_good_slow": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "编号列表层级清楚"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "行距宽松"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "编号与正文两条竖轴对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "三级字号"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红色编号三处"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "纯排版页，评估视觉载体：仅横线"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "与 04 页不同构，节奏有变化"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "可读"
+            }
+          },
+          "overall_note": "均分 3.88；干净但偏模板化的维度：image_integration。编号列表层级清楚。",
+          "rework": [],
+          "page_avg": 3.88,
+          "min_score": 3,
+          "passed": false,
+          "fail_reasons": [
+            "page_avg 3.88 < 4.0"
+          ]
+        },
+        "07_question": {
+          "archetype": "callout-focus",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "64px 问句是绝对主角"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上下留白充足"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "左对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "衬线问句与正文对比强"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色 kicker 一处"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "纯排版页，评估视觉载体：只有通栏线"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "符合 callout 气质"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远距离可读"
+            }
+          },
+          "overall_note": "均分 4.25；干净但偏模板化的维度：image_integration。64px 问句是绝对主角。",
+          "rework": [],
+          "page_avg": 4.25,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_closing": {
+          "archetype": "pull-quote",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "88px 结尾引语强烈"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右侧大面积留白，克制"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "左栏对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "衬线引语 + 无衬线说明"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只用在引号"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "纯排版页，评估视觉载体：引号与短线"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "符合杂志收尾"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远距离可读"
+            }
+          },
+          "overall_note": "均分 4.25；干净但偏模板化的维度：image_integration。88px 结尾引语强烈。",
+          "rework": [],
+          "page_avg": 4.25,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "FAIL",
+        "passed": false,
+        "slide_count": 8,
+        "passing_slides": 4,
+        "failing_slides": 4,
+        "deck_avg": 4.02,
+        "min_dimension_score": 3,
+        "reasons": [
+          "4/8 slide(s) failed per-slide thresholds (page_avg >= 4.0, min_dim >= 3): 03_craftsman, 04_good_friction, 05_lost_pauses, 06_good_slow",
+          "deck_avg 4.02 < 4.2"
+        ],
+        "failing_by_layer": {
+          "authoring": [
+            {
+              "slide_id": "03_craftsman",
+              "page_avg": 3.88,
+              "min_score": 3,
+              "dimension": null,
+              "action": "提升低分维度（image_integration=3, style_consistency=3）— 回到对应页 `svg_output/<slide_id>.svg` 精修构图、网格对齐、字号断行、留白与风格手法。",
+              "fail_reasons": [
+                "page_avg 3.88 < 4.0"
+              ]
+            },
+            {
+              "slide_id": "04_good_friction",
+              "page_avg": 3.62,
+              "min_score": 3,
+              "dimension": null,
+              "action": "提升低分维度（focal_hierarchy=3, image_integration=3, style_consistency=3）— 回到对应页 `svg_output/<slide_id>.svg` 精修构图、网格对齐、字号断行、留白与风格手法。",
+              "fail_reasons": [
+                "page_avg 3.62 < 4.0"
+              ]
+            }
+          ],
+          "image": [
+            {
+              "slide_id": "03_craftsman",
+              "page_avg": 3.88,
+              "min_score": 3,
+              "dimension": null,
+              "action": "提升低分维度（image_integration=3, style_consistency=3）— 回到 `image_pipeline.py` 重生/重选配图或抠图，修正安全区、色调与构图。",
+              "fail_reasons": [
+                "page_avg 3.88 < 4.0"
+              ]
+            },
+            {
+              "slide_id": "04_good_friction",
+              "page_avg": 3.62,
+              "min_score": 3,
+              "dimension": null,
+              "action": "提升低分维度（focal_hierarchy=3, image_integration=3, style_consistency=3）— 回到 `image_pipeline.py` 重生/重选配图或抠图，修正安全区、色调与构图。",
+              "fail_reasons": [
+                "page_avg 3.62 < 4.0"
+              ]
+            },
+            {
+              "slide_id": "05_lost_pauses",
+              "page_avg": 3.88,
+              "min_score": 3,
+              "dimension": "image_integration",
+              "action": "提升低分维度（image_integration=3）— 回到 `image_pipeline.py` 重生/重选配图或抠图，修正安全区、色调与构图。",
+              "fail_reasons": [
+                "page_avg 3.88 < 4.0"
+              ]
+            },
+            {
+              "slide_id": "06_good_slow",
+              "page_avg": 3.88,
+              "min_score": 3,
+              "dimension": "image_integration",
+              "action": "提升低分维度（image_integration=3）— 回到 `image_pipeline.py` 重生/重选配图或抠图，修正安全区、色调与构图。",
+              "fail_reasons": [
+                "page_avg 3.88 < 4.0"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

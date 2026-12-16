@@ -1,0 +1,323 @@
+{
+  "deck": "eval-essay",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "claude",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "好软件应该在该停的地方让人停下来。",
+      "content": {
+        "kicker": "行业分享 · 设计观点",
+        "headline": "慢一点的工具",
+        "subtitle": "为什么好软件应该让你停下来",
+        "meta": "林澄"
+      },
+      "hierarchy": [
+        "kicker",
+        "headline",
+        "subtitle",
+        "meta"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "kicker",
+            "role": "supporting"
+          },
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          },
+          {
+            "id": "meta",
+            "role": "supporting"
+          }
+        ],
+        "transition": "none"
+      },
+      "notes": "开场停顿，抛出问题：你上一次被软件“拦住”是什么时候？"
+    },
+    {
+      "id": "02_speed",
+      "role": "content",
+      "archetype": "statement",
+      "message": "过去十年软件行业几乎只追求快，把摩擦当成敌人。",
+      "content": {
+        "headline": "十年来，软件只追求一个指标：快",
+        "support": "更快的加载、更少的点击、更顺滑的一键完成——每一次停顿都被视为流失。"
+      },
+      "hierarchy": [
+        "headline",
+        "support"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "support",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "先承认快的价值，再提出怀疑：这个方向在某些地方走过头了。"
+    },
+    {
+      "id": "03_craftsman",
+      "role": "content",
+      "archetype": "pull-quote",
+      "message": "适度的阻力让人保持思考，就像刨子的阻力让木匠感觉木纹。",
+      "content": {
+        "quote": "工具太顺手的时候，手就不思考了。",
+        "attribution": "一位做了三十年家具的老师傅",
+        "context": "刨子那一点阻力，让木匠感觉到木纹的走向。"
+      },
+      "hierarchy": [
+        "quote",
+        "attribution",
+        "context"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "quote",
+            "role": "hero"
+          },
+          {
+            "id": "attribution",
+            "role": "secondary"
+          },
+          {
+            "id": "context",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "引语之后停两秒。"
+    },
+    {
+      "id": "04_good_friction",
+      "role": "content",
+      "archetype": "three-pillar",
+      "message": "撤回倒计时、删除确认和代码审查，都是为了在不可逆之前多想一秒。",
+      "content": {
+        "headline": "有些摩擦，是故意留下的",
+        "pillars": [
+          {
+            "title": "撤回倒计时",
+            "body": "发出去之前，还能反悔"
+          },
+          {
+            "title": "删除确认",
+            "body": "不可逆之前，再看一眼"
+          },
+          {
+            "title": "代码审查",
+            "body": "上线之前，多一双眼睛"
+          }
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "pillars"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "pillars",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "这些摩擦存在的理由不是效率，而是让人多想一秒。"
+    },
+    {
+      "id": "05_lost_pauses",
+      "role": "content",
+      "archetype": "editorial-spread",
+      "message": "一键转发、无限滚动和自动补全，合在一起让我们越来越少“想一想再做”。",
+      "content": {
+        "headline": "我们消灭了哪些好的停顿",
+        "items": [
+          {
+            "title": "一键转发",
+            "body": "几秒抵达上千人，没人停下来核实"
+          },
+          {
+            "title": "无限滚动",
+            "body": "没有了翻页，也就没有了结束点"
+          },
+          {
+            "title": "自动补全",
+            "body": "替我们写完句子，也替我们选了措辞"
+          }
+        ],
+        "conclusion": "单独看都合理，合在一起，我们越来越少“想一想再做”。"
+      },
+      "hierarchy": [
+        "headline",
+        "items",
+        "conclusion"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "items",
+            "role": "hero"
+          },
+          {
+            "id": "conclusion",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "让听众对号入座，不要指责具体产品。"
+    },
+    {
+      "id": "06_good_slow",
+      "role": "content",
+      "archetype": "three-pillar",
+      "message": "好的慢只出现在不可逆动作前、提供信息、并且熟手可跳过新手不会误跳。",
+      "content": {
+        "headline": "好的慢，长什么样",
+        "pillars": [
+          {
+            "title": "只在不可逆之前",
+            "body": "而不是在每一个动作之前"
+          },
+          {
+            "title": "给信息，不只给按钮",
+            "body": "“这封邮件会发给 1,200 人”胜过“确定发送吗”"
+          },
+          {
+            "title": "熟手可跳过",
+            "body": "但新手不会意外跳过"
+          }
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "pillars"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "pillars",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "好的慢不是卡顿，也不是繁琐流程。"
+    },
+    {
+      "id": "07_question",
+      "role": "content",
+      "archetype": "callout-focus",
+      "message": "设计评审时应多问一句：这一步省掉之后，用户还有机会改主意吗？",
+      "content": {
+        "kicker": "设计评审时，多问一个问题",
+        "question": "这一步省掉之后，用户还有机会改主意吗？",
+        "support": "如果答案是没有，这一步也许不该省。"
+      },
+      "hierarchy": [
+        "kicker",
+        "question",
+        "support"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "kicker",
+            "role": "supporting"
+          },
+          {
+            "id": "question",
+            "role": "hero"
+          },
+          {
+            "id": "support",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "这是全场唯一希望听众带走的动作。"
+    },
+    {
+      "id": "08_closing",
+      "role": "ending",
+      "archetype": "pull-quote",
+      "message": "好工具让你在该停的地方停下来。",
+      "content": {
+        "quote": "快是手艺，慢是分寸。",
+        "attribution": "老师傅",
+        "context": "好工具的价值，不在于让你一直不停，而在于让你在该停的地方停下来。"
+      },
+      "hierarchy": [
+        "quote",
+        "attribution",
+        "context"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "quote",
+            "role": "hero"
+          },
+          {
+            "id": "attribution",
+            "role": "secondary"
+          },
+          {
+            "id": "context",
+            "role": "supporting"
+          }
+        ],
+        "transition": "section"
+      },
+      "notes": "安静收尾，不说谢谢聆听。"
+    }
+  ]
+}
