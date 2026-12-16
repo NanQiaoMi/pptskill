@@ -280,6 +280,11 @@
             }
           }
         },
+        "fit_reason": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Why this archetype fits the referenced content units (one sentence; see `engine.py suggest-archetypes`)."
+        },
         "notes": {
           "type": "string"
         }

@@ -1081,6 +1081,30 @@ anchor → breathing → breathing → dense → breathing → anchor
 目录最多 6 项；每项“序号 + 章节名”，不超过 10 字；
 不要放长说明，目录的任务是让人扫读。
 
+### 21.5 内容形状适配与硬约束（M12）
+
+内容形状来自 `content_map.json` 的 `shape`。分镜每页写 `content_units` 后，
+`engine.py suggest-archetypes "$DECK"` 会按本表、风格 DNA 首选/避用和节奏规则给出前 3 名；
+`deck_lint` 的 `ARCHETYPE_CONTENT_FIT` 按同一张表检查（规则源码：`scripts/archetype_fit.py`）。
+
+| 原型 | 适合形状 | 硬约束（违反 = error） |
+|---|---|---|
+| `big-kpi` / `data-spotlight` | `quantity` `trend`（核心单元带数字的对比/判断也可） | 内容单元里至少有 1 个数字 |
+| `three-pillar` | `parallel` | 恰好 3 个并列点；2 个用 `two-column-compare`，4–6 个用 `feature-grid` |
+| `feature-grid` | `parallel` `hierarchy` | 4–6 个并列点 |
+| `timeline` / `process-flow` | `sequence` `trend` / `process` `sequence` `causal` | 至少 3 个有序节点 |
+| `two-column-compare` / `before-after` | `comparison`（`before-after` 也接受 `trend`） | 有对比/前后变化，或恰好 2 个点 |
+| `pull-quote` | `quote` | 原文里有真实引语，不能把普通句子包装成"金句" |
+| `statement` | `claim` `definition` `quote` | 最多 2 个内容点（一页一个判断） |
+| `table-matrix` | `comparison` `hierarchy` `quantity` | — |
+| `diagram-topology` | `hierarchy` `causal` `process` | — |
+| `callout-focus` | `claim` `definition` `causal` | — |
+| `split-media` / `editorial-spread` / `full-bleed-overlay` | `case` `claim` `quote` 等叙事内容 | — |
+| `cover-hero` / `section-break` / `closing-cta` 及封面、章节、目录、结尾页 | 任意 | 不检查 |
+
+"并列点"的数法：一页只挂 1 个列表单元时数它的条目；否则数内容单元个数，不算用来定调的 `claim` 单元。
+形状不在"适合"列时报 warning；确属有意为之，在该页 `fit_reason` 写一句理由即可消除。
+
 ---
 
 ## 22. 交付前的自检

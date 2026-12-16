@@ -382,6 +382,7 @@ entrance_spiral
 | 字数预算与独立文本块 | `deck_lint.py`（`TEXT_DENSITY_EXCEEDED` / `TEXT_BLOCK_COUNT`） | 是否一页一个判断 |
 | 字号下限、层级与角色字体 | `deck_lint.py`（`MIN_FONT_SIZE` / `FONT_HIERARCHY_*` / `FONT_ROLE_MISMATCH`） | 排版是否精致、无孤字 |
 | 反模板纪律（卡片/胶囊/进度条/留白） | `deck_lint.py`（`CARD_COUNT` / `NESTED_CARD` / `PILL_TAG_COUNT` / `PROGRESS_BAR_DECOR` / `WHITESPACE_RATIO` / `KICKER_REPETITION`） | 是否精准兑现风格 DNA |
+| 原型与内容形状是否合身 | `deck_lint.py`（`ARCHETYPE_CONTENT_FIT`）+ `engine.py suggest-archetypes` | 版式是否服务于这页的论证 |
 | 主角、强调与数字出处 | `deck_lint.py`（`HERO_NOT_DOMINANT` / `HERO_MISSING` / `EMPHASIS_OVERUSE` / `FACT_TRACE`） | 主角是不是这页真正要说的那件事 |
 | 对比度 | `deck_lint.py` | 颜色是否有语义 |
 | 动画纪律 | `deck_lint.py` | 节奏是否舒服 |

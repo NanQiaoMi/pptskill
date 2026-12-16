@@ -192,7 +192,7 @@ def _list_lengths(value: Any) -> list[int]:
 
 
 def archetype_fit_flags(slide: dict[str, Any]) -> list[str]:
-    """Cheap content-shape proxies.  M12.2 replaces these with real rules."""
+    """Cheap content-shape proxies for decks without content_units (pre-M12 baseline)."""
     archetype = str(slide.get("archetype") or "")
     content = slide.get("content")
     flags: list[str] = []
@@ -350,8 +350,22 @@ def score_deck(deck: Path, case: dict[str, Any]) -> dict[str, Any]:
     long_titles = [p["title"] for p in outline_pages if cjk_units(p["title"]) > HEADLINE_MAX_UNITS]
 
     fit_flags = []
+    units_by_id: dict[str, dict[str, Any]] = {}
+    content_map_path = deck / "content_map.json"
+    if content_map_path.is_file():
+        units_by_id = {
+            str(u.get("id")): u for u in _read_json(content_map_path).get("units", []) if isinstance(u, dict)
+        }
     for slide in slides:
-        for flag in archetype_fit_flags(slide):
+        if units_by_id and slide.get("content_units"):
+            # M12.2: real content-shape rules once the slide references content units
+            import archetype_fit  # noqa: PLC0415
+
+            hard, _ = archetype_fit.check_slide(slide, units_by_id)
+            flags = [f"{slide.get('archetype')}: {problem}" for problem in hard]
+        else:
+            flags = archetype_fit_flags(slide)
+        for flag in flags:
             fit_flags.append({"slide": slide.get("id"), "flag": flag})
 
     distinct = len(set(archetypes))
