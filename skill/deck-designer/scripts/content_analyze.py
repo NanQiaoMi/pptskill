@@ -686,6 +686,93 @@ def render_summary(data: dict[str, Any], brief: dict[str, Any] | None = None) ->
     return "\n".join(lines) + "\n"
 
 
+# ----------------------------------------------------------------- linebreak
+
+_NO_LINE_START = set("，。、；：？！）」》】’”%％,.;:?!)")
+_NO_LINE_END = set("（「《【‘“(")
+_GOOD_AFTER = set("，。、；：？！—")
+_CONNECTORS = set("但而却让把和与及或也就才并从向对在")
+_PARTICLES = set("的地得了着过")
+_ATOM_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9.,%'’\-]*(?:\s?(?:" + _UNIT_RE + r"))?|\s+|.", re.S)
+
+
+def _atoms(text: str) -> list[str]:
+    """Split into unbreakable atoms: Latin/number(+unit) runs, single CJK chars, punctuation."""
+    return [a for a in _ATOM_RE.findall(text) if a]
+
+
+def _break_score(left: str, right: str) -> float | None:
+    """Score a break between two lines; None means forbidden."""
+    if not left.strip() or not right.strip():
+        return None
+    first, last = right.lstrip()[0], left.rstrip()[-1]
+    if first in _NO_LINE_START or last in _NO_LINE_END:
+        return None
+    score = 0.0
+    if last in _GOOD_AFTER:
+        score += 3.0
+    if first in _CONNECTORS:
+        score += 1.0
+    if last in _PARTICLES or first in _PARTICLES:
+        score -= 2.0
+    if _CJK_RE.match(last) and _CJK_RE.match(first) and last not in _GOOD_AFTER:
+        score -= 0.5  # splitting a CJK word run without punctuation
+    return score
+
+
+def suggest_linebreaks(text: str, max_units: float, *, lines: int | None = None, top: int = 3) -> list[dict[str, Any]]:
+    """Return up to ``top`` semantic line-break candidates for a CJK headline/body string.
+
+    Rules: never start a line with closing punctuation or end one with opening
+    punctuation, never split a number from its unit or a Latin word, avoid
+    1–3-character orphan last lines, prefer breaks after punctuation and before
+    connectors, and keep lines balanced.
+    """
+    from itertools import combinations  # noqa: PLC0415
+
+    text = text.strip()
+    atoms = _atoms(text)
+    total = cjk_units(text)
+    if total <= max_units and (lines is None or lines == 1):
+        return [{"lines": [text], "score": 0.0}]
+    positions = list(range(1, len(atoms)))
+    min_lines = max(2, int(-(-total // max_units)))
+    counts = [lines] if lines else [min_lines, min_lines + 1]
+    candidates: list[tuple[float, list[str]]] = []
+    for count in counts:
+        if count is None or count < 2 or count - 1 > len(positions):
+            continue
+        usable = [i for i in positions if _break_score("".join(atoms[:i]), "".join(atoms[i:])) is not None]
+        if len(usable) > 40:  # keep the search small: prefer good-looking break points
+            usable.sort(key=lambda i: -(_break_score("".join(atoms[:i]), "".join(atoms[i:])) or 0))
+            usable = sorted(usable[:40])
+        for cut in combinations(usable, count - 1):
+            bounds = [0, *cut, len(atoms)]
+            parts = ["".join(atoms[a:b]).strip() for a, b in zip(bounds, bounds[1:])]
+            widths = [cjk_units(part) for part in parts]
+            if max(widths) > max_units or min(widths) == 0:
+                continue
+            if total > 6 and widths[-1] < 4:
+                continue  # orphan last line
+            score = sum(_break_score(parts[k], parts[k + 1]) or 0 for k in range(len(parts) - 1))
+            mean = sum(widths) / len(widths)
+            score -= sum((w - mean) ** 2 for w in widths) ** 0.5 / max(mean, 1) * 2
+            score -= 0.5 * (count - min_lines)
+            candidates.append((round(score, 2), parts))
+    candidates.sort(key=lambda item: -item[0])
+    seen: set[tuple[str, ...]] = set()
+    out: list[dict[str, Any]] = []
+    for score, parts in candidates:
+        key = tuple(parts)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"lines": parts, "score": score})
+        if len(out) >= top:
+            break
+    return out
+
+
 # ------------------------------------------------------------------- CLI
 
 
@@ -739,6 +826,19 @@ def cmd_summary(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_linebreak(args: argparse.Namespace) -> int:
+    options = suggest_linebreaks(args.text, args.max, lines=args.lines, top=args.top)
+    if args.json:
+        print(json.dumps(options, ensure_ascii=False, indent=2))
+    elif not options:
+        print("no valid break: shorten the copy or raise --max", file=sys.stderr)
+        return 1
+    else:
+        for rank, option in enumerate(options, 1):
+            print(f"#{rank} (score {option['score']}): " + " ⏎ ".join(option["lines"]))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -757,6 +857,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("-o", "--output")
     p.add_argument("--print", action="store_true", help="print the Markdown instead of the path")
     p.set_defaults(func=cmd_summary)
+    p = sub.add_parser("linebreak", help="suggest semantic CJK line breaks for one string")
+    p.add_argument("text")
+    p.add_argument("--max", type=float, required=True, help="max CJK-equivalent units per line (font-size → see typography calibration)")
+    p.add_argument("--lines", type=int, help="force this many lines")
+    p.add_argument("--top", type=int, default=3)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_linebreak)
     return parser
 
 

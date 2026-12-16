@@ -110,6 +110,11 @@ DEFAULT_LINT_CONFIG: dict[str, Any] = {
     "vertical_balance_max_top_ratio": 0.75,
     "vertical_balance_min_bottom_empty_ratio": 0.27,
     "vertical_balance_max_internal_gap_ratio": 0.19,
+    # M12.3 copy discipline (active only when storyboard slides declare `copy`)
+    "hero_min_ratio": 1.25,
+    "max_emphasis_runs": 2,
+    # M12.3 fact tracing (active only when content_map.json exists)
+    "fact_trace_severity": "warning",
 }
 
 _GENERIC_FONT_FAMILIES = frozenset(
@@ -3016,6 +3021,231 @@ def _build_report(
     return LintReport(ok=errors == 0, findings=findings, summary=summary)
 
 
+# --------------------------------------------------------------------------
+# M12.3: hero dominance, emphasis discipline and fact tracing
+
+
+@dataclass(frozen=True)
+class _TextRun:
+    text: str
+    size: float
+    fill: str | None
+    in_chart: bool
+    chrome: bool
+    block: int  # id() of the outermost <text>, so tspan lines of one text block stay together
+
+
+def _own_text(element: ET.Element) -> str:
+    """Text that belongs to this <text>/<tspan> itself (child tspans excluded)."""
+    parts = [element.text or ""]
+    for child in element:
+        parts.append(child.tail or "")
+    return "".join(parts)
+
+
+def _text_runs(root: ET.Element, *, include_chrome: bool = False) -> list[_TextRun]:
+    runs: list[_TextRun] = []
+    for box in _walk(root):
+        if box.hidden or (box.chrome and not include_chrome):
+            continue
+        if not _is_text_element(box.element):
+            continue
+        text = _own_text(box.element).strip()
+        if not text:
+            continue
+        in_chart = any(
+            _local_name(anc.tag) == "g"
+            and any(token in (anc.get("id") or "").casefold() for token in _CHART_ID_TOKENS)
+            for anc in box.ancestors
+        )
+        runs.append(
+            _TextRun(
+                text=text,
+                size=_effective_font_size(box),
+                fill=_normalize_color(_effective_attribute(box.element, box.ancestors, "fill")),
+                in_chart=in_chart,
+                chrome=box.chrome,
+                block=id(
+                    next(
+                        (anc for anc in box.ancestors if _local_name(anc.tag) == "text"),
+                        box.element,
+                    )
+                ),
+            )
+        )
+    return runs
+
+
+def _squash_text(text: str) -> str:
+    return re.sub(r"\s+", "", text).replace("，", ",")
+
+
+def _hero_key(hero: str) -> str:
+    """The part of the hero that must appear verbatim: its first number, else the whole phrase."""
+    import content_analyze  # noqa: PLC0415
+
+    numbers = content_analyze.extract_numbers(hero)
+    if numbers:
+        raw = numbers[0]["raw"]
+        match = re.match(r"[+\-−]?[\d,]+(?:\.\d+)?", raw)
+        return _squash_text(match.group(0) if match else raw)
+    return _squash_text(hero)
+
+
+def _check_copy_discipline(
+    root: ET.Element,
+    slide: dict[str, Any],
+    style: dict[str, Any] | None,
+    config: dict[str, Any],
+    findings: list[LintFinding],
+) -> None:
+    copy = slide.get("copy")
+    if not isinstance(copy, dict) or not str(copy.get("hero") or "").strip():
+        return
+    slide_id = str(slide.get("id"))
+    hero = str(copy["hero"]).strip()
+    key = _hero_key(hero)
+    runs = _text_runs(root)
+    hero_runs = [run for run in runs if key and key in _squash_text(run.text)]
+    if not hero_runs:
+        findings.append(
+            LintFinding(
+                code="HERO_MISSING",
+                severity="warning",
+                owning_layer="svg",
+                slide_id=slide_id,
+                message=(
+                    f"Slide {slide_id} declares copy.hero {hero!r} but no visible text contains "
+                    f"{key!r}. Put the hero on the page as live text, or fix copy.hero in storyboard.json."
+                ),
+                details={"hero": hero, "hero_key": key},
+            )
+        )
+    else:
+        hero_size = max(run.size for run in hero_runs)
+        hero_blocks = {run.block for run in hero_runs}
+        others = [
+            run for run in runs
+            if run not in hero_runs and not run.in_chart and run.block not in hero_blocks
+        ]
+        rival = max(others, key=lambda run: run.size, default=None)
+        min_ratio = float(config.get("hero_min_ratio", 1.25))
+        if rival is not None and hero_size < rival.size * min_ratio:
+            relation = "smaller than" if hero_size < rival.size else (
+                "the same size as" if hero_size == rival.size else "barely larger than"
+            )
+            findings.append(
+                LintFinding(
+                    code="HERO_NOT_DOMINANT",
+                    severity="warning",
+                    owning_layer="svg",
+                    slide_id=slide_id,
+                    message=(
+                        f"Slide {slide_id} hero {hero!r} is {hero_size:g}px, {relation} "
+                        f"{rival.text[:24]!r} ({rival.size:g}px). Make the hero the single largest "
+                        f"element (>= {min_ratio:g}x any other text) or demote the rival."
+                    ),
+                    details={
+                        "hero": hero,
+                        "hero_px": hero_size,
+                        "rival_text": rival.text[:40],
+                        "rival_px": rival.size,
+                        "min_ratio": min_ratio,
+                    },
+                )
+            )
+
+    palette = style.get("palette") if isinstance(style, dict) else None
+    accent = _normalize_color(palette.get("accent")) if isinstance(palette, dict) else None
+    if not accent:
+        return
+    accent_runs = [
+        run for run in runs
+        if run.fill == accent and not run.in_chart and not (key and key in _squash_text(run.text))
+    ]
+    limit = int(config.get("max_emphasis_runs", 2))
+    if len(accent_runs) > limit:
+        findings.append(
+            LintFinding(
+                code="EMPHASIS_OVERUSE",
+                severity="warning",
+                owning_layer="svg",
+                slide_id=slide_id,
+                message=(
+                    f"Slide {slide_id} sets {len(accent_runs)} text runs besides the hero in the accent "
+                    f"colour {accent} (limit {limit}): "
+                    + ", ".join(repr(run.text[:12]) for run in accent_runs[:5])
+                    + ". Keep accent for the hero and at most two emphasis spans (copy.emphasis)."
+                ),
+                details={"accent": accent, "runs": [run.text[:40] for run in accent_runs], "limit": limit},
+            )
+        )
+
+
+def _load_fact_numbers(deck: Path) -> set[str] | None:
+    """Absolute numeric values found in the deck's sources, or None when no content map exists."""
+    content_map = _load_json(deck / "content_map.json")
+    if not isinstance(content_map, dict):
+        return None
+    import content_analyze  # noqa: PLC0415
+
+    values: set[str] = set()
+    for entry in content_map.get("sources", []) or []:
+        path = deck / str(entry.get("path", ""))
+        if path.is_file():
+            for number in content_analyze.extract_numbers(path.read_text(encoding="utf-8")):
+                values.add(number["value"].lstrip("-"))
+    for unit in content_map.get("units", []) or []:
+        for number in unit.get("numbers", []) or []:
+            values.add(str(number.get("value", "")).lstrip("-"))
+    return values
+
+
+def _check_fact_trace(
+    root: ET.Element,
+    slide: dict[str, Any],
+    allowed: set[str],
+    config: dict[str, Any],
+    findings: list[LintFinding],
+) -> None:
+    import content_analyze  # noqa: PLC0415
+
+    slide_id = str(slide.get("id"))
+    derived = {
+        str(item.get("value", "")).lstrip("-")
+        for item in slide.get("derived") or []
+        if isinstance(item, dict)
+    }
+    missing: list[str] = []
+    for run in _text_runs(root, include_chrome=True):
+        if run.chrome and _PAGE_NUMBER_RE.match(run.text):
+            continue
+        for number in content_analyze.extract_numbers(run.text):
+            value = number["value"].lstrip("-")
+            if value in allowed or value in derived:
+                continue
+            if number["raw"] not in missing:
+                missing.append(number["raw"])
+    if not missing:
+        return
+    severity = str(config.get("fact_trace_severity", "warning"))
+    findings.append(
+        LintFinding(
+            code="FACT_TRACE",
+            severity="error" if severity == "error" else "warning",
+            owning_layer="storyboard",
+            slide_id=slide_id,
+            message=(
+                f"Slide {slide_id} shows number(s) not found in the source material: "
+                + ", ".join(missing)
+                + ". Use the source figure verbatim, or register a computed value in the slide's "
+                "storyboard `derived` list with its arithmetic `expr`."
+            ),
+            details={"numbers": missing},
+        )
+    )
+
+
 def lint_deck(
     deck_dir: Path | str,
     *,
@@ -3097,6 +3327,7 @@ def lint_deck(
         else None
     )
     svg_dir = deck / "svg_output"
+    fact_numbers = _load_fact_numbers(deck)
     parsed_count = 0
     kicker_slides: list[tuple[str, str]] = []
     signatures: list[tuple[str, str]] = []
@@ -3141,6 +3372,9 @@ def lint_deck(
         )
         _check_progress_bar_decor(slide_id, rects, text_layouts, config, findings)
         _check_font_role_mismatch(root, slide_id, allowed_role_fonts, findings)
+        _check_copy_discipline(root, slide, style, config, findings)
+        if fact_numbers is not None:
+            _check_fact_trace(root, slide, fact_numbers, config, findings)
 
         kicker_text = _slide_has_uppercase_latin_kicker(
             text_layouts, canvas_size[1], config

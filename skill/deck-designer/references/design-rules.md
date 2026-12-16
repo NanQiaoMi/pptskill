@@ -367,6 +367,9 @@ entrance_spiral
 - [ ] **页面读成一个整体（`CONTENT_VERTICAL_BALANCE`）**：内容页底部空置 < 27% 安全区高度，内容之间不出现 ≥ 19% 安全区高度的整条空带（标题与主体、主体与底部锚点行之间尤其注意）；
 - [ ] **禁止无信息几何瞎拼图（Programmer Art）**：严禁在右半屏堆砌空心圆、空白方块、无意义虚线或手搓火柴棍图标；每个视觉区域必须承载真实信息——直接标注图表、纪实/产品摄影、结构图或风格匹配的 M8 透明抠图。仅在风格 DNA 允许图标时使用 `engine.py sync-icons` + `finalize --only embed-icons`；
 - [ ] **按风格 DNA 克制使用光效与明暗**：`editorial-magazine` 与 `swiss-data` 严禁阴影与渐变；`keynote-apple` 坚持浅银灰画廊舞台、零卡片零边框；`cn-launch-stage` 使用深色曜石舞台、受控径向光晕与 M8 3D 透明抠图——绝不把一种风格的特效强加给另一种风格；
+- [ ] **一页一个主角（`HERO_NOT_DOMINANT` / `HERO_MISSING`）**：分镜写了 `copy.hero` 的页，主角必须是页面上的可编辑文字，且字号 ≥ 其他任何文字（图表内部除外）的 1.25 倍；并列的两三栏不能做成一样大，要选出一个主角，其余降级为支撑；
+- [ ] **强调色只给主角和至多两处强调（`EMPHASIS_OVERUSE`）**：除主角外，用强调色的文字最多 2 段（即 `copy.emphasis`）；处处高亮等于没有高亮；
+- [ ] **数字有出处（`FACT_TRACE`）**：deck 有 `content_map.json` 时，页面上每个数字（含页脚、封面年份）都必须能在原文找到；推算出来的数（如"两期共 16 周"）要在该页 `derived` 里写明算式（`6 + 10`），不能凭空写年份、样本量或"约等于"的改写数；
 - [ ] **有意义的 Morph**：Morph 延续对象在前后两页之间必须产生清晰的**位移、缩放或版面角色转换**，不要停在完全相同的坐标与字号原地不动。
 
 ---
@@ -379,11 +382,12 @@ entrance_spiral
 | 字数预算与独立文本块 | `deck_lint.py`（`TEXT_DENSITY_EXCEEDED` / `TEXT_BLOCK_COUNT`） | 是否一页一个判断 |
 | 字号下限、层级与角色字体 | `deck_lint.py`（`MIN_FONT_SIZE` / `FONT_HIERARCHY_*` / `FONT_ROLE_MISMATCH`） | 排版是否精致、无孤字 |
 | 反模板纪律（卡片/胶囊/进度条/留白） | `deck_lint.py`（`CARD_COUNT` / `NESTED_CARD` / `PILL_TAG_COUNT` / `PROGRESS_BAR_DECOR` / `WHITESPACE_RATIO` / `KICKER_REPETITION`） | 是否精准兑现风格 DNA |
+| 主角、强调与数字出处 | `deck_lint.py`（`HERO_NOT_DOMINANT` / `HERO_MISSING` / `EMPHASIS_OVERUSE` / `FACT_TRACE`） | 主角是不是这页真正要说的那件事 |
 | 对比度 | `deck_lint.py` | 颜色是否有语义 |
 | 动画纪律 | `deck_lint.py` | 节奏是否舒服 |
 | 分组 ID / bounds | `engine.py verify-alignment` + `deck_lint.py` | 构图是否平衡 |
 | 8 维审美质量（焦点、留白、对齐、字体、色彩、图像、风格一致、25% 远看） | `visual_review.py`（`packet` / `record` / `check`） | Agent 看图举证 + G4 用户终审 |
-| 叙事/事实/品牌 | — | G1 / G4 人工审核 |
+| 叙事/事实/品牌 | `content_analyze.py validate --final`（必留事实落页）+ `FACT_TRACE` | G1 / G4 人工审核 |
 
 自动规则通过不等于设计通过；自动规则只负责拦住“明显业余”和“技术不可交付”。
 

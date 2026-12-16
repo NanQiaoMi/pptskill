@@ -1050,6 +1050,31 @@ def _exemplar_svg_snippet(svg_path: Path) -> tuple[str, bool, int]:
     return "\n".join(excerpt_lines), True, total_bytes
 
 
+def _copy_spec_lines(slide: dict[str, Any]) -> list[str]:
+    """Per-slide copy plan (M12.3): headline, hero, emphasis and derived numbers."""
+    lines: list[str] = []
+    copy = slide.get("copy")
+    if isinstance(copy, dict):
+        lines.append(f"- Headline (one line): {copy.get('headline', '')}")
+        lines.append(
+            f"- **Hero (single largest element, >= 1.25x any other text)**: `{copy.get('hero', '')}`"
+        )
+        emphasis = copy.get("emphasis") or []
+        if emphasis:
+            lines.append(
+                "- Accent emphasis (max 2, besides the hero): "
+                + " / ".join(f"`{item}`" for item in emphasis)
+            )
+        else:
+            lines.append("- Accent emphasis: none besides the hero")
+    if slide.get("content_units"):
+        lines.append("- Content units: " + ", ".join(f"`{u}`" for u in slide["content_units"]))
+    for item in slide.get("derived") or []:
+        if isinstance(item, dict):
+            lines.append(f"- Derived number allowed: `{item.get('value')}` = `{item.get('expr')}`")
+    return lines
+
+
 def authoring_brief(
     deck_dir: Path | str,
     *,
@@ -1404,6 +1429,14 @@ def authoring_brief(
             "cutouts; `editorial-magazine` and `swiss-data` forbid drop shadows and gradients).",
             "- [ ] **Purposeful Morph**: when `morph_to_next` is specified, give the shared `!!<key>` "
             "element a clear spatial shift or scale transformation between adjacent slides.",
+            "- [ ] **`HERO_NOT_DOMINANT` / `HERO_MISSING`**: on slides with `copy.hero`, the hero is live "
+            "text and the single largest element (>= 1.25x any other text outside charts); parallel "
+            "columns must not compete at the same size.",
+            "- [ ] **`EMPHASIS_OVERUSE`**: besides the hero, at most 2 text runs in the accent colour "
+            "(`copy.emphasis`); charts may highlight their focal series.",
+            "- [ ] **`FACT_TRACE`**: every number on the page (footers included) appears in the source "
+            "material verbatim, or is listed in the slide's `derived` with its arithmetic `expr`. "
+            "Never invent years, sample sizes or rounded variants.",
             "",
             "## 5. Reference exemplars (per archetype used in this deck)",
             "",
@@ -1544,6 +1577,7 @@ def authoring_brief(
                 exemplar_line,
                 f"- Density: `{slide['density']}`",
                 f"- Core message: {slide['message']}",
+                *_copy_spec_lines(slide),
                 f"- Root role: "
                 f"`data-pptx-page-role=\"{slide['role']}\"`",
                 f"- Root canvas: `viewBox=\"{viewbox_text}\"`",
