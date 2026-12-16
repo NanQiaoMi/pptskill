@@ -41,6 +41,8 @@ description: 把文档、笔记、网页链接或一个主题，做成设计师�
 ```text
 <deck>/
 ├── brief.json                         # 访谈结果
+├── content_map.json                   # 阶段 ②b 内容地图（语义单元/形状/权重/情绪/数字/must_keep）
+├── content_map.md                     # 内容地图摘要（随 G1 给用户看）
 ├── outline.md                         # 经 G1 确认的内容大纲
 ├── style.json                         # 经 G2 确认的风格（默认旗舰 4 套之一）
 ├── storyboard.json                    # 每页版式/层级/密度/配图/动画角色/Morph
@@ -121,6 +123,7 @@ $PY "$SKILL_DIR/scripts/engine.py" check-env
 | 0 | 初始化工作区 | `engine.py init "$DECK" --format ppt169` | `<deck>/` 目录 | — |
 | ① | 解析输入 | `engine.py ingest "$DECK" <inputs...>` | `sources/*.md` | — |
 | ② | 访谈 | `references/interview.md` + `validate.py brief` | `brief.json` | — |
+| ②b | 内容解析 | `content_analyze.py prepass` → 复核 → `validate` | `content_map.json`、`content_map.md` | — |
 | ③ | 大纲 | `references/narrative-patterns.md` + `references/archetypes.md` | `outline.md` | **⛔ G1** |
 | ④ | 风格选择 + 范例预读 | `style_samples.py`（默认旗舰 4 套，每套 3 张样稿）→ **G2 定稿后立刻打开 `references/exemplars/<chosen>/*.png`** | `style_samples/index.html`、`style.json` | **⛔ G2** |
 | ⑤ | 分镜与画页规范 | `references/styles/<id>.md` + `archetypes.md` + `typography.md` + `motion/README.md` + `engine.py authoring-brief` | `storyboard.json`、`authoring-prompt.md` | — |
@@ -164,11 +167,54 @@ $PY "$SKILL_DIR/scripts/validate.py" brief "$DECK/brief.json"
 
 非 PowerPoint 交付软件时，编译器会自动将 Morph 降级为 fade；且 Apple Keynote 不读取 PPTX 内嵌字体（导出时应加 `--bundle-fonts`）。提前告知用户。
 
+### 阶段 ②b：内容解析（`content_map.json`）
+
+先读懂材料，再决定页面。先用脚本给出确定性草稿，再由你复核语义字段：
+
+```bash
+$PY "$SKILL_DIR/scripts/content_analyze.py" prepass "$DECK"     # 草稿：status=draft，同时写 content_map.md
+$PY "$SKILL_DIR/scripts/content_analyze.py" validate "$DECK"    # 原文摘录/数字逐字核对 + must_keep 覆盖
+```
+
+`prepass` 会把 `sources/*.md` 切成语义单元（句子、列表、表格、引语），每个单元记录：
+- 原文行号与**逐字摘录**；
+- 内容形状 `shape`：`quantity` / `trend` / `comparison` / `sequence` / `process` / `parallel` / `quote` / `causal` / `definition` / `claim` / `hierarchy` / `case`；
+- 权重 `weight`：`core` / `support` / `detail`；
+- 情绪 `emotion`：`tension` / `relief` / `aspiration` / `warning` / `neutral`；
+- 全部数字的原文写法；
+- 它承载的 `brief.must_keep` 序号。
+
+复核草稿（直接编辑 `content_map.json`）：
+1. 填写 `deck.thesis`（一句话主张，≤ 30 个 CJK 等效字）与 `deck.tone`（最多 3 个）；
+2. 逐个检查 `core` 单元的 `shape` / `weight` / `emotion`，纠正规则判断错的地方：
+   - 规则只看字面，例如"三个特征"判为 `parallel`、"从 34% 降到 29%"判为 `trend`；
+   - 修正时只改语义字段，**不改 `excerpt` / `lines` / `numbers`**，这三项必须与原文逐字一致；
+3. 免责声明、署名、会议元信息等无关单元保持 `detail`，不必删除；
+4. 把 `status` 改为 `reviewed`，运行 `content_analyze.py summary "$DECK"` 刷新 `content_map.md`。
+
 ### 阶段 ③：大纲（⛔ G1）
 
-读 `references/narrative-patterns.md` 与 `references/archetypes.md`（确认 20 个精确 `archetype` ID），写 `outline.md`：每页只承担 1 个核心判断，页数落在 `brief.slide_count` 内，先讲“为什么”再讲“是什么/怎么做”，不引入 `sources/` 外的虚构事实，标出建议 `density`（`anchor` / `breathing` / `dense`）。
+读 `references/narrative-patterns.md` 与 `references/archetypes.md`（确认 20 个精确 `archetype` ID），写 `outline.md`：
+- 每页只承担 1 个核心判断，页数落在 `brief.slide_count` 内；
+- 先讲"为什么"，再讲"是什么 / 怎么做"；
+- 不引入 `sources/` 外的虚构事实；
+- 标出建议 `density`（`anchor` / `breathing` / `dense`）；
+- **每页写一行 `- 内容单元：u03, u07`**，指向 `content_map.json` 的单元 ID。版式原型优先按这些单元的 `shape` 选（见 `archetypes.md` §21.3）。
 
-**⛔ G1：给用户审内容**（页数、页序、每页一句话、删并项、保留数据）。确认后再进阶段 ④；内容修改只改 `outline.md` / `brief.json`。
+交给用户前运行 G1 校验：
+
+```bash
+$PY "$SKILL_DIR/scripts/content_analyze.py" validate "$DECK" --final
+```
+
+`--final` 要求：
+- `status=reviewed`，`thesis` 与 `tone` 已填写；
+- 每条 `must_keep` 都被某个单元承载，且该单元被某页引用；
+- 大纲引用的单元 ID 全部存在。
+
+`core` 单元未被引用时会给出警告：要么补进某页，要么在 G1 说明舍弃理由。
+
+**⛔ G1：给用户审内容**（页数、页序、每页一句话、删并项、保留数据），并附上 `content_map.md` 摘要，方便用户纠正"哪些是重点"。确认后再进阶段 ④；内容修改只改 `outline.md` / `brief.json` / `content_map.json`。
 
 ### 阶段 ④：风格选择（⛔ G2）
 

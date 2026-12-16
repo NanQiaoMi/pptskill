@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://deck-designer.local/schemas/content_map.schema.json",
+  "title": "Deck Designer Content Map",
+  "description": "Stage ②b: every meaningful unit of the source material with its content shape, weight, emotion, numbers and source line range. outline.md pages reference unit ids; later stages choose archetypes, emphasis and fact checks from it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "status", "sources", "deck", "units"],
+  "properties": {
+    "version": {"const": 1},
+    "status": {
+      "type": "string",
+      "enum": ["draft", "reviewed"],
+      "description": "draft = produced by `content_analyze.py prepass`; reviewed = semantic fields checked/edited by the agent."
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "path"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^s[0-9]+$"},
+          "path": {"type": "string", "minLength": 1, "description": "Path relative to the deck directory, e.g. sources/input.md"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "deck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["thesis", "tone", "data_density", "quote_ratio", "image_availability"],
+      "properties": {
+        "thesis": {"type": "string", "description": "One-sentence claim (<= 30 CJK units) the audience should believe; empty only while status is draft."},
+        "tone": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/tone"},
+          "uniqueItems": true,
+          "maxItems": 3
+        },
+        "data_density": {"type": "number", "minimum": 0, "description": "Numeric facts per 1,000 source characters."},
+        "quote_ratio": {"type": "number", "minimum": 0, "maximum": 1},
+        "image_availability": {"type": "string", "enum": ["none", "source-images", "generate"]}
+      }
+    },
+    "units": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/unit"}
+    }
+  },
+  "$defs": {
+    "tone": {
+      "type": "string",
+      "enum": ["analytical", "urgent", "reflective", "inspiring", "instructional", "warm", "celebratory", "sober"]
+    },
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "source", "lines", "excerpt", "shape", "weight", "emotion", "numbers", "must_keep"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^u[0-9]{2,3}$"},
+        "source": {"type": "string", "pattern": "^s[0-9]+$"},
+        "lines": {
+          "type": "array",
+          "prefixItems": [{"type": "integer", "minimum": 1}, {"type": "integer", "minimum": 1}],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Inclusive 1-based line range in the source file."
+        },
+        "section": {"type": "string", "description": "Nearest heading path, for orientation only."},
+        "excerpt": {"type": "string", "minLength": 1, "description": "Verbatim text from the source line range (markdown markers may be stripped)."},
+        "shape": {
+          "type": "string",
+          "enum": ["quantity", "trend", "comparison", "sequence", "process", "hierarchy", "causal", "parallel", "quote", "definition", "case", "claim"]
+        },
+        "items": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "description": "Member texts for list/table units (parallel, sequence, process, comparison)."
+        },
+        "weight": {"type": "string", "enum": ["core", "support", "detail"]},
+        "emotion": {"type": "string", "enum": ["tension", "relief", "aspiration", "warning", "neutral"]},
+        "numbers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["raw", "value"],
+            "properties": {
+              "raw": {"type": "string", "minLength": 1, "description": "Exact spelling in the source, e.g. 1,240 万元"},
+              "value": {"type": "string", "pattern": "^-?[0-9]+(\\.[0-9]+)?$", "description": "Normalized digits without separators."},
+              "unit": {"type": "string"},
+              "context": {"type": "string"}
+            }
+          }
+        },
+        "must_keep": {
+          "type": "array",
+          "items": {"type": "integer", "minimum": 0},
+          "uniqueItems": true,
+          "description": "Indexes into brief.must_keep this unit carries."
+        },
+        "note": {"type": "string"}
+      }
+    }
+  }
+}

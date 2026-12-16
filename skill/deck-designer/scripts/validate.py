@@ -27,6 +27,7 @@ SCHEMA_FILES = {
     "style": "style.schema.json",
     "storyboard": "storyboard.schema.json",
     "motion": "motion.schema.json",
+    "content_map": "content_map.schema.json",
 }
 KINDS = tuple(SCHEMA_FILES)
 
@@ -157,6 +158,7 @@ def _detect_kind_from_keys(data: dict[str, Any]) -> str | None:
         "style": ("preset", "engine", "palette", "type"),
         "storyboard": ("deck", "canvas", "slides"),
         "motion": ("id", "roles", "stagger", "transition", "rules"),
+        "content_map": ("version", "status", "sources", "units"),
     }
     scores = {
         kind: sum(1 for key in keys if key in data)
@@ -191,7 +193,7 @@ def detect_kind(data: dict[str, Any], path: Path | None = None) -> str:
     if hinted:
         return hinted
     raise ValueError(
-        "cannot auto-detect document kind; expected brief, style, storyboard, or motion"
+        "cannot auto-detect document kind; expected brief, style, storyboard, motion, or content_map"
     )
 
 
@@ -666,6 +668,29 @@ def _check_storyboard(data: dict[str, Any], result: ValidationResult) -> None:
         run_start = index
 
 
+def _check_content_map(data: dict[str, Any], result: ValidationResult) -> None:
+    """Structural checks that need no files; content_analyze.py validate does the rest."""
+
+    source_ids = {entry.get("id") for entry in data.get("sources", []) if isinstance(entry, dict)}
+    seen: set[str] = set()
+    for index, unit in enumerate(data.get("units", [])):
+        if not isinstance(unit, dict):
+            continue
+        uid = unit.get("id")
+        if uid in seen:
+            result.errors.append(f"content_map.units[{index}].id {uid!r} is duplicated")
+        seen.add(uid)
+        if unit.get("source") not in source_ids:
+            result.errors.append(
+                f"content_map.units[{index}].source {unit.get('source')!r} is not declared in sources"
+            )
+        lines = unit.get("lines")
+        if isinstance(lines, list) and len(lines) == 2 and lines[1] < lines[0]:
+            result.errors.append(f"content_map.units[{index}].lines end {lines[1]} < start {lines[0]}")
+    if data.get("status") == "draft" and not str(data.get("deck", {}).get("thesis", "")).strip():
+        result.warnings.append("content_map is a draft: fill deck.thesis / deck.tone and review units")
+
+
 def validate_data(kind: str, data: dict[str, Any]) -> ValidationResult:
     """Validate one already-decoded JSON document."""
 
@@ -701,6 +726,8 @@ def validate_data(kind: str, data: dict[str, Any]) -> ValidationResult:
             _check_motion(data, result)
         elif normalized_kind == "storyboard":
             _check_storyboard(data, result)
+        elif normalized_kind == "content_map":
+            _check_content_map(data, result)
 
     result.ok = not result.errors
     return result
@@ -804,7 +831,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "kind_or_path",
-        help="Kind (auto|brief|style|storyboard|motion) or the JSON path",
+        help="Kind (auto|brief|style|storyboard|motion|content_map) or the JSON path",
     )
     parser.add_argument(
         "path",
@@ -828,7 +855,7 @@ def main(argv: list[str] | None = None) -> int:
     else:
         if args.kind_or_path.casefold() not in (*KINDS, "auto"):
             parser.error(
-                "first argument must be auto, brief, style, storyboard, or motion"
+                "first argument must be auto, brief, style, storyboard, motion, or content_map"
             )
         kind = args.kind_or_path.casefold()
         raw_path = args.path
