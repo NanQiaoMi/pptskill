@@ -245,14 +245,20 @@ def must_keep_coverage(items: list[str], deck_text: str) -> dict[str, Any]:
     }
 
 
-def number_trace(screen_by_slide: dict[str, str], source_text: str) -> dict[str, Any]:
+def number_trace(
+    screen_by_slide: dict[str, str],
+    source_text: str,
+    derived_by_slide: dict[str, set[str]] | None = None,
+) -> dict[str, Any]:
+    """Numbers on screen that are neither in the source nor a declared `derived` value."""
     source_numbers = set(extract_numbers(source_text))
+    derived_by_slide = derived_by_slide or {}
     total = 0
     untraced: list[dict[str, str]] = []
     for slide_id, text in screen_by_slide.items():
         for number in extract_numbers(text, significant_only=True):
             total += 1
-            if number not in source_numbers:
+            if number not in source_numbers and number not in derived_by_slide.get(slide_id, set()):
                 untraced.append({"slide": slide_id, "number": number})
     traced = total - len(untraced)
     return {
@@ -370,7 +376,18 @@ def score_deck(deck: Path, case: dict[str, Any]) -> dict[str, Any]:
         "content": {
             "screen_source": screen_source,
             "must_keep": must_keep_coverage(list(brief.get("must_keep") or []), deck_text),
-            "number_trace": number_trace(screen_by_slide, case["input_text"]),
+            "number_trace": number_trace(
+                screen_by_slide,
+                case["input_text"],
+                {
+                    str(s.get("id")): {
+                        normalize_number(*str(d.get("value", "")).lstrip("-").partition(".")[::2])
+                        for d in s.get("derived") or []
+                        if isinstance(d, dict) and d.get("value")
+                    }
+                    for s in slides
+                },
+            ),
             "archetype_fit_flags": fit_flags,
         },
         "lint": _lint_metrics(deck),

@@ -551,6 +551,53 @@ def resolve_morph_pairs(storyboard: dict[str, Any]) -> list[dict[str, str]]:
     return resolved
 
 
+_CJK_CHAR_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
+
+
+def _cjk_units(text: str) -> float:
+    cjk = len(_CJK_CHAR_RE.findall(text))
+    rest = _CJK_CHAR_RE.sub(" ", text)
+    return cjk + 1.5 * len(re.findall(r"[A-Za-z0-9][A-Za-z0-9.,%'\-]*", rest))
+
+
+def evaluate_expression(expr: str) -> float:
+    """Evaluate a +-*/() arithmetic expression without eval()."""
+
+    import ast  # noqa: PLC0415
+    import operator  # noqa: PLC0415
+
+    ops = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv}
+
+    def walk(node: ast.AST) -> float:
+        if isinstance(node, ast.Expression):
+            return walk(node.body)
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+            return float(node.value)
+        if isinstance(node, ast.BinOp) and type(node.op) in ops:
+            return ops[type(node.op)](walk(node.left), walk(node.right))
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):
+            value = walk(node.operand)
+            return -value if isinstance(node.op, ast.USub) else value
+        raise ValueError("only numbers and + - * / ( ) are allowed")
+
+    return walk(ast.parse(expr, mode="eval"))
+
+
+def check_derived_expression(expr: str, value: str) -> str | None:
+    """Return a problem description, or None when expr rounds to value."""
+
+    try:
+        result = evaluate_expression(expr)
+        target = float(value)
+    except (ValueError, SyntaxError, ZeroDivisionError) as exc:
+        return f"cannot evaluate expr {expr!r}: {exc}"
+    decimals = len(value.split(".", 1)[1]) if "." in value else 0
+    tolerance = 0.5 * 10 ** (-decimals) + 1e-9
+    if abs(result - target) <= tolerance or (target and abs(result - target) / abs(target) <= 0.01):
+        return None
+    return f"expr {expr!r} = {result:g}, which does not round to value {value}"
+
+
 def _check_storyboard(data: dict[str, Any], result: ValidationResult) -> None:
     slides = data.get("slides")
     if not isinstance(slides, list) or not slides:
@@ -637,6 +684,25 @@ def _check_storyboard(data: dict[str, Any], result: ValidationResult) -> None:
                             f"morph_to_next[{source_id!r}] on slide {slide_id!r} "
                             "could not be resolved"
                         )
+
+    for index, slide in enumerate(slides):
+        if not isinstance(slide, dict):
+            continue
+        slide_id = slide.get("id")
+        copy = slide.get("copy")
+        if isinstance(copy, dict):
+            headline = str(copy.get("headline") or "")
+            units = _cjk_units(headline)
+            if units > 26:
+                result.warnings.append(
+                    f"slide {slide_id!r} copy.headline is {units:g} CJK units; keep it to one line (<= 26)"
+                )
+        for d_index, derived in enumerate(slide.get("derived") or []):
+            if not isinstance(derived, dict):
+                continue
+            problem = check_derived_expression(str(derived.get("expr", "")), str(derived.get("value", "")))
+            if problem:
+                result.errors.append(f"slide {slide_id!r} derived[{d_index}]: {problem}")
 
     run_start = 0
     for index in range(1, len(slides) + 1):

@@ -264,6 +264,9 @@ $PY "$SKILL_DIR/scripts/validate.py" style "$DECK/style.json"
 - 连续 3 页不可同 `archetype`，≥ 6 页 deck 去重原型数 ≥ `ceil(n/2)`；
 - 密度预算：`anchor ≤ 50` / `breathing ≤ 100` / `dense ≤ 180`（CJK 等效字）；
 - `motion.units[].id` 即 SVG 直接根 `<g id>`；仅在相邻页有真实语义延续时写 `morph_to_next`，最后一页禁止 `morph_to_next`。
+- **每页写文案计划**（M12）：`content_units` 抄大纲的 `- 内容单元：`；内容页写 `copy`——`headline`（断言式、一行 ≤ 26 字）、`hero`（这一页唯一的主角：一个带单位的数字，或一个短语）、`emphasis`（主角外至多 2 处强调色）。主角必须是全页最大的字，并列栏也要分出主次；
+- **推算数字要登记**：页面上任何不是原文逐字出现的数字（合计、差值、比例），在该页 `derived` 写 `{"value": "16", "expr": "6 + 10", "from": ["u07"]}`；`validate` 会核算算式，`deck_lint` 的 `FACT_TRACE` 会拦下没出处的数字；
+- **标题断行**：标题或大字超过一行时，用 `$PY "$SKILL_DIR/scripts/content_analyze.py" linebreak "<文本>" --max <每行字数>` 取语义断行建议（不在数字与单位间断、不让标点起行、不留 1–3 字孤行）。
 
 校验、校准并生成权威画页规范 `authoring-prompt.md`：
 
@@ -273,11 +276,12 @@ $PY "$SKILL_DIR/scripts/engine.py" calibrate "$DECK"
 $PY "$SKILL_DIR/scripts/engine.py" authoring-brief "$DECK"
 ```
 
-`authoring-brief` 会自动把以下四类上下文注入 `<deck>/authoring-prompt.md`：
+`authoring-brief` 会自动把以下五类上下文注入 `<deck>/authoring-prompt.md`：
 1. 所选风格的完整 **Style DNA**（网格、角色字号、配色、构图母题、禁用清单、图像方向）；
 2. 本 deck 用到的每个 `archetype` 的匹配**范例 SVG 源码（或路径 + 关键摘录）与 `.md` 设计说明**；
 3. `type.roles` 精确单引号 `font-family` 栈与中文排版纪律摘要；
-4. 与 `deck_lint.py` 一致的**反模板检查清单**。
+4. 与 `deck_lint.py` 一致的**反模板检查清单**；
+5. 每页的**文案计划**：标题、主角、强调、内容单元与允许出现的推算数字。
 
 ### 阶段 ⑤b：配图与透明抠图（当 `storyboard.json` 含 `images[]` 时）
 

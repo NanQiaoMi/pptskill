@@ -1039,7 +1039,13 @@ def _load_schema_validator() -> Draft202012Validator:
 LINT_SCORE_CAPS: dict[str, tuple[str, int]] = {
     "CONTENT_VERTICAL_BALANCE": ("whitespace_breathing", 3),
     "WHITESPACE_RATIO": ("whitespace_breathing", 3),
+    "HERO_NOT_DOMINANT": ("focal_hierarchy", 3),
+    "HERO_MISSING": ("focal_hierarchy", 3),
+    "EMPHASIS_OVERUSE": ("color_restraint", 3),
 }
+# Findings that must be fixed before any score is recorded: a wrong fact is never
+# compensated by a good-looking page.
+LINT_RECORD_BLOCKERS = frozenset({"FACT_TRACE"})
 
 
 def _lint_score_caps(deck: Path) -> tuple[dict[str, list[tuple[str, int, str]]], str | None]:
@@ -1052,6 +1058,12 @@ def _lint_score_caps(deck: Path) -> tuple[dict[str, list[tuple[str, int, str]]],
         return {}, f"deck_lint unavailable, lint-based score caps skipped: {exc}"
     caps: dict[str, list[tuple[str, int, str]]] = {}
     for finding in report.findings:
+        if finding.code in LINT_RECORD_BLOCKERS and finding.slide_id:
+            bucket = caps.setdefault(str(finding.slide_id), [])
+            entry = ("", 0, finding.code)
+            if entry not in bucket:
+                bucket.append(entry)
+            continue
         rule = LINT_SCORE_CAPS.get(finding.code)
         if rule is None or not finding.slide_id:
             continue
@@ -1107,6 +1119,12 @@ def validate_scores_payload(
             continue
         entry_scores = entry.get("scores")
         for dim_key, cap, code in lint_caps.get(str(slide_id), []):
+            if code in LINT_RECORD_BLOCKERS:
+                errors.append(
+                    f"slide '{slide_id}': deck_lint reports {code} (a number not found in the source "
+                    "material); fix the SVG or register it in storyboard `derived` before recording scores"
+                )
+                continue
             dim_val = entry_scores.get(dim_key) if isinstance(entry_scores, dict) else None
             raw = dim_val.get("score") if isinstance(dim_val, dict) else None
             if isinstance(raw, int) and not isinstance(raw, bool) and raw > cap:
