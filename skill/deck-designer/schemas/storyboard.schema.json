@@ -452,6 +452,11 @@
           "enum": ["hero-object", "corner-bleed", "title-backing", "beside-number", "overlap", "carry"],
           "description": "For kind='cutout': the asset_kit.py recipe that computes its position."
         },
+        "original": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The user's own picture used for this slot (path inside the deck). Such a slot is never sent to the image model; set by `image_pipeline.py use`."
+        },
         "reuse_of": {
           "type": "string",
           "minLength": 1,
