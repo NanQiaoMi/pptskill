@@ -1144,7 +1144,7 @@ def render(raw: dict[str, Any], style: dict[str, Any]) -> Chart:
 def remove_pieces(svg_text: str, chart_id: str) -> str:
     """Drop the piece groups of an earlier render; they hold no nested groups."""
     return re.sub(
-        rf'[ \t]*<g id="{re.escape(chart_id)}-(?:ref|[rcp]\d+(?:-focus)?)"[^>]*>.*?</g>\n?', "", svg_text, flags=re.S
+        rf'[ \t]*<g id="{re.escape(chart_id)}-(?:ref|[rcpn]\d+(?:-focus)?)"[^>]*>.*?</g>\n?', "", svg_text, flags=re.S
     )
 
 
@@ -1259,7 +1259,10 @@ def specimen_data(kind: str, style: dict[str, Any]) -> dict[str, Any]:
 
 
 def specimen_page(kind: str, style: dict[str, Any]) -> str:
-    headline, _raw = SPECIMENS[kind]
+    return sample_page(SPECIMENS[kind][0], render(specimen_data(kind, style), style).svg, style, "虚构数据，仅用于展示图表样式")
+
+
+def sample_page(headline: str, body: str, style: dict[str, Any], note: str) -> str:
     theme = build_theme(style)
     import engine  # noqa: PLC0415
 
@@ -1267,7 +1270,6 @@ def specimen_page(kind: str, style: dict[str, Any]) -> str:
     heading = style["type"]["roles"]["heading"]
     heading_font = engine.role_font_stacks(style)["heading"]
     width = 1280 - 2 * margin
-    chart = render(specimen_data(kind, style), style)
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" '
         f'data-pptx-page-role="content" font-family={quoteattr(theme.body_font)}>\n'
@@ -1275,9 +1277,9 @@ def specimen_page(kind: str, style: dict[str, Any]) -> str:
         f'  <g id="headline" data-pptx-bounds="{_n(margin)} 72 {_n(width)} 80">\n'
         f'    <text x="{_n(margin)}" y="{_n(128)}" font-family={quoteattr(heading_font)} font-size="{heading["size_px"]}" '
         f'font-weight="{heading["weight"]}" fill="{theme.text}">{escape(headline)}</text>\n  </g>\n'
-        f"  {chart.svg}\n"
+        f"  {body}\n"
         f'  <g id="footer" data-pptx-role="footer" data-pptx-bounds="{_n(margin)} 624 {_n(width)} 32">\n'
-        f'    <text x="{_n(margin)}" y="648" font-size="16" fill="{theme.muted}">虚构数据，仅用于展示图表样式</text>\n  </g>\n'
+        f'    <text x="{_n(margin)}" y="648" font-size="16" fill="{theme.muted}">{escape(note)}</text>\n  </g>\n'
         "</svg>\n"
     )
 

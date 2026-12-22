@@ -380,6 +380,10 @@ def _is_chart_id(unit_id: str) -> bool:
     return unit_id == "chart" or unit_id.endswith("-chart")
 
 
+def _is_diagram_id(unit_id: str) -> bool:
+    return unit_id == "diagram" or unit_id.endswith("-diagram")
+
+
 def _expand_charts(
     animations: dict[str, Any], motion: dict[str, Any], svg_dir: Path | None
 ) -> None:
@@ -388,6 +392,8 @@ def _expand_charts(
     ``chart_kit.py`` writes the parts as sibling root groups named ``<chart>-r1`` (rows, grow from
     the left), ``-c1`` (columns, rise) and ``-p1`` (panels), plus ``-ref`` (reference line, shown
     with the frame). A chart without parts, such as a line, is drawn from left to right.
+    ``diagram_kit.py`` writes ``<diagram>-n1`` (steps, always in reading order) and ``-r1`` (rows);
+    a diagram without parts keeps the entrance of its unit.
     """
     spec = motion.get("chart")
     if not isinstance(spec, dict):
@@ -396,22 +402,24 @@ def _expand_charts(
     stagger, focus_delay = float(spec.get("stagger", 0.08)), float(spec.get("focus_delay", 0.2))
     for slide_id, config in animations["slides"].items():
         groups = config.get("groups") or {}
-        if not any(_is_chart_id(unit_id) for unit_id in groups):
+        if not any(_is_chart_id(unit_id) or _is_diagram_id(unit_id) for unit_id in groups):
             continue
         svg_path = svg_dir / f"{slide_id}.svg" if svg_dir else None
         root_ids = _root_group_order(svg_path) if svg_path and svg_path.is_file() else []
         rebuilt: dict[str, Any] = {}
         for unit_id, group in groups.items():
             rebuilt[unit_id] = group
-            if not _is_chart_id(unit_id):
+            if not (_is_chart_id(unit_id) or _is_diagram_id(unit_id)):
                 continue
             frame = group["effects"][0]
             found = [
                 (match.group(1), bool(match.group(3)), root_id)
                 for root_id in root_ids
-                if (match := re.fullmatch(rf"{re.escape(unit_id)}-(ref|[rcp])(\d*)(-focus)?", root_id))
+                if (match := re.fullmatch(rf"{re.escape(unit_id)}-(ref|[rcpn])(\d*)(-focus)?", root_id))
             ]
-            parts = sorted((p for p in found if p[0] != "ref"), key=lambda p: p[1])
+            parts = sorted((p for p in found if p[0] != "ref"), key=lambda p: p[1] and p[0] != "n")
+            if not parts and _is_diagram_id(unit_id):
+                continue
             if not parts:
                 frame.update(copy.deepcopy(base))
                 frame["duration"] = round(1.6 * base["duration"], 3)
@@ -421,7 +429,7 @@ def _expand_charts(
                 rebuilt[root_id] = {"effects": [{**copy.deepcopy(frame), "trigger": "with-previous"}]}
             start = frame["delay"] + 0.5 * frame["duration"]
             for index, (kind, focus, root_id) in enumerate(parts):
-                delay = start + index * stagger + (focus_delay if focus and index else 0.0)
+                delay = start + index * stagger + (focus_delay if focus and index and kind != "n" else 0.0)
                 rebuilt[root_id] = {"effects": [{
                     **copy.deepcopy(base),
                     "effect_options": {"direction": "up" if kind == "c" else "right"},

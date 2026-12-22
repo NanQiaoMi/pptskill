@@ -1108,6 +1108,18 @@ def _copy_spec_lines(slide: dict[str, Any]) -> list[str]:
                 "run `suggest-charts` on it, pick the type and the one `focus`, then `render … --into` this page's SVG "
                 "(`references/charts.md`)."
             )
+        elif visual.get("carrier") == "diagram":
+            lines.append(
+                f"  - Draw it with `diagram_kit.py` when it is a process, cycle, hierarchy, hub, 2x2 or before/after: write "
+                f"the nodes to `diagrams/{slide.get('id')}.json`, then `render … --into` this page's SVG "
+                "(`references/diagrams.md`). Draw other relations by hand."
+            )
+        elif visual.get("carrier") == "type-art":
+            lines.append(
+                f"  - Set it with `type_kit.py` (`crop`, `contrast`, `vertical` or `glyph`): write the words to "
+                f"`diagrams/{slide.get('id')}.json`, then `render … --into` this page's SVG (`references/type-art.md`). "
+                "No more than 2 such pages per deck."
+            )
     for item in slide.get("derived") or []:
         if isinstance(item, dict):
             lines.append(f"- Derived number allowed: `{item.get('value')}` = `{item.get('expr')}`")
