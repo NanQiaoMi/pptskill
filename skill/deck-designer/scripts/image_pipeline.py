@@ -538,6 +538,10 @@ def build_image_plan(deck_dir: Path | str) -> list[ImagePlanItem]:
             if image_id in seen_ids:
                 raise ValueError(f"Duplicate image id {image_id!r} in storyboard.json")
             seen_ids.add(image_id)
+            if img.get("reuse_of"):
+                if str(img["reuse_of"]) not in seen_ids - {image_id}:
+                    raise ValueError(f"Image {image_id!r} reuses {img['reuse_of']!r}, which no earlier slide declares")
+                continue
             kind = str(img.get("kind") or "photo").strip().lower()
             if kind not in IMAGE_KINDS:
                 raise ValueError(f"Image {image_id!r} has unsupported kind {kind!r}")
@@ -1604,7 +1608,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "suggest":
             suggestion = asset_plan.suggest_assets(args.deck_dir)
             gateway = resolve_gateway_config(Path(args.deck_dir).resolve())
-            images = len(suggestion.suggestions) * gateway["candidates"]
+            new = [s for s in suggestion.suggestions if not s.entry.get("reuse_of")]
+            images = len(new) * gateway["candidates"]
             seconds = asset_plan.estimate_seconds(images, gateway["concurrency"])
             written = asset_plan.write_suggestions(args.deck_dir, suggestion) if args.write else 0
             if args.json:
@@ -1618,9 +1623,9 @@ def main(argv: list[str] | None = None) -> int:
                 if suggestion.note:
                     print(suggestion.note)
                 if images:
-                    print(f"共 {len(suggestion.suggestions)} 处，要生成 {images} 张候选，预计约 {seconds} 秒")
+                    print(f"共 {len(suggestion.suggestions)} 处，其中 {len(new)} 处要生成 {images} 张候选，预计约 {seconds} 秒")
                 if written:
-                    print(f"已写入 {written} 处，请逐一补上 prompt")
+                    print(f"已写入 {written} 处，请给要生成的 {len(new)} 处补上 prompt")
             return 0
 
         if args.command == "fallback":

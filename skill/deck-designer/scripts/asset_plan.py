@@ -82,14 +82,14 @@ PHOTO_LAYOUT: dict[str, tuple[str, str, str]] = {  # archetype: role, aspect, sa
     "pull-quote": ("portrait-visual", "3:4", "none"),
     "statement": ("full-bleed-mood", "16:9", "left"),
 }
-CUTOUT_PLACEMENT: dict[str, tuple[str, str]] = {
-    "closing-cta": ("hero-cutout", "主角物件：放在文字对侧的留白里"),
-    "split-media": ("hero-cutout", "主角物件：占据图文页的图片一侧"),
-    "cover-hero": ("hero-cutout", "主角物件：放在标题对侧或下方的留白里"),
-    "statement": ("accent-cutout", "角落点缀：约 1/4 出血到画布外"),
-    "section-break": ("accent-cutout", "角落点缀：约 1/4 出血到画布外"),
-    "big-kpi": ("accent-cutout", "数字旁陪衬：与数字字高相当"),
-    "callout-focus": ("accent-cutout", "角落点缀：避开重点句"),
+CUTOUT_PLACEMENT: dict[str, tuple[str, str, str]] = {  # archetype: role, note, asset_kit recipe
+    "closing-cta": ("hero-cutout", "主角物件：放在文字对侧的留白里", "hero-object"),
+    "split-media": ("hero-cutout", "主角物件：占据图文页的图片一侧", "hero-object"),
+    "cover-hero": ("hero-cutout", "主角物件：放在标题对侧或下方的留白里", "hero-object"),
+    "statement": ("accent-cutout", "角落点缀：约 1/4 出血到画布外", "corner-bleed"),
+    "section-break": ("accent-cutout", "角落点缀：约 1/4 出血到画布外", "corner-bleed"),
+    "big-kpi": ("accent-cutout", "主角物件：放在大数字对侧，体量不超过数字的三倍", "hero-object"),
+    "callout-focus": ("accent-cutout", "角落点缀：避开重点句", "corner-bleed"),
 }
 
 
@@ -120,7 +120,7 @@ def image_file(deck: Path, image: dict[str, Any]) -> Path:
     if image.get("path"):
         return deck / str(image["path"])
     suffix = "png" if image.get("kind") == "cutout" else "jpg"
-    return deck / "images" / f"{image.get('id')}.{suffix}"
+    return deck / "images" / f"{image.get('reuse_of') or image.get('id')}.{suffix}"
 
 
 # ------------------------------------------------------------------ gateway probe
@@ -287,7 +287,7 @@ def suggest_assets(deck_dir: Path | str) -> AssetPlan:
         plan.note = "用户选择不要生图。"
         return plan
 
-    used = [i for s in slides for i in s.get("images") or [] if isinstance(i, dict)]
+    used = [i for s in slides for i in s.get("images") or [] if isinstance(i, dict) and not i.get("reuse_of")]
     plan.existing = len(used)
     taken = {str(s.get("id")) for s in slides if s.get("images")}
     ids = {str(i.get("id")) for i in used}
@@ -318,9 +318,9 @@ def suggest_assets(deck_dir: Path | str) -> AssetPlan:
                 entry = {"id": image_id, "role": role, "kind": kind, "aspect": aspect, "safe_zone": safe}
                 placement = "铺满画布，文字压在安全区" if safe != "none" else "占一侧画面，不压文字"
             else:
-                role, placement = CUTOUT_PLACEMENT[archetype]
+                role, placement, recipe = CUTOUT_PLACEMENT[archetype]
                 purpose = "用一个物件承接这页的意思" if role == "hero-cutout" else "给纯文字页加一个记忆点"
-                entry = {"id": image_id, "role": role, "kind": kind, "aspect": "1:1"}
+                entry = {"id": image_id, "role": role, "kind": kind, "aspect": "1:1", "placement": recipe}
             entry["purpose"] = purpose
             picked.append((index, AssetSuggestion(
                 slide_id=slide_id, kind=kind, entry=entry, placement=placement,
@@ -329,12 +329,39 @@ def suggest_assets(deck_dir: Path | str) -> AssetPlan:
             )))
             taken.add(slide_id)
             room -= 1
+    carried = _carry_suggestion(slides, picked, taken)
+    if carried:
+        picked.append(carried)
     plan.suggestions = [s for _, s in sorted(picked, key=lambda p: p[0])]
     if not plan.suggestions and not used:
         plan.note = "没有适合放图的页面：把原因写进 storyboard.json 的 imagery.none_reason。"
     elif max_cutout == 0 and mode == "auto":
         plan.note = f"{preset} 的风格规范不用装饰性透明素材，只建议照片。"
     return plan
+
+
+def _carry_suggestion(
+    slides: list[dict[str, Any]], picked: list[tuple[int, AssetSuggestion]], taken: set[str]
+) -> tuple[int, AssetSuggestion] | None:
+    """Let one asset return, small, on the page right after it: a thread through the deck at no extra cost."""
+    if any(i.get("reuse_of") for s in slides for i in s.get("images") or []):
+        return None
+    for index, source in sorted((p for p in picked if p[1].kind == "cutout"), key=lambda p: p[0]):
+        following = slides[index + 1] if index + 1 < len(slides) else None
+        if not following or str(following["id"]) in taken or following.get("density") == "dense":
+            continue
+        if str((following.get("visual") or {}).get("carrier") or "") in CARRIERS_WITHOUT_IMAGE:
+            continue
+        slide_id = str(following["id"])
+        entry = {
+            "id": f"{slide_id.replace('_', '-')}-carry", "role": "carried-cutout", "kind": "cutout",
+            "reuse_of": source.entry["id"], "placement": "carry", "purpose": "让上一页的物件延续到这页，串起两页",
+        }
+        return index + 1, AssetSuggestion(
+            slide_id=slide_id, kind="cutout", entry=entry, placement="跨页延续：缩小后放在页边",
+            reason="紧跟在素材页后面，复用同一件素材，不用另外生成", idea_from=str(following.get("message") or ""),
+        )
+    return None
 
 
 def write_suggestions(deck_dir: Path | str, plan: AssetPlan) -> int:
@@ -418,6 +445,8 @@ def slot_problems(deck_dir: Path | str) -> list[tuple[str, str]]:
                 out.append((image_id, "用户选择了不要生图"))
             elif mode == "photo-only" and image.get("kind") == "cutout":
                 out.append((image_id, "用户只要照片，这是透明素材"))
+            elif image.get("reuse_of"):
+                continue  # shows a file that is generated for another slot
             elif not prompt:
                 out.append((image_id, "还没有写 prompt（空着会把本页文案发给生图模型）"))
             else:

@@ -277,7 +277,7 @@ def test_lint_asset_rules(tmp_path: Path) -> None:
     ring.paste((60, 180, 220, 255), (30, 30, 70, 70))
     ring.save(deck / "images" / "ring.png")
     assert _asset_codes(deck) == ["ASSET_NOT_PLACED"]
-    placed = '<g id="d" data-pptx-role="decoration"><image href="../images/ring.png" width="10" height="10"/></g>'
+    placed = '<g id="d" data-pptx-role="decoration"><image href="../images/ring.png" width="400" height="400"/></g>'
     (deck / "svg_output" / "01_cover.svg").write_text(SVG.format(placed), encoding="utf-8")
     assert _asset_codes(deck) == []
     assert _asset_codes(_deck(tmp_path / "e", slides, imagery="photo-only")).count("ASSET_AGAINST_CHOICE") == 1

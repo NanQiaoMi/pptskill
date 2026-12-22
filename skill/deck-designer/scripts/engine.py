@@ -1688,9 +1688,11 @@ def authoring_brief(
                 lines.extend(
                     [
                         "",
-                        "Cutout placement: put each `kind=cutout` `<image>` inside a "
-                        "`data-pptx-role=\"decoration\"` group, keep its width/height ratio equal "
-                        "to the trimmed PNG, and do not cover body text at full opacity "
+                        "Cutout placement: do **not** draw the `kind=cutout` `<image>` yourself. Lay out the "
+                        "text so the asset has room (hero-object: keep about 40% of the width free on one side; "
+                        "corner-bleed / carry: keep one corner free; beside-number: keep the space right of the "
+                        "number free; overlap: leave a photo corner clear of text). Then run "
+                        "`asset_kit.py place <deck> --slides <id>`: it computes the position from the real outline "
                         "(see `references/decoration.md` §5).",
                     ]
                 )
