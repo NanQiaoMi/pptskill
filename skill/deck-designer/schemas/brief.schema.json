@@ -108,6 +108,11 @@
         }
       }
     },
+    "imagery": {
+      "type": "string",
+      "enum": ["auto", "photo-only", "none"],
+      "description": "The user's choice about generated images: auto = photos and transparent assets where they help; photo-only = no decorative cutouts; none = vector only. Setting it turns on the asset lint rules."
+    },
     "language": {
       "type": "string",
       "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",

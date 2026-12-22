@@ -1681,6 +1681,9 @@ def authoring_brief(
                     f"`{image.get('safe_zone', '')}` | "
                     f"`{image.get('aspect', '')}` | {source} |"
                 )
+            lines.extend(
+                f"- `{image['id']}` is here to: {image['purpose']}" for image in images if image.get("purpose")
+            )
             if any(image.get("kind") == "cutout" for image in images):
                 lines.extend(
                     [

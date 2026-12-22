@@ -14,6 +14,7 @@ Image kinds (storyboard images[].kind):
            subject and keeps RGBA PNG (images/<id>.png).
 
 Stages:
+  0. doctor / suggest — check the gateway; propose which slides get an image (asset_plan.py).
   1. plan     — Build art-directed prompts from storyboard.json + style.json.
   2. generate — Invoke vendor/ppt-master/scripts/image_gen.py to create 2 candidates
                 per image slot, cache results in images/candidates/manifest.json, and
@@ -21,6 +22,7 @@ Stages:
   3. select   — Post-process chosen candidates with Pillow (exact aspect fit + safe-zone
                 gradient scrim tinted to style.palette.bg) into images/<id>.png and
                 optionally write paths back to storyboard.json.
+  4. fallback — Drop slots that could not be generated and record why.
 """
 
 from __future__ import annotations
@@ -33,6 +35,7 @@ import os
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
@@ -44,6 +47,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+import asset_plan  # noqa: E402
 import engine  # noqa: E402
 import validate  # noqa: E402
 
@@ -53,6 +57,8 @@ DEFAULT_API_KEY = "local-gateway"
 DEFAULT_MODEL = "gpt-image-2"
 DEFAULT_CUTOUT_MODEL = "gpt-image-2.6"
 DEFAULT_CANDIDATES = 2
+DEFAULT_CONCURRENCY = 3
+MAX_CONCURRENCY = 8
 DEFAULT_ASPECT = "16:9"
 DEFAULT_CUTOUT_ASPECT = "1:1"
 IMAGE_KINDS = ("photo", "cutout")
@@ -240,6 +246,7 @@ def resolve_gateway_config(
     api_key: str | None = None,
     candidates: int | None = None,
     cutout_model: str | None = None,
+    concurrency: int | None = None,
 ) -> dict[str, Any]:
     """Resolve OpenAI-compatible gateway configuration for explicit image generation."""
     env = load_env_defaults(deck_dir=deck_dir)
@@ -273,6 +280,11 @@ def resolve_gateway_config(
     if resolved_candidates < 1:
         raise ValueError("candidates must be >= 1")
 
+    raw_concurrency = concurrency if concurrency is not None else (env.get("DECK_IMAGE_CONCURRENCY") or "").strip()
+    resolved_concurrency = int(raw_concurrency) if raw_concurrency != "" else DEFAULT_CONCURRENCY
+    if not 1 <= resolved_concurrency <= MAX_CONCURRENCY:
+        raise ValueError(f"concurrency must be between 1 and {MAX_CONCURRENCY}")
+
     resolved_cutout_model = (
         (cutout_model or "").strip()
         or (env.get("DECK_CUTOUT_MODEL") or "").strip()
@@ -286,7 +298,14 @@ def resolve_gateway_config(
         "base_url": resolved_base_url,
         "api_key": resolved_api_key,
         "candidates": resolved_candidates,
+        "concurrency": resolved_concurrency,
     }
+
+
+def check_gateway(deck_dir: Path | None, gateway: dict[str, Any]) -> asset_plan.GatewayReport:
+    """Probe the configured gateway; an explicit IMAGE_BACKEND=none counts as switched off."""
+    raw = (load_env_defaults(deck_dir=deck_dir).get("IMAGE_BACKEND") or "").strip().lower()
+    return asset_plan.probe_gateway(gateway, disabled=raw == "none")
 
 
 def normalize_aspect(raw: str | None) -> tuple[str, tuple[int, int]]:
@@ -397,6 +416,7 @@ def _compose_art_directed_prompt(
     role: str,
     palette_bg: str,
     palette_accent: str = "",
+    set_direction: str = "",
 ) -> str:
     luminance = _relative_luminance(_hex_to_rgb(palette_bg))
     lighting_cue = (
@@ -407,6 +427,8 @@ def _compose_art_directed_prompt(
     parts = [subject_prompt.strip().rstrip(".")]
     if image_direction.strip() and not _already_contains_direction(subject_prompt, image_direction):
         parts.append(f"Art direction: {image_direction.strip().rstrip('.')}")
+    if set_direction:
+        parts.append(set_direction.rstrip("."))
     if role.strip():
         parts.append(f"Visual role: {role.strip()}")
     parts.append(
@@ -449,6 +471,7 @@ def _compose_cutout_prompt(
     palette_bg: str,
     palette_accent: str = "",
     palette_muted: str = "",
+    set_direction: str = "",
 ) -> str:
     """Art-directed prompt for a transparent decorative cutout (never injects photo backdrop direction)."""
     del image_direction  # Photographic backdrop/horizon direction conflicts with alpha transparency.
@@ -468,6 +491,8 @@ def _compose_cutout_prompt(
             "Material & lighting: tactile matte editorial object finish (ceramic, brushed metal, warm paper, "
             "or natural botanical detail), soft neutral diffused studio lighting on the object only, crisp silhouette"
         )
+    if set_direction:
+        parts.append(set_direction.rstrip("."))
     if role.strip():
         parts.append(f"Visual role: {role.strip()} (decorative cutout asset)")
     colors = [c for c in (palette_accent.strip(), palette_muted.strip()) if c]
@@ -502,6 +527,7 @@ def build_image_plan(deck_dir: Path | str) -> list[ImagePlanItem]:
     palette_bg = str(palette.get("bg") or "#FFFFFF")
     palette_accent = str(palette.get("accent") or "")
     palette_muted = str(palette.get("muted") or "")
+    set_direction = asset_plan.set_direction(storyboard)
 
     items: list[ImagePlanItem] = []
     seen_ids: set[str] = set()
@@ -534,6 +560,7 @@ def build_image_plan(deck_dir: Path | str) -> list[ImagePlanItem]:
                     palette_bg=palette_bg,
                     palette_accent=palette_accent,
                     palette_muted=palette_muted,
+                    set_direction=set_direction,
                 )
             else:
                 aspect, target_size = normalize_aspect(img.get("aspect"))
@@ -550,6 +577,7 @@ def build_image_plan(deck_dir: Path | str) -> list[ImagePlanItem]:
                     role=role,
                     palette_bg=palette_bg,
                     palette_accent=palette_accent,
+                    set_direction=set_direction,
                 )
             items.append(
                 ImagePlanItem(
@@ -1163,8 +1191,13 @@ def generate_candidates(
     force: bool = False,
     image_gen_runner: Callable[..., Path] | None = None,
     cutout_model: str | None = None,
+    concurrency: int | None = None,
 ) -> ImageGenerationResult:
-    """Generate candidate images for all storyboard image slots with manifest caching."""
+    """Generate candidate images for all storyboard image slots with manifest caching.
+
+    Slots run in parallel. The manifest is rewritten after every finished slot, so an
+    interrupted run keeps what it already has.
+    """
     deck = Path(deck_dir).resolve()
     gateway = resolve_gateway_config(
         deck,
@@ -1173,6 +1206,7 @@ def generate_candidates(
         api_key=api_key,
         candidates=candidates,
         cutout_model=cutout_model,
+        concurrency=concurrency,
     )
     cutout_gateway = {**gateway, "model": gateway["cutout_model"]}
     plan = build_image_plan(deck)
@@ -1192,127 +1226,157 @@ def generate_candidates(
         existing_slots = {}
 
     runner = image_gen_runner or _default_image_gen_runner
-    results: list[ImageCandidateResult] = []
-    manifest_slots: dict[str, Any] = {}
     errors: list[str] = []
     warnings: list[str] = []
 
+    def outcome(results: list[ImageCandidateResult], picker: Path | None) -> ImageGenerationResult:
+        return ImageGenerationResult(
+            ok=not errors,
+            deck_dir=deck,
+            model=gateway["model"],
+            base_url=gateway["base_url"],
+            items=results,
+            manifest_path=manifest_path if manifest_path.is_file() else None,
+            picker_html=picker,
+            warnings=warnings,
+            errors=errors,
+        )
+
+    problems = [f"{image_id}: {text}" for image_id, text in asset_plan.slot_problems(deck)]
+    if asset_plan.imagery_mode(deck) is None:
+        warnings.extend(problems)  # decks from before brief.imagery keep working
+    elif problems:
+        errors.extend(problems)
+        return outcome([], None)
+
+    def slot_model(item: ImagePlanItem) -> dict[str, Any]:
+        return cutout_gateway if item.kind == "cutout" else gateway
+
+    finished: dict[str, ImageCandidateResult] = {}
+    slot_errors: dict[str, list[str]] = {}
+
+    def result_for(
+        item: ImagePlanItem, paths: list[Path], checks: list[dict[str, Any]], *, cached: bool
+    ) -> ImageCandidateResult:
+        return ImageCandidateResult(
+            image_id=item.image_id,
+            slide_id=item.slide_id,
+            prompt=item.art_directed_prompt,
+            aspect=item.aspect,
+            safe_zone=item.safe_zone,
+            candidates=paths,
+            cached=cached,
+            kind=item.kind,
+            model=slot_model(item)["model"],
+            checks=checks,
+        )
+
+    pending: list[ImagePlanItem] = []
     for item in plan:
-        is_cutout = item.kind == "cutout"
-        slot_gateway = cutout_gateway if is_cutout else gateway
-        p_hash = _prompt_hash(item.art_directed_prompt, slot_gateway["model"], item.aspect)
         prev = existing_slots.get(item.image_id)
-        checks: list[dict[str, Any]] = []
-        cached_paths: list[Path] = []
+        p_hash = _prompt_hash(item.art_directed_prompt, slot_model(item)["model"], item.aspect)
         if (
-            not force
-            and isinstance(prev, dict)
+            isinstance(prev, dict)
             and prev.get("prompt_hash") == p_hash
             and len(prev.get("candidates") or []) >= gateway["candidates"]
         ):
-            raw_paths = [candidates_dir / Path(p).name for p in prev["candidates"][: gateway["candidates"]]]
-            if all(p.is_file() and p.stat().st_size > 0 for p in raw_paths):
-                if not is_cutout or all(check_transparency(p).ok for p in raw_paths):
-                    cached_paths = raw_paths
-                    checks = list(prev.get("checks") or [])
+            paths = [candidates_dir / Path(p).name for p in prev["candidates"][: gateway["candidates"]]]
+            if all(p.is_file() and p.stat().st_size > 0 for p in paths) and (
+                item.kind != "cutout" or all(check_transparency(p).ok for p in paths)
+            ):
+                finished[item.image_id] = result_for(item, paths, list(prev.get("checks") or []), cached=True)
+                continue
+        pending.append(item)
 
-        if cached_paths:
-            cand_paths = cached_paths
-            is_cached = True
-        else:
-            cand_paths = []
-            is_cached = False
-            for idx in range(1, gateway["candidates"] + 1):
-                stem = f"{item.image_id}_c{idx}"
-                variant_prompt = (
-                    item.art_directed_prompt
-                    if idx == 1
-                    else f"{item.art_directed_prompt} Alternative composition variant {idx}."
-                )
-                if is_cutout:
-                    produced, attempts, failure = _generate_cutout_candidate(
-                        runner,
-                        item=item,
-                        idx=idx,
-                        prompt=variant_prompt,
-                        candidates_dir=candidates_dir,
-                        gateway=slot_gateway,
-                    )
-                    checks.append({"candidate": idx, "attempts": attempts})
-                    if produced is not None:
-                        cand_paths.append(produced)
-                    else:
-                        errors.append(
-                            f"{item.image_id} candidate #{idx}: not transparent after "
-                            f"{len(attempts)} attempts ({failure})"
-                        )
-                    continue
-                try:
-                    generated_path = runner(
-                        prompt=variant_prompt,
-                        aspect=item.aspect,
-                        output_dir=candidates_dir,
-                        filename_stem=stem,
-                        gateway=gateway,
-                    )
-                    cand_paths.append(Path(generated_path).resolve())
-                except Exception as exc:
-                    errors.append(f"{item.image_id} candidate #{idx}: {exc}")
+    if pending and image_gen_runner is None:
+        report = check_gateway(deck, gateway)
+        if not report.ok:
+            errors.append(f"生图网关不可用：{report.problem()}")
+            errors.append("修好后重跑；或用 image_pipeline.py fallback --reason 记录原因，改用矢量画面继续")
+            return outcome([finished[i.image_id] for i in plan if i.image_id in finished], None)
 
-        manifest_slots[item.image_id] = {
-            "slide_id": item.slide_id,
-            "role": item.role,
-            "aspect": item.aspect,
-            "safe_zone": item.safe_zone,
-            "kind": item.kind,
-            "prompt": item.art_directed_prompt,
-            "prompt_hash": p_hash,
-            "model": slot_gateway["model"],
-            "candidates": [path.name for path in cand_paths],
-            "checks": checks,
+    def write_manifest() -> None:
+        slots = {
+            item.image_id: {
+                "slide_id": item.slide_id,
+                "role": item.role,
+                "aspect": item.aspect,
+                "safe_zone": item.safe_zone,
+                "kind": item.kind,
+                "prompt": item.art_directed_prompt,
+                "prompt_hash": _prompt_hash(item.art_directed_prompt, slot_model(item)["model"], item.aspect),
+                "model": slot_model(item)["model"],
+                "candidates": [path.name for path in finished[item.image_id].candidates],
+                "checks": finished[item.image_id].checks,
+            }
+            for item in plan
+            if item.image_id in finished
         }
-        results.append(
-            ImageCandidateResult(
-                image_id=item.image_id,
-                slide_id=item.slide_id,
-                prompt=item.art_directed_prompt,
-                aspect=item.aspect,
-                safe_zone=item.safe_zone,
-                candidates=cand_paths,
-                cached=is_cached,
-                kind=item.kind,
-                model=slot_gateway["model"],
-                checks=checks,
-            )
-        )
+        payload = {
+            "version": 2,
+            "model": gateway["model"],
+            "cutout_model": gateway["cutout_model"],
+            "base_url": gateway["base_url"],
+            "candidates_per_slot": gateway["candidates"],
+            "slots": slots,
+        }
+        manifest_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    manifest_payload = {
-        "version": 2,
-        "model": gateway["model"],
-        "cutout_model": gateway["cutout_model"],
-        "base_url": gateway["base_url"],
-        "candidates_per_slot": gateway["candidates"],
-        "slots": manifest_slots,
+    def produce(item: ImagePlanItem, idx: int) -> tuple[Path | None, dict[str, Any] | None, str | None]:
+        prompt = item.art_directed_prompt
+        if idx > 1:
+            prompt = f"{prompt} Alternative composition variant {idx}."
+        if item.kind == "cutout":
+            path, attempts, failure = _generate_cutout_candidate(
+                runner, item=item, idx=idx, prompt=prompt, candidates_dir=candidates_dir, gateway=cutout_gateway
+            )
+            error = None if path else f"not transparent after {len(attempts)} attempts ({failure})"
+            return path, {"candidate": idx, "attempts": attempts}, error
+        failure = ""
+        for _ in range(2):  # one retry: gateways drop single requests now and then
+            try:
+                path = runner(
+                    prompt=prompt,
+                    aspect=item.aspect,
+                    output_dir=candidates_dir,
+                    filename_stem=f"{item.image_id}_c{idx}",
+                    gateway=gateway,
+                )
+                return Path(path).resolve(), None, None
+            except Exception as exc:  # noqa: BLE001 - reported per candidate
+                failure = str(exc)
+        return None, None, failure
+
+    parts: dict[str, dict[int, tuple[Path | None, dict[str, Any] | None, str | None]]] = {
+        item.image_id: {} for item in pending
     }
-    manifest_path.write_text(
-        json.dumps(manifest_payload, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    with ThreadPoolExecutor(max_workers=gateway["concurrency"]) as pool:
+        jobs = {
+            pool.submit(produce, item, idx): (item, idx)
+            for item in pending
+            for idx in range(1, gateway["candidates"] + 1)
+        }
+        for job in as_completed(jobs):
+            item, idx = jobs[job]
+            done = parts[item.image_id]
+            done[idx] = job.result()
+            if len(done) < gateway["candidates"]:
+                continue
+            ordered = [done[i] for i in sorted(done)]
+            finished[item.image_id] = result_for(
+                item, [p for p, _, _ in ordered if p], [c for _, c, _ in ordered if c], cached=False
+            )
+            slot_errors[item.image_id] = [
+                f"{item.image_id} candidate #{i}: {done[i][2]}" for i in sorted(done) if done[i][2]
+            ]
+            write_manifest()
+    errors.extend(e for item in plan for e in slot_errors.get(item.image_id, []))
+    write_manifest()
+    results = [finished[item.image_id] for item in plan]
     picker_html = _render_picker_html(deck, results, model=gateway["model"])
     if not plan:
         warnings.append("storyboard.json declares no images[]; created empty manifest and picker")
-
-    return ImageGenerationResult(
-        ok=len(errors) == 0,
-        deck_dir=deck,
-        model=gateway["model"],
-        base_url=gateway["base_url"],
-        items=results,
-        manifest_path=manifest_path,
-        picker_html=picker_html,
-        warnings=warnings,
-        errors=errors,
-    )
+    return outcome(results, picker_html)
 
 
 def select_candidates(
@@ -1459,6 +1523,20 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
+    p_doc = sub.add_parser("doctor", help="Check gateway, key and models without generating anything")
+    p_doc.add_argument("deck_dir", nargs="?", default=None)
+    p_doc.add_argument("--json", action="store_true")
+
+    p_sug = sub.add_parser("suggest", help="Suggest which slides get a photo or a transparent asset")
+    p_sug.add_argument("deck_dir")
+    p_sug.add_argument("--write", action="store_true", help="Add the slots (without prompts) to storyboard.json")
+    p_sug.add_argument("--json", action="store_true")
+
+    p_fall = sub.add_parser("fallback", help="Drop slots that have no image file and record why")
+    p_fall.add_argument("deck_dir")
+    p_fall.add_argument("--reason", required=True, help="Shown to the user in the QA report")
+    p_fall.add_argument("--json", action="store_true")
+
     p_plan = sub.add_parser("plan", help="Show art-directed image plan from storyboard.json")
     p_plan.add_argument("deck_dir")
     p_plan.add_argument("--json", action="store_true")
@@ -1472,6 +1550,12 @@ def _build_parser() -> argparse.ArgumentParser:
         "--cutout-model",
         default=None,
         help=f"Model for kind=cutout slots (default env DECK_CUTOUT_MODEL or {DEFAULT_CUTOUT_MODEL})",
+    )
+    p_gen.add_argument(
+        "--concurrency",
+        type=int,
+        default=None,
+        help=f"Images generated at the same time (default env DECK_IMAGE_CONCURRENCY or {DEFAULT_CONCURRENCY})",
     )
     p_gen.add_argument("--force", action="store_true")
     p_gen.add_argument("--json", action="store_true")
@@ -1506,6 +1590,49 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
+        if args.command == "doctor":
+            deck = Path(args.deck_dir).resolve() if args.deck_dir else None
+            report = check_gateway(deck, resolve_gateway_config(deck))
+            if args.json:
+                print(json.dumps(report.to_dict(), ensure_ascii=False, indent=2))
+            else:
+                for check in report.checks:
+                    mark = {True: "OK", False: "FAIL", None: "?"}[check["ok"]]
+                    print(f"[{mark}] {check['message']}" + (f"；{check['fix']}" if check["fix"] else ""))
+            return 0 if report.ok else 1
+
+        if args.command == "suggest":
+            suggestion = asset_plan.suggest_assets(args.deck_dir)
+            gateway = resolve_gateway_config(Path(args.deck_dir).resolve())
+            images = len(suggestion.suggestions) * gateway["candidates"]
+            seconds = asset_plan.estimate_seconds(images, gateway["concurrency"])
+            written = asset_plan.write_suggestions(args.deck_dir, suggestion) if args.write else 0
+            if args.json:
+                payload = {**suggestion.to_dict(), "images_to_generate": images,
+                           "estimated_seconds": seconds, "written": written}
+                print(json.dumps(payload, ensure_ascii=False, indent=2))
+            else:
+                for item in suggestion.suggestions:
+                    print(f"{item.slide_id} | {item.kind} | {item.placement} | {item.reason}")
+                    print(f"  取材自：{item.idea_from}")
+                if suggestion.note:
+                    print(suggestion.note)
+                if images:
+                    print(f"共 {len(suggestion.suggestions)} 处，要生成 {images} 张候选，预计约 {seconds} 秒")
+                if written:
+                    print(f"已写入 {written} 处，请逐一补上 prompt")
+            return 0
+
+        if args.command == "fallback":
+            payload = asset_plan.drop_missing(args.deck_dir, args.reason)
+            if args.json:
+                print(json.dumps(payload, ensure_ascii=False, indent=2))
+            else:
+                print(f"移除 {len(payload['dropped'])} 处没有图片的配图，剩 {payload['remaining']} 处")
+                if payload["replan_visual"]:
+                    print("这些页原本以图片为主，要改用别的画面：" + "、".join(payload["replan_visual"]))
+            return 0
+
         if args.command == "plan":
             items = build_image_plan(args.deck_dir)
             if args.json:
@@ -1527,6 +1654,7 @@ def main(argv: list[str] | None = None) -> int:
                 base_url=args.base_url,
                 force=args.force,
                 cutout_model=args.cutout_model,
+                concurrency=args.concurrency,
             )
             if args.json:
                 print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
@@ -1538,6 +1666,8 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"{item.image_id} [{status}]: {', '.join(str(p) for p in item.candidates)}")
                 if result.picker_html:
                     print(f"Picker: {result.picker_html}")
+                for warning in result.warnings:
+                    print(f"WARNING: {warning}", file=sys.stderr)
                 for err in result.errors:
                     print(f"ERROR: {err}", file=sys.stderr)
             return 0 if result.ok else 1
