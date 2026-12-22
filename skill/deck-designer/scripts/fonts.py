@@ -14,6 +14,7 @@ CLI usage:
 from __future__ import annotations
 
 import argparse
+import base64
 import io
 import json
 import os
@@ -848,6 +849,30 @@ def build_font_face_css(
         for alias in CANONICAL_CSS_ALIASES.get(asset.family, ()):
             add_rule(alias, asset.weight, asset.style, asset.path)
 
+    return "\n".join(rules)
+
+
+def build_embedded_font_css(
+    deck_dir: Path | str,
+    text: str,
+    *,
+    fonts_dir: Path | str | None = None,
+) -> str:
+    """``@font-face`` CSS with the deck's fonts inlined, cut down to the glyphs in ``text``.
+
+    For pages that are opened elsewhere: no local paths, and the page stays small.
+    Returns an empty string if the local font directory is missing or empty.
+    """
+    rules: list[str] = []
+    for asset in resolve(deck_dir, fonts_dir=fonts_dir).fonts:
+        data, outline, *_ = subset_font_bytes(asset.path, text)
+        source = f"data:font/ttf;base64,{base64.b64encode(data).decode('ascii')}"
+        fmt = "truetype" if outline.startswith("TTF") else "opentype"
+        for family in (asset.family, *CANONICAL_CSS_ALIASES.get(asset.family, ())):
+            rules.append(
+                f"@font-face{{font-family:{_quote_css_family(family)};font-style:{asset.style};"
+                f"font-weight:{asset.weight};font-display:block;src:url('{source}') format('{fmt}');}}"
+            )
     return "\n".join(rules)
 
 

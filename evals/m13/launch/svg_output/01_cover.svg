@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="cover" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#07090F"/>
+  <g id="cover-photo" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">
+    <image href="../images/cover-photo.jpg" x="0" y="0" width="1280" height="720" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+  <g id="headline" data-pptx-bounds="80 232 620 140">
+    <text x="80" y="332" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="96" font-weight="900" fill="#F8FAFC" text-anchor="start" letter-spacing="-2">声屿 Aria</text>
+  </g>
+  <g id="subtitle" data-pptx-bounds="80 380 620 60">
+    <text x="80" y="422" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="36" font-weight="500" fill="#F8FAFC" text-anchor="start" letter-spacing="0">听清自己想听的声音</text>
+  </g>
+</svg>

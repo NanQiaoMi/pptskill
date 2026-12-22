@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <g id="metric" data-pptx-bounds="52 48 1164 298">
+    <rect x="64" y="48" width="48" height="4" fill="#D92B2B"/><text x="64" y="100" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="600" fill="#52525B" text-anchor="start" letter-spacing="0">Q3 总营收</text><text x="54" y="286" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="200" font-weight="700" letter-spacing="-7" fill="#0F0F10"><tspan>1.86</tspan><tspan dx="16" font-size="44" letter-spacing="0" fill="#0F0F10">亿元</tspan></text>
+  </g>
+  <g id="label" data-pptx-bounds="64 352 1152 64">
+    <text x="64" y="398" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="44" font-weight="700" fill="#0F0F10">同比 +14.2%，但没有达到年初目标</text>
+  </g>
+  <g id="target-chart" data-pptx-bounds="64 430 1152 156">
+    <text x="64" y="466" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#D92B2B">完成率 90.7%</text>
+    <text x="1216" y="466" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="500" fill="#52525B" text-anchor="end">年初目标 2.05 亿元</text>
+    <rect x="64" y="488" width="1045" height="48" fill="#0F0F10"/>
+    <rect x="1109" y="488" width="107" height="48" fill="#F6CFCF"/>
+    <rect x="1213" y="476" width="3" height="72" fill="#D92B2B"/>
+    <text x="1109" y="576" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="500" fill="#D92B2B">还差这一段</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 608 1152 52">
+    <rect x="64" y="608" width="1152" height="1" fill="#D4D4D8"/>
+    <text x="64" y="644" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#52525B">口径：Q3 营收含堂食、外卖、小程序自提与企业团购</text>
+    <text x="1216" y="644" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#52525B" text-anchor="end">02 / 09</text>
+  </g>
+</svg>

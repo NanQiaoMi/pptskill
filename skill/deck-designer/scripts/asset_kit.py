@@ -152,6 +152,8 @@ class Page:
     shapes: list[Box]
     panels: list[tuple[Box, str]]  # pictures and filled panels an asset may overlap, with their root group id
     has_glow: bool
+    header_bottom: float = 0.0
+    footer_top: float | None = None
 
     @property
     def obstacles(self) -> list[tuple[Box, float]]:
@@ -193,7 +195,16 @@ def read_page(svg: str) -> Page:
             if large and shape.kind in ("image", "rect") and shape.filled and not shape.in_chart and child.get("id"):
                 panels.append((box, str(child.get("id"))))
     glow = any(dl._local_name(e.tag) == "radialGradient" for e in root.iter())
-    return Page(width, height, lines, texts, shapes, panels, glow)
+    header_bottom, footer_top = 0.0, height
+    for child in root:
+        role, bounds = child.get("data-pptx-role"), (child.get("data-pptx-bounds") or "").split()
+        if role in ("header", "footer") and len(bounds) == 4:
+            top, bottom = float(bounds[1]), float(bounds[1]) + float(bounds[3])
+            if role == "header" and bottom < height / 2:
+                header_bottom = max(header_bottom, bottom)
+            elif role == "footer" and top > height / 2:
+                footer_top = min(footer_top, top)
+    return Page(width, height, lines, texts, shapes, panels, glow, header_bottom, footer_top)
 
 
 # ------------------------------------------------------------------ recipes
@@ -347,7 +358,11 @@ def carry(asset: Asset, page: Page, *, earlier_height: float) -> Placement:
         for hx, hy in homes:
             width = float(height) * asset.visible_ratio
             x = CONTENT_X if hx == 0 else page.width - CONTENT_X - width
-            y = CONTENT_Y if hy == 0 else page.height - CONTENT_Y - float(height)
+            # A running header or footer takes the outermost strip: sit just inside it.
+            top = max(CONTENT_Y, page.header_bottom + TEXT_GAP)
+            low = page.height if page.footer_top is None else page.footer_top
+            bottom = min(page.height - CONTENT_Y, low - TEXT_GAP)
+            y = top if hy == 0 else bottom - float(height)
             frame = asset.frame(x, y, float(height))
             if _free(asset, frame, page):
                 return Placement("carry", frame)

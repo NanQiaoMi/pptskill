@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <g id="headline" data-pptx-bounds="64 48 1152 104">
+    <rect x="64" y="48" width="48" height="4" fill="#D92B2B"/>
+    <text x="64" y="118" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="64" font-weight="700" fill="#0F0F10" letter-spacing="-1">Q4 只做三件事</text>
+  </g>
+  <g id="actions" data-pptx-bounds="64 164 1152 432">
+    <text x="64" y="192" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="500" fill="#52525B">行动</text>
+    <text x="400" y="192" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="500" fill="#52525B">怎么做</text>
+    <text x="960" y="192" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="500" fill="#52525B">Q4 目标</text>
+    <rect x="64" y="212" width="1152" height="2" fill="#0F0F10"/>
+    <text x="64" y="286" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="36" font-weight="700" fill="#0F0F10">改造低效门店</text>
+    <text x="400" y="268" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="400" fill="#0F0F10">38 家：17 家改小店型，<tspan x="400" dy="36">12 家迁址，9 家关闭</tspan></text>
+    <text x="960" y="258" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="400" fill="#52525B">减亏</text>
+    <text x="960" y="304" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="36" font-weight="700" fill="#D92B2B">600 万元</text>
+    <rect x="64" y="340" width="1152" height="1" fill="#D4D4D8"/>
+    <text x="64" y="412" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="36" font-weight="700" fill="#0F0F10">拉回会员复购</text>
+    <text x="400" y="394" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="400" fill="#0F0F10">每两周上新<tspan x="400" dy="36">一款季节饮品</tspan></text>
+    <text x="960" y="384" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="400" fill="#52525B">复购率回到</text>
+    <text x="960" y="430" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="36" font-weight="700" fill="#0F0F10">33%</text>
+    <rect x="64" y="466" width="1152" height="1" fill="#D4D4D8"/>
+    <text x="64" y="538" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="36" font-weight="700" fill="#0F0F10">提升外卖毛利</text>
+    <text x="400" y="520" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="400" fill="#0F0F10">与两家平台重谈佣金，<tspan x="400" dy="36">引导用户转向自提</tspan></text>
+    <text x="960" y="510" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="400" fill="#52525B">佣金率降到</text>
+    <text x="960" y="556" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="36" font-weight="700" fill="#0F0F10">15%</text>
+    <rect x="64" y="592" width="1152" height="2" fill="#0F0F10"/>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 608 1152 52">
+    <rect x="64" y="608" width="1152" height="1" fill="#D4D4D8"/>
+    <text x="64" y="644" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#52525B">三项行动均设量化目标，下季度复盘逐项对账</text>
+    <text x="1216" y="644" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#52525B" text-anchor="end">08 / 09</text>
+  </g>
+</svg>

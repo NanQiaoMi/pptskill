@@ -42,7 +42,7 @@ evals/
 
 deck 目录不叫 `eval-<id>` 时，`score` / `freeze` 要加 `--case <id>`。
 
-`blind` 生成不标新旧、左右随机的 `blind.html`，答案单独写进 `blind_key.json`。两边都有触点表时比画面，否则只比逐页文案。
+`blind` 生成不标新旧、左右随机的 `blind.html`，答案单独写进 `blind_key.json`。两边都有触点表时比画面，否则只比逐页文案。加 `--visual-only` 只留两边都有画面的材料。
 
 ## 指标口径
 

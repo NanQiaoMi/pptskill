@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="ending" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">
+  <defs>
+    <radialGradient id="asset-earbuds-light" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#22D3EE" stop-opacity="0.18"/><stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#07090F"/>
+  <g id="asset-earbuds-glow" data-pptx-role="decoration" data-pptx-bounds="682.49 117.26 493.14 493.14">
+    <circle cx="929.06" cy="363.83" r="246.57" fill="url(#asset-earbuds-light)"/>
+  </g>
+  <g id="asset-earbuds" data-pptx-role="decoration" data-pptx-bounds="788.98 164.98 280.15 397.7">
+    <image href="../images/earbuds.png" x="788.98" y="164.98" width="280.15" height="397.7" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+  <g id="headline" data-pptx-bounds="80 190 600 224">
+    <text x="80" y="356" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="56" font-weight="700" fill="#F8FAFC"><tspan>首发</tspan><tspan dx="20" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="160" font-weight="900" letter-spacing="-5" fill="#22D3EE">799</tspan><tspan dx="20">元</tspan></text>
+  </g>
+  <g id="support" data-pptx-bounds="80 424 600 110">
+    <text x="80" y="462" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="28" font-weight="500" fill="#F8FAFC" text-anchor="start" letter-spacing="0">两周后恢复 899 元 · 5 月 20 日开售</text><text x="80" y="506" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="24" font-weight="400" fill="#94A3B8" text-anchor="start" letter-spacing="0">雾白 · 岩灰 · 海盐蓝</text>
+  </g>
+</svg>

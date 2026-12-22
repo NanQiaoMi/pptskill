@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#07090F"/>
+  <g id="reveal-photo" data-pptx-bounds="600 0 680 720">
+    <image href="../images/reveal-photo.jpg" x="600" y="0" width="680" height="720" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+  <g id="headline" data-pptx-bounds="80 120 500 60">
+    <text x="80" y="162" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="34" font-weight="700" fill="#F8FAFC" text-anchor="start" letter-spacing="-0.5">先降噪，再提醒你调低音量</text>
+  </g>
+  <g id="metric" data-pptx-bounds="64 230 516 248">
+    <text x="74" y="410" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="190" font-weight="900" letter-spacing="-6" fill="#22D3EE"><tspan>52</tspan><tspan dx="20" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="34" font-weight="700" letter-spacing="0" fill="#F8FAFC">分贝</tspan></text>
+  </g>
+  <g id="label" data-pptx-bounds="80 482 500 110">
+    <text x="80" y="520" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="24" font-weight="500" fill="#F8FAFC" text-anchor="start" letter-spacing="0">最高降噪深度</text><text x="80" y="564" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="24" font-weight="400" fill="#94A3B8" text-anchor="start" letter-spacing="0">每秒采样 4,800 次</text>
+  </g>
+</svg>

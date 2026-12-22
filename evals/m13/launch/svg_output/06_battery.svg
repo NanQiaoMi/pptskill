@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#07090F"/>
+  <g id="headline" data-pptx-bounds="80 72 1120 70">
+    <text x="80" y="122" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="48" font-weight="700" fill="#F8FAFC" text-anchor="start" letter-spacing="-1">戴一整天，单耳 4.6 克</text>
+  </g>
+  <g id="metric" data-pptx-bounds="64 190 496 268">
+    <text x="74" y="396" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="200" font-weight="900" letter-spacing="-6" fill="#22D3EE"><tspan>40</tspan><tspan dx="20" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="48" font-weight="700" letter-spacing="0" fill="#F8FAFC">小时</tspan></text>
+  </g>
+  <g id="support" data-pptx-bounds="80 466 480 110">
+    <text x="80" y="506" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="24" font-weight="500" fill="#F8FAFC" text-anchor="start" letter-spacing="0">开启降噪，单次 11 小时</text><text x="80" y="550" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="24" font-weight="400" fill="#94A3B8" text-anchor="start" letter-spacing="0">比上一代轻 18%</text>
+  </g>
+  <g id="battery-chart" data-pptx-bounds="640 210 560 48">
+    <defs><linearGradient id="battery-chart-accent" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0EA5E9"/><stop offset="100%" stop-color="#22D3EE"/></linearGradient></defs>
+    <text x="640" y="234" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="22" font-weight="600" fill="#94A3B8">续航（小时）</text>
+  </g>
+  <g id="battery-chart-r1" data-pptx-bounds="640 258 560 108">
+    <rect x="774.4" y="294" width="100.1" height="36" rx="3" fill="#334155"/>
+    <text x="640" y="319.9" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="22" font-weight="400" fill="#94A3B8">单次</text>
+    <text x="888.5" y="319.9" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="22" font-weight="600" fill="#94A3B8">11</text>
+    <line x1="774.4" y1="258" x2="774.4" y2="366" stroke="#1E293B" stroke-width="1"/>
+  </g>
+  <g id="battery-chart-r2-focus" data-pptx-bounds="640 366 560 108">
+    <rect x="774.4" y="402" width="363.9" height="36" rx="3" fill="url(#battery-chart-accent)"/>
+    <text x="640" y="427.9" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="22" font-weight="700" fill="#F8FAFC">配合充电盒</text>
+    <text x="1152.3" y="432.2" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="34" font-weight="700" fill="#22D3EE">40</text>
+    <line x1="774.4" y1="366" x2="774.4" y2="474" stroke="#1E293B" stroke-width="1"/>
+  </g>
+</svg>

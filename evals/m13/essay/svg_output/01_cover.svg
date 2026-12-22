@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="cover" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F0E6"/>
+  <g id="bench-photo" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">
+    <image href="../images/bench-photo.jpg" x="0" y="0" width="1280" height="720" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+  <g id="headline" data-pptx-bounds="84 250 610 136">
+    <text x="84" y="352" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, SimSun, serif" font-size="92" font-weight="600" fill="#1B1917" letter-spacing="-1">慢一点的工具</text>
+  </g>
+  <g id="subtitle" data-pptx-bounds="84 396 610 180">
+    <text x="84" y="440" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="400" fill="#5F584F">为什么好软件应该让你停下来</text>
+    <rect x="84" y="512" width="64" height="3" fill="#A63D2F"/>
+    <text x="84" y="560" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="600" fill="#1B1917">林澄</text>
+  </g>
+</svg>

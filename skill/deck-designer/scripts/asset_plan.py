@@ -115,6 +115,11 @@ def set_direction(storyboard: dict[str, Any]) -> str:
     return str(imagery.get("set_direction") or "").strip() if isinstance(imagery, dict) else ""
 
 
+def shared_direction(storyboard: dict[str, Any], style: dict[str, Any]) -> str:
+    """The deck's own direction, else the style's: hand-written slots still get one material and light."""
+    return set_direction(storyboard) or SET_DIRECTIONS.get(str(style.get("preset") or ""), "")
+
+
 def image_file(deck: Path, image: dict[str, Any]) -> Path:
     """Where the selected file of a slot is (or will be) stored."""
     if image.get("path"):

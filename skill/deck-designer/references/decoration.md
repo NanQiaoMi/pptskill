@@ -95,6 +95,7 @@
 ### 5.1 写提示词
 
 - 只描述**一个**主体和材质，例如 `frosted glass torus with soft teal inner glow`、`three translucent ribbon swooshes in warm terracotta`、`small ceramic plant pot with eucalyptus sprigs`；
+- 画的是材料里的产品时，先回原文核对它的形态再写：原文有“单耳 4.6 克”“充电盒”，就是入耳式耳机，不能画成头戴式。选候选图时再核对一遍；
 - 颜色与抠图专属材质灯光由流水线根据 `palette` 自动注入（不会注入含背景/地平线的摄影 `image_direction`），不要写背景色；透明底约束段落也由流水线自动追加；
 - 风格与 deck 一致：编辑风用纸、陶瓷、植物、黄铜；科技风用玻璃、金属、发光体、几何体。
 

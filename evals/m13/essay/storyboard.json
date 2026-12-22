@@ -1,0 +1,504 @@
+{
+  "deck": "m12-essay",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "claude",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "好软件应该在该停的地方让人停下来。",
+      "content_units": [
+        "u23"
+      ],
+      "fit_reason": "封面页：标题里的\"慢\"字放大成画面。",
+      "content": {
+        "kicker": "行业分享 · 设计观点",
+        "headline": "慢一点的工具",
+        "subtitle": "为什么好软件应该让你停下来",
+        "byline": "林澄",
+        "glyph": "慢"
+      },
+      "hierarchy": [
+        "headline",
+        "subtitle"
+      ],
+      "density": "anchor",
+      "images": [
+        {
+          "id": "bench-photo",
+          "role": "full-bleed-cover",
+          "kind": "photo",
+          "aspect": "16:9",
+          "safe_zone": "left",
+          "purpose": "用木工台定下“慢”的气质",
+          "prompt": "A wooden hand plane resting on a planed oak board with a few curled shavings, on a workbench in the right third, large empty plain warm plaster wall on the left, soft window light, nobody",
+          "path": "images/bench-photo.jpg"
+        }
+      ],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          }
+        ],
+        "transition": "none"
+      },
+      "notes": "安静开场，停两秒再说话。",
+      "design_intent": {
+        "focal": "慢一点的工具",
+        "feeling": "好奇",
+        "reading_path": "headline→subtitle",
+        "whitespace": "generous"
+      }
+    },
+    {
+      "id": "02_speed",
+      "role": "content",
+      "archetype": "statement",
+      "message": "过去十年，软件几乎只追求一个指标：快。",
+      "content_units": [
+        "u03",
+        "u05"
+      ],
+      "fit_reason": "一个判断、一个字，撑满一页就够。",
+      "content": {
+        "lead": "过去十年，软件只追求一个指标",
+        "hero": "快",
+        "support": "每一次停顿，都被视为流失的信号。"
+      },
+      "hierarchy": [
+        "lead",
+        "word",
+        "support"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "lead",
+            "role": "secondary"
+          },
+          {
+            "id": "word",
+            "role": "hero"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "同一话题继续"
+      },
+      "notes": "说完\"快\"停一下。",
+      "copy": {
+        "headline": "过去十年，软件只追求一个指标",
+        "hero": "快",
+        "support": [
+          "每一次停顿，都被视为流失的信号"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "快",
+        "feeling": "紧张",
+        "reading_path": "lead→hero→support",
+        "whitespace": "generous"
+      }
+    },
+    {
+      "id": "03_craftsman",
+      "role": "content",
+      "archetype": "pull-quote",
+      "message": "适度的阻力让人保持思考。",
+      "content_units": [
+        "u09",
+        "u08"
+      ],
+      "fit_reason": "原文有真实引语，侧注补上木纹的画面。",
+      "content": {
+        "quote": "工具太顺手的时候，手就不思考了。",
+        "attribution": "一位做了三十年家具的老师傅",
+        "note": "正是那一点阻力，让他感觉到木纹的走向。"
+      },
+      "hierarchy": [
+        "quote",
+        "attribution",
+        "margin-note"
+      ],
+      "density": "breathing",
+      "images": [
+        {
+          "id": "grain-photo",
+          "role": "split-visual",
+          "kind": "photo",
+          "aspect": "4:3",
+          "safe_zone": "none",
+          "purpose": "让观众看到引语里说的木纹和阻力",
+          "prompt": "Macro view of a freshly planed oak board, flowing wood grain with one long curled shaving lifting off the surface",
+          "path": "images/grain-photo.jpg"
+        }
+      ],
+      "motion": {
+        "units": [
+          {
+            "id": "quote",
+            "role": "hero"
+          },
+          {
+            "id": "attribution",
+            "role": "secondary"
+          },
+          {
+            "id": "margin-note",
+            "role": "supporting"
+          }
+        ],
+        "transition": "section",
+        "why": "情绪从紧张转到温暖，故事在这里转折"
+      },
+      "notes": "用木匠的故事过渡到软件。",
+      "copy": {
+        "headline": "工具太顺手的时候，手就不思考了",
+        "hero": "手就不思考了",
+        "support": [
+          "正是那一点阻力，让他感觉到木纹的走向"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "手就不思考了",
+        "feeling": "温暖",
+        "reading_path": "quote→attribution→note",
+        "whitespace": "balanced"
+      }
+    },
+    {
+      "id": "04_good_friction",
+      "role": "content",
+      "archetype": "editorial-spread",
+      "message": "撤回、确认、审查都是有意保留的摩擦，为了让人多想一秒。",
+      "content_units": [
+        "u10",
+        "u11"
+      ],
+      "fit_reason": "一个主张带三个例子，主张占大头，例子退到侧栏。",
+      "content": {
+        "headline": "有些摩擦，是故意留下的",
+        "hero": "多想一秒",
+        "support": "在不可逆的动作之前",
+        "list": [
+          "撤回倒计时｜发邮件之前",
+          "确认框｜删除文件之前",
+          "代码审查｜提交代码之前"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "pause",
+        "examples"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "pause",
+            "role": "hero"
+          },
+          {
+            "id": "examples",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "同一话题继续"
+      },
+      "notes": "三个例子都是大家每天遇到的。",
+      "copy": {
+        "headline": "有些摩擦，是故意留下的",
+        "hero": "多想一秒",
+        "support": [
+          "在不可逆的动作之前"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "多想一秒",
+        "feeling": "释然",
+        "reading_path": "hero→headline→examples",
+        "whitespace": "balanced"
+      }
+    },
+    {
+      "id": "05_lost_pauses",
+      "role": "content",
+      "archetype": "table-matrix",
+      "message": "每一处便利都换走了一次停下来想的机会。",
+      "content_units": [
+        "u12",
+        "u13",
+        "u14",
+        "u15"
+      ],
+      "fit_reason": "三个功能都有\"得到\"和\"失去\"两面，对照表最诚实。",
+      "content": {
+        "headline": "每省一步，就少一次停顿",
+        "rows": [
+          "一键转发｜几秒抵达上千人｜停下来核实",
+          "无限滚动｜不用再翻页｜决定何时离开",
+          "自动补全｜替我们写完句子｜自己选择措辞"
+        ],
+        "close": "单独看都合理，合在一起，却让我们越来越少\"想一想再做\"。"
+      },
+      "hierarchy": [
+        "headline",
+        "ledger",
+        "close"
+      ],
+      "density": "dense",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "ledger",
+            "role": "secondary"
+          },
+          {
+            "id": "close",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "同一话题继续"
+      },
+      "notes": "不是批评这些功能，是看清代价。",
+      "copy": {
+        "headline": "每省一步，就少一次停顿",
+        "hero": "每省一步，就少一次停顿",
+        "support": [
+          "单独看都合理"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "每省一步，就少一次停顿",
+        "feeling": "冷静",
+        "reading_path": "headline→ledger→close",
+        "whitespace": "compact"
+      }
+    },
+    {
+      "id": "06_good_slow",
+      "role": "content",
+      "archetype": "three-pillar",
+      "message": "好的慢只在不可逆前出现、给出信息、熟手可以跳过。",
+      "content_units": [
+        "u18"
+      ],
+      "fit_reason": "恰好三个特征；用第二个特征里的例子当主角，避免三栏等权。",
+      "content": {
+        "headline": "好的慢，会告诉你后果",
+        "hero": "1,200 人",
+        "hero_note": "将收到这封邮件",
+        "versus": "胜过一句\"确定发送吗\"",
+        "traits": [
+          "只在不可逆的动作之前出现",
+          "给人信息，而不只是确定 / 取消",
+          "熟手可跳过，新手不会误跳"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "example",
+        "traits"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "example",
+            "role": "hero"
+          },
+          {
+            "id": "traits",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "同一话题继续"
+      },
+      "notes": "1,200 人的例子最容易记住。",
+      "copy": {
+        "headline": "好的慢，会告诉你后果",
+        "hero": "1,200 人",
+        "support": [
+          "将收到这封邮件"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "1,200 人",
+        "feeling": "专注",
+        "reading_path": "hero→headline→traits",
+        "whitespace": "balanced"
+      }
+    },
+    {
+      "id": "07_question",
+      "role": "content",
+      "archetype": "callout-focus",
+      "message": "设计评审时多问一句：省掉之后，用户还有机会改主意吗？",
+      "content_units": [
+        "u20",
+        "u21"
+      ],
+      "fit_reason": "整页只留一个问题，让听众自己回答。",
+      "content": {
+        "kicker": "这一步省掉之后，",
+        "hero": "用户还有机会改主意吗？",
+        "support": "如果答案是没有，这一步也许不该省。"
+      },
+      "hierarchy": [
+        "setup",
+        "question",
+        "support"
+      ],
+      "density": "anchor",
+      "images": [
+        {
+          "id": "plane",
+          "role": "hero-cutout",
+          "kind": "cutout",
+          "aspect": "1:1",
+          "purpose": "回到老师傅的工具，提醒人停一下",
+          "prompt": "One traditional wooden hand plane with a brass blade cap and a single curled wood shaving, side three-quarter view, complete object",
+          "placement": "hero-object",
+          "path": "images/plane.png"
+        }
+      ],
+      "motion": {
+        "units": [
+          {
+            "id": "setup",
+            "role": "secondary"
+          },
+          {
+            "id": "question",
+            "role": "hero"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          },
+          {
+            "id": "asset-plane",
+            "role": "visual"
+          }
+        ],
+        "transition": "default",
+        "why": "同一话题继续"
+      },
+      "notes": "念完问题，留三秒沉默。",
+      "copy": {
+        "headline": "用户还有机会改主意吗？",
+        "hero": "改主意吗？",
+        "support": [
+          "如果答案是没有，这一步也许不该省"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "改主意吗？",
+        "feeling": "好奇",
+        "reading_path": "setup→hero→support",
+        "whitespace": "generous"
+      },
+      "morph_to_next": {
+        "asset-plane": {
+          "key": "asset-plane",
+          "to": "asset-plane"
+        }
+      }
+    },
+    {
+      "id": "08_closing",
+      "role": "ending",
+      "archetype": "pull-quote",
+      "message": "快是手艺，慢是分寸。",
+      "content_units": [
+        "u22",
+        "u23"
+      ],
+      "fit_reason": "用原文结尾的引语收束，后半句放大。",
+      "content": {
+        "quote_a": "快是手艺，",
+        "quote_b": "慢是分寸。",
+        "attribution": "老师傅",
+        "support": "在你该停的地方，让你停下来。"
+      },
+      "hierarchy": [
+        "quote",
+        "attribution"
+      ],
+      "density": "anchor",
+      "images": [
+        {
+          "id": "plane-carry",
+          "role": "carry-cutout",
+          "kind": "cutout",
+          "aspect": "1:1",
+          "purpose": "结尾回扣老师傅的话",
+          "reuse_of": "plane",
+          "placement": "carry"
+        }
+      ],
+      "motion": {
+        "units": [
+          {
+            "id": "quote",
+            "role": "hero"
+          },
+          {
+            "id": "attribution",
+            "role": "secondary"
+          },
+          {
+            "id": "asset-plane",
+            "role": "decor"
+          }
+        ],
+        "transition": "continuity",
+        "why": "两页用同一件素材，让它从上一页移到这里"
+      },
+      "notes": "说完就结束，不加总结。",
+      "design_intent": {
+        "focal": "慢是分寸",
+        "feeling": "释然",
+        "reading_path": "quote→attribution",
+        "whitespace": "generous"
+      }
+    }
+  ]
+}

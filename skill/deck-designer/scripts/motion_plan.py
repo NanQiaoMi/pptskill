@@ -40,7 +40,7 @@ _STEP_RE = re.compile(
 _YEAR_RE = re.compile(r"(?<!\d)((?:19|20)\d\d)\s*年")
 _QUARTER_RE = re.compile(r"\bQ([1-4])\b", re.I)
 _NUMBER_RE = re.compile(r"\d[\d,]*(?:\.\d+)?\s*[%％]?")
-_TURNS = {"紧张": {"释然", "温暖", "震撼"}, "好奇": {"释然", "震撼"}}
+_TURNS = {"紧张": {"释然", "温暖", "震撼"}, "好奇": {"释然", "震撼"}, "释然": {"震撼"}}
 
 
 @dataclass
@@ -121,7 +121,8 @@ def _relation(deck: Path, before: dict[str, Any], after: dict[str, Any]) -> Sugg
     if before.get("archetype") == after.get("archetype") and after.get("archetype") in ("timeline", "process-flow"):
         return Suggestion(slide_id, "advance", "两页是同一条流程的前后段")
     feelings = [str((s.get("design_intent") or {}).get("feeling") or "") for s in (before, after)]
-    if feelings[1] in _TURNS.get(feelings[0], ()):
+    # The page after the cover starts the talk; nothing has turned yet.
+    if before.get("role") != "cover" and feelings[1] in _TURNS.get(feelings[0], ()):
         return Suggestion(slide_id, "section", f"情绪从{feelings[0]}转到{feelings[1]}，故事在这里转折")
     return Suggestion(slide_id, "default", "同一话题继续")
 
