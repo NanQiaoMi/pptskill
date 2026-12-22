@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F0E6"/>
+  <g id="masthead" data-pptx-role="header" data-pptx-bounds="84 48 336 32">
+    <text x="84" y="72" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="600" letter-spacing="1.2" fill="#A63D2F">卷六 · 经营之道</text>
+  </g>
+  <g id="headline" data-pptx-bounds="84 104 340 268">
+    <text x="84" y="164" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="56" font-weight="600" letter-spacing="-0.8" fill="#1B1917">一座小城，<tspan x="84" dy="78">靠三件事</tspan><tspan x="84" dy="78">活了过来</tspan></text>
+  </g>
+  <g id="aside" data-pptx-bounds="84 476 336 116">
+    <rect x="84" y="480" width="64" height="2" fill="#A63D2F"/>
+    <text x="84" y="528" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#5F584F">没有哪件是大生意，<tspan x="84" dy="36">合在一起就够了。</tspan></text>
+  </g>
+  <g id="p1" data-pptx-bounds="464 72 732 160">
+    <image href="images/spread-potter.jpg" x="464" y="72" width="272" height="160" preserveAspectRatio="xMidYMid slice"/>
+    <text x="776" y="114" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="36" font-weight="600" fill="#1B1917">合租一口窑</text>
+    <text x="776" y="164" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#5F584F">四位陶艺师分摊柴火，<tspan x="776" dy="38">每月只烧两次，窑没再冷过。</tspan></text>
+  </g>
+  <g id="p2" data-pptx-bounds="464 252 732 160">
+    <image href="images/split-weaving.jpg" x="464" y="252" width="272" height="160" preserveAspectRatio="xMidYMid slice"/>
+    <text x="776" y="294" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="36" font-weight="600" fill="#1B1917">把布卖给家</text>
+    <text x="776" y="344" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#5F584F">老布不再等节庆，<tspan x="776" dy="38">改做窗帘与桌旗，全年有单。</tspan></text>
+  </g>
+  <g id="p3" data-pptx-bounds="464 432 732 160">
+    <image href="images/closing-tea.jpg" x="464" y="432" width="272" height="160" preserveAspectRatio="xMidYMid slice"/>
+    <text x="776" y="474" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="36" font-weight="600" fill="#1B1917">留人住三晚</text>
+    <text x="776" y="524" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#5F584F">访客亲手做一件器物，<tspan x="776" dy="38">走时带走，来年带朋友回来。</tspan></text>
+  </g>
+  <g id="folio" data-pptx-role="footer" data-pptx-bounds="84 628 1112 40">
+    <rect x="84" y="628" width="1112" height="1" fill="#C9BFA9"/>
+    <text x="84" y="658" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5F584F">青溪手工艺合作社访谈整理（示例内容）</text>
+    <text x="1196" y="658" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5F584F">09 / 12</text>
+  </g>
+</svg>

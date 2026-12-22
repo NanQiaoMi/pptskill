@@ -32,3 +32,16 @@
 | `timeline` | 4 | 4 | 5 | 5 | 5 | 4 | 5 | 4 | **4.50** |
 | `closing-cta` | 5 | 5 | 5 | 4 | 5 | 5 | 5 | 5 | **4.88** |
 | **整套均值** | | | | | | | | | **4.80** |
+
+## 构图变体（M13 PR K）
+
+同一原型的另一种摆法，文件名为 `<原型>--<构图>`（默认构图不带后缀）。分镜写了 `composition` 时，画页规范和视觉评审会优先取对应的这一张。
+
+| 原型 | 构图 | 文件 | 教学要点 |
+|---|---|---|---|
+| `three-pillar` | `rows` | [SVG](three-pillar--rows.svg) · [PNG](three-pillar--rows.png) · [说明](three-pillar--rows.md) | 左题右列：竖栏标题 + 三行图文 |
+| `two-column-compare` | `stacked` | [SVG](two-column-compare--stacked.svg) · [PNG](two-column-compare--stacked.png) · [说明](two-column-compare--stacked.md) | 上下两行：3 格对 76 格的数量图 |
+| `cover-hero` | `half-bleed` | [SVG](cover-hero--half-bleed.svg) · [PNG](cover-hero--half-bleed.png) · [说明](cover-hero--half-bleed.md) | 半幅出血：右 7 栏夜景 + 左栏竖向标题 |
+| `pull-quote` | `portrait` | [SVG](pull-quote--portrait.svg) · [PNG](pull-quote--portrait.png) · [说明](pull-quote--portrait.md) | 人像配语：左侧照片出血 + 右侧大引语 |
+
+自动化检查：`deck_lint.py`（含 `--craft`）0 error / 0 warning；`engine.py quality-check --stage final` 0 error。上文的八维评分只覆盖最初的 8 页，不含这 4 页。

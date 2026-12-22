@@ -967,33 +967,36 @@ def _find_exemplar_bundle(
     exemplars_dir: Path,
     style_ids: list[str],
     archetype: str,
+    composition_id: str | None = None,
 ) -> dict[str, Any] | None:
-    """Look up <exemplars_dir>/<style_id>/<archetype>.{svg,png,md}."""
+    """Look up <exemplars_dir>/<style_id>/<archetype>[--<composition>].{svg,png,md}."""
+    import composition  # noqa: PLC0415
 
     if not archetype or not exemplars_dir.is_dir():
         return None
-    for style_id in style_ids:
-        style_dir = exemplars_dir / style_id
-        if not style_dir.is_dir():
-            continue
-        svg_path = style_dir / f"{archetype}.svg"
-        png_path = style_dir / f"{archetype}.png"
-        md_path = style_dir / f"{archetype}.md"
-        if not md_path.is_file():
-            alt_md = style_dir / f"{archetype}.notes.md"
-            if alt_md.is_file():
-                md_path = alt_md
-        found_svg = svg_path.resolve() if svg_path.is_file() else None
-        found_png = png_path.resolve() if png_path.is_file() else None
-        found_md = md_path.resolve() if md_path.is_file() else None
-        if found_svg or found_png or found_md:
-            return {
-                "style_id": style_id,
-                "archetype": archetype,
-                "svg": found_svg,
-                "png": found_png,
-                "md": found_md,
-            }
+    for name in composition.exemplar_names(exemplars_dir, style_ids, archetype, composition_id):
+        for style_id in style_ids:
+            style_dir = exemplars_dir / style_id
+            if not style_dir.is_dir():
+                continue
+            svg_path = style_dir / f"{name}.svg"
+            png_path = style_dir / f"{name}.png"
+            md_path = style_dir / f"{name}.md"
+            if not md_path.is_file():
+                alt_md = style_dir / f"{name}.notes.md"
+                if alt_md.is_file():
+                    md_path = alt_md
+            found_svg = svg_path.resolve() if svg_path.is_file() else None
+            found_png = png_path.resolve() if png_path.is_file() else None
+            found_md = md_path.resolve() if md_path.is_file() else None
+            if found_svg or found_png or found_md:
+                return {
+                    "style_id": style_id,
+                    "archetype": name,
+                    "svg": found_svg,
+                    "png": found_png,
+                    "md": found_md,
+                }
     return None
 
 
@@ -1135,6 +1138,8 @@ def authoring_brief(
 ) -> Path:
     """Write the authoritative page-authoring specification for Quick SVG work."""
 
+    import composition  # noqa: PLC0415
+
     deck = _resolve_deck_path(deck_dir, must_exist=True)
     _load_valid_json(deck / "brief.json", "brief")
     style = _load_valid_json(deck / "style.json", "style")
@@ -1187,14 +1192,16 @@ def authoring_brief(
         ]
 
     # Collect archetypes in first-seen order along with slides using them
-    archetype_slides: dict[str, list[str]] = {}
-    for slide in target_slides:
-        arch = str(slide["archetype"])
-        archetype_slides.setdefault(arch, []).append(str(slide["id"]))
+    def layout_key(slide: dict[str, Any]) -> tuple[str, str]:
+        return str(slide["archetype"]), str(slide.get("composition") or "")
 
-    exemplar_by_archetype: dict[str, dict[str, Any] | None] = {
-        arch: _find_exemplar_bundle(resolved_exemplars_dir, style_ids, arch)
-        for arch in archetype_slides
+    archetype_slides: dict[tuple[str, str], list[str]] = {}
+    for slide in target_slides:
+        archetype_slides.setdefault(layout_key(slide), []).append(str(slide["id"]))
+
+    exemplar_by_layout: dict[tuple[str, str], dict[str, Any] | None] = {
+        key: _find_exemplar_bundle(resolved_exemplars_dir, style_ids, *key)
+        for key in archetype_slides
     }
 
     if flagship:
@@ -1510,11 +1517,13 @@ def authoring_brief(
         ]
     )
 
-    for arch, slide_ids in archetype_slides.items():
+    shown: set[tuple[str, str]] = set()
+    for (arch, comp_id), slide_ids in archetype_slides.items():
         used_by = ", ".join(f"`{sid}`" for sid in slide_ids)
-        lines.append(f"### Archetype `{arch}` (used by: {used_by})")
+        comp_note = f" / composition `{comp_id}`" if comp_id else ""
+        lines.append(f"### Archetype `{arch}`{comp_note} (used by: {used_by})")
         lines.append("")
-        bundle = exemplar_by_archetype.get(arch)
+        bundle = exemplar_by_layout.get((arch, comp_id))
         if not bundle:
             expected_rel = f"references/exemplars/{preset_id}/{arch}.{{svg,png,md}}"
             lines.extend(
@@ -1529,6 +1538,15 @@ def authoring_brief(
             continue
 
         lines.append(f"- Matched exemplar: `{bundle['style_id']}/{bundle['archetype']}`")
+        if comp_id and bundle["archetype"] != f"{arch}--{comp_id}" and not composition.is_default(arch, comp_id):
+            lines.append(
+                f"- This page shows another composition: take its finish, and place the modules by the zones of "
+                f"`{comp_id}` in Section 7."
+            )
+        if (bundle["style_id"], bundle["archetype"]) in shown:
+            lines.extend(["- Same exemplar as above; see its source there.", ""])
+            continue
+        shown.add((bundle["style_id"], bundle["archetype"]))
         if bundle["png"]:
             lines.append(
                 f"- **Inspect PNG before authoring**: `{_display_path(bundle['png'])}` "
@@ -1620,7 +1638,7 @@ def authoring_brief(
             indent=2,
             sort_keys=True,
         )
-        bundle = exemplar_by_archetype.get(arch)
+        bundle = exemplar_by_layout.get(layout_key(slide))
         exemplar_line = (
             f"- Reference exemplar PNG: `{_display_path(bundle['png'])}`"
             if bundle and bundle.get("png")
@@ -1639,6 +1657,7 @@ def authoring_brief(
                 exemplar_line,
                 f"- Density: `{slide['density']}`",
                 f"- Core message: {slide['message']}",
+                *composition.spec_lines(slide, style),
                 *_copy_spec_lines(slide),
                 f"- Root role: "
                 f"`data-pptx-page-role=\"{slide['role']}\"`",

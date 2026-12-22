@@ -932,7 +932,7 @@ def test_flagship_exemplars_pass_vertical_balance(svg_path: Path) -> None:
     findings: list[deck_lint.LintFinding] = []
     deck_lint._check_content_vertical_balance(
         root,
-        {"id": svg_path.stem, "archetype": svg_path.stem},
+        {"id": svg_path.stem, "archetype": svg_path.stem.split("--")[0]},
         text_layouts,
         rects,
         canvas,

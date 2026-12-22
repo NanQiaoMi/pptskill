@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#07090F"/>
+  <g id="left" data-pptx-bounds="0 0 640 432">
+    <rect x="0" y="0" width="640" height="432" fill="#151C2C"/>
+    <text x="80" y="112" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="500" fill="#94A3B8">上一代分立域控</text>
+    <text x="80" y="240" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="128" font-weight="900" letter-spacing="-4" fill="#CBD5E1">68<tspan font-size="64" dx="14" letter-spacing="0">ms</tspan></text>
+    <text x="80" y="312" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#CBD5E1">60 km/h 时，先滑出 1.13 米</text>
+    <rect x="80" y="344" width="452" height="14" fill="#64748B"/>
+  </g>
+  <g id="right" data-pptx-bounds="640 0 640 432">
+    <rect x="640" y="0" width="640" height="432" fill="#22D3EE"/>
+    <text x="704" y="112" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="700" fill="#07090F">星衡 X3 中央平台</text>
+    <text x="704" y="240" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="128" font-weight="900" letter-spacing="-4" fill="#07090F">11.8<tspan font-size="64" dx="14" letter-spacing="0">ms</tspan></text>
+    <text x="704" y="312" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="700" fill="#07090F">同样车速，只滑出 0.20 米</text>
+    <rect x="704" y="344" width="80" height="14" fill="#07090F"/>
+  </g>
+  <g id="headline" data-pptx-bounds="80 480 760 112">
+    <text x="80" y="556" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="64" font-weight="900" letter-spacing="-1.2" fill="#F8FAFC">刹车，早了将近一米</text>
+  </g>
+  <g id="verdict" data-pptx-bounds="880 480 320 112">
+    <text x="1200" y="520" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#94A3B8">从看见障碍<tspan x="1200" dy="38">到发出刹车指令</tspan></text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="80 624 1120 32">
+    <text x="80" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#94A3B8">同等城市领航工况 · 色条按滑行距离等比绘制 · 示例数据</text>
+    <text x="1200" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#94A3B8">10 / 12</text>
+  </g>
+</svg>

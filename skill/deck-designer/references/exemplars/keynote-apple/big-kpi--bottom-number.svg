@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F5F7"/>
+  <g id="label" data-pptx-bounds="100 80 616 160">
+    <text x="100" y="136" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="56" font-weight="700" letter-spacing="-1" fill="#1D1D1F">整块导光板，<tspan x="100" dy="76">比三枚硬币叠起来还薄</tspan></text>
+  </g>
+  <g id="context" data-pptx-bounds="744 80 436 136">
+    <rect x="744" y="84" width="48" height="3" fill="#0066CC"/>
+    <text x="744" y="128" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">光从侧面进入，在板内走完全程，<tspan x="744" dy="40">再均匀地落到书页上。</tspan></text>
+  </g>
+  <g id="metric" data-pptx-bounds="84 256 640 448">
+    <text x="88" y="580" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="300" font-weight="700" letter-spacing="-12" fill="#0066CC">4.2<tspan font-size="56" dx="18" letter-spacing="0" fill="#1D1D1F">mm</tspan></text>
+  </g>
+  <g id="scale" data-pptx-bounds="760 372 420 232">
+    <text x="760" y="396" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">常规灯板 12 mm</text>
+    <rect x="760" y="412" width="420" height="108" fill="#C7C7CC"/>
+    <text x="760" y="566" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="600" fill="#0066CC">Lumen S1  4.2 mm</text>
+    <rect x="760" y="582" width="420" height="38" fill="#0066CC"/>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="760 640 420 32">
+    <text x="1180" y="662" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">两条色带厚度按同一比例绘制 · 示例数据</text>
+  </g>
+</svg>

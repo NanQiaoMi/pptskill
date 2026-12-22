@@ -634,6 +634,18 @@ def _check_storyboard(data: dict[str, Any], result: ValidationResult) -> None:
                 )
             previous_prefix = prefix
 
+        chosen = slide.get("composition")
+        if chosen is not None:
+            import composition  # noqa: PLC0415
+
+            options = composition.CATALOG.get(str(slide.get("archetype")), ())
+            if chosen not in {option.id for option in options}:
+                known = ", ".join(option.id for option in options) or "none: this archetype has a single layout"
+                result.errors.append(
+                    f"{slide_id}: composition {chosen!r} does not belong to archetype "
+                    f"{slide.get('archetype')!r} (choose from: {known})"
+                )
+
         motion = slide.get("motion")
         units = motion.get("units", []) if isinstance(motion, dict) else []
         unit_ids: list[str] = []

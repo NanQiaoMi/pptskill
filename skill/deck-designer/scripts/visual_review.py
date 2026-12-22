@@ -263,13 +263,17 @@ def _find_exemplar(
     exemplars_dir: Path,
     style_ids: list[str],
     archetype: str,
+    composition_id: str | None = None,
 ) -> tuple[Path | None, str | None]:
+    import composition  # noqa: PLC0415
+
     if not archetype or archetype == "unknown" or not exemplars_dir.is_dir():
         return None, None
-    for style_id in style_ids:
-        candidate = exemplars_dir / style_id / f"{archetype}.png"
-        if candidate.is_file():
-            return candidate, f"{style_id}/{archetype}"
+    for name in composition.exemplar_names(exemplars_dir, style_ids, archetype, composition_id):
+        for style_id in style_ids:
+            candidate = exemplars_dir / style_id / f"{name}.png"
+            if candidate.is_file():
+                return candidate, f"{style_id}/{name}"
     return None, None
 
 
@@ -936,7 +940,7 @@ def build_review_packet(
         archetype = str(slide.get("archetype") or "unknown")
         snap_path = snapshots_dir / f"{slide_id}.png"
         exemplar_path, exemplar_label = _find_exemplar(
-            resolved_exemplars_dir, style_ids, archetype
+            resolved_exemplars_dir, style_ids, archetype, slide.get("composition")
         )
         if exemplar_path is not None:
             exemplars_matched += 1

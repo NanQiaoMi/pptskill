@@ -23,3 +23,16 @@
 - **整套视觉评审均分**：**4.94 / 5.00**（8/8 通过，任意维度 ≥ 4，详见 `work/cn-launch-stage-ex/validation/visual_review.md`）。
 - **自动化检查**：`deck_lint.py` 0 error / 0 warning；`engine.py quality-check --stage final` 0 blocking error。
 - **配图资产**（均位于 `images/`，1 张暗场实拍 JPEG + 2 枚 M8 原生透明通道 RGBA PNG，合计 582.9 KB，单张均 ≤ 300 KB）：`xingheng-cover.jpg` (36.8 KB)、`xingheng-chip-cutout.png` (270.0 KB, 560×419 RGBA)、`xingheng-ring-cutout.png` (276.2 KB, 500×493 RGBA)。
+
+## 构图变体（M13 PR K）
+
+同一原型的另一种摆法，文件名为 `<原型>--<构图>`（默认构图不带后缀）。分镜写了 `composition` 时，画页规范和视觉评审会优先取对应的这一张。
+
+| 原型 | 构图 | 文件 | 教学要点 |
+|---|---|---|---|
+| `three-pillar` | `columns` | [SVG](three-pillar.svg) · [PNG](three-pillar.png) · [说明](three-pillar.md) | 三栏并列：点阵、环形、双环三个图形领读 |
+| `two-column-compare` | `versus` | [SVG](two-column-compare--versus.svg) · [PNG](two-column-compare--versus.png) · [说明](two-column-compare--versus.md) | 两半对撞：灰蓝与极光青各占半屏 |
+| `big-kpi` | `right-number` | [SVG](big-kpi--right-number.svg) · [PNG](big-kpi--right-number.png) · [说明](big-kpi--right-number.md) | 左注右数：300px 巨数靠右 + 功耗色条 |
+| `closing-cta` | `action-band` | [SVG](closing-cta--action-band.svg) · [PNG](closing-cta--action-band.png) · [说明](closing-cta--action-band.md) | 底部行动带：青色出血色带承载行动 |
+
+自动化检查：`deck_lint.py`（含 `--craft`）0 error / 0 warning；`engine.py quality-check --stage final` 0 error。上文的八维评分只覆盖最初的 8 页，不含这 4 页。

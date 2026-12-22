@@ -204,8 +204,7 @@ def test_exemplar_svg_contract_and_image_assets(style_id: str) -> None:
     style_dir = EXEMPLARS_ROOT / style_id
     referenced: set[Path] = set()
 
-    for archetype in ARCHETYPES:
-        svg_path = style_dir / f"{archetype}.svg"
+    for svg_path in sorted(style_dir.glob("*.svg")):
         raw = svg_path.read_text(encoding="utf-8")
         assert "<style" not in raw.lower(), f"{svg_path.name} must not contain <style>"
         assert ' class="' not in raw, f"{svg_path.name} must not use class attributes"

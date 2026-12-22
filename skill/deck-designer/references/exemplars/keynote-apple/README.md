@@ -23,3 +23,16 @@
 - **整套视觉评审均分**：**4.89 / 5.00**（8/8 通过，任意维度 ≥ 4，详见 `work/keynote-apple-ex/validation/visual_review.md`）。
 - **自动化检查**：`deck_lint.py` 0 error / 0 warning；`engine.py quality-check --stage final` 0 blocking error。
 - **配图资产**（均位于 `images/`，定向羽化并压缩为 JPEG q=85，合计 63.3 KB）：`lumen-hero.jpg` (10.6 KB)、`lumen-optics.jpg` (25.6 KB)、`lumen-craft.jpg` (27.0 KB)。
+
+## 构图变体（M13 PR K）
+
+同一原型的另一种摆法，文件名为 `<原型>--<构图>`（默认构图不带后缀）。分镜写了 `composition` 时，画页规范和视觉评审会优先取对应的这一张。
+
+| 原型 | 构图 | 文件 | 教学要点 |
+|---|---|---|---|
+| `three-pillar` | `lead` | [SVG](three-pillar--lead.svg) · [PNG](three-pillar--lead.png) · [说明](three-pillar--lead.md) | 一主两辅：7 栏产品图 + 右侧两条细线短文 |
+| `two-column-compare` | `tilted` | [SVG](two-column-compare--tilted.svg) · [PNG](two-column-compare--tilted.png) · [说明](two-column-compare--tilted.md) | 4:8 偏重一边：右侧深色出血 + 九点照度图 |
+| `big-kpi` | `bottom-number` | [SVG](big-kpi--bottom-number.svg) · [PNG](big-kpi--bottom-number.png) · [说明](big-kpi--bottom-number.md) | 数字压底：300px 巨数 + 等比厚度色带 |
+| `data-spotlight` | `chart-left` | [SVG](data-spotlight--chart-left.svg) · [PNG](data-spotlight--chart-left.png) · [说明](data-spotlight--chart-left.md) | 左图右数：光谱曲线 + 右侧窄栏结论 |
+
+自动化检查：`deck_lint.py`（含 `--craft`）0 error / 0 warning；`engine.py quality-check --stage final` 0 error。上文的八维评分只覆盖最初的 8 页，不含这 4 页。
