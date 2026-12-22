@@ -783,11 +783,10 @@ def _check_cutouts(
             )
         )
 
-    by_name = {
-        Path(str(image.get("path") or f"images/{image.get('id')}.png")).name: image
-        for image in cutouts
-    }
-    text_points = [_text_anchor(box) for box in _visible_text_boxes(root)]
+    import asset_plan  # noqa: PLC0415
+
+    by_name = {asset_plan.image_file(deck, image).name: image for image in cutouts}
+    texts = [(_text_anchor(box), _estimate_text_bbox(box)) for box in _visible_text_boxes(root)]
     for box in _walk(root):
         element = box.element
         if _local_name(element.tag) != "image" or box.hidden:
@@ -857,9 +856,14 @@ def _check_cutouts(
         top = box.ty + box.sy * y
         right = left + box.sx * width
         bottom = top + box.sy * height
-        covered = sum(
-            1 for px, py in text_points if left <= px <= right and top <= py <= bottom
-        )
+        near = [area for (px, py), area in texts if left <= px <= right and top <= py <= bottom]
+        if near and info is not None and info[1]:
+            # Text in a transparent part of the PNG (inside a ring, beside a curve) is not covered.
+            import asset_kit  # noqa: PLC0415
+
+            outline = asset_kit.Asset(png_path)
+            near = [area for area in near if outline.touches((left, top, right, bottom), area)]
+        covered = len(near)
         if covered:
             findings.append(
                 LintFinding(
@@ -2502,7 +2506,9 @@ def _check_whitespace_ratio(
         tag = _local_name(box.element.tag)
         if tag not in {"circle", "ellipse"}:
             continue
-        has_fill, _ = _has_visible_fill(box.element, box.ancestors)
+        has_fill, fill_raw = _has_visible_fill(box.element, box.ancestors)
+        if _is_in_decoration(box.element, box.ancestors) and str(fill_raw).startswith("url("):
+            continue  # a soft glow is still empty space
         if not has_fill or _effective_fill_opacity(box) < 0.15:
             continue
         cx = _number(box.element.get("cx"), 0.0) or 0.0
@@ -3538,6 +3544,107 @@ def _check_asset_plan(
             )
 
 
+def _check_asset_look(
+    deck: Path,
+    storyboard: dict[str, Any],
+    style: dict[str, Any] | None,
+    pages: list[tuple[dict[str, Any], ET.Element]],
+    findings: list[LintFinding],
+) -> None:
+    """PR R: placed assets are visible, not sticker-sized, and look like one set."""
+    import asset_kit  # noqa: PLC0415
+    import asset_plan  # noqa: PLC0415
+
+    if asset_plan.imagery_mode(deck) is None:
+        return
+    style = style or {}
+    background = _normalize_color((style.get("palette") or {}).get("bg")) or "#FFFFFF"
+    distinct: set[str] = set()
+    for slide, root in pages:
+        slide_id = str(slide.get("id"))
+        canvas_w, canvas_h = _canvas_size(root)
+        files = {
+            path.name: (image, path)
+            for image in slide.get("images") or []
+            if image.get("kind") == "cutout"
+            and (path := asset_plan.image_file(deck, image)).is_file()
+        }
+        on_photo = any(
+            shape.kind == "image" and shape.width >= 0.85 * canvas_w and shape.height >= 0.85 * canvas_h
+            for shape in _page_shapes(root)
+        )
+        for box in _walk(root):
+            element = box.element
+            name = Path(element.get("href") or element.get(_XLINK_HREF) or "").name
+            if _local_name(element.tag) != "image" or box.hidden or name not in files:
+                continue
+            image, path = files[name]
+            distinct.add(name)
+            try:
+                asset = asset_kit.Asset(path)
+            except (OSError, ValueError):
+                continue
+            left, top, right, bottom = asset.visible
+            shown = max(
+                (right - left) * abs(box.sx) * (_number(element.get("width"), 0.0) or 0.0),
+                (bottom - top) * abs(box.sy) * (_number(element.get("height"), 0.0) or 0.0),
+            ) * 1280 / canvas_w
+            if shown < asset_kit.MIN_VISIBLE_EDGE:
+                findings.append(
+                    LintFinding(
+                        code="ASSET_TOO_SMALL",
+                        severity="warning",
+                        owning_layer="svg",
+                        slide_id=slide_id,
+                        message=(
+                            f"asset {image.get('id')!r} is only {shown:.0f}px on its long side and reads as a "
+                            f"sticker (min {asset_kit.MIN_VISIBLE_EDGE:.0f}px); enlarge it or remove it."
+                        ),
+                    )
+                )
+            if on_photo or _effective_opacity(box) <= CUTOUT_OVER_TEXT_MAX_OPACITY:
+                continue
+            ratio = asset_kit.contrast_with(path, background)
+            if ratio < asset_kit.MIN_CONTRAST:
+                findings.append(
+                    LintFinding(
+                        code="ASSET_LOW_CONTRAST",
+                        severity="warning",
+                        owning_layer="storyboard",
+                        slide_id=slide_id,
+                        message=(
+                            f"asset {image.get('id')!r} almost disappears on {background} "
+                            f"({ratio:.2f}:1 at its clearest, min {asset_kit.MIN_CONTRAST}); choose the other "
+                            "candidate or ask for a rim light / darker material."
+                        ),
+                    )
+                )
+    if len(distinct) < 2:
+        return
+    problems = []
+    preset = str(style.get("preset") or "")
+    limit = asset_plan.STYLE_BUDGETS.get(preset, asset_plan.DEFAULT_BUDGET)[1]
+    if len(distinct) > limit:
+        problems.append(f"{len(distinct)} different assets (this style: at most {limit}); reuse one with reuse_of")
+    if not asset_plan.set_direction(storyboard):
+        problems.append("no imagery.set_direction, so material and light were not shared")
+    if problems:
+        findings.append(
+            LintFinding(
+                code="ASSET_SET_MIXED",
+                severity="warning",
+                owning_layer="storyboard",
+                message="transparent assets may not look like one set: " + "; ".join(problems) + ".",
+            )
+        )
+
+
+def _page_shapes(root: ET.Element) -> list[Any]:
+    import page_visuals  # noqa: PLC0415 - imports this module
+
+    return page_visuals.shapes(root)
+
+
 def _imagery_report_line(deck: Path) -> str | None:
     """What the user should know about generated images, for the QA report."""
     import asset_plan  # noqa: PLC0415
@@ -3714,6 +3821,7 @@ def lint_deck(
     if craft and craft_pages:
         _check_visual_craft(craft_pages, config, findings)
     _check_asset_plan(deck, storyboard, craft_pages, findings)
+    _check_asset_look(deck, storyboard, style, craft_pages, findings)
     if parsed_count:
         _check_kicker_repetition(kicker_slides, parsed_count, config, findings)
     if slides_list:

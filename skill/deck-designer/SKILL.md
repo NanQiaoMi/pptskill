@@ -307,6 +307,7 @@ $PY "$SKILL_DIR/scripts/image_pipeline.py" suggest "$DECK" --write # 写入建�
 5. 网关不可用或某张始终失败：先告诉用户原因，再运行 `image_pipeline.py fallback "$DECK" --reason "<原因>"`，改用矢量画面继续；原因会写进 QA 报告。输出里 `replan_visual` 列出的页要重选画面载体。
 6. 确实没有页面适合放图：把原因写进 `imagery.none_reason`，否则 lint 报 `ASSET_PLAN_MISSING`。
 7. 选图后重新运行 `engine.py authoring-brief`，让画页规范包含最终的图片。
+8. **透明素材不手摆**：阶段 ⑥ 画完文字和图表后运行 `asset_kit.py place "$DECK"`，由脚本按素材真实轮廓算坐标、避开文字；改动版面后重跑。六种配方和留空要求见 `references/decoration.md` §5.2。
 
 编写 `images[].prompt` 时**只需写本页具体主体、构图、景别与情绪**——**不要把 `style.json` / 风格 DNA §6 的 `image_direction` 抄进 `images[].prompt`**，`image_pipeline.py` 会为 `kind: "photo"` 自动注入 `image_direction`（并为 `kind: "cutout"` 自动注入不含背景/阴影的抠图专属材质灯光指令）。`safe_zone` 合法值为 `""` / `"none"` / `"left"` / `"right"` / `"top"` / `"bottom"` / `"top-left"` / `"top-right"` / `"bottom-left"` / `"bottom-right"`（不需要叠字时写 `""` 或 `"none"`）。
 

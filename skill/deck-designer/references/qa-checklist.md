@@ -137,6 +137,9 @@ $PY "$SKILL_DIR/scripts/deck_lint.py" "$DECK" \
 | `CUTOUT_BUDGET` | warning | `storyboard` | 单页抠图 >2 个；只保留最有力的 |
 | `ASSET_PLAN_MISSING` | warning | `storyboard` | 用户允许配图，却没有任何图片，也没写原因；运行 `image_pipeline.py suggest` 或填 `imagery.none_reason` |
 | `ASSET_NOT_PLACED` | warning | `svg` / `storyboard` | 图片没生成，或生成了但没放到页面上；补上，或用 `fallback` 移除并记录原因 |
+| `ASSET_TOO_SMALL` | warning | `svg` | 素材长边 < 90px，像贴纸；放大或删掉 |
+| `ASSET_LOW_CONTRAST` | warning | `storyboard` | 素材与底色几乎分不开；换另一张候选，或要求边缘光 / 更深的材质 |
+| `ASSET_SET_MIXED` | warning | `storyboard` | 不同素材超过风格上限，或没有共用素材设定；用 `reuse_of` 复用，或补 `imagery.set_direction` |
 | `ASSET_AGAINST_CHOICE` | warning | `storyboard` | 图片与用户在访谈中的选择（`brief.imagery`）不符 |
 
 #### 反模板 / 审美纪律规则（Anti-Template Aesthetics）

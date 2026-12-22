@@ -435,6 +435,16 @@
           "type": "string",
           "description": "Subject and composition prompt only; do NOT paste style.json image_direction here because image_pipeline.py injects it automatically."
         },
+        "placement": {
+          "type": "string",
+          "enum": ["hero-object", "corner-bleed", "title-backing", "beside-number", "overlap", "carry"],
+          "description": "For kind='cutout': the asset_kit.py recipe that computes its position."
+        },
+        "reuse_of": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Show the file of an earlier image slot again instead of generating a new one."
+        },
         "purpose": {
           "type": "string",
           "minLength": 1,
