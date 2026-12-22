@@ -147,6 +147,7 @@ _FULLWIDTH_RE = re.compile(
 )
 _PAGE_NUMBER_RE = re.compile(r"^\s*\d{1,3}\s*/\s*\d{1,3}\s*$")
 _CHART_ID_TOKENS = ("chart", "graph", "plot", "histogram", "sparkline")
+_AXIS_START_RE = re.compile(r"^[横纵]轴从 \S+ 起$")  # written by chart_kit.py
 _CHART_ROLES = frozenset({"chart", "data-viz", "graph"})
 _FOOTER_ID_TOKENS = ("footer", "page")
 _FOLIO_ID_TOKENS = ("folio", "margin-rule", "backdrop", "chrome")
@@ -1998,6 +1999,20 @@ def _rect_contains_text(rect: _RectInfo, layout: _TextLayout) -> bool:
     return overlap / text_area >= 0.45
 
 
+def _segment_indices(rects: list[_RectInfo]) -> set[int]:
+    """Segments of a stacked bar: same row, touching, inside a chart group. They may hold their own
+    value label without being cards. Cards never qualify, because cards are separated by a gap."""
+    found: set[int] = set()
+    marks = [rect for rect in rects if rect.in_chart and rect.has_fill]
+    for i, a in enumerate(marks):
+        for b in marks[i + 1:]:
+            if abs(a.top - b.top) > 0.5 or abs(a.height - b.height) > 0.5:
+                continue
+            if min(abs(a.right - b.left), abs(b.right - a.left)) <= 0.5:
+                found.update((a.index, b.index))
+    return found
+
+
 def _classify_rects(
     rects: list[_RectInfo],
     text_layouts: list[_TextLayout],
@@ -2010,9 +2025,10 @@ def _classify_rects(
     cards: list[_RectInfo] = []
     pills: list[_RectInfo] = []
     pill_text_indices: set[int] = set()
+    segments = _segment_indices(rects)
 
     for rect in rects:
-        if rect.in_footer:
+        if rect.in_footer or rect.index in segments:
             continue
         contained_indices = [
             idx
@@ -2260,10 +2276,18 @@ def _cluster_text_blocks(
                 and same_row
                 and item_card[i] == item_card[j]
             )
+            # Labels of one chart are read with its marks, as one block. Text in cards still counts.
+            same_chart = (
+                a.parent_group is not None
+                and item_card[i] is None
+                and item_card[j] is None
+                and _is_chart_group(a.box.element, a.box.ancestors)
+            )
             if (
                 (same_column and close_vertically)
                 or (same_row and close_horizontally)
                 or same_row_group
+                or same_chart
             ):
                 union(i, j)
 
@@ -3281,7 +3305,8 @@ def _check_fact_trace(
     for run in _text_runs(root, include_chrome=True):
         if run.chrome and _PAGE_NUMBER_RE.match(run.text):
             continue
-        for number in content_analyze.extract_numbers(run.text):
+        text = _AXIS_START_RE.sub("", run.text)  # a scale setting, not a claim
+        for number in content_analyze.extract_numbers(text):
             value = number["value"].lstrip("-")
             if value in allowed or value in derived:
                 continue

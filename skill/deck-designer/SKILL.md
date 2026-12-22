@@ -272,6 +272,7 @@ $PY "$SKILL_DIR/scripts/validate.py" style "$DECK/style.json"
 - **每页写文案计划**（M12）：`content_units` 抄大纲的 `- 内容单元：`；内容页写 `copy`——`headline`（断言式、一行 ≤ 26 字）、`hero`（这一页唯一的主角：一个带单位的数字，或一个短语）、`emphasis`（主角外至多 2 处强调色）。主角必须是全页最大的字，并列栏也要分出主次；
 - **先写设计意图再画**（M12）：内容页写 `design_intent`——`focal`（与 `copy.hero` 一致）、`feeling`（震撼 / 冷静 / 权威 / 温暖 / 紧张 / 释然 / 好奇 / 专注 选 1）、`reading_path`（如 `hero→headline→support`）、`whitespace`（须与 `density` 一致）。每种感觉对应的设计手段见 `design-rules.md` §2.6，`authoring-brief` 会逐页注入；视觉评审逐页核对意图是否达成，未达成时 `focal_hierarchy ≤ 3`。整套的感觉要有起伏，不要每页都"震撼"；
 - **先定画面再画**（M13）：每页写 `visual`——`carrier`（`chart` / `diagram` / `image` / `icon-set` / `type-art` / `table` 选 1）、`job`（这幅画面要让观众看懂什么，一句话）、`source_units`。`suggest-archetypes` 的「画面载体」列给出建议；选法见 `design-rules.md` §2.7。任一页写了 `visual`，整份 deck 就启用画面与间距检查（`VISUAL_CARRIER_MISSING` / `TYPE_ONLY_RUN` / `LAYOUT_REPEAT` / `ELEMENT_CROWDING` / `UNIT_DETACHED`）。不设图表或配图的数量指标，没有可画的内容就用 `type-art`；
+- **图表用工具画**（M13）：`carrier` 为 `chart` 的页，把数据写进 `<deck>/charts/<slide_id>.json`，用 `chart_kit.py suggest-charts` 选图型、`render --into` 写入页面，不手算坐标。格式与选型见 `references/charts.md`；
 - **推算数字要登记**：页面上任何不是原文逐字出现的数字（合计、差值、比例），在该页 `derived` 写 `{"value": "16", "expr": "6 + 10", "from": ["u07"]}`；`validate` 会核算算式，`deck_lint` 的 `FACT_TRACE` 会拦下没出处的数字；
 - **标题断行**：标题或大字超过一行时，用 `$PY "$SKILL_DIR/scripts/content_analyze.py" linebreak "<文本>" --max <每行字数>` 取语义断行建议（不在数字与单位间断、不让标点起行、不留 1–3 字孤行）。
 
@@ -475,6 +476,7 @@ $PY "$SKILL_DIR/scripts/engine.py" g4-verify "$DECK" --md "$DECK/validation/visu
 | ⑤ 分镜 | `references/archetypes.md` + `references/typography.md` + `references/design-rules.md` + `references/motion/README.md` | 20 原型 ID/Morph、中文排版细则、量化纪律、三套动态语言角色 |
 | ⑤ 写 JSON | `schemas/storyboard.schema.json`（按需） | 精确字段与枚举（含 `safe_zone` 与 `edge_fade`） |
 | ⑥ 画页 | `<deck>/authoring-prompt.md` + `references/exemplars/<style_id>/<archetype>.{png,md}` + `references/decoration.md`（若用抠图/光效） | **权威画页规范** + **逐页复核范例 PNG** |
+| ⑤–⑥ 有图表的页 | `references/charts.md` | 8 种图表的数据格式、选型与生成命令 |
 | ⑥b 动效 | `references/motion/README.md`（已在阶段 ⑤ 加载，按需复核） | 动效编译、预演与 G3 验收 |
 | ⑦b 自检与评审 | `references/qa-checklist.md` + `references/visual-review.md` | 三层自检、8 维评分锚点与反注水规则 |
 

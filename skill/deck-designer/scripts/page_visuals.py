@@ -100,6 +100,7 @@ class Shape:
     bottom: float
     filled: bool
     decorative: bool = False
+    in_chart: bool = False
 
     @property
     def width(self) -> float:
@@ -308,7 +309,8 @@ def shapes(root: ET.Element) -> list[Shape]:
         tx, ty, sx, sy = dl._element_transform(box)
         xs = [tx + sx * px for px, _ in points]
         ys = [ty + sy * py for _, py in points]
-        shape = Shape(tag, min(xs), min(ys), max(xs), max(ys), filled, decorative)
+        shape = Shape(tag, min(xs), min(ys), max(xs), max(ys), filled, decorative,
+                      dl._is_chart_group(element, box.ancestors))
         if shape.width >= 0.85 * canvas_w and shape.height >= 0.85 * canvas_h and tag != "image":
             continue
         if dl._is_in_role(element, box.ancestors, _FURNITURE_ROLES) or (
@@ -317,6 +319,16 @@ def shapes(root: ET.Element) -> list[Shape]:
             continue
         out.append(shape)
     return out
+
+
+def _is_segment(shape: Shape, marks: list[Shape]) -> bool:
+    """Part of a stacked bar: a chart rect that touches another one of the same row."""
+    return shape.in_chart and any(
+        other is not shape and other.in_chart and other.kind == "rect"
+        and abs(other.top - shape.top) <= 0.5 and abs(other.bottom - shape.bottom) <= 0.5
+        and min(abs(other.left - shape.right), abs(shape.left - other.right)) <= 0.5
+        for other in marks
+    )
 
 
 def _holds_text(shape: Shape, lines: list[TextLine]) -> bool:
@@ -370,7 +382,7 @@ def detect_visuals(root: ET.Element) -> set[str]:
     if len(small) >= 2:
         found.add("icon-set")
     marks = [s for s in drawn if s.kind not in {"image", "use"} and not _is_rule(s)]
-    holders = [s for s in marks if s.kind == "rect" and _holds_text(s, lines)]
+    holders = [s for s in marks if s.kind == "rect" and _holds_text(s, lines) and not _is_segment(s, marks)]
     marks = [s for s in marks if s not in holders]
     slanted = [s for s in drawn if s.kind == "line" and s.width >= 24 and s.height >= 24]
     if len(marks) + len(slanted) >= 2:

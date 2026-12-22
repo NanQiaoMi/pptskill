@@ -1102,6 +1102,12 @@ def _copy_spec_lines(slide: dict[str, Any]) -> list[str]:
         )
         if visual.get("source_units"):
             lines.append("  - Drawn from: " + ", ".join(f"`{u}`" for u in visual["source_units"]))
+        if visual.get("carrier") == "chart":
+            lines.append(
+                f"  - Draw it with `chart_kit.py`, never by hand: write the data to `charts/{slide.get('id')}.json`, "
+                "run `suggest-charts` on it, pick the type and the one `focus`, then `render … --into` this page's SVG "
+                "(`references/charts.md`)."
+            )
     for item in slide.get("derived") or []:
         if isinstance(item, dict):
             lines.append(f"- Derived number allowed: `{item.get('value')}` = `{item.get('expr')}`")
