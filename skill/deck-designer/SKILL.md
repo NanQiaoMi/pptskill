@@ -129,6 +129,7 @@ $PY "$SKILL_DIR/scripts/engine.py" check-env
 | ⑤ | 分镜与画页规范 | `references/styles/<id>.md` + `archetypes.md` + `typography.md` + `motion/README.md` + `engine.py authoring-brief` | `storyboard.json`、`authoring-prompt.md` | — |
 | ⑤b | 配图与透明素材（默认执行，`brief.imagery=none` 时跳过） | `image_pipeline.py`（`doctor`/`suggest`/`generate`/`select`/`fallback`） | `images/<id>.jpg`（photo）、`images/<id>.png`（cutout） | 2 候选择优 |
 | ⑥ | 范例校准 + 画页 | 复核匹配范例 PNG → 写 `svg_output/*.svg` → `finalize` / `verify-alignment` / `quality-check` / `sync-notes` | `svg_output/*.svg`、`notes/*.md` | — |
+| ⑥a | 一页多稿（封面 + 1–2 张核心页） | `engine.py page-variants`（规划 → 画稿 → `--render` → `--choose`） | `variants/index.html` | 用户选稿，不算审核关 |
 | ⑥b | 动效编译与预演 | `motion_compile.py`、`preview_motion.py` | `animations.json`、`preview/index.html` | **⛔ G3** |
 | ⑦ | 原生导出 + 字体嵌入 | `engine.py export "$DECK" --with-notes [--bundle-fonts]` | `exports/<deck-name>.pptx`（稳定最新件）+ 时间戳归档 | — |
 | ⑦b | 质检 + 8 维视觉评审 | `deck_lint.py` → `snapshot.py` → `visual_review.py`（`packet`→审图→`record`→`check`） | `deck_lint.json`、`snapshots/`、`visual_review.json`、`qa-report.md` | **⛔ G4** |
@@ -303,6 +304,7 @@ $PY "$SKILL_DIR/scripts/image_pipeline.py" doctor "$DECK"          # 网关、�
 $PY "$SKILL_DIR/scripts/image_pipeline.py" suggest "$DECK" --write # 写入建议的 images[] 空位与整套素材设定
 ```
 
+0. **用户自己的图优先**：`suggest` 会列出材料里自带的、足够大的图片。先逐张看图，合适就运行 `image_pipeline.py use "$DECK" <图片位>=<路径>`；用户另外给的图片也这样放。这类图只裁切不调色，也不会发给外部模型。截图、图标和带水印的图不要拿来当主画面。
 1. 建议只是起点：可以删改，但每处都要写得出 `purpose`（这张图帮这页做什么）。图表、示意图、表格页不加图；`swiss-data` 只用照片。
 2. 给每处补 `prompt`：英文，只写物体、材质、构图。画产品时先对照原文确认形态。**不写公司名、产品名、数字和原文**，提示词会发给外部模型；脚本发现后会拒绝生成。
 3. `imagery.set_direction` 是整份 deck 共用的材质、光线和机位，会自动加进每条提示词，不要逐条重写。
@@ -360,6 +362,22 @@ $PY "$SKILL_DIR/scripts/engine.py" sync-notes "$DECK"
 > **关于旗舰 OFL 字体的预期提示**：使用本地 OFL 字体（`'Inter'`、`'Source Serif 4'` 等）时，`quality-check` 会对每页输出一条非阻断 `[WARN] Font stack exports non-PPT-safe typeface(s)`——这是旗舰风格的**预期提示**（退出码仍为 `0`），后续 `engine.py export` 会自动完成字体子集嵌入与名称回写。
 >
 > 若发现需要改结构、文案或分组名：停下来回改 `storyboard.json` → 重跑 `authoring-brief`，绝不让 SVG 倒逼分镜。
+
+### 阶段 ⑥a：一页多稿（G3 之前，不新增审核关）
+
+封面和 1–2 张核心页各出 2–3 种构图给用户选，其他页在用户要求时再做：
+
+```bash
+$PY "$SKILL_DIR/scripts/engine.py" page-variants "$DECK"                       # 选页、选构图；指定页用 --slides 01,04
+# 按 variants/<slide>/brief.md 逐稿画 SVG
+$PY "$SKILL_DIR/scripts/engine.py" page-variants "$DECK" --render              # 检查并生成 variants/index.html
+$PY "$SKILL_DIR/scripts/engine.py" page-variants "$DECK" --choose 01=B --choose 04=A
+```
+
+- 各稿文字、数字、元素 id 完全相同，只换构图。`--render` 列出"要改"的稿子（太像、文案不一致、导出会失败）时，**先改好再给用户看**。
+- 把对比页发给用户，说明每稿适合什么情况和你的推荐；用户说"都行"时用推荐稿。
+- `--choose` 把选中的稿子写进 `svg_output/` 和 `storyboard.json` 的 `composition`，其余连同原来那页存到 `variants/archive/`，不会被导出。有"图片没用上"的提醒时，用 `image_pipeline.py` 换掉或在分镜里删掉该图片位。
+- 选完重跑 `quality-check`，再进入 ⑥b。之后想换稿，从归档里取出对应 SVG 覆盖 `svg_output/`，并改 `composition`。
 
 ### 阶段 ⑥b：动效编译与预演（⛔ G3）
 

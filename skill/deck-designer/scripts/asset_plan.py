@@ -27,6 +27,8 @@ from urllib.parse import urlsplit, urlunsplit
 
 SECONDS_PER_IMAGE = 35  # measured on the local gateway for one 1K image
 PROBE_TIMEOUT = 6.0
+ORIGINAL_SUFFIXES = frozenset({".jpg", ".jpeg", ".png", ".webp"})
+ORIGINAL_MIN_EDGE = 1000  # below this a picture looks soft at half a slide on a projector
 LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
 
 # (max photos, max transparent assets) per deck; from each style DNA §6.
@@ -243,6 +245,7 @@ class AssetPlan:
     suggestions: list[AssetSuggestion] = field(default_factory=list)
     existing: int = 0
     note: str = ""
+    originals: list[dict[str, Any]] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -250,6 +253,7 @@ class AssetPlan:
             "set_direction": self.set_direction,
             "existing": self.existing,
             "note": self.note,
+            "originals": self.originals,
             "suggestions": [s.to_dict() for s in self.suggestions],
         }
 
@@ -273,6 +277,24 @@ def _fit(slide: dict[str, Any], kind: str, preset: str, shapes: set[str]) -> int
     return base
 
 
+def find_originals(deck: Path) -> list[dict[str, Any]]:
+    """Pictures that came with the user's material and are large enough to fill part of a slide."""
+    from PIL import Image  # noqa: PLC0415
+
+    found = []
+    for path in sorted((deck / "sources").rglob("*")):
+        if path.suffix.lower() not in ORIGINAL_SUFFIXES:
+            continue
+        try:
+            with Image.open(path) as image:
+                size = image.size
+        except (OSError, ValueError):
+            continue
+        if max(size) >= ORIGINAL_MIN_EDGE:
+            found.append({"path": path.relative_to(deck).as_posix(), "width": size[0], "height": size[1]})
+    return found
+
+
 def suggest_assets(deck_dir: Path | str) -> AssetPlan:
     """Rank slides by how much an image helps, within the style's budget and the user's choice."""
     deck = Path(deck_dir).resolve()
@@ -288,6 +310,7 @@ def suggest_assets(deck_dir: Path | str) -> AssetPlan:
     }
     mode = imagery_mode(deck) or "auto"
     plan = AssetPlan(mode=mode, set_direction=set_direction(board) or SET_DIRECTIONS.get(preset, ""))
+    plan.originals = find_originals(deck)
     if mode == "none":
         plan.note = "用户选择不要生图。"
         return plan
@@ -446,6 +469,8 @@ def slot_problems(deck_dir: Path | str) -> list[tuple[str, str]]:
     for slide in board.get("slides") or []:
         for image in slide.get("images") or []:
             image_id, prompt = str(image.get("id")), str(image.get("prompt") or "").strip()
+            if image.get("original"):
+                continue  # the user's own picture: nothing is generated, so nothing is sent out
             if mode == "none":
                 out.append((image_id, "用户选择了不要生图"))
             elif mode == "photo-only" and image.get("kind") == "cutout":

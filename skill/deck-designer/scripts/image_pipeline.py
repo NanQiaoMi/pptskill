@@ -542,6 +542,8 @@ def build_image_plan(deck_dir: Path | str) -> list[ImagePlanItem]:
                 if str(img["reuse_of"]) not in seen_ids - {image_id}:
                     raise ValueError(f"Image {image_id!r} reuses {img['reuse_of']!r}, which no earlier slide declares")
                 continue
+            if img.get("original"):
+                continue  # the user's own picture, already placed by use_original
             kind = str(img.get("kind") or "photo").strip().lower()
             if kind not in IMAGE_KINDS:
                 raise ValueError(f"Image {image_id!r} has unsupported kind {kind!r}")
@@ -1504,6 +1506,58 @@ def select_candidates(
     )
 
 
+def use_original(deck_dir: Path | str, image_id: str, source: Path | str) -> dict[str, Any]:
+    """Fill a slot with the user's own picture: cropped to the slot's aspect, colours untouched."""
+    deck = Path(deck_dir).resolve()
+    src = Path(source).expanduser()
+    if not src.is_absolute():
+        src = next((p for p in (deck / src, Path.cwd() / src) if p.is_file()), deck / src)
+    if not src.is_file():
+        raise ValueError(f"找不到图片：{source}")
+    path = deck / "storyboard.json"
+    board = _read_json(path)
+    slot = next((i for s in board.get("slides", []) for i in s.get("images") or [] if i.get("id") == image_id), None)
+    if slot is None:
+        raise ValueError(f"storyboard.json 里没有图片位 {image_id!r}")
+    if slot.get("reuse_of"):
+        raise ValueError(f"{image_id!r} 复用 {slot['reuse_of']!r} 的图片，请换掉那一处")
+
+    warnings: list[str] = []
+    if slot.get("kind") == "cutout":
+        report = check_transparency(src)
+        if not report.ok:
+            raise ValueError(f"{src.name} 不是透明底图片（{report.reason}）；改用照片位，或先去掉背景")
+        target = deck / "images" / f"{image_id}.png"
+        _, size = postprocess_cutout(src, target)
+    else:
+        with Image.open(src) as opened:
+            picture = ImageOps.exif_transpose(opened).convert("RGBA")
+        ground = Image.new("RGBA", picture.size, "#FFFFFF")
+        picture = Image.alpha_composite(ground, picture).convert("RGB")
+        _, wanted = normalize_aspect(slot.get("aspect"))
+        scale = min(1.0, picture.width / wanted[0], picture.height / wanted[1])  # never enlarge
+        size = (max(1, round(wanted[0] * scale)), max(1, round(wanted[1] * scale)))
+        kept = min(picture.width / picture.height, wanted[0] / wanted[1]) / max(
+            picture.width / picture.height, wanted[0] / wanted[1]
+        )
+        if kept < 0.75:
+            warnings.append(f"裁掉了约 {1 - kept:.0%} 的画面，请看图确认主体还在；不合适就换 aspect")
+        if max(size) < asset_plan.ORIGINAL_MIN_EDGE:
+            warnings.append(f"裁好后只有 {size[0]}×{size[1]}，投影时会发虚，只适合小图")
+        target = deck / "images" / f"{image_id}.jpg"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        ImageOps.fit(picture, size, method=Image.Resampling.LANCZOS).save(
+            target, format="JPEG", quality=PHOTO_JPEG_QUALITY, optimize=True, progressive=True
+        )
+    slot["path"] = f"images/{target.name}"
+    slot["original"] = src.relative_to(deck).as_posix() if src.is_relative_to(deck) else src.name
+    checked = validate.validate_data("storyboard", board)
+    if not checked.ok:
+        raise ValueError(f"Updated storyboard failed validation: {'; '.join(checked.errors)}")
+    path.write_text(json.dumps(board, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return {"ok": True, "image_id": image_id, "path": slot["path"], "size": list(size), "warnings": warnings}
+
+
 def _parse_choices(raw_choices: list[str]) -> dict[str, int]:
     parsed: dict[str, int] = {}
     for entry in raw_choices:
@@ -1540,6 +1594,11 @@ def _build_parser() -> argparse.ArgumentParser:
     p_fall.add_argument("deck_dir")
     p_fall.add_argument("--reason", required=True, help="Shown to the user in the QA report")
     p_fall.add_argument("--json", action="store_true")
+
+    p_use = sub.add_parser("use", help="Fill a slot with the user's own picture instead of generating one")
+    p_use.add_argument("deck_dir")
+    p_use.add_argument("pairs", nargs="+", metavar="IMAGE_ID=PATH")
+    p_use.add_argument("--json", action="store_true")
 
     p_plan = sub.add_parser("plan", help="Show art-directed image plan from storyboard.json")
     p_plan.add_argument("deck_dir")
@@ -1622,6 +1681,10 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"  取材自：{item.idea_from}")
                 if suggestion.note:
                     print(suggestion.note)
+                if suggestion.originals:
+                    print("材料里自带的图片，合适就优先用（image_pipeline.py use <deck> <图片位>=<路径>），不必生成：")
+                    for original in suggestion.originals:
+                        print(f"  {original['path']}  {original['width']}×{original['height']}")
                 if images:
                     print(f"共 {len(suggestion.suggestions)} 处，其中 {len(new)} 处要生成 {images} 张候选，预计约 {seconds} 秒")
                 if written:
@@ -1636,6 +1699,22 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"移除 {len(payload['dropped'])} 处没有图片的配图，剩 {payload['remaining']} 处")
                 if payload["replan_visual"]:
                     print("这些页原本以图片为主，要改用别的画面：" + "、".join(payload["replan_visual"]))
+            return 0
+
+        if args.command == "use":
+            done = []
+            for pair in args.pairs:
+                image_id, _, source = pair.partition("=")
+                if not image_id or not source:
+                    raise ValueError(f"Invalid {pair!r}; expected <image_id>=<path>")
+                done.append(use_original(args.deck_dir, image_id, source))
+            if args.json:
+                print(json.dumps({"ok": True, "images": done}, ensure_ascii=False, indent=2))
+            else:
+                for item in done:
+                    print(f"{item['image_id']} -> {item['path']} ({item['size'][0]}x{item['size'][1]})")
+                    for warning in item["warnings"]:
+                        print(f"  注意：{warning}")
             return 0
 
         if args.command == "plan":

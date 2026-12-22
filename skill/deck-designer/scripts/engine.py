@@ -1706,7 +1706,7 @@ def authoring_brief(
                 ]
             )
             for image in images:
-                source = image.get("prompt") or image.get("path") or ""
+                source = (image.get("path") if image.get("original") else image.get("prompt")) or image.get("path") or ""
                 lines.append(
                     f"| `{image['id']}` | `{image.get('kind', 'photo')}` | `{image['role']}` | "
                     f"`{image.get('safe_zone', '')}` | "
@@ -2830,6 +2830,12 @@ def _command_suggest_archetypes(args: argparse.Namespace) -> int:
     return archetype_fit.main(argv)
 
 
+def _command_page_variants(args: argparse.Namespace) -> int:
+    import page_variants  # noqa: PLC0415
+
+    return page_variants.run(args)
+
+
 def _command_authoring_brief(args: argparse.Namespace) -> int:
     path = authoring_brief(
         args.deck_dir,
@@ -3202,6 +3208,19 @@ def build_parser() -> argparse.ArgumentParser:
     suggest_cmd.add_argument("--json", action="store_true")
     suggest_cmd.add_argument("-o", "--output", type=Path, default=None)
     suggest_cmd.set_defaults(func=_command_suggest_archetypes)
+
+    variants_cmd = subparsers.add_parser(
+        "page-variants",
+        help="Draft 2-3 compositions of a key page, compare them side by side and keep the chosen one",
+    )
+    variants_cmd.add_argument("deck_dir")
+    variants_cmd.add_argument("--slides", default=None, help="Default: the cover and up to two core pages")
+    variants_cmd.add_argument("--count", type=int, choices=(2, 3), default=3)
+    step = variants_cmd.add_mutually_exclusive_group()
+    step.add_argument("--render", action="store_true", help="Check the drafts and build variants/index.html")
+    step.add_argument("--choose", action="append", metavar="SLIDE=LETTER", help="Keep a draft, e.g. 01=B")
+    variants_cmd.add_argument("--json", action="store_true")
+    variants_cmd.set_defaults(func=_command_page_variants)
 
     g4_ver = subparsers.add_parser(
         "g4-verify",

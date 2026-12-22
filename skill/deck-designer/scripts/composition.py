@@ -238,9 +238,18 @@ def suggest(
     used: list[str] | None = None,
 ) -> tuple[Composition, str] | None:
     """Best composition for a page and why. ``recent``: the previous pages, newest last."""
-    options = CATALOG.get(archetype)
-    if not options:
-        return None
+    return next(iter(ranking(archetype, units, style, recent, used)), None)
+
+
+def ranking(
+    archetype: str,
+    units: Units,
+    style: dict[str, Any] | None = None,
+    recent: list[tuple[str, Composition | None]] | None = None,
+    used: list[str] | None = None,
+) -> list[tuple[Composition, str]]:
+    """Every composition of the archetype with a reason, best first."""
+    options = CATALOG.get(archetype, ())
     preset = str((style or {}).get("preset") or (style or {}).get("id") or "")
     ranked: list[tuple[float, int, Composition, str]] = []
     for rank, comp in enumerate(options):
@@ -255,8 +264,7 @@ def suggest(
             if before and similarity(comp, before) >= RECENT_SIMILARITY:
                 score -= 3.0
         ranked.append((score, -rank, comp, why))
-    _score, _rank, best, why = max(ranked, key=lambda r: r[:2])
-    return best, why
+    return [(comp, why) for _score, _rank, comp, why in sorted(ranked, key=lambda r: r[:2], reverse=True)]
 
 
 def exemplar_names(exemplars_dir: Path, style_ids: list[str], archetype: str, composition: str | None) -> list[str]:
