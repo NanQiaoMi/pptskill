@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F5F7"/>
+  <g id="label" data-pptx-bounds="100 80 520 72">
+    <text x="100" y="128" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="48" font-weight="700" letter-spacing="-1" fill="#1D1D1F">六成事故来自变更</text>
+  </g>
+  <g id="metric" data-pptx-bounds="90 180 550 290">
+    <text x="92" y="400" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="220" font-weight="700" letter-spacing="-10" fill="#0066CC">62%</text>
+  </g>
+  <g id="support" data-pptx-bounds="100 470 520 100">
+    <text x="100" y="508" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">去年 47 次线上事故，<tspan x="100" dy="38">29 次由变更引起</tspan></text>
+  </g>
+  <g id="incidents-chart" data-pptx-bounds="664 140 516 470">
+    <circle cx="694" cy="176" r="20" fill="#0066CC"/>
+    <circle cx="754" cy="176" r="20" fill="#0066CC"/>
+    <circle cx="814" cy="176" r="20" fill="#0066CC"/>
+    <circle cx="874" cy="176" r="20" fill="#0066CC"/>
+    <circle cx="934" cy="176" r="20" fill="#0066CC"/>
+    <circle cx="994" cy="176" r="20" fill="#0066CC"/>
+    <circle cx="1054" cy="176" r="20" fill="#0066CC"/>
+    <circle cx="1114" cy="176" r="20" fill="#0066CC"/>
+    <circle cx="694" cy="236" r="20" fill="#0066CC"/>
+    <circle cx="754" cy="236" r="20" fill="#0066CC"/>
+    <circle cx="814" cy="236" r="20" fill="#0066CC"/>
+    <circle cx="874" cy="236" r="20" fill="#0066CC"/>
+    <circle cx="934" cy="236" r="20" fill="#0066CC"/>
+    <circle cx="994" cy="236" r="20" fill="#0066CC"/>
+    <circle cx="1054" cy="236" r="20" fill="#0066CC"/>
+    <circle cx="1114" cy="236" r="20" fill="#0066CC"/>
+    <circle cx="694" cy="296" r="20" fill="#0066CC"/>
+    <circle cx="754" cy="296" r="20" fill="#0066CC"/>
+    <circle cx="814" cy="296" r="20" fill="#0066CC"/>
+    <circle cx="874" cy="296" r="20" fill="#0066CC"/>
+    <circle cx="934" cy="296" r="20" fill="#0066CC"/>
+    <circle cx="994" cy="296" r="20" fill="#A9C9EE"/>
+    <circle cx="1054" cy="296" r="20" fill="#A9C9EE"/>
+    <circle cx="1114" cy="296" r="20" fill="#A9C9EE"/>
+    <circle cx="694" cy="356" r="20" fill="#A9C9EE"/>
+    <circle cx="754" cy="356" r="20" fill="#A9C9EE"/>
+    <circle cx="814" cy="356" r="20" fill="#A9C9EE"/>
+    <circle cx="874" cy="356" r="20" fill="#A9C9EE"/>
+    <circle cx="934" cy="356" r="20" fill="#A9C9EE"/>
+    <circle cx="994" cy="356" r="20" fill="#D2D2D7"/>
+    <circle cx="1054" cy="356" r="20" fill="#D2D2D7"/>
+    <circle cx="1114" cy="356" r="20" fill="#D2D2D7"/>
+    <circle cx="694" cy="416" r="20" fill="#D2D2D7"/>
+    <circle cx="754" cy="416" r="20" fill="#D2D2D7"/>
+    <circle cx="814" cy="416" r="20" fill="#D2D2D7"/>
+    <circle cx="874" cy="416" r="20" fill="#D2D2D7"/>
+    <circle cx="934" cy="416" r="20" fill="#D2D2D7"/>
+    <circle cx="994" cy="416" r="20" fill="#D2D2D7"/>
+    <circle cx="1054" cy="416" r="20" fill="#D2D2D7"/>
+    <circle cx="1114" cy="416" r="20" fill="#D2D2D7"/>
+    <circle cx="694" cy="476" r="20" fill="#D2D2D7"/>
+    <circle cx="754" cy="476" r="20" fill="#D2D2D7"/>
+    <circle cx="814" cy="476" r="20" fill="#D2D2D7"/>
+    <circle cx="874" cy="476" r="20" fill="#D2D2D7"/>
+    <circle cx="934" cy="476" r="20" fill="#D2D2D7"/>
+    <circle cx="994" cy="476" r="20" fill="#D2D2D7"/>
+    <circle cx="1054" cy="476" r="20" fill="#D2D2D7"/>
+    <circle cx="684" cy="546" r="10" fill="#0066CC"/>
+    <text x="706" y="554" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="600" fill="#1D1D1F">21 次跳过了流程</text>
+    <circle cx="934" cy="546" r="10" fill="#A9C9EE"/>
+    <text x="956" y="554" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">其余由变更引起</text>
+    <circle cx="684" cy="588" r="10" fill="#D2D2D7"/>
+    <text x="706" y="596" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">其他原因</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="100 624 1080 32">
+    <text x="100" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">每个圆点代表一次线上事故</text>
+    <text x="1180" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">02 / 10</text>
+  </g>
+</svg>

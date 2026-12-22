@@ -1,0 +1,503 @@
+{
+  "schema_version": 1,
+  "deck": "m12-training",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-22T14:11:34Z",
+      "reviewer": "agent",
+      "notes": "M13 检查点首轮；作者自评，打分前按自动检查和截图修过两次；未改动的页沿用 PR T 分数",
+      "input_file": "work/m13cp-training/validation/round1.json",
+      "exemplars_used": {},
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "黑色两行标题先被看到，再沿台阶上行"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左侧留白充足，标题右端离 50% 柱约 100px"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题与眉题同一左边线，柱子等宽出血"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "88px 标题两行长短自然"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "一种蓝的三档深浅"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "5%、50%、全量三级台阶就是课程核心"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "台阶在 05、10 页再次出现"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题与台阶都能认出"
+            }
+          },
+          "overall_note": "均分 4.75。优势：黑色两行标题先被看到，再沿台阶上行；短板：左侧留白充足，标题右端离 50% 柱约 100px。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "黑色两行标题先被看到，再沿台阶上行"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_why": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "62% 是页面最大元素"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "数字与点阵之间间距适中"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "点阵顶边与标题没有对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "三档字号清楚"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "三类圆点用同一蓝与灰"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "47 个圆点一次事故一个，21 个深蓝标出跳过流程"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "与全套同一种蓝"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "62% 与深蓝区远看可辨"
+            }
+          },
+          "overall_note": "均分 4.50。优势：62% 是页面最大元素；短板：数字与点阵之间间距适中。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "62% 是页面最大元素"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_principle": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "“让损失可控”独占全页"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "四周大片黑"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "两行居中，位置稳"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "一灰一白、一小一大"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "全页无彩色"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "没有图像，黑场大字，合适但平"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "由浅转深，节奏突然但符合强调"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "整句远看可读"
+            }
+          },
+          "overall_note": "均分 4.62。优势：“让损失可控”独占全页；短板：没有图像，黑场大字，合适但平。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "“让损失可控”独占全页"
+          },
+          "page_avg": 4.62,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_five_steps": {
+          "archetype": "process-flow",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "蓝色第 4 步突出，但各步名称同大"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "流程与底部规则之间留白匀称"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "五步等距，文字居中于圆点"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "步骤名与说明两档"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有灰度发布用蓝"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "五步流程图清楚，形式常规"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "与全套一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "步骤名可辨，说明偏小"
+            }
+          },
+          "overall_note": "均分 4.25。优势：五步等距，文字居中于圆点；短板：蓝色第 4 步突出，但各步名称同大。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "蓝色第 4 步突出，但各步名称同大"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_canary": {
+          "archetype": "timeline",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "128px 的 5% 最先被看到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左上方空间给标题，右侧台阶上升"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三级等宽，文字贴各级左边"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "三档字号"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "一种蓝的三档深浅"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "柱高按 5/50/100 真实比例，流程就是图"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面台阶同一图形"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "5% 与台阶远看可辨"
+            }
+          },
+          "overall_note": "均分 4.75。优势：128px 的 5% 最先被看到；短板：左上方空间给标题，右侧台阶上升。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "128px 的 5% 最先被看到"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_red_lines": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "“三条红线”最大，第三条用蓝强调"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "三行等高，左侧标题居中偏上"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三条横线等宽等距"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "条件大、规定小，读法清楚"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有第三条用蓝"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "没有图形，靠横线与字号；“红线”却是黑蓝线"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "与全套一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "三个条件远看可读"
+            }
+          },
+          "overall_note": "均分 4.25。优势：三条横线等宽等距；短板：没有图形，靠横线与字号；“红线”却是黑蓝线。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "“三条红线”最大，第三条用蓝强调"
+          },
+          "page_avg": 4.25,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_thresholds": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "0.5 最大，但“立即回滚”也很重"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左侧黑块饱满，右侧上方略空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "右栏两组等距"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "单位“个百分点”离数字较远"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有 0.5 用蓝"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "大数字成画面，没有画出阈值含义"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "黑块与 03 页呼应"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "三个数字远看可辨"
+            }
+          },
+          "overall_note": "均分 4.25。优势：只有 0.5 用蓝；短板：0.5 最大，但“立即回滚”也很重。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "0.5 最大，但“立即回滚”也很重"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_mistakes": {
+          "archetype": "summary-takeaways",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "蓝色“先回滚，再复盘”突出，但只略大于其他行"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "行距均匀，常见做法与箭头之间偏空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三列左对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "粗细区分做法对错"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有最后一行用蓝"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "本质仍是对照表，只有箭头"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "与全套一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "右列可读，左列偏小"
+            }
+          },
+          "overall_note": "均分 4.00。优势：只有最后一行用蓝；短板：本质仍是对照表，只有箭头。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "蓝色“先回滚，再复盘”突出，但只略大于其他行"
+          },
+          "page_avg": 4.0,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_rollback_first": {
+          "archetype": "callout-focus",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "256px“先回滚”压倒性突出"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "字下方留有整块蓝"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "“再复盘”与主词同一基线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "大小差即先后顺序"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "蓝底白字两色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "用字号表达先后，没有图形"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "全套唯一整页蓝，作为高潮成立"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远看一眼读出"
+            }
+          },
+          "overall_note": "均分 4.62。优势：256px“先回滚”压倒性突出；短板：“再复盘”与主词同一基线。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "256px“先回滚”压倒性突出"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "10_practice": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "标题最大，右侧深蓝柱同样抢眼"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左栏三组间距清楚"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两条任务等距，柱子右侧缺口与左栏无对应"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "三档字号"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "一种蓝的三档深浅"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "台阶之后归零表示回滚，需要看到小字才懂"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "回扣封面"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题与台阶可辨"
+            }
+          },
+          "overall_note": "均分 4.38。优势：一种蓝的三档深浅；短板：标题最大，右侧深蓝柱同样抢眼。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题最大，右侧深蓝柱同样抢眼"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 10,
+        "passing_slides": 10,
+        "failing_slides": 0,
+        "deck_avg": 4.44,
+        "min_dimension_score": 3,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

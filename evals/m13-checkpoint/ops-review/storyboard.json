@@ -1,0 +1,554 @@
+{
+  "deck": "m12-ops-review",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "material",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "增长几乎全部来自外卖与小程序，堂食是本季度最需要正视的问题。",
+      "content_units": [
+        "u03"
+      ],
+      "fit_reason": "封面页：结论当标题，同比涨跌当画面。",
+      "content": {
+        "kicker": "2026 Q3 经营复盘 · 董事会",
+        "headline": "增长靠外卖，堂食在失血",
+        "growth_bars": [
+          "堂食 -6.8%",
+          "外卖 +31.5%",
+          "小程序 +48.2%",
+          "团购 +3.1%"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "growth-chart"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "growth-chart",
+            "role": "secondary"
+          }
+        ],
+        "transition": "none"
+      },
+      "notes": "先给结论，再给证据，最后请董事会做两项决策。",
+      "design_intent": {
+        "focal": "增长靠外卖，堂食在失血",
+        "feeling": "紧张",
+        "reading_path": "headline→chart",
+        "whitespace": "generous"
+      },
+      "composition": "half-bleed"
+    },
+    {
+      "id": "02_revenue",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "Q3 营收 1.86 亿元，同比 +14.2%，但只完成年初目标的 90.7%。",
+      "content_units": [
+        "u02"
+      ],
+      "fit_reason": "核心单元是一个带目标的总量，一个大数字加一条目标刻度就能说清。",
+      "content": {
+        "metric": "1.86 亿元",
+        "label": "同比 +14.2%，但没有达到年初目标",
+        "target": "年初目标 2.05 亿元，完成率 90.7%"
+      },
+      "hierarchy": [
+        "metric",
+        "label",
+        "target-chart"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "label",
+            "role": "secondary"
+          },
+          {
+            "id": "target-chart",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "同一话题继续"
+      },
+      "notes": "增长是真的，缺口也是真的。",
+      "copy": {
+        "headline": "增长了，但没有达到年初目标",
+        "hero": "1.86 亿元",
+        "support": [
+          "同比 +14.2%",
+          "目标 2.05 亿元"
+        ],
+        "emphasis": [
+          "90.7%"
+        ]
+      },
+      "design_intent": {
+        "focal": "1.86 亿元",
+        "feeling": "权威",
+        "reading_path": "hero→headline→chart",
+        "whitespace": "generous"
+      }
+    },
+    {
+      "id": "03_channels",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "外卖占比首次突破三分之一，堂食是唯一负增长的渠道。",
+      "content_units": [
+        "u05",
+        "u06"
+      ],
+      "fit_reason": "四个渠道的营收与同比需要同一把尺子，直接标注的横条图最清楚。",
+      "content": {
+        "headline": "增长几乎全部来自外卖与小程序",
+        "metric": "34.1%",
+        "label": "外卖占营收，首次突破三分之一",
+        "chart": [
+          "堂食 8,120 -6.8%",
+          "外卖 6,350 +31.5%",
+          "小程序自提 3,410 +48.2%",
+          "企业团购 720 +3.1%"
+        ],
+        "support": "堂食同店销售额下降 6.8%",
+        "source": "单位：万元；同比为与上年同期相比"
+      },
+      "hierarchy": [
+        "headline",
+        "insight",
+        "chart"
+      ],
+      "density": "dense",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "insight",
+            "role": "hero"
+          },
+          {
+            "id": "chart",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "同一话题继续"
+      },
+      "notes": "堂食仍是最大渠道，但只有它在下滑。",
+      "copy": {
+        "headline": "增长几乎全部来自外卖与小程序",
+        "hero": "34.1%",
+        "support": [
+          "首次突破三分之一"
+        ],
+        "emphasis": [
+          "外卖"
+        ]
+      },
+      "design_intent": {
+        "focal": "34.1%",
+        "feeling": "权威",
+        "reading_path": "hero→headline→chart",
+        "whitespace": "compact"
+      }
+    },
+    {
+      "id": "04_delivery_margin",
+      "role": "content",
+      "archetype": "two-column-compare",
+      "message": "外卖毛利率比堂食低 7 个百分点：单价更低，还要付佣金。",
+      "content_units": [
+        "u07"
+      ],
+      "fit_reason": "两个渠道同一组指标一一对应；差距当主角，两根柱子当证据。",
+      "content": {
+        "headline": "外卖卖得更多，每单赚得更少",
+        "metric": "-7 个百分点",
+        "label": "外卖毛利率，与堂食相比",
+        "bars": [
+          "堂食单均价 41.0 元",
+          "外卖单均价 31.6 元",
+          "其中平台佣金 18%"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "gap",
+        "price-chart"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "gap",
+            "role": "hero"
+          },
+          {
+            "id": "price-chart",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "同一话题继续"
+      },
+      "notes": "渠道结构变化会持续拉低整体毛利。",
+      "copy": {
+        "headline": "外卖卖得更多，每单赚得更少",
+        "hero": "7 个百分点",
+        "support": [
+          "单均价低 9.4 元",
+          "平台佣金率平均 18%"
+        ],
+        "emphasis": [
+          "18%"
+        ]
+      },
+      "design_intent": {
+        "focal": "-7 个百分点",
+        "feeling": "紧张",
+        "reading_path": "hero→headline→chart",
+        "whitespace": "balanced"
+      },
+      "derived": [
+        {
+          "value": "41",
+          "expr": "31.6 + 9.4",
+          "from": [
+            "u07"
+          ],
+          "note": "堂食单均价由外卖单均价加差额推算"
+        }
+      ]
+    },
+    {
+      "id": "05_weak_stores",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "412 家门店里，问题集中在末位 38 家：合计亏损 1,240 万元。",
+      "content_units": [
+        "u10",
+        "u11",
+        "u08"
+      ],
+      "fit_reason": "38 / 412 的集中度用一格一店的方阵最直观，亏损额当主角。",
+      "content": {
+        "headline": "38 家门店，吃掉 31% 的直营利润",
+        "metric": "1,240 万元",
+        "label": "末位 38 家合计亏损",
+        "dots": "412 家门店，红色为末位 38 家",
+        "support": "日均 146 杯，不到全网平均 312 杯的一半"
+      },
+      "hierarchy": [
+        "headline",
+        "loss",
+        "store-chart"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "loss",
+            "role": "hero"
+          },
+          {
+            "id": "store-chart",
+            "role": "supporting"
+          }
+        ],
+        "transition": "section",
+        "why": "情绪从紧张转到震撼，故事在这里转折"
+      },
+      "notes": "问题高度集中是好消息：改造对象明确。",
+      "copy": {
+        "headline": "38 家门店，吃掉 31% 的直营利润",
+        "hero": "1,240 万元",
+        "support": [
+          "日均 146 杯，全网平均 312 杯"
+        ],
+        "emphasis": [
+          "38 家"
+        ]
+      },
+      "design_intent": {
+        "focal": "1,240 万元",
+        "feeling": "震撼",
+        "reading_path": "hero→headline→chart",
+        "whitespace": "balanced"
+      }
+    },
+    {
+      "id": "06_retention",
+      "role": "content",
+      "archetype": "before-after",
+      "message": "30 天复购率从 34% 降到 29%，首要原因是新品太少。",
+      "content_units": [
+        "u13",
+        "u14"
+      ],
+      "fit_reason": "同一指标的前后两个时点，用一条下滑斜线表达方向。",
+      "content": {
+        "headline": "30 天复购率，跌到两年最低",
+        "before": "34% 上季度",
+        "after": "29% 本季度",
+        "reasons": [
+          "新品太少 41%",
+          "排队时间长 27%",
+          "优惠变少 19%"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "slope-chart",
+        "reasons-chart"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "slope-chart",
+            "role": "hero"
+          },
+          {
+            "id": "reasons-chart",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "同一话题继续"
+      },
+      "notes": "新品节奏是最直接的抓手。",
+      "copy": {
+        "headline": "复购率跌到两年最低",
+        "hero": "29%",
+        "support": [
+          "首要原因：新品太少"
+        ],
+        "emphasis": [
+          "41%"
+        ]
+      },
+      "design_intent": {
+        "focal": "29%",
+        "feeling": "紧张",
+        "reading_path": "hero→headline→support",
+        "whitespace": "balanced"
+      }
+    },
+    {
+      "id": "07_costs",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "咖啡豆单价涨 22%，单杯原料成本多 1.3 元；人力占比降了 1.4 个百分点。",
+      "content_units": [
+        "u15",
+        "u16"
+      ],
+      "fit_reason": "涨幅是主角，人力下降是缓冲，主次分明，不做等权两栏。",
+      "content": {
+        "headline": "原料在涨，人力省回来一点",
+        "metric": "+22%",
+        "label": "咖啡豆采购单价同比，单杯原料成本多 1.3 元",
+        "relief": "人力成本占营收 24.5% → 23.1%，得益于排班系统"
+      },
+      "hierarchy": [
+        "headline",
+        "bean",
+        "price-chart",
+        "labor"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "bean",
+            "role": "hero"
+          },
+          {
+            "id": "price-chart",
+            "role": "secondary"
+          },
+          {
+            "id": "labor",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "同一话题继续"
+      },
+      "notes": "原料涨价短期不可控，人力效率继续推广。",
+      "copy": {
+        "headline": "原料在涨，人力省回来一点",
+        "hero": "+22%",
+        "support": [
+          "单杯原料成本上涨 1.3 元",
+          "人力占比 24.5% → 23.1%"
+        ],
+        "emphasis": [
+          "1.3 元"
+        ]
+      },
+      "design_intent": {
+        "focal": "+22%",
+        "feeling": "冷静",
+        "reading_path": "hero→headline→support",
+        "whitespace": "balanced"
+      }
+    },
+    {
+      "id": "08_q4_actions",
+      "role": "content",
+      "archetype": "three-pillar",
+      "message": "Q4 集中做三件事，每件都有量化目标。",
+      "content_units": [
+        "u17"
+      ],
+      "fit_reason": "三项行动，门店改造金额最大，给主位；另两项用起点到目标的位移表达。",
+      "content": {
+        "headline": "Q4 只做三件事",
+        "rows": [
+          "改造 38 家低效门店｜17 家改小店型、12 家迁址、9 家关闭｜减亏 600 万元",
+          "拉回会员复购｜每两周上新一款季节饮品｜复购率回到 33%",
+          "提升外卖毛利｜与两家平台重谈佣金，引导自提｜佣金率降到 15%"
+        ]
+      },
+      "hierarchy": [
+        "stores",
+        "headline",
+        "retention",
+        "commission"
+      ],
+      "density": "dense",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "stores",
+            "role": "hero"
+          },
+          {
+            "id": "retention",
+            "role": "supporting"
+          },
+          {
+            "id": "commission",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "同一话题继续"
+      },
+      "notes": "下季度复盘逐项对账。",
+      "copy": {
+        "headline": "Q4 只做三件事",
+        "hero": "600 万元",
+        "support": [
+          "复购率回到 33%",
+          "佣金率降到 15%"
+        ],
+        "emphasis": [
+          "33%",
+          "15%"
+        ]
+      },
+      "design_intent": {
+        "focal": "600 万元",
+        "feeling": "专注",
+        "reading_path": "headline→actions",
+        "whitespace": "compact"
+      },
+      "composition": "lead"
+    },
+    {
+      "id": "09_decision",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "请董事会批准：Q4 暂停新开直营门店，2,800 万元用于门店改造。",
+      "content_units": [
+        "u18",
+        "u04"
+      ],
+      "fit_reason": "结尾页：两个决策项并列，标题当主角。",
+      "content": {
+        "headline": "今天，请决定两件事",
+        "cta": [
+          "Q4 暂停新开直营门店",
+          "批准 2,800 万元门店改造预算"
+        ]
+      },
+      "hierarchy": [
+        "decisions",
+        "headline"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "decisions",
+            "role": "hero"
+          }
+        ],
+        "transition": "default",
+        "why": "同一话题继续"
+      },
+      "notes": "念清楚两项决策，再开放讨论。",
+      "design_intent": {
+        "focal": "今天，请决定两件事",
+        "feeling": "权威",
+        "reading_path": "headline→decisions",
+        "whitespace": "generous"
+      }
+    }
+  ]
+}

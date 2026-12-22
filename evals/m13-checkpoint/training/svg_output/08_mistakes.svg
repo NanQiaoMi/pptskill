@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F5F7"/>
+  <g id="headline" data-pptx-bounds="100 80 1080 80">
+    <text x="100" y="128" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="48" font-weight="700" letter-spacing="-1" fill="#1D1D1F">三个常见错误</text>
+  </g>
+  <g id="mistakes-diagram" data-pptx-bounds="100 196 1080 46.4">
+    <defs><marker id="mistakes-diagram-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#8E8E93"/></marker><marker id="mistakes-diagram-arrow-focus" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#0066CC"/></marker></defs>
+    <text x="254.1" y="219.5" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="24" font-weight="600" fill="#5C5C61">常见做法</text>
+    <text x="777" y="219.5" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="24" font-weight="600" fill="#1D1D1F">正确做法</text>
+    <line x1="100" y1="240.4" x2="1180" y2="240.4" stroke="#D2D2D7" stroke-width="1"/>
+  </g>
+  <g id="mistakes-diagram-r1" data-pptx-bounds="100 242.4 1080 115.2">
+    <text x="100" y="310.4" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="34" font-weight="700" fill="#1D1D1F">改动小</text>
+    <text x="254.1" y="307.3" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">跳过预发</text>
+    <line x1="671" y1="300" x2="747" y2="300" stroke="#8E8E93" stroke-width="2" marker-end="url(#mistakes-diagram-arrow)"/>
+    <text x="777" y="310.4" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="34" font-weight="700" fill="#1D1D1F">一行配置也走预发</text>
+    <line x1="100" y1="356.6" x2="1180" y2="356.6" stroke="#D2D2D7" stroke-width="1"/>
+  </g>
+  <g id="mistakes-diagram-r2" data-pptx-bounds="100 357.6 1080 115.2">
+    <text x="100" y="425.6" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="34" font-weight="700" fill="#1D1D1F">灰度</text>
+    <text x="254.1" y="422.5" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">时间不够就全量</text>
+    <line x1="671" y1="415.2" x2="747" y2="415.2" stroke="#8E8E93" stroke-width="2" marker-end="url(#mistakes-diagram-arrow)"/>
+    <text x="777" y="425.6" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="34" font-weight="700" fill="#1D1D1F">每档观察 30 分钟</text>
+    <line x1="100" y1="471.8" x2="1180" y2="471.8" stroke="#D2D2D7" stroke-width="1"/>
+  </g>
+  <g id="mistakes-diagram-r3-focus" data-pptx-bounds="100 472.8 1080 115.2">
+    <text x="100" y="540.8" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="34" font-weight="700" fill="#1D1D1F">出问题</text>
+    <text x="254.1" y="537.7" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">先查原因</text>
+    <line x1="671" y1="530.4" x2="747" y2="530.4" stroke="#0066CC" stroke-width="3" marker-end="url(#mistakes-diagram-arrow-focus)"/>
+    <text x="777" y="542.9" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="41" font-weight="700" fill="#0066CC">先回滚，再复盘</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="100 624 1080 32">
+    <text x="100" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">去年有 8 次事故来自一行配置改动</text>
+    <text x="1180" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">08 / 10</text>
+  </g>
+</svg>

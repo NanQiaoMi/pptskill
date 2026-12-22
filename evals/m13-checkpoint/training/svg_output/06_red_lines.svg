@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F5F7"/>
+  <g id="headline" data-pptx-bounds="100 200 344 260">
+    <text x="100" y="312" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="104" font-weight="700" letter-spacing="-3" fill="#1D1D1F">三条<tspan x="100" dy="124">红线</tspan></text>
+  </g>
+  <g id="p1" data-pptx-bounds="512 112 668 148">
+    <rect x="512" y="112" width="668" height="4" fill="#1D1D1F"/>
+    <text x="512" y="180" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="48" font-weight="700" letter-spacing="-1" fill="#1D1D1F">周五 16:00 之后</text>
+    <text x="512" y="228" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">不发布，节假日前一天也一样</text>
+  </g>
+  <g id="p2" data-pptx-bounds="512 276 668 148">
+    <rect x="512" y="276" width="668" height="4" fill="#1D1D1F"/>
+    <text x="512" y="344" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="48" font-weight="700" letter-spacing="-1" fill="#1D1D1F">发布窗口内</text>
+    <text x="512" y="392" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">不修改数据库结构</text>
+  </g>
+  <g id="p3" data-pptx-bounds="512 440 668 148">
+    <rect x="512" y="440" width="668" height="4" fill="#0066CC"/>
+    <text x="512" y="508" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="48" font-weight="700" letter-spacing="-1" fill="#0066CC">怀疑有问题</text>
+    <text x="512" y="556" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">直接回滚，不需要任何人批准</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="100 624 1080 32">
+    <text x="100" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">紧急修复除外，需要值班经理批准</text>
+    <text x="1180" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">06 / 10</text>
+  </g>
+</svg>

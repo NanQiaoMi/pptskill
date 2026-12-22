@@ -1,0 +1,418 @@
+{
+  "schema_version": 1,
+  "deck": "m12-essay",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-22T14:11:33Z",
+      "reviewer": "agent",
+      "notes": "M13 检查点首轮；作者自评，打分前按自动检查和截图修过两次；未改动的页沿用 PR T 分数",
+      "input_file": "work/m13cp-essay/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "editorial-magazine/cover-hero",
+        "02_speed": "editorial-magazine/statement",
+        "03_craftsman": "editorial-magazine/pull-quote",
+        "04_good_friction": "editorial-magazine/editorial-spread",
+        "05_lost_pauses": null,
+        "06_good_slow": null,
+        "07_question": null,
+        "08_closing": "editorial-magazine/pull-quote"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "整块砖红里的“慢”字立刻抓住视线"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左栏四周宽松，右侧字撑满"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题、副题、署名同一左边线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "单字与 104px 标题反差强，字形完整"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有砖红与纸色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "大字即画面，但与标题里的“慢”重复"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与 02 页的“快”成对"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远看只剩“慢”，正是主题"
+            }
+          },
+          "overall_note": "均分 4.62。优势：整块砖红里的“慢”字立刻抓住视线；短板：左栏四周宽松，右侧字撑满。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "整块砖红里的“慢”字立刻抓住视线"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_speed": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "巨大的红色“快”字立刻抓住视线"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左栏上下两段之间留出大片空白"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "导语与说明同一左边线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "字当图用，字形完整"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有“快”字与刊名用红"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "用字作画面，没有照片也成立"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与杂志扉页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远看只剩“快”，正是本页意思"
+            }
+          },
+          "overall_note": "均分 4.75。优势：巨大的红色“快”字立刻抓住视线；短板：导语与说明同一左边线。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "巨大的红色“快”字立刻抓住视线"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_craftsman": {
+          "archetype": "pull-quote",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "“手就不思考了。”最大最黑"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右栏三组文字间距匀称"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "文字同一左边线，木纹出血到左边"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "两行引语一灰一黑，停顿对"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "木色与砖红同属暖色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "木纹绕开节疤，红线对应“感觉到木纹的走向”；线条偏规整，不如照片有质感"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "矢量木纹是全套唯一一处插画"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "引语可读，注文偏小"
+            }
+          },
+          "overall_note": "均分 4.38。优势：“手就不思考了。”最大最黑；短板：右栏三组文字间距匀称。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "“手就不思考了。”最大最黑"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_good_friction": {
+          "archetype": "editorial-spread",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "“多想一秒”红色大字突出"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左右两组疏密得当"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三个例子等距，顶线对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "三档字号，例子与说明分明"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有主词与圆点用红"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "中断的线和圆点表达停顿，偏抽象"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "与全套排版一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "主词远看清楚，右栏偏小"
+            }
+          },
+          "overall_note": "均分 4.12。优势：“多想一秒”红色大字突出；短板：中断的线和圆点表达停顿，偏抽象。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "“多想一秒”红色大字突出"
+          },
+          "page_avg": 4.12,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_lost_pauses": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "深色半页里“停下来核实的机会”最大"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左栏标题与“我们得到”之间偏紧"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "左右三行逐行对应"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "三档字号，主次分明"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只在“我们失去”"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "用面积和明暗说立场，不再是表格"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "深色块与 07 页呼应"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "右侧三句远看可读，左侧小字偏弱"
+            }
+          },
+          "overall_note": "均分 4.25。优势：深色半页里“停下来核实的机会”最大；短板：左栏标题与“我们得到”之间偏紧。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "深色半页里“停下来核实的机会”最大"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_good_slow": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1,200 占据主位"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左块内五行文字略密"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "右栏两条与左块顶边对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "单位“人”紧跟数字"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有数字用红"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "没有图形，靠大数字和浅底块撑起画面"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "与全套一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "数字可辨，说明偏小"
+            }
+          },
+          "overall_note": "均分 4.12。优势：1,200 占据主位；短板：没有图形，靠大数字和浅底块撑起画面。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1,200 占据主位"
+          },
+          "page_avg": 4.12,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_question": {
+          "archetype": "callout-focus",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "问句最大，红色问号第二"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "问号上下留白充足"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "文字三组同一左边线"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "104px 问句断在“改主意吗”"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "深底上只有一处砖红"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "问号有画面感，但含义直白"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "全套唯一深色整页，作为转折成立"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "问句与问号都能认出"
+            }
+          },
+          "overall_note": "均分 4.38。优势：问句最大，红色问号第二；短板：问号上下留白充足。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "问句最大，红色问号第二"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_closing": {
+          "archetype": "pull-quote",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "“慢是分寸。”压住全页"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上方右侧小段与左侧空白形成对角"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "主句与横线同一左边线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "64 与 176px 对仗成立"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "几乎无彩色，只剩短线用红"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "以大字作画面，没有图形"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面大字呼应"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "主句远看清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：“慢是分寸。”压住全页；短板：上方右侧小段与左侧空白形成对角。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "“慢是分寸。”压住全页"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 8,
+        "passing_slides": 8,
+        "failing_slides": 0,
+        "deck_avg": 4.39,
+        "min_dimension_score": 3,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

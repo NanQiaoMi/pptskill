@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <g id="headline" data-pptx-bounds="64 48 1152 104">
+    <rect x="64" y="48" width="48" height="4" fill="#D92B2B"/>
+    <text x="64" y="112" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="44" font-weight="700" fill="#0F0F10" letter-spacing="-0.6">外卖卖得更多，每单赚得更少</text>
+    <rect x="64" y="140" width="1152" height="2" fill="#0F0F10"/>
+  </g>
+  <g id="gap" data-pptx-bounds="48 176 560 400">
+    <text x="64" y="216" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="600" fill="#52525B" text-anchor="start" letter-spacing="0">外卖毛利率，比堂食低</text><text x="56" y="396" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="200" font-weight="700" letter-spacing="-7" fill="#D92B2B"><tspan>7</tspan><tspan dx="16" font-size="44" letter-spacing="0" fill="#0F0F10">个百分点</tspan></text><text x="64" y="496" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="400" fill="#0F0F10" text-anchor="start" letter-spacing="0">单均价更低，</text><text x="64" y="534" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="400" fill="#0F0F10" text-anchor="start" letter-spacing="0">还要再付 18% 的平台佣金。</text>
+  </g>
+  <g id="price-chart" data-pptx-bounds="680 176 536 48">
+    <text x="680" y="200" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="600" fill="#52525B">单均价（元）</text>
+  </g>
+  <g id="price-chart-c1" data-pptx-bounds="680 224 268 352">
+    <rect x="754" y="264" width="120" height="268" fill="#A1A1AA"/>
+    <text x="814" y="250" font-family="'Inter', 'Source Han Sans SC', 'Consolas', 'Segoe UI', 'Arial', sans-serif" font-size="22" font-weight="600" fill="#52525B" text-anchor="middle">41.0</text>
+    <text x="814" y="566" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="400" fill="#52525B" text-anchor="middle">堂食</text>
+    <line x1="680" y1="532" x2="948" y2="532" stroke="#0F0F10" stroke-width="1.5"/>
+  </g>
+  <g id="price-chart-c2-focus" data-pptx-bounds="948 224 268 352">
+    <rect x="1022" y="325.4" width="120" height="206.6" fill="#D92B2B"/>
+    <text x="1082" y="311.4" font-family="'Inter', 'Source Han Sans SC', 'Consolas', 'Segoe UI', 'Arial', sans-serif" font-size="26" font-weight="700" fill="#D92B2B" text-anchor="middle">31.6</text>
+    <text x="1082" y="566" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#0F0F10" text-anchor="middle">外卖</text>
+    <line x1="948" y1="532" x2="1216" y2="532" stroke="#0F0F10" stroke-width="1.5"/>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 608 1152 52">
+    <rect x="64" y="608" width="1152" height="1" fill="#D4D4D8"/>
+    <text x="64" y="644" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#52525B">堂食单均价按外卖单均价加 9.4 元差额推算；佣金率为平均值</text>
+    <text x="1216" y="644" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#52525B" text-anchor="end">04 / 09</text>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="ending" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F5F7"/>
+  <g id="headline" data-pptx-bounds="100 80 560 236">
+    <text x="100" y="168" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="88" font-weight="700" letter-spacing="-3" fill="#1D1D1F">现在，<tspan x="100" dy="108">动手发布一次</tspan></text>
+  </g>
+  <g id="cta" data-pptx-bounds="100 352 520 220">
+    <rect x="100" y="360" width="480" height="1" fill="#D2D2D7"/>
+    <text x="100" y="406" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="28" font-weight="700" fill="#0066CC">1</text>
+    <text x="140" y="406" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="28" font-weight="600" fill="#1D1D1F">在沙箱完成一次完整发布</text>
+    <rect x="100" y="432" width="480" height="1" fill="#D2D2D7"/>
+    <text x="100" y="478" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="28" font-weight="700" fill="#0066CC">2</text>
+    <text x="140" y="478" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="28" font-weight="600" fill="#1D1D1F">故意触发一次回滚</text>
+    <text x="100" y="552" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">练习 10 分钟</text>
+  </g>
+  <g id="ramp" data-pptx-role="decoration" data-pptx-bounds="704 0 432 720">
+    <rect x="704" y="684" width="144" height="36" fill="#A9C9EE"/>
+    <rect x="848" y="360" width="144" height="360" fill="#5B9BE0"/>
+    <rect x="992" y="0" width="144" height="720" fill="#0066CC"/>
+  </g>
+  <g id="rollback" data-pptx-bounds="1140 620 140 90">
+    <rect x="1156" y="636" width="48" height="3" fill="#0066CC"/>
+    <text x="1156" y="684" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="600" fill="#0066CC">回滚到 0</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="100 624 520 32">
+    <text x="100" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">新员工培训 · 工程</text>
+  </g>
+</svg>

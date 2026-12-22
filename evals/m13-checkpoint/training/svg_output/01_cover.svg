@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="cover" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F5F7"/>
+  <g id="kicker" data-pptx-role="header" data-pptx-bounds="100 80 480 40">
+    <text x="100" y="108" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="500" fill="#5C5C61">新员工培训 · 工程</text>
+  </g>
+  <g id="headline" data-pptx-bounds="100 208 560 240">
+    <text x="100" y="304" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="88" font-weight="700" letter-spacing="-3" fill="#1D1D1F">安全地发布<tspan x="100" dy="108">一次线上变更</tspan></text>
+  </g>
+  <g id="subtitle" data-pptx-bounds="100 468 520 60">
+    <text x="100" y="508" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">入职 30 天内的工程师</text>
+  </g>
+  <g id="ramp" data-pptx-role="decoration" data-pptx-bounds="704 0 576 720">
+    <rect x="704" y="684" width="192" height="36" fill="#A9C9EE"/>
+    <rect x="896" y="360" width="192" height="360" fill="#5B9BE0"/>
+    <rect x="1088" y="0" width="192" height="720" fill="#0066CC"/>
+    <text x="704" y="664" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="600" fill="#5C5C61">5%</text>
+    <text x="896" y="340" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="600" fill="#5C5C61">50%</text>
+    <text x="1112" y="48" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="600" fill="#FFFFFF">全量</text>
+  </g>
+</svg>

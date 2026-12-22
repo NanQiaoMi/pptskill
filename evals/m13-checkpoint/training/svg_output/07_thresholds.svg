@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F5F7"/>
+  <g id="focus" data-pptx-bounds="0 0 704 720">
+    <rect x="0" y="0" width="704" height="720" fill="#0B0B0D"/>
+    <text x="100" y="112" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="500" fill="#C7C7CC">看到这些，</text>
+    <text x="96" y="212" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="88" font-weight="700" letter-spacing="-3" fill="#F5F5F7">立即回滚</text>
+    <text x="100" y="320" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#C7C7CC">错误率上升超过</text>
+    <text x="90" y="538" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="256" font-weight="700" letter-spacing="-10" fill="#4DA3FF">0.5</text>
+    <text x="100" y="606" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="500" fill="#F5F5F7">个百分点</text>
+  </g>
+  <g id="others" data-pptx-bounds="768 200 412 380">
+    <rect x="768" y="212" width="412" height="1" fill="#D2D2D7"/>
+    <text x="768" y="262" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">P99 延迟上升超过</text>
+    <text x="764" y="356" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="88" font-weight="700" letter-spacing="-3" fill="#1D1D1F">20%</text>
+    <rect x="768" y="412" width="412" height="1" fill="#D2D2D7"/>
+    <text x="768" y="462" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">核心转化下降超过</text>
+    <text x="764" y="556" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="88" font-weight="700" letter-spacing="-3" fill="#1D1D1F">1%</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="768 624 412 32">
+    <text x="768" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">都与发布前相比</text>
+    <text x="1180" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">07 / 10</text>
+  </g>
+</svg>

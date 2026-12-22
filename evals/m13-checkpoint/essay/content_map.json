@@ -1,0 +1,390 @@
+{
+  "version": 1,
+  "status": "reviewed",
+  "sources": [
+    {
+      "id": "s1",
+      "path": "sources/input.md",
+      "sha256": "7cfe9166aed978bc45fff8002bf1c3b34c7cee99b83e5b4ddac3d8e6f4518b44"
+    }
+  ],
+  "deck": {
+    "thesis": "好软件，应该在该停的地方让人停下来",
+    "tone": [
+      "reflective",
+      "warm"
+    ],
+    "data_density": 1.53,
+    "quote_ratio": 0.174,
+    "image_availability": "none"
+  },
+  "units": [
+    {
+      "id": "u01",
+      "source": "s1",
+      "lines": [
+        3,
+        3
+      ],
+      "section": "慢一点的工具：为什么好软件应该让你停下来",
+      "excerpt": "本文为虚构评测材料，作者与引语均为编造，仅用于 deck-designer 评测。",
+      "shape": "claim",
+      "weight": "detail",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u02",
+      "source": "s1",
+      "lines": [
+        5,
+        5
+      ],
+      "section": "慢一点的工具：为什么好软件应该让你停下来",
+      "excerpt": "作者：林澄（虚构）",
+      "shape": "claim",
+      "weight": "detail",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u03",
+      "source": "s1",
+      "lines": [
+        7,
+        7
+      ],
+      "section": "慢一点的工具：为什么好软件应该让你停下来",
+      "excerpt": "过去十年，软件行业几乎只追求一个指标：快。",
+      "shape": "claim",
+      "weight": "support",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u04",
+      "source": "s1",
+      "lines": [
+        7,
+        7
+      ],
+      "section": "慢一点的工具：为什么好软件应该让你停下来",
+      "excerpt": "更快的加载、更少的点击、更顺滑的\"一键完成\"。",
+      "shape": "claim",
+      "weight": "support",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u05",
+      "source": "s1",
+      "lines": [
+        7,
+        7
+      ],
+      "section": "慢一点的工具：为什么好软件应该让你停下来",
+      "excerpt": "我们把摩擦当成敌人，把每一次停顿都视为流失的信号。",
+      "shape": "claim",
+      "weight": "support",
+      "emotion": "warning",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u06",
+      "source": "s1",
+      "lines": [
+        9,
+        9
+      ],
+      "section": "慢一点的工具：为什么好软件应该让你停下来",
+      "excerpt": "但我越来越怀疑，这个方向在某些地方走过头了。",
+      "shape": "claim",
+      "weight": "support",
+      "emotion": "tension",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u07",
+      "source": "s1",
+      "lines": [
+        13,
+        13
+      ],
+      "section": "慢一点的工具：为什么好软件应该让你停下来 / 一、摩擦不全是坏事",
+      "excerpt": "木匠不会抱怨刨子需要用力。",
+      "shape": "claim",
+      "weight": "detail",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u08",
+      "source": "s1",
+      "lines": [
+        13,
+        13
+      ],
+      "section": "慢一点的工具：为什么好软件应该让你停下来 / 一、摩擦不全是坏事",
+      "excerpt": "正是那一点阻力，让他感觉到木纹的走向。",
+      "shape": "definition",
+      "weight": "support",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u09",
+      "source": "s1",
+      "lines": [
+        13,
+        13
+      ],
+      "section": "慢一点的工具：为什么好软件应该让你停下来 / 一、摩擦不全是坏事",
+      "excerpt": "一位做了三十年家具的老师傅对我说：\"工具太顺手的时候，手就不思考了。\"",
+      "shape": "quote",
+      "weight": "core",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": [
+        1
+      ]
+    },
+    {
+      "id": "u10",
+      "source": "s1",
+      "lines": [
+        15,
+        15
+      ],
+      "section": "慢一点的工具：为什么好软件应该让你停下来 / 一、摩擦不全是坏事",
+      "excerpt": "软件里也有同样的东西。发邮件前的\"撤回\"倒计时、删除文件前的确认框、提交代码前的审查——这些都是有意保留的摩擦。",
+      "shape": "claim",
+      "weight": "support",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u11",
+      "source": "s1",
+      "lines": [
+        15,
+        15
+      ],
+      "section": "慢一点的工具：为什么好软件应该让你停下来 / 一、摩擦不全是坏事",
+      "excerpt": "它们存在的理由不是效率，而是让人在不可逆的动作之前，多想一秒。",
+      "shape": "comparison",
+      "weight": "support",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u12",
+      "source": "s1",
+      "lines": [
+        19,
+        19
+      ],
+      "section": "慢一点的工具：为什么好软件应该让你停下来 / 二、我们消灭了哪些\"好的停顿\"",
+      "excerpt": "一键转发让信息在几秒内抵达上千人，却没有给任何人停下来核实的机会。",
+      "shape": "comparison",
+      "weight": "support",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u13",
+      "source": "s1",
+      "lines": [
+        19,
+        19
+      ],
+      "section": "慢一点的工具：为什么好软件应该让你停下来 / 二、我们消灭了哪些\"好的停顿\"",
+      "excerpt": "无限滚动去掉了\"翻页\"这个天然的结束点，让人很难决定何时离开。",
+      "shape": "comparison",
+      "weight": "support",
+      "emotion": "warning",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u14",
+      "source": "s1",
+      "lines": [
+        19,
+        19
+      ],
+      "section": "慢一点的工具：为什么好软件应该让你停下来 / 二、我们消灭了哪些\"好的停顿\"",
+      "excerpt": "自动补全替我们写完了句子，也悄悄替我们做了措辞的选择。",
+      "shape": "comparison",
+      "weight": "support",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u15",
+      "source": "s1",
+      "lines": [
+        21,
+        21
+      ],
+      "section": "慢一点的工具：为什么好软件应该让你停下来 / 二、我们消灭了哪些\"好的停顿\"",
+      "excerpt": "这些设计单独看都合理，合在一起，却让我们越来越少地经历\"想一想再做\"的时刻。",
+      "shape": "claim",
+      "weight": "support",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u16",
+      "source": "s1",
+      "lines": [
+        25,
+        25
+      ],
+      "section": "慢一点的工具：为什么好软件应该让你停下来 / 三、好的慢，长什么样",
+      "excerpt": "好的慢不是卡顿，也不是繁琐的流程。",
+      "shape": "claim",
+      "weight": "support",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u17",
+      "source": "s1",
+      "lines": [
+        25,
+        25
+      ],
+      "section": "慢一点的工具：为什么好软件应该让你停下来 / 三、好的慢，长什么样",
+      "excerpt": "它有三个特征：",
+      "shape": "claim",
+      "weight": "detail",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u18",
+      "source": "s1",
+      "lines": [
+        27,
+        31
+      ],
+      "section": "慢一点的工具：为什么好软件应该让你停下来 / 三、好的慢，长什么样",
+      "excerpt": "第一，它出现在不可逆的动作之前，而不是在每一个动作之前。\n第二，它给人提供信息，而不只是一个\"确定 / 取消\"按钮。告诉我这封邮件会发给 1,200 人，比问我\"确定发送吗\"有用得多。\n第三，它可以被熟练的人跳过，但不会被新手意外跳过。",
+      "shape": "parallel",
+      "weight": "core",
+      "emotion": "aspiration",
+      "numbers": [
+        {
+          "raw": "1,200 人",
+          "value": "1200",
+          "unit": "人",
+          "context": "告诉我这封邮件会发给 1,200 人"
+        }
+      ],
+      "must_keep": [
+        2
+      ],
+      "items": [
+        "第一，它出现在不可逆的动作之前，而不是在每一个动作之前。",
+        "第二，它给人提供信息，而不只是一个\"确定 / 取消\"按钮。告诉我这封邮件会发给 1,200 人，比问我\"确定发送吗\"有用得多。",
+        "第三，它可以被熟练的人跳过，但不会被新手意外跳过。"
+      ]
+    },
+    {
+      "id": "u19",
+      "source": "s1",
+      "lines": [
+        35,
+        35
+      ],
+      "section": "慢一点的工具：为什么好软件应该让你停下来 / 四、给设计者的一个问题",
+      "excerpt": "设计评审时，我们习惯问\"这一步能不能省掉\"。",
+      "shape": "quote",
+      "weight": "support",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u20",
+      "source": "s1",
+      "lines": [
+        35,
+        35
+      ],
+      "section": "慢一点的工具：为什么好软件应该让你停下来 / 四、给设计者的一个问题",
+      "excerpt": "我想建议再加一个问题：\"这一步省掉之后，用户还有机会改主意吗？\"",
+      "shape": "quote",
+      "weight": "core",
+      "emotion": "tension",
+      "numbers": [],
+      "must_keep": [
+        3
+      ]
+    },
+    {
+      "id": "u21",
+      "source": "s1",
+      "lines": [
+        37,
+        37
+      ],
+      "section": "慢一点的工具：为什么好软件应该让你停下来 / 四、给设计者的一个问题",
+      "excerpt": "如果答案是没有，那么这一步也许不该省。",
+      "shape": "definition",
+      "weight": "support",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u22",
+      "source": "s1",
+      "lines": [
+        39,
+        39
+      ],
+      "section": "慢一点的工具：为什么好软件应该让你停下来 / 四、给设计者的一个问题",
+      "excerpt": "正如那位老师傅说的：\"快是手艺，慢是分寸。\"",
+      "shape": "quote",
+      "weight": "core",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": [
+        4
+      ]
+    },
+    {
+      "id": "u23",
+      "source": "s1",
+      "lines": [
+        39,
+        39
+      ],
+      "section": "慢一点的工具：为什么好软件应该让你停下来 / 四、给设计者的一个问题",
+      "excerpt": "好工具的价值，不在于让你一直不停，而在于让你在该停的地方停下来。",
+      "shape": "comparison",
+      "weight": "core",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": [
+        0
+      ]
+    }
+  ]
+}
