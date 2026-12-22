@@ -258,6 +258,11 @@ class Canvas:
     warnings: list[str] = field(default_factory=list)
     uses_gradient: bool = False
     pieces: list[tuple[str, tuple[float, float, float, float], list[str]]] = field(default_factory=list)
+    # For `engine.py export --native-charts` (chart_native.py): the chart(s) PowerPoint can hold
+    # itself, and the drawn parts it cannot, which stay as ordinary shapes next to them.
+    natives: list[dict[str, Any]] = field(default_factory=list)
+    chrome: list[str] = field(default_factory=list)
+    chrome_texts: list[str] = field(default_factory=list)
 
     @contextmanager
     def piece(self, name: str, x: float, y: float, w: float, h: float, *, focus: bool = False) -> Iterator[None]:
@@ -296,12 +301,17 @@ class Canvas:
                 self.uses_gradient = True
         self.parts.append(f'<rect x="{_n(x)}" y="{_n(y)}" width="{_n(w)}" height="{_n(h)}"{corner} fill="{fill}"/>')
 
-    def line(self, x1: float, y1: float, x2: float, y2: float, stroke: str, width: float, *, dash: bool = False) -> None:
+    def line(
+        self, x1: float, y1: float, x2: float, y2: float, stroke: str, width: float, *, dash: bool = False, bound: bool = False
+    ) -> None:
+        """`bound`: a native chart draws this itself, from its data."""
         extra = ' stroke-dasharray="6 5"' if dash else ""
         self.parts.append(
             f'<line x1="{_n(x1)}" y1="{_n(y1)}" x2="{_n(x2)}" y2="{_n(y2)}" stroke="{stroke}" '
             f'stroke-width="{_n(width)}"{extra}/>'
         )
+        if not bound:
+            self.chrome.append(self.parts[-1])
 
     def polyline(self, points: list[tuple[float, float]], stroke: str, width: float) -> None:
         path = " ".join(f"{'M' if i == 0 else 'L'} {_n(x)} {_n(y)}" for i, (x, y) in enumerate(points))
@@ -321,6 +331,7 @@ class Canvas:
     def text(
         self, x: float, baseline: float, text: str, *, size: float = LABEL, fill: str | None = None,
         weight: int = 400, anchor: str = "start", number: bool = False,
+        bound: bool = False,
     ) -> None:
         font = self.theme.number_font if number else self.theme.body_font
         extra = f' text-anchor="{anchor}"' if anchor != "start" else ""
@@ -328,6 +339,18 @@ class Canvas:
             f'<text x="{_n(x)}" y="{_n(baseline)}" font-family={quoteattr(font)} font-size="{_n(size)}" '
             f'font-weight="{weight}" fill="{fill or self.theme.text}"{extra}>{escape(text)}</text>'
         )
+        if not bound:
+            self.chrome.append(self.parts[-1])
+            self.chrome_texts.append(text)
+
+    def native(self, kind: str, frame: tuple[float, ...], plot: tuple[float, ...], series: list[dict[str, Any]], **extra: Any) -> None:
+        """Describe the same data as a PowerPoint chart; `frame` and `plot` are (x, y, width, height)."""
+        self.natives.append(dict(id=self.data.id, kind=kind, frame=frame, plot=plot, series=series,
+                                 categories=self.data.categories, axis_color=self.theme.baseline) | extra)
+
+    def label(self, value: Value, focus: bool, **extra: Any) -> dict[str, Any]:
+        style = self.value_style(focus)
+        return dict(value=value, size=style["size"], color=style["fill"], bold=style["weight"] >= 600) | extra
 
     def value_style(self, focus: bool) -> dict[str, Any]:
         if focus:
@@ -486,22 +509,35 @@ def draw_bar(c: Canvas) -> None:
         length = abs(value.number) * scale
         x = zero if value.number >= 0 else zero - length
         c.rect(x, mid - bar_h / 2, length, bar_h, c.theme.accent if focus else c.theme.context, value=value.number, name=cat)
-        c.text(left, _middle(mid, LABEL), cat, weight=700 if focus else 400, fill=c.theme.text if focus else c.theme.muted)
+        c.text(left, _middle(mid, LABEL), cat, weight=700 if focus else 400, fill=c.theme.text if focus else c.theme.muted, bound=True)
         style = c.value_style(focus)
         lx, anchor = (x + length + GAP, "start") if value.number >= 0 else (x - GAP, "end")
         if reference and value.number >= 0:
             rx = zero + reference[0].number * scale
             if lx - 6 < rx < lx + c.value_width(value.label, focus) + 6:
                 lx = rx + 10  # step over the reference line instead of being struck through
-        c.text(lx, _middle(mid, style["size"]), value.label, anchor=anchor, **style)
+        c.text(lx, _middle(mid, style["size"]), value.label, anchor=anchor, bound=True, **style)
         if note_values:
             c.text(right, _middle(mid, LABEL), note_values[index], anchor="end", weight=700 if focus else 500,
                    fill=c.theme.text if focus else c.theme.muted)
-        c.line(zero, mid - pitch / 2, zero, mid + pitch / 2, c.theme.baseline, c.theme.baseline_width)
+        c.line(zero, mid - pitch / 2, zero, mid + pitch / 2, c.theme.baseline, c.theme.baseline_width, bound=True)
 
     for index, (cat, value) in enumerate(zip(cats, values)):
         with c.piece(f"r{index + 1}", left, top + pitch * index, right - left, pitch, focus=c.is_focus(cat)):
             row(index, cat, value, c.is_focus(cat))
+    c.native(
+        "bar", (left, top, x1 + value_w + GAP - left, end - top), (x0, top, x1 - x0, end - top), [_bars(c, values)],
+        gap=pitch / bar_h - 1, minimum=low if low == 0 or reference else None, maximum=high if reference else None,
+    )
+
+
+def _bars(c: Canvas, values: list[Value]) -> dict[str, Any]:
+    marked = [c.is_focus(cat) for cat in c.data.categories]
+    return dict(
+        name=c.data.series[0].name or c.data.title, values=values, color=c.theme.context,
+        point_colors=[c.theme.accent if focus else c.theme.context for focus in marked],
+        labels={i: c.label(value, focus, position="outside_end") for i, (value, focus) in enumerate(zip(values, marked))},
+    )
 
 
 def _columns(c: Canvas, left: float, right: float, labels: list[str], max_width: float) -> tuple[float, float]:
@@ -545,14 +581,18 @@ def draw_column(c: Canvas) -> None:
             ry = zero - reference[0].number * scale
             if baseline - style["size"] - 2 < ry < baseline + 6:
                 baseline = ry - 10
-        c.text(mid, baseline, value.label, anchor="middle", **style)
+        c.text(mid, baseline, value.label, anchor="middle", bound=True, **style)
         c.text(mid, bottom - 10, cat, anchor="middle", weight=700 if focus else 400,
-               fill=c.theme.text if focus else c.theme.muted)
-        c.line(mid - pitch / 2, zero, mid + pitch / 2, zero, c.theme.baseline, c.theme.baseline_width)
+               fill=c.theme.text if focus else c.theme.muted, bound=True)
+        c.line(mid - pitch / 2, zero, mid + pitch / 2, zero, c.theme.baseline, c.theme.baseline_width, bound=True)
 
     for index, (cat, value) in enumerate(zip(cats, values)):
         with c.piece(f"c{index + 1}", left + pitch * index, top, pitch, bottom - top, focus=c.is_focus(cat)):
             column(index, cat, value, c.is_focus(cat))
+    c.native(
+        "column", (left, top, right - left, bottom - top), (left, y0, right - left, y1 - y0), [_bars(c, values)],
+        gap=pitch / width - 1, minimum=low if low == 0 or reference else None, maximum=high if reference else None,
+    )
     if reference:
         value, label, is_target = reference
         ry = zero - value.number * scale
@@ -612,14 +652,16 @@ def draw_line(c: Canvas) -> None:
     def ypos(number: float) -> float:
         return y1 - (number - low) / (high - low) * (y1 - y0)
 
+    labels: dict[str, dict[int, dict[str, Any]]] = {s.name: {} for s in series}
+    step = None
     if c.theme.grid_lines:
         step = _nice_step(high - low, c.theme.grid_lines)
         tick = low + step
         while tick <= high + 1e-9:
-            c.line(left, ypos(tick), x1, ypos(tick), c.theme.rule, 1.0)
+            c.line(left, ypos(tick), x1, ypos(tick), c.theme.rule, 1.0, bound=True)
             tick += step
     c.line(left, y1 if low >= 0 or c.data.raw.get("axis_min") else ypos(0), x1,
-           y1 if low >= 0 or c.data.raw.get("axis_min") else ypos(0), c.theme.baseline, c.theme.baseline_width)
+           y1 if low >= 0 or c.data.raw.get("axis_min") else ypos(0), c.theme.baseline, c.theme.baseline_width, bound=True)
 
     # Category labels: thin out until they no longer touch, always keeping the first and last.
     every = 1
@@ -632,7 +674,7 @@ def draw_line(c: Canvas) -> None:
             shown.pop()
         shown.append(len(cats) - 1)
     for i in shown:
-        c.text(xs[i], bottom - 10, cats[i], anchor="middle", fill=c.theme.muted)
+        c.text(xs[i], bottom - 10, cats[i], anchor="middle", fill=c.theme.muted, bound=every == 1)
 
     for item in sorted(series, key=lambda s: s is main):
         color = c.theme.accent if item is main else c.theme.context_line
@@ -653,11 +695,36 @@ def draw_line(c: Canvas) -> None:
     if reference:
         entries.append((ypos(reference[0].number), LABEL))
     placed = spread([y for y, _ in entries], [s for _, s in entries], top, y1 + 10, gap=8)
+    fixed = bool(reference or callout)
     for (item, last, label), y in zip(ends, placed):
         style = c.value_style(item is main)
         if last != len(cats) - 1:
             c.warnings.append(f"series {item.name!r} ends before the last category; its label sits at the right edge")
-        c.text(x1 + GAP, _middle(y, style["size"]), label, **style)
+        value = item.values[last]
+        assert value is not None
+        bound = abs(y - ypos(value.number)) <= 4  # a chart cannot move its labels apart
+        fixed = fixed or not bound
+        if bound:
+            labels[item.name][last] = c.label(value, item is main, position="right", series_name=not single)
+        c.text(x1 + GAP, _middle(y, style["size"]), label, bound=bound, **style)
+
+    def native() -> None:
+        dots = [i for i in range(len(cats)) if len(cats) <= 8]
+        rows = []
+        for item, last, _label in ends:
+            color = c.theme.accent if item is main else c.theme.context_line
+            shown = {last, *(dots if item is main else [])}
+            rows.append(dict(
+                name=item.name or c.data.title, values=item.values, color=color, labels=labels[item.name],
+                line_width=c.theme.line_width if item is main else max(2.0, c.theme.line_width - 1),
+                point_colors=[color if i in shown and v is not None else None for i, v in enumerate(item.values)],
+            ))
+        c.native(
+            "line", (left, top, right - left, bottom - top), (x0, y0, x1 - x0, y1 - y0), rows,
+            minimum=low if low >= 0 or fixed else None, maximum=high if fixed else None, major_unit=step,
+            hide_categories=every > 1, lost=["重点线下方的填充"] if c.data.raw.get("area") else [],
+        )
+
     if reference:
         value, label, is_target = reference
         c.line(left, ypos(value.number), x1, ypos(value.number), c.theme.text if is_target else c.theme.muted, 1.5, dash=True)
@@ -665,6 +732,7 @@ def draw_line(c: Canvas) -> None:
 
     # Values on the main line: every point when there is room, else the first, highest and lowest.
     if main is None:
+        native()
         return
     known = [i for i, v in enumerate(main.values) if v is not None]
     pick = known[:-1]
@@ -694,7 +762,9 @@ def draw_line(c: Canvas) -> None:
         up_free = not any(y - 44 < o < y for o in above)
         down_free = y + 40 < y1 and not any(y < o < y + 44 for o in above)
         down = (valley and down_free) or (not up_free and down_free)
-        c.text(xs[i], y + 30 if down else y - 16, value.label, anchor="middle", weight=600, number=True, fill=c.theme.text)
+        c.text(xs[i], y + 30 if down else y - 16, value.label, anchor="middle", weight=600, number=True, fill=c.theme.text, bound=True)
+        labels[main.name][i] = dict(value=value, size=LABEL, color=c.theme.text, bold=True, position="below" if down else "above")
+    native()
 
 
 def draw_slope(c: Canvas) -> None:
@@ -728,13 +798,15 @@ def draw_slope(c: Canvas) -> None:
         return y1 - (number - low) / (high - low) * (y1 - y0)
 
     for x, cat in zip((x0, x1), c.data.categories):
-        c.text(x, top + 20, cat, anchor="middle", weight=600, fill=c.theme.muted)
+        c.text(x, top + 20, cat, anchor="middle", weight=600, fill=c.theme.muted, bound=True)
         c.line(x, top + 36, x, bottom, c.theme.rule, 1.0)
     sizes = [c.theme.focus_size if single or c.is_focus(s.name) else LABEL for s in series]
     ends = [
         spread([ypos(pair[k].number) for pair in pairs], sizes, top + 36, bottom - 2, gap=8)  # type: ignore[union-attr]
         for k in (1, 2)
     ]
+    rows: list[dict[str, Any]] = [{} for _ in pairs]
+    fixed = False
     for index in sorted(range(len(pairs)), key=lambda i: c.is_focus(pairs[i][0].name)):
         item, a, b = pairs[index]
         assert a is not None and b is not None
@@ -744,9 +816,24 @@ def draw_slope(c: Canvas) -> None:
         for x, value in ((x0, a), (x1, b)):
             c.dot(x, ypos(value.number), 6.0 if focus else 4.5, color, value=value.number, name=item.name)
         style = c.value_style(focus)
-        c.text(x0 - GAP, _middle(ends[0][index], style["size"]), side(item, a, True)[0], anchor="end",
-               **{**style, "fill": c.theme.muted if single else style["fill"]})
-        c.text(x1 + GAP, _middle(ends[1][index], style["size"]), side(item, b, False)[0], **style)
+        near = [abs(ends[k][index] - ypos(v.number)) <= 4 for k, v in enumerate((a, b))]
+        fixed = fixed or not all(near)
+        first = c.theme.muted if single else style["fill"]
+        c.text(x0 - GAP, _middle(ends[0][index], style["size"]), side(item, a, True)[0], anchor="end", bound=near[0],
+               **{**style, "fill": first})
+        c.text(x1 + GAP, _middle(ends[1][index], style["size"]), side(item, b, False)[0], bound=near[1], **style)
+        labels = {
+            0: c.label(a, focus, position="left", series_name=not single and bool(item.name), color=first),
+            1: c.label(b, focus, position="right"),
+        }
+        rows[index] = dict(
+            name=item.name or c.data.title, values=item.values, color=color, point_colors=[color, color],
+            line_width=c.theme.line_width if focus else 2.0, labels={k: v for k, v in labels.items() if near[k]},
+        )
+    c.native(
+        "line", (left, top, right - left, bottom - top), (x0, y0, x1 - x0, y1 - y0), rows, minimum=low if low >= 0 or fixed else None,
+        maximum=high if fixed else None, categories_on_top=True, axis_color=c.theme.bg,
+    )
 
 
 def draw_dumbbell(c: Canvas) -> None:
@@ -879,6 +966,7 @@ def draw_stacked(c: Canvas) -> None:
         neutrals.append(_mix(neutrals[-1], c.theme.bg, 0.5))
     colors = {s.name: c.theme.accent if c.is_focus(s.name) else neutrals[others.index(s)] for s in series}
     starts: list[tuple[float, float]] = []
+    labels: dict[str, dict[int, dict[str, Any]]] = {s.name: {} for s in series}
 
     def draw_row(row: int, cat: str) -> None:
         y = top + pitch * (row + 0.5) - bar_h / 2
@@ -886,7 +974,7 @@ def draw_stacked(c: Canvas) -> None:
         x = x0
         if show_cats:
             c.text(left, _middle(y + bar_h / 2, LABEL), cat, weight=700 if c.is_focus(cat) else 400,
-                   fill=c.theme.text if c.is_focus(cat) else c.theme.muted)
+                   fill=c.theme.text if c.is_focus(cat) else c.theme.muted, bound=True)
         small: list[tuple[float, float, str]] = []
         for item in series:
             value = item.values[row]
@@ -902,7 +990,8 @@ def draw_stacked(c: Canvas) -> None:
                 if label_w + 16 <= width:
                     ink = max((c.theme.text, c.theme.bg), key=lambda ink: contrast(ink, colors[item.name]))
                     c.text(x + 12 if width > label_w + 24 else x + 8, _middle(y + bar_h / 2, size), value.label,
-                           size=size, weight=700, number=True, fill=ink)
+                           size=size, weight=700, number=True, fill=ink, bound=True)
+                    labels[item.name][row] = dict(value=value, size=size, color=ink, bold=True, position="inside_base")
                 else:
                     small.append((x + width / 2, label_w, value.label))
             x += width
@@ -930,6 +1019,11 @@ def draw_stacked(c: Canvas) -> None:
             draw_row(row, cat)
             if row == 0:
                 draw_names()
+    c.native(
+        "stacked", (left, top, right - left, pitch * len(cats)), (x0, top, right - x0, pitch * len(cats)),
+        [dict(name=s.name, values=s.values, color=colors[s.name], labels=labels[s.name]) for s in series],
+        gap=pitch / bar_h - 1, hide_categories=not show_cats, axis_color=c.theme.bg,
+    )
 
 
 def draw_small_multiples(c: Canvas) -> None:
@@ -977,7 +1071,15 @@ def draw_small_multiples(c: Canvas) -> None:
         c.polygon([(points[0][0], zero), *points, (points[-1][0], zero)], color, 0.16)
         c.polyline(points, color, c.theme.line_width if focus else max(2.0, c.theme.line_width - 1))
         c.dot(*points[-1], 5.0, color, value=last.number, name=item.name)
-        c.line(x, zero, x + w, zero, c.theme.baseline, c.theme.baseline_width)
+        c.line(x, zero, x + w, zero, c.theme.baseline, c.theme.baseline_width, bound=True)
+        c.native(
+            "line", (x, y + 28, w, h - 28), (x + 5, y0, w - 10, y1 - y0),
+            [dict(name=item.name, values=item.values, color=color, labels={},
+                  line_width=c.theme.line_width if focus else max(2.0, c.theme.line_width - 1),
+                  point_colors=[None] * (len(cats) - 1) + [color])],
+            id=f"{c.data.id}-p{index + 1}{'-focus' if focus else ''}", minimum=low, maximum=high, hide_categories=True,
+            lost=["线下方的淡色填充"],
+        )
         if index >= len(series) - columns:
             c.text(x, y + h + 24, cats[0], size=CAPTION, fill=c.theme.muted)
             c.text(x + w, y + h + 24, cats[-1], size=CAPTION, anchor="end", fill=c.theme.muted)
@@ -1009,6 +1111,9 @@ class Chart:
     svg: str
     marks: list[Mark]
     warnings: list[str]
+    natives: list[dict[str, Any]]
+    chrome: list[str]
+    chrome_texts: list[str]
 
 
 def render(raw: dict[str, Any], style: dict[str, Any]) -> Chart:
@@ -1033,7 +1138,7 @@ def render(raw: dict[str, Any], style: dict[str, Any]) -> Chart:
         f'<g id="{name}" data-pptx-bounds="{" ".join(_n(v) for v in box)}">\n    ' + "\n    ".join(parts) + "\n  </g>"
         for name, box, parts in [(data.id, (x, y, w, h), canvas.parts), *canvas.pieces]
     )
-    return Chart(svg, canvas.marks, canvas.warnings)
+    return Chart(svg, canvas.marks, canvas.warnings, canvas.natives, canvas.chrome, canvas.chrome_texts)
 
 
 def remove_pieces(svg_text: str, chart_id: str) -> str:
@@ -1148,8 +1253,13 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
 }
 
 
+def specimen_data(kind: str, style: dict[str, Any]) -> dict[str, Any]:
+    margin = float(style["grid"]["margin_x"])
+    return {**SPECIMENS[kind][1], "type": kind, "id": f"{kind}-chart", "box": [margin, 192, 1280 - 2 * margin, 392]}
+
+
 def specimen_page(kind: str, style: dict[str, Any]) -> str:
-    headline, raw = SPECIMENS[kind]
+    headline, _raw = SPECIMENS[kind]
     theme = build_theme(style)
     import engine  # noqa: PLC0415
 
@@ -1157,7 +1267,7 @@ def specimen_page(kind: str, style: dict[str, Any]) -> str:
     heading = style["type"]["roles"]["heading"]
     heading_font = engine.role_font_stacks(style)["heading"]
     width = 1280 - 2 * margin
-    chart = render({**raw, "type": kind, "id": f"{kind}-chart", "box": [margin, 192, width, 392]}, style)
+    chart = render(specimen_data(kind, style), style)
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" '
         f'data-pptx-page-role="content" font-family={quoteattr(theme.body_font)}>\n'
@@ -1179,7 +1289,10 @@ def write_specimens(out: Path) -> list[Path]:
         folder = out / preset
         (folder / "svg_output").mkdir(parents=True, exist_ok=True)
         (folder / "style.json").write_text(json.dumps(style, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        (folder / "charts").mkdir(exist_ok=True)
         for number, kind in enumerate(SPECIMENS, 1):
+            data = json.dumps(specimen_data(kind, style), ensure_ascii=False, indent=2) + "\n"
+            (folder / "charts" / f"{number:02d}_{kind.replace('-', '_')}.json").write_text(data, encoding="utf-8")
             path = folder / "svg_output" / f"{number:02d}_{kind.replace('-', '_')}.svg"
             path.write_text(specimen_page(kind, style), encoding="utf-8")
             written.append(path)

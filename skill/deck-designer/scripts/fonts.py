@@ -34,6 +34,7 @@ REPO_ROOT = SKILL_DIR.parents[1]
 DEFAULT_LOCK_PATH = REPO_ROOT / "fonts.lock.json"
 DEFAULT_FONTS_DIR = REPO_ROOT / ".fonts"
 
+CHART_NS = "http://schemas.openxmlformats.org/drawingml/2006/chart"
 PML_NS = "http://schemas.openxmlformats.org/presentationml/2006/main"
 DML_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
 REL_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
@@ -51,6 +52,7 @@ EOT_FLAG_TTEMBED_SUBSET = 0x00000001
 EOT_ROOTSTRING_CS_XORKEY = 0x50475342
 EOT_FIXED_FMT = "<4I10sBBIHH4I2II4I"
 
+ET.register_namespace("c", CHART_NS)
 ET.register_namespace("p", PML_NS)
 ET.register_namespace("a", DML_NS)
 ET.register_namespace("r", REL_NS)
@@ -877,7 +879,7 @@ def build_embedded_font_css(
 
 
 def extract_pptx_text(pptx_path: Path) -> str:
-    """Extract all text from slide and notes XML parts (including grouped shapes)."""
+    """Extract all text from slide, notes and chart XML parts (including grouped shapes)."""
     chunks: list[str] = []
     with zipfile.ZipFile(pptx_path, "r") as zf:
         xml_parts = sorted(
@@ -889,6 +891,7 @@ def extract_pptx_text(pptx_path: Path) -> str:
                     name.startswith("ppt/notesSlides/notesSlide")
                     and name.endswith(".xml")
                 )
+                or re.fullmatch(r"ppt/charts/chart\d+\.xml", name)
             )
         )
         for name in xml_parts:
@@ -896,6 +899,12 @@ def extract_pptx_text(pptx_path: Path) -> str:
             for elem in root.iter(f"{{{DML_NS}}}t"):
                 if elem.text:
                     chunks.append(elem.text)
+            if name.startswith("ppt/charts/"):
+                # Category names, series names and the units inside number formats; plus the signs
+                # and separators an edited value may need.
+                chunks += [elem.text for elem in root.iter(f"{{{CHART_NS}}}v") if elem.text]
+                chunks += [elem.get("formatCode", "") for elem in root.iter(f"{{{CHART_NS}}}numFmt")]
+                chunks.append("+-−,.%")
     return "".join(chunks)
 
 
@@ -1507,6 +1516,7 @@ def embed_pptx(
             or (name.startswith("ppt/notesSlides/notesSlide") and name.endswith(".xml"))
             or (name.startswith("ppt/slideLayouts/slideLayout") and name.endswith(".xml"))
             or (name.startswith("ppt/slideMasters/slideMaster") and name.endswith(".xml"))
+            or re.fullmatch(r"ppt/charts/chart\d+\.xml", name)
         ):
             updated, count = _rewrite_slide_fonts(entries[name], latin_map, ea_map)
             entries[name] = updated
