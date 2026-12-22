@@ -20,7 +20,28 @@
     },
     "decor": {
       "effect": "none"
+    },
+    "visual": {
+      "effect": "entrance_fade",
+      "duration": 0.8,
+      "decelerate": 0.8,
+      "follow": {
+        "effect": "emphasis_grow_shrink",
+        "duration": 6,
+        "effect_options": {
+          "size": 104
+        },
+        "accelerate": 0.1,
+        "decelerate": 0.6
+      }
     }
+  },
+  "chart": {
+    "effect": "entrance_wipe",
+    "duration": 0.6,
+    "decelerate": 0.8,
+    "stagger": 0.09,
+    "focus_delay": 0.3
   },
   "stagger": 0.09,
   "trigger": "after-previous",
@@ -34,8 +55,18 @@
       "duration": 0.8
     },
     "section": {
-      "effect": "fade",
-      "duration": 0.9
+      "effect": "reveal",
+      "duration": 1.2,
+      "effect_options": {
+        "direction": "left"
+      }
+    },
+    "advance": {
+      "effect": "push",
+      "duration": 0.7,
+      "effect_options": {
+        "direction": "left"
+      }
     }
   },
   "rules": {

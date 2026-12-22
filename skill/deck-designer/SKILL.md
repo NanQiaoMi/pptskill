@@ -267,7 +267,8 @@ $PY "$SKILL_DIR/scripts/validate.py" style "$DECK/style.json"
 - 每页严格 1 个 `hero`；整套只用 1 套 `motion_language`（与 `style.json` 一致）；
 - 连续 3 页不可同 `archetype`，≥ 6 页 deck 去重原型数 ≥ `ceil(n/2)`；
 - 密度预算：`anchor ≤ 50` / `breathing ≤ 100` / `dense ≤ 180`（CJK 等效字）；
-- `motion.units[].id` 即 SVG 直接根 `<g id>`；仅在相邻页有真实语义延续时写 `morph_to_next`，最后一页禁止 `morph_to_next`。
+- `motion.units[].id` 即 SVG 直接根 `<g id>`；仅在相邻页有真实语义延续时写 `morph_to_next`，最后一页禁止 `morph_to_next`；
+- **切换按页面关系选**（M13）：`motion.transition` 写这页和上一页的关系——`default` 同一话题、`advance` 步骤或时间推进、`section` 换章、`continuity` 同一对象延续（Morph）。先跑 `$PY "$SKILL_DIR/scripts/motion_plan.py" suggest "$DECK" --write`，它只填还没决定的页并把理由写进 `motion.why`；不合适就改；
 - **原型要合身**（M12）：先跑 `$PY "$SKILL_DIR/scripts/engine.py" suggest-archetypes "$DECK"`，它按每页内容单元的形状、风格 DNA 首选/避用与节奏规则给出前 3 名及理由（只作建议）。选定后在该页写 `fit_reason`（一句话：为什么这个原型装得下这页内容）；硬约束见 `archetypes.md` §21.5（如 `three-pillar` 必须恰好 3 点、`big-kpi` 必须有数字），违反会被 `ARCHETYPE_CONTENT_FIT` 报 error；
 - **每页写文案计划**（M12）：`content_units` 抄大纲的 `- 内容单元：`；内容页写 `copy`——`headline`（断言式、一行 ≤ 26 字）、`hero`（这一页唯一的主角：一个带单位的数字，或一个短语）、`emphasis`（主角外至多 2 处强调色）。主角必须是全页最大的字，并列栏也要分出主次；
 - **先写设计意图再画**（M12）：内容页写 `design_intent`——`focal`（与 `copy.hero` 一致）、`feeling`（震撼 / 冷静 / 权威 / 温暖 / 紧张 / 释然 / 好奇 / 专注 选 1）、`reading_path`（如 `hero→headline→support`）、`whitespace`（须与 `density` 一致）。每种感觉对应的设计手段见 `design-rules.md` §2.6，`authoring-brief` 会逐页注入；视觉评审逐页核对意图是否达成，未达成时 `focal_hierarchy ≤ 3`。整套的感觉要有起伏，不要每页都"震撼"；
@@ -363,13 +364,14 @@ $PY "$SKILL_DIR/scripts/engine.py" sync-notes "$DECK"
 读 `references/motion/README.md`（具体参数由编译器读取 `references/motion/<lang>.json`）：
 
 ```bash
+$PY "$SKILL_DIR/scripts/motion_plan.py" suggest "$DECK" --write   # 页面画好后再跑一次，补上核心数字的 Morph
 $PY "$SKILL_DIR/scripts/motion_compile.py" "$DECK" \
   --brief "$DECK/brief.json" --style "$DECK/style.json" --json
 $PY "$SKILL_DIR/scripts/engine.py" validate-animations "$DECK"
 $PY "$SKILL_DIR/scripts/preview_motion.py" "$DECK" -o "$DECK/preview/index.html"
 ```
 
-打开 `preview/index.html`，让用户审查真实 SVG 入场顺序、节奏与 Morph 补间。
+打开 `preview/index.html`，让用户审查真实 SVG 入场顺序、节奏、切换与 Morph 补间。标着「预演看不出这种效果」的，请用户以 PowerPoint 播放为准。
 
 **⛔ G3：用户确认页面与动画后再导出。** 需调动效时改 `storyboard.json` 的 `motion` 或动态语言参数再重编译，不手改 `animations.json`。
 
@@ -379,6 +381,7 @@ $PY "$SKILL_DIR/scripts/preview_motion.py" "$DECK" -o "$DECK/preview/index.html"
 # 默认自动子集嵌入本地 OFL 字体（W3C EOT 2.2）并回写主题/幻灯片字体名
 # 同时写入带时间戳归档文件与稳定最新交付件 exports/<deck-name>.pptx（亦可加 -o 指定路径）
 $PY "$SKILL_DIR/scripts/engine.py" export "$DECK" --with-notes
+$PY "$SKILL_DIR/scripts/motion_plan.py" verify "$DECK"   # 读回 PPTX，核对切换、Morph 与动画
 
 # Keynote 或需完整二次编辑中文时，同时随包输出 exports/fonts/（完整 TTF + OFL.txt + 安装字体说明.md）
 $PY "$SKILL_DIR/scripts/engine.py" export "$DECK" --with-notes --bundle-fonts

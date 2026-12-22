@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -224,9 +225,13 @@ def _compile_groups(
     slide: dict[str, Any],
     motion: dict[str, Any],
     warnings: list[str],
+    *,
+    morph_targets: frozenset[str] = frozenset(),
+    morph_sources: frozenset[str] = frozenset(),
 ) -> dict[str, Any]:
     slide_id = str(slide.get("id"))
     units = slide["motion"]["units"]
+    pushed_in = slide["motion"]["transition"] == "advance"
     hierarchy = slide.get("hierarchy") or []
     rules = motion["rules"]
     forbidden = {
@@ -255,6 +260,13 @@ def _compile_groups(
                 f"slide {slide_id!r} unit {unit.get('id')!r} uses unknown "
                 f"role {role!r}"
             )
+        # A Morph target must be visible when the slide starts. An entrance would hide it
+        # first, and PowerPoint would then have nothing to morph into.
+        if unit.get("id") in morph_targets:
+            continue
+        # The push brings the content along; separate entrances would push in an empty page.
+        if pushed_in and not _is_chart_id(str(unit.get("id"))):
+            continue
         # ``decor`` is static by contract. Even a stray override must not
         # animate it; omission is the whole point of the role.
         if role_spec.get("effect") == "none":
@@ -288,7 +300,7 @@ def _compile_groups(
     }
     for entry in animated:
         unit_id = str(entry["unit"].get("id"))
-        if unit_id not in hierarchy_index:
+        if unit_id not in hierarchy_index and entry["unit"].get("role") != "visual":
             warnings.append(
                 f"slide {slide_id!r}: animated unit {unit_id!r} is not listed "
                 "in hierarchy; appended after hierarchy units in declaration order"
@@ -305,6 +317,7 @@ def _compile_groups(
     trigger = motion.get("trigger")
     stagger = _non_negative_number(motion.get("stagger", 0), "motion.stagger")
     groups: dict[str, Any] = {}
+    row_number = 0
     for order, entry in enumerate(animated, start=1):
         unit = entry["unit"]
         role_spec = entry["role_spec"]
@@ -333,7 +346,8 @@ def _compile_groups(
         if isinstance(effect_options, dict) and effect_options:
             row["effect_options"] = copy.deepcopy(effect_options)
 
-        row["order"] = order
+        row_number += 1
+        row["order"] = row_number
         if trigger == "on-click":
             row["trigger"] = "on-click"
             row["delay"] = 0.0
@@ -347,7 +361,76 @@ def _compile_groups(
             row["delay"] = round((order - 1) * stagger, 3)
 
         groups[unit_id] = {"effects": [row]}
+        follow = role_spec.get("follow")
+        # A Morph leaves from the resting state, so its source does not drift.
+        if isinstance(follow, dict) and unit_id not in morph_sources:
+            row_number += 1
+            groups[unit_id]["effects"].append(
+                {
+                    **copy.deepcopy(follow),
+                    "order": row_number,
+                    "trigger": "with-previous",
+                    "delay": round(row["delay"] + duration, 3),
+                }
+            )
     return groups
+
+
+def _is_chart_id(unit_id: str) -> bool:
+    return unit_id == "chart" or unit_id.endswith("-chart")
+
+
+def _expand_charts(
+    animations: dict[str, Any], motion: dict[str, Any], svg_dir: Path | None
+) -> None:
+    """Let a chart build up: frame first, then its parts one by one, the focus part last.
+
+    ``chart_kit.py`` writes the parts as sibling root groups named ``<chart>-r1`` (rows, grow from
+    the left), ``-c1`` (columns, rise) and ``-p1`` (panels), plus ``-ref`` (reference line, shown
+    with the frame). A chart without parts, such as a line, is drawn from left to right.
+    """
+    spec = motion.get("chart")
+    if not isinstance(spec, dict):
+        return
+    base = {k: copy.deepcopy(spec[k]) for k in ("effect", "duration", "accelerate", "decelerate") if spec.get(k)}
+    stagger, focus_delay = float(spec.get("stagger", 0.08)), float(spec.get("focus_delay", 0.2))
+    for slide_id, config in animations["slides"].items():
+        groups = config.get("groups") or {}
+        if not any(_is_chart_id(unit_id) for unit_id in groups):
+            continue
+        svg_path = svg_dir / f"{slide_id}.svg" if svg_dir else None
+        root_ids = _root_group_order(svg_path) if svg_path and svg_path.is_file() else []
+        rebuilt: dict[str, Any] = {}
+        for unit_id, group in groups.items():
+            rebuilt[unit_id] = group
+            if not _is_chart_id(unit_id):
+                continue
+            frame = group["effects"][0]
+            found = [
+                (match.group(1), bool(match.group(3)), root_id)
+                for root_id in root_ids
+                if (match := re.fullmatch(rf"{re.escape(unit_id)}-(ref|[rcp])(\d*)(-focus)?", root_id))
+            ]
+            parts = sorted((p for p in found if p[0] != "ref"), key=lambda p: p[1])
+            if not parts:
+                frame.update(copy.deepcopy(base))
+                frame["duration"] = round(1.6 * base["duration"], 3)
+                frame["effect_options"] = {"direction": "right"}
+                continue
+            for _kind, _focus, root_id in (p for p in found if p[0] == "ref"):
+                rebuilt[root_id] = {"effects": [{**copy.deepcopy(frame), "trigger": "with-previous"}]}
+            start = frame["delay"] + 0.5 * frame["duration"]
+            for index, (kind, focus, root_id) in enumerate(parts):
+                delay = start + index * stagger + (focus_delay if focus and index else 0.0)
+                rebuilt[root_id] = {"effects": [{
+                    **copy.deepcopy(base),
+                    "effect_options": {"direction": "up" if kind == "c" else "right"},
+                    "trigger": "with-previous",
+                    "delay": round(delay, 3),
+                }]}
+        for order, row in enumerate((r for g in rebuilt.values() for r in g["effects"]), start=1):
+            row["order"] = order
+        config["groups"] = rebuilt
 
 
 def _safe_default_transition(motion: dict[str, Any]) -> dict[str, Any]:
@@ -386,8 +469,11 @@ def _compile_transitions(
         raise MotionCompileError(f"cannot resolve Morph pairs: {exc}") from exc
 
     incoming: dict[str, list[dict[str, str]]] = {}
+    outgoing: dict[str, set[str]] = {}
     for pair in morph_pairs:
         incoming.setdefault(pair["target_slide"], []).append(pair)
+        if morph_supported:
+            outgoing.setdefault(pair["source_slide"], set()).add(pair["source_id"])
 
     transition_specs = motion["transition"]
     default_transition = _safe_default_transition(motion)
@@ -449,8 +535,13 @@ def _compile_transitions(
                     f"{transition.get('effect', 'fade')} on slide {slide_id!r}: "
                     f"{delivery_label}"
                 )
-        elif request == "section":
-            transition = copy.deepcopy(transition_specs["section"])
+        elif request in ("section", "advance"):
+            transition = copy.deepcopy(transition_specs.get(request, default_transition))
+            if not morph_supported and transition.get("effect") not in ("fade", "none"):
+                warnings.append(
+                    f"slide {slide_id!r}: transition {transition.get('effect')!r} has not been "
+                    f"checked on a real device with {software}; it may play as a fade or a cut"
+                )
         elif request == "none":
             transition = {
                 "effect": "none",
@@ -460,7 +551,13 @@ def _compile_transitions(
             transition = copy.deepcopy(default_transition)
 
         slide_config: dict[str, Any] = {"transition": transition}
-        groups = _compile_groups(slide, motion, warnings)
+        groups = _compile_groups(
+            slide,
+            motion,
+            warnings,
+            morph_targets=frozenset(p["target_id"] for p in pairs) if morph_block else frozenset(),
+            morph_sources=frozenset(outgoing.get(slide_id, ())),
+        )
         if groups:
             slide_config["groups"] = groups
         if morph_block is not None:
@@ -474,7 +571,8 @@ def _compile_transitions(
     for slide in slides:
         slide_id = str(slide["id"])
         effect = compiled[slide_id]["transition"].get("effect")
-        strong = effect not in ("fade", "none", None)
+        # Steps that move on in one direction read as one gesture, not as separate effects.
+        strong = effect not in ("fade", "none", None) and slide["motion"]["transition"] != "advance"
         if strong:
             run.append(f"{slide_id} ({effect})")
         else:
@@ -507,6 +605,14 @@ def _compile_transitions(
 
 def _local_name(tag: str) -> str:
     return tag.rsplit("}", 1)[-1] if "}" in tag else tag
+
+
+def _root_group_order(svg_path: Path) -> list[str]:
+    try:
+        root = ET.parse(str(svg_path)).getroot()
+    except (OSError, ET.ParseError) as exc:
+        raise MotionCompileError(f"cannot read SVG {svg_path}: {exc}") from exc
+    return [str(c.get("id")) for c in root if _local_name(c.tag) == "g" and c.get("id")]
 
 
 def _direct_group_ids(svg_path: Path) -> set[str]:
@@ -638,6 +744,7 @@ def compile_motion(
         software=software,
         warnings=warnings,
     )
+    _expand_charts(animations, motion, Path(svg_dir).expanduser() if svg_dir is not None else None)
     if svg_dir is not None:
         _verify_svg_anchors(storyboard, animations, Path(svg_dir).expanduser())
     return CompileResult(

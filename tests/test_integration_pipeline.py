@@ -536,7 +536,7 @@ def test_recompiling_motion_languages_and_software_downgrade_without_editing_svg
     }
     push_transition = material_animations["slides"]["04_pillars"]["transition"]
     assert push_transition["effect"] == "push"
-    assert push_transition["effect_options"] == {"direction": "right"}
+    assert push_transition["effect_options"] == {"direction": "up"}
     material_hero = material_animations["slides"]["01_cover"]["groups"]["headline"][
         "effects"
     ][0]
@@ -549,7 +549,7 @@ def test_recompiling_motion_languages_and_software_downgrade_without_editing_svg
     with zipfile.ZipFile(material_pptx) as package:
         assert f'name="!!{PAIR_KEY}"' in _pptx_slide_xml(package, 3)
         assert "<p159:morph" in _pptx_slide_xml(package, 3)
-        assert '<p:push dir="r"/>' in _pptx_slide_xml(package, 4)
+        assert '<p:push dir="u"/>' in _pptx_slide_xml(package, 4)
 
     # Claude: the same pages compile with editorial pacing, no SVG edits.
     style["motion_language"] = "claude"
@@ -577,8 +577,8 @@ def test_recompiling_motion_languages_and_software_downgrade_without_editing_svg
         "duration": 0.9,
     }
     claude_section = claude_animations["slides"]["04_pillars"]["transition"]
-    assert claude_section["effect"] == "fade"
-    assert claude_section["duration"] == 0.95
+    assert claude_section["effect"] == "wipe"
+    assert claude_section["duration"] == 1.0
     claude_hero = claude_animations["slides"]["01_cover"]["groups"]["headline"][
         "effects"
     ][0]
@@ -615,8 +615,12 @@ def test_recompiling_motion_languages_and_software_downgrade_without_editing_svg
     keynote_animations = _read_json(deck / "animations.json")
     assert all(
         slide_config["transition"]["effect"] == "fade"
-        for slide_config in keynote_animations["slides"].values()
+        for slide_id, slide_config in keynote_animations["slides"].items()
+        if slide_id != "04_pillars"
     )
+    # The chapter transition stays, with a note that Keynote playback is unverified.
+    assert keynote_animations["slides"]["04_pillars"]["transition"]["effect"] == "wipe"
+    assert any("real device" in warning for warning in keynote_result["warnings"])
     assert not any(
         "morph" in slide_config for slide_config in keynote_animations["slides"].values()
     )

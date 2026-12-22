@@ -69,7 +69,7 @@ def test_hero_object_fills_the_free_side(tmp_path: Path) -> None:
     assert left > 24 and abs(left - right) < 80  # centred in the space beside the text
     # Behind the content, one decoration group, still valid XML with the PNG's ratio.
     ids = [g.get("id") for g in ET.fromstring(svg) if g.tag.endswith("}g")]
-    assert ids == ["asset-orb", "headline", "footer"]
+    assert ids == ["asset-orb-glow", "asset-orb", "headline", "footer"]
     assert (spot.frame[2] - spot.frame[0]) / (spot.frame[3] - spot.frame[1]) == pytest.approx(400 / 500)
 
 
@@ -84,7 +84,7 @@ def test_glow_only_where_the_style_allows_it(tmp_path: Path) -> None:
     for preset in ("keynote-apple", "editorial-magazine"):
         assert "radialGradient" not in _place(tmp_path, "hero-object", TITLE, preset=preset)[0]
     lit = '<defs><radialGradient id="stage"/></defs>'
-    assert "asset-orb-glow" not in _place(tmp_path, "hero-object", lit, TITLE)[0]
+    assert "radialGradient id=\"asset-orb-light" not in _place(tmp_path, "hero-object", lit, TITLE)[0]
 
 
 def test_corner_bleeds_away_from_the_text(tmp_path: Path) -> None:

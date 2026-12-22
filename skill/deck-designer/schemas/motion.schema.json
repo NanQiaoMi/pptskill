@@ -16,7 +16,11 @@
   "properties": {
     "id": {
       "type": "string",
-      "enum": ["apple", "material", "claude"]
+      "enum": [
+        "apple",
+        "material",
+        "claude"
+      ]
     },
     "name": {
       "type": "string"
@@ -27,7 +31,12 @@
     "roles": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["hero", "secondary", "supporting", "decor"],
+      "required": [
+        "hero",
+        "secondary",
+        "supporting",
+        "decor"
+      ],
       "properties": {
         "hero": {
           "$ref": "#/$defs/role"
@@ -40,6 +49,10 @@
         },
         "decor": {
           "$ref": "#/$defs/role"
+        },
+        "visual": {
+          "$ref": "#/$defs/role",
+          "description": "The main transparent asset: a calm entrance, then an optional slow push-in."
         }
       }
     },
@@ -49,12 +62,20 @@
     },
     "trigger": {
       "type": "string",
-      "enum": ["after-previous", "with-previous", "on-click"]
+      "enum": [
+        "after-previous",
+        "with-previous",
+        "on-click"
+      ]
     },
     "transition": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["default", "continuity", "section"],
+      "required": [
+        "default",
+        "continuity",
+        "section"
+      ],
       "properties": {
         "default": {
           "$ref": "#/$defs/transition"
@@ -64,13 +85,19 @@
         },
         "section": {
           "$ref": "#/$defs/transition"
+        },
+        "advance": {
+          "$ref": "#/$defs/transition"
         }
       }
     },
     "rules": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["max_hero_per_slide", "forbid"],
+      "required": [
+        "max_hero_per_slide",
+        "forbid"
+      ],
       "properties": {
         "max_hero_per_slide": {
           "type": "integer",
@@ -92,13 +119,72 @@
           "minimum": 0
         }
       }
+    },
+    "chart": {
+      "$ref": "#/$defs/chart"
     }
   },
   "$defs": {
     "role": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["effect"],
+      "required": [
+        "effect"
+      ],
+      "properties": {
+        "effect": {
+          "type": "string",
+          "minLength": 1
+        },
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "accelerate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "decelerate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "effect_options": {
+          "type": "object"
+        },
+        "follow": {
+          "$ref": "#/$defs/row"
+        }
+      }
+    },
+    "transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "effect",
+        "duration"
+      ],
+      "properties": {
+        "effect": {
+          "type": "string",
+          "minLength": 1
+        },
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "effect_options": {
+          "type": "object"
+        }
+      }
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "effect"
+      ],
       "properties": {
         "effect": {
           "type": "string",
@@ -123,10 +209,12 @@
         }
       }
     },
-    "transition": {
+    "chart": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["effect", "duration"],
+      "required": [
+        "effect"
+      ],
       "properties": {
         "effect": {
           "type": "string",
@@ -136,10 +224,29 @@
           "type": "number",
           "exclusiveMinimum": 0
         },
+        "accelerate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "decelerate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
         "effect_options": {
           "type": "object"
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0
+        },
+        "focus_delay": {
+          "type": "number",
+          "minimum": 0
         }
-      }
+      },
+      "description": "How the parts of a chart_kit.py chart appear; the focus part comes last."
     }
   }
 }

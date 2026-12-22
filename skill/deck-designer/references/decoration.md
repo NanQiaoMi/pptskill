@@ -121,6 +121,8 @@ $PY "$SKILL_DIR/scripts/asset_kit.py" place "$DECK" --recipe 02=hero-object  # �
 | `overlap` 前后景叠压 | 压住照片或色块的一角，约六成在内 | 不超过照片高度的 55% |
 | `carry` 跨页延续 | 前面页的素材缩小后放在页边，沿用同一个组 id | 约为原高的 42% |
 
+主角物件可以动：`motion_plan.py suggest --write` 会给它加上 `visual` 角色（淡入，再很慢地推近）；相邻页用 `carry` 复用同一素材时，会配成 Morph。柔光是单独的 `<组 id>-glow`，始终静止。
+
 接触阴影不提供：4 套旗舰风格都不允许。
 
 ### 5.3 脚本写出的 SVG

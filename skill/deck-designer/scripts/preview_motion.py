@@ -285,6 +285,15 @@ def _compact_number(value: Any) -> str:
     return f"{float(value):g}"
 
 
+# What the page below can imitate. Anything else plays as a plain fade and is labelled.
+PREVIEWED_EFFECTS = frozenset({
+    "none", "entrance_appear", "entrance_fade", "entrance_faded_zoom", "entrance_zoom", "entrance_rise_up",
+    "entrance_ascend", "entrance_descend", "entrance_float", "entrance_wipe", "emphasis_grow_shrink",
+})
+PREVIEWED_TRANSITIONS = frozenset({"none", "fade", "push", "wipe", "reveal", "morph"})
+NOT_PREVIEWED = '<span class="tag" title="以 PowerPoint 实际播放为准">预演看不出这种效果</span>'
+
+
 def _row_summary(row: dict[str, Any]) -> str:
     delay = _format_seconds(row.get("delay"), 0.0)
     duration = _format_seconds(row.get("duration"), 0.4)
@@ -400,7 +409,9 @@ def _timeline_rows_html(rows: list[dict[str, Any]]) -> str:
             + trigger
             + "</span><span class=\"tag\">"
             + _escape(order_text)
-            + "</span></span></div></li>"
+            + "</span>"
+            + ("" if str(row.get("effect") or "none") in PREVIEWED_EFFECTS else NOT_PREVIEWED)
+            + "</span></div></li>"
         )
     return "\n".join(pieces)
 
@@ -428,7 +439,7 @@ def _morph_rows_html(pairs: list[dict[str, str]]) -> str:
     return '<div class="morph-list"><div class="side-heading">Morph pairs</div>' + "".join(rows) + "</div>"
 
 
-def _transition_html(transition: dict[str, Any], previous_slide_id: str | None) -> str:
+def _transition_html(transition: dict[str, Any], previous_slide_id: str | None, why: str = "") -> str:
     effect = _escape(transition.get("effect") or "fade")
     duration = _format_seconds(transition.get("duration"), 0.4)
     source = (
@@ -436,6 +447,13 @@ def _transition_html(transition: dict[str, Any], previous_slide_id: str | None) 
         if previous_slide_id
         else ""
     )
+    direction = (transition.get("effect_options") or {}).get("direction")
+    if direction:
+        source = f'<span class="muted">{_escape(direction)}</span>' + source
+    if str(transition.get("effect") or "fade") not in PREVIEWED_TRANSITIONS:
+        source += NOT_PREVIEWED
+    if why:
+        source += f'<span class="muted">{_escape(why)}</span>'
     return (
         '<div class="transition-row"><span class="side-label">Transition</span>'
         f'<span class="pill effect">{effect}</span><code>{duration}s</code>'
@@ -506,6 +524,7 @@ def _slide_card_html(
             "Preview Morph Transition</button>"
         )
     transition_source = previous_slide_id if index > 0 else None
+    why = str(((storyboard_slide or {}).get("motion") or {}).get("why") or "")
     return (
         f'<article class="slide-card" data-slide-index="{index}" '
         f'data-slide-id="{_escape(slide_id)}" '
@@ -523,7 +542,7 @@ def _slide_card_html(
         '<div class="slide-body"><div class="stage-wrap">'
         f'<div class="stage" data-stage-index="{index}">{svg_html}'
         '<div class="morph-host"></div></div>'
-        f"{_transition_html(transition, transition_source)}</div>"
+        f"{_transition_html(transition, transition_source, why)}</div>"
         '<aside class="timeline"><div class="timeline-head"><h3>Timeline</h3>'
         '<span class="muted">resolved rows</span></div>'
         f'<ol class="tl-list">{_timeline_rows_html(rows)}</ol>'
@@ -726,6 +745,8 @@ _PAGE_TEMPLATE = r"""<!doctype html>
     transform-origin: center center;
   }
   .stage > svg {
+    position: relative;
+    z-index: 1;
     display: block;
     width: 100%;
     height: 100%;
@@ -735,6 +756,11 @@ _PAGE_TEMPLATE = r"""<!doctype html>
     inset: 0;
     z-index: 5;
     pointer-events: none;
+  }
+  .stage > .ghost {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
   }
   .morph-layer {
     position: absolute;
@@ -899,7 +925,7 @@ _PAGE_TEMPLATE = r"""<!doctype html>
   const stageOf = (index) => document.querySelector(`[data-stage-index="${index}"]`);
   const stageSvg = (index) => {
     const stage = stageOf(index);
-    return stage ? stage.querySelector("svg") : null;
+    return stage ? stage.querySelector("svg:not(.ghost)") : null;
   };
 
   let runToken = 0;
@@ -911,9 +937,9 @@ _PAGE_TEMPLATE = r"""<!doctype html>
   };
 
   function findGroup(index, groupId) {
-    const stage = stageOf(index);
-    if (!stage) return null;
-    for (const element of stage.querySelectorAll("[data-group-id]")) {
+    const page = stageSvg(index);  // not the leaving page or a Morph layer
+    if (!page) return null;
+    for (const element of page.querySelectorAll("[data-group-id]")) {
       if (element.getAttribute("data-group-id") === groupId) return element;
     }
     return null;
@@ -936,6 +962,7 @@ _PAGE_TEMPLATE = r"""<!doctype html>
     const stage = stageOf(index);
     if (!stage) return;
     clearMorphHost(index);
+    for (const ghost of stage.querySelectorAll(".ghost")) ghost.remove();
     cancelAnimationsIn(stage);
   }
 
@@ -971,13 +998,38 @@ _PAGE_TEMPLATE = r"""<!doctype html>
     entrance_fade: ["none", "none"],
   };
 
-  function entranceFrames(effect) {
+  // `direction` is where the motion travels: "right" starts at the left edge.
+  const HIDDEN = {
+    right: "inset(0 100% 0 0)",
+    left: "inset(0 0 0 100%)",
+    up: "inset(100% 0 0 0)",
+    down: "inset(0 0 100% 0)",
+  };
+  const OFFSET = {
+    right: "translateX(-100%)",
+    left: "translateX(100%)",
+    up: "translateY(100%)",
+    down: "translateY(-100%)",
+  };
+  const EXIT = {
+    right: "translateX(100%)",
+    left: "translateX(-100%)",
+    up: "translateY(-100%)",
+    down: "translateY(100%)",
+  };
+
+  function entranceFrames(row) {
+    const effect = row.effect;
+    const options = row.effect_options || {};
+    if (effect === "emphasis_grow_shrink") {
+      return [{ transform: "scale(1)" }, { transform: `scale(${Number(options.size || 100) / 100})` }];
+    }
     if (effect === "entrance_appear") {
       return [{ opacity: 0 }, { opacity: 1 }];
     }
     if (effect === "entrance_wipe" || effect === "wipe") {
       return [
-        { opacity: 1, clipPath: "inset(0 100% 0 0)" },
+        { opacity: 1, clipPath: HIDDEN[options.direction || "down"] },
         { opacity: 1, clipPath: "inset(0 0 0 0)" },
       ];
     }
@@ -991,26 +1043,17 @@ _PAGE_TEMPLATE = r"""<!doctype html>
   function transitionFrames(transition) {
     const effect = (transition && transition.effect) || "fade";
     if (effect === "none") return null;
+    const direction = (transition.effect_options || {}).direction || "right";
     if (effect === "push") {
-      const options = transition.effect_options || {};
-      const direction = options.direction || "right";
-      const from =
-        direction === "left"
-          ? "translateX(-6%)"
-          : direction === "up"
-            ? "translateY(-4%)"
-            : direction === "down"
-              ? "translateY(4%)"
-              : "translateX(6%)";
-      return [
-        { opacity: 0.35, transform: from },
-        { opacity: 1, transform: "translate(0px, 0px)" },
-      ];
+      return [{ transform: OFFSET[direction] }, { transform: "translate(0px, 0px)" }];
     }
     if (effect === "wipe") {
+      return [{ clipPath: HIDDEN[direction] }, { clipPath: "inset(0 0 0 0)" }];
+    }
+    if (effect === "reveal") {
       return [
-        { opacity: 1, clipPath: "inset(0 0 0 100%)" },
-        { opacity: 1, clipPath: "inset(0 0 0 0)" },
+        { opacity: 0, transform: direction === "left" ? "translateX(5%)" : "translateX(-5%)" },
+        { opacity: 1, transform: "translateX(0)" },
       ];
     }
     if (effect === "morph") {
@@ -1020,6 +1063,18 @@ _PAGE_TEMPLATE = r"""<!doctype html>
       ];
     }
     return [{ opacity: 0 }, { opacity: 1 }];
+  }
+
+  // The page that is leaving, kept underneath the new one while the transition runs.
+  function addGhost(index, movedGroups = []) {
+    const ghost = stageSvg(index - 1).cloneNode(true);
+    ghost.classList.add("ghost");
+    reprefixSvgIds(ghost, `ghost-${index}-`);
+    for (const child of ghost.children) {
+      if (movedGroups.includes(child.getAttribute("data-group-id"))) child.style.display = "none";
+    }
+    stageOf(index).prepend(ghost);
+    return ghost;
   }
 
   async function playEntrance(index, options = {}) {
@@ -1035,9 +1090,18 @@ _PAGE_TEMPLATE = r"""<!doctype html>
     if (options.transition !== false && transition.effect !== "none") {
       const frames = transitionFrames(transition);
       const duration = Math.max(120, Number(transition.duration || 0.4) * 1000);
+      const previous = index > 0 ? stageSvg(index - 1) : null;
+      if (previous) {
+        const ghost = addGhost(index);
+        const leaving = transition.effect === "push"
+          ? [{ transform: "none" }, { transform: EXIT[(transition.effect_options || {}).direction || "right"] }]
+          : [{ opacity: 1 }, { opacity: 1 }];
+        ghost.animate(leaving, { duration, easing: transitionEasing(transition), fill: "both" })
+          .finished.then(() => ghost.remove(), () => ghost.remove());
+      }
       baseMs = duration;
       if (frames) {
-        stage.animate(frames, {
+        stage.querySelector("svg:not(.ghost)").animate(frames, {
           duration,
           easing: transitionEasing(transition),
           fill: "both",
@@ -1055,11 +1119,17 @@ _PAGE_TEMPLATE = r"""<!doctype html>
       }
       const delay = baseMs + Math.max(0, Number(row.delay || 0) * 1000);
       const duration = Math.max(80, Number(row.duration || 0.4) * 1000);
-      el.animate(entranceFrames(row.effect), {
+      if (!el.hasAttribute("transform")) {
+        el.style.transformBox = "fill-box";
+        el.style.transformOrigin = "center";
+      }
+      const isEntrance = String(row.effect).startsWith("entrance");
+      el.animate(entranceFrames(row), {
         duration,
         delay,
         easing: easingFor(row),
-        fill: "both",
+        // Later effects must not override the entrance before they start.
+        fill: isEntrance ? "both" : "forwards",
       });
       endMs = Math.max(endMs, delay + duration);
     }
@@ -1091,9 +1161,12 @@ _PAGE_TEMPLATE = r"""<!doctype html>
         element.classList.remove("is-active");
       });
       if (card) card.classList.add("is-active");
+      const morphs = Boolean(slide.morph && slide.morph.pairs.length);
+      if (morphs) await previewMorph(slide.index);
+      if (token !== runToken) return;
       const completed = await playEntrance(slide.index, {
-        scroll: true,
-        transition: true,
+        scroll: !morphs,
+        transition: !morphs,
       });
       if (!completed || token !== runToken) return;
       await wait(220);
@@ -1101,6 +1174,18 @@ _PAGE_TEMPLATE = r"""<!doctype html>
   }
 
   function parseBounds(group) {
+    // What is really drawn: a number often sits in a much wider zone, and scaling zones would
+    // squeeze it. getBBox ignores the group's own transform, so then fall back to the zone.
+    if (!group.hasAttribute("transform")) {
+      try {
+        const box = group.getBBox();
+        if (box && box.width > 0 && box.height > 0) {
+          return { x: box.x, y: box.y, width: box.width, height: box.height };
+        }
+      } catch (error) {
+        console.warn("preview: getBBox failed", error);
+      }
+    }
     const raw = group.getAttribute("data-pptx-bounds");
     if (raw) {
       const parts = raw.trim().split(/\s+/).map(Number);
@@ -1112,14 +1197,6 @@ _PAGE_TEMPLATE = r"""<!doctype html>
       ) {
         return { x: parts[0], y: parts[1], width: parts[2], height: parts[3] };
       }
-    }
-    try {
-      const box = group.getBBox();
-      if (box && box.width > 0 && box.height > 0) {
-        return { x: box.x, y: box.y, width: box.width, height: box.height };
-      }
-    } catch (error) {
-      console.warn("preview: getBBox failed", error);
     }
     return null;
   }
@@ -1315,16 +1392,25 @@ _PAGE_TEMPLATE = r"""<!doctype html>
       layers.push(layer);
     }
 
+    // Objects with their own entrance are not on the page yet while the Morph runs.
+    for (const row of slide.rows || []) {
+      const el = findGroup(index, row.group);
+      if (el && String(row.effect).startsWith("entrance")) {
+        hiddenTargets.push(el.animate([{ opacity: 0 }, { opacity: 0 }], { duration, fill: "both" }));
+      }
+    }
+
     if (!layers.length) {
       console.warn("preview: no usable Morph pairs on", slide.id);
       return;
     }
 
     const destinationSvg = stageSvg(index);
+    const ghost = addGhost(index, slide.morph.pairs.map((pair) => pair.from));
     let destinationFade = null;
     if (destinationSvg) {
       destinationFade = destinationSvg.animate(
-        [{ opacity: 0.42 }, { opacity: 1 }],
+        [{ opacity: 0 }, { opacity: 1 }],
         { duration, easing: "ease-out", fill: "both" },
       );
     }
@@ -1332,6 +1418,7 @@ _PAGE_TEMPLATE = r"""<!doctype html>
     await wait(duration);
     if (token !== runToken) return;
     for (const layer of layers) layer.remove();
+    ghost.remove();
     for (const animation of hiddenTargets) animation.cancel();
     if (destinationFade) destinationFade.cancel();
   }

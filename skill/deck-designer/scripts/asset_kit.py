@@ -384,12 +384,14 @@ def _attr(tag: str, name: str) -> str:
 
 
 def remove_group(svg: str, group_id: str) -> str:
+    if not group_id.endswith("-glow"):
+        svg = remove_group(svg, f"{group_id}-glow")
     for start, end, opening in _root_groups(svg):
         if _attr(opening, "id") == group_id:
             head = svg[:start].rstrip(" \t")
             svg = head + svg[end:].removeprefix("\n")
             break
-    glow = rf'[ \t]*<radialGradient id="{re.escape(group_id)}-glow".*?</radialGradient>\n?'
+    glow = rf'[ \t]*<radialGradient id="{re.escape(group_id)}(?:-glow|-light)".*?</radialGradient>\n?'
     svg = re.sub(glow, "", svg, flags=re.S)
     return re.sub(r"[ \t]*<defs>\s*</defs>\n?", "", svg)
 
@@ -401,11 +403,19 @@ def _n(value: float) -> str:
 def write_group(svg: str, group_id: str, href: str, placement: Placement, *, accent: str, canvas: tuple[float, float]) -> str:
     """Insert the decoration group: behind the content, or right in front of the panel it overlaps."""
     x1, y1, x2, y2 = placement.frame
-    parts, bounds = [], placement.frame
+    def group(name: str, content: str, box: Box) -> str:
+        left, top = max(0.0, box[0]), max(0.0, box[1])
+        right, bottom = min(canvas[0], box[2]), min(canvas[1], box[3])
+        return (
+            f'<g id="{name}" data-pptx-role="decoration" data-pptx-bounds="'
+            f'{_n(left)} {_n(top)} {_n(right - left)} {_n(bottom - top)}">\n    {content}\n  </g>'
+        )
+
+    glow = ""
     if placement.glow:
         cx, cy, r = (x1 + x2) / 2, (y1 + y2) / 2, 0.62 * max(x2 - x1, y2 - y1)
         gradient = (
-            f'<radialGradient id="{group_id}-glow" cx="50%" cy="50%" r="50%">'
+            f'<radialGradient id="{group_id}-light" cx="50%" cy="50%" r="50%">'
             f'<stop offset="0%" stop-color="{accent}" stop-opacity="0.18"/>'
             f'<stop offset="100%" stop-color="{accent}" stop-opacity="0"/></radialGradient>'
         )
@@ -413,29 +423,25 @@ def write_group(svg: str, group_id: str, href: str, placement: Placement, *, acc
             svg = re.sub(r"(<defs\s*>)", lambda m: f"{m.group(1)}\n    {gradient}", svg, count=1)
         else:
             svg = re.sub(r"(<svg\b[^>]*>)", lambda m: f"{m.group(1)}\n  <defs>\n    {gradient}\n  </defs>", svg, count=1)
-        parts.append(f'<circle cx="{_n(cx)}" cy="{_n(cy)}" r="{_n(r)}" fill="url(#{group_id}-glow)"/>')
-        bounds = (cx - r, cy - r, cx + r, cy + r)
+        # Its own group: the light stays still while the object enters or morphs.
+        circle = f'<circle cx="{_n(cx)}" cy="{_n(cy)}" r="{_n(r)}" fill="url(#{group_id}-light)"/>'
+        glow = group(f"{group_id}-glow", circle, (cx - r, cy - r, cx + r, cy + r)) + "\n  "
     opacity = f' opacity="{_n(placement.opacity)}"' if placement.opacity < 1 else ""
-    parts.append(
+    image = (
         f'<image href="{href}" x="{_n(x1)}" y="{_n(y1)}" width="{_n(x2 - x1)}" height="{_n(y2 - y1)}" '
         f'preserveAspectRatio="xMidYMid meet"{opacity}/>'
     )
-    left, top = max(0.0, bounds[0]), max(0.0, bounds[1])
-    right, bottom = min(canvas[0], bounds[2]), min(canvas[1], bounds[3])
-    group = (
-        f'<g id="{group_id}" data-pptx-role="decoration" data-pptx-bounds="'
-        f'{_n(left)} {_n(top)} {_n(right - left)} {_n(bottom - top)}">\n    ' + "\n    ".join(parts) + "\n  </g>"
-    )
+    block = glow + group(group_id, image, placement.frame)
     groups = _root_groups(svg)
     if placement.after:
         for _, end, opening in groups:
             if _attr(opening, "id") == placement.after:
-                return f"{svg[:end]}\n  {group}{svg[end:]}"
+                return f"{svg[:end]}\n  {block}{svg[end:]}"
     for start, _, opening in groups:
         if _attr(opening, "data-pptx-role") not in ("background", "decoration"):
-            return f"{svg[:start]}{group}\n  {svg[start:]}"
+            return f"{svg[:start]}{block}\n  {svg[start:]}"
     closing = svg.rindex("</svg")
-    return f"{svg[:closing]}  {group}\n{svg[closing:]}"
+    return f"{svg[:closing]}  {block}\n{svg[closing:]}"
 
 
 # ------------------------------------------------------------------ whole deck
