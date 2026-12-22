@@ -135,6 +135,9 @@ $PY "$SKILL_DIR/scripts/deck_lint.py" "$DECK" \
 | `CUTOUT_ASPECT_MISMATCH` | error | `svg` | `<image>` 宽高比与裁剪后 PNG 偏差 >3%；按 PNG 实际比例改宽高 |
 | `CUTOUT_OVER_TEXT` | warning | `svg` | 不透明度 >0.35 的抠图压住正文锚点；移开或降到 ≤0.35 |
 | `CUTOUT_BUDGET` | warning | `storyboard` | 单页抠图 >2 个；只保留最有力的 |
+| `ASSET_PLAN_MISSING` | warning | `storyboard` | 用户允许配图，却没有任何图片，也没写原因；运行 `image_pipeline.py suggest` 或填 `imagery.none_reason` |
+| `ASSET_NOT_PLACED` | warning | `svg` / `storyboard` | 图片没生成，或生成了但没放到页面上；补上，或用 `fallback` 移除并记录原因 |
+| `ASSET_AGAINST_CHOICE` | warning | `storyboard` | 图片与用户在访谈中的选择（`brief.imagery`）不符 |
 
 #### 反模板 / 审美纪律规则（Anti-Template Aesthetics）
 

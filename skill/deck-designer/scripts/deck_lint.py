@@ -3469,6 +3469,99 @@ def _check_visual_craft(
             )
 
 
+def _check_asset_plan(
+    deck: Path,
+    storyboard: dict[str, Any],
+    pages: list[tuple[dict[str, Any], ET.Element]],
+    findings: list[LintFinding],
+) -> None:
+    """PR Q: images the user asked for are planned, generated and really on the page."""
+    import asset_plan  # noqa: PLC0415
+
+    mode = asset_plan.imagery_mode(deck)
+    if mode is None:
+        return
+    slots = [
+        (str(slide.get("id")), image)
+        for slide in storyboard.get("slides") or []
+        if isinstance(slide, dict)
+        for image in slide.get("images") or []
+        if isinstance(image, dict)
+    ]
+    imagery = storyboard.get("imagery")
+    reason = str(imagery.get("none_reason") or "").strip() if isinstance(imagery, dict) else ""
+    if mode != "none" and not slots and not reason:
+        findings.append(
+            LintFinding(
+                code="ASSET_PLAN_MISSING",
+                severity="warning",
+                owning_layer="storyboard",
+                message=(
+                    f"brief.imagery is {mode!r} but no slide has an image and imagery.none_reason is empty; "
+                    "run image_pipeline.py suggest, or write down why this deck needs none."
+                ),
+            )
+        )
+    for slide_id, image in slots:
+        if mode == "none" or (mode == "photo-only" and image.get("kind") == "cutout"):
+            findings.append(
+                LintFinding(
+                    code="ASSET_AGAINST_CHOICE",
+                    severity="warning",
+                    owning_layer="storyboard",
+                    slide_id=slide_id,
+                    message=f"image {image.get('id')!r} contradicts the user's choice brief.imagery={mode!r}.",
+                )
+            )
+    for slide, root in pages:
+        used = {
+            Path(element.get("href") or element.get(_XLINK_HREF) or "").name
+            for element in root.iter()
+            if _local_name(element.tag) == "image"
+        }
+        for image in slide.get("images") or []:
+            path = asset_plan.image_file(deck, image)
+            if path.is_file() and path.name in used:
+                continue
+            state = "is not placed on the page" if path.is_file() else "was never generated"
+            findings.append(
+                LintFinding(
+                    code="ASSET_NOT_PLACED",
+                    severity="warning",
+                    owning_layer="svg" if path.is_file() else "storyboard",
+                    slide_id=str(slide.get("id")),
+                    message=(
+                        f"image {image.get('id')!r} {state}; place it, or remove the slot "
+                        "(image_pipeline.py fallback records why)."
+                    ),
+                )
+            )
+
+
+def _imagery_report_line(deck: Path) -> str | None:
+    """What the user should know about generated images, for the QA report."""
+    import asset_plan  # noqa: PLC0415
+
+    storyboard = _load_json(deck / "storyboard.json") or {}
+    imagery = storyboard.get("imagery") if isinstance(storyboard.get("imagery"), dict) else {}
+    if asset_plan.imagery_mode(deck) is None and not imagery:
+        return None
+    kinds = [
+        image.get("kind") or "photo"
+        for slide in storyboard.get("slides") or []
+        for image in slide.get("images") or []
+        if asset_plan.image_file(deck, image).is_file()
+    ]
+    line = f"- 配图：照片 {kinds.count('photo')} 张，透明素材 {kinds.count('cutout')} 件"
+    dropped = imagery.get("dropped") or []
+    if dropped:
+        reasons = "；".join(dict.fromkeys(str(item.get("reason")) for item in dropped))
+        line += f"；{len(dropped)} 处未能生成，已改用其他画面（{reasons}）"
+    elif not kinds and imagery.get("none_reason"):
+        line += f"（{imagery['none_reason']}）"
+    return line
+
+
 def lint_deck(
     deck_dir: Path | str,
     *,
@@ -3620,6 +3713,7 @@ def lint_deck(
 
     if craft and craft_pages:
         _check_visual_craft(craft_pages, config, findings)
+    _check_asset_plan(deck, storyboard, craft_pages, findings)
     if parsed_count:
         _check_kicker_repetition(kicker_slides, parsed_count, config, findings)
     if slides_list:
@@ -3669,6 +3763,9 @@ def render_markdown_report(
     ]
     if deck_dir is not None:
         lines.append(f"- Deck: `{Path(deck_dir).expanduser().resolve()}`")
+        imagery_line = _imagery_report_line(Path(deck_dir).expanduser().resolve())
+        if imagery_line:
+            lines.append(imagery_line)
     if report.summary.get("scope") == "partial":
         selected_list = ", ".join(report.summary.get("selected_slides") or [])
         lines.append(f"- Scope: **partial** (`{selected_list or 'none'}`)")

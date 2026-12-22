@@ -127,7 +127,7 @@ $PY "$SKILL_DIR/scripts/engine.py" check-env
 | ③ | 大纲 | `references/narrative-patterns.md` + `references/archetypes.md` | `outline.md` | **⛔ G1** |
 | ④ | 风格选择 + 范例预读 | `style_samples.py`（默认旗舰 4 套，每套 3 张样稿）→ **G2 定稿后立刻打开 `references/exemplars/<chosen>/*.png`** | `style_samples/index.html`、`style.json` | **⛔ G2** |
 | ⑤ | 分镜与画页规范 | `references/styles/<id>.md` + `archetypes.md` + `typography.md` + `motion/README.md` + `engine.py authoring-brief` | `storyboard.json`、`authoring-prompt.md` | — |
-| ⑤b | 配图与抠图（可选） | `image_pipeline.py`（`plan`/`generate`/`select`） | `images/<id>.jpg`（photo）、`images/<id>.png`（cutout） | 2 候选择优 |
+| ⑤b | 配图与透明素材（默认执行，`brief.imagery=none` 时跳过） | `image_pipeline.py`（`doctor`/`suggest`/`generate`/`select`/`fallback`） | `images/<id>.jpg`（photo）、`images/<id>.png`（cutout） | 2 候选择优 |
 | ⑥ | 范例校准 + 画页 | 复核匹配范例 PNG → 写 `svg_output/*.svg` → `finalize` / `verify-alignment` / `quality-check` / `sync-notes` | `svg_output/*.svg`、`notes/*.md` | — |
 | ⑥b | 动效编译与预演 | `motion_compile.py`、`preview_motion.py` | `animations.json`、`preview/index.html` | **⛔ G3** |
 | ⑦ | 原生导出 + 字体嵌入 | `engine.py export "$DECK" --with-notes [--bundle-fonts]` | `exports/<deck-name>.pptx`（稳定最新件）+ 时间戳归档 | — |
@@ -157,7 +157,7 @@ $PY "$SKILL_DIR/scripts/engine.py" ingest "$DECK" /path/to/doc.pdf https://examp
 
 ### 阶段 ②：访谈
 
-按需读 `references/interview.md`，精简提问，至少确认：用途、观众、时长与页数（`duration_min` / `slide_count`）、语气、必留事实（`must_keep`）、交付软件（`PowerPoint 365` / `Keynote` / `WPS`）、语言（`zh-CN` / `en-US`）。
+按需读 `references/interview.md`，精简提问，至少确认：用途、观众、时长与页数（`duration_min` / `slide_count`）、语气、必留事实（`must_keep`）、交付软件（`PowerPoint 365` / `Keynote` / `WPS`）、语言（`zh-CN` / `en-US`）、配图方式（`imagery`：`auto` / `photo-only` / `none`，用户没提就写 `auto`）。
 
 写入 `brief.json` 并校验：
 
@@ -291,7 +291,22 @@ $PY "$SKILL_DIR/scripts/engine.py" authoring-brief "$DECK"
 4. 与 `deck_lint.py` 一致的**反模板检查清单**；
 5. 每页的**文案计划**：标题、主角、强调、内容单元与允许出现的推算数字。
 
-### 阶段 ⑤b：配图与透明抠图（当 `storyboard.json` 含 `images[]` 时）
+### 阶段 ⑤b：配图与透明素材（默认执行）
+
+`brief.imagery` 为 `auto` 或 `photo-only` 时必做，为 `none` 时跳过。先体检，再让脚本建议哪几页放图：
+
+```bash
+$PY "$SKILL_DIR/scripts/image_pipeline.py" doctor "$DECK"          # 网关、密钥、模型；不通会说明怎么修
+$PY "$SKILL_DIR/scripts/image_pipeline.py" suggest "$DECK" --write # 写入建议的 images[] 空位与整套素材设定
+```
+
+1. 建议只是起点：可以删改，但每处都要写得出 `purpose`（这张图帮这页做什么）。图表、示意图、表格页不加图；`swiss-data` 只用照片。
+2. 给每处补 `prompt`：英文，只写物体、材质、构图。**不写公司名、产品名、数字和原文**，提示词会发给外部模型；脚本发现后会拒绝生成。
+3. `imagery.set_direction` 是整份 deck 共用的材质、光线和机位，会自动加进每条提示词，不要逐条重写。
+4. 生成前告诉用户张数和预计时间（`suggest` 会算）。
+5. 网关不可用或某张始终失败：先告诉用户原因，再运行 `image_pipeline.py fallback "$DECK" --reason "<原因>"`，改用矢量画面继续；原因会写进 QA 报告。输出里 `replan_visual` 列出的页要重选画面载体。
+6. 确实没有页面适合放图：把原因写进 `imagery.none_reason`，否则 lint 报 `ASSET_PLAN_MISSING`。
+7. 选图后重新运行 `engine.py authoring-brief`，让画页规范包含最终的图片。
 
 编写 `images[].prompt` 时**只需写本页具体主体、构图、景别与情绪**——**不要把 `style.json` / 风格 DNA §6 的 `image_direction` 抄进 `images[].prompt`**，`image_pipeline.py` 会为 `kind: "photo"` 自动注入 `image_direction`（并为 `kind: "cutout"` 自动注入不含背景/阴影的抠图专属材质灯光指令）。`safe_zone` 合法值为 `""` / `"none"` / `"left"` / `"right"` / `"top"` / `"bottom"` / `"top-left"` / `"top-right"` / `"bottom-left"` / `"bottom-right"`（不需要叠字时写 `""` 或 `"none"`）。
 

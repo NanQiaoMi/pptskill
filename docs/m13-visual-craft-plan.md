@@ -188,6 +188,8 @@ M9–M11 解决了"不难看"，M12 解决了"版式合乎内容"。M13 要解�
 
 ## 5. 交付顺序
 
+> 2026-12-22 调整：PR H 之后先做 Q → R → S → T（生图素材与动效），再继续 I → J → K → L。见 [m13-assets-motion-plan.md](m13-assets-motion-plan.md)；PR L 中的关键页生图由 PR Q 提前完成。
+
 ```text
 #11 合入 → F（M12 收尾，作为 M13 的对照组）
   → G → H → I
