@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <g id="headline" data-pptx-bounds="64 48 1152 104">
+    <rect x="64" y="48" width="48" height="4" fill="#D92B2B"/>
+    <text x="64" y="112" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="44" font-weight="700" fill="#0F0F10" letter-spacing="-0.6">30 天复购率，跌到两年最低</text>
+    <rect x="64" y="140" width="1152" height="2" fill="#0F0F10"/>
+  </g>
+  <g id="slope-chart" data-pptx-bounds="64 176 696 400">
+    <rect x="140" y="216" width="2" height="344" fill="#D4D4D8"/>
+    <rect x="440" y="216" width="2" height="344" fill="#D4D4D8"/>
+    <line x1="141" y1="272" x2="441" y2="472" stroke="#D92B2B" stroke-width="6"/>
+    <circle cx="141" cy="272" r="9" fill="#0F0F10"/>
+    <circle cx="441" cy="472" r="12" fill="#D92B2B"/>
+    <text x="160" y="254" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="44" font-weight="700" fill="#52525B">34%</text>
+    <text x="140" y="204" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="500" fill="#52525B" text-anchor="middle">上季度</text>
+    <text x="440" y="204" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#0F0F10" text-anchor="middle">本季度</text>
+    <text x="466" y="520" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="150" font-weight="700" fill="#D92B2B" letter-spacing="-6">29%</text>
+  </g>
+  <g id="reasons-chart" data-pptx-bounds="808 176 408 400">
+    <text x="816" y="204" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="500" fill="#52525B">复购为什么下降</text>
+    <text x="816" y="250" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">新品太少</text>
+    <text x="1216" y="250" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#0F0F10" text-anchor="end">41%</text>
+    <rect x="816" y="268" width="328" height="8" fill="#0F0F10"/>
+    <text x="816" y="362" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="400" fill="#0F0F10">排队时间长</text>
+    <text x="1216" y="362" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#0F0F10" text-anchor="end">27%</text>
+    <rect x="816" y="380" width="216" height="8" fill="#A1A1AA"/>
+    <text x="816" y="474" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="400" fill="#0F0F10">优惠变少</text>
+    <text x="1216" y="474" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#0F0F10" text-anchor="end">19%</text>
+    <rect x="816" y="492" width="152" height="8" fill="#A1A1AA"/>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 608 1152 52">
+    <rect x="64" y="608" width="1152" height="1" fill="#D4D4D8"/>
+    <text x="64" y="644" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#52525B">斜线纵轴为截取区间；原因来自会员调研</text>
+    <text x="1216" y="644" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#52525B" text-anchor="end">06 / 09</text>
+  </g>
+</svg>

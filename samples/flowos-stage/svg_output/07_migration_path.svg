@@ -25,16 +25,16 @@
     <text x="80" y="132" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="48" font-weight="700" letter-spacing="-0.8" fill="#F8FAFC">不换专业工具，四步平稳迁移</text>
   </g>
   <g id="milestones" data-pptx-bounds="80 220 1120 172">
-    <text x="80" y="276" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="48" font-weight="900" fill="#22D3EE"><tspan>01</tspan><tspan dx="14" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="32" font-weight="700" fill="#F8FAFC">接入</tspan></text>
+    <text x="80" y="276" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="32" font-weight="900" fill="#94A3B8"><tspan>01</tspan><tspan dx="14" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="32" font-weight="700" fill="#F8FAFC">接入</tspan></text>
     <text x="80" y="372" font-size="24" font-weight="400" fill="#94A3B8">连接现有文档与素材</text>
 
-    <text x="372" y="276" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="48" font-weight="900" fill="#22D3EE"><tspan>02</tspan><tspan dx="14" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="32" font-weight="700" fill="#F8FAFC">对齐</tspan></text>
+    <text x="372" y="276" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="32" font-weight="900" fill="#94A3B8"><tspan>02</tspan><tspan dx="14" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="32" font-weight="700" fill="#F8FAFC">对齐</tspan></text>
     <text x="372" y="372" font-size="24" font-weight="400" fill="#94A3B8">统一叙事、评审与交付</text>
 
-    <text x="664" y="276" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="48" font-weight="900" fill="#22D3EE"><tspan>03</tspan><tspan dx="14" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="32" font-weight="700" fill="#F8FAFC">协作</tspan></text>
+    <text x="664" y="276" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="32" font-weight="900" fill="#94A3B8"><tspan>03</tspan><tspan dx="14" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="32" font-weight="700" fill="#F8FAFC">协作</tspan></text>
     <text x="664" y="372" font-size="24" font-weight="400" fill="#94A3B8">评论与决策同页发生</text>
 
-    <text x="956" y="276" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="48" font-weight="900" fill="#22D3EE"><tspan>04</tspan><tspan dx="14" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="32" font-weight="700" fill="#F8FAFC">度量</tspan></text>
+    <text x="956" y="276" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="32" font-weight="900" fill="#94A3B8"><tspan>04</tspan><tspan dx="14" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="32" font-weight="700" fill="#F8FAFC">度量</tspan></text>
     <text x="956" y="372" font-size="24" font-weight="400" fill="#94A3B8">每周回看切换与返工</text>
   </g>
   <g id="callout" data-pptx-bounds="80 470 1120 100">

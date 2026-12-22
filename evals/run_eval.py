@@ -22,7 +22,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import base64
+import html
 import math
+import random
 import re
 import shutil
 import subprocess
@@ -43,6 +46,7 @@ NUMERIC_ARCHETYPES = frozenset({"big-kpi", "data-spotlight"})
 SEQUENCE_ARCHETYPES = frozenset({"timeline", "process-flow"})
 FROZEN_FILES = ("brief.json", "outline.md", "style.json", "storyboard.json")
 FROZEN_OPTIONAL = (
+    "content_map.json",
     "snapshots/contact_sheet.png",
     "validation/visual_review.json",
     "validation/deck_lint.json",
@@ -574,6 +578,75 @@ def cmd_compare(args: argparse.Namespace) -> int:
     return 0
 
 
+_BLIND_CSS = """
+body{margin:0;background:#f3f3f1;color:#1a1a1a;font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1500px;margin:0 auto;padding:32px 24px 120px}h1{font-size:28px;margin:0 0 8px}h2{margin:48px 0 4px;font-size:22px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}.side{background:#fff;border:2px solid #ddd;border-radius:8px;padding:16px}
+.side:has(input:checked){border-color:#1257c4}.side img{width:100%;display:block}label{font-weight:700;display:block;margin-bottom:12px;cursor:pointer}
+ol{margin:0;padding-left:28px}li{margin:0 0 14px}li p{margin:2px 0;color:#555;font-size:14px}
+#bar{position:fixed;inset:auto 0 0 0;background:#1a1a1a;color:#fff;padding:14px 24px;font-size:18px}#bar output{user-select:all;font-weight:700}
+@media(max-width:800px){.pair{grid-template-columns:1fr}}
+"""
+
+
+def _blind_side(case_dir: Path) -> str:
+    """Render one unlabeled candidate: contact sheet if both sides have one, else page copy."""
+    data = _read_json(case_dir / "storyboard.json")
+    items = []
+    for slide in data.get("slides", []):
+        texts = list(_iter_strings(slide.get("content", {}), skip_keys=_NON_SCREEN_KEYS))
+        head, rest = (texts[0], texts[1:]) if texts else (slide.get("message", ""), [])
+        items.append(
+            f"<li><b>{html.escape(head)}</b>" + "".join(f"<p>{html.escape(x)}</p>" for x in rest) + "</li>"
+        )
+    return f"<ol>{''.join(items)}</ol>"
+
+
+def cmd_blind(args: argparse.Namespace) -> int:
+    """Write an unlabeled A/B page; the answer key goes to a separate file, never to stdout."""
+    base, cand = Path(args.baseline).resolve(), Path(args.candidate).resolve()
+    out = Path(args.out).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    rng = random.Random(args.seed) if args.seed is not None else random.SystemRandom()
+    ids = sorted({p.parent.name for p in base.glob("*/storyboard.json")}
+                 & {p.parent.name for p in cand.glob("*/storyboard.json")})
+    if not ids:
+        raise SystemExit("no case exists in both results dirs")
+    ids.sort(key=lambda i: not (base / i / "contact_sheet.png").is_file())
+    key: dict[str, dict[str, str]] = {}
+    body = []
+    for number, case_id in enumerate(ids, 1):
+        sides = [("baseline", base / case_id), ("candidate", cand / case_id)]
+        rng.shuffle(sides)
+        key[case_id] = {"A": sides[0][0], "B": sides[1][0]}
+        visual = all((d / "contact_sheet.png").is_file() for _, d in sides)
+        body.append(f"<h2>{number}. {html.escape(case_id)}</h2><p>"
+                    + ("整套画面，按观感选。" if visual else "只有逐页文案（没有画面），按内容取舍与表达选。")
+                    + '</p><div class="pair">')
+        for letter, (_, d) in zip("AB", sides):
+            if visual:
+                raw = base64.b64encode((d / "contact_sheet.png").read_bytes()).decode()
+                inner = f'<img alt="{case_id} {letter}" src="data:image/png;base64,{raw}">'
+            else:
+                inner = _blind_side(d)
+            body.append(f'<div class="side"><label><input type="radio" name="{case_id}" value="{letter}"> '
+                        f"选 {letter}</label>{inner}</div>")
+        body.append("</div>")
+    script = ("document.addEventListener('change',()=>{const p=[...document.querySelectorAll('input:checked')]"
+              ".map(i=>i.name+'='+i.value);document.querySelector('output').textContent=p.join(' ')})")
+    (out / "blind.html").write_text(
+        '<!doctype html><html lang="zh-CN"><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1"><title>新旧盲选</title>'
+        f"<style>{_BLIND_CSS}</style><main><h1>每组选你更想拿去用的一份</h1>"
+        "<p>左右顺序随机，不标新旧。选完把底部那行文字发给 Claude。</p>"
+        f'{"".join(body)}</main><div id="bar">我的选择：<output></output></div><script>{script}</script></html>\n',
+        encoding="utf-8",
+    )
+    _write_json(out / "blind_key.json", key)
+    print(out / "blind.html")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -603,6 +676,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("baseline")
     p.add_argument("candidate")
     p.set_defaults(func=cmd_compare)
+
+    p = sub.add_parser("blind", help="write an unlabeled A/B page + separate answer key")
+    p.add_argument("baseline")
+    p.add_argument("candidate")
+    p.add_argument("--out", required=True)
+    p.add_argument("--seed", type=int, help="fix the left/right order (tests only)")
+    p.set_defaults(func=cmd_blind)
     return parser
 
 

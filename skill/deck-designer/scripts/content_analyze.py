@@ -599,8 +599,35 @@ def check_content_map(deck: Path, *, final: bool = False) -> CheckResult:
 
     outline = deck / "outline.md"
     if outline.is_file():
-        _check_outline(outline.read_text(encoding="utf-8"), data, result, final=final)
+        outline_text = outline.read_text(encoding="utf-8")
+        _check_outline(outline_text, data, result, final=final)
+        _check_must_keep_numbers(outline_text, must_keep, result)
     return result
+
+
+_PLAIN_NUMBER_RE = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+def _plain_numbers(text: str) -> list[str]:
+    return [raw.rstrip(",").replace(",", "") for raw in _PLAIN_NUMBER_RE.findall(text)]
+
+
+def _check_must_keep_numbers(text: str, must_keep: list[str], result: CheckResult) -> None:
+    """A page may reference the right unit yet drop the fact itself; compare the numbers.
+
+    Speaker notes and the `>` header block do not count: the audience never sees them.
+    """
+    visible = "\n".join(
+        line for line in text.splitlines()
+        if not line.lstrip().startswith((">", "- 备注", "- 内容单元"))
+    )
+    present = set(_plain_numbers(visible))
+    for index, item in enumerate(must_keep):
+        missing = [n for n in _plain_numbers(str(item)) if n not in present]
+        if missing:
+            result.warnings.append(
+                f"brief.must_keep[{index}] numbers {', '.join(missing)} do not appear in outline page text: {item}"
+            )
 
 
 def _check_outline(text: str, data: dict[str, Any], result: CheckResult, *, final: bool) -> None:

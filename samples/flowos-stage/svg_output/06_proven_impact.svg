@@ -28,14 +28,14 @@
   </g>
   <g id="before" data-pptx-bounds="80 220 504 292" fill="#94A3B8">
     <text x="80" y="256" font-size="24" font-weight="500">传统多工具割裂协作</text>
-    <text x="80" y="348" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="76" font-weight="900" letter-spacing="-2.5"><tspan>1,200</tspan><tspan dx="12" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="24" font-weight="700" letter-spacing="0">次 / 天</tspan></text>
+    <text x="80" y="348" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="48" font-weight="700" letter-spacing="-1.2"><tspan>1,200</tspan><tspan dx="12" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="24" font-weight="700" letter-spacing="0">次 / 天</tspan></text>
     <text x="80" y="424" font-size="24" font-weight="400">
       <tspan x="80" dy="0">日均 9 个工具跳转 · 每周耗费 11.4 小时</tspan>
       <tspan x="80" dy="44">37% 项目返工源于决策与页面分离</tspan>
     </text>
   </g>
   <g id="after" data-pptx-bounds="696 220 504 292">
-    <text x="696" y="256" font-size="24" font-weight="700" fill="#22D3EE">FlowOS 2027 试点实测</text>
+    <text x="696" y="256" font-size="24" font-weight="700" fill="#F8FAFC">FlowOS 2027 试点实测</text>
     <text x="696" y="348" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="76" font-weight="900" letter-spacing="-2.5" fill="#22D3EE"><tspan>-35%</tspan><tspan dx="12" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="24" font-weight="700" letter-spacing="0" fill="#F8FAFC">工具切换</tspan></text>
     <text x="696" y="424" font-size="24" font-weight="400" fill="#F8FAFC">
       <tspan x="696" dy="0">决策到执行等待时间缩短 42%</tspan>

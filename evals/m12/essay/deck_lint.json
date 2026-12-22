@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "findings": [],
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "total": 0,
+    "ok": true,
+    "scope": "full",
+    "by_code": {},
+    "by_layer": {}
+  }
+}

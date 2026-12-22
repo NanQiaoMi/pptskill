@@ -139,3 +139,39 @@ def test_score_freeze_report_compare_on_flagship_sample(tmp_path, capsys):
     capsys.readouterr()
     assert run_eval.main(["compare", str(out), str(tmp_path / "results2")]) == 0
     assert "fit_flags" in capsys.readouterr().out
+
+
+def _blind_case(root: Path, case_id: str, text: str, sheet: bytes | None = None) -> None:
+    folder = root / case_id
+    folder.mkdir(parents=True)
+    (folder / "storyboard.json").write_text(
+        json.dumps({"slides": [{"message": "m", "content": {"headline": text}}]}, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    if sheet:
+        (folder / "contact_sheet.png").write_bytes(sheet)
+
+
+def test_blind_page_hides_the_answer_and_writes_a_matching_key(tmp_path, capsys):
+    base, cand = tmp_path / "run_old", tmp_path / "run_new"
+    for index in range(6):
+        _blind_case(base, f"c{index}", f"旧<{index}>")
+        _blind_case(cand, f"c{index}", f"新<{index}>")
+    _blind_case(base, "pic", "旧图", b"old-png")
+    _blind_case(cand, "pic", "新图", b"new-png")
+    _blind_case(base, "only-old", "x")
+
+    out = tmp_path / "blind"
+    assert run_eval.main(["blind", str(base), str(cand), "--out", str(out), "--seed", "3"]) == 0
+    page = (out / "blind.html").read_text(encoding="utf-8")
+    key = json.loads((out / "blind_key.json").read_text(encoding="utf-8"))
+    assert set(key) == {"pic", *(f"c{i}" for i in range(6))}
+    assert {k["A"] for k in key.values()} == {"baseline", "candidate"}
+    printed = capsys.readouterr().out
+    for leak in ("baseline", "candidate", "run_old", "run_new"):
+        assert leak not in page and leak not in printed
+    assert "旧&lt;0&gt;" in page and page.count("data:image/png;base64,") == 2
+    for index in range(6):
+        first = "旧" if key[f"c{index}"]["A"] == "baseline" else "新"
+        other = "新" if first == "旧" else "旧"
+        assert page.index(f"{first}&lt;{index}&gt;") < page.index(f"{other}&lt;{index}&gt;")

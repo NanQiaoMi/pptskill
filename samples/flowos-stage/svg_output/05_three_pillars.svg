@@ -24,7 +24,7 @@
     <text x="80" y="132" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="48" font-weight="700" letter-spacing="-0.8" fill="#F8FAFC">把上下文、协作与决策连成一条线</text>
   </g>
   <g id="p1" data-pptx-bounds="80 248 340 268">
-    <text x="80" y="292" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="48" font-weight="900" fill="#22D3EE">01</text>
+    <text x="80" y="282" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="36" font-weight="900" fill="#94A3B8">01</text>
     <text x="80" y="380" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="36" font-weight="700" fill="#F8FAFC">统一上下文</text>
     <text x="80" y="456" font-size="24" font-weight="400" fill="#94A3B8">
       <tspan x="80" dy="0">文档、素材与对话同源，</tspan>
@@ -32,7 +32,7 @@
     </text>
   </g>
   <g id="p2" data-pptx-bounds="470 248 340 268">
-    <text x="470" y="292" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="48" font-weight="900" fill="#22D3EE">02</text>
+    <text x="470" y="282" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="36" font-weight="900" fill="#94A3B8">02</text>
     <text x="470" y="380" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="36" font-weight="700" fill="#F8FAFC">原生协作</text>
     <text x="470" y="456" font-size="24" font-weight="400" fill="#94A3B8">
       <tspan x="470" dy="0">评论、版本与决策同页，</tspan>
@@ -40,7 +40,7 @@
     </text>
   </g>
   <g id="p3" data-pptx-bounds="860 248 340 268">
-    <text x="860" y="292" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="48" font-weight="900" fill="#22D3EE">03</text>
+    <text x="860" y="282" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="36" font-weight="900" fill="#94A3B8">03</text>
     <text x="860" y="380" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="36" font-weight="700" fill="#F8FAFC">可编排智能</text>
     <text x="860" y="456" font-size="24" font-weight="400" fill="#94A3B8">
       <tspan x="860" dy="0">自动归档、摘要并回写，</tspan>

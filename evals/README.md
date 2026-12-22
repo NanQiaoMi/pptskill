@@ -8,7 +8,9 @@
 evals/
 ├── cases/<id>/input.md     # 自写虚构材料（无真实公司、人名、数据）
 ├── cases/<id>/case.json    # brief（含 must_keep 真值）、内容形状重点、是否完整渲染
-├── run_eval.py             # init / score / freeze / report / compare
+├── run_eval.py             # init / score / freeze / report / compare / blind
+├── report.md               # M12 新旧对比结论（PR F）
+├── m12/                    # M12 新流程的冻结结果，结构同 baseline/
 └── baseline/               # M12 之前的流程跑出的基线（PR A 冻结）
     ├── <id>/               # brief / outline / style / storyboard / metrics.json [+ svg_output / contact_sheet / 评审]
     ├── summary.json
@@ -35,7 +37,12 @@ evals/
 .venv/bin/python evals/run_eval.py freeze work/eval-ops-review --out evals/<run-name>
 .venv/bin/python evals/run_eval.py report evals/<run-name>
 .venv/bin/python evals/run_eval.py compare evals/baseline evals/<run-name>
+.venv/bin/python evals/run_eval.py blind evals/baseline evals/<run-name> --out work/<run-name>-blind
 ```
+
+deck 目录不叫 `eval-<id>` 时，`score` / `freeze` 要加 `--case <id>`。
+
+`blind` 生成不标新旧、左右随机的 `blind.html`，答案单独写进 `blind_key.json`。两边都有触点表时比画面，否则只比逐页文案。
 
 ## 指标口径
 

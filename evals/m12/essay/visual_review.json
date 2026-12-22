@@ -1,0 +1,462 @@
+{
+  "schema_version": 1,
+  "deck": "m12-essay",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-22T02:32:53Z",
+      "reviewer": "agent",
+      "notes": "M12 评测首轮：只修机器检查，不返工画面；作者自评，偏差见 evals/README",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m12-essay/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "editorial-magazine/cover-hero",
+        "02_speed": "editorial-magazine/statement",
+        "03_craftsman": "editorial-magazine/pull-quote",
+        "04_good_friction": "editorial-magazine/editorial-spread",
+        "05_lost_pauses": null,
+        "06_good_slow": null,
+        "07_question": null,
+        "08_closing": "editorial-magazine/pull-quote"
+      },
+      "warnings": [
+        "slide '05_lost_pauses' is below threshold (avg=3.50, min=3) with empty rework[]; check will infer owning_layer from lowest dimensions.",
+        "slide '06_good_slow' is below threshold (avg=3.88, min=3) with empty rework[]; check will infer owning_layer from lowest dimensions."
+      ],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题黑色、背景\"慢\"字浅色，主次明确"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左侧标题上下留白充足，节奏舒缓"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题、副题、短线、署名同一左边线"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "衬线标题配无衬线副题，字号差明显"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "全页只有刊名与短线用红"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "330px 级浅色\"慢\"字成为画面，与标题呼应"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "像杂志扉页"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "标题缩略图清楚，副题偏小"
+            }
+          },
+          "overall_note": "均分 4.62；弱项：无 3 分项。巨大的浅色慢字让人好奇；专业评审仍会挑剔的是标题、副题、短线、署名同一左边线。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "巨大的浅色慢字让人好奇"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_speed": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "红色巨字\"快\"无可竞争"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左上陈述、左下注脚、右侧巨字，形成对角"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "左栏文字同一边线，巨字顶端贴近刊头线"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "巨字与 44px 陈述对比极强"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "唯一的红色给了\"快\""
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "文字即图像，不需要配图"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "杂志跨页的大胆字体用法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "缩略图里仍是一个\"快\"字"
+            }
+          },
+          "overall_note": "均分 4.62；弱项：无 3 分项。\"快\"压满右半页，紧张感直接；专业评审仍会挑剔的是左栏文字同一边线，巨字顶端贴近刊头线。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "\"快\"压满右半页，紧张感直接"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_craftsman": {
+          "archetype": "pull-quote",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "后半句放大加深，前半句退为灰色"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "引语下方留白合适，侧栏自成一体"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "引语与署名同边线，侧栏锁右边距"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "两级引语加侧注层级清楚"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只有木纹中的一条线"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "木纹线条把\"阻力\"画出来，与内容相关"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "侧注栏与衬线引语是典型杂志手法"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "引语可读，侧注偏小"
+            }
+          },
+          "overall_note": "均分 4.50；弱项：无 3 分项。木纹与暖色侧栏让引语有温度；专业评审仍会挑剔的是引语下方留白合适，侧栏自成一体。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "木纹与暖色侧栏让引语有温度"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_good_friction": {
+          "archetype": "editorial-spread",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "红色\"多想一秒\"是主角，三例退到右栏"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左右疏密得当，左下留白自然"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三例横线与左栏顶端略有高差"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "40/148/24 三级分明"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红色给主角与停顿圆点"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "断开的横线加圆点表示\"停一下\"，简洁"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "不对称构图，不再是三等分栏"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "主角可读，例子小标题也可辨"
+            }
+          },
+          "overall_note": "均分 4.25；弱项：无 3 分项。断线与圆点表现停顿，语气是释然的；专业评审仍会挑剔的是左右疏密得当，左下留白自然。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "断线与圆点表现停顿，语气是释然的"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_lost_pauses": {
+          "archetype": "table-matrix",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "标题最大，\"失去\"一列加粗形成落点"
+            },
+            "whitespace_breathing": {
+              "score": 3,
+              "observation": "标题、表头与顶线挤在 60px 内，表头几乎贴住标题"
+            },
+            "grid_alignment": {
+              "score": 3,
+              "observation": "两列表头贴着横线，标题与刊头线过近"
+            },
+            "typography_craft": {
+              "score": 3,
+              "observation": "两种字体区分得与失，但表头位置显得仓促"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "整页黑棕，无多余强调"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "对照表就是载体，无图形"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "衬线三线表符合杂志气质"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "失去一列缩略图可读"
+            }
+          },
+          "overall_note": "均分 3.50；弱项：whitespace_breathing, grid_alignment, typography_craft, image_integration。得失逐行对照，语气冷静；专业评审仍会挑剔的是标题、表头与顶线挤在 60px 内，表头几乎贴住标题。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "得失逐行对照，语气冷静"
+          },
+          "page_avg": 3.5,
+          "min_score": 3,
+          "passed": false,
+          "fail_reasons": [
+            "page_avg 3.50 < 4.0"
+          ]
+        },
+        "06_good_slow": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1,200 占据上半页，是明确主角"
+            },
+            "whitespace_breathing": {
+              "score": 3,
+              "observation": "上半与三栏之间偏挤，整页信息较满"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三栏等宽且顶线对齐，大数字左缘略内缩"
+            },
+            "typography_craft": {
+              "score": 3,
+              "observation": "\"人\"离 1,200 约 50px，读起来断开"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红色给主角与对应的第二栏顶线"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "用真实提示文案当主角，分隔线辅助"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "主角加三注脚，避开等权三栏"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "1,200 可读，说明偏小"
+            }
+          },
+          "overall_note": "均分 3.88；弱项：whitespace_breathing, typography_craft。1,200 人先被看到，三个特征退后，注意力集中；专业评审仍会挑剔的是上半与三栏之间偏挤，整页信息较满。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1,200 人先被看到，三个特征退后，注意力集中"
+          },
+          "page_avg": 3.88,
+          "min_score": 3,
+          "passed": false,
+          "fail_reasons": [
+            "page_avg 3.88 < 4.0"
+          ]
+        },
+        "07_question": {
+          "archetype": "callout-focus",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "112px 问句是绝对主角"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "问句四周留白足，右侧问号填充得当"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "全部文字同一左边线"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "设问灰、问句黑、注脚小，三级清楚"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有刊名与短线为红"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "浅色问号作背景，与封面\"慢\"字呼应"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面首尾成套"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "问句远看清楚"
+            }
+          },
+          "overall_note": "均分 4.50；弱项：无 3 分项。整页只剩一个问题，让人想回答；专业评审仍会挑剔的是问句四周留白足，右侧问号填充得当。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "整页只剩一个问题，让人想回答"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_closing": {
+          "archetype": "pull-quote",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "\"慢是分寸\"近 200px，前半句退后"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右侧留白克制"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "引语、短线、注脚同边线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "两级引语对比把重音落在\"慢\"上"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有短线为红"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "只有文字与短线，没有图形"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与 02 页\"快\"形成对照"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远看清楚"
+            }
+          },
+          "overall_note": "均分 4.50；弱项：image_integration。大字落在\"分寸\"，收束平静；专业评审仍会挑剔的是只有文字与短线，没有图形。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "大字落在\"分寸\"，收束平静"
+          },
+          "page_avg": 4.5,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "FAIL",
+        "passed": false,
+        "slide_count": 8,
+        "passing_slides": 6,
+        "failing_slides": 2,
+        "deck_avg": 4.3,
+        "min_dimension_score": 3,
+        "reasons": [
+          "2/8 slide(s) failed per-slide thresholds (page_avg >= 4.0, min_dim >= 3): 05_lost_pauses, 06_good_slow"
+        ],
+        "failing_by_layer": {
+          "authoring": [
+            {
+              "slide_id": "05_lost_pauses",
+              "page_avg": 3.5,
+              "min_score": 3,
+              "dimension": null,
+              "action": "提升低分维度（whitespace_breathing=3, grid_alignment=3, typography_craft=3, image_integration=3）— 回到对应页 `svg_output/<slide_id>.svg` 精修构图、网格对齐、字号断行、留白与风格手法。",
+              "fail_reasons": [
+                "page_avg 3.50 < 4.0"
+              ]
+            },
+            {
+              "slide_id": "06_good_slow",
+              "page_avg": 3.88,
+              "min_score": 3,
+              "dimension": null,
+              "action": "提升低分维度（whitespace_breathing=3, typography_craft=3）— 回到对应页 `svg_output/<slide_id>.svg` 精修构图、网格对齐、字号断行、留白与风格手法。",
+              "fail_reasons": [
+                "page_avg 3.88 < 4.0"
+              ]
+            }
+          ],
+          "image": [
+            {
+              "slide_id": "05_lost_pauses",
+              "page_avg": 3.5,
+              "min_score": 3,
+              "dimension": null,
+              "action": "提升低分维度（whitespace_breathing=3, grid_alignment=3, typography_craft=3, image_integration=3）— 回到 `image_pipeline.py` 重生/重选配图或抠图，修正安全区、色调与构图。",
+              "fail_reasons": [
+                "page_avg 3.50 < 4.0"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -13,7 +13,7 @@
   </g>
 
   <g id="p1" data-pptx-bounds="84 212 1112 124">
-    <text x="84" y="296" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="72" font-weight="600" fill="#A63D2F">01</text>
+    <text x="84" y="288" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="34" font-weight="600" fill="#5F584F">01</text>
     <text x="210" y="288" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="28" font-weight="600" fill="#1B1917">会前设门禁</text>
     <text x="559" y="268" font-size="28" font-weight="400" fill="#1B1917">
       <tspan x="559" dy="0">会前无 1 页备忘录，</tspan>
@@ -23,7 +23,7 @@
   </g>
 
   <g id="p2" data-pptx-bounds="84 344 1112 124">
-    <text x="84" y="428" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="72" font-weight="600" fill="#A63D2F">02</text>
+    <text x="84" y="420" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="34" font-weight="600" fill="#5F584F">02</text>
     <text x="210" y="420" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="28" font-weight="600" fill="#1B1917">会中先静读</text>
     <text x="559" y="400" font-size="28" font-weight="400" fill="#1B1917">
       <tspan x="559" dy="0">前 10 分钟全体静默阅读与批注，</tspan>
@@ -33,7 +33,7 @@
   </g>
 
   <g id="p3" data-pptx-bounds="84 476 1112 124">
-    <text x="84" y="560" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="72" font-weight="600" fill="#A63D2F">03</text>
+    <text x="84" y="552" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="34" font-weight="600" fill="#5F584F">03</text>
     <text x="210" y="552" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="28" font-weight="600" fill="#1B1917">会后留真源</text>
     <text x="559" y="532" font-size="28" font-weight="400" fill="#1B1917">
       <tspan x="559" dy="0">会后只沉淀结论与负责人，</tspan>

@@ -1,0 +1,121 @@
+{
+  "ok": false,
+  "findings": [
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 01_cover.svg",
+      "slide_id": "01_cover",
+      "details": {
+        "alignment_error": "missing SVG page: 01_cover.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 02_client.svg",
+      "slide_id": "02_client",
+      "details": {
+        "alignment_error": "missing SVG page: 02_client.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 03_problem.svg",
+      "slide_id": "03_problem",
+      "details": {
+        "alignment_error": "missing SVG page: 03_problem.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 04_root_causes.svg",
+      "slide_id": "04_root_causes",
+      "details": {
+        "alignment_error": "missing SVG page: 04_root_causes.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 05_solution.svg",
+      "slide_id": "05_solution",
+      "details": {
+        "alignment_error": "missing SVG page: 05_solution.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 06_results.svg",
+      "slide_id": "06_results",
+      "details": {
+        "alignment_error": "missing SVG page: 06_results.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 07_voice.svg",
+      "slide_id": "07_voice",
+      "details": {
+        "alignment_error": "missing SVG page: 07_voice.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 08_renewal.svg",
+      "slide_id": "08_renewal",
+      "details": {
+        "alignment_error": "missing SVG page: 08_renewal.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 09_next.svg",
+      "slide_id": "09_next",
+      "details": {
+        "alignment_error": "missing SVG page: 09_next.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "SVG page count 0 does not match storyboard slide count 9",
+      "details": {
+        "alignment_error": "SVG page count 0 does not match storyboard slide count 9"
+      }
+    }
+  ],
+  "summary": {
+    "errors": 10,
+    "warnings": 0,
+    "total": 10,
+    "ok": false,
+    "scope": "full",
+    "by_code": {
+      "GROUP_ID_MISMATCH": 10
+    },
+    "by_layer": {
+      "svg": {
+        "error": 10,
+        "warning": 0,
+        "total": 10
+      }
+    }
+  }
+}

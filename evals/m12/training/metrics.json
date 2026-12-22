@@ -1,0 +1,78 @@
+{
+  "metrics_version": 1,
+  "case": "training",
+  "deck": "m12-training",
+  "pipeline_sha": "41b418d",
+  "style": "苹果发布会式",
+  "structure": {
+    "slide_count": 10,
+    "in_brief_range": true,
+    "storyboard_errors": 0,
+    "distinct_archetypes": 10,
+    "diversity_ratio": 1.0,
+    "diversity_floor_met": true,
+    "max_same_archetype_run": 1,
+    "density_counts": {
+      "anchor": 5,
+      "breathing": 4,
+      "dense": 1
+    },
+    "max_dense_run": 1,
+    "headlines_over_limit": []
+  },
+  "content": {
+    "screen_source": "storyboard",
+    "must_keep": {
+      "total": 6,
+      "covered": 6,
+      "rate": 1.0,
+      "items": [
+        {
+          "item": "去年 47 次线上事故中 29 次（62%）由变更引起，其中 21 次跳过了流程",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 1.0
+        },
+        {
+          "item": "发布五步法：写变更单、代码审查、预发验证、灰度发布、发布后观察",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 1.0
+        },
+        {
+          "item": "灰度节奏：5% 观察 30 分钟 → 50% 观察 30 分钟 → 全量",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 0.67
+        },
+        {
+          "item": "三条红线：周五 16:00 后与节前不发布、窗口内不改库结构、回滚无需批准",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 0.95
+        },
+        {
+          "item": "回滚阈值：错误率 +0.5 个百分点、P99 延迟 +20%、核心转化 -1%",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 0.92
+        },
+        {
+          "item": "先回滚，再复盘",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 1.0
+        }
+      ]
+    },
+    "number_trace": {
+      "total": 41,
+      "traced": 41,
+      "rate": 1.0,
+      "untraced": []
+    },
+    "archetype_fit_flags": []
+  },
+  "lint": null,
+  "visual_review": null
+}

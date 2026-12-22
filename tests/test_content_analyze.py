@@ -267,3 +267,21 @@ def test_summary_lists_must_keep_mapping(tmp_path):
     assert "## brief.must_keep 映射" in text
     assert "未找到对应单元" not in text
     assert "（待填写）" in text  # draft thesis/tone are visibly missing
+
+
+def test_must_keep_number_missing_from_page_text_warns(tmp_path):
+    """M12.5 regression: the unit was referenced but the fact's number never reached a page."""
+    deck = _deck_from_case(tmp_path, "launch")
+    data = _review(_prepass(deck))
+    _save(deck, data)
+    brief = json.loads((deck / "brief.json").read_text(encoding="utf-8"))
+    brief["must_keep"] = ["日活 3.2 万，比前一周掉 9%", "总额 1,240 万元"]
+    (deck / "brief.json").write_text(json.dumps(brief, ensure_ascii=False), encoding="utf-8")
+    units = [u["id"] for u in data["units"]]
+    base = _outline([("content", "日活掉了 9%", units)])
+    (deck / "outline.md").write_text(base + "\n- 屏幕文字：1240 万元\n- 备注：日活 3.2 万\n", encoding="utf-8")
+    warnings = [w for w in ca.check_content_map(deck).warnings if "do not appear" in w]
+    assert len(warnings) == 1
+    assert "3.2" in warnings[0] and "9" not in warnings[0].split("do not appear")[0].split("numbers")[1]
+    (deck / "outline.md").write_text(base + "\n- 屏幕文字：3.2 万；1,240 万元\n", encoding="utf-8")
+    assert not [w for w in ca.check_content_map(deck).warnings if "do not appear" in w]

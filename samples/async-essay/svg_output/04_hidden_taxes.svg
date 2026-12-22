@@ -12,8 +12,8 @@
   </g>
 
   <g id="left" data-pptx-bounds="84 220 520 268">
-    <text x="84" y="276" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="44" font-weight="600" fill="#A63D2F">30 分钟</text>
-    <text x="84" y="334" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="28" font-weight="600" fill="#1B1917">注意力被切成碎片</text>
+    <text x="84" y="276" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="34" font-weight="600" fill="#A63D2F">30 分钟</text>
+    <text x="84" y="334" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="22" font-weight="600" fill="#1B1917">注意力被切成碎片</text>
     <rect x="84" y="356" width="56" height="2" fill="#A63D2F" />
     <text x="84" y="400" font-size="22" font-weight="400" fill="#5F584F">半小时对齐会切碎工作流，<tspan x="84" dy="38">深度思考与阅读被迫中断。</tspan></text>
   </g>
@@ -23,8 +23,8 @@
   </g>
 
   <g id="right" data-pptx-bounds="676 220 520 268">
-    <text x="676" y="276" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="44" font-weight="600" fill="#1B1917">被迫沉默</text>
-    <text x="676" y="334" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="28" font-weight="600" fill="#1B1917">不善即兴发言的成员</text>
+    <text x="676" y="276" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="34" font-weight="600" fill="#1B1917">被迫沉默</text>
+    <text x="676" y="334" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="22" font-weight="600" fill="#1B1917">不善即兴发言的成员</text>
     <rect x="676" y="356" width="56" height="2" fill="#1B1917" />
     <text x="676" y="400" font-size="22" font-weight="400" fill="#5F584F">实时节奏偏向临场抢答，<tspan x="676" dy="38">深思却不善即兴者被消音。</tspan></text>
   </g>

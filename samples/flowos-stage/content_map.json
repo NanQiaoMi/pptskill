@@ -1,0 +1,564 @@
+{
+  "version": 1,
+  "status": "reviewed",
+  "sources": [
+    {
+      "id": "s1",
+      "path": "input-doc.md",
+      "sha256": "09faa3983af545f635e90660d2e1a904e7163e03230d230172b3aee89c2032a4"
+    }
+  ],
+  "deck": {
+    "thesis": "不优化切换，直接把创造流接回来",
+    "tone": [
+      "inspiring",
+      "urgent"
+    ],
+    "data_density": 23.07,
+    "quote_ratio": 0.0,
+    "image_availability": "none"
+  },
+  "units": [
+    {
+      "id": "u01",
+      "source": "s1",
+      "lines": [
+        3,
+        4
+      ],
+      "section": "FlowOS 2027 产品发布材料",
+      "excerpt": "内部整理稿 ｜ 产品市场部 ｜ 2026-12-08 用途：2027 春季发布会主讲 deck 的唯一事实底稿",
+      "shape": "claim",
+      "weight": "detail",
+      "emotion": "neutral",
+      "numbers": [
+        {
+          "raw": "2026",
+          "value": "2026",
+          "unit": "",
+          "context": "内部整理稿 ｜ 产品市场部 ｜ 2026-12-08 用途：2027 春季发布会"
+        },
+        {
+          "raw": "12",
+          "value": "12",
+          "unit": "",
+          "context": "内部整理稿 ｜ 产品市场部 ｜ 2026-12-08 用途：2027 春季发布会"
+        },
+        {
+          "raw": "2027",
+          "value": "2027",
+          "unit": "",
+          "context": "内部整理稿 ｜ 产品市场部 ｜ 2026-12-08 用途：2027 春季发布会"
+        }
+      ],
+      "must_keep": []
+    },
+    {
+      "id": "u02",
+      "source": "s1",
+      "lines": [
+        8,
+        9
+      ],
+      "section": "FlowOS 2027 产品发布材料 / 1. 一句话定义",
+      "excerpt": "FlowOS 是一个统一创造工作台：把想法、素材、对话和决策放进同一条可追溯的工作流， 让设计与产品团队少切换、多完成。",
+      "shape": "definition",
+      "weight": "core",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u03",
+      "source": "s1",
+      "lines": [
+        13,
+        15
+      ],
+      "section": "FlowOS 2027 产品发布材料 / 2. 今天的问题",
+      "excerpt": "我们的用户研究覆盖了 42 家创意与产品团队、318 名知识工作者，并追踪了其中 36 个真实项目从立项到交付的全过程。",
+      "shape": "quantity",
+      "weight": "core",
+      "emotion": "neutral",
+      "numbers": [
+        {
+          "raw": "42 家",
+          "value": "42",
+          "unit": "家",
+          "context": "我们的用户研究覆盖了 42 家创意与产品团队"
+        },
+        {
+          "raw": "318 名",
+          "value": "318",
+          "unit": "名",
+          "context": "318 名知识工作者"
+        },
+        {
+          "raw": "36 个",
+          "value": "36",
+          "unit": "个",
+          "context": "并追踪了其中 36 个真实项目从立项到交付的全过程"
+        }
+      ],
+      "must_keep": [
+        0
+      ]
+    },
+    {
+      "id": "u04",
+      "source": "s1",
+      "lines": [
+        13,
+        15
+      ],
+      "section": "FlowOS 2027 产品发布材料 / 2. 今天的问题",
+      "excerpt": "最稳定的发现不是“工具不够多”，而是 “工具之间的缝隙太宽”。",
+      "shape": "comparison",
+      "weight": "support",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u05",
+      "source": "s1",
+      "lines": [
+        17,
+        20
+      ],
+      "section": "FlowOS 2027 产品发布材料 / 2. 今天的问题",
+      "excerpt": "受访者平均每天在 9 个工具 之间跳转。\n每天发生约 1,200 次界面切换，其中 61% 与同一件事有关。\n每人每周有 11.4 小时 消耗在找文件、对齐版本和重复解释上下文上。\n37% 的项目返工，源于决策记录没有和对应页面留在同一个地方。",
+      "shape": "parallel",
+      "weight": "core",
+      "emotion": "warning",
+      "numbers": [
+        {
+          "raw": "9 个",
+          "value": "9",
+          "unit": "个",
+          "context": "受访者平均每天在 9 个工具 之间跳转"
+        },
+        {
+          "raw": "1,200 次",
+          "value": "1200",
+          "unit": "次",
+          "context": "每天发生约 1,200 次界面切换"
+        },
+        {
+          "raw": "61%",
+          "value": "61",
+          "unit": "%",
+          "context": "其中 61% 与同一件事有关"
+        },
+        {
+          "raw": "11.4 小时",
+          "value": "11.4",
+          "unit": "小时",
+          "context": "每人每周有 11.4 小时 消耗在找文件"
+        },
+        {
+          "raw": "37%",
+          "value": "37",
+          "unit": "%",
+          "context": "37% 的项目返工"
+        }
+      ],
+      "must_keep": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "items": [
+        "受访者平均每天在 9 个工具 之间跳转。",
+        "每天发生约 1,200 次界面切换，其中 61% 与同一件事有关。",
+        "每人每周有 11.4 小时 消耗在找文件、对齐版本和重复解释上下文上。",
+        "37% 的项目返工，源于决策记录没有和对应页面留在同一个地方。"
+      ]
+    },
+    {
+      "id": "u06",
+      "source": "s1",
+      "lines": [
+        22,
+        23
+      ],
+      "section": "FlowOS 2027 产品发布材料 / 2. 今天的问题",
+      "excerpt": "把 11.4 小时按 8 小时工作日折算，团队每周失去约 1.4 个完整工作日。",
+      "shape": "quantity",
+      "weight": "core",
+      "emotion": "neutral",
+      "numbers": [
+        {
+          "raw": "11.4 小时",
+          "value": "11.4",
+          "unit": "小时",
+          "context": "把 11.4 小时按 8 小时工作日折算"
+        },
+        {
+          "raw": "8 小时",
+          "value": "8",
+          "unit": "小时",
+          "context": "把 11.4 小时按 8 小时工作日折算"
+        },
+        {
+          "raw": "1.4 个",
+          "value": "1.4",
+          "unit": "个",
+          "context": "团队每周失去约 1.4 个完整工作日"
+        }
+      ],
+      "must_keep": [
+        2
+      ]
+    },
+    {
+      "id": "u07",
+      "source": "s1",
+      "lines": [
+        22,
+        23
+      ],
+      "section": "FlowOS 2027 产品发布材料 / 2. 今天的问题",
+      "excerpt": "更贵的损失不是时间，而是判断被打断之后重新进入状态的成本。",
+      "shape": "comparison",
+      "weight": "support",
+      "emotion": "tension",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u08",
+      "source": "s1",
+      "lines": [
+        27,
+        27
+      ],
+      "section": "FlowOS 2027 产品发布材料 / 3. 发布主张",
+      "excerpt": "**不要继续优化切换，直接把创造流接回来。",
+      "shape": "claim",
+      "weight": "core",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": [
+        4
+      ]
+    },
+    {
+      "id": "u09",
+      "source": "s1",
+      "lines": [
+        27,
+        27
+      ],
+      "section": "FlowOS 2027 产品发布材料 / 3. 发布主张",
+      "excerpt": "**",
+      "shape": "claim",
+      "weight": "detail",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u10",
+      "source": "s1",
+      "lines": [
+        29,
+        31
+      ],
+      "section": "FlowOS 2027 产品发布材料 / 3. 发布主张",
+      "excerpt": "FlowOS 2027 不试图替代每一个专业工具。",
+      "shape": "quantity",
+      "weight": "core",
+      "emotion": "neutral",
+      "numbers": [
+        {
+          "raw": "2027",
+          "value": "2027",
+          "unit": "",
+          "context": "FlowOS 2027 不试图替代每一个专业工具"
+        }
+      ],
+      "must_keep": []
+    },
+    {
+      "id": "u11",
+      "source": "s1",
+      "lines": [
+        29,
+        31
+      ],
+      "section": "FlowOS 2027 产品发布材料 / 3. 发布主张",
+      "excerpt": "它把团队共同使用的那一层—— 上下文、协作和决策——收进一个连续的工作台，让专业工具回到“放大器”的位置， 而不是成为新的信息孤岛。",
+      "shape": "comparison",
+      "weight": "core",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u12",
+      "source": "s1",
+      "lines": [
+        37,
+        38
+      ],
+      "section": "FlowOS 2027 产品发布材料 / 4. 三个架构支柱 / 支柱一：统一上下文",
+      "excerpt": "文档、素材、对话和版本共享同一份项目上下文。",
+      "shape": "claim",
+      "weight": "core",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": [
+        5
+      ]
+    },
+    {
+      "id": "u13",
+      "source": "s1",
+      "lines": [
+        37,
+        38
+      ],
+      "section": "FlowOS 2027 产品发布材料 / 4. 三个架构支柱 / 支柱一：统一上下文",
+      "excerpt": "任何页面都能回答三个问题： 这个判断来自哪里、谁改过、它影响了什么。",
+      "shape": "claim",
+      "weight": "support",
+      "emotion": "tension",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u14",
+      "source": "s1",
+      "lines": [
+        42,
+        43
+      ],
+      "section": "FlowOS 2027 产品发布材料 / 4. 三个架构支柱 / 支柱二：原生协作",
+      "excerpt": "评论、版本和决策在同一个页面汇合。",
+      "shape": "claim",
+      "weight": "core",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": [
+        5
+      ]
+    },
+    {
+      "id": "u15",
+      "source": "s1",
+      "lines": [
+        42,
+        43
+      ],
+      "section": "FlowOS 2027 产品发布材料 / 4. 三个架构支柱 / 支柱二：原生协作",
+      "excerpt": "评审不再需要截图、转录和二次整理； 一次讨论结束，决策就已经附着在它改变的内容旁边。",
+      "shape": "claim",
+      "weight": "support",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u16",
+      "source": "s1",
+      "lines": [
+        47,
+        48
+      ],
+      "section": "FlowOS 2027 产品发布材料 / 4. 三个架构支柱 / 支柱三：可编排智能",
+      "excerpt": "重复动作交给可复用的工作流：自动归档素材、生成评审摘要、把结论回写到任务。",
+      "shape": "claim",
+      "weight": "core",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": [
+        5
+      ]
+    },
+    {
+      "id": "u17",
+      "source": "s1",
+      "lines": [
+        47,
+        48
+      ],
+      "section": "FlowOS 2027 产品发布材料 / 4. 三个架构支柱 / 支柱三：可编排智能",
+      "excerpt": "智能负责搬运和整理，最终判断始终由人完成。",
+      "shape": "claim",
+      "weight": "support",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u18",
+      "source": "s1",
+      "lines": [
+        52,
+        55
+      ],
+      "section": "FlowOS 2027 产品发布材料 / 5. 四步迁移路径",
+      "excerpt": "接入：连接现有文档与素材，不改动团队已经习惯的专业工具。\n对齐：用一套模板统一项目叙事、评审标准和交付格式。\n协作：让评论、决策与版本在同一页发生，减少会议后的二次同步。\n度量：每周回看切换成本、返工率和决策落地时间，持续收紧流程。",
+      "shape": "process",
+      "weight": "core",
+      "emotion": "warning",
+      "numbers": [],
+      "must_keep": [],
+      "items": [
+        "接入：连接现有文档与素材，不改动团队已经习惯的专业工具。",
+        "对齐：用一套模板统一项目叙事、评审标准和交付格式。",
+        "协作：让评论、决策与版本在同一页发生，减少会议后的二次同步。",
+        "度量：每周回看切换成本、返工率和决策落地时间，持续收紧流程。"
+      ]
+    },
+    {
+      "id": "u19",
+      "source": "s1",
+      "lines": [
+        57,
+        57
+      ],
+      "section": "FlowOS 2027 产品发布材料 / 5. 四步迁移路径",
+      "excerpt": "典型节奏是：两周完成一个 12 人试点，四周覆盖一个完整产品周期。",
+      "shape": "quantity",
+      "weight": "core",
+      "emotion": "neutral",
+      "numbers": [
+        {
+          "raw": "12 人",
+          "value": "12",
+          "unit": "人",
+          "context": "典型节奏是：两周完成一个 12 人试点"
+        }
+      ],
+      "must_keep": [
+        6,
+        8
+      ]
+    },
+    {
+      "id": "u20",
+      "source": "s1",
+      "lines": [
+        61,
+        64
+      ],
+      "section": "FlowOS 2027 产品发布材料 / 6. 发布后的核心指标",
+      "excerpt": "工具切换次数下降 35%。\n项目素材复用率提升 2.1 倍。\n决策到执行的等待时间缩短 42%。\n试点团队协作满意度提升 18 分（100 分制）。",
+      "shape": "parallel",
+      "weight": "core",
+      "emotion": "warning",
+      "numbers": [
+        {
+          "raw": "35%",
+          "value": "35",
+          "unit": "%",
+          "context": "工具切换次数下降 35%"
+        },
+        {
+          "raw": "2.1 倍",
+          "value": "2.1",
+          "unit": "倍",
+          "context": "项目素材复用率提升 2.1 倍"
+        },
+        {
+          "raw": "42%",
+          "value": "42",
+          "unit": "%",
+          "context": "决策到执行的等待时间缩短 42%"
+        },
+        {
+          "raw": "18 分",
+          "value": "18",
+          "unit": "分",
+          "context": "试点团队协作满意度提升 18 分（100 分制）"
+        },
+        {
+          "raw": "100 分",
+          "value": "100",
+          "unit": "分",
+          "context": "试点团队协作满意度提升 18 分（100 分制）"
+        }
+      ],
+      "must_keep": [
+        7
+      ],
+      "items": [
+        "工具切换次数下降 35%。",
+        "项目素材复用率提升 2.1 倍。",
+        "决策到执行的等待时间缩短 42%。",
+        "试点团队协作满意度提升 18 分（100 分制）。"
+      ]
+    },
+    {
+      "id": "u21",
+      "source": "s1",
+      "lines": [
+        68,
+        68
+      ],
+      "section": "FlowOS 2027 产品发布材料 / 7. 行动号召",
+      "excerpt": "从 12 人试点开始，四周看见协作变化。",
+      "shape": "quantity",
+      "weight": "core",
+      "emotion": "aspiration",
+      "numbers": [
+        {
+          "raw": "12 人",
+          "value": "12",
+          "unit": "人",
+          "context": "从 12 人试点开始"
+        }
+      ],
+      "must_keep": [
+        6,
+        8
+      ]
+    },
+    {
+      "id": "u22",
+      "source": "s1",
+      "lines": [
+        70,
+        70
+      ],
+      "section": "FlowOS 2027 产品发布材料 / 7. 行动号召",
+      "excerpt": "预约 FlowOS 2027 迁移工作坊：hello@flowos.example ｜ flowos.cn",
+      "shape": "quantity",
+      "weight": "detail",
+      "emotion": "neutral",
+      "numbers": [
+        {
+          "raw": "2027",
+          "value": "2027",
+          "unit": "",
+          "context": "预约 FlowOS 2027 迁移工作坊：hello@flowos.exampl"
+        }
+      ],
+      "must_keep": []
+    },
+    {
+      "id": "u23",
+      "source": "s1",
+      "lines": [
+        74,
+        77
+      ],
+      "section": "FlowOS 2027 产品发布材料 / 8. 讲述纪律",
+      "excerpt": "先讲切换成本，再揭示统一工作台；全 deck 只保留一次“揭示时刻”。\n所有数字只使用本材料中的口径，不夸大、不拼接外部数据。\n面向非技术客户，避免架构术语；三个支柱用结果语言解释。\n结尾必须给出明确下一步，不使用“谢谢聆听”。",
+      "shape": "parallel",
+      "weight": "detail",
+      "emotion": "aspiration",
+      "numbers": [],
+      "must_keep": [],
+      "items": [
+        "先讲切换成本，再揭示统一工作台；全 deck 只保留一次“揭示时刻”。",
+        "所有数字只使用本材料中的口径，不夸大、不拼接外部数据。",
+        "面向非技术客户，避免架构术语；三个支柱用结果语言解释。",
+        "结尾必须给出明确下一步，不使用“谢谢聆听”。"
+      ]
+    }
+  ]
+}
