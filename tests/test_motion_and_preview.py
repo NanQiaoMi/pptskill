@@ -345,8 +345,8 @@ def test_consecutive_strong_transitions_emit_warning():
     result = compile_storyboard(data, "material")
     assert result.animations["slides"]["02_step"]["transition"] == {
         "effect": "push",
-        "duration": 0.45,
-        "effect_options": {"direction": "right"},
+        "duration": 0.55,
+        "effect_options": {"direction": "up"},
     }
     assert any(
         "consecutive" in warning.casefold() and "push" in warning.casefold()

@@ -29,9 +29,10 @@ import json
 import math
 import re
 import sys
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, Iterator
 from xml.sax.saxutils import escape, quoteattr
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -256,6 +257,20 @@ class Canvas:
     marks: list[Mark] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     uses_gradient: bool = False
+    pieces: list[tuple[str, tuple[float, float, float, float], list[str]]] = field(default_factory=list)
+
+    @contextmanager
+    def piece(self, name: str, x: float, y: float, w: float, h: float, *, focus: bool = False) -> Iterator[None]:
+        """Collect what is drawn inside as its own root group, so it can be animated alone.
+
+        The zones of a chart's pieces must not overlap; the frame keeps the zone above them.
+        """
+        frame, self.parts = self.parts, []
+        try:
+            yield
+            self.pieces.append((f"{self.data.id}-{name}{'-focus' if focus else ''}", (x, y, w, h), self.parts))
+        finally:
+            self.parts = frame
 
     # -- measuring
     def width(self, text: str, size: float, *, bold: bool = False, number: bool = False) -> float:
@@ -466,8 +481,7 @@ def draw_bar(c: Canvas) -> None:
         width = c.width(label, LABEL, bold=True)
         limit = right - (note_w + 28 if note_values else 0)
         c.text(min(max(rx - width / 2, x0), limit - width), top - 20, label, fill=c.theme.text, weight=600)
-    for index, (cat, value) in enumerate(zip(cats, values)):
-        focus = c.is_focus(cat)
+    def row(index: int, cat: str, value: Value, focus: bool) -> None:
         mid = top + pitch * (index + 0.5)
         length = abs(value.number) * scale
         x = zero if value.number >= 0 else zero - length
@@ -483,7 +497,11 @@ def draw_bar(c: Canvas) -> None:
         if note_values:
             c.text(right, _middle(mid, LABEL), note_values[index], anchor="end", weight=700 if focus else 500,
                    fill=c.theme.text if focus else c.theme.muted)
-    c.line(zero, top, zero, end, c.theme.baseline, c.theme.baseline_width)
+        c.line(zero, mid - pitch / 2, zero, mid + pitch / 2, c.theme.baseline, c.theme.baseline_width)
+
+    for index, (cat, value) in enumerate(zip(cats, values)):
+        with c.piece(f"r{index + 1}", left, top + pitch * index, right - left, pitch, focus=c.is_focus(cat)):
+            row(index, cat, value, c.is_focus(cat))
 
 
 def _columns(c: Canvas, left: float, right: float, labels: list[str], max_width: float) -> tuple[float, float]:
@@ -513,10 +531,10 @@ def draw_column(c: Canvas) -> None:
         raise ChartError("no room left for the columns; enlarge the box")
     scale = (y1 - y0) / (high - low)
     zero = y0 + high * scale
-    for cat, value, index in zip(cats, values, range(len(cats))):
-        if c.value_width(value.label, c.is_focus(cat)) > pitch - 6:
+
+    def column(index: int, cat: str, value: Value, focus: bool) -> None:
+        if c.value_width(value.label, focus) > pitch - 6:
             raise ChartError("value labels do not fit over the columns; use `bar`")
-        focus = c.is_focus(cat)
         mid = left + pitch * (index + 0.5)
         height = abs(value.number) * scale
         y = zero - height if value.number >= 0 else zero
@@ -530,12 +548,17 @@ def draw_column(c: Canvas) -> None:
         c.text(mid, baseline, value.label, anchor="middle", **style)
         c.text(mid, bottom - 10, cat, anchor="middle", weight=700 if focus else 400,
                fill=c.theme.text if focus else c.theme.muted)
-    c.line(left, zero, right, zero, c.theme.baseline, c.theme.baseline_width)
+        c.line(mid - pitch / 2, zero, mid + pitch / 2, zero, c.theme.baseline, c.theme.baseline_width)
+
+    for index, (cat, value) in enumerate(zip(cats, values)):
+        with c.piece(f"c{index + 1}", left + pitch * index, top, pitch, bottom - top, focus=c.is_focus(cat)):
+            column(index, cat, value, c.is_focus(cat))
     if reference:
         value, label, is_target = reference
         ry = zero - value.number * scale
-        c.line(left, ry, right, ry, c.theme.text if is_target else c.theme.muted, 1.5, dash=True)
-        c.text(right + 16, _middle(ry, LABEL), label, fill=c.theme.text, weight=600)
+        with c.piece("ref", right, top, c.data.box[0] + c.data.box[2] - right, bottom - top):
+            c.line(left, ry, right, ry, c.theme.text if is_target else c.theme.muted, 1.5, dash=True)
+            c.text(right + 16, _middle(ry, LABEL), label, fill=c.theme.text, weight=600)
 
 
 def _runs(values: list[Value | None]) -> list[list[int]]:
@@ -755,9 +778,7 @@ def draw_dumbbell(c: Canvas) -> None:
     spots = spread([xpos(s.values[0].number) for s in head], widths, left + label_w + 20, right, gap=20)  # type: ignore[union-attr]
     for item, x, color in zip(head, spots, (c.theme.muted, c.theme.accent)):
         c.text(x, top - 20, item.name, anchor="middle", weight=600, fill=color)
-    for index, (cat, a, b) in enumerate(pairs):
-        assert a is not None and b is not None
-        focus = c.is_focus(cat)
+    def row(index: int, cat: str, a: Value, b: Value, focus: bool) -> None:
         y = top + pitch * (index + 0.5)
         xa, xb = xpos(a.number), xpos(b.number)
         c.text(left, _middle(y, LABEL), cat, weight=700 if focus else 400, fill=c.theme.text if focus else c.theme.muted)
@@ -769,6 +790,11 @@ def draw_dumbbell(c: Canvas) -> None:
                number=True, weight=500, fill=c.theme.muted)
         style = c.value_style(focus)
         c.text(xb - outer * (GAP + 6), _middle(y, style["size"]), b.label, anchor="start" if outer < 0 else "end", **style)
+
+    for index, (cat, a, b) in enumerate(pairs):
+        assert a is not None and b is not None
+        with c.piece(f"r{index + 1}", left, top + pitch * index, right - left, pitch, focus=c.is_focus(cat)):
+            row(index, cat, a, b, c.is_focus(cat))
 
 
 def draw_waterfall(c: Canvas) -> None:
@@ -803,8 +829,7 @@ def draw_waterfall(c: Canvas) -> None:
     def ypos(number: float) -> float:
         return y1 - (number - low) * scale
 
-    for index, (cat, value, (start, end)) in enumerate(zip(cats, values, spans)):
-        focus = c.is_focus(cat)
+    def step(index: int, cat: str, value: Value, start: float, end: float, focus: bool) -> None:
         mid = left + pitch * (index + 0.5)
         y = ypos(max(start, end))
         color = c.theme.accent if focus else c.theme.context_ramp[0] if cat in totals else c.theme.context
@@ -817,7 +842,11 @@ def draw_waterfall(c: Canvas) -> None:
                fill=c.theme.text if focus or cat in totals else c.theme.muted)
         if index + 1 < len(cats):
             c.line(mid + width / 2, ypos(end), mid + pitch - width / 2, ypos(end), c.theme.muted, 1.0)
-    c.line(left, ypos(0), right, ypos(0), c.theme.baseline, c.theme.baseline_width)
+        c.line(mid - pitch / 2, ypos(0), mid + pitch / 2, ypos(0), c.theme.baseline, c.theme.baseline_width)
+
+    for index, (cat, value, (start, end)) in enumerate(zip(cats, values, spans)):
+        with c.piece(f"c{index + 1}", left + pitch * index, top, pitch, bottom - top, focus=c.is_focus(cat)):
+            step(index, cat, value, start, end, c.is_focus(cat))
 
 
 def draw_stacked(c: Canvas) -> None:
@@ -850,7 +879,8 @@ def draw_stacked(c: Canvas) -> None:
         neutrals.append(_mix(neutrals[-1], c.theme.bg, 0.5))
     colors = {s.name: c.theme.accent if c.is_focus(s.name) else neutrals[others.index(s)] for s in series}
     starts: list[tuple[float, float]] = []
-    for row, cat in enumerate(cats):
+
+    def draw_row(row: int, cat: str) -> None:
         y = top + pitch * (row + 0.5) - bar_h / 2
         total = sum(s.values[row].number for s in series)  # type: ignore[union-attr]
         x = x0
@@ -882,14 +912,24 @@ def draw_stacked(c: Canvas) -> None:
         spots = spread([s[0] for s in small], [s[1] for s in small], x0, right, gap=12)
         for (_x, _w, label), spot in zip(small, spots):
             c.text(spot, y + bar_h + 28, label, anchor="middle", weight=600, number=True, fill=c.theme.muted)
-    # Part names above the first bar replace a legend.
-    widths = [c.width(s.name, LABEL, bold=True) for s in series]
-    spots = spread([x + w / 2 for (x, _), w in zip(starts, widths)], widths, x0, right, gap=16)
-    first_top = top + pitch * 0.5 - bar_h / 2
-    for item, spot, w in zip(series, spots, widths):
-        focus = c.is_focus(item.name)
-        c.text(spot - w / 2, first_top - 16, item.name, weight=700 if focus else 500,
-               fill=c.theme.accent if focus else c.theme.muted)
+
+    def draw_names() -> None:
+        # Part names above the first bar replace a legend.
+        widths = [c.width(s.name, LABEL, bold=True) for s in series]
+        spots = spread([x + w / 2 for (x, _), w in zip(starts, widths)], widths, x0, right, gap=16)
+        first_top = top + pitch * 0.5 - bar_h / 2
+        for item, spot, w in zip(series, spots, widths):
+            focus = c.is_focus(item.name)
+            c.text(spot - w / 2, first_top - 16, item.name, weight=700 if focus else 500,
+                   fill=c.theme.accent if focus else c.theme.muted)
+
+    for row, cat in enumerate(cats):
+        # The part names sit right above the first bar, so they belong to its zone.
+        above = 40 if row == 0 else 0
+        with c.piece(f"r{row + 1}", left, top + pitch * row - above, right - left, pitch + above, focus=c.is_focus(cat)):
+            draw_row(row, cat)
+            if row == 0:
+                draw_names()
 
 
 def draw_small_multiples(c: Canvas) -> None:
@@ -917,8 +957,7 @@ def draw_small_multiples(c: Canvas) -> None:
     low, high = min(0.0, *numbers), max(0.0, *numbers)
     if low == high:
         raise ChartError("all values are zero")
-    for index, item in enumerate(series):
-        focus = c.is_focus(item.name)
+    def panel(index: int, item: Series, focus: bool) -> None:
         x, y = left + (index % columns) * (w + gap_x), top + (index // columns) * (h + gap_y)
         last = item.values[-1]
         assert last is not None
@@ -942,6 +981,12 @@ def draw_small_multiples(c: Canvas) -> None:
         if index >= len(series) - columns:
             c.text(x, y + h + 24, cats[0], size=CAPTION, fill=c.theme.muted)
             c.text(x + w, y + h + 24, cats[-1], size=CAPTION, anchor="end", fill=c.theme.muted)
+
+    for index, item in enumerate(series):
+        captions = 34 if index >= len(series) - columns else 0
+        x, y = left + (index % columns) * (w + gap_x), top + (index // columns) * (h + gap_y)
+        with c.piece(f"p{index + 1}", x, y, w, h + captions, focus=c.is_focus(item.name)):
+            panel(index, item, c.is_focus(item.name))
 
 
 CHARTS: dict[str, Callable[[Canvas], None]] = {
@@ -981,13 +1026,26 @@ def render(raw: dict[str, Any], style: dict[str, Any]) -> Chart:
             f'<defs><linearGradient id="{data.id}-accent" {direction}><stop offset="0%" stop-color="{start}"/>'
             f'<stop offset="100%" stop-color="{end}"/></linearGradient></defs>',
         )
-    bounds = " ".join(_n(v) for v in data.box)
-    body = "\n    ".join(canvas.parts)
-    return Chart(f'<g id="{data.id}" data-pptx-bounds="{bounds}">\n    {body}\n  </g>', canvas.marks, canvas.warnings)
+    x, y, w, h = data.box
+    if canvas.pieces:
+        h = max(1.0, min(piece[1][1] for piece in canvas.pieces) - y)
+    svg = "\n  ".join(
+        f'<g id="{name}" data-pptx-bounds="{" ".join(_n(v) for v in box)}">\n    ' + "\n    ".join(parts) + "\n  </g>"
+        for name, box, parts in [(data.id, (x, y, w, h), canvas.parts), *canvas.pieces]
+    )
+    return Chart(svg, canvas.marks, canvas.warnings)
+
+
+def remove_pieces(svg_text: str, chart_id: str) -> str:
+    """Drop the piece groups of an earlier render; they hold no nested groups."""
+    return re.sub(
+        rf'[ \t]*<g id="{re.escape(chart_id)}-(?:ref|[rcp]\d+(?:-focus)?)"[^>]*>.*?</g>\n?', "", svg_text, flags=re.S
+    )
 
 
 def insert_group(svg_text: str, group: str, chart_id: str) -> str:
-    """Replace the page's <g id=chart_id> with the new group, or add it before the footer."""
+    """Replace the page's chart (frame and pieces) with the new one, or add it before the footer."""
+    svg_text = remove_pieces(svg_text, chart_id)
     opening = re.search(rf'<g\b[^>]*\bid="{re.escape(chart_id)}"[^>]*>', svg_text)
     if opening:
         if opening.group(0).endswith("/>"):

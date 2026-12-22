@@ -185,8 +185,15 @@
                 "default",
                 "continuity",
                 "section",
-                "none"
-              ]
+                "none",
+                "advance"
+              ],
+              "description": "How this slide relates to the previous one: default = same topic, advance = next step or period, section = new chapter, continuity = the same object goes on (needs morph_to_next on the previous slide)."
+            },
+            "why": {
+              "type": "string",
+              "minLength": 1,
+              "description": "One sentence: the relation that justifies this transition."
             }
           }
         },
@@ -496,7 +503,8 @@
             "hero",
             "secondary",
             "supporting",
-            "decor"
+            "decor",
+            "visual"
           ]
         }
       }

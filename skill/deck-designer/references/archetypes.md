@@ -183,7 +183,7 @@ skill/deck-designer/references/exemplars/<style_id>/<archetype>.{svg,png,md}
 
 - `section-number` 可延续到下一章的同位置序号，但只在章节结构连续时；
 - `headline` 若与下一页首句完全相同，可配对为 `section-to-headline`；
-- 章节页到内容页默认用 `section` 转场（fade 0.9s），不要整页 Morph。
+- 章节页到内容页默认用 `section` 转场（揭开、擦除或推入，由动态语言决定），不要整页 Morph。
 
 ---
 

@@ -22,7 +22,20 @@
     },
     "decor": {
       "effect": "none"
+    },
+    "visual": {
+      "effect": "entrance_fade",
+      "duration": 0.4,
+      "decelerate": 0.8
     }
+  },
+  "chart": {
+    "effect": "entrance_wipe",
+    "duration": 0.4,
+    "accelerate": 0.1,
+    "decelerate": 0.8,
+    "stagger": 0.06,
+    "focus_delay": 0.15
   },
   "stagger": 0.06,
   "trigger": "after-previous",
@@ -37,9 +50,16 @@
     },
     "section": {
       "effect": "push",
+      "duration": 0.55,
+      "effect_options": {
+        "direction": "up"
+      }
+    },
+    "advance": {
+      "effect": "push",
       "duration": 0.45,
       "effect_options": {
-        "direction": "right"
+        "direction": "left"
       }
     }
   },

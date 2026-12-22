@@ -36,6 +36,7 @@ SKILL_DIR = Path(__file__).resolve().parent.parent
 MOTION_REFERENCE_DIR = SKILL_DIR / "references" / "motion"
 DEFAULT_LINT_PATH = Path("validation") / "deck_lint.json"
 
+MAX_TRANSITION_KINDS = 4
 OWNING_LAYERS = ("outline", "style", "storyboard", "svg", "motion")
 OWNING_LAYER_SET = frozenset(OWNING_LAYERS)
 SEVERITIES = ("error", "warning")
@@ -148,6 +149,7 @@ _FULLWIDTH_RE = re.compile(
 _PAGE_NUMBER_RE = re.compile(r"^\s*\d{1,3}\s*/\s*\d{1,3}\s*$")
 _CHART_ID_TOKENS = ("chart", "graph", "plot", "histogram", "sparkline")
 _AXIS_START_RE = re.compile(r"^[横纵]轴从 \S+ 起$")  # written by chart_kit.py
+_CHART_PIECE_RE = re.compile(r"^(chart|.+-chart)-(?:ref|[rcp]\d+(?:-focus)?)$")  # written by chart_kit.py
 _CHART_ROLES = frozenset({"chart", "data-viz", "graph"})
 _FOOTER_ID_TOKENS = ("footer", "page")
 _FOLIO_ID_TOKENS = ("folio", "margin-rule", "backdrop", "chrome")
@@ -1348,12 +1350,78 @@ def _check_motion_discipline(
             strong_run.clear()
             continue
         effect = _transition_effect(slide, animations, motion_reference)
-        if effect not in {"fade", "none"}:
+        token = (slide.get("motion") or {}).get("transition")
+        if effect not in {"fade", "none"} and token != "advance":
             strong_run.append(str(slide.get("id")))
         else:
             flush_strong_run()
             strong_run.clear()
     flush_strong_run()
+
+
+def _check_transition_plan(
+    deck: Path,
+    storyboard: dict[str, Any],
+    animations: dict[str, Any] | None,
+    findings: list[LintFinding],
+) -> None:
+    """PR S: transitions follow page relations. Only for decks written in the current flow."""
+    import asset_kit  # noqa: PLC0415
+    import asset_plan  # noqa: PLC0415
+
+    if asset_plan.imagery_mode(deck) is None:
+        return
+    slides = [s for s in storyboard.get("slides") or [] if isinstance(s, dict)]
+    reference = _load_motion_reference(str(storyboard.get("motion_language") or ""))
+    effects = [_transition_effect(slide, animations, reference) for slide in slides[1:]]
+    kinds = sorted(set(effects))
+    explained = all((s.get("motion") or {}).get("why") for s in slides[1:])
+    if len(slides) >= 6 and len(kinds) == 1 and not explained:
+        findings.append(
+            LintFinding(
+                code="TRANSITION_VARIETY",
+                severity="warning",
+                owning_layer="storyboard",
+                message=(
+                    f"all {len(slides)} slides use the same transition ({kinds[0]}); run `motion_plan.py suggest` "
+                    "and mark steps, chapters and continuing objects, or write `motion.why` on every slide."
+                ),
+            )
+        )
+    if len(kinds) > MAX_TRANSITION_KINDS:
+        findings.append(
+            LintFinding(
+                code="TRANSITION_VARIETY",
+                severity="warning",
+                owning_layer="storyboard",
+                message=f"{len(kinds)} kinds of transition ({', '.join(kinds)}); keep at most {MAX_TRANSITION_KINDS}.",
+            )
+        )
+    software = str((asset_plan._load(deck / "brief.json").get("delivery") or {}).get("software") or "PowerPoint")
+    if not software.casefold().startswith("powerpoint"):
+        return  # Morph is downgraded on purpose
+    for before, after in zip(slides, slides[1:]):
+        if before.get("morph_to_next"):
+            continue
+        assets = [
+            {asset_kit.group_id_for(i) for i in s.get("images") or [] if i.get("kind") == "cutout"} for s in (before, after)
+        ]
+        shared = assets[0] & assets[1]
+        declared = (after.get("motion") or {}).get("transition") == "continuity"
+        if not declared and (not shared or (after.get("motion") or {}).get("why")):
+            continue
+        findings.append(
+            LintFinding(
+                code="MORPH_MISSING",
+                severity="warning",
+                owning_layer="storyboard",
+                slide_id=str(after.get("id")),
+                message=(
+                    f"{'the asset ' + ', '.join(sorted(shared)) + ' continues' if shared else 'transition is continuity'}"
+                    f" but {before.get('id')} has no morph_to_next; run `motion_plan.py suggest --write` or pair it by hand."
+                ),
+            )
+        )
 
 
 def _direct_group_ids(root: ET.Element) -> set[str]:
@@ -1594,6 +1662,16 @@ def _is_in_decoration(element: ET.Element, ancestors: tuple[ET.Element, ...]) ->
 
 def _is_in_background(element: ET.Element, ancestors: tuple[ET.Element, ...]) -> bool:
     return _is_in_role(element, ancestors, frozenset({"background"}))
+
+
+def _module_key(group: ET.Element | None) -> Any:
+    """One key per module; the pieces of a chart_kit.py chart belong to one."""
+    if group is None:
+        return None
+    group_id = group.get("id") or ""
+    piece = _CHART_PIECE_RE.match(group_id)
+    chart_id = piece.group(1) if piece else group_id
+    return chart_id if chart_id == "chart" or chart_id.endswith("-chart") else id(group)
 
 
 def _is_chart_group(element: ET.Element, ancestors: tuple[ET.Element, ...]) -> bool:
@@ -2263,7 +2341,7 @@ def _cluster_text_blocks(
         for j in range(i + 1, n):
             b = items[j]
             # Never merge across different direct <g> parents when both have explicit groups.
-            if a.parent_group is not b.parent_group:
+            if a.parent_group is not b.parent_group and _module_key(a.parent_group) != _module_key(b.parent_group):
                 continue
             max_fs = max(a.font_size, b.font_size)
             horiz_gap = max(0.0, max(a.left, b.left) - min(a.right, b.right))
@@ -3827,6 +3905,7 @@ def lint_deck(
     if slides_list:
         _check_archetype_diversity(slides_list, signatures, config, findings)
         _check_motion_discipline(storyboard, animations, style, findings)
+        _check_transition_plan(deck, storyboard, animations, findings)
         _check_alignment(deck, findings)
         _check_animation_group_ids(deck, storyboard, animations, findings)
 

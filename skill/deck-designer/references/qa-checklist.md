@@ -304,6 +304,7 @@ LibreOffice 未安装时，snapshot 会给出
 - [ ] pptx 页数与 storyboard 一致；
 - [ ] 备注存在且可读；
 - [ ] 字体在目标机器可替换（无 macOS 专属字体）；
+- [ ] 导出后跑过 `motion_plan.py verify "$DECK"`，切换、Morph 与动画和计划一致；
 - [ ] Morph 只在 PowerPoint 365/2019 生效；Keynote/WPS 用户已被告知退化；
 - [ ] 没有缺图/坏链接；
 - [ ] 文件能在 PowerPoint 中打开且不报修复。
@@ -545,7 +546,9 @@ $PY "$REPO_ROOT/vendor/ppt-master/scripts/attribution_guard.py"
 | `LOW_CONTRAST` 但肉眼看还行 | 文字在卡片上，卡片底色才是真实背景 | 按卡片底色改文字/卡片色 |
 | `FONT_HIERARCHY_TOO_MANY_SIZES` | 图表标签/注释也算字号 | 合并标签字号，或把图表标签设为 chrome |
 | `CONSECUTIVE_ARCHETYPE` | 连续 3 页同版式 | 换版式或插入 `statement`/`section-break` |
-| `MOTION_DISCIPLINE` 连续强转场 | Morph/push 连用 | 插入 fade 页或改成 default |
+| `MOTION_DISCIPLINE` 连续强转场 | Morph/章节切换连用（步骤推入 `advance` 不算） | 插入 fade 页或改成 default |
+| `TRANSITION_VARIETY` | 6 页以上全用一种切换，或超过 4 种 | 跑 `motion_plan.py suggest`，按页面关系选；确实都是同一话题就逐页写 `motion.why` |
+| `MORPH_MISSING` | 相邻页共用素材或写了 `continuity`，却没有 `morph_to_next` | `motion_plan.py suggest --write` 或手动配对 |
 | `CARD_COUNT` / `NESTED_CARD` / `PILL_TAG_COUNT` | 模板化 SaaS 卡片套卡片与胶囊堆砌 | 按风格 DNA 撤掉多余盒子与胶囊，改用开放排版、细线与留白 |
 | `KICKER_REPETITION` / `PROGRESS_BAR_DECOR` | 每页全大写英文眉标或装饰进度条 | 删去重复眉标与假进度条；真实数据放进 `...-chart` 图表组 |
 | `WHITESPACE_RATIO` / `TEXT_BLOCK_COUNT` | 单页铺满色块或碎文本块过多 | 删减次要块、拆页或去掉满铺底板，留出 ≥35% 留白 |
