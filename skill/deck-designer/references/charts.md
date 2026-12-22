@@ -74,3 +74,24 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 ## 页面里的分组
 
 `render --into` 写入的不是一个组，而是「框架 + 每一项」的几个根组：`<id>`（标题、列名）、`<id>-r1`（横向的一行）、`<id>-c1`（一根柱子）、`<id>-p1`（一格小图）、`<id>-ref`（参考线），重点项带 `-focus`。它们供动画逐项播放，不要改名或合并；分镜的 `motion.units` 只写 `<id>`。折线和斜率图仍是一个组。重跑 `render` 会整体替换。
+
+## 6. 导出可编辑图表（`--native-charts`）
+
+默认导出的图表是一组形状，外观最稳，但不能改数据。用户说"我要自己改数字"时，再多导一份：
+
+```bash
+$PY "$SKILL_DIR/scripts/engine.py" export "$DECK" --native-charts   # exports/<deck>_native_charts.pptx
+```
+
+这一份里能转换的图在 PowerPoint 中可以右键"编辑数据"（先点一下组，再点图）。页面、`animations.json` 和默认导出都不变。
+
+| 图型 | 结果 |
+|---|---|
+| `bar` `column` `line` `slope` `stacked` | 一张原生图表 |
+| `small-multiples` | 每个小图各一张，共用刻度 |
+| `dumbbell` `waterfall` | 保留形状版：PowerPoint 没有哑铃图；瀑布图的标签不能跟着数据变 |
+
+- 只转换**与 `<deck>/charts/*.json` 完全对得上**的图。手绘的图、改过数据没重跑 `render` 的图会保留形状版，命令输出写明原因。
+- 标题、附注列、参考线、注释是图旁的普通文字，**不会跟着数据变**。命令会逐条列出"改数据后要手动改"的内容，转告用户。
+- 与形状版的差别：重点类别名不加粗；没有线下方的淡色填充；圆角和渐变变成直角纯色；图表整体入场，不逐项播放。
+- macOS 快速预览不显示这些图（它不支持组内图表），要用 PowerPoint 打开。发给别人看用默认那一份。

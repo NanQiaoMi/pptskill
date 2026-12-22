@@ -2429,9 +2429,14 @@ def export_deck(
     embed_fonts: bool = True,
     bundle_fonts: bool = False,
     fonts_dir: Path | str | None = None,
+    native_charts: bool = False,
     return_report: bool = False,
 ) -> Path | dict[str, Any]:
-    """Export a native PPTX through svg_to_pptx.py --quick-generate and embed fonts."""
+    """Export a native PPTX through svg_to_pptx.py --quick-generate and embed fonts.
+
+    ``native_charts`` writes a second file whose charts keep their data sheet (chart_native.py);
+    the deck's own pages, animations and default export stay as they are.
+    """
 
     deck = _resolve_deck_path(deck_dir, must_exist=True)
     explicit_output: Path | None = None
@@ -2442,15 +2447,33 @@ def export_deck(
         explicit_output.parent.mkdir(parents=True, exist_ok=True)
 
     with_notes = _notes_present(deck) if notes is None else bool(notes)
-    arguments = [str(deck), "--quick-generate"]
-    arguments.append("--with-notes" if with_notes else "--no-notes")
-    if explicit_output is not None:
-        arguments.extend(["-o", str(explicit_output)])
-    result = _run_engine_script(
-        "svg_to_pptx.py",
-        arguments,
-        check=False,
-    )
+    note_flag = "--with-notes" if with_notes else "--no-notes"
+    chart_report = None
+    if native_charts:
+        chart_native = _load_local_script("chart_native")
+        if explicit_output is None:
+            explicit_output = (deck / "exports" / f"{deck.name}{chart_native.SUFFIX}.pptx").resolve()
+            explicit_output.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="deck-native-charts-") as scratch:
+            staged = Path(scratch).resolve() / deck.name
+            chart_report = chart_native.stage(deck, staged)
+            quality = quality_check(staged)
+            if not quality["ok"]:
+                output = quality["stdout"] or quality["stderr"]
+                errors = [line.strip() for line in output.splitlines() if "[ERROR]" in line and "With errors" not in line]
+                raise EngineCommandError(
+                    "the pages with native charts did not pass the quality check:\n" + ("\n".join(errors) or output),
+                    stdout=quality["stdout"], stderr=quality["stderr"], returncode=quality["returncode"],
+                )
+            arguments = [str(staged), "--quick-generate", note_flag, "--native-charts-and-tables", "-o", str(explicit_output)]
+            result = _run_engine_script("svg_to_pptx.py", arguments, check=False)
+        if result.returncode == 0 and explicit_output.is_file():
+            chart_native.fix_labels(explicit_output, chart_report)
+    else:
+        arguments = [str(deck), "--quick-generate", note_flag]
+        if explicit_output is not None:
+            arguments.extend(["-o", str(explicit_output)])
+        result = _run_engine_script("svg_to_pptx.py", arguments, check=False)
     if result.returncode != 0:
         detail = (result.stderr or result.stdout).strip()
         raise EngineCommandError(
@@ -2495,6 +2518,7 @@ def export_deck(
             "embed_fonts": embed_fonts,
             "bundle_fonts": bundle_fonts,
             "font_embed": font_report,
+            "native_charts": chart_report.to_dict() if chart_report else None,
         }
     return exported
 
@@ -2876,6 +2900,7 @@ def _command_export(args: argparse.Namespace) -> int:
         embed_fonts=not args.no_embed_fonts,
         bundle_fonts=args.bundle_fonts,
         fonts_dir=args.fonts_dir,
+        native_charts=args.native_charts,
         return_report=True,
     )
     assert isinstance(report, dict)
@@ -2886,6 +2911,17 @@ def _command_export(args: argparse.Namespace) -> int:
     latest_pptx = report.get("latest_pptx")
     if latest_pptx and latest_pptx != report["pptx"]:
         print(f"Latest PPTX: {latest_pptx}")
+    charts = report.get("native_charts")
+    if charts:
+        print(f"Native charts: {len(charts['converted'])} editable, {len(charts['kept'])} kept as shapes")
+        for row in charts["converted"]:
+            print(f"  {row['slide']}/{row['chart']} ({row['type']}): 可右键“编辑数据”")
+            if row["manual"]:
+                print(f"    改数据后要手动改：{'；'.join(row['manual'])}")
+            if row["lost"]:
+                print(f"    与形状版的差别：没有{'、'.join(row['lost'])}")
+        for row in charts["kept"]:
+            print(f"  {row['slide']}/{row['chart']}: 保留形状版，{row['reason']}")
     font_embed = report.get("font_embed") or {}
     status = font_embed.get("status", "skipped")
     if status == "embedded":
@@ -3107,6 +3143,11 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=None,
         help="Override local fonts directory (default: .fonts/)",
+    )
+    export.add_argument(
+        "--native-charts",
+        action="store_true",
+        help="Write exports/<deck>_native_charts.pptx, whose charts can be changed with PowerPoint's Edit Data",
     )
     export.add_argument("--json", action="store_true")
     export.set_defaults(func=_command_export)

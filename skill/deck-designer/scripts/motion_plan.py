@@ -244,7 +244,11 @@ def verify(deck_dir: Path | str, pptx: Path | str | None = None) -> list[str]:
     animations = asset_plan._load(deck / "animations.json")
     slides = asset_plan._load(deck / "storyboard.json").get("slides") or []
     if pptx is None:
-        candidates = sorted((deck / "exports").glob("*.pptx"), key=lambda p: p.stat().st_mtime)
+        candidates = sorted(
+            # The editable-chart copy has its own animation plan: its charts enter as one object.
+            (p for p in (deck / "exports").glob("*.pptx") if not p.stem.endswith("_native_charts")),
+            key=lambda p: p.stat().st_mtime,
+        )
         if not candidates:
             raise ValueError(f"no PPTX in {deck / 'exports'}; run engine.py export first")
         pptx = candidates[-1]
