@@ -1,0 +1,96 @@
+{
+  "name": "瑞士极简 / 数据新闻",
+  "description": "严格 12 栏模块网格、黑白 + 单一瑞士信号红、全程左对齐，以直接标注图表与三线表为主视觉。",
+  "preset": "swiss-data",
+  "tier": "flagship",
+  "dna_doc": "references/styles/swiss-data.md",
+  "engine": {
+    "visual_style": "data-journalism",
+    "mode": "pyramid"
+  },
+  "palette": {
+    "bg": "#FFFFFF",
+    "text": "#0F0F10",
+    "muted": "#52525B",
+    "accent": "#D92B2B",
+    "surface": "#F4F4F5",
+    "border": "#D4D4D8"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Source Han Sans SC",
+    "mono": "Consolas",
+    "title_weight": 700,
+    "scale": 1.35,
+    "body_px": 22,
+    "roles": {
+      "display": {
+        "family": "Inter, Source Han Sans SC",
+        "fallback": "Arial, Segoe UI, Microsoft YaHei, sans-serif",
+        "weight": 700,
+        "size_px": 72,
+        "line_height": 1.08,
+        "tracking": -0.025
+      },
+      "heading": {
+        "family": "Inter, Source Han Sans SC",
+        "fallback": "Arial, Segoe UI, Microsoft YaHei, sans-serif",
+        "weight": 700,
+        "size_px": 44,
+        "line_height": 1.18,
+        "tracking": -0.015
+      },
+      "body": {
+        "family": "Inter, Source Han Sans SC",
+        "fallback": "Arial, Segoe UI, Microsoft YaHei, sans-serif",
+        "weight": 400,
+        "size_px": 22,
+        "line_height": 1.55,
+        "tracking": 0.0
+      },
+      "numeric": {
+        "family": "Inter, Source Han Sans SC",
+        "fallback": "Consolas, Segoe UI, Arial, sans-serif",
+        "weight": 700,
+        "size_px": 96,
+        "line_height": 1.0,
+        "tracking": -0.02
+      },
+      "caption": {
+        "family": "Inter, Source Han Sans SC",
+        "fallback": "Consolas, Segoe UI, Microsoft YaHei, sans-serif",
+        "weight": 500,
+        "size_px": 16,
+        "line_height": 1.4,
+        "tracking": 0.03
+      }
+    }
+  },
+  "shape_language": "绝对直角（rx=0）、2px 碳黑主线与 1px 精密横线、零阴影零渐变；全程左对齐严格咬合 12 栏网格",
+  "image_direction": "High-contrast monochrome or severely desaturated architectural and documentary photography in the Swiss International Style, crisp geometric lines, stark natural daylight with sharp structural shadows, clean pure-white (#FFFFFF) or cool concrete negative space on the designated text edge, clinical precision and journalistic objectivity, razor-sharp focus across the frame, optional single restrained signal-red (#D92B2B) architectural detail, zero decorative blur, zero warm sepia cast, no glowing effects, no text or watermarks.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "左上 48×6px 信号红块 + 严格左对齐 8+4 结构化数据报告封面",
+    "左 4 栏关键数字 + 右 8 栏直接标注直角横柱图（零图例框）",
+    "双时点斜率图：两端直接标注项目名与等宽数值，仅高亮异常跃升项",
+    "4 列同刻度小图阵列（Small Multiples），2px 顶线对齐",
+    "瑞士三线表：无竖框线，文字左对齐、等宽数字右对齐，重点行浅灰高亮"
+  ],
+  "forbidden": [
+    "禁止任何投影、模糊阴影或光晕滤镜",
+    "禁止大于 4px 的圆角（所有矩形与柱条优先 rx=0）",
+    "禁止在直接数据标签可清晰排布时绘制独立图例框",
+    "禁止渐变背景、玻璃拟态与装饰性 3D 物件",
+    "禁止居中排版的正文与标题段落",
+    "禁止正文小于 22px 或坐标/来源注脚小于 16px"
+  ],
+  "motion_language": "material",
+  "reference_images": []
+}

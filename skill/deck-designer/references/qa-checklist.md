@@ -304,6 +304,8 @@ LibreOffice 未安装时，snapshot 会给出
 - [ ] pptx 页数与 storyboard 一致；
 - [ ] 备注存在且可读；
 - [ ] 字体在目标机器可替换（无 macOS 专属字体）；
+- [ ] 动画检查表（`visual-review.md` 第 5 节）逐项看过；
+- [ ] 封面是满版照片时，没有让页眉线、页码横穿画面；
 - [ ] 导出后跑过 `motion_plan.py verify "$DECK"`，切换、Morph 与动画和计划一致；
 - [ ] Morph 只在 PowerPoint 365/2019 生效；Keynote/WPS 用户已被告知退化；
 - [ ] 没有缺图/坏链接；

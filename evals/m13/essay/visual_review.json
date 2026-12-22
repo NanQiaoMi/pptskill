@@ -1,0 +1,472 @@
+{
+  "schema_version": 1,
+  "deck": "m12-essay",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-22T09:06:18Z",
+      "reviewer": "agent",
+      "notes": "M13 PR T 首轮；作者自评，打分前按截图修过一次间距与封面页眉",
+      "input_file": "work/m13t-essay/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "editorial-magazine/cover-hero",
+        "02_speed": "editorial-magazine/statement",
+        "03_craftsman": "editorial-magazine/pull-quote",
+        "04_good_friction": "editorial-magazine/editorial-spread",
+        "05_lost_pauses": null,
+        "06_good_slow": null,
+        "07_question": null,
+        "08_closing": "editorial-magazine/pull-quote"
+      },
+      "warnings": [
+        "slide '05_lost_pauses' is below threshold (avg=3.88, min=3) with empty rework[]; check will infer owning_layer from lowest dimensions.",
+        "slide '06_good_slow' is below threshold (avg=3.88, min=3) with empty rework[]; check will infer owning_layer from lowest dimensions."
+      ],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "黑色衬线标题落在空墙上，先看到标题再看到刨子"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "墙面占左侧大半，标题四周从容"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题、副题、短线、署名同一左边线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92px 衬线与 26px 无衬线反差清楚"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "暖木色与米色为主，红色只有短线"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "木工刨与刨花直接对应“老师傅的工具”，光影自然"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "像杂志封面"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "标题可读，副题在暖墙上略淡"
+            }
+          },
+          "overall_note": "均分 4.62。优势：黑色衬线标题落在空墙上，先看到标题再看到刨子；短板：标题、副题、短线、署名同一左边线。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "黑色衬线标题落在空墙上，先看到标题再看到刨子"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_speed": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "巨大的红色“快”字立刻抓住视线"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左栏上下两段之间留出大片空白"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "导语与说明同一左边线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "字当图用，字形完整"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有“快”字与刊名用红"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "用字作画面，没有照片也成立"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与杂志扉页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远看只剩“快”，正是本页意思"
+            }
+          },
+          "overall_note": "均分 4.75。优势：巨大的红色“快”字立刻抓住视线；短板：导语与说明同一左边线。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "巨大的红色“快”字立刻抓住视线"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_craftsman": {
+          "archetype": "pull-quote",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "“手就不思考了。”最大最黑"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "引语与署名之间略空，整体舒展"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "照片右边与页眉线齐，图注与照片左缘齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "两行引语一灰一黑，语气停顿对"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "页面只有黑灰与照片暖色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "刨花与木纹正好对应图注里的木纹走向"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面同一木工台、同一光线"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "引语可读，图注偏小"
+            }
+          },
+          "overall_note": "均分 4.62。优势：“手就不思考了。”最大最黑；短板：引语与署名之间略空，整体舒展。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "“手就不思考了。”最大最黑"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_good_friction": {
+          "archetype": "editorial-spread",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "“多想一秒”红色大字突出"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左右两组疏密得当"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三个例子等距，顶线对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "三档字号，例子与说明分明"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有主词与圆点用红"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "中断的线和圆点表达停顿，偏抽象"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "与全套排版一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "主词远看清楚，右栏偏小"
+            }
+          },
+          "overall_note": "均分 4.12。优势：“多想一秒”红色大字突出；短板：中断的线和圆点表达停顿，偏抽象。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "“多想一秒”红色大字突出"
+          },
+          "page_avg": 4.12,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_lost_pauses": {
+          "archetype": "table-matrix",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "标题与“我们失去”一栏靠红字和字重突出"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "标题到表头已拉开，行距均匀"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三列左对齐，横线等距"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "衬线与无衬线分工清楚"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红色只在“我们失去”"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "表格就是画面，没有图形"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "杂志式细线表"
+            },
+            "distance_legibility": {
+              "score": 3,
+              "observation": "缩略图里表内文字难辨"
+            }
+          },
+          "overall_note": "均分 3.88。优势：三列左对齐，横线等距；短板：表格就是画面，没有图形。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题与“我们失去”一栏靠红字和字重突出"
+          },
+          "page_avg": 3.88,
+          "min_score": 3,
+          "passed": false,
+          "fail_reasons": [
+            "page_avg 3.88 < 4.0"
+          ]
+        },
+        "06_good_slow": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1,200 占据中心"
+            },
+            "whitespace_breathing": {
+              "score": 3,
+              "observation": "上半页数字、竖线、说明与下方三栏连着排，偏满"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三栏等宽，顶线对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "单位“人”紧跟数字"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "数字与一条顶线用红"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "没有画面，大数字充当主角"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "与全套一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "数字可辨，三栏说明偏小"
+            }
+          },
+          "overall_note": "均分 3.88。优势：1,200 占据中心；短板：上半页数字、竖线、说明与下方三栏连着排，偏满。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1,200 占据中心"
+          },
+          "page_avg": 3.88,
+          "min_score": 3,
+          "passed": false,
+          "fail_reasons": [
+            "page_avg 3.88 < 4.0"
+          ]
+        },
+        "07_question": {
+          "archetype": "callout-focus",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "问句最大，刨子在右侧第二"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "刨子左端离“吗？”较近"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "文字三组同一左边线"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "104px 问句两行断在“改主意吗”"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "木色与红短线相近，不冲突"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "透明刨子边缘干净，大小与问句相称"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面同一类工具"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "问句与刨子都能认出"
+            }
+          },
+          "overall_note": "均分 4.38。优势：问句最大，刨子在右侧第二；短板：刨子左端离“吗？”较近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "问句最大，刨子在右侧第二"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_closing": {
+          "archetype": "pull-quote",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "“慢是分寸。”压住全页"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右下留白，左侧三组间距均匀"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三组文字同一左边线，刨子靠右边线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "一灰一黑、一小一大，对仗成立"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有短线用红"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "小刨子从上一页延续到右上角，起回扣作用"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "结尾与封面呼应"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "主句远看清楚"
+            }
+          },
+          "overall_note": "均分 4.62。优势：“慢是分寸。”压住全页；短板：右下留白，左侧三组间距均匀。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "“慢是分寸。”压住全页"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "FAIL",
+        "passed": false,
+        "slide_count": 8,
+        "passing_slides": 6,
+        "failing_slides": 2,
+        "deck_avg": 4.36,
+        "min_dimension_score": 3,
+        "reasons": [
+          "2/8 slide(s) failed per-slide thresholds (page_avg >= 4.0, min_dim >= 3): 05_lost_pauses, 06_good_slow"
+        ],
+        "failing_by_layer": {
+          "authoring": [
+            {
+              "slide_id": "05_lost_pauses",
+              "page_avg": 3.88,
+              "min_score": 3,
+              "dimension": null,
+              "action": "提升低分维度（image_integration=3, distance_legibility=3）— 回到对应页 `svg_output/<slide_id>.svg` 精修构图、网格对齐、字号断行、留白与风格手法。",
+              "fail_reasons": [
+                "page_avg 3.88 < 4.0"
+              ]
+            },
+            {
+              "slide_id": "06_good_slow",
+              "page_avg": 3.88,
+              "min_score": 3,
+              "dimension": null,
+              "action": "提升低分维度（whitespace_breathing=3, image_integration=3）— 回到对应页 `svg_output/<slide_id>.svg` 精修构图、网格对齐、字号断行、留白与风格手法。",
+              "fail_reasons": [
+                "page_avg 3.88 < 4.0"
+              ]
+            }
+          ],
+          "image": [
+            {
+              "slide_id": "05_lost_pauses",
+              "page_avg": 3.88,
+              "min_score": 3,
+              "dimension": null,
+              "action": "提升低分维度（image_integration=3, distance_legibility=3）— 回到 `image_pipeline.py` 重生/重选配图或抠图，修正安全区、色调与构图。",
+              "fail_reasons": [
+                "page_avg 3.88 < 4.0"
+              ]
+            },
+            {
+              "slide_id": "06_good_slow",
+              "page_avg": 3.88,
+              "min_score": 3,
+              "dimension": null,
+              "action": "提升低分维度（whitespace_breathing=3, image_integration=3）— 回到 `image_pipeline.py` 重生/重选配图或抠图，修正安全区、色调与构图。",
+              "fail_reasons": [
+                "page_avg 3.88 < 4.0"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -150,6 +150,7 @@ _PAGE_NUMBER_RE = re.compile(r"^\s*\d{1,3}\s*/\s*\d{1,3}\s*$")
 _CHART_ID_TOKENS = ("chart", "graph", "plot", "histogram", "sparkline")
 _AXIS_START_RE = re.compile(r"^[横纵]轴从 \S+ 起$")  # written by chart_kit.py
 _CHART_PIECE_RE = re.compile(r"^(chart|.+-chart)-(?:ref|[rcp]\d+(?:-focus)?)$")  # written by chart_kit.py
+_CHART_GROUP_RE = re.compile(r"^(chart|.+-chart)(-(?:ref|[rcp]\d+(?:-focus)?))?$")
 _CHART_ROLES = frozenset({"chart", "data-viz", "graph"})
 _FOOTER_ID_TOKENS = ("footer", "page")
 _FOLIO_ID_TOKENS = ("folio", "margin-rule", "backdrop", "chrome")
@@ -679,8 +680,17 @@ def _topmost_fill(
 
 
 def _distinct_font_sizes(root: ET.Element) -> set[int]:
+    """Sizes the page itself sets; the labels inside a chart follow the chart's own scale."""
+    charts = {
+        element
+        for group in root
+        if _CHART_GROUP_RE.match(group.get("id") or "")
+        for element in group.iter()
+    }
     sizes: set[int] = set()
     for box in _visible_text_boxes(root):
+        if box.element in charts:
+            continue
         size = _effective_font_size(box)
         sizes.add(int(math.floor(size + 0.5)))
     return sizes
@@ -3018,7 +3028,9 @@ def _svg_structural_signature(
             continue
         w = _number(box.element.get("width"), 0.0) or 0.0
         h = _number(box.element.get("height"), 0.0) or 0.0
-        if w * h >= 40000.0 and not _is_in_decoration(box.element, box.ancestors):
+        # A placed transparent asset sits in a decoration group but still shapes the page.
+        is_asset = any((a.get("id") or "").startswith("asset-") for a in box.ancestors)
+        if w * h >= 40000.0 and (is_asset or not _is_in_decoration(box.element, box.ancestors)):
             has_photo = True
             break
     cols = _estimate_column_count(top_cards, text_layouts, canvas_h)
@@ -3704,7 +3716,7 @@ def _check_asset_look(
     limit = asset_plan.STYLE_BUDGETS.get(preset, asset_plan.DEFAULT_BUDGET)[1]
     if len(distinct) > limit:
         problems.append(f"{len(distinct)} different assets (this style: at most {limit}); reuse one with reuse_of")
-    if not asset_plan.set_direction(storyboard):
+    if not asset_plan.shared_direction(storyboard, style):
         problems.append("no imagery.set_direction, so material and light were not shared")
     if problems:
         findings.append(

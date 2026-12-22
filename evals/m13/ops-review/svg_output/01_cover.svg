@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="cover" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <g id="cafe-photo" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">
+    <image href="../images/cafe-photo.jpg" x="0" y="0" width="1280" height="720" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+  <g id="kicker" data-pptx-role="header" data-pptx-bounds="64 48 560 84">
+    <rect x="64" y="56" width="48" height="6" fill="#D92B2B"/>
+    <text x="64" y="108" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="600" fill="#52525B">2026 Q3 经营复盘 · 董事会</text>
+  </g>
+  <g id="headline" data-pptx-bounds="64 230 580 210">
+    <text x="64" y="318" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="80" font-weight="700" fill="#0F0F10" letter-spacing="-1.5">增长靠外卖，<tspan x="64" dy="92">堂食在失血</tspan></text>
+  </g>
+</svg>

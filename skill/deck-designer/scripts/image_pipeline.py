@@ -527,7 +527,7 @@ def build_image_plan(deck_dir: Path | str) -> list[ImagePlanItem]:
     palette_bg = str(palette.get("bg") or "#FFFFFF")
     palette_accent = str(palette.get("accent") or "")
     palette_muted = str(palette.get("muted") or "")
-    set_direction = asset_plan.set_direction(storyboard)
+    set_direction = asset_plan.shared_direction(storyboard, style)
 
     items: list[ImagePlanItem] = []
     seen_ids: set[str] = set()

@@ -610,6 +610,8 @@ def cmd_blind(args: argparse.Namespace) -> int:
     rng = random.Random(args.seed) if args.seed is not None else random.SystemRandom()
     ids = sorted({p.parent.name for p in base.glob("*/storyboard.json")}
                  & {p.parent.name for p in cand.glob("*/storyboard.json")})
+    if args.visual_only:
+        ids = [i for i in ids if all((d / i / "contact_sheet.png").is_file() for d in (base, cand))]
     if not ids:
         raise SystemExit("no case exists in both results dirs")
     ids.sort(key=lambda i: not (base / i / "contact_sheet.png").is_file())
@@ -682,6 +684,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("candidate")
     p.add_argument("--out", required=True)
     p.add_argument("--seed", type=int, help="fix the left/right order (tests only)")
+    p.add_argument("--visual-only", action="store_true", help="skip cases that were not rendered on both sides")
     p.set_defaults(func=cmd_blind)
     return parser
 

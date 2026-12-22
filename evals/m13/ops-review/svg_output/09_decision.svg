@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="ending" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <g id="headline" data-pptx-bounds="64 48 1152 248">
+    <rect x="64" y="56" width="48" height="6" fill="#D92B2B"/>
+    <text x="64" y="120" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="600" fill="#52525B">需要董事会决策</text>
+    <text x="60" y="248" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="88" font-weight="700" fill="#0F0F10" letter-spacing="-2">今天，请决定两件事</text>
+  </g>
+  <g id="decisions" data-pptx-bounds="64 320 1152 264">
+    <rect x="64" y="328" width="1152" height="2" fill="#0F0F10"/>
+    <text x="64" y="406" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="44" font-weight="700" fill="#D92B2B">01</text>
+    <text x="168" y="406" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="44" font-weight="700" fill="#0F0F10">Q4 暂停新开直营门店</text>
+    <rect x="64" y="452" width="1152" height="1" fill="#D4D4D8"/>
+    <text x="64" y="530" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="44" font-weight="700" fill="#D92B2B">02</text>
+    <text x="168" y="530" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="44" font-weight="700" fill="#0F0F10">批准 2,800 万元门店改造预算</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 608 1152 52">
+    <rect x="64" y="608" width="1152" height="1" fill="#D4D4D8"/>
+    <text x="64" y="644" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#52525B">预算转向 38 家低效门店的改造与会员复购</text>
+    <text x="1216" y="644" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#52525B" text-anchor="end">09 / 09</text>
+  </g>
+</svg>

@@ -569,6 +569,7 @@ _PAGE_TEMPLATE = r"""<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__DECK_NAME__ · Motion Preview</title>
 <style>
+__DECK_FONTS__
   :root {
     color-scheme: dark;
     --bg: #080a0d;
@@ -1454,6 +1455,21 @@ _PAGE_TEMPLATE = r"""<!doctype html>
 """
 
 
+def _deck_font_css(deck: Path, svg_files: list[Path]) -> str:
+    """The deck's own fonts, inlined: widths and line shapes in the preview match the slides."""
+    script_dir = str(Path(__file__).resolve().parent)
+    if script_dir not in sys.path:
+        sys.path.insert(0, script_dir)
+    try:
+        import fonts  # noqa: PLC0415 - needs fontTools, which the preview can do without
+
+        text = "".join(sorted({c for p in svg_files for c in "".join(ET.parse(p).getroot().itertext())}))
+        return fonts.build_embedded_font_css(deck, text)
+    except Exception as exc:  # noqa: BLE001 - a preview with fallback fonts still shows the motion
+        print(f"WARNING: preview uses system fonts: {exc}", file=sys.stderr)
+        return ""
+
+
 def build_motion_preview(
     deck_dir: Path | str,
     *,
@@ -1606,6 +1622,7 @@ def build_motion_preview(
 
     page = (
         _PAGE_TEMPLATE.replace("__DECK_NAME__", _escape(deck_name))
+        .replace("__DECK_FONTS__", _deck_font_css(deck, svg_files))
         .replace("__MOTION__", _escape(motion_language))
         .replace("__SLIDE_COUNT__", str(len(svg_files)))
         .replace("__LINT_SUMMARY__", lint_summary)

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F0E6"/>
+  <g id="masthead" data-pptx-role="header" data-pptx-bounds="84 44 1112 48">
+    <text x="84" y="72" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#A63D2F" letter-spacing="1.2">慢一点的工具</text>
+    <text x="1196" y="72" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#5F584F" text-anchor="end">消失的停顿</text>
+    <rect x="84" y="88" width="1112" height="1" fill="#C9BFA9"/>
+  </g>
+  <g id="headline" data-pptx-bounds="84 104 1112 72">
+    <text x="84" y="158" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, SimSun, serif" font-size="48" font-weight="600" fill="#1B1917" text-anchor="start" letter-spacing="0">每省一步，就少一次停顿</text>
+  </g>
+  <g id="ledger" data-pptx-bounds="84 206 1112 320">
+    <text x="360" y="236" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="24" font-weight="400" fill="#5F584F" text-anchor="start" letter-spacing="0">我们得到</text><text x="820" y="236" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="24" font-weight="600" fill="#A63D2F" text-anchor="start" letter-spacing="0">我们失去</text><rect x="84" y="254" width="1112" height="2" fill="#1B1917"/><text x="84" y="310" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, SimSun, serif" font-size="32" font-weight="600" fill="#1B1917" text-anchor="start" letter-spacing="0">一键转发</text><text x="360" y="310" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="24" font-weight="400" fill="#5F584F" text-anchor="start" letter-spacing="0">几秒内抵达上千人</text><text x="820" y="310" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, SimSun, serif" font-size="32" font-weight="600" fill="#1B1917" text-anchor="start" letter-spacing="0">停下来核实的机会</text><rect x="84" y="344" width="1112" height="1" fill="#C9BFA9"/><text x="84" y="398" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, SimSun, serif" font-size="32" font-weight="600" fill="#1B1917" text-anchor="start" letter-spacing="0">无限滚动</text><text x="360" y="398" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="24" font-weight="400" fill="#5F584F" text-anchor="start" letter-spacing="0">不用再翻页</text><text x="820" y="398" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, SimSun, serif" font-size="32" font-weight="600" fill="#1B1917" text-anchor="start" letter-spacing="0">决定何时离开</text><rect x="84" y="432" width="1112" height="1" fill="#C9BFA9"/><text x="84" y="486" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, SimSun, serif" font-size="32" font-weight="600" fill="#1B1917" text-anchor="start" letter-spacing="0">自动补全</text><text x="360" y="486" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="24" font-weight="400" fill="#5F584F" text-anchor="start" letter-spacing="0">替我们写完句子</text><text x="820" y="486" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, SimSun, serif" font-size="32" font-weight="600" fill="#1B1917" text-anchor="start" letter-spacing="0">自己选择措辞</text>
+  </g>
+  <g id="close" data-pptx-bounds="84 540 1112 60">
+    <text x="84" y="580" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="24" font-weight="400" fill="#5F584F" text-anchor="start" letter-spacing="0">单独看都合理；合在一起，“想一想再做”的时刻越来越少。</text>
+  </g>
+  <g id="folio" data-pptx-role="footer" data-pptx-bounds="84 628 1112 40">
+    <rect x="84" y="628" width="1112" height="1" fill="#C9BFA9"/>
+    <text x="84" y="658" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#5F584F">林澄 · 行业分享会</text>
+    <text x="1196" y="658" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#5F584F" text-anchor="end">05 / 08</text>
+  </g>
+</svg>

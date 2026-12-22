@@ -302,7 +302,7 @@ $PY "$SKILL_DIR/scripts/image_pipeline.py" suggest "$DECK" --write # 写入建�
 ```
 
 1. 建议只是起点：可以删改，但每处都要写得出 `purpose`（这张图帮这页做什么）。图表、示意图、表格页不加图；`swiss-data` 只用照片。
-2. 给每处补 `prompt`：英文，只写物体、材质、构图。**不写公司名、产品名、数字和原文**，提示词会发给外部模型；脚本发现后会拒绝生成。
+2. 给每处补 `prompt`：英文，只写物体、材质、构图。画产品时先对照原文确认形态。**不写公司名、产品名、数字和原文**，提示词会发给外部模型；脚本发现后会拒绝生成。
 3. `imagery.set_direction` 是整份 deck 共用的材质、光线和机位，会自动加进每条提示词，不要逐条重写。
 4. 生成前告诉用户张数和预计时间（`suggest` 会算）。
 5. 网关不可用或某张始终失败：先告诉用户原因，再运行 `image_pipeline.py fallback "$DECK" --reason "<原因>"`，改用矢量画面继续；原因会写进 QA 报告。输出里 `replan_visual` 列出的页要重选画面载体。
@@ -371,7 +371,7 @@ $PY "$SKILL_DIR/scripts/engine.py" validate-animations "$DECK"
 $PY "$SKILL_DIR/scripts/preview_motion.py" "$DECK" -o "$DECK/preview/index.html"
 ```
 
-打开 `preview/index.html`，让用户审查真实 SVG 入场顺序、节奏、切换与 Morph 补间。标着「预演看不出这种效果」的，请用户以 PowerPoint 播放为准。
+先按 `references/visual-review.md` 第 5 节「动画检查表」自查一遍，再打开 `preview/index.html`，让用户审查真实 SVG 入场顺序、节奏、切换与 Morph 补间。标着「预演看不出这种效果」的，请用户以 PowerPoint 播放为准。
 
 **⛔ G3：用户确认页面与动画后再导出。** 需调动效时改 `storyboard.json` 的 `motion` 或动态语言参数再重编译，不手改 `animations.json`。
 

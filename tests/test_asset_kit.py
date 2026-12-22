@@ -250,11 +250,15 @@ def test_set_rule_counts_different_assets(tmp_path: Path) -> None:
     pages = {"01_a": _svg(_image("orb", "800 100 320 400"), TITLE), "02_b": _svg(_image("cube", "800 100 320 400"), TITLE)}
     for name, board, expected in (
         ("mixed", None, ["ASSET_SET_MIXED"]),
+        ("style", None, []),
         ("shared", {"imagery": {"set_direction": "Shared set: smoked glass"}}, []),
     ):
         deck = _deck(tmp_path / name, slides, pages, board=board)
         _png(deck / "images" / "orb.png")
         _png(deck / "images" / "cube.png")
+        if name == "mixed":  # a custom style brings no shared material and light of its own
+            style = json.loads((deck / "style.json").read_text("utf-8")) | {"preset": "custom"}
+            (deck / "style.json").write_text(json.dumps(style, ensure_ascii=False), "utf-8")
         assert _codes(deck) == expected
 
 

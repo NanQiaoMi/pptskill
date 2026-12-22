@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#07090F"/>
+  <g id="label" data-pptx-bounds="80 100 1120 70">
+    <text x="80" y="150" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="48" font-weight="700" fill="#F8FAFC" text-anchor="start" letter-spacing="-1">平均收听音量</text>
+  </g>
+  <g id="metric" data-pptx-bounds="56 190 1144 410">
+    <text x="66" y="476" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="340" font-weight="900" letter-spacing="-10" fill="#22D3EE"><tspan>-23%</tspan></text>
+  </g>
+  <g id="source" data-pptx-bounds="80 606 1120 50">
+    <text x="80" y="640" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="24" font-weight="400" fill="#94A3B8" text-anchor="start" letter-spacing="0">200 名通勤者，连续四周内测</text>
+  </g>
+</svg>

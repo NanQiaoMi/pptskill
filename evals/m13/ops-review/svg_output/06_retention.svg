@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <g id="headline" data-pptx-bounds="64 48 1152 104">
+    <rect x="64" y="48" width="48" height="4" fill="#D92B2B"/>
+    <text x="64" y="112" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="44" font-weight="700" fill="#0F0F10" letter-spacing="-0.6">30 天复购率，跌到两年最低</text>
+    <rect x="64" y="140" width="1152" height="2" fill="#0F0F10"/>
+  </g>
+  <g id="slope-chart" data-pptx-bounds="64 176 720 400">
+    <rect x="140" y="216" width="2" height="344" fill="#D4D4D8"/>
+    <rect x="440" y="216" width="2" height="344" fill="#D4D4D8"/>
+    <line x1="141" y1="272" x2="441" y2="472" stroke="#D92B2B" stroke-width="6"/>
+    <circle cx="141" cy="272" r="9" fill="#0F0F10"/>
+    <circle cx="441" cy="472" r="12" fill="#D92B2B"/>
+    <text x="160" y="254" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="44" font-weight="700" fill="#52525B">34%</text>
+    <text x="140" y="204" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="500" fill="#52525B" text-anchor="middle">上季度</text>
+    <text x="440" y="204" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#0F0F10" text-anchor="middle">本季度</text>
+    <text x="484" y="520" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="128" font-weight="700" fill="#D92B2B" letter-spacing="-5">29%</text>
+  </g>
+  <g id="reasons-chart" data-pptx-bounds="824 176 392 48">
+    <text x="824" y="200" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="600" fill="#52525B">复购为什么下降</text>
+  </g>
+  <g id="reasons-chart-r1-focus" data-pptx-bounds="824 224 392 108">
+    <rect x="958.4" y="260" width="186" height="36" fill="#D92B2B"/>
+    <text x="824" y="285.9" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">新品太少</text>
+    <text x="1158.4" y="287.4" font-family="'Inter', 'Source Han Sans SC', 'Consolas', 'Segoe UI', 'Arial', sans-serif" font-size="26" font-weight="700" fill="#D92B2B">41%</text>
+    <line x1="958.4" y1="224" x2="958.4" y2="332" stroke="#0F0F10" stroke-width="1.5"/>
+  </g>
+  <g id="reasons-chart-r2" data-pptx-bounds="824 332 392 108">
+    <rect x="958.4" y="368" width="122.5" height="36" fill="#A1A1AA"/>
+    <text x="824" y="393.9" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="400" fill="#52525B">排队时间长</text>
+    <text x="1094.9" y="393.9" font-family="'Inter', 'Source Han Sans SC', 'Consolas', 'Segoe UI', 'Arial', sans-serif" font-size="22" font-weight="600" fill="#52525B">27%</text>
+    <line x1="958.4" y1="332" x2="958.4" y2="440" stroke="#0F0F10" stroke-width="1.5"/>
+  </g>
+  <g id="reasons-chart-r3" data-pptx-bounds="824 440 392 108">
+    <rect x="958.4" y="476" width="86.2" height="36" fill="#A1A1AA"/>
+    <text x="824" y="501.9" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="400" fill="#52525B">优惠变少</text>
+    <text x="1058.6" y="501.9" font-family="'Inter', 'Source Han Sans SC', 'Consolas', 'Segoe UI', 'Arial', sans-serif" font-size="22" font-weight="600" fill="#52525B">19%</text>
+    <line x1="958.4" y1="440" x2="958.4" y2="548" stroke="#0F0F10" stroke-width="1.5"/>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 608 1152 52">
+    <rect x="64" y="608" width="1152" height="1" fill="#D4D4D8"/>
+    <text x="64" y="644" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#52525B">斜线纵轴为截取区间；原因来自会员调研</text>
+    <text x="1216" y="644" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#52525B" text-anchor="end">06 / 09</text>
+  </g>
+</svg>

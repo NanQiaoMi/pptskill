@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif">
+  <defs>
+    <radialGradient id="asset-wave-light" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#22D3EE" stop-opacity="0.18"/><stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#07090F"/>
+  <g id="asset-wave-glow" data-pptx-role="decoration" data-pptx-bounds="526.6 0 729.46 720">
+    <circle cx="891.33" cy="355.92" r="364.73" fill="url(#asset-wave-light)"/>
+  </g>
+  <g id="asset-wave" data-pptx-role="decoration" data-pptx-bounds="601.02 61.79 580.61 588.27">
+    <image href="../images/wave.png" x="601.02" y="61.79" width="580.61" height="588.27" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+  <g id="metric" data-pptx-bounds="64 180 656 310">
+    <text x="72" y="400" font-family="'Inter Display', 'Source Han Sans SC', 'Segoe UI', 'Arial', sans-serif" font-size="240" font-weight="900" letter-spacing="-7" fill="#22D3EE"><tspan>72</tspan><tspan dx="20" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="56" font-weight="700" letter-spacing="0" fill="#F8FAFC">分钟</tspan></text>
+  </g>
+  <g id="label" data-pptx-bounds="80 500 640 60">
+    <text x="80" y="540" font-family="'Source Han Sans SC', 'Inter', 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif" font-size="34" font-weight="700" fill="#F8FAFC" text-anchor="start" letter-spacing="0">每天，在 75–85 分贝里度过</text>
+  </g>
+</svg>

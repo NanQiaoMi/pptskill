@@ -1,0 +1,437 @@
+{
+  "schema_version": 1,
+  "deck": "m12-launch",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-22T09:06:18Z",
+      "reviewer": "agent",
+      "notes": "M13 PR T 首轮；作者自评，打分前按截图修过一次间距与封面页眉",
+      "input_file": "work/m13t-launch/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "cn-launch-stage/cover-hero",
+        "02_commute": "cn-launch-stage/big-kpi",
+        "03_volume": "cn-launch-stage/data-spotlight",
+        "04_claim": "cn-launch-stage/statement",
+        "05_reveal": "cn-launch-stage/split-media",
+        "06_battery": "cn-launch-stage/data-spotlight",
+        "07_result": "cn-launch-stage/big-kpi",
+        "08_price": "cn-launch-stage/closing-cta"
+      },
+      "warnings": [
+        "slide '06_battery' is below threshold (avg=3.75, min=3) with empty rework[]; check will infer owning_layer from lowest dimensions."
+      ],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "白色粗体“声屿 Aria”压在左侧全黑区，一眼先到产品名"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左半幅几乎全黑，标题四周无干扰"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题与副题同在左边线，产品落在右侧三分之一"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "96px 粗标题配 36px 副题，两档反差清楚"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有蓝色轮廓光一种彩色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "入耳式耳机与充电盒同框，光带从产品延伸到标题后方，画面自然融入底色"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "黑底与冷光符合发布会舞台风格"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "缩略图里产品名和充电盒都能认出"
+            }
+          },
+          "overall_note": "均分 4.75。优势：白色粗体“声屿 Aria”压在左侧全黑区，一眼先到产品名；短板：标题与副题同在左边线，产品落在右侧三分之一。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "白色粗体“声屿 Aria”压在左侧全黑区，一眼先到产品名"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_commute": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "240px 的 72 最先被看到，圆盘在右侧第二"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左右两块之间空出约 130px"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "数字与说明左对齐，圆盘贴近右边缘，略重"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "数字、单位、说明三档，单位紧跟数字"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "青色数字与圆盘的青色边光同色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "声波圆盘有玻璃质感和透明边缘，但单看更像一个扬声器零件，寓意要靠旁白"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "玻璃与金属材质和封面一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "25% 缩略图仍能读出 72 分钟"
+            }
+          },
+          "overall_note": "均分 4.25。优势：240px 的 72 最先被看到，圆盘在右侧第二；短板：左右两块之间空出约 130px。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "240px 的 72 最先被看到，圆盘在右侧第二"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_volume": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "58% 是页面最大元素"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右下角较空，点阵与数字组在左侧，略偏重"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "数字、说明、点阵、注释同一左边线"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "三档字号，层级清楚"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "青色只用于数字与 58 个点"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "点阵如实画出 58/100，声波圆盘从上一页延续到右上角"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "圆盘缩小后仍是同一件素材"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "点阵远看成片，比例可辨"
+            }
+          },
+          "overall_note": "均分 4.12。优势：58% 是页面最大元素；短板：右下角较空，点阵与数字组在左侧，略偏重。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "58% 是页面最大元素"
+          },
+          "page_avg": 4.12,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_claim": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "148px 主张独占全页"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上下各留约 200px"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "小字与主张左对齐，主张几乎排满版心"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "一灰一白、一小一大，断句干净"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "全页无彩色，白字灰字"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "没有图像，靠大字成页，合适但平"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "黑场大字符合发布会语气"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "整句远看可读"
+            }
+          },
+          "overall_note": "均分 4.50。优势：148px 主张独占全页；短板：没有图像，靠大字成页，合适但平。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "148px 主张独占全页"
+          },
+          "page_avg": 4.5,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_reveal": {
+          "archetype": "split-media",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "耳机特写与 52 同时抢眼，产品略占上风"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左栏三组文字间距均匀"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "文字左对齐，照片右出血到边"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "四行文字三档字号"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "除数字外几乎只有照片的蓝光"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "特写清楚显示硅胶套与金属环，左缘融入黑底"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面同一种金属和光线"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "52 分贝可辨，小字偏弱"
+            }
+          },
+          "overall_note": "均分 4.38。优势：除数字外几乎只有照片的蓝光；短板：耳机特写与 52 同时抢眼，产品略占上风。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "耳机特写与 52 同时抢眼，产品略占上风"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_battery": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "40 小时为主，但右侧同值的 40 再次出现"
+            },
+            "whitespace_breathing": {
+              "score": 3,
+              "observation": "下方约三分之一为空，上重下轻"
+            },
+            "grid_alignment": {
+              "score": 3,
+              "observation": "图表标题与大数字的顶边没有对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "标题、数字、正文三档"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "青色条与青色数字同一含义"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "两根条准确表现 11 与 40，图形简单"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "图表用深色底和渐变条，与整套一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "大数字与亮条可辨"
+            }
+          },
+          "overall_note": "均分 3.75。优势：40 小时为主，但右侧同值的 40 再次出现；短板：下方约三分之一为空，上重下轻。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "40 小时为主，但右侧同值的 40 再次出现"
+          },
+          "page_avg": 3.75,
+          "min_score": 3,
+          "passed": false,
+          "fail_reasons": [
+            "page_avg 3.75 < 4.0"
+          ]
+        },
+        "07_result": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "340px 的 -23% 压倒性突出"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右侧约四分之一空着"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题、数字、来源同一左边线"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "三档字号，来源写明样本"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有数字用青色"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "没有画面，数字本身当图"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "与 02、03 的大数字语言一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远看仍一眼读出"
+            }
+          },
+          "overall_note": "均分 4.25。优势：340px 的 -23% 压倒性突出；短板：没有画面，数字本身当图。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "340px 的 -23% 压倒性突出"
+          },
+          "page_avg": 4.25,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_price": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "799 最大最亮，首发与元退后"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "文字与产品之间留白充足"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两行说明与价格左对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "价格与单位基线一致"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "青色只在价格与产品边光"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "耳机悬在充电盒上方，边缘干净，回到封面的产品"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "首尾用同一产品收束"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "价格与产品都能认出"
+            }
+          },
+          "overall_note": "均分 4.62。优势：799 最大最亮，首发与元退后；短板：文字与产品之间留白充足。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "799 最大最亮，首发与元退后"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "FAIL",
+        "passed": false,
+        "slide_count": 8,
+        "passing_slides": 7,
+        "failing_slides": 1,
+        "deck_avg": 4.33,
+        "min_dimension_score": 3,
+        "reasons": [
+          "1/8 slide(s) failed per-slide thresholds (page_avg >= 4.0, min_dim >= 3): 06_battery"
+        ],
+        "failing_by_layer": {
+          "authoring": [
+            {
+              "slide_id": "06_battery",
+              "page_avg": 3.75,
+              "min_score": 3,
+              "dimension": null,
+              "action": "提升低分维度（whitespace_breathing=3, grid_alignment=3）— 回到对应页 `svg_output/<slide_id>.svg` 精修构图、网格对齐、字号断行、留白与风格手法。",
+              "fail_reasons": [
+                "page_avg 3.75 < 4.0"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
