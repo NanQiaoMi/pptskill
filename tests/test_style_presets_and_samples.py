@@ -431,11 +431,14 @@ def test_generate_samples_defaults_to_flagship_triplet_and_passes_engine(tmp_pat
 
     assert result["ok"] is True
     assert len(result["candidates"]) == 3
-    assert [c["slug"] for c in result["candidates"]] == [
-        "keynote-apple",
-        "editorial-magazine",
-        "swiss-data",
-    ]
+    # M12.4: with a brief present, the default candidates are the content-ranked top 3
+    # (a product-launch brief puts the launch stage first).
+    import style_recommend
+
+    expected = [item.preset for item in style_recommend.recommend_for_deck(deck)[:3]]
+    assert [c["slug"] for c in result["candidates"]] == expected
+    assert expected[0] == "cn-launch-stage"
+    assert result["candidates"][0]["recommendation"]["rank"] == 1
     assert result["sample"]["title"] == "让复杂的工作变简单"
     assert result["sample"]["subtitle"] == "用更少的切换，把每次会议都带回决策。"
     assert result["sample"]["kicker"] == "产品发布"

@@ -551,6 +551,12 @@ def resolve_morph_pairs(storyboard: dict[str, Any]) -> list[dict[str, str]]:
     return resolved
 
 
+INTENT_WHITESPACE_BY_DENSITY: dict[str, tuple[str, ...]] = {
+    "anchor": ("generous", "balanced"),
+    "breathing": ("balanced", "generous"),
+    "dense": ("compact", "balanced"),
+}
+
 _CJK_CHAR_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
 
 
@@ -696,6 +702,23 @@ def _check_storyboard(data: dict[str, Any], result: ValidationResult) -> None:
             if units > 26:
                 result.warnings.append(
                     f"slide {slide_id!r} copy.headline is {units:g} CJK units; keep it to one line (<= 26)"
+                )
+        intent = slide.get("design_intent")
+        if isinstance(intent, dict):
+            density = str(slide.get("density") or "")
+            whitespace = str(intent.get("whitespace") or "")
+            allowed = INTENT_WHITESPACE_BY_DENSITY.get(density)
+            if allowed and whitespace and whitespace not in allowed:
+                result.errors.append(
+                    f"slide {slide_id!r} design_intent.whitespace {whitespace!r} contradicts density "
+                    f"{density!r} (allowed: {', '.join(allowed)})"
+                )
+            hero = str((copy or {}).get("hero") or "").strip() if isinstance(copy, dict) else ""
+            focal = str(intent.get("focal") or "").strip()
+            if hero and focal and hero not in focal and focal not in hero:
+                result.warnings.append(
+                    f"slide {slide_id!r} design_intent.focal {focal!r} is not the copy.hero {hero!r}; "
+                    "the focal element and the hero should be the same thing"
                 )
         for d_index, derived in enumerate(slide.get("derived") or []):
             if not isinstance(derived, dict):

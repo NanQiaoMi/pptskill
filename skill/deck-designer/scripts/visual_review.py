@@ -577,8 +577,12 @@ def _compose_thumbnail_strip(
     return canvas.size
 
 
-def _build_scores_template(slide_ids: list[str]) -> dict[str, Any]:
+def _build_scores_template(
+    slide_ids: list[str],
+    intents: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, Any]:
     slides_block: dict[str, Any] = {}
+    intents = intents or {}
     for slide_id in slide_ids:
         slides_block[slide_id] = {
             "scores": {
@@ -591,6 +595,15 @@ def _build_scores_template(slide_ids: list[str]) -> dict[str, Any]:
             "overall_note": f"TODO: 概括 {slide_id} 整体观感（若均分≥4.5，必须写明能经受专业设计师挑剔评审的具体理由）",
             "rework": [],
         }
+        intent = intents.get(slide_id)
+        if intent:
+            slides_block[slide_id]["intent"] = {
+                "met": False,
+                "observation": (
+                    f"TODO: 这页想让观众感到「{intent.get('feeling', '')}」、焦点是「{intent.get('focal', '')}」；"
+                    "写出画面里能证明达成或未达成的具体事实（未达成时 focal_hierarchy ≤ 3）"
+                ),
+            }
     return {
         "reviewer": "agent",
         "notes": "",
@@ -706,6 +719,13 @@ def _render_packet_markdown(
             lines.append("- 匹配参考范本：无（仅展示原页）")
         if entry["message"]:
             lines.append(f"- 核心观点（message）：{entry['message']}")
+        intent = entry.get("design_intent")
+        if intent:
+            lines.append(
+                f"- **设计意图（逐页核对，填 `intent.met` / `intent.observation`）**：想让观众感到"
+                f"「{intent.get('feeling', '')}」；焦点 `{intent.get('focal', '')}`；"
+                f"阅读路径 `{intent.get('reading_path', '')}`；留白 `{intent.get('whitespace', '')}`"
+            )
         content_obj = entry.get("content") or {}
         if isinstance(content_obj, dict) and content_obj:
             compact_items = [
@@ -943,6 +963,7 @@ def build_review_packet(
                 "review_image_path": str(review_png),
                 "exemplar_path": str(exemplar_path) if exemplar_path else None,
                 "exemplar_label": exemplar_label,
+                "design_intent": slide.get("design_intent") if isinstance(slide.get("design_intent"), dict) else None,
             }
         )
 
@@ -954,7 +975,10 @@ def build_review_packet(
         if selected_ids is not None
         else [entry["id"] for entry in slide_entries]
     )
-    template_payload = _build_scores_template(template_ids)
+    template_payload = _build_scores_template(
+        template_ids,
+        {entry["id"]: entry["design_intent"] for entry in slide_entries if entry.get("design_intent")},
+    )
     template_json = packet_dir / "scores_template.json"
     template_json.write_text(
         json.dumps(template_payload, ensure_ascii=False, indent=2) + "\n",
@@ -1046,6 +1070,9 @@ LINT_SCORE_CAPS: dict[str, tuple[str, int]] = {
 # Findings that must be fixed before any score is recorded: a wrong fact is never
 # compensated by a good-looking page.
 LINT_RECORD_BLOCKERS = frozenset({"FACT_TRACE"})
+# M12.4: a slide whose declared design intent is not achieved cannot score above 3
+# on focal hierarchy (no 9th dimension, thresholds unchanged).
+INTENT_UNMET_FOCAL_CAP = 3
 
 
 def _lint_score_caps(deck: Path) -> tuple[dict[str, list[tuple[str, int, str]]], str | None]:
@@ -1110,6 +1137,11 @@ def validate_scores_payload(
             if slide_id not in slides_obj:
                 errors.append(f"missing review entry for slide '{slide_id}'")
 
+    intents_by_slide = {
+        str(s["id"]): s["design_intent"]
+        for s in expected_slides
+        if isinstance(s.get("design_intent"), dict)
+    }
     lint_caps, lint_warning = _lint_score_caps(deck)
     if lint_warning:
         warnings.append(lint_warning)
@@ -1131,6 +1163,29 @@ def validate_scores_payload(
                 errors.append(
                     f"slide '{slide_id}'.{dim_key}.score = {raw} but deck_lint reports {code} on this "
                     f"slide; score it <= {cap} (or fix the SVG and re-run deck_lint) before recording"
+                )
+        declared_intent = intents_by_slide.get(str(slide_id))
+        intent_entry = entry.get("intent")
+        if declared_intent and not isinstance(intent_entry, dict):
+            errors.append(
+                f"slide '{slide_id}': storyboard declares design_intent "
+                f"(feeling {declared_intent.get('feeling', '')!r}); add intent.met / intent.observation"
+            )
+        if isinstance(intent_entry, dict):
+            observation = intent_entry.get("observation")
+            if not isinstance(observation, str) or _is_placeholder(observation):
+                errors.append(f"slide '{slide_id}': intent.observation must be a concrete fact (not TODO/blank)")
+            focal = (entry_scores or {}).get("focal_hierarchy") if isinstance(entry_scores, dict) else None
+            focal_score = focal.get("score") if isinstance(focal, dict) else None
+            if (
+                intent_entry.get("met") is False
+                and isinstance(focal_score, int)
+                and not isinstance(focal_score, bool)
+                and focal_score > INTENT_UNMET_FOCAL_CAP
+            ):
+                errors.append(
+                    f"slide '{slide_id}'.focal_hierarchy.score = {focal_score} but intent.met is false; "
+                    f"score it <= {INTENT_UNMET_FOCAL_CAP} (or fix the page so the design intent is met)"
                 )
         overall_note = entry.get("overall_note")
         if not isinstance(overall_note, str) or _is_placeholder(overall_note):
@@ -1249,6 +1304,8 @@ def evaluate_round(round_data: dict[str, Any]) -> dict[str, Any]:
             "rework": entry.get("rework") or [],
             "scores": scores,
         }
+        if isinstance(entry.get("intent"), dict):
+            slide_results[slide_id]["intent_met"] = bool(entry["intent"].get("met"))
 
     deck_avg = sum(page_avgs) / len(page_avgs) if page_avgs else 0.0
     reasons: list[str] = []
@@ -1427,6 +1484,8 @@ def _merge_previous_round_scores(
                     if isinstance(item, dict)
                 ],
             }
+            if isinstance(prev_entry.get("intent"), dict):
+                merged_slides[sid]["intent"] = copy.deepcopy(prev_entry["intent"])
         else:
             return None, [
                 f"cannot merge previous round: slide '{sid}' missing from both "
@@ -1573,6 +1632,11 @@ def record_review(
                 for item in entry["rework"]
             ],
         }
+        if isinstance(entry.get("intent"), dict):
+            round_slides[sid]["intent"] = {
+                "met": bool(entry["intent"]["met"]),
+                "observation": str(entry["intent"]["observation"]).strip(),
+            }
 
     round_record: dict[str, Any] = {
         "round": round_number,

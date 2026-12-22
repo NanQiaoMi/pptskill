@@ -3510,6 +3510,7 @@ h1 { margin: 10px 0 8px; font-size: clamp(30px, 3vw, 52px); line-height: 1.1; le
 .candidate-head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 18px; }
 .candidate-index { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border-radius: 13px; background: #202735; color: var(--board-accent); font-weight: 800; font-size: 16px; }
 .candidate h2 { margin: 2px 0 5px; font-size: 22px; line-height: 1.2; }
+.tier-pill.recommend { background: #111111; color: #FFFFFF; border-color: #111111; margin-left: 6px; }
 .candidate-sub { margin: 0; color: var(--board-muted); font-size: 13px; line-height: 1.5; word-break: break-word; }
 .selected-pill { display: inline-block; margin-top: 7px; padding: 4px 8px; border-radius: 999px; background: rgba(52, 211, 153, 0.12); color: var(--board-good); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
 .preview { display: grid; gap: 14px; }
@@ -3609,6 +3610,17 @@ def _panel_html(
     tier = str(style.get("tier") or "legacy").casefold()
     tier_label = "FLAGSHIP DNA" if tier == "flagship" else "LEGACY"
     tier_html = f'<span class="tier-pill {html.escape(tier)}">{tier_label}</span>'
+    recommendation = entry.get("recommendation") or {}
+    if recommendation:
+        rank = int(recommendation.get("rank") or 0)
+        rec_label = "★ 按内容推荐" if rank == 1 else f"内容匹配第 {rank} 名"
+        reasons = "；".join(str(r) for r in (recommendation.get("reasons") or [])[:4])
+        tier_html += (
+            f'<span class="tier-pill recommend">{html.escape(rec_label)}</span>'
+            f'<p class="candidate-sub">{html.escape(str(recommendation.get("summary") or ""))}'
+            + (f"（{html.escape(reasons)}）" if reasons else "")
+            + "</p>"
+        )
     selected_html = (
         '<span class="selected-pill">已选定 / SELECTED</span>'
         if selected
@@ -3858,6 +3870,8 @@ def _public_candidate(entry: dict[str, Any]) -> dict[str, Any]:
         "slides": _public_slide_meta(entry.get("slides")),
         "style": copy.deepcopy(entry.get("style")),
     }
+    if entry.get("recommendation"):
+        payload["recommendation"] = entry.get("recommendation")
     if entry.get("data"):
         payload["data"] = entry.get("data")
     if entry.get("media"):
@@ -3883,6 +3897,17 @@ def generate_style_samples(
         subtitle=subtitle,
         points=points,
     )
+    recommendations: dict[str, dict[str, Any]] = {}
+    ranking: list[dict[str, Any]] = []
+    if candidates is None and ((deck / "brief.json").is_file() or (deck / "content_map.json").is_file()):
+        # M12.4: default candidates are the top-3 flagships for this material
+        import style_recommend  # noqa: PLC0415
+
+        scores = style_recommend.recommend_for_deck(deck)
+        ranking = [item.to_dict() for item in scores]
+        for rank, item in enumerate(ranking, 1):
+            recommendations[item["preset"]] = {"rank": rank, **item}
+        candidates = [item["preset"] for item in ranking[:3]]
     resolved = _resolve_candidates(candidates, deck)
     sample_root = deck / "style_samples"
     sample_root.mkdir(parents=True, exist_ok=True)
@@ -3932,6 +3957,8 @@ def generate_style_samples(
             "slides": slide_entries,
             "style": style,
         }
+        if candidate["preset"] in recommendations:
+            entry["recommendation"] = recommendations[candidate["preset"]]
         if data_rec:
             entry["data"] = data_rec["path"]
             entry["data_svg"] = data_rec["svg"]
@@ -3947,6 +3974,8 @@ def generate_style_samples(
         "selected": None,
         "candidates": [_public_candidate(entry) for entry in entries],
     }
+    if ranking:
+        manifest["recommendation"] = ranking
     _write_json(sample_root / "candidates.json", manifest)
     index_path = sample_root / "index.html"
     index_path.write_text(
@@ -4208,8 +4237,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--presets",
         help=(
             "comma-separated preset names or style JSON paths; "
-            "default: keynote-apple,editorial-magazine,swiss-data"
+            "default: the top-3 flagships recommended from brief.json + content_map.json "
+            "(keynote-apple,editorial-magazine,swiss-data when neither exists)"
         ),
+    )
+    parser.add_argument(
+        "--recommend",
+        action="store_true",
+        help="print the content-driven ranking of the 4 flagship styles and exit",
     )
     parser.add_argument(
         "--select",
@@ -4279,6 +4314,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     if not args.deck_dir:
         parser.error("deck_dir is required unless --list-presets is used")
     deck = Path(args.deck_dir).expanduser().resolve()
+    if args.recommend:
+        import style_recommend  # noqa: PLC0415
+
+        scores = style_recommend.recommend_for_deck(deck)
+        if args.json:
+            print(json.dumps([item.to_dict() for item in scores], ensure_ascii=False, indent=2))
+        else:
+            print(style_recommend.render_markdown(scores))
+        return 0
     if not deck.is_dir():
         message = f"deck directory does not exist: {deck}"
         if args.json:
