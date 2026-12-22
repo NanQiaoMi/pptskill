@@ -1,0 +1,511 @@
+{
+  "schema_version": 1,
+  "deck": "m12-ops-review",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-22T02:32:52Z",
+      "reviewer": "agent",
+      "notes": "M12 评测首轮：只修机器检查，不返工画面；作者自评，偏差见 evals/README",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m12-ops-review/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "swiss-data/cover-hero",
+        "02_revenue": "swiss-data/big-kpi",
+        "03_channels": "swiss-data/data-spotlight",
+        "04_delivery_margin": "swiss-data/two-column-compare",
+        "05_weak_stores": "swiss-data/data-spotlight",
+        "06_retention": null,
+        "07_costs": "swiss-data/big-kpi",
+        "08_q4_actions": "swiss-data/table-matrix",
+        "09_decision": null
+      },
+      "warnings": [
+        "slide '04_delivery_margin' is below threshold (avg=3.62, min=3) with empty rework[]; check will infer owning_layer from lowest dimensions.",
+        "slide '08_q4_actions' is below threshold (avg=3.75, min=3) with empty rework[]; check will infer owning_layer from lowest dimensions."
+      ],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "双行结论标题黑色加粗，右侧红柱\"-6.8%\"与\"失血\"对应，标题与图略有竞争"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "标题上方空出约 150px，图表右贴边距，左右疏密得当"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题锁 x=64，柱图基线与标题末行接近，标签左对齐各柱"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "标题 80px、数据 28px、说明 22px 三级清楚"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有堂食一根柱子和它的数值是红色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "正负双向柱图直接当封面画面，四渠道涨跌一眼可见"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "白底、红短线、直角色块符合 swiss-data"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "缩略图里标题和红柱都能认出"
+            }
+          },
+          "overall_note": "均分 4.25；弱项：无 3 分项。堂食红柱沉到基线以下，紧张感来自画面本身；专业评审仍会挑剔的是双行结论标题黑色加粗，右侧红柱\"-6.8%\"与\"失血\"对应，标题与图略有竞争。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "堂食红柱沉到基线以下，紧张感来自画面本身"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_revenue": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1.86 占左上三分之一，没有竞争者"
+            },
+            "whitespace_breathing": {
+              "score": 3,
+              "observation": "顶部\"Q3 总营收\"与数字几乎相贴，右上大片空着"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "数字、副标题、刻度条都锁左边线，右侧刻度锁右边线"
+            },
+            "typography_craft": {
+              "score": 3,
+              "observation": "\"亿元\"与 1.86 之间空了约 50px，像两个词"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红色只用于完成率与缺口"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "目标刻度条把\"还差这一段\"画了出来，比纯数字更直观"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "大字报加细节刻度，符合瑞士风格"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "缩略图能读出 1.86 与缺口"
+            }
+          },
+          "overall_note": "均分 4.00；弱项：whitespace_breathing, typography_craft。1.86 是绝对主角，刻度条补充未达标的事实；专业评审仍会挑剔的是顶部\"Q3 总营收\"与数字几乎相贴，右上大片空着。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.86 是绝对主角，刻度条补充未达标的事实"
+          },
+          "page_avg": 4.0,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_channels": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "34.1% 与红色外卖条互相指认"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左 4 右 8，条间距均匀，左栏下方留白自然"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "条形同起点，数值与同比各成一列"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "标题、大数字、正文三级清楚"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红色集中在外卖一行与主数字"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "横条直接标注，无图例无网格线"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与 data-spotlight 范例同一语言"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "条形与大数字缩略图可读，小数值偏小"
+            }
+          },
+          "overall_note": "均分 4.38；弱项：无 3 分项。外卖占比最大且红条呼应，权威感成立；专业评审仍会挑剔的是左 4 右 8，条间距均匀，左栏下方留白自然。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "外卖占比最大且红条呼应，权威感成立"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_delivery_margin": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "巨大的红色 -7 是主角"
+            },
+            "whitespace_breathing": {
+              "score": 3,
+              "observation": "右侧\"单均价（元）\"标签与 41.0 几乎相撞，中部又空出一大块"
+            },
+            "grid_alignment": {
+              "score": 3,
+              "observation": "两栏顶端没有对齐，柱图标签与左栏标签高低不一"
+            },
+            "typography_craft": {
+              "score": 3,
+              "observation": "\"个百分点\"离 -7 约 40px；\"比堂食低 -7\"是双重否定"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红色用于差额与佣金段，含义一致"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "佣金画成外卖柱顶的红段，解释了差额来源"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "构图不再是等权双栏，但标签碰撞显得粗糙"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "-7 与两根柱子缩略图可读"
+            }
+          },
+          "overall_note": "均分 3.62；弱项：whitespace_breathing, grid_alignment, typography_craft。红色 -7 与被切掉的佣金段传达了紧张；专业评审仍会挑剔的是右侧\"单均价（元）\"标签与 41.0 几乎相撞，中部又空出一大块。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红色 -7 与被切掉的佣金段传达了紧张"
+          },
+          "page_avg": 3.62,
+          "min_score": 3,
+          "passed": false,
+          "fail_reasons": [
+            "page_avg 3.62 < 4.0"
+          ]
+        },
+        "05_weak_stores": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1,240 是主角，红色方格呼应"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左右两区分明，左栏下半空出约 200px"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "数字锁左边线，方阵锁右边线，两栏顶标签差 8px"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "主数字、单位、正文三级，单位距离合适"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红色只在亏损数字与 38 格"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "412 格方阵画出\"问题集中\"，信息与画面合一"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "直角方格与瑞士网格语言一致，有记忆点"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "缩略图能看到红色底边与数字"
+            }
+          },
+          "overall_note": "均分 4.38；弱项：无 3 分项。38 格红色在 412 格里一眼可数，震撼成立；专业评审仍会挑剔的是左右两区分明，左栏下半空出约 200px。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "38 格红色在 412 格里一眼可数，震撼成立"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_retention": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "29% 压在下滑线终点，视线自然落下"
+            },
+            "whitespace_breathing": {
+              "score": 3,
+              "observation": "29% 右缘与原因栏仅隔约 20px，偏挤"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两条竖轴与原因栏三条基线整齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "34% 与 29% 字号对比表达方向"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有斜线与 29% 为红"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "斜率图与原因条直接标注，注明纵轴截取"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例斜率图同源"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "29% 与斜线缩略图清楚"
+            }
+          },
+          "overall_note": "均分 4.12；弱项：whitespace_breathing。下滑红线加巨大的 29% 传达了紧张；专业评审仍会挑剔的是29% 右缘与原因栏仅隔约 20px，偏挤。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "下滑红线加巨大的 29% 传达了紧张"
+          },
+          "page_avg": 4.12,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_costs": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "+22% 明显大于其余信息，主次分明"
+            },
+            "whitespace_breathing": {
+              "score": 3,
+              "observation": "+22% 的百分号离柱图不到 30px，三区挤在一起，右下空着"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三区共用底线，右栏顶线与左栏标签错开 8px"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "200/44/22 三级明确"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "涨幅数字与涨出的柱段同为红色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "两根柱子把 22% 画成多出来的一段"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "与 04 页不同构，节奏有变化"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "+22% 可读，右栏在缩略图里偏小"
+            }
+          },
+          "overall_note": "均分 4.00；弱项：whitespace_breathing。主角明确，人力退为灰黑支撑，语气冷静；专业评审仍会挑剔的是+22% 的百分号离柱图不到 30px，三区挤在一起，右下空着。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "主角明确，人力退为灰黑支撑，语气冷静"
+          },
+          "page_avg": 4.0,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_q4_actions": {
+          "archetype": "table-matrix",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "标题最大，红色 600 万元形成第二落点"
+            },
+            "whitespace_breathing": {
+              "score": 3,
+              "observation": "表格底线与页脚线只隔约 15px，下缘局促"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三列左对齐，行高一致"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "标题 64、行动 36、说明 22 清楚"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有首行目标用红"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "三线表就是载体，没有额外图形"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "瑞士三线表规范"
+            },
+            "distance_legibility": {
+              "score": 3,
+              "observation": "说明列 22px 在缩略图中看不清"
+            }
+          },
+          "overall_note": "均分 3.75；弱项：whitespace_breathing, image_integration, distance_legibility。三行一一对应，读者能专注逐项核对；专业评审仍会挑剔的是表格底线与页脚线只隔约 15px，下缘局促。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三行一一对应，读者能专注逐项核对"
+          },
+          "page_avg": 3.75,
+          "min_score": 3,
+          "passed": false,
+          "fail_reasons": [
+            "page_avg 3.75 < 4.0"
+          ]
+        },
+        "09_decision": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题 88px 最大，两条决策紧随其后"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上下分区清楚，右侧大面积空白"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "编号与决策文字两条竖轴对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "三级字号，决策项 44px 足够大"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有编号与短线为红"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "只有通栏线，没有图形"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "与封面首尾呼应"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "决策项远看可读"
+            }
+          },
+          "overall_note": "均分 4.12；弱项：image_integration。两条决策独占一页，权威直接；专业评审仍会挑剔的是只有通栏线，没有图形。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "两条决策独占一页，权威直接"
+          },
+          "page_avg": 4.12,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "FAIL",
+        "passed": false,
+        "slide_count": 9,
+        "passing_slides": 7,
+        "failing_slides": 2,
+        "deck_avg": 4.07,
+        "min_dimension_score": 3,
+        "reasons": [
+          "2/9 slide(s) failed per-slide thresholds (page_avg >= 4.0, min_dim >= 3): 04_delivery_margin, 08_q4_actions",
+          "deck_avg 4.07 < 4.2"
+        ],
+        "failing_by_layer": {
+          "authoring": [
+            {
+              "slide_id": "04_delivery_margin",
+              "page_avg": 3.62,
+              "min_score": 3,
+              "dimension": null,
+              "action": "提升低分维度（whitespace_breathing=3, grid_alignment=3, typography_craft=3）— 回到对应页 `svg_output/<slide_id>.svg` 精修构图、网格对齐、字号断行、留白与风格手法。",
+              "fail_reasons": [
+                "page_avg 3.62 < 4.0"
+              ]
+            },
+            {
+              "slide_id": "08_q4_actions",
+              "page_avg": 3.75,
+              "min_score": 3,
+              "dimension": null,
+              "action": "提升低分维度（whitespace_breathing=3, image_integration=3, distance_legibility=3）— 回到对应页 `svg_output/<slide_id>.svg` 精修构图、网格对齐、字号断行、留白与风格手法。",
+              "fail_reasons": [
+                "page_avg 3.75 < 4.0"
+              ]
+            }
+          ],
+          "image": [
+            {
+              "slide_id": "08_q4_actions",
+              "page_avg": 3.75,
+              "min_score": 3,
+              "dimension": null,
+              "action": "提升低分维度（whitespace_breathing=3, image_integration=3, distance_legibility=3）— 回到 `image_pipeline.py` 重生/重选配图或抠图，修正安全区、色调与构图。",
+              "fail_reasons": [
+                "page_avg 3.75 < 4.0"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F0E6"/>
+  <g id="masthead" data-pptx-role="header" data-pptx-bounds="84 44 1112 48">
+    <text x="84" y="72" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#A63D2F" letter-spacing="1.2">慢一点的工具</text>
+    <text x="1196" y="72" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#5F584F" text-anchor="end">摩擦不全是坏事</text>
+    <rect x="84" y="88" width="1112" height="1" fill="#C9BFA9"/>
+  </g>
+  <g id="quote" data-pptx-bounds="84 130 752 300">
+    <text x="84" y="212" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, SimSun, serif" font-size="44" font-weight="600" fill="#5F584F">工具太顺手的时候，</text>
+    <text x="84" y="340" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, SimSun, serif" font-size="96" font-weight="600" fill="#1B1917" letter-spacing="-2">手就不思考了。</text>
+  </g>
+  <g id="attribution" data-pptx-bounds="84 470 720 120">
+    <rect x="84" y="480" width="64" height="2" fill="#1B1917"/>
+    <text x="84" y="530" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="24" font-weight="600" fill="#1B1917">一位做了三十年家具的老师傅</text>
+  </g>
+  <g id="margin-note" data-pptx-bounds="844 100 352 500">
+    <rect x="844" y="100" width="352" height="500" fill="#EDE5D6"/>
+    <path d="M 844 100 C 920 100 940 96 1020 96 S 1120 100 1196 100" fill="none" stroke="#B9A98B" stroke-width="1.5"/>
+    <path d="M 844 120 C 920 120 940 108 1020 108 S 1120 120 1196 120" fill="none" stroke="#B9A98B" stroke-width="1.5"/>
+    <path d="M 844 140 C 920 140 940 120 1020 120 S 1120 140 1196 140" fill="none" stroke="#B9A98B" stroke-width="1.5"/>
+    <path d="M 844 160 C 920 160 940 132 1020 132 S 1120 160 1196 160" fill="none" stroke="#B9A98B" stroke-width="1.5"/>
+    <path d="M 844 180 C 920 180 940 144 1020 144 S 1120 180 1196 180" fill="none" stroke="#B9A98B" stroke-width="1.5"/>
+    <path d="M 844 200 C 920 200 940 156 1020 156 S 1120 200 1196 200" fill="none" stroke="#B9A98B" stroke-width="1.5"/>
+    <path d="M 844 220 C 920 220 940 168 1020 168 S 1120 220 1196 220" fill="none" stroke="#B9A98B" stroke-width="1.5"/>
+    <path d="M 844 240 C 920 240 940 240 1020 240 S 1120 240 1196 240" fill="none" stroke="#A63D2F" stroke-width="3"/>
+    <path d="M 844 260 C 920 260 940 312 1020 312 S 1120 260 1196 260" fill="none" stroke="#B9A98B" stroke-width="1.5"/>
+    <path d="M 844 280 C 920 280 940 324 1020 324 S 1120 280 1196 280" fill="none" stroke="#B9A98B" stroke-width="1.5"/>
+    <path d="M 844 300 C 920 300 940 336 1020 336 S 1120 300 1196 300" fill="none" stroke="#B9A98B" stroke-width="1.5"/>
+    <path d="M 844 320 C 920 320 940 348 1020 348 S 1120 320 1196 320" fill="none" stroke="#B9A98B" stroke-width="1.5"/>
+    <path d="M 844 340 C 920 340 940 360 1020 360 S 1120 340 1196 340" fill="none" stroke="#B9A98B" stroke-width="1.5"/>
+    <path d="M 844 360 C 920 360 940 372 1020 372 S 1120 360 1196 360" fill="none" stroke="#B9A98B" stroke-width="1.5"/>
+    <path d="M 844 380 C 920 380 940 384 1020 384 S 1120 380 1196 380" fill="none" stroke="#B9A98B" stroke-width="1.5"/>
+    <text x="876" y="468" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, SimSun, serif" font-size="24" font-weight="400" fill="#1B1917">正是那一点阻力，<tspan x="876" dy="42">让他感觉到</tspan><tspan x="876" dy="42">木纹的走向。</tspan></text>
+  </g>
+  <g id="folio" data-pptx-role="footer" data-pptx-bounds="84 628 1112 40">
+    <rect x="84" y="628" width="1112" height="1" fill="#C9BFA9"/>
+    <text x="84" y="658" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#5F584F">林澄 · 行业分享会</text>
+    <text x="1196" y="658" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#5F584F" text-anchor="end">03 / 08</text>
+  </g>
+</svg>

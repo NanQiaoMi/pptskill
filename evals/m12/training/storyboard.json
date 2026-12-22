@@ -1,0 +1,525 @@
+{
+  "deck": "m12-training",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "apple",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "学完能独立完成一次低风险变更发布。",
+      "content_units": [
+        "u02",
+        "u03"
+      ],
+      "fit_reason": "封面页。",
+      "content": {
+        "kicker": "新员工培训 · 工程",
+        "headline": "安全地发布一次线上变更",
+        "subtitle": "入职 30 天内的工程师"
+      },
+      "hierarchy": [
+        "headline",
+        "subtitle"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          }
+        ],
+        "transition": "none"
+      },
+      "notes": "说明今天的学习目标。",
+      "design_intent": {
+        "focal": "安全地发布一次线上变更",
+        "feeling": "专注",
+        "reading_path": "headline→subtitle",
+        "whitespace": "generous"
+      }
+    },
+    {
+      "id": "02_why",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "去年 47 次线上事故中 29 次由变更引起，其中 21 次跳过了流程。",
+      "content_units": [
+        "u04"
+      ],
+      "fit_reason": "核心单元带一个占比，数字当主角。",
+      "content": {
+        "metric": "62%",
+        "label": "线上事故由变更引起",
+        "support": [
+          "去年 47 次事故中的 29 次",
+          "其中 21 次跳过了流程"
+        ]
+      },
+      "hierarchy": [
+        "metric",
+        "label",
+        "support"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "label",
+            "role": "secondary"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "数字说明流程的价值。",
+      "copy": {
+        "headline": "六成事故来自变更",
+        "hero": "62%",
+        "support": [
+          "47 次事故中的 29 次"
+        ],
+        "emphasis": [
+          "21 次"
+        ]
+      },
+      "design_intent": {
+        "focal": "62%",
+        "feeling": "震撼",
+        "reading_path": "hero→label→support",
+        "whitespace": "generous"
+      }
+    },
+    {
+      "id": "03_principle",
+      "role": "content",
+      "archetype": "statement",
+      "message": "流程是为了让出错时损失可控。",
+      "content_units": [
+        "u05"
+      ],
+      "fit_reason": "一句判断，承接上一页的压力。",
+      "content": {
+        "headline": "让损失可控",
+        "support": "流程不是为了慢。"
+      },
+      "hierarchy": [
+        "headline",
+        "support"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "support",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "过渡到五步法。",
+      "copy": {
+        "headline": "让损失可控",
+        "hero": "让损失可控",
+        "support": [
+          "流程不是为了慢"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "让损失可控",
+        "feeling": "释然",
+        "reading_path": "hero→support",
+        "whitespace": "generous"
+      }
+    },
+    {
+      "id": "04_five_steps",
+      "role": "content",
+      "archetype": "process-flow",
+      "message": "每次发布都走五步：变更单、审查、预发、灰度、观察。",
+      "content_units": [
+        "u06"
+      ],
+      "fit_reason": "五个有先后的步骤，必须在一页里看到全景；风格虽不偏好流程图，教学需要优先。",
+      "content": {
+        "headline": "发布五步法",
+        "steps": [
+          "写变更单｜改了什么、影响谁、如何回滚",
+          "代码审查｜至少 1 名同组工程师批准",
+          "预发验证｜自动化回归约 15 分钟",
+          "灰度发布｜5% → 50% → 全量",
+          "发布后观察｜全量后 2 小时盯告警"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "steps"
+      ],
+      "density": "dense",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "steps",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "先给全景，再展开关键步骤。",
+      "copy": {
+        "headline": "发布五步法",
+        "hero": "发布五步法",
+        "support": [
+          "没有回滚方案不批准"
+        ],
+        "emphasis": [
+          "灰度发布"
+        ]
+      },
+      "design_intent": {
+        "focal": "发布五步法",
+        "feeling": "专注",
+        "reading_path": "headline→steps",
+        "whitespace": "compact"
+      }
+    },
+    {
+      "id": "05_canary",
+      "role": "content",
+      "archetype": "timeline",
+      "message": "灰度按 5% 观察 30 分钟、50% 再观察 30 分钟、最后全量。",
+      "content_units": [
+        "u06"
+      ],
+      "fit_reason": "三段流量按时间推进，时间线比流程图更能表达\"等\"。",
+      "content": {
+        "headline": "先放 5%，每步都等",
+        "steps": [
+          "5% 流量｜观察 30 分钟",
+          "50% 流量｜再观察 30 分钟",
+          "全量｜2 小时内盯住告警"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "timeline"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "timeline",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "观察时间不够就全量，是常见错误。",
+      "copy": {
+        "headline": "先放 5%，每步都等",
+        "hero": "5%",
+        "support": [
+          "每一步观察 30 分钟"
+        ],
+        "emphasis": [
+          "30 分钟"
+        ]
+      },
+      "design_intent": {
+        "focal": "5%",
+        "feeling": "冷静",
+        "reading_path": "hero→headline→timeline",
+        "whitespace": "balanced"
+      }
+    },
+    {
+      "id": "06_red_lines",
+      "role": "content",
+      "archetype": "three-pillar",
+      "message": "周五与节前不发布、窗口内不改库结构、回滚无需批准。",
+      "content_units": [
+        "u07"
+      ],
+      "fit_reason": "恰好三条并列规则。",
+      "content": {
+        "headline": "三条红线",
+        "pillars": [
+          "周五 16:00 后、节假日前一天不发布",
+          "发布窗口内不改数据库结构",
+          "回滚不需要任何人批准"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "pillars"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "pillars",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "紧急修复例外需值班经理批准。",
+      "copy": {
+        "headline": "三条红线",
+        "hero": "三条红线",
+        "support": [
+          "回滚不需要任何人批准"
+        ],
+        "emphasis": [
+          "16:00"
+        ]
+      },
+      "design_intent": {
+        "focal": "三条红线",
+        "feeling": "紧张",
+        "reading_path": "headline→pillars",
+        "whitespace": "balanced"
+      }
+    },
+    {
+      "id": "07_thresholds",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "错误率、P99 延迟、核心转化任一超过阈值即回滚。",
+      "content_units": [
+        "u08"
+      ],
+      "fit_reason": "三个阈值都是数字，错误率最先看，当主角。",
+      "content": {
+        "headline": "看到这些，立即回滚",
+        "rows": [
+          "错误率｜上升超过 0.5 个百分点",
+          "P99 延迟｜上升超过 20%",
+          "核心转化｜下降超过 1%"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "focus",
+        "others"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "focus",
+            "role": "hero"
+          },
+          {
+            "id": "others",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "阈值贴在工位。",
+      "copy": {
+        "headline": "看到这些，立即回滚",
+        "hero": "0.5 个百分点",
+        "support": [
+          "P99 延迟上升超过 20%",
+          "核心转化下降超过 1%"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "0.5 个百分点",
+        "feeling": "紧张",
+        "reading_path": "hero→headline→others",
+        "whitespace": "balanced"
+      }
+    },
+    {
+      "id": "08_mistakes",
+      "role": "content",
+      "archetype": "summary-takeaways",
+      "message": "别因改动小跳过预发、别缩短灰度观察、别先查因后回滚。",
+      "content_units": [
+        "u09"
+      ],
+      "fit_reason": "三条要点带一句证据，清单最好记。",
+      "content": {
+        "headline": "三个常见错误",
+        "list": [
+          "改动很小就跳过预发｜去年 8 次事故来自一行配置改动",
+          "观察时间不够就全量",
+          "先查原因，耽误了回滚"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "list"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "list",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "用去年真实事故举例。",
+      "copy": {
+        "headline": "三个常见错误",
+        "hero": "三个常见错误",
+        "support": [
+          "8 次事故来自一行配置改动"
+        ],
+        "emphasis": [
+          "8 次"
+        ]
+      },
+      "design_intent": {
+        "focal": "三个常见错误",
+        "feeling": "冷静",
+        "reading_path": "headline→list",
+        "whitespace": "balanced"
+      }
+    },
+    {
+      "id": "09_rollback_first",
+      "role": "content",
+      "archetype": "callout-focus",
+      "message": "正确顺序永远是先回滚、再复盘。",
+      "content_units": [
+        "u09"
+      ],
+      "fit_reason": "从上一页的列表里抽出最重要的一条单独成页。",
+      "content": {
+        "headline": "先回滚，再复盘",
+        "support": "怀疑有问题，就回滚。"
+      },
+      "hierarchy": [
+        "headline",
+        "support"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "support",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "全场最重要的一句话。",
+      "copy": {
+        "headline": "先回滚，再复盘",
+        "hero": "先回滚",
+        "support": [
+          "怀疑有问题，就回滚"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "先回滚",
+        "feeling": "权威",
+        "reading_path": "hero→support",
+        "whitespace": "generous"
+      }
+    },
+    {
+      "id": "10_practice",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "用最后 10 分钟在沙箱完成一次发布并触发一次回滚。",
+      "content_units": [
+        "u10"
+      ],
+      "fit_reason": "结尾页。",
+      "content": {
+        "headline": "现在，动手发布一次",
+        "cta": [
+          "在沙箱完成一次完整发布",
+          "故意触发一次回滚"
+        ],
+        "meta": "练习 10 分钟"
+      },
+      "hierarchy": [
+        "headline",
+        "cta"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "cta",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "助教巡场。",
+      "design_intent": {
+        "focal": "现在，动手发布一次",
+        "feeling": "好奇",
+        "reading_path": "headline→cta",
+        "whitespace": "generous"
+      }
+    }
+  ]
+}

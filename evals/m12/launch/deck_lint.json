@@ -1,0 +1,111 @@
+{
+  "ok": false,
+  "findings": [
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 01_cover.svg",
+      "slide_id": "01_cover",
+      "details": {
+        "alignment_error": "missing SVG page: 01_cover.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 02_commute.svg",
+      "slide_id": "02_commute",
+      "details": {
+        "alignment_error": "missing SVG page: 02_commute.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 03_volume.svg",
+      "slide_id": "03_volume",
+      "details": {
+        "alignment_error": "missing SVG page: 03_volume.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 04_claim.svg",
+      "slide_id": "04_claim",
+      "details": {
+        "alignment_error": "missing SVG page: 04_claim.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 05_reveal.svg",
+      "slide_id": "05_reveal",
+      "details": {
+        "alignment_error": "missing SVG page: 05_reveal.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 06_battery.svg",
+      "slide_id": "06_battery",
+      "details": {
+        "alignment_error": "missing SVG page: 06_battery.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 07_result.svg",
+      "slide_id": "07_result",
+      "details": {
+        "alignment_error": "missing SVG page: 07_result.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 08_price.svg",
+      "slide_id": "08_price",
+      "details": {
+        "alignment_error": "missing SVG page: 08_price.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "SVG page count 0 does not match storyboard slide count 8",
+      "details": {
+        "alignment_error": "SVG page count 0 does not match storyboard slide count 8"
+      }
+    }
+  ],
+  "summary": {
+    "errors": 9,
+    "warnings": 0,
+    "total": 9,
+    "ok": false,
+    "scope": "full",
+    "by_code": {
+      "GROUP_ID_MISMATCH": 9
+    },
+    "by_layer": {
+      "svg": {
+        "error": 9,
+        "warning": 0,
+        "total": 9
+      }
+    }
+  }
+}

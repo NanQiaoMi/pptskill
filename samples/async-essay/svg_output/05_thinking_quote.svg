@@ -11,7 +11,7 @@
   </g>
 
   <g id="quote" data-pptx-bounds="84 204 716 248">
-    <text x="84" y="256" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="42" font-weight="600" letter-spacing="-0.5" fill="#1B1917">当团队用实时打断代替深度阅读，<tspan x="84" dy="68">表面上沟通变快了，</tspan><tspan x="84" dy="68">实际上思考变浅了。</tspan></text>
+    <text x="84" y="256" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="42" font-weight="600" letter-spacing="-0.5" fill="#1B1917">当团队用实时打断代替深度阅读，<tspan x="84" dy="68">表面上沟通变快了，</tspan><tspan x="84" dy="88" font-size="66">实际上思考变浅了。</tspan></text>
   </g>
 
   <g id="attribution" data-pptx-bounds="84 476 716 112">
@@ -23,7 +23,7 @@
     <rect x="844" y="64" width="352" height="516" fill="#EDE5D6" />
     <rect x="844" y="64" width="352" height="3" fill="#A63D2F" />
     <text x="876" y="118" font-size="22" font-weight="600" fill="#A63D2F">复盘注脚</text>
-    <text x="876" y="218" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="84" font-weight="600" letter-spacing="-2" fill="#A63D2F">140</text>
+    <text x="876" y="218" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="42" font-weight="600" letter-spacing="-0.5" fill="#A63D2F">140</text>
     <text x="876" y="264" font-size="22" font-weight="500" fill="#5F584F">个产品迭代周期</text>
     <rect x="876" y="294" width="288" height="1" fill="#C9BFA9" />
     <text x="876" y="346" font-size="22" font-weight="400" fill="#1B1917">三年团队观察，<tspan x="876" dy="38">68% 对齐可转异步。</tspan></text>

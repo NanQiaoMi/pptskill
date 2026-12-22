@@ -1,0 +1,81 @@
+{
+  "ok": false,
+  "findings": [
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 01_cover.svg",
+      "slide_id": "01_cover",
+      "details": {
+        "alignment_error": "missing SVG page: 01_cover.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 02_checkin.svg",
+      "slide_id": "02_checkin",
+      "details": {
+        "alignment_error": "missing SVG page: 02_checkin.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 03_membership.svg",
+      "slide_id": "03_membership",
+      "details": {
+        "alignment_error": "missing SVG page: 03_membership.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 04_sync.svg",
+      "slide_id": "04_sync",
+      "details": {
+        "alignment_error": "missing SVG page: 04_sync.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 05_todos.svg",
+      "slide_id": "05_todos",
+      "details": {
+        "alignment_error": "missing SVG page: 05_todos.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "SVG page count 0 does not match storyboard slide count 5",
+      "details": {
+        "alignment_error": "SVG page count 0 does not match storyboard slide count 5"
+      }
+    }
+  ],
+  "summary": {
+    "errors": 6,
+    "warnings": 0,
+    "total": 6,
+    "ok": false,
+    "scope": "full",
+    "by_code": {
+      "GROUP_ID_MISMATCH": 6
+    },
+    "by_layer": {
+      "svg": {
+        "error": 6,
+        "warning": 0,
+        "total": 6
+      }
+    }
+  }
+}

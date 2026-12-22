@@ -210,6 +210,7 @@ $PY "$SKILL_DIR/scripts/content_analyze.py" validate "$DECK" --final
 `--final` 要求：
 - `status=reviewed`，`thesis` 与 `tone` 已填写；
 - 每条 `must_keep` 都被某个单元承载，且该单元被某页引用；
+- `must_keep` 里的数字要真的写在大纲正文里（备注不算），缺了会给警告：引用了单元不等于观众看得到；
 - 大纲引用的单元 ID 全部存在。
 
 `core` 单元未被引用时会给出警告：要么补进某页，要么在 G1 说明舍弃理由。

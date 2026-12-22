@@ -1,0 +1,103 @@
+{
+  "cases": [
+    {
+      "case": "case-study",
+      "style": "杂志编辑风",
+      "slides": 9,
+      "diversity": 0.89,
+      "must_keep_rate": 1.0,
+      "number_trace_rate": 1.0,
+      "untraced_numbers": 0,
+      "fit_flags": 0,
+      "long_headlines": 0,
+      "lint_errors": null,
+      "lint_warnings": null,
+      "review_deck_avg": null,
+      "review_rounds": null
+    },
+    {
+      "case": "essay",
+      "style": "杂志编辑风",
+      "slides": 8,
+      "diversity": 0.88,
+      "must_keep_rate": 1.0,
+      "number_trace_rate": 1.0,
+      "untraced_numbers": 0,
+      "fit_flags": 0,
+      "long_headlines": 0,
+      "lint_errors": 0,
+      "lint_warnings": 0,
+      "review_deck_avg": 4.3,
+      "review_rounds": 1
+    },
+    {
+      "case": "launch",
+      "style": "国内大厂发布会",
+      "slides": 8,
+      "diversity": 0.75,
+      "must_keep_rate": 1.0,
+      "number_trace_rate": 1.0,
+      "untraced_numbers": 0,
+      "fit_flags": 0,
+      "long_headlines": 0,
+      "lint_errors": null,
+      "lint_warnings": null,
+      "review_deck_avg": null,
+      "review_rounds": null
+    },
+    {
+      "case": "meeting-notes",
+      "style": "瑞士极简 / 数据新闻",
+      "slides": 6,
+      "diversity": 1.0,
+      "must_keep_rate": 1.0,
+      "number_trace_rate": 1.0,
+      "untraced_numbers": 0,
+      "fit_flags": 0,
+      "long_headlines": 0,
+      "lint_errors": null,
+      "lint_warnings": null,
+      "review_deck_avg": null,
+      "review_rounds": null
+    },
+    {
+      "case": "ops-review",
+      "style": "瑞士极简 / 数据新闻",
+      "slides": 9,
+      "diversity": 0.78,
+      "must_keep_rate": 1.0,
+      "number_trace_rate": 1.0,
+      "untraced_numbers": 0,
+      "fit_flags": 0,
+      "long_headlines": 0,
+      "lint_errors": 0,
+      "lint_warnings": 0,
+      "review_deck_avg": 4.07,
+      "review_rounds": 1
+    },
+    {
+      "case": "training",
+      "style": "苹果发布会式",
+      "slides": 10,
+      "diversity": 1.0,
+      "must_keep_rate": 1.0,
+      "number_trace_rate": 1.0,
+      "untraced_numbers": 0,
+      "fit_flags": 0,
+      "long_headlines": 0,
+      "lint_errors": null,
+      "lint_warnings": null,
+      "review_deck_avg": null,
+      "review_rounds": null
+    }
+  ],
+  "aggregate": {
+    "cases": 6,
+    "must_keep_rate": 1.0,
+    "number_trace_rate": 1.0,
+    "untraced_numbers": 0,
+    "fit_flags": 0,
+    "long_headlines": 0,
+    "review_deck_avg": 4.185
+  }
+}

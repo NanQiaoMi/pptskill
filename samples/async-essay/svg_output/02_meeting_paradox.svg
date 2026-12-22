@@ -10,7 +10,7 @@
     <text x="124" y="584" font-size="16" font-weight="500" fill="#5F584F">图 02 · 同步对齐会</text>
   </g>
 
-  <g id="kicker" data-pptx-bounds="688 64 508 32">
+  <g id="kicker" data-pptx-role="header" data-pptx-bounds="688 64 508 32">
     <text x="688" y="88" font-size="16" font-weight="600" letter-spacing="1.2" fill="#A63D2F">卷一 · 现状观察</text>
   </g>
 
@@ -25,10 +25,10 @@
 
   <g id="metrics" data-pptx-bounds="688 432 508 128">
     <rect x="688" y="436" width="508" height="1" fill="#C9BFA9" />
-    <text x="688" y="496" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="44" font-weight="600" fill="#A63D2F">3 年</text>
+    <text x="688" y="496" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="34" font-weight="600" fill="#A63D2F">3 年</text>
     <text x="688" y="534" font-size="22" font-weight="400" fill="#5F584F">团队持续观察周期</text>
     <rect x="932" y="456" width="1" height="84" fill="#C9BFA9" />
-    <text x="960" y="496" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="44" font-weight="600" fill="#1B1917">30 分钟</text>
+    <text x="960" y="496" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="34" font-weight="600" fill="#1B1917">30 分钟</text>
     <text x="960" y="534" font-size="22" font-weight="400" fill="#5F584F">高频对齐单场切片</text>
     <rect x="688" y="556" width="508" height="1" fill="#C9BFA9" />
   </g>

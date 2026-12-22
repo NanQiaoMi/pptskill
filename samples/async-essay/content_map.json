@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "status": "reviewed",
+  "sources": [
+    {
+      "id": "s1",
+      "path": "input-article.md",
+      "sha256": "786c612226d2c4d69e14b6fec835fefc14c808efc4ae14b55a3338b434bb7734"
+    }
+  ],
+  "deck": {
+    "thesis": "写作即思考，阅读即对齐",
+    "tone": [
+      "reflective",
+      "analytical"
+    ],
+    "data_density": 16.57,
+    "quote_ratio": 0.143,
+    "image_availability": "none"
+  },
+  "units": [
+    {
+      "id": "u01",
+      "source": "s1",
+      "lines": [
+        3,
+        3
+      ],
+      "section": "为什么好文档胜过十场同步会议",
+      "excerpt": "过去三年里，我们在工程与产品团队中观察到一个反复出现的现象：日程表被半小时一场的对齐会填满，但真正推动项目前进的决策却越来越少。",
+      "shape": "claim",
+      "weight": "core",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": [
+        0
+      ]
+    },
+    {
+      "id": "u02",
+      "source": "s1",
+      "lines": [
+        7,
+        7
+      ],
+      "section": "为什么好文档胜过十场同步会议 / 一、同步会议的隐性税",
+      "excerpt": "根据我们对 140 个产品迭代周期的复盘，**68% 的同步对齐会可以被一份结构清晰的异步备忘录替代**。",
+      "shape": "quantity",
+      "weight": "core",
+      "emotion": "aspiration",
+      "numbers": [
+        {
+          "raw": "140 个",
+          "value": "140",
+          "unit": "个",
+          "context": "根据我们对 140 个产品迭代周期的复盘"
+        },
+        {
+          "raw": "68%",
+          "value": "68",
+          "unit": "%",
+          "context": "**68% 的同步对齐会可以被一份结构清晰的异步备忘录替代**"
+        }
+      ],
+      "must_keep": [
+        1
+      ]
+    },
+    {
+      "id": "u03",
+      "source": "s1",
+      "lines": [
+        7,
+        7
+      ],
+      "section": "为什么好文档胜过十场同步会议 / 一、同步会议的隐性税",
+      "excerpt": "同步会议把每个人的注意力切成 30 分钟的碎片，同时迫使不善即兴发言的成员保持沉默。",
+      "shape": "parallel",
+      "weight": "core",
+      "emotion": "neutral",
+      "numbers": [
+        {
+          "raw": "30 分钟",
+          "value": "30",
+          "unit": "分钟",
+          "context": "同步会议把每个人的注意力切成 30 分钟的碎片"
+        }
+      ],
+      "must_keep": [
+        2
+      ],
+      "items": [
+        "把每个人的注意力切成 30 分钟的碎片",
+        "迫使不善即兴发言的成员保持沉默"
+      ]
+    },
+    {
+      "id": "u04",
+      "source": "s1",
+      "lines": [
+        9,
+        9
+      ],
+      "section": "为什么好文档胜过十场同步会议 / 一、同步会议的隐性税",
+      "excerpt": "“当团队用实时打断代替深度阅读，表面上沟通变快了，实际上思考变浅了。”",
+      "shape": "quote",
+      "weight": "core",
+      "emotion": "tension",
+      "numbers": [],
+      "must_keep": [
+        3
+      ]
+    },
+    {
+      "id": "u05",
+      "source": "s1",
+      "lines": [
+        13,
+        13
+      ],
+      "section": "为什么好文档胜过十场同步会议 / 二、写作即思考，阅读即对齐",
+      "excerpt": "把模糊的口头共识写成 1 页纸、带有明确反对意见与取舍表的数据备忘录，迫使作者在发出前就补全逻辑漏洞。",
+      "shape": "claim",
+      "weight": "core",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": [
+        4
+      ]
+    },
+    {
+      "id": "u06",
+      "source": "s1",
+      "lines": [
+        13,
+        13
+      ],
+      "section": "为什么好文档胜过十场同步会议 / 二、写作即思考，阅读即对齐",
+      "excerpt": "一次异步静默阅读平均只需 12 分钟，却能让跨时区成员获得完全一致的上下文。",
+      "shape": "quantity",
+      "weight": "core",
+      "emotion": "neutral",
+      "numbers": [
+        {
+          "raw": "12 分钟",
+          "value": "12",
+          "unit": "分钟",
+          "context": "一次异步静默阅读平均只需 12 分钟"
+        }
+      ],
+      "must_keep": [
+        5
+      ]
+    },
+    {
+      "id": "u07",
+      "source": "s1",
+      "lines": [
+        17,
+        19
+      ],
+      "section": "为什么好文档胜过十场同步会议 / 三、从明天开始的三条规则",
+      "excerpt": "会前无 1 页备忘录，不排期任何超过 3 人的决策会。\n前 10 分钟全体静默阅读与批注，再针对分歧点口头讨论。\n会后只沉淀结论与负责人，让文档成为唯一事实源。",
+      "shape": "parallel",
+      "weight": "core",
+      "emotion": "neutral",
+      "numbers": [
+        {
+          "raw": "3 人",
+          "value": "3",
+          "unit": "人",
+          "context": "不排期任何超过 3 人的决策会"
+        },
+        {
+          "raw": "10 分钟",
+          "value": "10",
+          "unit": "分钟",
+          "context": "前 10 分钟全体静默阅读与批注"
+        }
+      ],
+      "must_keep": [
+        6
+      ],
+      "items": [
+        "会前无 1 页备忘录，不排期任何超过 3 人的决策会。",
+        "前 10 分钟全体静默阅读与批注，再针对分歧点口头讨论。",
+        "会后只沉淀结论与负责人，让文档成为唯一事实源。"
+      ]
+    }
+  ]
+}

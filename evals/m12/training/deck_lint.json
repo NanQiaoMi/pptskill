@@ -1,0 +1,131 @@
+{
+  "ok": false,
+  "findings": [
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 01_cover.svg",
+      "slide_id": "01_cover",
+      "details": {
+        "alignment_error": "missing SVG page: 01_cover.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 02_why.svg",
+      "slide_id": "02_why",
+      "details": {
+        "alignment_error": "missing SVG page: 02_why.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 03_principle.svg",
+      "slide_id": "03_principle",
+      "details": {
+        "alignment_error": "missing SVG page: 03_principle.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 04_five_steps.svg",
+      "slide_id": "04_five_steps",
+      "details": {
+        "alignment_error": "missing SVG page: 04_five_steps.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 05_canary.svg",
+      "slide_id": "05_canary",
+      "details": {
+        "alignment_error": "missing SVG page: 05_canary.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 06_red_lines.svg",
+      "slide_id": "06_red_lines",
+      "details": {
+        "alignment_error": "missing SVG page: 06_red_lines.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 07_thresholds.svg",
+      "slide_id": "07_thresholds",
+      "details": {
+        "alignment_error": "missing SVG page: 07_thresholds.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 08_mistakes.svg",
+      "slide_id": "08_mistakes",
+      "details": {
+        "alignment_error": "missing SVG page: 08_mistakes.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 09_rollback_first.svg",
+      "slide_id": "09_rollback_first",
+      "details": {
+        "alignment_error": "missing SVG page: 09_rollback_first.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "missing SVG page: 10_practice.svg",
+      "slide_id": "10_practice",
+      "details": {
+        "alignment_error": "missing SVG page: 10_practice.svg"
+      }
+    },
+    {
+      "code": "GROUP_ID_MISMATCH",
+      "severity": "error",
+      "owning_layer": "svg",
+      "message": "SVG page count 0 does not match storyboard slide count 10",
+      "details": {
+        "alignment_error": "SVG page count 0 does not match storyboard slide count 10"
+      }
+    }
+  ],
+  "summary": {
+    "errors": 11,
+    "warnings": 0,
+    "total": 11,
+    "ok": false,
+    "scope": "full",
+    "by_code": {
+      "GROUP_ID_MISMATCH": 11
+    },
+    "by_layer": {
+      "svg": {
+        "error": 11,
+        "warning": 0,
+        "total": 11
+      }
+    }
+  }
+}
