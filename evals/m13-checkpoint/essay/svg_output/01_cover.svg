@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="cover" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F0E6"/>
+  <g id="headline" data-pptx-bounds="84 176 500 260">
+    <text x="84" y="280" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, SimSun, serif" font-size="104" font-weight="600" letter-spacing="-2" fill="#1B1917">慢一点<tspan x="84" dy="128">的工具</tspan></text>
+  </g>
+  <g id="subtitle" data-pptx-bounds="84 456 500 150">
+    <text x="84" y="492" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="400" fill="#5F584F">为什么好软件应该让你停下来</text>
+    <rect x="84" y="540" width="64" height="3" fill="#A63D2F"/>
+    <text x="84" y="592" font-family="'Inter', 'Source Han Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="600" fill="#1B1917">林澄</text>
+  </g>
+  <g id="glyph" data-pptx-bounds="640 0 640 720">
+    <rect x="640" y="0" width="640" height="720" fill="#A63D2F"/>
+    <text x="710" y="536" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, SimSun, serif" font-size="500" font-weight="600" fill="#F5F0E6">慢</text>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <g id="headline" data-pptx-bounds="64 48 1152 104">
+    <rect x="64" y="48" width="48" height="4" fill="#D92B2B"/>
+    <text x="64" y="112" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="44" font-weight="700" fill="#0F0F10" letter-spacing="-0.6">增长几乎全部来自外卖与小程序</text>
+    <rect x="64" y="140" width="1152" height="2" fill="#0F0F10"/>
+  </g>
+  <g id="insight" data-pptx-bounds="54 176 440 400">
+    <text x="64" y="216" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="600" fill="#52525B">外卖占营收</text>
+    <text x="58" y="346" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="136" font-weight="700" fill="#D92B2B" letter-spacing="-5">34.1%</text>
+    <text x="64" y="410" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="400" fill="#0F0F10">首次突破三分之一；<tspan x="64" dy="38">堂食同店销售额下降 6.8%。</tspan></text>
+  </g>
+  <g id="chart" data-pptx-bounds="540 176 676 86">
+    <text x="540" y="200" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="600" fill="#52525B">Q3 营收（万元）</text>
+    <text x="1216" y="242" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="500" fill="#52525B" text-anchor="end">同比</text>
+  </g>
+  <g id="chart-r1" data-pptx-bounds="540 262 676 78.5">
+    <rect x="674.4" y="283.2" width="329.4" height="36" fill="#A1A1AA"/>
+    <text x="540" y="309.2" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="400" fill="#52525B">堂食</text>
+    <text x="1017.8" y="309.2" font-family="'Inter', 'Source Han Sans SC', 'Consolas', 'Segoe UI', 'Arial', sans-serif" font-size="22" font-weight="600" fill="#52525B">8,120</text>
+    <text x="1216" y="309.2" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="500" fill="#52525B" text-anchor="end">-6.8%</text>
+    <line x1="674.4" y1="262" x2="674.4" y2="340.5" stroke="#0F0F10" stroke-width="1.5"/>
+  </g>
+  <g id="chart-r2-focus" data-pptx-bounds="540 340.5 676 78.5">
+    <rect x="674.4" y="361.8" width="257.6" height="36" fill="#D92B2B"/>
+    <text x="540" y="387.7" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">外卖</text>
+    <text x="946" y="389.1" font-family="'Inter', 'Source Han Sans SC', 'Consolas', 'Segoe UI', 'Arial', sans-serif" font-size="26" font-weight="700" fill="#D92B2B">6,350</text>
+    <text x="1216" y="387.7" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#0F0F10" text-anchor="end">+31.5%</text>
+    <line x1="674.4" y1="340.5" x2="674.4" y2="419" stroke="#0F0F10" stroke-width="1.5"/>
+  </g>
+  <g id="chart-r3" data-pptx-bounds="540 419 676 78.5">
+    <rect x="674.4" y="440.2" width="138.3" height="36" fill="#A1A1AA"/>
+    <text x="540" y="466.2" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="400" fill="#52525B">小程序自提</text>
+    <text x="826.7" y="466.2" font-family="'Inter', 'Source Han Sans SC', 'Consolas', 'Segoe UI', 'Arial', sans-serif" font-size="22" font-weight="600" fill="#52525B">3,410</text>
+    <text x="1216" y="466.2" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="500" fill="#52525B" text-anchor="end">+48.2%</text>
+    <line x1="674.4" y1="419" x2="674.4" y2="497.5" stroke="#0F0F10" stroke-width="1.5"/>
+  </g>
+  <g id="chart-r4" data-pptx-bounds="540 497.5 676 78.5">
+    <rect x="674.4" y="518.8" width="29.2" height="36" fill="#A1A1AA"/>
+    <text x="540" y="544.7" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="400" fill="#52525B">企业团购</text>
+    <text x="717.6" y="544.7" font-family="'Inter', 'Source Han Sans SC', 'Consolas', 'Segoe UI', 'Arial', sans-serif" font-size="22" font-weight="600" fill="#52525B">720</text>
+    <text x="1216" y="544.7" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="500" fill="#52525B" text-anchor="end">+3.1%</text>
+    <line x1="674.4" y1="497.5" x2="674.4" y2="576" stroke="#0F0F10" stroke-width="1.5"/>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 608 1152 52">
+    <rect x="64" y="608" width="1152" height="1" fill="#D4D4D8"/>
+    <text x="64" y="644" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#52525B">单位：万元；同比为与上年同期相比</text>
+    <text x="1216" y="644" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#52525B" text-anchor="end">03 / 09</text>
+  </g>
+</svg>

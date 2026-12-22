@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F5F7"/>
+  <g id="headline" data-pptx-bounds="100 80 620 80">
+    <text x="100" y="128" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="48" font-weight="700" letter-spacing="-1" fill="#1D1D1F">先放 5%，每步都等</text>
+  </g>
+  <g id="timeline" data-pptx-bounds="100 168 1080 432">
+    <rect x="100" y="576" width="360" height="16" fill="#A9C9EE"/>
+    <rect x="460" y="432" width="360" height="160" fill="#5B9BE0"/>
+    <rect x="820" y="272" width="360" height="320" fill="#0066CC"/>
+    <text x="96" y="492" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="128" font-weight="700" letter-spacing="-4" fill="#0066CC">5%</text>
+    <text x="100" y="540" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="500" fill="#1D1D1F">观察 30 分钟</text>
+    <text x="460" y="368" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="48" font-weight="700" fill="#1D1D1F">50%</text>
+    <text x="460" y="408" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="500" fill="#1D1D1F">再观察 30 分钟</text>
+    <text x="820" y="208" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="48" font-weight="700" fill="#1D1D1F">全量</text>
+    <text x="938" y="208" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="500" fill="#1D1D1F">2 小时内盯住告警</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="100 624 1080 32">
+    <text x="100" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">柱高按放出的流量比例绘制</text>
+    <text x="1180" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">05 / 10</text>
+  </g>
+</svg>

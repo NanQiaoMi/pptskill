@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0066CC"/>
+  <g id="headline" data-pptx-bounds="80 176 1100 300">
+    <text x="88" y="400" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="256" font-weight="700" letter-spacing="-10" fill="#FFFFFF">先回滚</text>
+    <text x="900" y="400" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="88" font-weight="700" letter-spacing="-3" fill="#BFDCFA">再复盘</text>
+  </g>
+  <g id="support" data-pptx-bounds="100 492 1080 60">
+    <text x="100" y="532" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="32" font-weight="500" fill="#FFFFFF">怀疑有问题，就回滚。</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="100 624 1080 32">
+    <text x="100" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#FFFFFF">新员工培训 · 工程</text>
+    <text x="1180" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#FFFFFF">09 / 10</text>
+  </g>
+</svg>

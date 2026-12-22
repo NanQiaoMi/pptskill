@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="cover" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <g id="kicker" data-pptx-role="header" data-pptx-bounds="64 48 500 84">
+    <rect x="64" y="56" width="48" height="6" fill="#D92B2B"/>
+    <text x="64" y="108" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="600" fill="#52525B">2026 Q3 经营复盘 · 董事会</text>
+  </g>
+  <g id="headline" data-pptx-bounds="64 224 520 240">
+    <text x="64" y="312" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="80" font-weight="700" letter-spacing="-1.5" fill="#0F0F10">增长靠外卖，<tspan x="64" dy="100">堂食在失血</tspan></text>
+  </g>
+  <g id="growth-chart" data-pptx-bounds="608 0 672 720">
+    <rect x="608" y="0" width="672" height="720" fill="#0F0F10"/>
+    <text x="672" y="108" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="500" fill="#D4D4D8">分渠道营收同比</text>
+    <rect x="672" y="499" width="532" height="2" fill="#FFFFFF"/>
+    <rect x="672" y="500" width="112" height="48" fill="#D92B2B"/>
+    <text x="672" y="484" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="28" font-weight="700" fill="#FF6B6B">-6.8%</text>
+    <text x="672" y="588" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="500" fill="#FFFFFF">堂食</text>
+    <rect x="812" y="280" width="112" height="220" fill="#FFFFFF"/>
+    <text x="812" y="264" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">+31.5%</text>
+    <text x="812" y="588" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="500" fill="#FFFFFF">外卖</text>
+    <rect x="952" y="163" width="112" height="337" fill="#FFFFFF"/>
+    <text x="952" y="147" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">+48.2%</text>
+    <text x="952" y="588" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="500" fill="#FFFFFF">自提</text>
+    <rect x="1092" y="478" width="112" height="22" fill="#71717A"/>
+    <text x="1092" y="462" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">+3.1%</text>
+    <text x="1092" y="588" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="500" fill="#D4D4D8">团购</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 616 480 44">
+    <text x="64" y="644" font-family="'Inter', 'Source Han Sans SC', 'Arial', 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" fill="#52525B">青岚咖啡 · 内部资料</text>
+  </g>
+</svg>

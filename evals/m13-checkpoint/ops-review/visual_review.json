@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "deck": "m12-ops-review",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-22T14:11:32Z",
+      "reviewer": "agent",
+      "notes": "M13 检查点首轮；作者自评，打分前按自动检查和截图修过两次；未改动的页沿用 PR T 分数",
+      "input_file": "work/m13cp-ops-review/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "swiss-data/cover-hero",
+        "02_revenue": "swiss-data/big-kpi",
+        "03_channels": "swiss-data/data-spotlight",
+        "04_delivery_margin": "swiss-data/two-column-compare",
+        "05_weak_stores": "swiss-data/data-spotlight",
+        "06_retention": null,
+        "07_costs": "swiss-data/big-kpi",
+        "08_q4_actions": "swiss-data/table-matrix",
+        "09_decision": null
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "左侧判断与右侧黑底柱图同样重，视线先落在图上再回标题"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左半幅宽松，右半幅图形饱满"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "柱图基线与标题没有共同的水平线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "80px 标题断在逗号处，柱上数值统一"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红色只给负增长的堂食"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四根柱直接画出“外卖涨、堂食跌”，封面本身就是论据"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "黑白红与内页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题与红柱远看都能认出"
+            }
+          },
+          "overall_note": "均分 4.50。优势：80px 标题断在逗号处，柱上数值统一；短板：左侧判断与右侧黑底柱图同样重，视线先落在图上再回标题。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "左侧判断与右侧黑底柱图同样重，视线先落在图上再回标题"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_revenue": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1.86 最大，单位紧跟"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "数字、判断、进度条三段间距清楚"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "进度条与版心同宽"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "三档字号，单位贴近数字"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红色用于缺口与完成率"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "进度条按 90.7% 真实比例画出缺口"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "与全套一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "1.86 亿元一眼可读"
+            }
+          },
+          "overall_note": "均分 4.25。优势：1.86 最大，单位紧跟；短板：数字、判断、进度条三段间距清楚。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.86 最大，单位紧跟"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_channels": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "34.1% 与唯一红条互相指向"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左栏与图表间距约 100px"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "条、数值、同比三列对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "三档字号，图表标签统一"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有外卖用红"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "横条配同比列，直接标数值"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "无图例，数据新闻写法"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "红条与大数字远看可辨"
+            }
+          },
+          "overall_note": "均分 4.38。优势：34.1% 与唯一红条互相指向；短板：左栏与图表间距约 100px。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "34.1% 与唯一红条互相指向"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_delivery_margin": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "大号 7 为主，右侧红柱也较重"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "图表标题与 41.0 已分开"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "图表顶边与左栏标签接近但差约 8px"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "单位离 7 略近、字号差大"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红色用于 7 与外卖"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "两根柱如实比较单均价，但主角 7 本身没有图"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "与全套一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "7 与两根柱可辨"
+            }
+          },
+          "overall_note": "均分 4.00。优势：大号 7 为主，右侧红柱也较重；短板：大号 7 为主，右侧红柱也较重。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "大号 7 为主，右侧红柱也较重"
+          },
+          "page_avg": 4.0,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_weak_stores": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1,240 与 38 个红格同时说明问题"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左栏下方留白"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "点阵 28 列等距"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "三档字号"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红色只在亏损与 38 格"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "412 格一店一格，38 格标红，数据即画面"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "瑞士网格的典型用法"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "红格与数字远看可辨"
+            }
+          },
+          "overall_note": "均分 4.38。优势：1,240 与 38 个红格同时说明问题；短板：左栏下方留白。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1,240 与 38 个红格同时说明问题"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_retention": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "29% 与下行斜线抓住视线"
+            },
+            "whitespace_breathing": {
+              "score": 3,
+              "observation": "大数字右侧离原因图约 60px，仍偏满"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两图标题顶边差约 4px"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "三档字号"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "两处红：29% 与新品太少，焦点略分散"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "斜线表现下滑，横条解释原因"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "与全套一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "斜线与 29% 可辨"
+            }
+          },
+          "overall_note": "均分 4.00。优势：29% 与下行斜线抓住视线；短板：大数字右侧离原因图约 60px，仍偏满。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "29% 与下行斜线抓住视线"
+          },
+          "page_avg": 4.0,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_costs": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "+22% 最先被看到"
+            },
+            "whitespace_breathing": {
+              "score": 3,
+              "observation": "大数字与柱图、右栏三块并排，偏满"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "柱图底边与左栏文字不齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "三档字号"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红色只在 +22% 与增量段"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "柱上红段等于涨幅，但没有写数值"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "与全套一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "+22% 可辨"
+            }
+          },
+          "overall_note": "均分 4.00。优势：+22% 最先被看到；短板：大数字与柱图、右栏三块并排，偏满。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "+22% 最先被看到"
+          },
+          "page_avg": 4.0,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_q4_actions": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "红色 600 最先被看到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左侧浅底块饱满，右栏两组间距略紧"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "右栏两条起止线等宽，顶线与左块顶边对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "三档字号，单位紧跟数字"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红色用于 600 与两个目标值，共三处"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "38 格按 17/12/9 分色，另两项用起点到目标的线段"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "与 05 页的一店一格写法呼应"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "600 与 33%、15% 可辨，图例偏小"
+            }
+          },
+          "overall_note": "均分 4.12。优势：红色 600 最先被看到；短板：左侧浅底块饱满，右栏两组间距略紧。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红色 600 最先被看到"
+          },
+          "page_avg": 4.12,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_decision": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "“暂停”“批准”两词同大，焦点分成两个"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "红底下缘留有空带"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两列与版心左边线、中线对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "144px 动词配 36px 宾语，决定一眼读完"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "整页只有红与白"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "没有图形，靠红色半页和大字成画面"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "红色由点缀变成整块，比内页重"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "两个动词远看清楚"
+            }
+          },
+          "overall_note": "均分 4.38。优势：144px 动词配 36px 宾语，决定一眼读完；短板：“暂停”“批准”两词同大，焦点分成两个。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "“暂停”“批准”两词同大，焦点分成两个"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 9,
+        "passing_slides": 9,
+        "failing_slides": 0,
+        "deck_avg": 4.22,
+        "min_dimension_score": 3,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}
