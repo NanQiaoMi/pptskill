@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F5F7"/>
+  <g id="chart" data-pptx-bounds="84 64 720 552">
+    <path d="M100.0,240.5 L111.4,244.8 L122.8,245.7 L134.2,241.3 L145.6,233.3 L157.0,224.9 L168.4,218.3 L179.8,213.4 L191.2,209.3 L202.6,205.5 L214.0,201.6 L225.4,197.9 L236.8,194.6 L248.2,192.0 L259.6,190.3 L271.0,189.7 L282.4,189.9 L293.8,190.9 L305.2,192.4 L316.6,194.0 L328.0,195.5 L339.4,196.7 L350.8,197.6 L362.2,198.2 L373.6,198.5 L385.0,198.6 L396.4,198.7 L407.8,198.7 L419.2,198.7 L430.6,198.8 L442.0,199.0 L453.4,199.2 L464.8,199.6 L476.2,200.0 L487.6,200.5 L499.0,201.1 L510.4,201.8 L521.8,202.6 L533.2,203.4 L544.6,204.3 L556.0,205.3 L567.4,206.4 L578.8,207.5 L590.2,208.7 L601.6,210.0 L613.0,211.3 L624.4,212.6 L635.8,214.0 L647.2,215.4 L658.6,216.9 L670.0,218.4 L681.4,220.0 L692.8,221.8 L704.2,224.1 L715.6,227.2 L727.0,231.4 L738.4,236.4 L749.8,240.9 L761.2,243.6 L772.6,243.9 L784.0,242.5 L784,560 L100,560 Z" fill="#0066CC" fill-opacity="0.12"/>
+    <path d="M100.0,525.3 L111.4,524.9 L122.8,523.7 L134.2,519.9 L145.6,509.2 L157.0,484.4 L168.4,437.1 L179.8,364.4 L191.2,277.6 L202.6,203.8 L214.0,173.1 L225.4,198.7 L236.8,267.1 L248.2,347.9 L259.6,413.9 L271.0,453.6 L282.4,469.6 L293.8,470.2 L305.2,462.5 L316.6,450.8 L328.0,436.7 L339.4,421.1 L350.8,404.2 L362.2,386.5 L373.6,368.2 L385.0,349.8 L396.4,331.8 L407.8,314.7 L419.2,299.0 L430.6,285.3 L442.0,274.2 L453.4,265.8 L464.8,260.7 L476.2,259.0 L487.6,260.7 L499.0,265.8 L510.4,274.2 L521.8,285.3 L533.2,299.0 L544.6,314.7 L556.0,331.8 L567.4,349.8 L578.8,368.2 L590.2,386.5 L601.6,404.2 L613.0,421.1 L624.4,436.8 L635.8,451.1 L647.2,463.9 L658.6,475.2 L670.0,484.9 L681.4,493.2 L692.8,500.1 L704.2,505.8 L715.6,510.5 L727.0,514.2 L738.4,517.1 L749.8,519.3 L761.2,521.0 L772.6,522.3 L784.0,523.3" fill="none" stroke="#8E8E93" stroke-width="3"/>
+    <path d="M100.0,240.5 L111.4,244.8 L122.8,245.7 L134.2,241.3 L145.6,233.3 L157.0,224.9 L168.4,218.3 L179.8,213.4 L191.2,209.3 L202.6,205.5 L214.0,201.6 L225.4,197.9 L236.8,194.6 L248.2,192.0 L259.6,190.3 L271.0,189.7 L282.4,189.9 L293.8,190.9 L305.2,192.4 L316.6,194.0 L328.0,195.5 L339.4,196.7 L350.8,197.6 L362.2,198.2 L373.6,198.5 L385.0,198.6 L396.4,198.7 L407.8,198.7 L419.2,198.7 L430.6,198.8 L442.0,199.0 L453.4,199.2 L464.8,199.6 L476.2,200.0 L487.6,200.5 L499.0,201.1 L510.4,201.8 L521.8,202.6 L533.2,203.4 L544.6,204.3 L556.0,205.3 L567.4,206.4 L578.8,207.5 L590.2,208.7 L601.6,210.0 L613.0,211.3 L624.4,212.6 L635.8,214.0 L647.2,215.4 L658.6,216.9 L670.0,218.4 L681.4,220.0 L692.8,221.8 L704.2,224.1 L715.6,227.2 L727.0,231.4 L738.4,236.4 L749.8,240.9 L761.2,243.6 L772.6,243.9 L784.0,242.5" fill="none" stroke="#0066CC" stroke-width="5"/>
+    <line x1="100" y1="560" x2="784" y2="560" stroke="#1D1D1F" stroke-width="1.5"/>
+    <text x="100" y="112" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">相对强度，按波长</text>
+    <text x="784" y="196" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="700" fill="#0066CC">Lumen S1</text>
+    <text x="318" y="512" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="500" fill="#5C5C61">普通 LED 缺 490 nm</text>
+    <text x="100" y="592" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">400 nm</text>
+    <text x="784" y="592" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">700 nm</text>
+  </g>
+  <g id="headline" data-pptx-bounds="844 80 336 160">
+    <text x="844" y="132" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="44" font-weight="700" letter-spacing="-0.6" fill="#1D1D1F">补齐缺失的<tspan x="844" dy="58">那段青色光</tspan></text>
+  </g>
+  <g id="metric" data-pptx-bounds="844 276 336 164">
+    <text x="844" y="392" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="120" font-weight="700" letter-spacing="-4" fill="#0066CC">97<tspan font-size="44" dx="4">%</tspan></text>
+  </g>
+  <g id="insight" data-pptx-bounds="844 452 336 140">
+    <rect x="844" y="456" width="48" height="3" fill="#0066CC"/>
+    <text x="844" y="504" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">与正午日光光谱的<tspan x="844" dy="38">重合度，书页颜色</tspan><tspan x="844" dy="38">不再偏黄。</tspan></text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="100 624 1080 32">
+    <text x="100" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">示例实测口径：400–700 nm，5 nm 步进</text>
+    <text x="1180" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">10 / 12</text>
+  </g>
+</svg>

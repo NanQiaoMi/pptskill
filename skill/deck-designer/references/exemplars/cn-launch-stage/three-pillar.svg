@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <defs>
+    <radialGradient id="floor" cx="18%" cy="40%" r="44%"><stop offset="0%" stop-color="#22D3EE" stop-opacity="0.18"/><stop offset="55%" stop-color="#1D4ED8" stop-opacity="0.06"/><stop offset="100%" stop-color="#07090F" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#07090F"/>
+  <g id="stage-light" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">
+    <rect x="0" y="0" width="1280" height="720" fill="url(#floor)"/>
+  </g>
+  <g id="headline" data-pptx-bounds="80 72 1120 96">
+    <text x="80" y="136" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="56" font-weight="900" letter-spacing="-1" fill="#F8FAFC">一颗芯片，三重底气</text>
+  </g>
+  <g id="p1" data-pptx-bounds="80 224 340 360">
+    <rect x="80" y="236" width="16" height="16" fill="#22D3EE" fill-opacity="0.28"/>
+    <rect x="102" y="236" width="16" height="16" fill="#22D3EE" fill-opacity="0.28"/>
+    <rect x="124" y="236" width="16" height="16" fill="#22D3EE" fill-opacity="0.28"/>
+    <rect x="146" y="236" width="16" height="16" fill="#22D3EE" fill-opacity="0.28"/>
+    <rect x="168" y="236" width="16" height="16" fill="#22D3EE" fill-opacity="0.28"/>
+    <rect x="190" y="236" width="16" height="16" fill="#22D3EE" fill-opacity="0.95"/>
+    <rect x="80" y="258" width="16" height="16" fill="#22D3EE" fill-opacity="0.28"/>
+    <rect x="102" y="258" width="16" height="16" fill="#22D3EE" fill-opacity="0.28"/>
+    <rect x="124" y="258" width="16" height="16" fill="#22D3EE" fill-opacity="0.28"/>
+    <rect x="146" y="258" width="16" height="16" fill="#22D3EE" fill-opacity="0.28"/>
+    <rect x="168" y="258" width="16" height="16" fill="#22D3EE" fill-opacity="0.95"/>
+    <rect x="190" y="258" width="16" height="16" fill="#22D3EE" fill-opacity="0.95"/>
+    <rect x="80" y="280" width="16" height="16" fill="#22D3EE" fill-opacity="0.28"/>
+    <rect x="102" y="280" width="16" height="16" fill="#22D3EE" fill-opacity="0.28"/>
+    <rect x="124" y="280" width="16" height="16" fill="#22D3EE" fill-opacity="0.28"/>
+    <rect x="146" y="280" width="16" height="16" fill="#22D3EE" fill-opacity="0.95"/>
+    <rect x="168" y="280" width="16" height="16" fill="#22D3EE" fill-opacity="0.95"/>
+    <rect x="190" y="280" width="16" height="16" fill="#22D3EE" fill-opacity="0.95"/>
+    <rect x="80" y="302" width="16" height="16" fill="#22D3EE" fill-opacity="0.28"/>
+    <rect x="102" y="302" width="16" height="16" fill="#22D3EE" fill-opacity="0.28"/>
+    <rect x="124" y="302" width="16" height="16" fill="#22D3EE" fill-opacity="0.95"/>
+    <rect x="146" y="302" width="16" height="16" fill="#22D3EE" fill-opacity="0.95"/>
+    <rect x="168" y="302" width="16" height="16" fill="#22D3EE" fill-opacity="0.95"/>
+    <rect x="190" y="302" width="16" height="16" fill="#22D3EE" fill-opacity="0.95"/>
+    <rect x="80" y="324" width="16" height="16" fill="#22D3EE" fill-opacity="0.28"/>
+    <rect x="102" y="324" width="16" height="16" fill="#22D3EE" fill-opacity="0.95"/>
+    <rect x="124" y="324" width="16" height="16" fill="#22D3EE" fill-opacity="0.95"/>
+    <rect x="146" y="324" width="16" height="16" fill="#22D3EE" fill-opacity="0.95"/>
+    <rect x="168" y="324" width="16" height="16" fill="#22D3EE" fill-opacity="0.95"/>
+    <rect x="190" y="324" width="16" height="16" fill="#22D3EE" fill-opacity="0.95"/>
+    <rect x="80" y="346" width="16" height="16" fill="#22D3EE" fill-opacity="0.95"/>
+    <rect x="102" y="346" width="16" height="16" fill="#22D3EE" fill-opacity="0.95"/>
+    <rect x="124" y="346" width="16" height="16" fill="#22D3EE" fill-opacity="0.95"/>
+    <rect x="146" y="346" width="16" height="16" fill="#22D3EE" fill-opacity="0.95"/>
+    <rect x="168" y="346" width="16" height="16" fill="#22D3EE" fill-opacity="0.95"/>
+    <rect x="190" y="346" width="16" height="16" fill="#22D3EE" fill-opacity="0.95"/>
+    <text x="80" y="440" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="56" font-weight="900" letter-spacing="-1.5" fill="#22D3EE">1024 TOPS</text>
+    <text x="80" y="504" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="32" font-weight="700" fill="#F8FAFC">算得过来</text>
+    <text x="80" y="552" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#94A3B8">12 路视频同时处理，不丢帧</text>
+  </g>
+  <g id="p2" data-pptx-bounds="460 224 340 360">
+    <circle cx="524" cy="300" r="56" fill="none" stroke="#1E293B" stroke-width="14"/>
+    <path d="M524,244 A56,56 0 0 1 573.1,273.0" fill="none" stroke="#22D3EE" stroke-width="14"/>
+    <circle cx="524" cy="300" r="8" fill="#22D3EE"/>
+    <text x="460" y="440" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="56" font-weight="900" letter-spacing="-1.5" fill="#F8FAFC">11.8 ms</text>
+    <text x="460" y="504" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="32" font-weight="700" fill="#F8FAFC">反应更快</text>
+    <text x="460" y="552" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#94A3B8">看见到刹车，快过一次眨眼</text>
+  </g>
+  <g id="p3" data-pptx-bounds="840 224 340 360">
+    <circle cx="890" cy="300" r="46" fill="none" stroke="#22D3EE" stroke-width="12"/>
+    <circle cx="950" cy="300" r="46" fill="none" stroke="#22D3EE" stroke-width="12" stroke-opacity="0.45"/>
+    <text x="840" y="440" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="56" font-weight="900" letter-spacing="-1.5" fill="#F8FAFC">ASIL-D</text>
+    <text x="840" y="504" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="32" font-weight="700" fill="#F8FAFC">坏了也稳</text>
+    <text x="840" y="552" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#94A3B8">双核互为备份，单点失效不停</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="80 624 1120 32">
+    <text x="80" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#94A3B8">星衡 X3 · 示例实验室测试数据</text>
+    <text x="1200" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#94A3B8">09 / 12</text>
+  </g>
+</svg>

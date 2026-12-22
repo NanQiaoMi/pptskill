@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <g id="support" data-pptx-bounds="64 104 272 460">
+    <rect x="64" y="112" width="48" height="6" fill="#D92B2B"/>
+    <text x="64" y="176" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">为什么这样说</text>
+    <text x="64" y="220" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#52525B">换乘一次，走路<tspan x="64" dy="36">加候车平均要</tspan><tspan x="64" dy="36">6.2 分钟。</tspan></text>
+    <line x1="64" y1="352" x2="336" y2="352" stroke="#D4D4D8" stroke-width="1"/>
+    <text x="64" y="398" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">同样的时间</text>
+    <text x="64" y="442" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#52525B">快线列车能开出<tspan x="64" dy="36">整整 10 公里。</tspan></text>
+  </g>
+  <g id="headline" data-pptx-bounds="384 104 832 448">
+    <line x1="360" y1="112" x2="360" y2="564" stroke="#0F0F10" stroke-width="2"/>
+    <text x="400" y="208" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="112" font-weight="700" letter-spacing="-3" fill="#0F0F10">少换一次乘，<tspan x="400" dy="148">等于家门口</tspan><tspan x="400" dy="148">搬近十公里。</tspan></text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 624 1152 32">
+    <line x1="64" y1="624" x2="1216" y2="624" stroke="#D4D4D8" stroke-width="1"/>
+    <text x="64" y="650" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#52525B">口径：2026 Q1 换乘实测；快线平均运营时速 97 公里（示例数据）</text>
+    <text x="1216" y="650" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#52525B">11 / 12</text>
+  </g>
+</svg>

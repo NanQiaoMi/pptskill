@@ -2606,6 +2606,9 @@ def _check_whitespace_ratio(
     for rect in rects:
         if rect.in_footer or not rect.has_fill or rect.opacity < 0.15:
             continue
+        edges = (rect.left <= 1, rect.top <= 1, rect.right >= canvas_w - 1, rect.bottom >= canvas_h - 1)
+        if sum(edges) >= 2:
+            continue  # a colour ground running off the page is a second background, not a card
         add_box(rect.left, rect.top, rect.right, rect.bottom)
 
     # Also include filled circles/ellipses (excluding background/footer/faint shapes)
@@ -3579,7 +3582,7 @@ def _check_visual_craft(
                     slide_id=pair[1],
                     message=(
                         f"Slides {pair[0]} and {pair[1]} place the same kinds of blocks in the same positions "
-                        f"(similarity {similarity:.2f}, limit {threshold:g}). Change the composition of one: "
+                        f"(similarity {similarity:.2f}, limit {threshold:g}). Change `composition` of one (scripts/composition.py list): "
                         "move the focus, change the column ratio or use another carrier."
                     ),
                     details={"slides": pair, "similarity": round(similarity, 3), "limit": threshold},

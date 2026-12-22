@@ -32,3 +32,16 @@
 | `timeline` | 5 | 4 | 5 | 4 | 5 | 4 | 5 | 5 | **4.63** |
 | `summary-takeaways` | 4 | 5 | 5 | 4 | 5 | 4 | 5 | 4 | **4.50** |
 | **整套均值** | | | | | | | | | **4.67** |
+
+## 构图变体（M13 PR K）
+
+同一原型的另一种摆法，文件名为 `<原型>--<构图>`（默认构图不带后缀）。分镜写了 `composition` 时，画页规范和视觉评审会优先取对应的这一张。
+
+| 原型 | 构图 | 文件 | 教学要点 |
+|---|---|---|---|
+| `three-pillar` | `steps` | [SVG](three-pillar--steps.svg) · [PNG](three-pillar--steps.png) · [说明](three-pillar--steps.md) | 阶梯抬升：三级等比色块，底边出血 |
+| `data-spotlight` | `chart-wide` | [SVG](data-spotlight--chart-wide.svg) · [PNG](data-spotlight--chart-wide.png) · [说明](data-spotlight--chart-wide.md) | 图表通栏：21 个季度折线 + 右上角数字 |
+| `statement` | `margin-note` | [SVG](statement--margin-note.svg) · [PNG](statement--margin-note.png) · [说明](statement--margin-note.md) | 窄栏旁注：3 栏依据 + 9 栏大字 |
+| `closing-cta` | `next-steps` | [SVG](closing-cta--next-steps.svg) · [PNG](closing-cta--next-steps.png) · [说明](closing-cta--next-steps.md) | 左题右步骤：三行事项 + 半年排期条 |
+
+自动化检查：`deck_lint.py`（含 `--craft`）0 error / 0 warning；`engine.py quality-check --stage final` 0 error。上文的八维评分只覆盖最初的 8 页，不含这 4 页。

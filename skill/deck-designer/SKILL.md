@@ -270,6 +270,7 @@ $PY "$SKILL_DIR/scripts/validate.py" style "$DECK/style.json"
 - `motion.units[].id` 即 SVG 直接根 `<g id>`；仅在相邻页有真实语义延续时写 `morph_to_next`，最后一页禁止 `morph_to_next`；
 - **切换按页面关系选**（M13）：`motion.transition` 写这页和上一页的关系——`default` 同一话题、`advance` 步骤或时间推进、`section` 换章、`continuity` 同一对象延续（Morph）。先跑 `$PY "$SKILL_DIR/scripts/motion_plan.py" suggest "$DECK" --write`，它只填还没决定的页并把理由写进 `motion.why`；不合适就改；
 - **原型要合身**（M12）：先跑 `$PY "$SKILL_DIR/scripts/engine.py" suggest-archetypes "$DECK"`，它按每页内容单元的形状、风格 DNA 首选/避用与节奏规则给出前 3 名及理由（只作建议）。选定后在该页写 `fit_reason`（一句话：为什么这个原型装得下这页内容）；硬约束见 `archetypes.md` §21.5（如 `three-pillar` 必须恰好 3 点、`big-kpi` 必须有数字），违反会被 `ARCHETYPE_CONTENT_FIT` 报 error；
+- **同一原型换着摆**（M13）：封面、观点、大数字、数据、对比、三点并列、引语、结尾这 8 个原型各有 3–4 种构图，写进该页 `composition`。`suggest-archetypes` 的「构图」列给出建议，并避开前两页的相似摆法；选法见 `archetypes.md` §21.6。画页规范会给出模块位置和对应范例；
 - **每页写文案计划**（M12）：`content_units` 抄大纲的 `- 内容单元：`；内容页写 `copy`——`headline`（断言式、一行 ≤ 26 字）、`hero`（这一页唯一的主角：一个带单位的数字，或一个短语）、`emphasis`（主角外至多 2 处强调色）。主角必须是全页最大的字，并列栏也要分出主次；
 - **先写设计意图再画**（M12）：内容页写 `design_intent`——`focal`（与 `copy.hero` 一致）、`feeling`（震撼 / 冷静 / 权威 / 温暖 / 紧张 / 释然 / 好奇 / 专注 选 1）、`reading_path`（如 `hero→headline→support`）、`whitespace`（须与 `density` 一致）。每种感觉对应的设计手段见 `design-rules.md` §2.6，`authoring-brief` 会逐页注入；视觉评审逐页核对意图是否达成，未达成时 `focal_hierarchy ≤ 3`。整套的感觉要有起伏，不要每页都"震撼"；
 - **先定画面再画**（M13）：每页写 `visual`——`carrier`（`chart` / `diagram` / `image` / `icon-set` / `type-art` / `table` 选 1）、`job`（这幅画面要让观众看懂什么，一句话）、`source_units`。`suggest-archetypes` 的「画面载体」列给出建议；选法见 `design-rules.md` §2.7。任一页写了 `visual`，整份 deck 就启用画面与间距检查（`VISUAL_CARRIER_MISSING` / `TYPE_ONLY_RUN` / `LAYOUT_REPEAT` / `ELEMENT_CROWDING` / `UNIT_DETACHED`）。不设图表或配图的数量指标，没有可画的内容就用 `type-art`；
@@ -330,7 +331,7 @@ $PY "$SKILL_DIR/scripts/image_pipeline.py" select "$DECK" --choice <id>=<1|2> --
 
 #### 6.1 画页前必做：视觉对齐范例页（Mandatory Exemplar Inspection）
 
-**在动笔写每一页 SVG 之前，必须先用视觉能力打开对应的参考范例 PNG**（路径见 `authoring-prompt.md` §5 或 `references/exemplars/<style_id>/<archetype>.png`）并通读其 `.md` 设计说明：
+**在动笔写每一页 SVG 之前，必须先用视觉能力打开对应的参考范例 PNG**（路径见 `authoring-prompt.md` §5；构图变体的文件名是 `<archetype>--<composition>.png`）并通读其 `.md` 设计说明：
 
 - 观察范例页的**留白比例、字号反差、网格对齐轴线、线条粗细与色彩克制度**；
 - **以范例页为质量基准线，迁移其版式语法与克制感来服务本 deck 的真实内容——严禁照抄范例页文案或假数字**；

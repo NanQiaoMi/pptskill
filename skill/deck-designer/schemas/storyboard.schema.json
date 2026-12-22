@@ -318,6 +318,11 @@
             }
           }
         },
+        "composition": {
+          "type": "string",
+          "pattern": "^[a-z][a-z-]*$",
+          "description": "Where the page's weight sits: one of the ids scripts/composition.py lists for this archetype (M13)."
+        },
         "fit_reason": {
           "type": "string",
           "minLength": 1,

@@ -194,6 +194,7 @@ class PageSuggestion:
     top: list[Candidate]
     rejected: list[tuple[str, str]]
     carriers: list[tuple[str, str]] = field(default_factory=list)
+    composition: tuple[str, str, str] | None = None  # id, name, why; for the first archetype
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -204,6 +205,7 @@ class PageSuggestion:
             "top": [{"archetype": c.archetype, "score": round(c.score, 2), "reasons": c.reasons} for c in self.top],
             "rejected": [{"archetype": a, "reason": r} for a, r in self.rejected],
             "carriers": [{"carrier": c, "form": f} for c, f in self.carriers],
+            "composition": dict(zip(("id", "name", "why"), self.composition)) if self.composition else None,
         }
 
 
@@ -306,6 +308,7 @@ def load_units(deck: Path) -> dict[str, dict[str, Any]]:
 
 
 def suggest(deck: Path) -> list[PageSuggestion]:
+    import composition  # noqa: PLC0415
     import page_visuals  # noqa: PLC0415
 
     deck = deck.resolve()
@@ -314,6 +317,8 @@ def suggest(deck: Path) -> list[PageSuggestion]:
     style = json.loads(style_path.read_text(encoding="utf-8")) if style_path.is_file() else None
     prefs = dna_preferences(style, deck)
     history: list[str] = []
+    recent: list[tuple[str, composition.Composition | None]] = []
+    used: list[str] = []
     out: list[PageSuggestion] = []
     for page in load_pages(deck):
         ids = [uid for uid in page.get("units") or [] if uid in units_by_id]
@@ -322,6 +327,10 @@ def suggest(deck: Path) -> list[PageSuggestion]:
         top, rejected = _score_page(role, units, prefs, history)
         if top:
             history.append(top[0].archetype)
+        picked = composition.suggest(top[0].archetype, units, style, recent, used) if top else None
+        recent.append((top[0].archetype if top else "", picked[0] if picked else None))
+        if picked:
+            used.append(f"{top[0].archetype}/{picked[0].id}")
         out.append(
             PageSuggestion(
                 index=str(page.get("index")),
@@ -331,6 +340,7 @@ def suggest(deck: Path) -> list[PageSuggestion]:
                 top=top,
                 rejected=rejected,
                 carriers=page_visuals.suggest_carriers(units, style),
+                composition=(picked[0].id, picked[0].name, picked[1]) if picked else None,
             )
         )
     return out
@@ -342,13 +352,15 @@ def render_markdown(pages: list[PageSuggestion]) -> str:
         "",
         "> 只作建议：按内容单元形状、风格 DNA 首选/避用与节奏规则排序；最终原型与 `fit_reason` 由分镜决定。",
         "",
-        "| 页 | 角色 | 内容单元 | 推荐 1 | 推荐 2 | 推荐 3 | 画面载体 | 已排除 |",
-        "|---|---|---|---|---|---|---|---|",
+        "| 页 | 角色 | 内容单元 | 推荐 1 | 构图（配推荐 1） | 推荐 2 | 推荐 3 | 画面载体 | 已排除 |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for page in pages:
         cells = [
             f"`{c.archetype}`<br>{'；'.join(c.reasons[:3])}" for c in page.top
         ] + ["—"] * (3 - len(page.top))
+        comp = f"`{page.composition[0]}` {page.composition[1]}<br>{page.composition[2]}" if page.composition else "—"
+        cells.insert(1, comp)
         rejected = "<br>".join(f"`{a}`：{r}" for a, r in page.rejected[:3]) or "—"
         carriers = "<br>".join(f"`{c}`：{form}" for c, form in page.carriers) or "—"
         lines.append(
