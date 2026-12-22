@@ -691,6 +691,7 @@ def _check_storyboard(data: dict[str, Any], result: ValidationResult) -> None:
                             "could not be resolved"
                         )
 
+    plans_visuals = any(isinstance(s, dict) and isinstance(s.get("visual"), dict) for s in slides)
     for index, slide in enumerate(slides):
         if not isinstance(slide, dict):
             continue
@@ -720,6 +721,18 @@ def _check_storyboard(data: dict[str, Any], result: ValidationResult) -> None:
                     f"slide {slide_id!r} design_intent.focal {focal!r} is not the copy.hero {hero!r}; "
                     "the focal element and the hero should be the same thing"
                 )
+        visual = slide.get("visual")
+        if isinstance(visual, dict):
+            stray = [u for u in visual.get("source_units") or [] if u not in (slide.get("content_units") or [])]
+            if stray:
+                result.warnings.append(
+                    f"slide {slide_id!r} visual.source_units {', '.join(stray)} are not in its content_units"
+                )
+        elif plans_visuals and slide.get("role") == "content":
+            result.warnings.append(
+                f"slide {slide_id!r} has no `visual` while other slides plan one; "
+                "choose a carrier for every content slide"
+            )
         for d_index, derived in enumerate(slide.get("derived") or []):
             if not isinstance(derived, dict):
                 continue

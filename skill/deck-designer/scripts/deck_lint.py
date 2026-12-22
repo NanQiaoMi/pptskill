@@ -115,6 +115,15 @@ DEFAULT_LINT_CONFIG: dict[str, Any] = {
     "max_emphasis_runs": 2,
     # M12.3 fact tracing (active only when content_map.json exists)
     "fact_trace_severity": "warning",
+    # M13 visual carriers and spacing (active only when storyboard slides declare `visual`).
+    # Calibrated on the 32 flagship exemplars, see page_visuals.py.
+    "max_type_only_run": 2,
+    "layout_repeat_similarity": 0.80,
+    "crowding_label_ratio": 0.40,
+    "crowding_display_ratio": 0.20,
+    "crowding_display_px": 96.0,
+    "unit_gap_ratio": 1.0,
+    "unit_number_min_px": 40.0,
 }
 
 _GENERIC_FONT_FAMILIES = frozenset(
@@ -3298,13 +3307,155 @@ def _check_fact_trace(
     )
 
 
+# --------------------------------------------------------------------------
+# M13: visual carriers, repeated layouts and element spacing
+
+# Findings about several slides: `details.slides` lists all of them.
+MULTI_SLIDE_CODES = frozenset({"TYPE_ONLY_RUN", "LAYOUT_REPEAT"})
+
+
+def _check_visual_craft(
+    pages: list[tuple[dict[str, Any], ET.Element]],
+    config: dict[str, Any],
+    findings: list[LintFinding],
+) -> None:
+    import page_visuals  # noqa: PLC0415 - imports this module
+
+    seen: list[tuple[dict[str, Any], set[str], Any]] = []
+    for slide, root in pages:
+        slide_id = str(slide.get("id"))
+        found = page_visuals.detect_visuals(root)
+        seen.append((slide, found, page_visuals.layout_signature(root)))
+
+        visual = slide.get("visual")
+        carrier = visual.get("carrier") if isinstance(visual, dict) else None
+        if carrier and carrier not in found:
+            findings.append(
+                LintFinding(
+                    code="VISUAL_CARRIER_MISSING",
+                    severity="warning",
+                    owning_layer="svg",
+                    slide_id=slide_id,
+                    message=(
+                        f"Slide {slide_id} plans a `{carrier}` visual but the SVG does not contain one "
+                        f"(found: {', '.join(sorted(found)) or 'nothing besides text'}). Draw it, or change "
+                        "visual.carrier in storyboard.json."
+                    ),
+                    details={"carrier": carrier, "found": sorted(found)},
+                )
+            )
+
+        crowded = page_visuals.crowded_pairs(
+            root,
+            label_ratio=float(config["crowding_label_ratio"]),
+            display_ratio=float(config["crowding_display_ratio"]),
+            display_px=float(config["crowding_display_px"]),
+        )
+        if crowded:
+            findings.append(
+                LintFinding(
+                    code="ELEMENT_CROWDING",
+                    severity="warning",
+                    owning_layer="svg",
+                    slide_id=slide_id,
+                    message=(
+                        f"Slide {slide_id} has elements that nearly touch: "
+                        + "; ".join(
+                            f"{item['a']!r} / {item['b']!r} {item['gap_px']}px (need >= {item['min_px']}px)"
+                            for item in crowded[:4]
+                        )
+                        + ". Move them apart or shrink the larger one."
+                    ),
+                    details={"pairs": crowded},
+                )
+            )
+
+        detached = page_visuals.detached_units(
+            root,
+            max_gap_ratio=float(config["unit_gap_ratio"]),
+            min_number_px=float(config["unit_number_min_px"]),
+        )
+        if detached:
+            findings.append(
+                LintFinding(
+                    code="UNIT_DETACHED",
+                    severity="warning",
+                    owning_layer="svg",
+                    slide_id=slide_id,
+                    message=(
+                        f"Slide {slide_id} separates a number from its unit: "
+                        + "; ".join(
+                            f"{item['number']} … {item['unit']} {item['gap_px']}px (max {item['max_px']}px)"
+                            for item in detached
+                        )
+                        + ". Put the unit in a <tspan> of the same <text>, or move it closer."
+                    ),
+                    details={"units": detached},
+                )
+            )
+
+    # Runs of pages that show nothing but words (tables and type-art are still words).
+    limit = int(config["max_type_only_run"])
+    run: list[str] = []
+    for index in range(len(seen) + 1):
+        if index < len(seen) and not seen[index][1] & page_visuals.NON_TEXT_VISUALS:
+            run.append(str(seen[index][0].get("id")))
+            continue
+        if len(run) > limit:
+            findings.append(
+                LintFinding(
+                    code="TYPE_ONLY_RUN",
+                    severity="warning",
+                    owning_layer="storyboard",
+                    slide_id=run[0],
+                    message=(
+                        f"{len(run)} consecutive slides show only text: {', '.join(run)}. Give at least one "
+                        "of them a chart, diagram, image or icon set that carries its content."
+                    ),
+                    details={"slides": list(run), "limit": limit},
+                )
+            )
+        run = []
+
+    # Covers and endings may mirror each other, and morph pairs share a layout on purpose.
+    threshold = float(config["layout_repeat_similarity"])
+    content = [(i, slide, sig) for i, (slide, _found, sig) in enumerate(seen) if slide.get("role") == "content"]
+    for position, (index, slide, signature) in enumerate(content):
+        for other_index, other, other_signature in content[position + 1:]:
+            if other_index == index + 1 and slide.get("morph_to_next"):
+                continue
+            similarity = page_visuals.layout_similarity(signature, other_signature)
+            if similarity < threshold:
+                continue
+            pair = [str(slide.get("id")), str(other.get("id"))]
+            findings.append(
+                LintFinding(
+                    code="LAYOUT_REPEAT",
+                    severity="warning",
+                    owning_layer="storyboard",
+                    slide_id=pair[1],
+                    message=(
+                        f"Slides {pair[0]} and {pair[1]} place the same kinds of blocks in the same positions "
+                        f"(similarity {similarity:.2f}, limit {threshold:g}). Change the composition of one: "
+                        "move the focus, change the column ratio or use another carrier."
+                    ),
+                    details={"slides": pair, "similarity": round(similarity, 3), "limit": threshold},
+                )
+            )
+
+
 def lint_deck(
     deck_dir: Path | str,
     *,
     slides: str | Sequence[str] | None = None,
     include_deck_rules: bool = True,
+    craft: bool | None = None,
 ) -> LintReport:
-    """Lint a deck directory and return every actionable design finding."""
+    """Lint a deck directory and return every actionable design finding.
+
+    ``craft`` switches the M13 visual rules; by default they run only when the
+    storyboard plans visuals, so older decks keep their results.
+    """
 
     deck = Path(deck_dir).expanduser().resolve()
     findings: list[LintFinding] = []
@@ -3384,6 +3535,9 @@ def lint_deck(
     parsed_count = 0
     kicker_slides: list[tuple[str, str]] = []
     signatures: list[tuple[str, str]] = []
+    if craft is None:
+        craft = any(isinstance(slide.get("visual"), dict) for slide in slides_list)
+    craft_pages: list[tuple[dict[str, Any], ET.Element]] = []
     for slide in slides_list:
         slide_id = str(slide.get("id"))
         svg_path = svg_dir / f"{slide_id}.svg"
@@ -3403,6 +3557,7 @@ def lint_deck(
             )
             continue
         parsed_count += 1
+        craft_pages.append((slide, root))
         _check_density(storyboard, root, slide, findings)
         _check_font_hierarchy(root, slide, findings)
         _check_svg_contrast(root, slide_id, fallback_background, findings)
@@ -3438,6 +3593,8 @@ def lint_deck(
             (slide_id, _svg_structural_signature(root, top_cards, text_layouts, canvas_size))
         )
 
+    if craft and craft_pages:
+        _check_visual_craft(craft_pages, config, findings)
     if parsed_count:
         _check_kicker_repetition(kicker_slides, parsed_count, config, findings)
     if slides_list:
@@ -3452,6 +3609,7 @@ def lint_deck(
             f
             for f in findings
             if (f.slide_id in selected_set)
+            or (f.code in MULTI_SLIDE_CODES and selected_set & set(f.details["slides"]))
             or (include_deck_rules and f.slide_id is None)
         ]
         return _build_report(
@@ -3658,6 +3816,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Exclude whole-deck findings (slide_id is None) when linting",
     )
+    parser.add_argument(
+        "--craft",
+        action="store_true",
+        help="Run the M13 visual rules even if the storyboard plans no `visual`",
+    )
     return parser
 
 
@@ -3669,6 +3832,7 @@ def main(argv: list[str] | None = None) -> int:
         deck,
         slides=args.slides,
         include_deck_rules=not args.no_deck_rules,
+        craft=args.craft or None,
     )
 
     if not args.no_output:

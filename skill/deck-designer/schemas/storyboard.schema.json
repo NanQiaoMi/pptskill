@@ -333,6 +333,43 @@
             }
           }
         },
+        "visual": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "carrier",
+            "job"
+          ],
+          "description": "The picture that carries this slide's content, planned before drawing (M13). Declaring it on any slide turns on the visual lint rules for the deck.",
+          "properties": {
+            "carrier": {
+              "type": "string",
+              "enum": [
+                "chart",
+                "diagram",
+                "image",
+                "icon-set",
+                "type-art",
+                "table"
+              ],
+              "description": "type-art = the words themselves are the picture (one text >= 72px, or 40px+ text filling >= 8% of the canvas)."
+            },
+            "job": {
+              "type": "string",
+              "minLength": 1,
+              "description": "What the audience must understand from this picture, in one sentence."
+            },
+            "source_units": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^u[0-9]{2,3}$"
+              },
+              "uniqueItems": true,
+              "description": "Content units the picture is drawn from."
+            }
+          }
+        },
         "notes": {
           "type": "string"
         }

@@ -271,6 +271,7 @@ $PY "$SKILL_DIR/scripts/validate.py" style "$DECK/style.json"
 - **原型要合身**（M12）：先跑 `$PY "$SKILL_DIR/scripts/engine.py" suggest-archetypes "$DECK"`，它按每页内容单元的形状、风格 DNA 首选/避用与节奏规则给出前 3 名及理由（只作建议）。选定后在该页写 `fit_reason`（一句话：为什么这个原型装得下这页内容）；硬约束见 `archetypes.md` §21.5（如 `three-pillar` 必须恰好 3 点、`big-kpi` 必须有数字），违反会被 `ARCHETYPE_CONTENT_FIT` 报 error；
 - **每页写文案计划**（M12）：`content_units` 抄大纲的 `- 内容单元：`；内容页写 `copy`——`headline`（断言式、一行 ≤ 26 字）、`hero`（这一页唯一的主角：一个带单位的数字，或一个短语）、`emphasis`（主角外至多 2 处强调色）。主角必须是全页最大的字，并列栏也要分出主次；
 - **先写设计意图再画**（M12）：内容页写 `design_intent`——`focal`（与 `copy.hero` 一致）、`feeling`（震撼 / 冷静 / 权威 / 温暖 / 紧张 / 释然 / 好奇 / 专注 选 1）、`reading_path`（如 `hero→headline→support`）、`whitespace`（须与 `density` 一致）。每种感觉对应的设计手段见 `design-rules.md` §2.6，`authoring-brief` 会逐页注入；视觉评审逐页核对意图是否达成，未达成时 `focal_hierarchy ≤ 3`。整套的感觉要有起伏，不要每页都"震撼"；
+- **先定画面再画**（M13）：每页写 `visual`——`carrier`（`chart` / `diagram` / `image` / `icon-set` / `type-art` / `table` 选 1）、`job`（这幅画面要让观众看懂什么，一句话）、`source_units`。`suggest-archetypes` 的「画面载体」列给出建议；选法见 `design-rules.md` §2.7。任一页写了 `visual`，整份 deck 就启用画面与间距检查（`VISUAL_CARRIER_MISSING` / `TYPE_ONLY_RUN` / `LAYOUT_REPEAT` / `ELEMENT_CROWDING` / `UNIT_DETACHED`）。不设图表或配图的数量指标，没有可画的内容就用 `type-art`；
 - **推算数字要登记**：页面上任何不是原文逐字出现的数字（合计、差值、比例），在该页 `derived` 写 `{"value": "16", "expr": "6 + 10", "from": ["u07"]}`；`validate` 会核算算式，`deck_lint` 的 `FACT_TRACE` 会拦下没出处的数字；
 - **标题断行**：标题或大字超过一行时，用 `$PY "$SKILL_DIR/scripts/content_analyze.py" linebreak "<文本>" --max <每行字数>` 取语义断行建议（不在数字与单位间断、不让标点起行、不留 1–3 字孤行）。
 

@@ -1,6 +1,6 @@
 # M13 / M14 计划：画面表现力与可用功能
 
-> 状态：方向与顺序已确认，PR G 待开工｜日期：2026-12-21｜前置：M12 PR E（#11）合入、PR F 完成
+> 状态：方向与顺序已确认，PR G 已实现、待合并｜日期：2026-12-21｜前置：M12 PR E（#11）合入、PR F 完成
 >
 > 已确认方向（2026-12-21）：
 > - PPT 页面和审核网页都要做美，先做 PPT 页面；
@@ -59,6 +59,11 @@ M9–M11 解决了"不难看"，M12 解决了"版式合乎内容"。M13 要解�
   - `UNIT_DETACHED`（PR F 新增）：单位与它所属的大数字间距过大。
 - 视觉评审封顶：命中前两项时 `image_integration ≤ 3`；命中 `LAYOUT_REPEAT` 时 `style_consistency ≤ 3`。
 - 验收：在基线 SVG 上能识别出 ops-review 04 / 07 重复；在 `evals/m12` 上能识别出 ops-review 04 的标签碰撞和 02 / 04 的单位脱节；范例页和两份旗舰样例零误报。
+- **实现结果（2026-12-22）**：
+  - 新增 `scripts/page_visuals.py`。任一页声明 `visual` 才启用新规则；旧 deck 可用 `deck_lint.py --craft` 补测。
+  - 验收全部命中，32 张范例页和两份旗舰样例零误报。另外发现基线 `ops-review` 的 03 / 06 也重复，`evals/m12` 的 `ops-review` 06、07 大字贴图、`essay` 06 单位脱节。
+  - 补测值（条数，旧 → M12）：`LAYOUT_REPEAT` 2 → 0（`ops-review`）、0 → 0（`essay`）；`TYPE_ONLY_RUN` 1 → 0（`ops-review`）、1 → 1（`essay`：由 8 页连续纯文字缩短为 5 页）。
+  - 字宽由锁定字体实测后写成表，不依赖本机是否装字体；仍是估算，未计字偶距。
 
 ### PR H：图表工具箱 `chart_kit.py`
 
