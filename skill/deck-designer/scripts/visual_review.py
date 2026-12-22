@@ -608,6 +608,8 @@ def _build_scores_template(
                     "写出画面里能证明达成或未达成的具体事实（未达成时 focal_hierarchy ≤ 3）"
                 ),
             }
+            if intent.get("visual_idea"):
+                slides_block[slide_id]["intent"]["idea_conveyed"] = False
     return {
         "reviewer": "agent",
         "notes": "",
@@ -730,6 +732,12 @@ def _render_packet_markdown(
                 f"「{intent.get('feeling', '')}」；焦点 `{intent.get('focal', '')}`；"
                 f"阅读路径 `{intent.get('reading_path', '')}`；留白 `{intent.get('whitespace', '')}`"
             )
+            idea = intent.get("visual_idea")
+            if idea:
+                lines.append(
+                    "- **画面立意（先遮住文案看图，写下你猜到的意思，再对照；填 `intent.idea_conveyed`）**："
+                    f"应当传达「{idea.get('meaning', '')}」；画的是 {idea.get('image', '')}"
+                )
         visual = entry.get("visual")
         if visual:
             lines.append(
@@ -1088,6 +1096,7 @@ LINT_RECORD_BLOCKERS = frozenset({"FACT_TRACE"})
 # M12.4: a slide whose declared design intent is not achieved cannot score above 3
 # on focal hierarchy (no 9th dimension, thresholds unchanged).
 INTENT_UNMET_FOCAL_CAP = 3
+IDEA_UNMET_IMAGE_CAP = 3  # a picture that does not say its visual_idea without the copy
 
 
 def _lint_score_caps(deck: Path) -> tuple[dict[str, list[tuple[str, int, str]]], str | None]:
@@ -1208,6 +1217,22 @@ def validate_scores_payload(
                     f"slide '{slide_id}'.focal_hierarchy.score = {focal_score} but intent.met is false; "
                     f"score it <= {INTENT_UNMET_FOCAL_CAP} (or fix the page so the design intent is met)"
                 )
+            if (declared_intent or {}).get("visual_idea"):
+                conveyed = intent_entry.get("idea_conveyed")
+                image = (entry_scores or {}).get("image_integration") if isinstance(entry_scores, dict) else None
+                image_score = image.get("score") if isinstance(image, dict) else None
+                if not isinstance(conveyed, bool):
+                    errors.append(f"slide '{slide_id}': storyboard declares a visual_idea; add intent.idea_conveyed (true/false)")
+                elif (
+                    not conveyed
+                    and isinstance(image_score, int)
+                    and not isinstance(image_score, bool)
+                    and image_score > IDEA_UNMET_IMAGE_CAP
+                ):
+                    errors.append(
+                        f"slide '{slide_id}'.image_integration.score = {image_score} but intent.idea_conveyed is false; "
+                        f"score it <= {IDEA_UNMET_IMAGE_CAP} (or redraw the picture so it says the idea)"
+                    )
         overall_note = entry.get("overall_note")
         if not isinstance(overall_note, str) or _is_placeholder(overall_note):
             errors.append(
@@ -1658,6 +1683,8 @@ def record_review(
                 "met": bool(entry["intent"]["met"]),
                 "observation": str(entry["intent"]["observation"]).strip(),
             }
+            if "idea_conveyed" in entry["intent"]:
+                round_slides[sid]["intent"]["idea_conveyed"] = entry["intent"]["idea_conveyed"]
 
     round_record: dict[str, Any] = {
         "round": round_number,

@@ -1098,6 +1098,13 @@ def _copy_spec_lines(slide: dict[str, Any]) -> list[str]:
             lines.append(f"  - How to get there: {FEELING_MEANS[feeling]}")
         if intent.get("note"):
             lines.append(f"  - Note: {intent['note']}")
+        idea = intent.get("visual_idea")
+        if isinstance(idea, dict):
+            lines.append(
+                f"  - **Visual idea**: {idea.get('image', '')} — it must say, with the copy covered: {idea.get('meaning', '')} "
+                f"({idea.get('why', '')}). `idea_kit.py` draws `field`, `crowd`, `edge`, `unfinished` and `linework` "
+                "(`references/visual-ideas.md`)."
+            )
     visual = slide.get("visual")
     if isinstance(visual, dict):
         lines.append(
@@ -2830,6 +2837,12 @@ def _command_suggest_archetypes(args: argparse.Namespace) -> int:
     return archetype_fit.main(argv)
 
 
+def _command_suggest_ideas(args: argparse.Namespace) -> int:
+    import visual_idea  # noqa: PLC0415
+
+    return visual_idea.run(args)
+
+
 def _command_page_variants(args: argparse.Namespace) -> int:
     import page_variants  # noqa: PLC0415
 
@@ -3209,6 +3222,15 @@ def build_parser() -> argparse.ArgumentParser:
     suggest_cmd.add_argument("-o", "--output", type=Path, default=None)
     suggest_cmd.set_defaults(func=_command_suggest_archetypes)
 
+    ideas_cmd = subparsers.add_parser(
+        "suggest-ideas",
+        help="List pictures that could carry the meaning of the cover and key pages",
+    )
+    ideas_cmd.add_argument("deck_dir")
+    ideas_cmd.add_argument("--slides", default=None, help="Default: the cover and up to two core pages")
+    ideas_cmd.add_argument("--json", action="store_true")
+    ideas_cmd.set_defaults(func=_command_suggest_ideas)
+
     variants_cmd = subparsers.add_parser(
         "page-variants",
         help="Draft 2-3 compositions of a key page, compare them side by side and keep the chosen one",
@@ -3217,6 +3239,7 @@ def build_parser() -> argparse.ArgumentParser:
     variants_cmd.add_argument("--slides", default=None, help="Default: the cover and up to two core pages")
     variants_cmd.add_argument("--count", type=int, choices=(2, 3), default=3)
     step = variants_cmd.add_mutually_exclusive_group()
+    step.add_argument("--ideas", type=Path, metavar="JSON", help="Compare 2-3 visual ideas per page instead of compositions")
     step.add_argument("--render", action="store_true", help="Check the drafts and build variants/index.html")
     step.add_argument("--choose", action="append", metavar="SLIDE=LETTER", help="Keep a draft, e.g. 01=B")
     variants_cmd.add_argument("--json", action="store_true")

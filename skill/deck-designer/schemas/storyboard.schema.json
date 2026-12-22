@@ -373,6 +373,38 @@
             },
             "note": {
               "type": "string"
+            },
+            "visual_idea": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "meaning",
+                "image",
+                "why"
+              ],
+              "description": "For the cover and one or two key pages (at most 3 per deck): what the picture itself says. Reviewed with the copy covered; if it does not come across, image_integration is capped at 3.",
+              "properties": {
+                "meaning": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "What the picture says, in one sentence the source supports."
+                },
+                "image": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "What is drawn."
+                },
+                "why": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Which part of the picture stands for which part of the meaning."
+                },
+                "source_unit": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The content unit it comes from."
+                }
+              }
             }
           }
         },

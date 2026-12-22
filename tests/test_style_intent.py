@@ -213,6 +213,31 @@ def test_unmet_intent_caps_focal_hierarchy(tmp_path: Path, met: bool, focal: int
         assert any("intent.met is false" in e for e in res.errors)
 
 
+@pytest.mark.parametrize("conveyed, image, ok", [(True, 5, True), (False, 4, False), (False, 3, True), (None, 3, False)])
+def test_picture_that_does_not_say_its_idea_caps_image_score(
+    tmp_path: Path, conveyed: bool | None, image: int, ok: bool
+) -> None:
+    deck = _intent_deck(tmp_path)
+    board = json.loads((deck / "storyboard.json").read_text(encoding="utf-8"))
+    slide = next(s for s in board["slides"] if s["id"] == "02_detail")
+    slide["design_intent"]["visual_idea"] = {"meaning": "少数拖累整体", "image": "线网被压塌", "why": "塌处就是那几家"}
+    (deck / "storyboard.json").write_text(json.dumps(board, ensure_ascii=False), encoding="utf-8")
+    packet = visual_review.build_review_packet(deck)
+    assert "少数拖累整体" in packet.packet_md.read_text(encoding="utf-8")
+    template = json.loads(packet.template_json.read_text(encoding="utf-8"))
+    assert template["slides"]["02_detail"]["intent"]["idea_conveyed"] is False
+
+    detail = _make_slide_scores({**{spec.key: 5 for spec in visual_review.DIMENSIONS}, "image_integration": image})
+    detail["intent"] = {"met": True, "observation": "线网在右侧三分之一处明显塌陷，其余线条跟着下沉。"}
+    if conveyed is not None:
+        detail["intent"]["idea_conveyed"] = conveyed
+    res = _record(tmp_path, deck, detail)
+    assert res.ok is ok, res.errors
+    if ok:
+        record = json.loads((deck / "validation" / "visual_review.json").read_text(encoding="utf-8"))
+        assert record["rounds"][-1]["slides"]["02_detail"]["intent"]["idea_conveyed"] is conveyed
+
+
 def test_intent_placeholder_rejected(tmp_path: Path) -> None:
     deck = _intent_deck(tmp_path)
     detail = _make_slide_scores(4)

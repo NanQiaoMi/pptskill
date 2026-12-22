@@ -274,6 +274,7 @@ $PY "$SKILL_DIR/scripts/validate.py" style "$DECK/style.json"
 - **同一原型换着摆**（M13）：封面、观点、大数字、数据、对比、三点并列、引语、结尾这 8 个原型各有 3–4 种构图，写进该页 `composition`。`suggest-archetypes` 的「构图」列给出建议，并避开前两页的相似摆法；选法见 `archetypes.md` §21.6。画页规范会给出模块位置和对应范例；
 - **每页写文案计划**（M12）：`content_units` 抄大纲的 `- 内容单元：`；内容页写 `copy`——`headline`（断言式、一行 ≤ 26 字）、`hero`（这一页唯一的主角：一个带单位的数字，或一个短语）、`emphasis`（主角外至多 2 处强调色）。主角必须是全页最大的字，并列栏也要分出主次；
 - **先写设计意图再画**（M12）：内容页写 `design_intent`——`focal`（与 `copy.hero` 一致）、`feeling`（震撼 / 冷静 / 权威 / 温暖 / 紧张 / 释然 / 好奇 / 专注 选 1）、`reading_path`（如 `hero→headline→support`）、`whitespace`（须与 `density` 一致）。每种感觉对应的设计手段见 `design-rules.md` §2.6，`authoring-brief` 会逐页注入；视觉评审逐页核对意图是否达成，未达成时 `focal_hierarchy ≤ 3`。整套的感觉要有起伏，不要每页都"震撼"；
+- **封面和一两张重点页先写立意**（M13）：`design_intent.visual_idea` 写 `meaning`（画面本身在说什么）、`image`（画什么）、`why`（怎么对应），每套最多 3 页。先跑 `engine.py suggest-ideas "$DECK"` 取方向；自查方法是遮住文案看图还懂不懂。写法、5 种画法与反例见 `references/visual-ideas.md`；
 - **先定画面再画**（M13）：每页写 `visual`——`carrier`（`chart` / `diagram` / `image` / `icon-set` / `type-art` / `table` 选 1）、`job`（这幅画面要让观众看懂什么，一句话）、`source_units`。`suggest-archetypes` 的「画面载体」列给出建议；选法见 `design-rules.md` §2.7。任一页写了 `visual`，整份 deck 就启用画面与间距检查（`VISUAL_CARRIER_MISSING` / `TYPE_ONLY_RUN` / `LAYOUT_REPEAT` / `ELEMENT_CROWDING` / `UNIT_DETACHED`）。不设图表或配图的数量指标，没有可画的内容就用 `type-art`；
 - **图表用工具画**（M13）：`carrier` 为 `chart` 的页，把数据写进 `<deck>/charts/<slide_id>.json`，用 `chart_kit.py suggest-charts` 选图型、`render --into` 写入页面，不手算坐标。格式与选型见 `references/charts.md`；用户要自己改图表数字时，导出加 `--native-charts` 多出一份可编辑版，并转告命令列出的"要手动改"内容（见该文件第 6 节）；
 - **示意图和文字画面也用工具画**（M13）：流程、循环、层级、中心辐射、2×2、前后变化用 `diagram_kit.py render --into`（`references/diagrams.md`）；整页大字用 `type_kit.py render --into`（`references/type-art.md`，每套最多 2 页）。内容写进 `<deck>/diagrams/<slide_id>.json`，不手算坐标。
@@ -375,6 +376,7 @@ $PY "$SKILL_DIR/scripts/engine.py" page-variants "$DECK" --choose 01=B --choose 
 ```
 
 - 各稿文字、数字、元素 id 完全相同，只换构图。`--render` 列出"要改"的稿子（太像、文案不一致、导出会失败）时，**先改好再给用户看**。
+- 想比较的是**意思**而不是摆法时，写 2–3 个立意并用 `page-variants "$DECK" --ideas <json>`（`references/visual-ideas.md` §3）：标题和主角不变，说明小字可随画面增减。
 - 把对比页发给用户，说明每稿适合什么情况和你的推荐；用户说"都行"时用推荐稿。
 - `--choose` 把选中的稿子写进 `svg_output/` 和 `storyboard.json` 的 `composition`，其余连同原来那页存到 `variants/archive/`，不会被导出。有"图片没用上"的提醒时，用 `image_pipeline.py` 换掉或在分镜里删掉该图片位。
 - 选完重跑 `quality-check`，再进入 ⑥b。之后想换稿，从归档里取出对应 SVG 覆盖 `svg_output/`，并改 `composition`。
@@ -518,6 +520,7 @@ $PY "$SKILL_DIR/scripts/engine.py" g4-verify "$DECK" --md "$DECK/validation/visu
 | ⑤–⑥ 有图表的页 | `references/charts.md` | 8 种图表的数据格式、选型与生成命令 |
 | ⑤–⑥ 有示意图的页 | `references/diagrams.md` | 6 种示意图的数据格式、选型与生成命令 |
 | ⑤–⑥ 引语、观点、章节页 | `references/type-art.md` | 4 种文字画面的做法与限制 |
+| ⑤–⑥ 封面与重点页 | `references/visual-ideas.md` | 画面立意的写法、5 种画法与反例 |
 | ⑥b 动效 | `references/motion/README.md`（已在阶段 ⑤ 加载，按需复核） | 动效编译、预演与 G3 验收 |
 | ⑦b 自检与评审 | `references/qa-checklist.md` + `references/visual-review.md` | 三层自检、8 维评分锚点与反注水规则 |
 
