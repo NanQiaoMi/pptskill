@@ -726,6 +726,12 @@ def _render_packet_markdown(
                 f"「{intent.get('feeling', '')}」；焦点 `{intent.get('focal', '')}`；"
                 f"阅读路径 `{intent.get('reading_path', '')}`；留白 `{intent.get('whitespace', '')}`"
             )
+        visual = entry.get("visual")
+        if visual:
+            lines.append(
+                f"- 计划画面（`image_integration` 按它是否做到来打分）：`{visual.get('carrier', '')}`，"
+                f"要让观众看懂：{visual.get('job', '')}"
+            )
         content_obj = entry.get("content") or {}
         if isinstance(content_obj, dict) and content_obj:
             compact_items = [
@@ -964,6 +970,7 @@ def build_review_packet(
                 "exemplar_path": str(exemplar_path) if exemplar_path else None,
                 "exemplar_label": exemplar_label,
                 "design_intent": slide.get("design_intent") if isinstance(slide.get("design_intent"), dict) else None,
+                "visual": slide.get("visual") if isinstance(slide.get("visual"), dict) else None,
             }
         )
 
@@ -1066,6 +1073,10 @@ LINT_SCORE_CAPS: dict[str, tuple[str, int]] = {
     "HERO_NOT_DOMINANT": ("focal_hierarchy", 3),
     "HERO_MISSING": ("focal_hierarchy", 3),
     "EMPHASIS_OVERUSE": ("color_restraint", 3),
+    # M13: what the page shows besides words
+    "VISUAL_CARRIER_MISSING": ("image_integration", 3),
+    "TYPE_ONLY_RUN": ("image_integration", 3),
+    "LAYOUT_REPEAT": ("style_consistency", 3),
 }
 # Findings that must be fixed before any score is recorded: a wrong fact is never
 # compensated by a good-looking page.
@@ -1095,9 +1106,15 @@ def _lint_score_caps(deck: Path) -> tuple[dict[str, list[tuple[str, int, str]]],
         if rule is None or not finding.slide_id:
             continue
         entry = (rule[0], rule[1], finding.code)
-        bucket = caps.setdefault(str(finding.slide_id), [])
-        if entry not in bucket:
-            bucket.append(entry)
+        slide_ids = (
+            finding.details["slides"]
+            if finding.code in deck_lint.MULTI_SLIDE_CODES
+            else [finding.slide_id]
+        )
+        for slide_id in slide_ids:
+            bucket = caps.setdefault(str(slide_id), [])
+            if entry not in bucket:
+                bucket.append(entry)
     return caps, None
 
 

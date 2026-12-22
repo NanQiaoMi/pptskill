@@ -58,7 +58,6 @@
         ],
         "transition": "none"
       },
-      "notes": "开场停顿 3 秒，把问题抛给大家：打开本周日历，半小时一场的对齐会占了多少格？今天借这篇短文，重新审视同步会议与异步文档的边界。",
       "content_units": [
         "u01"
       ],
@@ -68,7 +67,15 @@
         "feeling": "好奇",
         "reading_path": "headline→subtitle",
         "whitespace": "generous"
-      }
+      },
+      "visual": {
+        "carrier": "image",
+        "job": "书桌上摊开的纸页，让人先感到安静书写，而不是开会",
+        "source_units": [
+          "u01"
+        ]
+      },
+      "notes": "开场停顿 3 秒，把问题抛给大家：打开本周日历，半小时一场的对齐会占了多少格？今天借这篇短文，重新审视同步会议与异步文档的边界。"
     },
     {
       "id": "02_meeting_paradox",
@@ -128,7 +135,6 @@
         ],
         "transition": "default"
       },
-      "notes": "这是许多研发与产品团队的日常切片。先共鸣现状，不急着下判断——真正值得追问的是：这些半小时对齐会里，有多少其实根本不需要实时同步？",
       "content_units": [
         "u01"
       ],
@@ -146,7 +152,15 @@
         "feeling": "紧张",
         "reading_path": "headline→body→metrics",
         "whitespace": "balanced"
-      }
+      },
+      "visual": {
+        "carrier": "image",
+        "job": "一屋子人在开会，对照右侧\"决策越来越少\"",
+        "source_units": [
+          "u01"
+        ]
+      },
+      "notes": "这是许多研发与产品团队的日常切片。先共鸣现状，不急着下判断——真正值得追问的是：这些半小时对齐会里，有多少其实根本不需要实时同步？"
     },
     {
       "id": "03_replaceable_stat",
@@ -197,7 +211,6 @@
         ],
         "transition": "default"
       },
-      "notes": "停在 68% 这个数字上。140 个产品迭代周期不是偶发个案，意味着超过三分之二的同步会本质上是在用昂贵的实时带宽传递完全可以书面化的信息。",
       "content_units": [
         "u02"
       ],
@@ -225,7 +238,15 @@
           ],
           "note": "其余会议占比，由 68% 求补"
         }
-      ]
+      ],
+      "visual": {
+        "carrier": "chart",
+        "job": "三分之二以上的同步会可以被异步备忘录替代",
+        "source_units": [
+          "u02"
+        ]
+      },
+      "notes": "停在 68% 这个数字上。140 个产品迭代周期不是偶发个案，意味着超过三分之二的同步会本质上是在用昂贵的实时带宽传递完全可以书面化的信息。"
     },
     {
       "id": "04_hidden_taxes",
@@ -272,7 +293,6 @@
         ],
         "transition": "default"
       },
-      "notes": "计算会议成本不能只看人头乘以时长。更隐蔽的损失有两笔：一是把整块时间切碎为 30 分钟，二是把深思熟虑但不善临场辩论的声音消音。",
       "content_units": [
         "u03"
       ],
@@ -291,7 +311,15 @@
         "feeling": "冷静",
         "reading_path": "headline→left→right",
         "whitespace": "balanced"
-      }
+      },
+      "visual": {
+        "carrier": "table",
+        "job": "两笔隐性税逐项并列，一眼看出各自的代价",
+        "source_units": [
+          "u03"
+        ]
+      },
+      "notes": "计算会议成本不能只看人头乘以时长。更隐蔽的损失有两笔：一是把整块时间切碎为 30 分钟，二是把深思熟虑但不善临场辩论的声音消音。"
     },
     {
       "id": "05_thinking_quote",
@@ -333,7 +361,6 @@
         ],
         "transition": "section"
       },
-      "notes": "在这里停顿 5 秒，让听众自己完整读完这句话。它点破了整篇文章的转折点：团队真正该优化的不是沟通速度，而是思考深度。",
       "content_units": [
         "u04",
         "u02"
@@ -352,7 +379,16 @@
         "feeling": "紧张",
         "reading_path": "quote→attribution→note",
         "whitespace": "balanced"
-      }
+      },
+      "visual": {
+        "carrier": "type-art",
+        "job": "用引语大字让人停在\"思考变浅了\"这句判断上",
+        "source_units": [
+          "u04",
+          "u02"
+        ]
+      },
+      "notes": "在这里停顿 5 秒，让听众自己完整读完这句话。它点破了整篇文章的转折点：团队真正该优化的不是沟通速度，而是思考深度。"
     },
     {
       "id": "06_writing_reading",
@@ -409,7 +445,6 @@
         ],
         "transition": "default"
       },
-      "notes": "注意一写一读的协同：写作阶段要求明确写出反对意见与取舍表，把口头含糊逼成硬逻辑；阅读阶段只需 12 分钟，就能跨越时区让每个人拿到完全一致的上下文。",
       "content_units": [
         "u05",
         "u06"
@@ -428,7 +463,16 @@
         "feeling": "专注",
         "reading_path": "headline→standfirst→body",
         "whitespace": "balanced"
-      }
+      },
+      "visual": {
+        "carrier": "image",
+        "job": "落笔写字的特写，说明写作本身就是思考",
+        "source_units": [
+          "u05",
+          "u06"
+        ]
+      },
+      "notes": "注意一写一读的协同：写作阶段要求明确写出反对意见与取舍表，把口头含糊逼成硬逻辑；阅读阶段只需 12 分钟，就能跨越时区让每个人拿到完全一致的上下文。"
     },
     {
       "id": "07_three_rules",
@@ -488,7 +532,6 @@
         ],
         "transition": "default"
       },
-      "notes": "三条规则构成一个极简闭环：会前设 1 页备忘录门禁，会中用前 10 分钟静默阅读把口头时间只留给分歧点，会后只留结论与负责人，让文档真正成为唯一事实源。",
       "content_units": [
         "u07"
       ],
@@ -508,7 +551,15 @@
         "feeling": "专注",
         "reading_path": "headline→rules",
         "whitespace": "balanced"
-      }
+      },
+      "visual": {
+        "carrier": "table",
+        "job": "会前、会中、会后三条规则按行对应，可以照着做",
+        "source_units": [
+          "u07"
+        ]
+      },
+      "notes": "三条规则构成一个极简闭环：会前设 1 页备忘录门禁，会中用前 10 分钟静默阅读把口头时间只留给分歧点，会后只留结论与负责人，让文档真正成为唯一事实源。"
     },
     {
       "id": "08_closing_action",
@@ -562,7 +613,6 @@
         ],
         "transition": "section"
       },
-      "notes": "开放讨论收尾：请大家各自挑出本周最该改成 1 页备忘录的一场同步会，明天就在小组里试行三条规则。",
       "content_units": [
         "u07"
       ],
@@ -572,7 +622,15 @@
         "feeling": "释然",
         "reading_path": "headline→cta",
         "whitespace": "generous"
-      }
+      },
+      "visual": {
+        "carrier": "image",
+        "job": "一页空白备忘录等着被写，把行动落到具体物件",
+        "source_units": [
+          "u07"
+        ]
+      },
+      "notes": "开放讨论收尾：请大家各自挑出本周最该改成 1 页备忘录的一场同步会，明天就在小组里试行三条规则。"
     }
   ]
 }

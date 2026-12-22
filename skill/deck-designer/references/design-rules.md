@@ -168,6 +168,28 @@ anchor → breathing → breathing → dense → breathing → anchor
 
 一份 deck 的感觉要有起伏：连续几页都是"震撼"，等于没有震撼；"紧张"之后通常接"释然"或"权威"。
 
+### 2.7 画面载体与间距（M13）
+
+分镜每页可写 `visual`：`carrier`（载体）、`job`（要让观众看懂什么）、`source_units`（依据的内容单元）。
+画面由数据或关系决定，不为热闹加装饰。
+
+| 内容形状 | 首选载体 | 备选 |
+|---|---|---|
+| `quantity` | `chart`：数字配目标线、占比条或方阵 | `type-art`：超大数字 |
+| `trend` | `chart`：折线，两个时间点用斜率图 | `type-art`：超大变化值 |
+| `comparison` | `chart`：斜率图、哑铃图（有数字时） | `table` |
+| `sequence` / `process` | `diagram`：时间线、流程图 | `table` / `icon-set` |
+| `hierarchy` / `causal` | `diagram`：层级图、因果链 | `table` / `type-art` |
+| `parallel` | `icon-set`（`editorial-magazine`、`swiss-data` 不用图标） | `table`：细线列表 |
+| `quote` / `definition` / `claim` | `type-art` | `image` / `diagram` |
+| `case` | `image` | `diagram` |
+
+- `type-art` 指文字本身就是画面：有一处 ≥ 72px，或 40px 以上的大字占画布 8% 以上。它和 `table` 仍算文字页，连续 3 页没有图表、示意图、图片或图标会报 `TYPE_ONLY_RUN`。
+- 标签与它下方或上方的数字：间距 ≥ 标签字号的 0.4 倍（`ELEMENT_CROWDING`）。
+- 96px 以上的大字与旁边的文字或图形：间距 ≥ 大字字号的 0.2 倍（`ELEMENT_CROWDING`）。
+- 单位写进数字同一个 `<text>` 的 `<tspan>`，不要另起 `<text>` 估算 x；间距超过单位字号的 1 倍会报 `UNIT_DETACHED`。
+- 两个内容页的主要区块位置、大小和内容类型几乎相同，会报 `LAYOUT_REPEAT`；相邻两页用 `morph_to_next` 衔接时除外。
+
 ## 3. 颜色与对比度
 
 ### 3.1 WCAG 对比度
@@ -404,6 +426,7 @@ entrance_spiral
 | 反模板纪律（卡片/胶囊/进度条/留白） | `deck_lint.py`（`CARD_COUNT` / `NESTED_CARD` / `PILL_TAG_COUNT` / `PROGRESS_BAR_DECOR` / `WHITESPACE_RATIO` / `KICKER_REPETITION`） | 是否精准兑现风格 DNA |
 | 原型与内容形状是否合身 | `deck_lint.py`（`ARCHETYPE_CONTENT_FIT`）+ `engine.py suggest-archetypes` | 版式是否服务于这页的论证 |
 | 主角、强调与数字出处 | `deck_lint.py`（`HERO_NOT_DOMINANT` / `HERO_MISSING` / `EMPHASIS_OVERUSE` / `FACT_TRACE`） | 主角是不是这页真正要说的那件事 |
+| 画面载体、版式重复与元素间距 | `deck_lint.py`（`VISUAL_CARRIER_MISSING` / `TYPE_ONLY_RUN` / `LAYOUT_REPEAT` / `ELEMENT_CROWDING` / `UNIT_DETACHED`） | 画面有没有把 `visual.job` 讲清楚 |
 | 对比度 | `deck_lint.py` | 颜色是否有语义 |
 | 动画纪律 | `deck_lint.py` | 节奏是否舒服 |
 | 分组 ID / bounds | `engine.py verify-alignment` + `deck_lint.py` | 构图是否平衡 |

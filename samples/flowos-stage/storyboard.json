@@ -53,7 +53,6 @@
         ],
         "transition": "none"
       },
-      "notes": "暗场大屏亮起，停顿两秒让观众聚焦主视觉与副标题。开场不介绍功能，直接抛出提问：过去一周，你的团队有多少时间真正花在了创造上？",
       "content_units": [
         "u02"
       ],
@@ -63,7 +62,15 @@
         "feeling": "好奇",
         "reading_path": "headline→subtitle",
         "whitespace": "generous"
-      }
+      },
+      "visual": {
+        "carrier": "image",
+        "job": "连续起伏的光带，暗示创造流被重新接上",
+        "source_units": [
+          "u02"
+        ]
+      },
+      "notes": "暗场大屏亮起，停顿两秒让观众聚焦主视觉与副标题。开场不介绍功能，直接抛出提问：过去一周，你的团队有多少时间真正花在了创造上？"
     },
     {
       "id": "02_time_lost",
@@ -110,7 +117,6 @@
         ],
         "transition": "default"
       },
-      "notes": "先亮出 11.4 小时这个具体数字，强调这不是估算，而是追踪 42 家创意与产品团队、318 名知识工作者、36 个真实全流程项目得出的稳定结论。按 8 小时工作日折算，团队每周失去约 1.4 个完整工作日。",
       "content_units": [
         "u05",
         "u06",
@@ -132,7 +138,17 @@
         "feeling": "震撼",
         "reading_path": "metric→label→subs",
         "whitespace": "generous"
-      }
+      },
+      "visual": {
+        "carrier": "type-art",
+        "job": "11.4 小时用超大数字呈现，先感到损失有多大",
+        "source_units": [
+          "u05",
+          "u06",
+          "u03"
+        ]
+      },
+      "notes": "先亮出 11.4 小时这个具体数字，强调这不是估算，而是追踪 42 家创意与产品团队、318 名知识工作者、36 个真实全流程项目得出的稳定结论。按 8 小时工作日折算，团队每周失去约 1.4 个完整工作日。"
     },
     {
       "id": "03_switching_cost",
@@ -186,7 +202,6 @@
         ],
         "transition": "default"
       },
-      "notes": "从时间损失推进到质量损失。每天在 9 个工具间跳转约 1,200 次，其中 61% 其实是在处理同一件事；37% 的项目返工，源于决策记录没有和对应页面留在同一个地方。更贵的损失是判断被打断后重新进入状态的成本。",
       "content_units": [
         "u04",
         "u05",
@@ -208,7 +223,17 @@
         "feeling": "紧张",
         "reading_path": "headline→metric→chart",
         "whitespace": "balanced"
-      }
+      },
+      "visual": {
+        "carrier": "chart",
+        "job": "61% 的切换与 37% 的返工，长短一比就懂",
+        "source_units": [
+          "u04",
+          "u05",
+          "u07"
+        ]
+      },
+      "notes": "从时间损失推进到质量损失。每天在 9 个工具间跳转约 1,200 次，其中 61% 其实是在处理同一件事；37% 的项目返工，源于决策记录没有和对应页面留在同一个地方。更贵的损失是判断被打断后重新进入状态的成本。"
     },
     {
       "id": "04_reveal",
@@ -266,7 +291,6 @@
         ],
         "transition": "section"
       },
-      "notes": "全场唯一一次“揭示时刻”，用慢转场留出停顿。FlowOS 2027 不试图替代每一个专业工具，而是把团队共同使用的上下文、协作与决策收进一个连续的工作台，让专业工具回到放大器位置，不再成为信息孤岛。",
       "content_units": [
         "u08",
         "u10",
@@ -286,7 +310,17 @@
         "feeling": "释然",
         "reading_path": "headline→body→specs",
         "whitespace": "balanced"
-      }
+      },
+      "visual": {
+        "carrier": "image",
+        "job": "几块屏幕合成一座整体，表现工具收进同一个工作台",
+        "source_units": [
+          "u08",
+          "u10",
+          "u11"
+        ]
+      },
+      "notes": "全场唯一一次“揭示时刻”，用慢转场留出停顿。FlowOS 2027 不试图替代每一个专业工具，而是把团队共同使用的上下文、协作与决策收进一个连续的工作台，让专业工具回到放大器位置，不再成为信息孤岛。"
     },
     {
       "id": "05_three_pillars",
@@ -342,7 +376,6 @@
         ],
         "transition": "default"
       },
-      "notes": "面向设计与产品负责人，用结果语言而不是架构术语讲清三项核心能力：统一上下文保证每页可追溯，原生协作消灭会后二次整理，可编排智能接管搬运但把最终判断留给人。",
       "content_units": [
         "u12",
         "u14",
@@ -364,7 +397,17 @@
         "feeling": "专注",
         "reading_path": "headline→pillars",
         "whitespace": "balanced"
-      }
+      },
+      "visual": {
+        "carrier": "table",
+        "job": "三项能力同构并列，便于横向对读",
+        "source_units": [
+          "u12",
+          "u14",
+          "u16"
+        ]
+      },
+      "notes": "面向设计与产品负责人，用结果语言而不是架构术语讲清三项核心能力：统一上下文保证每页可追溯，原生协作消灭会后二次整理，可编排智能接管搬运但把最终判断留给人。"
     },
     {
       "id": "06_proven_impact",
@@ -429,7 +472,6 @@
         ],
         "transition": "default"
       },
-      "notes": "用左右强反差对照呼应开场痛点：切换次数下降 35%，决策到执行等待缩短 42%，项目素材复用率提升至 2.1 倍，试点团队 100 分制协作满意度提升 18 分。",
       "content_units": [
         "u20",
         "u05"
@@ -451,7 +493,16 @@
         "feeling": "权威",
         "reading_path": "headline→before→after",
         "whitespace": "compact"
-      }
+      },
+      "visual": {
+        "carrier": "type-art",
+        "job": "-35% 压过左侧旧数据，直接看到改善",
+        "source_units": [
+          "u20",
+          "u05"
+        ]
+      },
+      "notes": "用左右强反差对照呼应开场痛点：切换次数下降 35%，决策到执行等待缩短 42%，项目素材复用率提升至 2.1 倍，试点团队 100 分制协作满意度提升 18 分。"
     },
     {
       "id": "07_migration_path",
@@ -519,7 +570,6 @@
           "to": "headline"
         }
       },
-      "notes": "回应团队负责人对迁移阻力的顾虑：第一步接入就不动原有专业工具，按接入、对齐、协作、度量四步推进，两周跑通 12 人试点，四周覆盖一个完整产品周期。",
       "content_units": [
         "u18",
         "u19"
@@ -539,7 +589,16 @@
         "feeling": "释然",
         "reading_path": "headline→milestones→callout",
         "whitespace": "balanced"
-      }
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "四个节点连成一条线，说明迁移按顺序推进",
+        "source_units": [
+          "u18",
+          "u19"
+        ]
+      },
+      "notes": "回应团队负责人对迁移阻力的顾虑：第一步接入就不动原有专业工具，按接入、对齐、协作、度量四步推进，两周跑通 12 人试点，四周覆盖一个完整产品周期。"
     },
     {
       "id": "08_closing",
@@ -589,7 +648,6 @@
         ],
         "transition": "continuity"
       },
-      "notes": "承接上一页的试点节奏，画面定格在清晰行动邀请：邀请设计与产品负责人现场或会后预约 12 人迁移工作坊，联系 hello@flowos.example 或访问 flowos.cn。",
       "content_units": [
         "u21",
         "u22"
@@ -600,7 +658,16 @@
         "feeling": "好奇",
         "reading_path": "headline→cta",
         "whitespace": "generous"
-      }
+      },
+      "visual": {
+        "carrier": "image",
+        "job": "闭合的环，表示协作重新连成一体",
+        "source_units": [
+          "u21",
+          "u22"
+        ]
+      },
+      "notes": "承接上一页的试点节奏，画面定格在清晰行动邀请：邀请设计与产品负责人现场或会后预约 12 人迁移工作坊，联系 hello@flowos.example 或访问 flowos.cn。"
     }
   ]
 }

@@ -1095,6 +1095,13 @@ def _copy_spec_lines(slide: dict[str, Any]) -> list[str]:
             lines.append(f"  - How to get there: {FEELING_MEANS[feeling]}")
         if intent.get("note"):
             lines.append(f"  - Note: {intent['note']}")
+    visual = slide.get("visual")
+    if isinstance(visual, dict):
+        lines.append(
+            f"- **Visual carrier**: `{visual.get('carrier', '')}` — what it must make clear: {visual.get('job', '')}"
+        )
+        if visual.get("source_units"):
+            lines.append("  - Drawn from: " + ", ".join(f"`{u}`" for u in visual["source_units"]))
     for item in slide.get("derived") or []:
         if isinstance(item, dict):
             lines.append(f"- Derived number allowed: `{item.get('value')}` = `{item.get('expr')}`")
@@ -1466,6 +1473,14 @@ def authoring_brief(
             "- [ ] **`FACT_TRACE`**: every number on the page (footers included) appears in the source "
             "material verbatim, or is listed in the slide's `derived` with its arithmetic `expr`. "
             "Never invent years, sample sizes or rounded variants.",
+            "- [ ] **`VISUAL_CARRIER_MISSING` / `TYPE_ONLY_RUN`**: draw the carrier each slide plans; no more "
+            "than 2 consecutive slides without a chart, diagram, image or icon set (unmet → "
+            "`image_integration <= 3`).",
+            "- [ ] **`LAYOUT_REPEAT`**: no two content slides place the same kinds of blocks in the same "
+            "positions (unmet → `style_consistency <= 3`).",
+            "- [ ] **`ELEMENT_CROWDING` / `UNIT_DETACHED`**: keep >= 0.4x the label size between a label and the "
+            "number under it, and >= 0.2x the size of a 96px+ number to whatever sits beside it; put a unit in "
+            "a `<tspan>` of the number's own `<text>`, never at a guessed x.",
             "",
             "## 5. Reference exemplars (per archetype used in this deck)",
             "",

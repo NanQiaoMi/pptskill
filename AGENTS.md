@@ -14,7 +14,7 @@
   - `skill/deck-designer/`：Skill 主体
     - `SKILL.md`：7 阶段 + 审核关主控编排说明
     - `schemas/`：`brief`、`content_map`、`style`、`motion`、`storyboard`、`visual_review` JSON Schema
-    - `scripts/`：`validate.py`、`content_analyze.py`（阶段 ②b 内容地图）、`archetype_fit.py`（内容形状 → 原型适配，`engine.py suggest-archetypes`）、`style_recommend.py`（内容驱动的风格推荐）、`engine.py`、`slide_selector.py`、`style_samples.py`、`motion_compile.py`、`preview_motion.py`、`image_pipeline.py`、`fonts.py`、`deck_lint.py`、`snapshot.py`、`visual_review.py`
+    - `scripts/`：`validate.py`、`content_analyze.py`（阶段 ②b 内容地图）、`archetype_fit.py`（内容形状 → 原型适配，`engine.py suggest-archetypes`）、`page_visuals.py`（画面载体识别与建议、版式重复与元素间距测量）、`style_recommend.py`（内容驱动的风格推荐）、`engine.py`、`slide_selector.py`、`style_samples.py`、`motion_compile.py`、`preview_motion.py`、`image_pipeline.py`、`fonts.py`、`deck_lint.py`、`snapshot.py`、`visual_review.py`
     - `references/`：访谈/叙事/版式/排版/装饰/规则/自检规范；`styles/*.md` 与 `style-presets/{keynote-apple,editorial-magazine,swiss-data,cn-launch-stage}.json`（4 套旗舰风格 DNA）及 legacy 预设；`exemplars/`（4 套 × 8 张 = 32 张范例页）；`motion/{apple,material,claude}.json`；`visual-review.md`、`typography.md`
   - `scripts/`：`fetch_vendor.py`（固定版本引擎拉取与校验）、`fetch_fonts.sh`（按 `fonts.lock.json` 拉取并校验 OFL 字体到 `.fonts/`）
   - `fonts.lock.json`：Inter、Source Serif 4、Noto Sans SC、Noto Serif SC 等 OFL 字体锁定清单

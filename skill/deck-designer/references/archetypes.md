@@ -1084,7 +1084,7 @@ anchor → breathing → breathing → dense → breathing → anchor
 ### 21.5 内容形状适配与硬约束（M12）
 
 内容形状来自 `content_map.json` 的 `shape`。分镜每页写 `content_units` 后，
-`engine.py suggest-archetypes "$DECK"` 会按本表、风格 DNA 首选/避用和节奏规则给出前 3 名；
+`engine.py suggest-archetypes "$DECK"` 会按本表、风格 DNA 首选/避用和节奏规则给出前 3 名，并附画面载体建议（M13）；
 `deck_lint` 的 `ARCHETYPE_CONTENT_FIT` 按同一张表检查（规则源码：`scripts/archetype_fit.py`）。
 
 | 原型 | 适合形状 | 硬约束（违反 = error） |

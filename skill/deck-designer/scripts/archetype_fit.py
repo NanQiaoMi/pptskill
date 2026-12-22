@@ -193,6 +193,7 @@ class PageSuggestion:
     units: list[str]
     top: list[Candidate]
     rejected: list[tuple[str, str]]
+    carriers: list[tuple[str, str]] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -202,6 +203,7 @@ class PageSuggestion:
             "units": self.units,
             "top": [{"archetype": c.archetype, "score": round(c.score, 2), "reasons": c.reasons} for c in self.top],
             "rejected": [{"archetype": a, "reason": r} for a, r in self.rejected],
+            "carriers": [{"carrier": c, "form": f} for c, f in self.carriers],
         }
 
 
@@ -304,6 +306,8 @@ def load_units(deck: Path) -> dict[str, dict[str, Any]]:
 
 
 def suggest(deck: Path) -> list[PageSuggestion]:
+    import page_visuals  # noqa: PLC0415
+
     deck = deck.resolve()
     units_by_id = load_units(deck)
     style_path = deck / "style.json"
@@ -326,6 +330,7 @@ def suggest(deck: Path) -> list[PageSuggestion]:
                 units=ids,
                 top=top,
                 rejected=rejected,
+                carriers=page_visuals.suggest_carriers(units, style),
             )
         )
     return out
@@ -337,18 +342,19 @@ def render_markdown(pages: list[PageSuggestion]) -> str:
         "",
         "> 只作建议：按内容单元形状、风格 DNA 首选/避用与节奏规则排序；最终原型与 `fit_reason` 由分镜决定。",
         "",
-        "| 页 | 角色 | 内容单元 | 推荐 1 | 推荐 2 | 推荐 3 | 已排除 |",
-        "|---|---|---|---|---|---|---|",
+        "| 页 | 角色 | 内容单元 | 推荐 1 | 推荐 2 | 推荐 3 | 画面载体 | 已排除 |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for page in pages:
         cells = [
             f"`{c.archetype}`<br>{'；'.join(c.reasons[:3])}" for c in page.top
         ] + ["—"] * (3 - len(page.top))
         rejected = "<br>".join(f"`{a}`：{r}" for a, r in page.rejected[:3]) or "—"
+        carriers = "<br>".join(f"`{c}`：{form}" for c, form in page.carriers) or "—"
         lines.append(
             f"| {page.index} {page.title} | {page.role} | {', '.join(page.units) or '—'} | "
             + " | ".join(cells)
-            + f" | {rejected} |"
+            + f" | {carriers} | {rejected} |"
         )
     return "\n".join(lines) + "\n"
 
