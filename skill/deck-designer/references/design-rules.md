@@ -185,6 +185,7 @@ anchor → breathing → breathing → dense → breathing → anchor
 | `case` | `image` | `diagram` |
 
 - `chart` 用 `scripts/chart_kit.py` 生成，选型与数据格式见 `charts.md`；不要手算坐标。
+- `diagram` 用 `scripts/diagram_kit.py` 生成 6 种关系图，见 `diagrams.md`；整页的 `type-art` 用 `scripts/type_kit.py`，见 `type-art.md`，每套最多 2 页。
 - `type-art` 指文字本身就是画面：有一处 ≥ 72px，或 40px 以上的大字占画布 8% 以上。它和 `table` 仍算文字页，连续 3 页没有图表、示意图、图片或图标会报 `TYPE_ONLY_RUN`。
 - 标签与它下方或上方的数字：间距 ≥ 标签字号的 0.4 倍（`ELEMENT_CROWDING`）。
 - 96px 以上的大字与旁边的文字或图形：间距 ≥ 大字字号的 0.2 倍（`ELEMENT_CROWDING`）。

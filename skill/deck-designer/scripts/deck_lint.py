@@ -148,9 +148,10 @@ _FULLWIDTH_RE = re.compile(
 )
 _PAGE_NUMBER_RE = re.compile(r"^\s*\d{1,3}\s*/\s*\d{1,3}\s*$")
 _CHART_ID_TOKENS = ("chart", "graph", "plot", "histogram", "sparkline")
+_DIAGRAM_ID_RE = re.compile(r"^(?:.+-)?diagram(?:-(?:[rn]\d+(?:-focus)?))?$")  # written by diagram_kit.py
 _AXIS_START_RE = re.compile(r"^[横纵]轴从 \S+ 起$")  # written by chart_kit.py
-_CHART_PIECE_RE = re.compile(r"^(chart|.+-chart)-(?:ref|[rcp]\d+(?:-focus)?)$")  # written by chart_kit.py
-_CHART_GROUP_RE = re.compile(r"^(chart|.+-chart)(-(?:ref|[rcp]\d+(?:-focus)?))?$")
+_CHART_PIECE_RE = re.compile(r"^((?:.+-)?(?:chart|diagram))-(?:ref|[rcpn]\d+(?:-focus)?)$")  # written by chart_kit.py, diagram_kit.py
+_CHART_GROUP_RE = re.compile(r"^((?:.+-)?(?:chart|diagram))(-(?:ref|[rcpn]\d+(?:-focus)?))?$")
 _CHART_ROLES = frozenset({"chart", "data-viz", "graph"})
 _FOOTER_ID_TOKENS = ("footer", "page")
 _FOLIO_ID_TOKENS = ("folio", "margin-rule", "backdrop", "chrome")
@@ -635,23 +636,31 @@ def _page_background(root: ET.Element, fallback: str | None) -> str | None:
     return full_canvas_color or _normalize_color(fallback) or "#FFFFFF"
 
 
-def _rect_containers(
+def _filled_containers(
     root: ET.Element,
-) -> list[tuple[float, float, float, float, str]]:
-    containers: list[tuple[float, float, float, float, str]] = []
+) -> list[tuple[float, float, float, float, str, int]]:
+    """Filled rects and circles as (x, y, w, h, fill, paint order)."""
+    containers: list[tuple[float, float, float, float, str, int]] = []
+    order = {element: index for index, element in enumerate(root.iter())}
     for box in _walk(root):
         if box.hidden:
             continue
         element = box.element
-        if _local_name(element.tag) != "rect":
+        kind = _local_name(element.tag)
+        if kind not in {"rect", "circle"}:
             continue
         fill = _normalize_color(_effective_attribute(element, box.ancestors, "fill"))
         if fill is None:
             continue
-        x = _number(element.get("x"), None)
-        y = _number(element.get("y"), None)
-        width = _number(element.get("width"), None)
-        height = _number(element.get("height"), None)
+        if kind == "circle":
+            cx, cy, r = (_number(element.get(name), 0.0) or 0.0 for name in ("cx", "cy", "r"))
+            half = 0.8 * r  # leaves out the corners, where a label may stand beside the circle
+            x, y, width, height = cx - half, cy - half, 2 * half, 2 * half
+        else:
+            x = _number(element.get("x"), None)
+            y = _number(element.get("y"), None)
+            width = _number(element.get("width"), None)
+            height = _number(element.get("height"), None)
         if x is None or y is None or width is None or height is None:
             continue
         absolute_x = box.tx + box.sx * x
@@ -661,20 +670,22 @@ def _rect_containers(
         if absolute_width < 1 or absolute_height < 1:
             continue
         containers.append(
-            (absolute_x, absolute_y, absolute_width, absolute_height, fill)
+            (absolute_x, absolute_y, absolute_width, absolute_height, fill, order[element])
         )
     return containers
 
 
 def _topmost_fill(
-    containers: list[tuple[float, float, float, float, str]],
+    containers: list[tuple[float, float, float, float, str, int]],
     x: float,
     y: float,
     fallback: str | None,
+    before: int,
 ) -> str | None:
+    """Fill under a text painted at position ``before``; later shapes are not its background."""
     selected = fallback
-    for left, top, width, height, fill in containers:
-        if left <= x <= left + width and top <= y <= top + height:
+    for left, top, width, height, fill, order in containers:
+        if order < before and left <= x <= left + width and top <= y <= top + height:
             selected = fill
     return selected
 
@@ -1117,7 +1128,8 @@ def _check_svg_contrast(
     findings: list[LintFinding],
 ) -> None:
     page_background = _page_background(svg_root, fallback_background)
-    containers = _rect_containers(svg_root)
+    containers = _filled_containers(svg_root)
+    order = {element: index for index, element in enumerate(svg_root.iter())}
     checked: set[tuple[str, str, str, int]] = set()
     for box in _visible_text_boxes(svg_root):
         element = box.element
@@ -1131,7 +1143,7 @@ def _check_svg_contrast(
             continue
         font_size = _effective_font_size(box)
         x, y = _text_anchor(box)
-        background = _topmost_fill(containers, x, y, page_background)
+        background = _topmost_fill(containers, x, y, page_background, order[element])
         if background is None:
             continue
         required = 4.5 if font_size < 32 else 3.0
@@ -1681,7 +1693,7 @@ def _module_key(group: ET.Element | None) -> Any:
     group_id = group.get("id") or ""
     piece = _CHART_PIECE_RE.match(group_id)
     chart_id = piece.group(1) if piece else group_id
-    return chart_id if chart_id == "chart" or chart_id.endswith("-chart") else id(group)
+    return chart_id if _CHART_GROUP_RE.match(chart_id) else id(group)
 
 
 def _is_chart_group(element: ET.Element, ancestors: tuple[ET.Element, ...]) -> bool:
@@ -1690,7 +1702,7 @@ def _is_chart_group(element: ET.Element, ancestors: tuple[ET.Element, ...]) -> b
     for node in (*ancestors, element):
         node_id = (node.get("id") or "").casefold()
         node_class = (node.get("class") or "").casefold()
-        if any(token in node_id or token in node_class for token in _CHART_ID_TOKENS):
+        if any(token in node_id or token in node_class for token in _CHART_ID_TOKENS) or _DIAGRAM_ID_RE.match(node_id):
             return True
     return False
 
@@ -2105,6 +2117,9 @@ def _segment_indices(rects: list[_RectInfo]) -> set[int]:
     return found
 
 
+STEP_MARKER_MAX_PX = 120.0
+
+
 def _classify_rects(
     rects: list[_RectInfo],
     text_layouts: list[_TextLayout],
@@ -2137,6 +2152,12 @@ def _classify_rects(
         if is_pill:
             pills.append(rect)
             pill_text_indices.update(contained_indices)
+        elif (
+            max(rect.width, rect.height) <= STEP_MARKER_MAX_PX
+            and len(contained_indices) == 1
+            and re.fullmatch(r"\d{1,2}", text_layouts[contained_indices[0]].text.strip())
+        ):
+            continue  # a numbered step marker, not a card
         elif rect.width >= 40.0 and rect.height >= 36.0:
             cards.append(rect)
 
@@ -3184,7 +3205,8 @@ def _text_runs(root: ET.Element, *, include_chrome: bool = False) -> list[_TextR
             continue
         in_chart = any(
             _local_name(anc.tag) == "g"
-            and any(token in (anc.get("id") or "").casefold() for token in _CHART_ID_TOKENS)
+            and (any(token in (anc.get("id") or "").casefold() for token in _CHART_ID_TOKENS)
+                 or _DIAGRAM_ID_RE.match((anc.get("id") or "").casefold()))
             for anc in box.ancestors
         )
         runs.append(

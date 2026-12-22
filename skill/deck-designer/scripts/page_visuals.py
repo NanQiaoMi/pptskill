@@ -37,8 +37,8 @@ SHAPE_CARRIERS: dict[str, tuple[tuple[str, str], ...]] = {
     "trend": (("chart", "折线；只有两个时间点时用斜率图"), ("type-art", "超大变化值")),
     "comparison": (("chart", "斜率图或哑铃图（有数字时）"), ("table", "逐项对照表")),
     "sequence": (("diagram", "时间线"), ("table", "阶段表")),
-    "process": (("diagram", "流程图"), ("icon-set", "每步一个图标")),
-    "hierarchy": (("diagram", "层级图"), ("table", "分级表")),
+    "process": (("diagram", "流程图；首尾相接用循环图"), ("icon-set", "每步一个图标")),
+    "hierarchy": (("diagram", "层级图或中心辐射图"), ("table", "分级表")),
     "causal": (("diagram", "因果链"), ("type-art", "把结果写成大字")),
     "parallel": (("icon-set", "每点一个图标（风格允许时）"), ("table", "三栏细线列表")),
     "quote": (("type-art", "引语大字做画面"), ("image", "人物或现场照片")),
@@ -143,6 +143,8 @@ def _is_page_furniture(box: Any, canvas_h: float, y: float, text: str = "") -> b
 
 def text_lines(root: ET.Element) -> list[TextLine]:
     canvas_h = dl._canvas_size(root)[1]
+    order = {element: index for index, element in enumerate(root.iter())}
+    containers = dl._filled_containers(root)
     out: list[TextLine] = []
     for box in dl._walk(root):
         if box.hidden or dl._local_name(box.element.tag) != "text":
@@ -209,14 +211,20 @@ def text_lines(root: ET.Element) -> list[TextLine]:
                 start -= width
             up = max(_ink_extent(piece)[0] * size for piece, size in pieces)
             down = max(_ink_extent(piece)[1] * size for piece, size in pieces)
+            left, right = tx + sx * start, tx + sx * (start + width)
+            top, bottom = ty + sy * (baseline - up), ty + sy * (baseline + down)
+            for x, y, w, h, _fill, painted in containers:
+                # a band drawn over the feet of a big word hides them
+                if painted > order[element] and x <= left and right <= x + w and top < y < bottom <= y + h:
+                    bottom = y
             out.append(
                 TextLine(
                     text=content,
                     size=max(size for _, size in pieces) * abs(sy),
-                    left=tx + sx * start,
-                    top=ty + sy * (baseline - up),
-                    right=tx + sx * (start + width),
-                    bottom=ty + sy * (baseline + down),
+                    left=left,
+                    top=top,
+                    right=right,
+                    bottom=bottom,
                     baseline=ty + sy * baseline,
                     block=id(element),
                     group=group,
@@ -389,6 +397,10 @@ def detect_visuals(root: ET.Element) -> set[str]:
         found.update({"chart", "diagram"})
     elif len(holders) >= 3 and len(marks) + len(slanted) + sum(s.kind in {"line", "path"} for s in drawn) >= 2:
         found.add("diagram")  # boxes joined by connectors
+    if any(child.get("id") and dl._DIAGRAM_ID_RE.match(child.get("id") or "") and sum(
+        1 for node in child.iter() if node.get("marker-end")
+    ) for child in root):
+        found.add("diagram")  # rows joined only by thin arrows, as in a before/after diagram
     if _table_grid(lines):
         found.add("table")
     display_area = sum(
@@ -399,6 +411,11 @@ def detect_visuals(root: ET.Element) -> set[str]:
         or display_area >= TYPE_ART_MIN_CANVAS_RATIO * canvas_w * canvas_h
     ):
         found.add("type-art")
+    for child in root:  # type_kit.py: a punctuation mark is decoration, yet it is the picture
+        if re.fullmatch(r"(?:.+-)?type(?:-art)?", child.get("id") or "") and any(
+            (dl._number(node.get("font-size")) or 0.0) >= TYPE_ART_MIN_PX for node in child.iter()
+        ):
+            found.add("type-art")
     return found
 
 
