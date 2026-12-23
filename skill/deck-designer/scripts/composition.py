@@ -18,6 +18,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import style_registry  # noqa: E402
+
 W, H = 1280.0, 720.0
 FOOTER_TOP = 616.0
 RECENT_SIMILARITY = 0.55  # two pages this alike read as the same layout
@@ -175,7 +181,6 @@ CATALOG: dict[str, tuple[Composition, ...]] = {
           fits=lambda u: "有明确的后续步骤" if _shape(u, "process", "sequence", "parallel") else None),
     ),
 }
-CENTERED_STYLES = frozenset({"keynote-apple", "cn-launch-stage"})
 
 
 def get(archetype: str, composition: str) -> Composition | None:
@@ -257,7 +262,7 @@ def ranking(
         reason = comp.fits(units)
         if reason:
             score, why = score + 1.0, reason
-        if comp.centered and preset not in CENTERED_STYLES:
+        if comp.centered and not style_registry.kit(preset).centered:
             score -= 2.0
         score -= 0.5 * (used or []).count(f"{archetype}/{comp.id}")
         for _arch, before in (recent or [])[-2:]:

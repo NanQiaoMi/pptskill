@@ -139,7 +139,20 @@ python skill/deck-designer/scripts/style_samples.py work/my-deck --select <chose
 
 ---
 
-## 6. 边界
+## 6. 新增一套旗舰风格
+
+风格名单只有一处：`scripts/style_registry.py` 读取本目录里 `tier: "flagship"` 的预设。图表、示意图、文字画面、配图、构图和推荐都从预设的 `kit` 取参数，不在脚本里写风格名。
+
+1. 新建 `<id>.json`，`preset` 与文件名相同，写好 `kit`。`order` 和 `summary` 必填，其余字段不写就用中性默认值；每个字段的含义见 `schemas/style.schema.json` 的 `$defs/kit`。
+2. 写 `references/styles/<id>.md`，并画 `references/exemplars/<id>/` 范例页。
+3. 在 `style_samples.py` 的 `_FLAGSHIP_BUILDERS` 里登记 3 张 G2 样稿的画法。**这一步仍要写代码**；没登记时会按 `visual_style` 借用现有风格的版式。
+4. 运行 `style_recommend.py --table`，更新 `recommend.md` 里的表。
+
+`kit` 只属于预设：写进 deck 的 `style.json` 时会去掉，手工加进去也不生效。
+
+---
+
+## 7. 边界
 
 - 预设只学习设计原则，不复制任何品牌的商标、图标、专有字体或独特版式资产。
 - 参考图只用于提取色板、字体气质、网格与构图规则；不要直接把参考图当页面背景使用，除非用户明确拥有版权并同意。

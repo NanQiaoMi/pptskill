@@ -92,5 +92,53 @@
     "禁止正文小于 22px 或坐标/来源注脚小于 16px"
   ],
   "motion_language": "material",
-  "reference_images": []
+  "reference_images": [],
+  "kit": {
+    "order": 3,
+    "summary": "数据新闻式网格与直接标注图表，适合数字多、要下结论的汇报",
+    "chart": {
+      "context": "#A1A1AA",
+      "context_line": "#A1A1AA",
+      "context_ramp": ["#0F0F10", "#71717A", "#A1A1AA", "#D4D4D8"],
+      "bar_max": 36.0,
+      "rx": 0.0,
+      "focus_size": 26.0,
+      "line_width": 3.0,
+      "grid_lines": 3,
+      "baseline": "text",
+      "baseline_width": 1.5
+    },
+    "diagram": {
+      "marker": "square",
+      "two_digits": true
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 2,
+    "max_cutouts": 0,
+    "set_direction": "Shared set: concrete, steel and white plaster in desaturated tones, hard natural daylight, straight frontal architectural camera",
+    "photo_fit": {
+      "cover-hero": 6,
+      "split-media": 4,
+      "full-bleed-overlay": 4,
+      "section-break": 2
+    },
+    "recommend": {
+      "exec-report": 3,
+      "training": 1,
+      "case-study": 1,
+      "pitch": 1,
+      "tech-talk": 2,
+      "dense-data": 3,
+      "some-data": 1.5,
+      "few-numbers": -1,
+      "reading": 1.5,
+      "tone-rigorous": 1.5,
+      "no-images": 0.5
+    }
+  }
 }

@@ -91,5 +91,44 @@
     "禁止彩虹多色霓虹光效与无真实刻度的假进度条"
   ],
   "motion_language": "apple",
-  "reference_images": []
+  "reference_images": [],
+  "kit": {
+    "order": 4,
+    "summary": "深色发布会舞台与受控光效，适合要制造张力的发布与路演",
+    "chart": {
+      "context": "#334155",
+      "context_line": "#64748B",
+      "context_ramp": ["#64748B", "#475569", "#334155", "#1E293B"],
+      "bar_max": 36.0,
+      "rx": 3.0,
+      "focus_size": 34.0,
+      "line_width": 4.0,
+      "grid_lines": 0,
+      "baseline_width": 1.0,
+      "max_items": 4,
+      "gradient": ["#0EA5E9", "#22D3EE"]
+    },
+    "diagram": {
+      "marker": "ring",
+      "centered": true,
+      "link_width": 2.5
+    },
+    "centered": true,
+    "vertical_titles": true,
+    "stage_titles": true,
+    "stage_light": true,
+    "icons": true,
+    "soft_image_edge": true,
+    "max_photos": 2,
+    "max_cutouts": 3,
+    "set_direction": "Shared set: dark anodized titanium and smoked optical glass, one razor-thin cool rim light from the upper right, slightly low three-quarter camera",
+    "recommend": {
+      "product-launch": 3,
+      "pitch": 1,
+      "reading": -1.5,
+      "self-running": 1,
+      "tone-dramatic": 2,
+      "has-images": 0.5
+    }
+  }
 }

@@ -38,7 +38,8 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import chart_kit  # noqa: E402
-from chart_kit import FLAGSHIPS, PRESET_DIR, _n  # noqa: E402
+import style_registry  # noqa: E402
+from chart_kit import FLAGSHIPS, _n  # noqa: E402
 
 W, H = 1280.0, 720.0
 MAX_MARKS = 3000
@@ -420,7 +421,7 @@ def specimen_page(name: str, style: dict[str, Any]) -> str:
 def write_specimens(out: Path) -> list[Path]:
     written = []
     for preset in FLAGSHIPS:
-        style = json.loads((PRESET_DIR / f"{preset}.json").read_text(encoding="utf-8"))
+        style = style_registry.read_preset(preset)
         folder = out / preset
         (folder / "svg_output").mkdir(parents=True, exist_ok=True)
         (folder / "style.json").write_text(json.dumps(style, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

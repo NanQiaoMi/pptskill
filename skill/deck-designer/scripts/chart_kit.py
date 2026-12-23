@@ -40,9 +40,10 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import page_visuals  # noqa: E402
+import style_registry  # noqa: E402
+from style_registry import PRESET_DIR  # noqa: E402,F401 - re-exported for callers
 
-PRESET_DIR = SCRIPT_DIR.parent / "references" / "style-presets"
-FLAGSHIPS = ("keynote-apple", "editorial-magazine", "swiss-data", "cn-launch-stage")
+FLAGSHIPS = style_registry.flagships()
 LABEL = 22.0
 CAPTION = 18.0
 GAP = 14.0  # between a mark and its label
@@ -79,27 +80,6 @@ class Theme:
     number_serif: bool
 
 
-_CHART_STYLE: dict[str, dict[str, Any]] = {
-    "keynote-apple": dict(
-        context="#C7C7CC", context_line="#8E8E93", context_ramp=("#8E8E93", "#B8B8BF", "#D2D2D7", "#E3E3E8"), bar_max=24.0, rx=2.0,
-        focus_size=28.0, line_width=4.0, grid_lines=0, baseline_width=1.0,
-    ),
-    "editorial-magazine": dict(
-        context="#C9BFA9", context_line="#9C9284", context_ramp=("#6B6358", "#9C9284", "#C9BFA9", "#DDD3BF"), bar_max=36.0, rx=0.0,
-        focus_size=28.0, line_width=2.5, grid_lines=0, baseline="text", baseline_width=1.5,
-    ),
-    "swiss-data": dict(
-        context="#A1A1AA", context_line="#A1A1AA", context_ramp=("#0F0F10", "#71717A", "#A1A1AA", "#D4D4D8"), bar_max=36.0, rx=0.0,
-        focus_size=26.0, line_width=3.0, grid_lines=3, baseline="text", baseline_width=1.5,
-    ),
-    "cn-launch-stage": dict(
-        context="#334155", context_line="#64748B", context_ramp=("#64748B", "#475569", "#334155", "#1E293B"), bar_max=36.0, rx=3.0,
-        focus_size=34.0, line_width=4.0, grid_lines=0, baseline_width=1.0, max_items=4,
-        gradient=("#0EA5E9", "#22D3EE"),
-    ),
-}
-
-
 def _rgb(color: str) -> tuple[int, int, int]:
     return tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))  # type: ignore[return-value]
 
@@ -123,7 +103,7 @@ def build_theme(style: dict[str, Any]) -> Theme:
     import engine  # noqa: PLC0415 - heavy, only for the font stacks
 
     palette = {key: str(value).upper() for key, value in style["palette"].items()}
-    extra = dict(_CHART_STYLE.get(str(style.get("preset", "")), {}))
+    extra = dict(style_registry.kit(style).chart)
     stacks = engine.role_font_stacks(style)
     body = stacks.get("body") or engine.canonical_font_stack(style, role="body")
     number = stacks.get("numeric") or body
@@ -135,6 +115,7 @@ def build_theme(style: dict[str, Any]) -> Theme:
         baseline_width=1.0, bar_max=32.0, rx=0.0, focus_size=26.0, line_width=3.0, grid_lines=0, max_items=8, gradient=None
     )
     values.update(extra)
+    values["gradient"] = tuple(values["gradient"]) if values["gradient"] else None
     if values["gradient"] and palette["accent"] != values["gradient"][1]:
         values["gradient"] = None  # recoloured style: never keep the preset's own hue
     return Theme(
@@ -1287,7 +1268,7 @@ def sample_page(headline: str, body: str, style: dict[str, Any], note: str) -> s
 def write_specimens(out: Path) -> list[Path]:
     written = []
     for preset in FLAGSHIPS:
-        style = json.loads((PRESET_DIR / f"{preset}.json").read_text(encoding="utf-8"))
+        style = style_registry.read_preset(preset)
         folder = out / preset
         (folder / "svg_output").mkdir(parents=True, exist_ok=True)
         (folder / "style.json").write_text(json.dumps(style, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

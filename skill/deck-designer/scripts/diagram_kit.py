@@ -39,7 +39,8 @@ if str(SCRIPT_DIR) not in sys.path:
 
 import chart_kit  # noqa: E402
 import page_visuals  # noqa: E402
-from chart_kit import FLAGSHIPS, PRESET_DIR, Theme, _n, build_theme  # noqa: E402
+import style_registry  # noqa: E402
+from chart_kit import FLAGSHIPS, Theme, _n, build_theme  # noqa: E402
 from content_analyze import suggest_linebreaks  # noqa: E402
 
 NAME, NOTE, SMALL = 26.0, 22.0, 20.0
@@ -68,12 +69,8 @@ class Look:
     link_width: float = 2.0
 
 
-LOOKS = {
-    "keynote-apple": Look("circle", centered=True),
-    "editorial-magazine": Look("numeral", two_digits=True, link_width=1.5),
-    "swiss-data": Look("square", two_digits=True),
-    "cn-launch-stage": Look("ring", centered=True, link_width=2.5),
-}
+def look_of(style: dict[str, Any]) -> Look:
+    return Look(**style_registry.kit(style).diagram)
 
 
 # ---------------------------------------------------------------- sheet
@@ -669,7 +666,7 @@ def render(raw: dict[str, Any], style: dict[str, Any]) -> Diagram:
     focus = str(raw.get("focus") or "")
     if focus and focus not in names:
         raise DiagramError(f"focus「{focus}」不在节点里（{'、'.join(names)}）")
-    theme, look, name_font = build_theme(style), LOOKS.get(str(style.get("preset", "")), Look()), heading_font(style)
+    theme, look, name_font = build_theme(style), look_of(style), heading_font(style)
 
     error: DiagramError | None = None
     for scale in SCALES:
@@ -754,7 +751,7 @@ def specimen_page(kind: str, style: dict[str, Any]) -> str:
 def write_specimens(out: Path) -> list[Path]:
     written = []
     for preset in FLAGSHIPS:
-        style = json.loads((PRESET_DIR / f"{preset}.json").read_text(encoding="utf-8"))
+        style = style_registry.read_preset(preset)
         folder = out / preset
         (folder / "svg_output").mkdir(parents=True, exist_ok=True)
         (folder / "style.json").write_text(json.dumps(style, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

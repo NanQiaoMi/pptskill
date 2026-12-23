@@ -237,6 +237,9 @@
       "type": "string",
       "enum": ["apple", "material", "claude"]
     },
+    "kit": {
+      "$ref": "#/$defs/kit"
+    },
     "reference_images": {
       "type": "array",
       "items": {
@@ -246,6 +249,231 @@
     }
   },
   "$defs": {
+    "kit": {
+      "type": "object",
+      "description": "Presets only: what the toolkits need to know about a flagship style (see scripts/style_registry.py). Ignored in a deck's own style.json.",
+      "additionalProperties": false,
+      "required": [
+        "order",
+        "summary"
+      ],
+      "properties": {
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Position in every list of styles, and the tie-break of the recommendation"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "description": "One line shown next to the recommendation"
+        },
+        "chart": {
+          "type": "object",
+          "description": "Overrides for chart_kit.Theme; colours left out are mixed from the palette",
+          "additionalProperties": false,
+          "properties": {
+            "context": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "context_line": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "context_ramp": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              }
+            },
+            "bar_max": {
+              "type": "number",
+              "minimum": 0
+            },
+            "rx": {
+              "type": "number",
+              "minimum": 0
+            },
+            "focus_size": {
+              "type": "number",
+              "minimum": 0
+            },
+            "line_width": {
+              "type": "number",
+              "minimum": 0
+            },
+            "grid_lines": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "baseline": {
+              "const": "text"
+            },
+            "baseline_width": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max_items": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "gradient": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              }
+            }
+          }
+        },
+        "diagram": {
+          "type": "object",
+          "description": "diagram_kit.Look",
+          "additionalProperties": false,
+          "properties": {
+            "marker": {
+              "enum": [
+                "circle",
+                "square",
+                "ring",
+                "numeral"
+              ]
+            },
+            "centered": {
+              "type": "boolean"
+            },
+            "two_digits": {
+              "type": "boolean"
+            },
+            "link_width": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "centered": {
+          "type": "boolean",
+          "description": "Centred compositions belong to this style"
+        },
+        "vertical_titles": {
+          "type": "boolean",
+          "description": "Vertical titles fit its grid"
+        },
+        "stage_titles": {
+          "type": "boolean",
+          "description": "Big titles are centred in the upper two thirds; photos keep that area clear"
+        },
+        "stage_light": {
+          "type": "boolean",
+          "description": "One soft light behind the main object is allowed"
+        },
+        "icons": {
+          "type": "boolean",
+          "description": "Icon sets are allowed"
+        },
+        "soft_image_edge": {
+          "type": "boolean",
+          "description": "Photos fade out at the edge unless the deck says otherwise"
+        },
+        "max_photos": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "max_cutouts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "set_direction": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Material, light and camera shared by every generated asset"
+        },
+        "photo_fit": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "description": "How well each archetype carries a photo; replaces the shared table"
+        },
+        "recommend": {
+          "type": "object",
+          "description": "Points per signal; keys are the ids of style_recommend.RULES",
+          "additionalProperties": false,
+          "properties": {
+            "exec-report": {
+              "type": "number"
+            },
+            "product-launch": {
+              "type": "number"
+            },
+            "keynote": {
+              "type": "number"
+            },
+            "training": {
+              "type": "number"
+            },
+            "case-study": {
+              "type": "number"
+            },
+            "pitch": {
+              "type": "number"
+            },
+            "tech-talk": {
+              "type": "number"
+            },
+            "dense-data": {
+              "type": "number"
+            },
+            "some-data": {
+              "type": "number"
+            },
+            "few-numbers": {
+              "type": "number"
+            },
+            "quotes": {
+              "type": "number"
+            },
+            "reading": {
+              "type": "number"
+            },
+            "self-running": {
+              "type": "number"
+            },
+            "tone-rigorous": {
+              "type": "number"
+            },
+            "tone-reflective": {
+              "type": "number"
+            },
+            "tone-warm": {
+              "type": "number"
+            },
+            "tone-dramatic": {
+              "type": "number"
+            },
+            "tone-instructional": {
+              "type": "number"
+            },
+            "has-images": {
+              "type": "number"
+            },
+            "no-images": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
     "color": {
       "type": "string",
       "pattern": "^#[0-9A-F]{6}$"
