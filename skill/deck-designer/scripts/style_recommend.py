@@ -52,12 +52,13 @@ class Rule:
         return {name: weight for name, weight in weights.items() if weight is not None}
 
 
+# Keywords are written in lower case; the text they are looked for in may not be.
 def _tone_has(*words: str) -> Callable[[Facts], bool]:
-    return lambda f: any(word in f.tone_text for word in words)
+    return lambda f: any(word in f.tone_text.casefold() for word in words)
 
 
 def _topic_has(*words: str) -> Callable[[Facts], bool]:
-    return lambda f: any(word in f.topic for word in words)
+    return lambda f: any(word in f.topic.casefold() for word in words)
 
 
 def _density(low: float | None, high: float | None) -> Callable[[Facts], bool]:

@@ -3346,15 +3346,25 @@ def _flagship_cn_launch_media(style: dict[str, Any], sample: SampleContent) -> s
     return _svg_document(style, sample, "content", body, defs=defs)
 
 
-def _ink_columns(style: dict[str, Any], title: str, size: int, right: int, top: int, *, longest: int = 8) -> tuple[str, int]:
+INK_TITLE_HEIGHT = 592
+INK_COLUMN = 8  # characters in one vertical column
+
+
+def _ink_letters(title: str) -> str:
+    """What a vertical title shows: no spaces, no punctuation marks between phrases."""
+    return re.sub(r"[\s，。、：:,.！!？?]+", "", title)
+
+
+def _ink_columns(style: dict[str, Any], title: str, size: int, right: int, top: int, *, longest: int = INK_COLUMN) -> tuple[str, int]:
     """A vertical title in at most two columns, read from the right; returns it with its left edge."""
-    text = re.sub(r"[\s，。、：:,.！!？?]+", "", title)
+    text = _ink_letters(title)
     cut = len(text)
     if len(text) > longest:  # break after a particle near the middle rather than inside a word
         middle = len(text) / 2
         breaks = [i + 1 for i, c in enumerate(text) if c in "的是了在把与和让" and abs(i + 1 - middle) <= 2]
         cut = min(longest, min(breaks, key=lambda i: abs(i - middle)) if breaks else math.ceil(middle))
     columns = [c for c in (text[:cut], text[cut : cut + longest]) if c]
+    size = min(size, int(INK_TITLE_HEIGHT / (1.18 * max(map(len, columns), default=1))))  # a full column still ends on the page
     pitch, step = round(size * 1.18), round(size * 1.5)
     parts = []
     for index, column in enumerate(columns):
@@ -3367,15 +3377,15 @@ def _ink_columns(style: dict[str, Any], title: str, size: int, right: int, top: 
 
 
 def _ink_title(style: dict[str, Any], sample: SampleContent, title: str, size: int) -> tuple[str, int]:
-    """The page title: vertical on the right for Chinese, two horizontal lines at the top otherwise."""
-    if _is_english(sample.language) or sum(map(_is_cjk, title)) < 0.8 * len(re.sub(r"\W", "", title)):
+    """The page title: vertical on the right for Chinese that fits two columns, else two horizontal lines at the top."""
+    if _is_english(sample.language) or len(_ink_letters(title)) > 2 * INK_COLUMN or sum(map(_is_cjk, title)) < 0.8 * len(re.sub(r"\W", "", title)):
         small = min(size, 56)
         lines = _wrap_text(title, 1000, small, max_lines=2)
         body = _text_lines(84, 72 + small, small, _palette(style)["text"], lines, line_step=round(small * 1.2), weight=400,
                            font_family=_role_font_stack(style, "heading"))
         return _group("headline", (84, 60, 1112, 80 + round(small * 1.2)), body), 1196
     body, left = _ink_columns(style, title, size, 1184, 72)
-    return _group("headline", (left - 8, 64, 1200 - left, 592), body), left - 8
+    return _group("headline", (left - 8, 64, 1200 - left, INK_TITLE_HEIGHT), body), left - 8
 
 
 def _ink_material(style: dict[str, Any], **data: Any) -> str:

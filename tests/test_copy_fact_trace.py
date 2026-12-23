@@ -213,6 +213,19 @@ def test_headline_split_into_two_texts_is_one_hero(tmp_path: Path) -> None:
         assert not codes & {"HERO_NOT_DOMINANT", "HERO_MISSING", "EMPHASIS_OVERUSE"}
 
 
+def test_far_apart_texts_never_join_into_a_hero(tmp_path: Path) -> None:
+    def page(second: str) -> str:
+        return (
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content">'
+            '<text x="80" y="140" font-size="48" fill="#111111">好工具会让你</text>'
+            f'<text {second} font-size="48" fill="#111111">停下来</text></svg>'
+        )
+
+    plan = _slide(copy={"headline": "好工具", "hero": "好工具会让你停下来"})
+    for name, second, missing in (("near", 'x="80" y="204"', 0), ("below", 'x="80" y="640"', 1), ("beside", 'x="1000" y="140"', 1)):
+        assert len(_codes(_deck(tmp_path / name, page(second), plan), "HERO_MISSING")) == missing, name
+
+
 def test_neighbouring_numbers_never_join_into_a_hero(tmp_path: Path) -> None:
     deck = _deck(tmp_path, _svg(("1", 80, "#111111"), ("86 亿元", 80, "#111111")), _slide(copy={"headline": "营收", "hero": "186 亿元"}))
     assert len(_codes(deck, "HERO_MISSING")) == 1

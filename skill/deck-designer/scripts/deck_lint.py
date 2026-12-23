@@ -3202,6 +3202,7 @@ class _TextRun:
     chrome: bool
     block: int  # id() of the outermost <text>, so tspan lines of one text block stay together
     group: int = 0  # id() of its nearest <g>
+    bounds: tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0)  # of that outermost <text>
 
 
 def _own_text(element: ET.Element) -> str:
@@ -3214,11 +3215,14 @@ def _own_text(element: ET.Element) -> str:
 
 def _text_runs(root: ET.Element, *, include_chrome: bool = False) -> list[_TextRun]:
     runs: list[_TextRun] = []
+    bounds: dict[int, tuple[float, float, float, float]] = {}
     for box in _walk(root):
         if box.hidden or (box.chrome and not include_chrome):
             continue
         if not _is_text_element(box.element):
             continue
+        if _local_name(box.element.tag) == "text":
+            bounds[id(box.element)] = _estimate_text_bbox(box)
         text = _own_text(box.element).strip()
         if not text:
             continue
@@ -3228,6 +3232,7 @@ def _text_runs(root: ET.Element, *, include_chrome: bool = False) -> list[_TextR
                  or _DIAGRAM_ID_RE.match((anc.get("id") or "").casefold()))
             for anc in box.ancestors
         )
+        block = id(next((anc for anc in box.ancestors if _local_name(anc.tag) == "text"), box.element))
         runs.append(
             _TextRun(
                 text=text,
@@ -3235,22 +3240,28 @@ def _text_runs(root: ET.Element, *, include_chrome: bool = False) -> list[_TextR
                 fill=_normalize_color(_effective_attribute(box.element, box.ancestors, "fill")),
                 in_chart=in_chart,
                 chrome=box.chrome,
-                block=id(
-                    next(
-                        (anc for anc in box.ancestors if _local_name(anc.tag) == "text"),
-                        box.element,
-                    )
-                ),
+                block=block,
                 group=id(next((anc for anc in reversed(box.ancestors) if _local_name(anc.tag) == "g"), root)),
+                bounds=bounds.get(block, (0.0, 0.0, 0.0, 0.0)),
             )
         )
     return runs
 
 
+def _same_headline(a: _TextRun, b: _TextRun) -> bool:
+    """Whether two runs read as neighbouring lines: one group, one size, and less than a line apart."""
+    if (a.group, a.size) != (b.group, b.size):
+        return False
+    if a.block == b.block:
+        return True
+    (al, at, ar, ab), (bl, bt, br, bb) = a.bounds, b.bounds
+    return max(bl - ar, al - br) <= a.size and max(bt - ab, at - bb) <= a.size
+
+
 def _runs_with_phrase(runs: list[_TextRun], phrase: str) -> list[_TextRun]:
     """Runs that show ``phrase``, also when a headline breaks it over several lines.
 
-    Lines count as one headline when they follow each other in one group at one size.
+    Lines count as one headline when they follow each other in one group at one size, close together.
     """
     if not phrase:
         return []
@@ -3259,7 +3270,7 @@ def _runs_with_phrase(runs: list[_TextRun], phrase: str) -> list[_TextRun]:
         return found  # digits from neighbouring lines must never add up to a number
     start = 0
     for end in range(1, len(runs) + 1):
-        if end < len(runs) and (runs[end].group, runs[end].size) == (runs[start].group, runs[start].size):
+        if end < len(runs) and _same_headline(runs[end - 1], runs[end]):
             continue
         lines = runs[start:end]
         if len(lines) > 1 and phrase in "".join(_squash_text(run.text) for run in lines):
@@ -3583,7 +3594,7 @@ def _check_visual_craft(
         split = page_visuals.column_split(root)
         kinds = {block["kind"] for block in split["blocks"]}
         min_gap = float(config["column_min_gap_px"])
-        if len(split["blocks"]) >= 3 and {"display", "visual"} <= kinds and min(split["gaps_px"]) < min_gap:
+        if len(split["blocks"]) >= 3 and {"display", "visual"} <= kinds and min(split["gaps_px"], default=min_gap) < min_gap:
             findings.append(
                 LintFinding(
                     code="COLUMN_CROWDING",
