@@ -126,6 +126,12 @@ DEFAULT_LINT_CONFIG: dict[str, Any] = {
     "crowding_display_px": 96.0,
     "unit_gap_ratio": 1.0,
     "unit_number_min_px": 40.0,
+    # M14 whitespace and rhythm, same switch. Problem pages against 48 exemplars: 56-61 px of gap
+    # (exemplars never put a big number, a picture and a third block in one row); 27% more room
+    # below than above on a colour block (exemplars <= 17%).
+    "column_min_gap_px": 64.0,
+    "colour_block_max_lopsided_ratio": 0.20,
+    "max_bleed_pages": 2,
 }
 
 _GENERIC_FONT_FAMILIES = frozenset(
@@ -3195,6 +3201,7 @@ class _TextRun:
     in_chart: bool
     chrome: bool
     block: int  # id() of the outermost <text>, so tspan lines of one text block stay together
+    group: int = 0  # id() of its nearest <g>
 
 
 def _own_text(element: ET.Element) -> str:
@@ -3234,9 +3241,31 @@ def _text_runs(root: ET.Element, *, include_chrome: bool = False) -> list[_TextR
                         box.element,
                     )
                 ),
+                group=id(next((anc for anc in reversed(box.ancestors) if _local_name(anc.tag) == "g"), root)),
             )
         )
     return runs
+
+
+def _runs_with_phrase(runs: list[_TextRun], phrase: str) -> list[_TextRun]:
+    """Runs that show ``phrase``, also when a headline breaks it over several lines.
+
+    Lines count as one headline when they follow each other in one group at one size.
+    """
+    if not phrase:
+        return []
+    found = [run for run in runs if phrase in _squash_text(run.text)]
+    if _NUMBER_RE.search(phrase):
+        return found  # digits from neighbouring lines must never add up to a number
+    start = 0
+    for end in range(1, len(runs) + 1):
+        if end < len(runs) and (runs[end].group, runs[end].size) == (runs[start].group, runs[start].size):
+            continue
+        lines = runs[start:end]
+        if len(lines) > 1 and phrase in "".join(_squash_text(run.text) for run in lines):
+            found += [run for run in lines if run not in found]
+        start = end
+    return found
 
 
 def _squash_text(text: str) -> str:
@@ -3269,7 +3298,7 @@ def _check_copy_discipline(
     hero = str(copy["hero"]).strip()
     key = _hero_key(hero)
     runs = _text_runs(root)
-    hero_runs = [run for run in runs if key and key in _squash_text(run.text)]
+    hero_runs = _runs_with_phrase(runs, key)
     if not hero_runs:
         findings.append(
             LintFinding(
@@ -3324,7 +3353,7 @@ def _check_copy_discipline(
         return
     accent_runs = [
         run for run in runs
-        if run.fill == accent and not run.in_chart and not (key and key in _squash_text(run.text))
+        if run.fill == accent and not run.in_chart and run not in hero_runs
     ]
     limit = int(config.get("max_emphasis_runs", 2))
     if len(accent_runs) > limit:
@@ -3466,18 +3495,20 @@ def _check_fact_trace(
 # M13: visual carriers, repeated layouts and element spacing
 
 # Findings about several slides: `details.slides` lists all of them.
-MULTI_SLIDE_CODES = frozenset({"TYPE_ONLY_RUN", "LAYOUT_REPEAT"})
+MULTI_SLIDE_CODES = frozenset({"TYPE_ONLY_RUN", "LAYOUT_REPEAT", "BLEED_PAGE_BUDGET"})
 
 
 def _check_visual_craft(
     pages: list[tuple[dict[str, Any], ET.Element]],
     config: dict[str, Any],
     findings: list[LintFinding],
+    paper: str | None = None,
 ) -> None:
     import page_visuals  # noqa: PLC0415 - imports this module
 
+    bleed: list[tuple[int, str]] = []
     seen: list[tuple[dict[str, Any], set[str], Any]] = []
-    for slide, root in pages:
+    for position, (slide, root) in enumerate(pages):
         slide_id = str(slide.get("id"))
         found = page_visuals.detect_visuals(root)
         seen.append((slide, found, page_visuals.layout_signature(root)))
@@ -3548,6 +3579,79 @@ def _check_visual_craft(
                     details={"units": detached},
                 )
             )
+
+        split = page_visuals.column_split(root)
+        kinds = {block["kind"] for block in split["blocks"]}
+        min_gap = float(config["column_min_gap_px"])
+        if len(split["blocks"]) >= 3 and {"display", "visual"} <= kinds and min(split["gaps_px"]) < min_gap:
+            findings.append(
+                LintFinding(
+                    code="COLUMN_CROWDING",
+                    severity="warning",
+                    owning_layer="svg",
+                    slide_id=slide_id,
+                    message=(
+                        f"Slide {slide_id} lines up {len(split['blocks'])} things in one row ("
+                        + ", ".join(repr(block["label"]) for block in split["blocks"])
+                        + f") with only {min(split['gaps_px'])}px between two of them (need >= {min_gap:g}px). "
+                        "Keep the number and its picture side by side and move the third below them, "
+                        "make it a caption, or give it its own slide."
+                    ),
+                    details={**split, "min_gap_px": min_gap},
+                )
+            )
+
+        blocks = page_visuals.colour_blocks(root, paper)
+        if blocks and slide.get("role") not in {"cover", "ending"}:
+            bleed.append((position, slide_id))
+        for block in blocks:
+            padding = page_visuals.block_padding(root, block)
+            height = block.bottom - block.top
+            limit = float(config["colour_block_max_lopsided_ratio"])
+            if padding is None or padding[1] - padding[0] < limit * height:
+                continue
+            findings.append(
+                LintFinding(
+                    code="CONTENT_VERTICAL_BALANCE",
+                    severity="warning",
+                    owning_layer="svg",
+                    slide_id=slide_id,
+                    message=(
+                        f"Slide {slide_id}: the content on the {block.fill} block sits {padding[0]:.0f}px from its "
+                        f"top but {padding[1]:.0f}px from its bottom. Centre it, enlarge it, or make the block shorter."
+                    ),
+                    details={
+                        "kind": "colour_block",
+                        "above_px": round(padding[0]),
+                        "below_px": round(padding[1]),
+                        "block_height_px": round(height),
+                        "max_lopsided_ratio": limit,
+                    },
+                )
+            )
+
+    budget = int(config["max_bleed_pages"])
+    touching = [pair for pair in zip(bleed, bleed[1:]) if pair[1][0] == pair[0][0] + 1]
+    if len(bleed) > budget or touching:
+        ids = [slide_id for _position, slide_id in bleed]
+        problem = (
+            f"{len(ids)} content slides turn a large part of the page into a solid colour (limit {budget})"
+            if len(bleed) > budget
+            else "Solid-colour slides follow each other"
+        )
+        findings.append(
+            LintFinding(
+                code="BLEED_PAGE_BUDGET",
+                severity="warning",
+                owning_layer="storyboard",
+                slide_id=ids[-1] if len(bleed) > budget else touching[0][1][1],
+                message=(
+                    f"{problem}: {', '.join(ids)}. Keep them for the turning points, apart from each other, "
+                    "and set the rest on the normal page colour. Cover and closing do not count."
+                ),
+                details={"slides": ids, "limit": budget, "adjacent": [[a[1], b[1]] for a, b in touching]},
+            )
+        )
 
     # Runs of pages that show nothing but words (tables and type-art are still words).
     limit = int(config["max_type_only_run"])
@@ -3964,7 +4068,7 @@ def lint_deck(
         )
 
     if craft and craft_pages:
-        _check_visual_craft(craft_pages, config, findings)
+        _check_visual_craft(craft_pages, config, findings, fallback_background)
     if include_deck_rules:
         _check_visual_ideas(storyboard, findings)
     _check_asset_plan(deck, storyboard, craft_pages, findings)

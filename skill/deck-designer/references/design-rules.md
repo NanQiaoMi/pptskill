@@ -192,6 +192,13 @@ anchor → breathing → breathing → dense → breathing → anchor
 - 单位写进数字同一个 `<text>` 的 `<tspan>`，不要另起 `<text>` 估算 x；间距超过单位字号的 1 倍会报 `UNIT_DETACHED`。
 - 两个内容页的主要区块位置、大小和内容类型几乎相同，会报 `LAYOUT_REPEAT`；相邻两页用 `morph_to_next` 衔接时除外。
 
+### 2.8 横向分配与整块颜色（M14）
+
+- **一行只放一对**：大数字和说明它的图可以并排；第三块内容放到下方、写成一句注释，或拆到下一页。大数字（≥ 72px）、图和第三块排成一行、其中有间距不足 64px 时报 `COLUMN_CROWDING`。三点等重的短内容仍可用三栏。
+- **整块颜色是重音**：与页面底色反差明显、至少贴住两条页边、占画布 30% 以上的纯色块算一页"整块颜色"。每套内容页最多 2 页、不相邻，留给转折处；封面和结尾另计。超出或相邻报 `BLEED_PAGE_BUDGET`。
+- **色块里的内容上下均衡**：下方比上方多空出色块高度的 20% 以上，报 `CONTENT_VERTICAL_BALANCE`（`kind: colour_block`）。把内容放到中间、放大，或缩短色块。
+- 三条都随 `visual` 字段启用，阈值按 48 张范例页校准（范例 0 误报），确有需要时在 `style.json` 的 `lint_overrides` 调整。
+
 ## 3. 颜色与对比度
 
 ### 3.1 WCAG 对比度
@@ -428,7 +435,7 @@ entrance_spiral
 | 反模板纪律（卡片/胶囊/进度条/留白） | `deck_lint.py`（`CARD_COUNT` / `NESTED_CARD` / `PILL_TAG_COUNT` / `PROGRESS_BAR_DECOR` / `WHITESPACE_RATIO` / `KICKER_REPETITION`） | 是否精准兑现风格 DNA |
 | 原型与内容形状是否合身 | `deck_lint.py`（`ARCHETYPE_CONTENT_FIT`）+ `engine.py suggest-archetypes` | 版式是否服务于这页的论证 |
 | 主角、强调与数字出处 | `deck_lint.py`（`HERO_NOT_DOMINANT` / `HERO_MISSING` / `EMPHASIS_OVERUSE` / `FACT_TRACE`） | 主角是不是这页真正要说的那件事 |
-| 画面载体、版式重复与元素间距 | `deck_lint.py`（`VISUAL_CARRIER_MISSING` / `TYPE_ONLY_RUN` / `LAYOUT_REPEAT` / `ELEMENT_CROWDING` / `UNIT_DETACHED`） | 画面有没有把 `visual.job` 讲清楚 |
+| 画面载体、版式重复与元素间距 | `deck_lint.py`（`VISUAL_CARRIER_MISSING` / `TYPE_ONLY_RUN` / `LAYOUT_REPEAT` / `ELEMENT_CROWDING` / `UNIT_DETACHED` / `COLUMN_CROWDING` / `BLEED_PAGE_BUDGET`） | 画面有没有把 `visual.job` 讲清楚 |
 | 对比度 | `deck_lint.py` | 颜色是否有语义 |
 | 动画纪律 | `deck_lint.py` | 节奏是否舒服 |
 | 分组 ID / bounds | `engine.py verify-alignment` + `deck_lint.py` | 构图是否平衡 |

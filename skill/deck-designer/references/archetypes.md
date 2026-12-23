@@ -1107,6 +1107,8 @@ anchor → breathing → breathing → dense → breathing → anchor
 
 ### 21.6 构图变体（M13）
 
+一页有两组以上数据却用 `big-kpi` / `data-spotlight` / `before-after` 时，「构图」列会附一句「注意」：一组做主，其余放下方或拆页，不要三块排成一行。
+
 原型决定"这页讲什么"，构图决定"重量放在哪"。最常用的 8 个原型各有 3–4 种构图，在分镜该页写 `composition`。
 `suggest-archetypes` 会配着推荐 1 给出一种，并避开前两页用过的相似构图；改用别的原型时，用
 `scripts/composition.py list <原型> --style "$DECK/style.json"` 查看可选构图和这套风格网格上的模块位置。

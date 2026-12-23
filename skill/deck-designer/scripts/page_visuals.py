@@ -601,6 +601,166 @@ def crowded_pairs(
     return out
 
 
+# ---------------------------------------------------------------- side by side
+
+BLOCK_JOIN_PX = 28.0  # words closer than this belong to one block
+BLOCK_MIN_PX = 60.0
+BLOCK_DISPLAY_PX = 72.0  # a number this big stands on its own, even when a chart draws it
+
+
+@dataclass(frozen=True)
+class PageBlock:
+    left: float
+    top: float
+    right: float
+    bottom: float
+    kind: str  # "visual" (chart, diagram, image), "display" (a big number or phrase) or "text"
+    label: str
+    chart: str = ""  # the chart that draws it, for a picture and its own big number
+
+    @property
+    def width(self) -> float:
+        return self.right - self.left
+
+
+def page_blocks(root: ET.Element) -> list[PageBlock]:
+    """What the eye counts as separate things below the title: pictures, big numbers, text groups."""
+    canvas_w, _canvas_h = dl._canvas_size(root)
+    visuals: list[PageBlock] = []
+    display: list[PageBlock] = []
+    loose: list[PageBlock] = []
+    charts: dict[str, list[Any]] = {}  # a chart's rows may be sibling groups, so they can animate
+
+    for child in root:
+        name = child.get("id") or ""
+        wrapper = ET.Element("svg", dict(root.attrib))
+        wrapper.append(child)
+        lines = text_lines(wrapper)
+        drawn = [s for s in shapes(wrapper) if not _is_rule(s) and s.width < 0.75 * canvas_w]
+        big = [line for line in lines if line.size >= BLOCK_DISPLAY_PX]
+        piece = dl._CHART_GROUP_RE.match(name.casefold())
+        chart = piece.group(1) if piece else ""
+        small = [line for line in lines if line.size < BLOCK_DISPLAY_PX]
+        for line in big:
+            # a unit set on the number's own baseline is part of the number
+            units = [t for t in small if _same_baseline(line, t) and 0 <= t.left - line.right < 0.5 * line.size]
+            small = [t for t in small if t not in units]
+            display.append(PageBlock(*_bounds([line, *units]), "display", line.text[:16], chart))
+        if chart or dl._is_chart_group(child, ()):
+            charts.setdefault(chart or name, []).extend([*small, *drawn])
+            continue
+        for shape in drawn:
+            if shape.kind in {"image", "use"}:
+                visuals.append(PageBlock(shape.left, shape.top, shape.right, shape.bottom, "visual", name))
+            elif shape.width >= BLOCK_MIN_PX or shape.height >= BLOCK_MIN_PX:
+                loose.append(PageBlock(shape.left, shape.top, shape.right, shape.bottom, "text", name))
+        loose += [PageBlock(t.left, t.top, t.right, t.bottom, "text", t.text[:16]) for t in small]
+
+    def join(blocks: list[PageBlock]) -> list[PageBlock]:
+        merged = list(blocks)
+        index = 0
+        while index < len(merged):
+            for other in range(index + 1, len(merged)):
+                a, b = merged[index], merged[other]
+                gap_x, gap_y = _gap(a, b)
+                if gap_x < BLOCK_JOIN_PX and gap_y < 2 * BLOCK_JOIN_PX:
+                    kind = "display" if "display" in (a.kind, b.kind) else a.kind
+                    label = a.label if a.kind == kind else b.label
+                    merged[index] = PageBlock(*_bounds([a, b]), kind, label, a.chart or b.chart)
+                    del merged[other]
+                    index = -1
+                    break
+            index += 1
+        return merged
+
+    visuals += [PageBlock(*_bounds(parts), "visual", name, name) for name, parts in charts.items() if parts]
+    return visuals + join(display + loose)
+
+
+def widest_row(blocks: list[PageBlock]) -> list[PageBlock]:
+    """The longest run of blocks that stand side by side, left to right."""
+    usable = sorted((b for b in blocks if b.width >= BLOCK_MIN_PX), key=lambda b: (b.right, b.left))
+    best: list[PageBlock] = []
+
+    def beside(a: PageBlock, b: PageBlock) -> bool:
+        gap_x, gap_y = _gap(a, b)
+        return gap_x >= 0 and -gap_y >= 0.4 * min(a.bottom - a.top, b.bottom - b.top)
+
+    for anchor in usable:
+        row = [anchor]
+        for block in usable:
+            if block.left >= row[-1].right and all(beside(block, other) for other in row):
+                row.append(block)
+        if len(row) > len(best):
+            best = row
+    return best
+
+
+def column_split(root: ET.Element) -> dict[str, Any]:
+    """How the page divides its width: blocks side by side, their share of it, and the gaps."""
+    canvas_w, _ = dl._canvas_size(root)
+    row = widest_row(page_blocks(root))
+    pairs = [(a, b) for a, b in zip(row, row[1:]) if not a.chart or a.chart != b.chart]
+    return {
+        "blocks": [{"label": b.label, "kind": b.kind, "share": round(b.width / canvas_w, 3)} for b in row],
+        "gaps_px": [round(b.left - a.right) for a, b in pairs],
+    }
+
+
+# ---------------------------------------------------------------- colour blocks
+
+BLEED_MIN_AREA = 0.3
+BLEED_MIN_CONTRAST = 2.0  # against the page's own paper; a pale tint does not change the page
+
+
+@dataclass(frozen=True)
+class ColourBlock:
+    left: float
+    top: float
+    right: float
+    bottom: float
+    fill: str
+    area: float  # share of the page
+
+
+def colour_blocks(root: ET.Element, paper: str | None) -> list[ColourBlock]:
+    """Plain fills that run off the page and turn a large part of it into another colour."""
+    canvas_w, canvas_h = dl._canvas_size(root)
+    paper = paper or "#FFFFFF"
+    out: list[ColourBlock] = []
+    for box in dl._walk(root):
+        if box.hidden or dl._local_name(box.element.tag) != "rect" or dl._effective_fill_opacity(box) < 0.9:
+            continue
+        fill = dl._normalize_color(dl._effective_attribute(box.element, box.ancestors, "fill"))
+        if not fill or dl.wcag_contrast_ratio(fill, paper) < BLEED_MIN_CONTRAST:
+            continue
+        tx, ty, sx, sy = dl._element_transform(box)
+        x, y, w, h = (dl._number(box.element.get(k), 0.0) or 0.0 for k in ("x", "y", "width", "height"))
+        left, top = max(0.0, tx + sx * x), max(0.0, ty + sy * y)
+        right, bottom = min(canvas_w, tx + sx * (x + w)), min(canvas_h, ty + sy * (y + h))
+        edges = (left <= 1) + (top <= 1) + (right >= canvas_w - 1) + (bottom >= canvas_h - 1)
+        area = max(0.0, right - left) * max(0.0, bottom - top) / (canvas_w * canvas_h)
+        if edges >= 2 and area >= BLEED_MIN_AREA:
+            out.append(ColourBlock(left, top, right, bottom, fill, area))
+    return out
+
+
+def block_padding(root: ET.Element, block: ColourBlock) -> tuple[float, float] | None:
+    """(above, below) the content that stands on a colour block; footers do not count."""
+    parts = [
+        part
+        for part in [*text_lines(root), *(s for s in shapes(root) if s.width * s.height > 0 and not _is_rule(s))]
+        if block.left - 1 <= part.left and part.right <= block.right + 1
+        and block.top - 1 <= part.top and part.bottom <= block.bottom + 1
+        and (part.right - part.left < 0.95 * (block.right - block.left)
+             or part.bottom - part.top < 0.95 * (block.bottom - block.top))
+    ]
+    if not parts:
+        return None
+    _left, top, _right, bottom = _bounds(parts)
+    return top - block.top, block.bottom - bottom
+
+
 _BARE_NUMBER_RE = re.compile(r"[+\-−]?\d[\d,.]*")
 
 

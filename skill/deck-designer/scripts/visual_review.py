@@ -1089,6 +1089,9 @@ LINT_SCORE_CAPS: dict[str, tuple[str, int]] = {
     "VISUAL_CARRIER_MISSING": ("image_integration", 3),
     "TYPE_ONLY_RUN": ("image_integration", 3),
     "LAYOUT_REPEAT": ("style_consistency", 3),
+    # M14: how the page divides its width, and how often a deck changes its page colour
+    "COLUMN_CROWDING": ("whitespace_breathing", 3),
+    "BLEED_PAGE_BUDGET": ("style_consistency", 3),
 }
 # Findings that must be fixed before any score is recorded: a wrong fact is never
 # compensated by a good-looking page.

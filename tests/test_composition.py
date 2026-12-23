@@ -68,6 +68,9 @@ def test_content_decides_the_composition() -> None:
     even = [_unit("parallel", items=["快", "稳", "省"])]
     assert pick("three-pillar", *even) == "columns"
     assert pick("three-pillar", _unit("parallel", "core"), _unit("parallel"), _unit("parallel")) == "lead"
+    mixed = [_unit("trend", numbers=2), _unit("causal", numbers=3), _unit("definition")]
+    assert pick("three-pillar", *mixed) == "lead"
+    assert composition.crowding_advice("big-kpi", mixed) and not composition.crowding_advice("big-kpi", mixed[1:])
     assert pick("three-pillar", _unit("sequence", items=["一", "二", "三"])) == "steps"
     assert pick("three-pillar", _unit("parallel", items=["每一条都有一句完整的说明文字需要读"] * 3)) == "rows"
     assert pick("data-spotlight", _unit("trend", numbers=8)) == "chart-wide"

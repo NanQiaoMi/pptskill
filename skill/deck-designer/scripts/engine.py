@@ -1509,6 +1509,10 @@ def authoring_brief(
             "- [ ] **`ELEMENT_CROWDING` / `UNIT_DETACHED`**: keep >= 0.4x the label size between a label and the "
             "number under it, and >= 0.2x the size of a 96px+ number to whatever sits beside it; put a unit in "
             "a `<tspan>` of the number's own `<text>`, never at a guessed x.",
+            "- [ ] **`COLUMN_CROWDING`**: a big number, a picture and a third block never share one row with less "
+            "than 64px between them; put the third below, or split the slide (unmet → `whitespace_breathing <= 3`).",
+            "- [ ] **Solid-colour pages (`BLEED_PAGE_BUDGET`)**: at most 2 content slides per deck, never in a "
+            "row; on a colour block, keep the space above and below its content alike.",
             "",
             "## 5. Reference exemplars (per archetype used in this deck)",
             "",

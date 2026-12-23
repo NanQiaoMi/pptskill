@@ -62,6 +62,15 @@ def _one_core(units: Units) -> str | None:
     return None
 
 
+def _one_leads(units: Units) -> str | None:
+    if reason := _one_core(units):
+        return reason
+    body = [u for u in units if u.get("shape") != "claim"]
+    if len(body) == 3 and any(u.get("numbers") for u in body) and len({u.get("shape") for u in body}) > 1:
+        return "三块内容形式不同，并排会挤：一块做主，两块做辅"
+    return None
+
+
 def _progressive(units: Units) -> str | None:
     return "三点是递进关系" if _shape(units, "sequence", "process", "trend") else None
 
@@ -150,7 +159,7 @@ CATALOG: dict[str, tuple[Composition, ...]] = {
           {"headline": (1, 12, 0, .18), "p1": (1, 4, .3, .94), "p2": (5, 8, .3, .94), "p3": (9, 12, .3, .94)}),
         C("lead", "一主两辅", "左上", "左", "7:5", "none", "三点里有一点更重要",
           {"headline": (1, 12, 0, .16), "p1": (1, 7, .24, 1), "p2": (8, 12, .24, .59), "p3": (8, 12, .65, 1)},
-          fits=_one_core),
+          fits=_one_leads),
         C("rows", "左题右列", "左侧竖栏", "右", "4:8", "none", "每点有一句完整说明",
           {"headline": (1, 4, 0, .5), "p1": (5, 12, 0, .3), "p2": (5, 12, .35, .65), "p3": (5, 12, .7, 1)},
           fits=_long_items),
@@ -270,6 +279,17 @@ def ranking(
                 score -= 3.0
         ranked.append((score, -rank, comp, why))
     return [(comp, why) for _score, _rank, comp, why in sorted(ranked, key=lambda r: r[:2], reverse=True)]
+
+
+ONE_FOCUS = frozenset({"big-kpi", "data-spotlight", "before-after"})
+
+
+def crowding_advice(archetype: str, units: Units) -> str | None:
+    """A page built around one number that is asked to carry several sets of data."""
+    groups = sum(bool(u.get("numbers")) for u in units if u.get("shape") != "claim")
+    if archetype not in ONE_FOCUS or groups < 2:
+        return None
+    return f"这页有 {groups} 组数据，别排成一行：一组配图做主，其余放到下方或写成一句注释；放不下就拆成两页"
 
 
 def exemplar_names(exemplars_dir: Path, style_ids: list[str], archetype: str, composition: str | None) -> list[str]:

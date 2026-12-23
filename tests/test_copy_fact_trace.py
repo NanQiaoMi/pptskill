@@ -204,6 +204,20 @@ def test_hero_spanning_tspans_is_one_block(tmp_path: Path) -> None:
     assert _codes(deck, "HERO_NOT_DOMINANT") == []
 
 
+def test_headline_split_into_two_texts_is_one_hero(tmp_path: Path) -> None:
+    """Two lines drawn as two <text> elements: neither is the other's rival, and the phrase is there."""
+    lines = (("好工具会让你", 80, "#E4572E"), ("停下来", 80, "#E4572E"), ("一句说明", 24, "#111111"))
+    for hero in ("好工具会让你停下来", "会让你停下来"):
+        deck = _deck(tmp_path / hero, _svg(*lines), _slide(copy={"headline": "好工具", "hero": hero}))
+        codes = {f.code for f in deck_lint.lint_deck(deck, include_deck_rules=False).findings}
+        assert not codes & {"HERO_NOT_DOMINANT", "HERO_MISSING", "EMPHASIS_OVERUSE"}
+
+
+def test_neighbouring_numbers_never_join_into_a_hero(tmp_path: Path) -> None:
+    deck = _deck(tmp_path, _svg(("1", 80, "#111111"), ("86 亿元", 80, "#111111")), _slide(copy={"headline": "营收", "hero": "186 亿元"}))
+    assert len(_codes(deck, "HERO_MISSING")) == 1
+
+
 def test_hero_missing(tmp_path: Path) -> None:
     svg = _svg(("营收增长", 40, "#111111"), ("1.9 亿", 96, "#E4572E"))
     deck = _deck(tmp_path, svg, _slide(copy={"headline": "营收增长", "hero": "1.86 亿元"}))

@@ -195,6 +195,7 @@ class PageSuggestion:
     rejected: list[tuple[str, str]]
     carriers: list[tuple[str, str]] = field(default_factory=list)
     composition: tuple[str, str, str] | None = None  # id, name, why; for the first archetype
+    advice: str | None = None  # how to divide the page when it carries too much side by side
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -206,6 +207,7 @@ class PageSuggestion:
             "rejected": [{"archetype": a, "reason": r} for a, r in self.rejected],
             "carriers": [{"carrier": c, "form": f} for c, f in self.carriers],
             "composition": dict(zip(("id", "name", "why"), self.composition)) if self.composition else None,
+            "advice": self.advice,
         }
 
 
@@ -341,6 +343,7 @@ def suggest(deck: Path) -> list[PageSuggestion]:
                 rejected=rejected,
                 carriers=page_visuals.suggest_carriers(units, style),
                 composition=(picked[0].id, picked[0].name, picked[1]) if picked else None,
+                advice=composition.crowding_advice(top[0].archetype, units) if top else None,
             )
         )
     return out
@@ -360,6 +363,8 @@ def render_markdown(pages: list[PageSuggestion]) -> str:
             f"`{c.archetype}`<br>{'；'.join(c.reasons[:3])}" for c in page.top
         ] + ["—"] * (3 - len(page.top))
         comp = f"`{page.composition[0]}` {page.composition[1]}<br>{page.composition[2]}" if page.composition else "—"
+        if page.advice:
+            comp += f"<br>注意：{page.advice}"
         cells.insert(1, comp)
         rejected = "<br>".join(f"`{a}`：{r}" for a, r in page.rejected[:3]) or "—"
         carriers = "<br>".join(f"`{c}`：{form}" for c, form in page.carriers) or "—"
