@@ -1,0 +1,445 @@
+{
+  "version": 1,
+  "status": "reviewed",
+  "sources": [
+    {
+      "id": "s1",
+      "path": "sources/input.md",
+      "sha256": "b25084b5f8f583cef7f79586dc1cac90aa50f9a5e647e9906374319fe3c3ce8e"
+    }
+  ],
+  "deck": {
+    "thesis": "让正确变简单，错误率就会下来",
+    "tone": [
+      "analytical",
+      "warm"
+    ],
+    "data_density": 49.91,
+    "quote_ratio": 0.143,
+    "image_availability": "none"
+  },
+  "units": [
+    {
+      "id": "u01",
+      "source": "s1",
+      "lines": [
+        3,
+        3
+      ],
+      "section": "客户案例：禾川物流如何把仓库拣货错误率降到千分之一",
+      "excerpt": "本文为虚构评测材料，客户、供应商与数据均为编造，仅用于 deck-designer 评测。",
+      "shape": "claim",
+      "weight": "detail",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u02",
+      "source": "s1",
+      "lines": [
+        7,
+        7
+      ],
+      "section": "客户案例：禾川物流如何把仓库拣货错误率降到千分之一 / 客户背景",
+      "excerpt": "禾川物流是华东地区的第三方仓储服务商，运营 6 座仓库、总面积 18 万平方米，服务 120 余家电商品牌，日均出库 9 万单。",
+      "shape": "quantity",
+      "weight": "core",
+      "emotion": "neutral",
+      "numbers": [
+        {
+          "raw": "6 座",
+          "value": "6",
+          "unit": "座",
+          "context": "运营 6 座仓库"
+        },
+        {
+          "raw": "18 万平方米",
+          "value": "18",
+          "unit": "万平方米",
+          "context": "总面积 18 万平方米"
+        },
+        {
+          "raw": "120",
+          "value": "120",
+          "unit": "",
+          "context": "服务 120 余家电商品牌"
+        },
+        {
+          "raw": "9 万单",
+          "value": "9",
+          "unit": "万单",
+          "context": "日均出库 9 万单"
+        }
+      ],
+      "must_keep": [
+        0
+      ]
+    },
+    {
+      "id": "u03",
+      "source": "s1",
+      "lines": [
+        11,
+        11
+      ],
+      "section": "客户案例：禾川物流如何把仓库拣货错误率降到千分之一 / 遇到的问题",
+      "excerpt": "2025 年\"双十一\"期间，禾川的拣货错误率达到 1.2%，也就是每 1,000 单就有 12 单发错货。",
+      "shape": "quantity",
+      "weight": "core",
+      "emotion": "warning",
+      "numbers": [
+        {
+          "raw": "2025 年",
+          "value": "2025",
+          "unit": "年",
+          "context": "2025 年\"双十一\"期间"
+        },
+        {
+          "raw": "1.2%",
+          "value": "1.2",
+          "unit": "%",
+          "context": "禾川的拣货错误率达到 1.2%"
+        },
+        {
+          "raw": "1,000 单",
+          "value": "1000",
+          "unit": "单",
+          "context": "也就是每 1,000 单就有 12 单发错货"
+        },
+        {
+          "raw": "12 单",
+          "value": "12",
+          "unit": "单",
+          "context": "也就是每 1,000 单就有 12 单发错货"
+        }
+      ],
+      "must_keep": [
+        1
+      ]
+    },
+    {
+      "id": "u04",
+      "source": "s1",
+      "lines": [
+        11,
+        11
+      ],
+      "section": "客户案例：禾川物流如何把仓库拣货错误率降到千分之一 / 遇到的问题",
+      "excerpt": "错发导致的退换货成本当季超过 340 万元，并有 3 家品牌客户提出终止合作。",
+      "shape": "causal",
+      "weight": "core",
+      "emotion": "warning",
+      "numbers": [
+        {
+          "raw": "340 万元",
+          "value": "340",
+          "unit": "万元",
+          "context": "错发导致的退换货成本当季超过 340 万元"
+        },
+        {
+          "raw": "3 家",
+          "value": "3",
+          "unit": "家",
+          "context": "并有 3 家品牌客户提出终止合作"
+        }
+      ],
+      "must_keep": [
+        1
+      ]
+    },
+    {
+      "id": "u05",
+      "source": "s1",
+      "lines": [
+        13,
+        13
+      ],
+      "section": "客户案例：禾川物流如何把仓库拣货错误率降到千分之一 / 遇到的问题",
+      "excerpt": "运营总监周岚（虚构）回忆：\"那段时间每天早上第一件事就是看投诉群，整个团队都在救火。\"",
+      "shape": "quote",
+      "weight": "support",
+      "emotion": "warning",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u06",
+      "source": "s1",
+      "lines": [
+        15,
+        15
+      ],
+      "section": "客户案例：禾川物流如何把仓库拣货错误率降到千分之一 / 遇到的问题",
+      "excerpt": "问题根源有三个：",
+      "shape": "causal",
+      "weight": "detail",
+      "emotion": "tension",
+      "numbers": [],
+      "must_keep": []
+    },
+    {
+      "id": "u07",
+      "source": "s1",
+      "lines": [
+        16,
+        18
+      ],
+      "section": "客户案例：禾川物流如何把仓库拣货错误率降到千分之一 / 遇到的问题",
+      "excerpt": "纸质拣货单，拣货员靠记忆找库位；\n旺季临时工占比超过 60%，培训只有半天；\n相似 SKU（同款不同色）摆放相邻，极易拿错。",
+      "shape": "parallel",
+      "weight": "core",
+      "emotion": "neutral",
+      "numbers": [
+        {
+          "raw": "60%",
+          "value": "60",
+          "unit": "%",
+          "context": "旺季临时工占比超过 60%"
+        }
+      ],
+      "must_keep": [
+        2
+      ],
+      "items": [
+        "纸质拣货单，拣货员靠记忆找库位；",
+        "旺季临时工占比超过 60%，培训只有半天；",
+        "相似 SKU（同款不同色）摆放相邻，极易拿错。"
+      ]
+    },
+    {
+      "id": "u08",
+      "source": "s1",
+      "lines": [
+        22,
+        22
+      ],
+      "section": "客户案例：禾川物流如何把仓库拣货错误率降到千分之一 / 解决方案",
+      "excerpt": "禾川在 2026 年 3 月引入\"灯光拣选 + 扫码复核\"系统：",
+      "shape": "quantity",
+      "weight": "support",
+      "emotion": "neutral",
+      "numbers": [
+        {
+          "raw": "2026 年",
+          "value": "2026",
+          "unit": "年",
+          "context": "禾川在 2026 年 3 月引入\"灯光拣选 + 扫码复核\"系统："
+        },
+        {
+          "raw": "3 月",
+          "value": "3",
+          "unit": "月",
+          "context": "禾川在 2026 年 3 月引入\"灯光拣选 + 扫码复核\"系统："
+        }
+      ],
+      "must_keep": []
+    },
+    {
+      "id": "u09",
+      "source": "s1",
+      "lines": [
+        23,
+        25
+      ],
+      "section": "客户案例：禾川物流如何把仓库拣货错误率降到千分之一 / 解决方案",
+      "excerpt": "库位亮灯指引，拣货员按灯取货，不再依赖纸单；\n每件商品出库前扫码复核，SKU 不符立即报警；\n相似 SKU 重新分区，同款不同色间隔至少两个货位。",
+      "shape": "process",
+      "weight": "support",
+      "emotion": "neutral",
+      "numbers": [],
+      "must_keep": [],
+      "items": [
+        "库位亮灯指引，拣货员按灯取货，不再依赖纸单；",
+        "每件商品出库前扫码复核，SKU 不符立即报警；",
+        "相似 SKU 重新分区，同款不同色间隔至少两个货位。"
+      ]
+    },
+    {
+      "id": "u10",
+      "source": "s1",
+      "lines": [
+        27,
+        27
+      ],
+      "section": "客户案例：禾川物流如何把仓库拣货错误率降到千分之一 / 解决方案",
+      "excerpt": "项目分两期：一期覆盖 2 座仓库，用时 6 周；二期推广到全部 6 座，用时 10 周。",
+      "shape": "quantity",
+      "weight": "core",
+      "emotion": "neutral",
+      "numbers": [
+        {
+          "raw": "2 座",
+          "value": "2",
+          "unit": "座",
+          "context": "项目分两期：一期覆盖 2 座仓库"
+        },
+        {
+          "raw": "6 周",
+          "value": "6",
+          "unit": "周",
+          "context": "用时 6 周"
+        },
+        {
+          "raw": "6 座",
+          "value": "6",
+          "unit": "座",
+          "context": "二期推广到全部 6 座"
+        },
+        {
+          "raw": "10 周",
+          "value": "10",
+          "unit": "周",
+          "context": "用时 10 周"
+        }
+      ],
+      "must_keep": [
+        3
+      ]
+    },
+    {
+      "id": "u11",
+      "source": "s1",
+      "lines": [
+        31,
+        36
+      ],
+      "section": "客户案例：禾川物流如何把仓库拣货错误率降到千分之一 / 结果（2026 年 6–9 月，对比上年同期）",
+      "excerpt": "指标 | 改造前 | 改造后\n拣货错误率 | 1.2% | 0.1%\n人均每小时拣货件数 | 85 | 132\n新人上岗培训时长 | 4 小时 | 40 分钟\n季度退换货成本 | 340 万元 | 46 万元",
+      "shape": "comparison",
+      "weight": "core",
+      "emotion": "warning",
+      "numbers": [
+        {
+          "raw": "1.2%",
+          "value": "1.2",
+          "unit": "%",
+          "context": "拣货错误率 | 1.2% | 0.1%"
+        },
+        {
+          "raw": "0.1%",
+          "value": "0.1",
+          "unit": "%",
+          "context": "拣货错误率 | 1.2% | 0.1%"
+        },
+        {
+          "raw": "85",
+          "value": "85",
+          "unit": "",
+          "context": "人均每小时拣货件数 | 85 | 132"
+        },
+        {
+          "raw": "132",
+          "value": "132",
+          "unit": "",
+          "context": "人均每小时拣货件数 | 85 | 132"
+        },
+        {
+          "raw": "4 小时",
+          "value": "4",
+          "unit": "小时",
+          "context": "新人上岗培训时长 | 4 小时 | 40 分钟"
+        },
+        {
+          "raw": "40 分钟",
+          "value": "40",
+          "unit": "分钟",
+          "context": "新人上岗培训时长 | 4 小时 | 40 分钟"
+        },
+        {
+          "raw": "340 万元",
+          "value": "340",
+          "unit": "万元",
+          "context": "季度退换货成本 | 340 万元 | 46 万元"
+        },
+        {
+          "raw": "46 万元",
+          "value": "46",
+          "unit": "万元",
+          "context": "季度退换货成本 | 340 万元 | 46 万元"
+        }
+      ],
+      "must_keep": [
+        1,
+        4
+      ],
+      "items": [
+        "指标 | 改造前 | 改造后",
+        "拣货错误率 | 1.2% | 0.1%",
+        "人均每小时拣货件数 | 85 | 132",
+        "新人上岗培训时长 | 4 小时 | 40 分钟",
+        "季度退换货成本 | 340 万元 | 46 万元"
+      ]
+    },
+    {
+      "id": "u12",
+      "source": "s1",
+      "lines": [
+        38,
+        38
+      ],
+      "section": "客户案例：禾川物流如何把仓库拣货错误率降到千分之一 / 结果（2026 年 6–9 月，对比上年同期）",
+      "excerpt": "周岚说：\"现在新人第一天下午就能上岗，错误率反而比老员工以前还低。\"",
+      "shape": "quote",
+      "weight": "core",
+      "emotion": "warning",
+      "numbers": [],
+      "must_keep": [
+        5
+      ]
+    },
+    {
+      "id": "u13",
+      "source": "s1",
+      "lines": [
+        40,
+        40
+      ],
+      "section": "客户案例：禾川物流如何把仓库拣货错误率降到千分之一 / 结果（2026 年 6–9 月，对比上年同期）",
+      "excerpt": "此前提出终止合作的 3 家品牌中，有 2 家已续约。",
+      "shape": "quantity",
+      "weight": "core",
+      "emotion": "warning",
+      "numbers": [
+        {
+          "raw": "3 家",
+          "value": "3",
+          "unit": "家",
+          "context": "此前提出终止合作的 3 家品牌中"
+        },
+        {
+          "raw": "2 家",
+          "value": "2",
+          "unit": "家",
+          "context": "有 2 家已续约"
+        }
+      ],
+      "must_keep": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": "u14",
+      "source": "s1",
+      "lines": [
+        44,
+        44
+      ],
+      "section": "客户案例：禾川物流如何把仓库拣货错误率降到千分之一 / 下一步",
+      "excerpt": "禾川计划在 2027 年把同一套系统接入退货入库流程。",
+      "shape": "quantity",
+      "weight": "support",
+      "emotion": "aspiration",
+      "numbers": [
+        {
+          "raw": "2027 年",
+          "value": "2027",
+          "unit": "年",
+          "context": "禾川计划在 2027 年把同一套系统接入退货入库流程"
+        }
+      ],
+      "must_keep": []
+    }
+  ]
+}

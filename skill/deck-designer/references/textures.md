@@ -11,7 +11,7 @@ $PY "$SKILL_DIR/scripts/texture_kit.py" render "$DECK/diagrams/01_x.json" --styl
 | `halftone` | 网点，深浅由点的大小决定 | `box` | `shape`（`rect` / `circle`）、`fade`（`none` / `up` / `down` / `left` / `right` / `center`）、`cell` 点距 8–32 |
 | `brush` | 一笔横画，圆头起笔、枯笔收尾 | `box`（宽 ≥ 高的 3 倍） | `share` 0.02–0.98：一浓一淡两笔，长度就是占比 |
 | `wash` | 远山淡墨，底边化进纸里 | `box` | `peaks`：每座山 `[位置, 高度, 宽度]`，都是 0–1 |
-| `carve` | 刀痕，中间粗、两头尖 | `box` | `pattern`：`rings` 年轮或 `lines` 横刻 |
+| `carve` | 刀痕，中间粗、两头尖 | `box` | `pattern`：`rings` 年轮；`lines` 横刻；`light` 从一盏灯往外刻出光，可写 `from` [横, 纵] 和 `lit` 0.1–1（刻掉多少）；`tally` 一刀代表一个，写 `count` 3–100，`every` 是每几刀刻一道长的 |
 | `scissor` | 不齐的剪刀边 | `box` | `points`：3–12 个 0–1 的点；`amplitude` 0–12 |
 | `isometric` | 叠层线稿，带引线和编号 | `box`、`layers`（2–5 层，`name` 必填、`note` 可选） | `focus`：重点层的名称 |
 | `drops` | 一排墨点，面积等于数值，带名称和标签 | `box`、`items`（2–6 项，`name`、`value` 必填） | 每项 `label` 显示文字、`dark` 是否浓墨 |
@@ -23,7 +23,7 @@ $PY "$SKILL_DIR/scripts/texture_kit.py" render "$DECK/diagrams/01_x.json" --styl
 - `id` 默认 `texture-diagram`，自定义须以 `-diagram` 结尾；分镜里 `visual.carrier` 写 `diagram`。
 - 换 `seed` 就换一只手：形状大小不变，只有手工痕迹不同。
 - 画材是画法，不是装饰。先按 `references/visual-ideas.md` 想清楚这页要说什么，再选画材。
-- `ink-space` 用 `brush`、`wash`、`drops`、`seal`；`riso-duotone` 用 `halftone`、`overprint`；其余 4 套旗舰风格不用画材铺底，它们的禁用清单仍然有效。
+- `ink-space` 用 `brush`、`wash`、`drops`、`seal`；`riso-duotone` 用 `halftone`、`overprint`；`woodcut` 用 `carve`；其余 4 套旗舰风格不用画材铺底，它们的禁用清单仍然有效。
 - 自己画叠印时，用 `texture_kit.overlap(形状, 另一个凸多边形)` 求真正重叠的部分，颜色用 `chart_kit.overprint(蓝, 红, 纸)`。
 - `seal` 只给 `ink-space` 用，全套一枚。
 

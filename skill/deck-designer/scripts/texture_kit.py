@@ -11,6 +11,8 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "brush", "box": [...], "share": 0.341}
     {"material": "wash", "box": [...], "peaks": [[0.3, 1.0, 0.12], [0.6, 0.5, 0.15]]}
     {"material": "carve", "box": [...], "pattern": "rings"}
+    {"material": "carve", "box": [...], "pattern": "light", "from": [0.5, 0.4], "lit": 0.8}   # light cut out of a black block
+    {"material": "carve", "box": [...], "pattern": "tally", "count": 41, "every": 10}          # one cut each
     {"material": "scissor", "box": [...], "points": [[0, 0], [1, 0.1], [0.9, 1], [0, 0.9]]}
     {"material": "isometric", "box": [...], "focus": "停一下", "layers": [{"name": "按下", "note": "动作发生"}]}
     {"material": "rays", "box": [...], "count": 100, "lit": 34}
@@ -310,8 +312,14 @@ def draw_carve(s: Sheet) -> None:
             over += 14
         s.fill("".join(marks), s.theme.bg)
         return
+    if pattern == "light":
+        _carve_light(s)
+        return
+    if pattern == "tally":
+        _carve_tally(s)
+        return
     if pattern != "rings":
-        raise TextureError("pattern 要是 rings 或 lines")
+        raise TextureError("pattern 要是 rings、lines、light 或 tally")
     cx, cy, radius = x + w / 2, y + h / 2, min(w, h) / 2
     waves = [(2, 0.05), (3, 0.032), (7, 0.014)]
     phases = [rnd.uniform(0, 6.3) for _ in waves]
@@ -336,6 +344,57 @@ def draw_carve(s: Sheet) -> None:
         r -= gap
     s.fill("".join(grooves), s.theme.bg)
     s.fill(dots([(*at(0, 0), radius * 0.03)]), s.theme.accent)
+
+
+def _carve_light(s: Sheet) -> None:
+    """A black block and one lamp: the light is what the knife took away. ``lit`` is how much of it is cut."""
+    x, y, w, h = s.box
+    lit, spot = s.number("lit", 0.8, 0.1, 1), s.raw.get("from") or [0.5, 0.4]
+    if not isinstance(spot, list) or len(spot) != 2 or not all(isinstance(v, (int, float)) and 0.1 <= v <= 0.9 for v in spot):
+        raise TextureError("from 要是 [横, 纵]，都在 0.1–0.9 之间")
+    cx, cy, lamp = x + w * spot[0], y + h * spot[1], max(10.0, 0.05 * min(w, h))
+    s.fill(polygon([(x, y), (x + w, y), (x + w, y + h), (x, y + h)]), s.color("ink"))
+    count = max(36, min(96, round(math.hypot(w, h) / 10)))
+    cuts = []
+    for index in range(count):
+        angle = 2 * math.pi * (index + s.rnd.uniform(-0.18, 0.18)) / count
+        dx, dy = math.cos(angle), math.sin(angle)
+        # how far this ray may run before it leaves the block
+        reach = min((x + w - cx if dx > 0 else cx - x) / max(abs(dx), 1e-6), (y + h - cy if dy > 0 else cy - y) / max(abs(dy), 1e-6)) - 9
+        r = lamp * s.rnd.uniform(1.9, 2.6)
+        while r < reach - 40:
+            end = min(reach, r + s.rnd.uniform(0.14, 0.42) * math.hypot(w, h))
+            if reach - end < 40:
+                end = reach  # no stubs along the edge
+            if s.rnd.random() < lit:
+                half = (r + end) / 2
+                mx, my = cx + dx * half, cy + dy * half
+                room = 2 * (min(mx - x, x + w - mx, my - y, y + h - my) - 3)  # the belly of the cut keeps off the edge
+                cuts.append(cut((cx + dx * r, cy + dy * r), (cx + dx * end, cy + dy * end), min(1.2 + 2.6 * half / count, (end - r) / 9, room)))
+            r = end + s.rnd.uniform(6, 20)
+    s.fill("".join(cuts), s.theme.bg)
+    s.fill(dots([(cx, cy, lamp)]), s.accent)
+
+
+def _carve_tally(s: Sheet) -> None:
+    """One cut for each thing counted, the way years are kept on a door frame."""
+    x, y, w, h = s.box
+    count, every = s.raw.get("count"), s.raw.get("every", 10)
+    if isinstance(count, bool) or not isinstance(count, int) or not 3 <= count <= 100:
+        raise TextureError("tally 的 count 要是 3–100 的整数：一刀代表一个")
+    if isinstance(every, bool) or not isinstance(every, int) or every < 2:
+        raise TextureError("every 要是大于 1 的整数：每几刀刻一道长的")
+    pitch = (w - 40) / count
+    if pitch < 9:
+        raise TextureError(f"刻痕太挤，数不清；把 box 加宽到 {math.ceil(9 * count + 40)} 以上")
+    s.fill(polygon([(x, y), (x + w, y), (x + w, y + h), (x, y + h)]), s.color("ink"))
+    cuts = []
+    for index in range(count):
+        cx, long = x + 20 + pitch * (index + 0.5), (index + 1) % every == 0
+        inset = h * (0.09 if long else 0.23) + s.rnd.uniform(-0.02, 0.02) * h
+        lean = s.rnd.uniform(-0.06, 0.06) * pitch
+        cuts.append(cut((cx - lean, y + inset), (cx + lean, y + h - inset), pitch * (0.5 if long else 0.32)))
+    s.fill("".join(cuts), s.theme.bg)
 
 
 def draw_scissor(s: Sheet) -> None:

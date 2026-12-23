@@ -3445,12 +3445,12 @@ def _flagship_ink_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
-def _riso_title(style: dict[str, Any], title: str, size: int, *, lines: int = 1, width: int = 1060) -> tuple[str, int]:
+def _top_title(style: dict[str, Any], title: str, size: int, *, lines: int = 1, width: int = 1060, weight: int = 400) -> tuple[str, int]:
     """The page title at the top left; returns it with its lower edge."""
     wrapped = _wrap_text(title, width, size, max_lines=lines)
     step = round(size * 1.12)
     bottom = 72 + step * len(wrapped) + round(size * 0.2)
-    body = _text_lines(84, 72 + round(size * 0.88), size, _palette(style)["text"], wrapped, line_step=step, weight=400,
+    body = _text_lines(84, 72 + round(size * 0.88), size, _palette(style)["text"], wrapped, line_step=step, weight=weight,
                        font_family=_role_font_stack(style, "heading"))
     return _group("headline", (84, 56, width + 52, bottom - 56), body), bottom
 
@@ -3458,7 +3458,7 @@ def _riso_title(style: dict[str, Any], title: str, size: int, *, lines: int = 1,
 def _flagship_riso_cover(style: dict[str, Any], sample: SampleContent) -> str:
     p = _palette(style)
     size = 104 if len(sample.title) <= 12 else 80
-    title, bottom = _riso_title(style, sample.title, size, lines=2)
+    title, bottom = _top_title(style, sample.title, size, lines=2)
     subtitle = _wrap_text(sample.subtitle, 330, 26, max_lines=3)
     top = max(bottom + 8, 300)
     parts = [
@@ -3474,7 +3474,7 @@ def _flagship_riso_data(style: dict[str, Any], sample: SampleContent) -> str:
 
     p = _palette(style)
     english = _is_english(sample.language)
-    title, _ = _riso_title(style, sample.points[0] or sample.content_heading, 60)
+    title, _ = _top_title(style, sample.points[0] or sample.content_heading, 60)
     names = ("Fiction", "Comics", "Manuals") if english else ("小说", "漫画", "工具书")
     items = [{"name": n, "a": a, "b": b} for n, a, b in zip(names, (180, 90, 110), (170, 150, 40))]
     dark = chart_kit.overprint(p["text"], p["accent"], p["bg"])
@@ -3494,7 +3494,7 @@ def _flagship_riso_data(style: dict[str, Any], sample: SampleContent) -> str:
 
 def _flagship_riso_media(style: dict[str, Any], sample: SampleContent) -> str:
     p = _palette(style)
-    title, _ = _riso_title(style, sample.content_heading, 60)
+    title, _ = _top_title(style, sample.content_heading, 60)
     points = [_one_line(text, 540, 26) for text in sample.points if text]
     rows = [_text(84, 330 + index * 84, 26, p["text"], text, weight=500 if index == 0 else 400, font_family=_role_font_stack(style, "body"))
             for index, text in enumerate(points)]
@@ -3506,6 +3506,47 @@ def _flagship_riso_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_woodcut_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    title, _ = _top_title(style, sample.title, 80 if len(sample.title) <= 12 else 64, lines=4, width=540, weight=900)
+    subtitle = _wrap_text(sample.subtitle, 480, 26, max_lines=3)
+    parts = [
+        title,
+        _group("subtitle", (84, 540, 520, 136), _text_lines(84, 578, 26, p["text"], subtitle, line_step=38, weight=500, font_family=_role_font_stack(style, "body"))),
+        _ink_material(style, material="carve", pattern="light", id="light-diagram", box=[700, 0, 580, 720], **{"from": [0.5, 0.36]}, lit=0.92),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_woodcut_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    title, _ = _top_title(style, sample.points[0] or sample.content_heading, 60, weight=900)
+    body = _role_font_stack(style, "body")
+    parts = [
+        title,
+        _group("metric", (84, 184, 330, 220), _text(84, 340, 180, p["text"], "41", weight=900, font_family=_role_font_stack(style, "numeric"))),
+        _group("label", (424, 290, 700, 60), _text(424, 336, 26, p["text"], "years, one cut for each" if english else "年，一年一道刻痕", weight=500, font_family=body)),
+        _ink_material(style, material="carve", pattern="tally", id="tally-diagram", box=[84, 408, 1112, 188], count=41),
+        _group("footer", (84, 632, 1000, 36), _text(84, 658, 20, p["muted"], "Long cuts mark ten years. Sample figures for style comparison only" if english else "长的一道是整十年；示例数据，仅用于比较风格", weight=400, font_family=body), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_woodcut_media(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    title, _ = _top_title(style, sample.content_heading, 60, weight=900)
+    points = [_one_line(text, 540, 26) for text in sample.points if text]
+    rows = [_text(84, 330 + index * 84, 26, p["text"], text, weight=700 if index == 0 else 400, font_family=_role_font_stack(style, "body"))
+            for index, text in enumerate(points)]
+    parts = [
+        title,
+        _group("points", (84, 280, 580, 290), "\n".join(rows)),
+        _ink_material(style, material="carve", pattern="rings", id="rings-diagram", box=[740, 190, 456, 456]),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -3513,6 +3554,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "cn-launch-stage": (_flagship_cn_launch_cover, _flagship_cn_launch_data, _flagship_cn_launch_media),
     "ink-space": (_flagship_ink_cover, _flagship_ink_data, _flagship_ink_media),
     "riso-duotone": (_flagship_riso_cover, _flagship_riso_data, _flagship_riso_media),
+    "woodcut": (_flagship_woodcut_cover, _flagship_woodcut_data, _flagship_woodcut_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
@@ -3524,6 +3566,7 @@ _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
     "glassmorphism": "cn-launch-stage",
     "ink-notes": "ink-space",
     "zine": "riso-duotone",
+    "vintage-poster": "woodcut",
 }
 
 
