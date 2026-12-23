@@ -24,7 +24,7 @@ EVALS = ROOT / "evals" / "cases"
 BASELINE_STYLE = {
     "ops-review": "swiss-data",
     "essay": "editorial-magazine",
-    "training": "keynote-apple",
+    "training": "clear-manual",  # keynote-apple until M14 added a style made for training
     "launch": "cn-launch-stage",
     "case-study": "editorial-magazine",
     "meeting-notes": "swiss-data",

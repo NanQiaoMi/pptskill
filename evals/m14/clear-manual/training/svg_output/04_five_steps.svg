@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F2F6F7"/>
+<g id="headline" data-pptx-bounds="64 56 1152 96"><text x="64" y="122" font-size="56" font-weight="700" fill="#12324A">发布五步，一步都不少</text></g>
+<g id="gates-diagram" data-pptx-bounds="64 170 1152 500"><path d="M138 222L839 626.7L765.2 669.3L64.2 264.6ZM239.5 184.7L257.9 195.4L245.6 202.5L227.2 191.8ZM239.5 163.4L257.9 174.1L190.3 213.1L171.8 202.5ZM368.6 259.3L387 269.9L374.7 277L356.3 266.4ZM313.2 291.2L331.7 301.9L319.4 309L300.9 298.3ZM368.6 238L387 248.6L319.4 287.7L300.9 277ZM497.7 333.8L516.1 344.5L503.9 351.6L485.4 340.9ZM442.4 365.8L460.8 376.4L448.5 383.5L430.1 372.9ZM497.7 312.5L516.1 323.2L448.5 362.2L430.1 351.6ZM626.8 408.4L645.3 419L633 426.1L614.5 415.5ZM571.5 440.3L589.9 451L577.6 458.1L559.2 447.4ZM626.8 387.1L645.3 397.7L577.6 436.8L559.2 426.1ZM756 482.9L774.4 493.6L762.1 500.7L743.7 490ZM700.6 514.9L719.1 525.5L706.8 532.6L688.3 522ZM756 461.6L774.4 472.3L706.8 511.3L688.3 500.7Z" fill="#FFFFFF" stroke="#12324A" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M64.2 285.9L765.2 690.6L765.2 669.3L64.2 264.6ZM227.2 291.2L245.6 301.9L245.6 202.5L227.2 191.8ZM356.3 365.8L374.7 376.4L374.7 277L356.3 266.4ZM300.9 397.7L319.4 408.4L319.4 309L300.9 298.3ZM300.9 298.3L319.4 309L319.4 287.7L300.9 277ZM485.4 440.3L503.9 451L503.9 351.6L485.4 340.9ZM430.1 472.3L448.5 482.9L448.5 383.5L430.1 372.9ZM430.1 372.9L448.5 383.5L448.5 362.2L430.1 351.6ZM614.5 514.9L633 525.5L633 426.1L614.5 415.5ZM559.2 546.8L577.6 557.5L577.6 458.1L559.2 447.4ZM559.2 447.4L577.6 458.1L577.6 436.8L559.2 426.1ZM743.7 589.4L762.1 600.1L762.1 500.7L743.7 490ZM688.3 621.4L706.8 632L706.8 532.6L688.3 522ZM688.3 522L706.8 532.6L706.8 511.3L688.3 500.7Z" fill="#DDE8ED" stroke="#12324A" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M839 648L765.2 690.6L765.2 669.3L839 626.7ZM257.9 294.8L245.6 301.9L245.6 202.5L257.9 195.4ZM202.6 326.7L190.3 333.8L190.3 234.4L202.6 227.3ZM387 369.3L374.7 376.4L374.7 277L387 269.9ZM331.7 401.3L319.4 408.4L319.4 309L331.7 301.9ZM387 269.9L319.4 309L319.4 287.7L387 248.6ZM516.1 443.9L503.9 451L503.9 351.6L516.1 344.5ZM460.8 475.8L448.5 482.9L448.5 383.5L460.8 376.4ZM516.1 344.5L448.5 383.5L448.5 362.2L516.1 323.2ZM645.3 518.4L633 525.5L633 426.1L645.3 419ZM589.9 550.4L577.6 557.5L577.6 458.1L589.9 451ZM645.3 419L577.6 458.1L577.6 436.8L645.3 397.7ZM774.4 593L762.1 600.1L762.1 500.7L774.4 493.6ZM719.1 624.9L706.8 632L706.8 532.6L719.1 525.5ZM774.4 493.6L706.8 532.6L706.8 511.3L774.4 472.3Z" fill="#B7CBD6" stroke="#12324A" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M144.1 204.2L181 225.6L144.1 246.8L107.3 225.6Z" fill="#FF8A55" stroke="#12324A" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M181 268.1L144.1 289.4L144.1 246.8L181 225.6Z" fill="#C4400C" stroke="#12324A" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M107.3 268.1L144.1 289.4L144.1 246.8L107.3 225.6Z" fill="#F2581B" stroke="#12324A" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M184.1 216.7L202.6 227.3L190.3 234.4L171.8 223.8Z" fill="#FFFFFF" stroke="#12324A" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M171.8 323.2L190.3 333.8L190.3 234.4L171.8 223.8ZM171.8 223.8L190.3 234.4L190.3 213.1L171.8 202.5Z" fill="#DDE8ED" stroke="#12324A" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M257.9 195.4L190.3 234.4L190.3 213.1L257.9 174.1Z" fill="#B7CBD6" stroke="#12324A" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="305.9" cy="178.1" r="18" fill="#12324A"/><text x="305.9" y="186" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="335.9" y="187.1" font-size="26" font-weight="700" fill="#12324A">写变更单</text>
+<text x="335.9" y="221.1" font-size="22" font-weight="400" fill="#12324A">没有回滚方案，不批准</text>
+<circle cx="435" cy="252.6" r="18" fill="#12324A"/><text x="435" y="260.5" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="465" y="261.6" font-size="26" font-weight="700" fill="#12324A">代码审查</text>
+<text x="465" y="295.6" font-size="22" font-weight="400" fill="#12324A">至少 1 人；支付、鉴权、数据迁移要 2 人</text>
+<circle cx="564.1" cy="327.2" r="18" fill="#12324A"/><text x="564.1" y="335.1" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="594.1" y="336.2" font-size="26" font-weight="700" fill="#12324A">预发验证</text>
+<text x="594.1" y="370.2" font-size="22" font-weight="400" fill="#12324A">自动化回归约 15 分钟，再走一遍核心路径</text>
+<circle cx="693.3" cy="401.7" r="18" fill="#12324A"/><text x="693.3" y="409.6" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="723.3" y="410.7" font-size="26" font-weight="700" fill="#12324A">灰度发布</text>
+<text x="723.3" y="444.7" font-size="22" font-weight="400" fill="#12324A">5% → 50% → 全量</text>
+<circle cx="822.4" cy="476.3" r="18" fill="#12324A"/><text x="822.4" y="484.2" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="852.4" y="485.3" font-size="26" font-weight="700" fill="#12324A">发布后观察</text>
+<text x="852.4" y="519.3" font-size="22" font-weight="400" fill="#12324A">全量后 2 小时，盯住告警</text></g>
+</svg>

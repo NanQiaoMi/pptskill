@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F2F6F7" />
+<g id="headline" data-pptx-bounds="64 56 1152 96"><text x="64" y="122" font-size="56" font-weight="700" fill="#12324A">两处别碰，一处别等</text></g>
+<g id="rule1-diagram" data-pptx-bounds="64 180 345 300" stroke="#12324A" stroke-width="1.8" stroke-linejoin="round"><path d="M194 281L114 327.2L114 288.7L194 242.5ZM244 309.8L164 356L164 317.5L244 271.3ZM294 338.7L214 384.9L214 346.4L294 300.2ZM344 367.6L264 413.8L264 375.3L344 329.1ZM394 396.4L340.7 427.2L340.7 388.7L394 357.9Z" fill="#B7CBD6" />
+<path d="M154 219.4L194 242.5L114 288.7L74 265.6ZM204 248.2L244 271.3L164 317.5L124 294.4ZM254 277.1L294 300.2L214 346.4L174 323.3ZM304 306L344 329.1L264 375.3L224 352.2ZM354 334.8L394 357.9L340.7 388.7L300.7 365.6Z" fill="#FFFFFF" />
+<path d="M74 304.1L114 327.2L114 288.7L74 265.6ZM124 332.9L164 356L164 317.5L124 294.4ZM174 361.8L214 384.9L214 346.4L174 323.3ZM224 390.7L264 413.8L264 375.3L224 352.2ZM300.7 404.1L340.7 427.2L340.7 388.7L300.7 365.6Z" fill="#DDE8ED" />
+<path d="M300.7 365.6L340.7 388.7L314 404.1L274 381Z" fill="#FF8A55" />
+<path d="M340.7 427.2L314 442.6L314 404.1L340.7 388.7Z" fill="#C4400C" />
+<path d="M274 419.5L314 442.6L314 404.1L274 381Z" fill="#F2581B" />
+</g>
+<g id="rule1" data-pptx-bounds="64 520 360 100"><circle cx="82" cy="549" r="18" fill="#12324A" /><text x="82" y="557.6" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="112" y="559" font-size="30" font-weight="700" fill="#12324A">周五 16:00 以后</text>
+<text x="112" y="600" font-size="24" font-weight="400" fill="#12324A">节假日前一天也不发布</text></g>
+<g id="rule2-diagram" data-pptx-bounds="460 180 345 300" stroke="#12324A" stroke-width="1.8" stroke-linejoin="round"><path d="M630 304.8L759.9 379.8L630 454.8L500.1 379.8Z" fill="#FFFFFF" />
+<path d="M759.9 391L630 466L630 454.8L759.9 379.8Z" fill="#B7CBD6" />
+<path d="M500.1 391L630 466L630 454.8L500.1 379.8Z" fill="#DDE8ED" />
+<path d="M630 286L733.9 346L630 406L526.1 346Z" fill="#FF8A55" />
+<path d="M630 289.8L643 297.2L630 304.8L617 297.2ZM630 364.8L643 372.2L630 379.8L617 372.2Z" fill="#FFFFFF" />
+<path d="M643 308.5L630 316L630 304.8L643 297.2ZM643 383.5L630 391L630 379.8L643 372.2Z" fill="#B7CBD6" />
+<path d="M733.9 379.8L630 439.8L630 406L733.9 346ZM733.9 334.8L630 394.8L630 361L733.9 301Z" fill="#C4400C" />
+<path d="M617 308.5L630 316L630 304.8L617 297.2ZM617 383.5L630 391L630 379.8L617 372.2Z" fill="#DDE8ED" />
+<path d="M526.1 379.8L630 439.8L630 406L526.1 346ZM526.1 334.8L630 394.8L630 361L526.1 301Z" fill="#F2581B" />
+<path d="M630 241L733.9 301L630 361L526.1 301Z" fill="#FF8A55" />
+<path d="M630 244.8L643 252.2L630 259.8L617 252.2ZM630 319.8L643 327.2L630 334.8L617 327.2Z" fill="#FFFFFF" />
+<path d="M643 263.5L630 271L630 259.8L643 252.2ZM643 338.5L630 346L630 334.8L643 327.2Z" fill="#B7CBD6" />
+<path d="M617 263.5L630 271L630 259.8L617 252.2ZM617 338.5L630 346L630 334.8L617 327.2Z" fill="#DDE8ED" />
+<path d="M630 196L733.9 256L630 316L526.1 256Z" fill="#FF8A55" />
+<path d="M733.9 289.8L630 349.8L630 316L733.9 256Z" fill="#C4400C" />
+<path d="M526.1 289.8L630 349.8L630 316L526.1 256Z" fill="#F2581B" />
+</g>
+<g id="rule2" data-pptx-bounds="460 520 360 100"><circle cx="478" cy="549" r="18" fill="#12324A" /><text x="478" y="557.6" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="508" y="559" font-size="30" font-weight="700" fill="#12324A">数据库结构</text>
+<text x="508" y="600" font-size="24" font-weight="400" fill="#12324A">发布窗口内不改</text></g>
+<g id="rule3-diagram" data-pptx-bounds="856 180 345 300"><path d="M933.4 264.8L1186 410.6L1118.6 449.5L866 303.7ZM1015.5 217.4L1032.3 227.1L1023.9 231.9L1007.1 222.2ZM960.7 249L977.6 258.7L969.2 263.5L952.3 253.8ZM1015.5 197.9L1032.3 207.6L969.2 244.1L952.3 234.4ZM1068.1 318.2L1106 340.1L1068.1 362L1030.2 340.1Z" fill="#FFFFFF" stroke="#12324A" stroke-width="1.8" stroke-linejoin="round" />
+<path d="M866 318.2L1118.6 464.1L1118.6 449.5L866 303.7ZM1007.1 319.5L1023.9 329.2L1023.9 231.9L1007.1 222.2ZM952.3 351.1L969.2 360.8L969.2 263.5L952.3 253.8ZM952.3 253.8L969.2 263.5L969.2 244.1L952.3 234.4ZM1030.2 383.9L1068.1 405.8L1068.1 362L1030.2 340.1Z" fill="#DDE8ED" stroke="#12324A" stroke-width="1.8" stroke-linejoin="round" />
+<path d="M1186 425.2L1118.6 464.1L1118.6 449.5L1186 410.6ZM1032.3 324.3L1023.9 329.2L1023.9 231.9L1032.3 227.1ZM977.6 355.9L969.2 360.8L969.2 263.5L977.6 258.7ZM1032.3 227.1L969.2 263.5L969.2 244.1L1032.3 207.6ZM1106 383.9L1068.1 405.8L1068.1 362L1106 340.1Z" fill="#B7CBD6" stroke="#12324A" stroke-width="1.8" stroke-linejoin="round" />
+<path d="M1099.7 401.6L1130.5 419.4" fill="none" stroke="#12324A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M1141.8 425.9L1126.5 426.4L1134.6 412.4Z" fill="#12324A" /></g>
+<g id="rule3" data-pptx-bounds="856 520 360 100"><circle cx="874" cy="549" r="18" fill="#12324A" /><text x="874" y="557.6" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="904" y="559" font-size="30" font-weight="700" fill="#12324A">回滚</text>
+<text x="904" y="600" font-size="24" font-weight="400" fill="#12324A">不用等任何人批准</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="64 660 1152 32"><text x="64" y="682" font-size="20" font-weight="400" fill="#12324A">橙色是不能碰的地方。紧急修复除外，需要值班经理批准</text></g>
+</svg>

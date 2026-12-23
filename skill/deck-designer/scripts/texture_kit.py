@@ -15,6 +15,10 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "carve", "box": [...], "pattern": "tally", "count": 41, "every": 10}          # one cut each
     {"material": "scissor", "box": [...], "points": [[0, 0], [1, 0.1], [0.9, 1], [0, 0.9]]}
     {"material": "isometric", "box": [...], "focus": "停一下", "layers": [{"name": "按下", "note": "动作发生"}]}
+    {"material": "isometric", "box": [...], "focus": "座面",                  # an object built from blocks, see iso_kit.py
+     "parts": [{"name": "座面", "at": [0, 0, 43], "size": [44, 40, 3], "move": [0, 0, 30], "label": "座面 ×1"}]}
+    {"material": "dimension", "box": [...], "unit": "年", "mark": 30, "focus": "座面",
+     "items": [{"name": "座面", "value": 6, "repeat": 5}, {"name": "后腿", "value": 40}]}
     {"material": "rays", "box": [...], "count": 100, "lit": 34}
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
@@ -408,10 +412,13 @@ def draw_scissor(s: Sheet) -> None:
 def draw_isometric(s: Sheet) -> None:
     import page_visuals  # noqa: PLC0415
 
+    if s.raw.get("parts") is not None:
+        draw_parts(s)
+        return
     x, y, w, h = s.box
     layers, focus = s.raw.get("layers") or [], str(s.raw.get("focus") or "")
     if not 2 <= len(layers) <= 5 or not all(isinstance(item, dict) and item.get("name") for item in layers):
-        raise TextureError("isometric 要 2–5 层 layers，每层写 name，可加 note")
+        raise TextureError("isometric 要 2–5 层 layers（每层写 name，可加 note），或者用 parts 搭一件东西")
     if focus and focus not in [item["name"] for item in layers]:
         raise TextureError(f"focus {focus!r} 不在 layers 里")
     label_w = 1.05 * max(max(page_visuals.text_width(str(i["name"]), 26, bold=True), page_visuals.text_width(str(i.get("note") or ""), 22)) for i in layers)
@@ -447,6 +454,135 @@ def draw_isometric(s: Sheet) -> None:
         s.text(left + 96, cy + (-3 if note else 9), str(item["name"]), 26, ink, 700)
         if note:
             s.text(left + 96, cy + 27, note, 22, s.theme.muted)
+
+
+def _numbers(value: Any, count: int) -> bool:
+    return isinstance(value, list) and len(value) == count and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in value)
+
+
+def draw_parts(s: Sheet) -> None:
+    """An object from blocks: taken apart by ``move``, named by leader lines, one part lit."""
+    import chart_kit  # noqa: PLC0415
+    import iso_kit  # noqa: PLC0415
+    import page_visuals  # noqa: PLC0415
+
+    x, y, w, h = s.box
+    parts = s.raw["parts"]
+    if not isinstance(parts, list) or not 1 <= len(parts) <= 40 or not all(
+        isinstance(p, dict) and p.get("name") and _numbers(p.get("at"), 3) and _numbers(p.get("size"), 3) and min(p["size"]) > 0 and _numbers(p.get("move", [0, 0, 0]), 3)
+        for p in parts
+    ):
+        raise TextureError("parts 要 1–40 块，每块写 name、at [x, y, z]、size [长, 宽, 高]，可加 move 和 label")
+    home = {str(p["name"]): (*map(float, p["at"]), *map(float, p["size"])) for p in parts}
+    if len(home) != len(parts):
+        raise TextureError("parts 的 name 不能重复")
+    names = list(home)
+    for i, one in enumerate(names):
+        for two in names[i + 1:]:
+            if iso_kit.collide(home[one], home[two]):
+                raise TextureError(f"{one!r} 和 {two!r} 占了同一块地方，检查 at 和 size")
+    focus = s.raw.get("focus") or []
+    hot = {str(f) for f in (focus if isinstance(focus, list) else [focus])}
+    if hot - set(home):
+        raise TextureError(f"focus {sorted(hot - set(home))} 不在 parts 里")
+    apart = {str(p["name"]): iso_kit.move(home[str(p["name"])], p.get("move", [0, 0, 0])) for p in parts}
+    labels = [(str(p["name"]), str(p["label"])) for p in parts if p.get("label")]
+    label_w = 1.05 * max((page_visuals.text_width(text, 24, bold=True) for _, text in labels), default=0) + (72 if labels else 0)
+    line, room = 2.0, 3.0
+    edges = [iso_kit.outline(b) for b in apart.values()]
+    left, top, right, bottom = (f(e[i] for e in edges) for i, f in enumerate((min, min, max, max)))
+    if w - label_w < 80:
+        raise TextureError("放不下：加大 box 或缩短 label")
+    scale = min((w - label_w - 2 * room) / (right - left), (h - 2 * room) / (bottom - top))
+    origin = (x + room + (w - label_w - 2 * room - (right - left) * scale) / 2 - left * scale, y + room + (h - 2 * room - (bottom - top) * scale) / 2 - top * scale)
+    ink, paper, accent = s.theme.text, s.theme.bg, s.accent
+    mix = chart_kit._mix
+    tones = (mix(paper, "#FFFFFF", 0.5), mix(paper, ink, 0.28), mix(paper, ink, 0.12))
+    warm = (mix(accent, "#FFFFFF", 0.3), mix(accent, "#000000", 0.2), accent)
+    center = lambda b: iso_kit.project(b[0] + b[3] / 2, b[1] + b[4] / 2, b[2] + b[5] / 2, scale, origin)  # noqa: E731
+    routes = "".join(
+        "M{} {}L{} {}".format(*map(_n, (*center(home[n]), *center(apart[n])))) for n in names if math.dist(center(home[n]), center(apart[n])) > 12
+    )
+    if routes:
+        s.parts.append(f'<path d="{routes}" fill="none" stroke="{ink}" stroke-width="1.5" stroke-dasharray="6 6"/>')
+    for color, group in iso_kit.merge(iso_kit.picture(apart, tones, hot, warm, scale, origin)):
+        s.fill("".join(polygon(f) for f in group), color, f' stroke="{ink}" stroke-width="{line:g}" stroke-linejoin="round"')
+    if not labels:
+        return
+    anchors = []
+    for name, _ in labels:
+        bx, by, bz, a, b, c = apart[name]
+        anchors.append(iso_kit.project(bx + a, by + b / 2, bz + c / 2, scale, origin))
+    column = x + w - label_w + 60
+    found = iso_kit.leaders(anchors, column, y + 18, y + h - 18, 44)
+    if found is None:
+        raise TextureError("引线会交叉或排不下：减少 label、加高 box，或给挡住的零件加 move")
+    d = "".join("M" + "L".join(f"{_n(px)} {_n(py)}" for px, py in points) for points in found)
+    s.parts.append(f'<path d="{d}" fill="none" stroke="{paper}" stroke-width="8"/>')
+    s.parts.append(f'<path d="{d}" fill="none" stroke="{ink}" stroke-width="2"/>')
+    s.fill(dots((*p, 4.5) for p in anchors), ink)
+    for (name, text), points in zip(labels, found):
+        s.text(column, points[-1][1] + 8, text, 24, ink, 700 if name in hot else 500)
+
+
+def draw_dimension(s: Sheet) -> None:
+    """A bar chart drawn as dimension lines on a ruler: what is measured does not have to be a length."""
+    import page_visuals  # noqa: PLC0415
+
+    x, y, w, h = s.box
+    items, focus, unit = s.raw.get("items") or [], str(s.raw.get("focus") or ""), str(s.raw.get("unit") or "")
+    good = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0  # noqa: E731
+    if not isinstance(items, list) or not 2 <= len(items) <= 7 or not all(
+        isinstance(i, dict) and i.get("name") and good(i.get("value")) and isinstance(i.get("repeat", 1), int) and 1 <= i.get("repeat", 1) <= 12 for i in items
+    ):
+        raise TextureError("dimension 要 2–7 个 items，每个写 name 和大于 0 的 value，可加 repeat（1–12 的整数）")
+    if focus and focus not in [i["name"] for i in items]:
+        raise TextureError(f"focus {focus!r} 不在 items 里")
+    longest = max(i["value"] * i.get("repeat", 1) for i in items)
+    mark = s.raw.get("mark")
+    if mark is not None and (not good(mark) or mark > longest * 1.2):
+        raise TextureError("mark 要大于 0，且不能远远超出数据")
+    longest = max(longest, mark or 0)
+    step = next(m * 10 ** e for e in range(-3, 12) for m in (1, 2, 5) if longest / (m * 10 ** e) <= 5.001)
+    end = math.ceil(longest / step - 1e-9) * step
+    name_w = max(1.05 * page_visuals.text_width(str(i["name"]), 24, bold=True) for i in items) + 28
+    tail = page_visuals.text_width(f"{end:g} {unit}".strip(), 20, bold=True) / 2 + 4
+    start, scale = x + name_w, (w - name_w - tail) / end
+    ruler = y + h - 52
+    pitch = (ruler - y - 6) / len(items)
+    if pitch < 44 or scale <= 0:
+        raise TextureError("放不下：加大 box 或减少项目")
+    ink = s.theme.text
+    if mark is not None:
+        at = start + mark * scale
+        s.parts.append(f'<line x1="{_n(at)}" y1="{_n(y)}" x2="{_n(at)}" y2="{_n(ruler)}" stroke="{ink}" stroke-width="2" stroke-dasharray="2 7"/>')
+    lines: dict[str, list[str]] = {}
+    heads: dict[str, list[str]] = {}
+    texts = []
+    for index, item in enumerate(items):
+        cy, color, label = y + pitch * (index + 0.5), s.accent if item["name"] == focus else ink, f"{item['value']:g}"
+        s.text(x, cy + 8, str(item["name"]), 24, ink, 700 if item["name"] == focus else 500)
+        half = page_visuals.text_width(label, 24, bold=True) / 2 + 9
+        for turn in range(item.get("repeat", 1)):
+            a, b = (start + item["value"] * k * scale for k in (turn, turn + 1))
+            if b - a < 2 * half + 28:
+                raise TextureError(f"{item['name']!r} 的一段太短，写不下数字：加宽 box 或减少 repeat")
+            mid = (a + b) / 2
+            lines.setdefault(color, []).extend(
+                [f"M{_n(a)} {_n(cy - 17)}V{_n(cy + 17)}", f"M{_n(b)} {_n(cy - 17)}V{_n(cy + 17)}", f"M{_n(a + 10)} {_n(cy)}H{_n(mid - half)}", f"M{_n(mid + half)} {_n(cy)}H{_n(b - 10)}"])
+            heads.setdefault(color, []).extend([polygon([(a, cy), (a + 13, cy - 5), (a + 13, cy + 5)]), polygon([(b, cy), (b - 13, cy - 5), (b - 13, cy + 5)])])
+            texts.append((mid, cy + 9, label))
+    for color, ds in lines.items():
+        s.parts.append(f'<path d="{"".join(ds)}" fill="none" stroke="{color}" stroke-width="{3 if color != ink else 2}"/>')
+        s.fill("".join(heads[color]), color)
+    for tx, ty, label in texts:
+        s.text(tx, ty, label, 24, ink, 700, "middle")
+    count = round(end / step) * 5
+    ticks = "".join(f"M{_n(start + end * scale * i / count)} {_n(ruler)}v{16 if i % 5 == 0 else 8}" for i in range(count + 1))
+    s.parts.append(f'<path d="M{_n(start)} {_n(ruler)}H{_n(start + end * scale)}{ticks}" fill="none" stroke="{ink}" stroke-width="2"/>')
+    for i in range(count // 5 + 1):
+        value = step * i
+        s.text(start + value * scale, ruler + 40, f"{value:g} {unit}".strip() if i else "0", 20, ink, 700 if value == mark else 400, "middle")
 
 
 def draw_rays(s: Sheet) -> None:
@@ -597,7 +733,7 @@ def draw_overprint(s: Sheet) -> None:
 
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
-    "scissor": draw_scissor, "isometric": draw_isometric, "rays": draw_rays, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
+    "scissor": draw_scissor, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
 }
 
 
@@ -633,6 +769,8 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "scissor": ("色块保留剪刀走过的边", {"points": [[0, 0.1], [0.72, 0], [1, 0.45], [0.86, 1], [0.1, 0.92]], "box": [400, 184, 480, 400]}),
     "isometric": ("在按下和发出之间，多一层停顿", {"focus": "停一下", "box": [300, 176, 680, 424], "layers": [
         {"name": "按下", "note": "动作发生"}, {"name": "停一下", "note": "看清后果"}, {"name": "发出", "note": "不可撤回"}]}),
+    "dimension": ("三十年里，只要换四次座面", {"unit": "年", "mark": 30, "focus": "座面", "box": [100, 176, 1080, 420], "items": [
+        {"name": "座面", "value": 6, "repeat": 5}, {"name": "靠背条", "value": 30}, {"name": "横档", "value": 32}, {"name": "后腿", "value": 40}]}),
     "drops": ("墨点越大，等得越久", {"box": [100, 176, 1080, 420], "items": [
         {"name": "砍竹", "value": 4, "label": "4 天"}, {"name": "沤竹", "value": 60, "label": "60 天", "dark": True},
         {"name": "蒸煮", "value": 9, "label": "9 天"}, {"name": "抄纸", "value": 16, "label": "16 天"}]}),
