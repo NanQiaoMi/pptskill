@@ -235,6 +235,12 @@ def test_exemplars_trip_no_whitespace_rule() -> None:
         assert findings == [], path
 
 
+def test_a_row_inside_one_chart_has_no_gap_to_judge(tmp_path: Path) -> None:
+    graphic = '<rect x="800" y="290" width="300" height="130" fill="#2222AA"/>'
+    chart = f'<g id="sales-chart">{_word(84, 400, 120, "12")}{_word(420, 400, 120, "34")}{graphic}</g>'
+    assert not [f for f in _pages(tmp_path, ("content", chart)) if f.code == "COLUMN_CROWDING"]
+
+
 def test_known_crowded_pages_are_found() -> None:
     report = deck_lint.lint_deck(M13_OPS, craft=True)
     crowded = {f.slide_id: f.details for f in report.findings if f.code == "COLUMN_CROWDING"}
