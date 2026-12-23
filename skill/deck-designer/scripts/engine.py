@@ -2984,6 +2984,9 @@ def _command_export(args: argparse.Namespace) -> int:
         print(f"Fonts: skipped ({font_embed.get('reason', '--no-embed-fonts')})")
     else:
         print(f"Fonts: skipped ({font_embed.get('reason', 'local fonts unavailable')})")
+    if status == "embedded":
+        for warning in font_embed.get("warnings") or []:
+            print(f"  WARN: {warning}")
     bundle = font_embed.get("bundle")
     if isinstance(bundle, dict) and bundle.get("bundle_dir"):
         files = bundle.get("files") or []

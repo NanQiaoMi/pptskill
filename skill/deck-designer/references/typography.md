@@ -176,6 +176,25 @@ SVG 1.1 没有自动换行引擎，所有多行文本都依赖作者通过 `<tsp
 | `'Noto Serif SC'` | `'Source Han Serif SC'`、`Source Han Serif CN`、`Noto Serif CJK SC`、`思源宋体 SC` | `NotoSerifSC-*.ttf`（400 / 700 / 900） |
 | `'Inter'` | `'Inter Display'` | `Inter-*.ttf`（400 / 500 / 700 / 900） |
 | `'Source Serif 4'` | `'Source Serif 4 Display'` | `SourceSerif4-*.ttf`（400 / 600 / 700 / 400 italic） |
+| `'LXGW WenKai Lite'` | `霞鹜文楷`、`霞鹜文楷 轻便版`、`LXGW WenKai` | `LXGWWenKaiLite-*.ttf`（400 / 500） |
+| `'Smiley Sans Oblique'` | `得意黑`、`Smiley Sans` | `SmileySans-Oblique.ttf`（仅 400） |
+
+### 5.4 文楷与得意黑的写法
+
+只读引擎不认识这两种字体是中文字体，字体栈里要紧跟一个它认识的“替身”，导出后 `fonts.py` 再换回真名：
+
+```xml
+font-family="'LXGW WenKai Lite', 'KaiTi', serif"
+font-family="'Source Serif 4', 'LXGW WenKai Lite', 'KaiTi', serif"
+font-family="'Smiley Sans Oblique', 'SimHei', sans-serif"
+```
+
+- 前面有西文字体而漏写替身时，汉字会导出成别的字体；`engine.py export` 会打印 `WARN` 并给出改法。
+- 收件人电脑没有加载内嵌字体时，会落到替身：楷体或黑体。
+- 文楷要更重，直接写 `'LXGW WenKai Lite Medium'`，且放在第一位；与西文混排时只能用常规字重。
+- 两种字体都不写 `font-weight` 600 以上：没有对应字重，浏览器和 PowerPoint 会各自描粗。
+- 两种字体都收全 GB2312 的 6763 个汉字；得意黑没有 `≥` 这类数学符号，用思源黑体写。
+- 得意黑比方块字窄，但引擎按每字一个全宽估算，标题过长会先报越界，以质检为准。
 
 ---
 
@@ -186,7 +205,7 @@ SVG 1.1 没有自动换行引擎，所有多行文本都依赖作者通过 `<tsp
 仓库不提交二进制字体文件（`.fonts/` 在 `.gitignore` 中），首次使用或在 CI 外本地运行前执行：
 
 ```bash
-scripts/fetch_fonts.sh          # 下载 15 个固化 OFL 静态 TTF 并校验 SHA-256，同时写入 .fonts/OFL.txt
+scripts/fetch_fonts.sh          # 下载 18 个固化 OFL 静态 TTF 并校验 SHA-256，同时写入 .fonts/OFL.txt
 scripts/fetch_fonts.sh --check  # 离线校验完整性
 ```
 

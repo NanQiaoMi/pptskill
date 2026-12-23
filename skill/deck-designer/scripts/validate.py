@@ -74,6 +74,9 @@ FLAGSHIP_OFL_FONTS = frozenset(
         "source han serif sc",
         "noto sans sc",
         "noto serif sc",
+        "lxgw wenkai lite",
+        "lxgw wenkai lite medium",
+        "smiley sans oblique",
     }
 )
 GENERIC_FONT_FAMILIES = frozenset({"sans-serif", "serif", "monospace"})

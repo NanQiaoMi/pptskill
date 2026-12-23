@@ -73,7 +73,7 @@ uv venv --python 3.11 .venv
 uv pip install --python .venv/bin/python --only-binary=:all: \
   -r vendor/ppt-master/requirements.txt pytest jsonschema fonttools
 
-# 拉取 15 个 SIL OFL-1.1 静态 TrueType 字体至 .fonts/ 并校验 SHA-256
+# 拉取 18 个 SIL OFL-1.1 静态 TrueType 字体至 .fonts/ 并校验 SHA-256
 bash scripts/fetch_fonts.sh
 bash scripts/fetch_fonts.sh --check
 ```
@@ -163,7 +163,7 @@ G2 默认从以下 4 套具备完整设计立场（1280×720 网格、5 角色�
 
 ### 开源字体拉取、截图加载与 PPTX 嵌入
 
-- **一次拉取**：`bash scripts/fetch_fonts.sh` 按 `fonts.lock.json` 下载并校验 15 个静态 TrueType (`.ttf`, `glyf`) 字体至 `.fonts/`（`.gitignore` 忽略，不提交入 Git）；`--check` 可离线核验。
+- **一次拉取**：`bash scripts/fetch_fonts.sh` 按 `fonts.lock.json` 下载并校验 18 个静态 TrueType (`.ttf`, `glyf`) 字体至 `.fonts/`（`.gitignore` 忽略，不提交入 Git）；`--check` 可离线核验。
 - **无头截图加载**：`snapshot.py` 自动扫描 `.fonts/` 向临时 HTML 注入 `@font-face`（`file://`），无需操作系统安装字体；对含数字/空格的字体名（如 `'Source Serif 4'`）强制单引号包裹防止 Chromium 静默丢弃。
 - **PPTX 默认嵌入与随包**：`engine.py export` 导出后默认调用 `fonts.embed_pptx()`，自动回写只读引擎替换掉的 `Microsoft YaHei` / `SimSun` 主题与页面字体，并按全 deck 实际字符子集化封装为 W3C EOT 2.2（`.fntdata`）内嵌进 `.pptx`（传 `--no-embed-fonts` 跳过；Keynote 或深度中文编辑场景传 `--bundle-fonts` 额外输出 `exports/fonts/` 含完整 TTF + `OFL.txt` + `安装字体说明.md`）。`.fonts/` 缺失时优雅跳过不报错。
 
@@ -211,7 +211,7 @@ pptskill/
 │   └── ...
 ├── scripts/
 │   ├── fetch_vendor.py                  # 拉取与校验只读引擎
-│   └── fetch_fonts.sh                   # 拉取与校验 15 个本地 OFL 静态 TTF
+│   └── fetch_fonts.sh                   # 拉取与校验 18 个本地 OFL 静态 TTF
 ├── fonts.lock.json                      # 开源字体锁定与 SHA-256 清单
 ├── vendor/ppt-master/                   # v6.11.0，只读，禁止修改
 ├── samples/

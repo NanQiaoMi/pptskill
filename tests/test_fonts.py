@@ -575,6 +575,134 @@ def test_css_quoting_aliases_and_snapshot_wrapper_html(tmp_path: Path):
     assert "@font-face" not in html_plain
 
 
+def _runs(pptx: Path) -> dict[str, tuple[str, str]]:
+    """Text -> (latin, ea) as PowerPoint resolves it, following theme references."""
+    a = f"{{{fonts.DML_NS}}}"
+    with zipfile.ZipFile(pptx) as zf:
+        theme = fonts.ET.fromstring(zf.read("ppt/theme/theme1.xml"))
+        slide = fonts.ET.fromstring(zf.read("ppt/slides/slide1.xml"))
+    named = {
+        f"+{key}-{suffix}": theme.find(f".//{a}{bucket}/{a}{tag}").get("typeface")
+        for key, bucket in (("mj", "majorFont"), ("mn", "minorFont"))
+        for suffix, tag in (("lt", "latin"), ("ea", "ea"))
+    }
+    out = {}
+    for run in slide.iter(f"{a}r"):
+        faces = [run.find(f"{a}rPr/{a}{tag}").get("typeface") for tag in ("latin", "ea")]
+        out[run.find(f"{a}t").text] = tuple(named.get(face, face) for face in faces)
+    return out
+
+
+def test_handwritten_and_display_chinese_survive_the_engine(tmp_path: Path):
+    """The engine files these faces under latin and sets Han in KaiTi/SimHei/SimSun/YaHei."""
+    fdir = tmp_path / "fonts"
+    for file, family, weight in (
+        ("LXGWWenKaiLite-Regular.ttf", "LXGW WenKai Lite", 400),
+        ("LXGWWenKaiLite-Medium.ttf", "LXGW WenKai Lite Medium", 500),
+        ("SmileySans-Oblique.ttf", "Smiley Sans Oblique", 400),
+        ("NotoSerifSC-Regular.ttf", "Noto Serif SC", 400),
+        ("SourceSerif4-Regular.ttf", "Source Serif 4", 400),
+    ):
+        build_fixture_ttf(fdir / file, family_name=family, weight=weight)
+    pages = {
+        "标题": ("+mj-lt", "+mj-ea", "'LXGW WenKai Lite', 'KaiTi', serif", ("LXGW WenKai Lite",) * 2),
+        "中粗": ("LXGW WenKai Lite Medium", "KaiTi", "'LXGW WenKai Lite Medium', 'KaiTi'", ("LXGW WenKai Lite Medium",) * 2),
+        "混排": ("Source Serif 4", "KaiTi", "'Source Serif 4', 'LXGW WenKai Lite', 'KaiTi'", ("Source Serif 4", "LXGW WenKai Lite")),
+        "别名": ("得意黑", "SimHei", "'得意黑', 'SimHei'", ("Smiley Sans Oblique",) * 2),
+        "宋体": ("Source Serif 4", "SimSun", "'Source Serif 4', 'Noto Serif SC'", ("Source Serif 4", "Noto Serif SC")),
+        "漏写": ("Source Serif 4", "SimSun", "'Source Serif 4', '得意黑'", ("Source Serif 4", "Noto Serif SC")),
+    }
+    deck = tmp_path / "deck"
+    (deck / "svg_output").mkdir(parents=True)
+    # The title differs from the declared heading face on purpose: the page wins.
+    roles = {"heading": {"family": "'Source Serif 4', 'Noto Serif SC'"}}
+    (deck / "style.json").write_text(json.dumps({"type": {"roles": roles}}), encoding="utf-8")
+    texts = "".join(f'<text font-family="{stack}">{text}</text>' for text, (_l, _e, stack, _w) in pages.items())
+    (deck / "svg_output" / "01.svg").write_text(f"<svg>{texts}</svg>", encoding="utf-8")
+
+    from pptx import Presentation
+
+    prs = Presentation()
+    frame = prs.slides.add_slide(prs.slide_layouts[6]).shapes.add_textbox(0, 0, 100, 100).text_frame
+    for text, (latin, ea, _stack, _want) in pages.items():
+        run = frame.add_paragraph().add_run()
+        run.text, run.font.name = text, latin
+        fonts_ea = run._r.get_or_add_rPr().makeelement(f"{{{fonts.DML_NS}}}ea", {"typeface": ea})
+        run._r.rPr.append(fonts_ea)
+    src = tmp_path / "raw.pptx"
+    prs.save(str(src))
+    with zipfile.ZipFile(src) as zf:
+        entries = {name: zf.read(name) for name in zf.namelist()}
+    theme = fonts.ET.fromstring(entries["ppt/theme/theme1.xml"])
+    major = theme.find(f".//{{{fonts.DML_NS}}}majorFont")
+    major.find(f"{{{fonts.DML_NS}}}latin").set("typeface", "LXGW WenKai Lite")
+    major.find(f"{{{fonts.DML_NS}}}ea").set("typeface", "KaiTi")
+    entries["ppt/theme/theme1.xml"] = fonts.ET.tostring(theme)
+    with zipfile.ZipFile(src, "w") as zf:
+        for name, data in entries.items():
+            zf.writestr(name, data)
+
+    report = fonts.embed_pptx(src, output_pptx=tmp_path / "out.pptx", deck_dir=deck, fonts_dir=fdir)
+    assert report["status"] == "embedded" and report["vendor_contract_ok"]
+    assert _runs(tmp_path / "out.pptx") == {text: want for text, (*_rest, want) in pages.items()}
+    assert {"LXGW WenKai Lite", "LXGW WenKai Lite Medium", "Smiley Sans Oblique"} <= {
+        part["typeface"] for part in report["parts"]
+    }
+    lost = [w for w in report["warnings"] if "font stack" in w]
+    assert len(lost) == 1 and "'SimHei' right after '得意黑'" in lost[0]
+
+
+@pytest.mark.parametrize(
+    ("stack", "lost"),
+    [
+        ("'LXGW WenKai Lite', serif", False),
+        ("'Inter', 'LXGW WenKai Lite', 'KaiTi', serif", False),
+        ("'Inter', 'LXGW WenKai Lite', 'Noto Serif SC'", True),
+        ("'Inter', 'Smiley Sans Oblique', 'KaiTi'", True),
+        ("'Inter', 'Noto Sans SC', 'LXGW WenKai Lite'", False),
+        ("'Inter', 'Noto Sans SC'", False),
+    ],
+)
+def test_stacks_that_would_lose_their_chinese(stack: str, lost: bool):
+    assert bool(fonts.lost_cjk_stacks([stack])) is lost
+
+
+def test_builtin_catalog_and_notices_match_the_lock_file():
+    keys = ("file", "family", "typeface", "slot", "weight", "style")
+    entries = json.loads(LOCK_FILE.read_text(encoding="utf-8"))["fonts"]
+    assert [{k: e[k] for k in keys} for e in entries] == [dict(e) for e in fonts.BUILTIN_CATALOG]
+    script = FETCH_SCRIPT.read_text(encoding="utf-8")
+    notices = [line for line in fonts.OFL_LICENSE_TEXT.splitlines() if "Copyright 20" in line]
+    assert len(notices) == 7 and all(line in script for line in notices)
+
+
+def test_fetch_takes_one_pinned_font_out_of_an_archive(tmp_path: Path):
+    ttf = build_fixture_ttf(tmp_path / "Face.ttf", family_name="Face").read_bytes()
+    archive = tmp_path / "face.zip"
+    with zipfile.ZipFile(archive, "w") as zf:
+        zf.writestr("Face.ttf", ttf)
+        zf.writestr("../outside.ttf", b"never extracted")
+
+    def fetch(name: str, **changes) -> subprocess.CompletedProcess:
+        entry = {
+            "file": "Face.ttf", "sha256": hashlib.sha256(ttf).hexdigest(), "bytes": len(ttf),
+            "url": archive.as_uri(), "archive_member": "Face.ttf",
+            "archive_sha256": hashlib.sha256(archive.read_bytes()).hexdigest(), **changes,
+        }  # fmt: skip
+        lock = tmp_path / f"{name}.json"
+        lock.write_text(json.dumps({"fonts": [entry]}), encoding="utf-8")
+        command = ["bash", str(FETCH_SCRIPT), "--dir", str(tmp_path / name), "--lock", str(lock)]
+        return subprocess.run(command, capture_output=True, text=True, check=False)
+
+    assert fetch("good").returncode == 0
+    assert (tmp_path / "good" / "Face.ttf").read_bytes() == ttf
+    assert sorted(p.name for p in (tmp_path / "good").iterdir()) == ["Face.ttf", "OFL.txt"]
+    for name, changes in (("tampered", {"archive_sha256": "0" * 64}), ("absent", {"archive_member": "No.ttf"})):
+        result = fetch(name, **changes)
+        assert result.returncode != 0 and "archive for Face.ttf" in result.stderr
+        assert not list((tmp_path / name).glob("Face*"))
+
+
 def test_real_fonts_if_present(tmp_path: Path):
     real_dir = REPO_ROOT / ".fonts"
     if not (real_dir / "Inter-Regular.ttf").is_file() or not (
