@@ -25,6 +25,7 @@ FLAGSHIP_NAMES = (
     "editorial-magazine",
     "swiss-data",
     "cn-launch-stage",
+    "ink-space",
 )
 
 LEGACY_NAMES = (
@@ -41,6 +42,20 @@ LEGACY_NAMES = (
 ALL_PRESET_NAMES = FLAGSHIP_NAMES + LEGACY_NAMES
 
 EXPECTED_FLAGSHIP = {
+    "ink-space": {
+        "visual_style": "ink-notes",
+        "mode": "narrative",
+        "bg": "#F1ECE1",
+        "text": "#1D1C1A",
+        "muted": "#5F5A51",
+        "accent": "#A5322A",
+        "surface": "#E6DFD1",
+        "border": "#C2BCB0",
+        "latin": "Source Serif 4",
+        "cjk": "LXGW WenKai Lite",
+        "motion": "claude",
+        "dna_doc": "references/styles/ink-space.md",
+    },
     "keynote-apple": {
         "visual_style": "photo-editorial",
         "mode": "showcase",
@@ -485,17 +500,17 @@ def test_generate_samples_defaults_to_flagship_triplet_and_passes_engine(tmp_pat
     assert "--select" in html
 
 
-def test_all_four_flagship_samples_pass_quality_and_forbidden_smoke_checks(tmp_path):
+def test_all_flagship_samples_pass_quality_and_forbidden_smoke_checks(tmp_path):
     deck = build_deck(tmp_path)
     result = style_samples.generate_style_samples(
         deck,
         candidates=FLAGSHIP_NAMES,
     )
     assert result["ok"] is True
-    assert len(result["candidates"]) == 4
+    assert len(result["candidates"]) == len(FLAGSHIP_NAMES)
 
     index_html = (deck / "style_samples" / "index.html").read_text(encoding="utf-8")
-    assert index_html.count("<svg") == 12
+    assert index_html.count("<svg") == 3 * len(FLAGSHIP_NAMES)
     assert "board-four" in index_html
 
     bg_colors: set[str] = set()
@@ -556,8 +571,8 @@ def test_all_four_flagship_samples_pass_quality_and_forbidden_smoke_checks(tmp_p
                     f"{slug}/{slide['file']} group {g.attrib.get('id')} uses SaaS card box"
                 )
 
-    # All 4 flagship styles must have distinct canvas backgrounds
-    assert len(bg_colors) == 4
+    # All flagship styles must have distinct canvas backgrounds
+    assert len(bg_colors) == len(FLAGSHIP_NAMES)
 
 
 def test_cli_generates_and_selects_valid_flagship_and_legacy_style(tmp_path):
@@ -684,6 +699,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "swiss-data": False,
         "keynote-apple": False,
         "cn-launch-stage": True,
+        "ink-space": False,
     }
     for name in FLAGSHIP_NAMES:
         data = json.loads((PRESET_DIR / f"{name}.json").read_text(encoding="utf-8"))

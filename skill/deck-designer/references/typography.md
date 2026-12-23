@@ -116,7 +116,7 @@ SVG 1.1 没有自动换行引擎，所有多行文本都依赖作者通过 `<tsp
 
 ---
 
-## 5. 四套旗舰风格字体配对表与 SVG `font-family` 写法
+## 5. 五套旗舰风格字体配对表与 SVG `font-family` 写法
 
 > **极其重要的 CSS/SVG 语法规则（Wave 0 实测踩坑结论）**：
 > 凡是字体家族名包含**空格或数字**（尤其是 **`'Source Serif 4'`**），在 SVG `font-family` 属性中**必须使用单引号包裹**！
@@ -131,6 +131,7 @@ SVG 1.1 没有自动换行引擎，所有多行文本都依赖作者通过 `<tsp
 | **`editorial-magazine`** | 杂志编辑风：人文叙事、衬线张力、细线分栏 | `'Source Serif 4', 'Noto Serif SC'` | `'Inter', 'Noto Sans SC'`（长引语可用 `'Source Serif 4', 'Noto Serif SC'`） | `'Source Serif 4', 'Inter'`（表格用 `'Inter'` + `text-anchor="end"`） | Display/Heading `700`（英文可用 `600`）· 引语 `400 italic` · Body `400` |
 | **`swiss-data`** | 瑞士极简 / 数据新闻：客观理性、图表即主角 | `'Inter', 'Noto Sans SC'` | `'Inter', 'Noto Sans SC'` | `'Inter', 'Noto Sans SC'`（数值列 `text-anchor="end"`，**禁止写 `font-variant-numeric`**） | Display `700` · Heading `700` · Body `400` · 数据标签 `500`/`700` |
 | **`cn-launch-stage`** | 国内大厂发布会：深色舞台、超大数字冲击、强中心构图 | `'Inter', 'Noto Sans SC'`（大字报与冲击标题用 **`900` Black / `700` Bold**） | `'Inter', 'Noto Sans SC'` | `'Inter', 'Noto Sans SC'`（`900` / `700`） | Display `900` · Heading `700` · Body `400`/`500` |
+| **`ink-space`** | 东方留白：竖排楷体、浓淡墨、一枚朱印 | `'LXGW WenKai Lite Medium', 'LXGW WenKai Lite', 'KaiTi', serif` | `'LXGW WenKai Lite', 'KaiTi', serif` | `'Source Serif 4', 'Georgia', serif` | 全部 `400`；楷体没有粗体，不写 `600` 以上 |
 
 > **光学尺寸提示**：若在自定义实验中使用 `Source Serif 4 Display`，仅限 ≥ 36px 的大标题；`< 28px` 的正文与图注一律使用正文版 `'Source Serif 4'` 或无衬线 `'Inter', 'Noto Sans SC'`，避免小号高对比衬线笔画过细发虚。
 

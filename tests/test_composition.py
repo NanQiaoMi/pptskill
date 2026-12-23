@@ -22,7 +22,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 REFS = ROOT / "skill" / "deck-designer" / "references"
 EXEMPLARS = REFS / "exemplars"
-STYLES = ("keynote-apple", "editorial-magazine", "swiss-data", "cn-launch-stage")
+STYLES = ("keynote-apple", "editorial-magazine", "swiss-data", "cn-launch-stage", "ink-space")
 ALL = [(a, c) for a, options in composition.CATALOG.items() for c in options]
 NEW_PAGES = {
     "keynote-apple": ["three-pillar--lead", "two-column-compare--tilted", "big-kpi--bottom-number", "data-spotlight--chart-left"],
@@ -195,7 +195,7 @@ def _build(tmp_path: Path, style: str) -> Path:
     return deck
 
 
-@pytest.mark.parametrize("style", STYLES)
+@pytest.mark.parametrize("style", NEW_PAGES)
 def test_new_exemplars_are_complete_and_lint_clean(style: str, tmp_path: Path) -> None:
     for name in NEW_PAGES[style]:
         archetype, _, comp = name.partition("--")

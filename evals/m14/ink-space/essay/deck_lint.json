@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "findings": [
+    {
+      "code": "COLUMN_CROWDING",
+      "severity": "warning",
+      "owning_layer": "svg",
+      "message": "Slide 02_speed lines up 3 things in one row ('speed-diagram', '一', '十') with only 40px between two of them (need >= 64px). Keep the number and its picture side by side and move the third below them, make it a caption, or give it its own slide.",
+      "slide_id": "02_speed",
+      "details": {
+        "blocks": [
+          {
+            "label": "speed-diagram",
+            "kind": "visual",
+            "share": 0.696
+          },
+          {
+            "label": "一",
+            "kind": "display",
+            "share": 0.059
+          },
+          {
+            "label": "十",
+            "kind": "display",
+            "share": 0.059
+          }
+        ],
+        "gaps_px": [
+          85,
+          40
+        ],
+        "min_gap_px": 64.0
+      }
+    }
+  ],
+  "summary": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1,
+    "ok": true,
+    "scope": "full",
+    "by_code": {
+      "COLUMN_CROWDING": 1
+    },
+    "by_layer": {
+      "svg": {
+        "error": 0,
+        "warning": 1,
+        "total": 1
+      }
+    }
+  }
+}

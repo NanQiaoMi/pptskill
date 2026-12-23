@@ -310,6 +310,7 @@
               "type": "integer",
               "minimum": 0
             },
+            "focus": { "const": "text", "description": "The focus item is drawn in the text colour; the accent stays out of charts and diagrams" },
             "baseline": {
               "const": "text"
             },
@@ -433,6 +434,12 @@
               "type": "number"
             },
             "tech-talk": {
+              "type": "number"
+            },
+            "culture": {
+              "type": "number"
+            },
+            "formal": {
               "type": "number"
             },
             "dense-data": {

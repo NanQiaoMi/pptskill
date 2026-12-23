@@ -106,7 +106,8 @@ class Sheet:
     # -- text
     def width(self, text: str, size: float, *, bold: bool = False, number: bool = False) -> float:
         serif = number and self.theme.number_serif
-        return (1.1 if serif else 1.04) * page_visuals.text_width(text, size, serif=serif, bold=bold)
+        slack = 1.1 if serif else 1.08 if "WenKai" in self.theme.body_font else 1.04  # WenKai: wider spaces and points
+        return slack * page_visuals.text_width(text, size, serif=serif, bold=bold)
 
     def wrap(self, text: str, size: float, width: float, max_lines: int, *, bold: bool = False) -> list[str]:
         """Break at a natural place; the fewest lines that fit."""

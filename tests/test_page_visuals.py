@@ -51,7 +51,7 @@ def _craft(deck: Path, **kwargs) -> dict[str, list[deck_lint.LintFinding]]:
 def test_exemplars_trip_no_spacing_or_repeat_rule() -> None:
     config = deck_lint.DEFAULT_LINT_CONFIG
     files = sorted(EXEMPLARS.glob("*/*.svg"))
-    assert len(files) == 48
+    assert len(files) == 56
     signatures: dict[str, list] = {}
     for path in files:
         root = ET.parse(path).getroot()
@@ -291,3 +291,43 @@ def test_archetype_advice_warns_before_drawing() -> None:
     pages = {p.index: p for p in archetype_fit.suggest(M13_OPS)}
     advised = [p for p in pages.values() if p.advice]
     assert advised and "拆成两页" in archetype_fit.render_markdown(advised)
+
+
+def _vertical(text: str, x: int, size: int = 60, split: bool = False) -> str:
+    if split:  # what finalize leaves behind
+        return "".join(
+            f'<text x="{x}" y="{120 + i * 72}" font-size="{size}" text-anchor="middle">{c}</text>'
+            for i, c in enumerate(text)
+        )
+    spans = "".join(f'<tspan x="{x}" y="{120 + i * 72}">{c}</tspan>' for i, c in enumerate(text))
+    return f'<text font-size="{size}" text-anchor="middle">{spans}</text>'
+
+
+@pytest.mark.parametrize("split", [False, True])
+def test_vertical_columns_are_one_title_not_one_block_per_character(split):
+    root = ET.fromstring(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">'
+        '<g id="media"><rect x="80" y="80" width="760" height="460" fill="#111111"/></g>'
+        f'<g id="headline">{_vertical("十年只求", 1130, split=split)}{_vertical("一个快", 1030, split=split)}</g></svg>'
+    )
+    joined = page_visuals.join_vertical(page_visuals.text_lines(root))
+    assert [line.text for line in joined] == ["十年只求一个快"]
+    assert len(page_visuals.widest_row(page_visuals.page_blocks(root))) == 2
+    assert "table" not in page_visuals.detect_visuals(root)
+
+
+def test_horizontal_lines_are_left_alone():
+    root = ET.fromstring(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><g id="body">'
+        '<text x="80" y="200" font-size="28">第一行<tspan x="80" y="240">第二行</tspan></text></g></svg>'
+    )
+    lines = page_visuals.text_lines(root)
+    assert page_visuals.join_vertical(lines) == lines
+
+
+def test_many_marks_merged_into_one_path_are_a_diagram_only_when_named_so():
+    dots = "".join(f"M{100 + i * 20},300h8v8h-8Z" for i in range(30))
+    page = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">'
+            '<g id="{}"><path d="' + dots + '" fill="#111111"/></g></svg>')
+    assert "diagram" in page_visuals.detect_visuals(ET.fromstring(page.format("people-diagram")))
+    assert "diagram" not in page_visuals.detect_visuals(ET.fromstring(page.format("media")))

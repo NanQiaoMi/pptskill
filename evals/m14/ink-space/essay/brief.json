@@ -1,0 +1,30 @@
+{
+  "title": "慢一点的工具",
+  "purpose": "keynote",
+  "audience": "产品经理与交互设计师（行业分享会听众）",
+  "duration_min": 10,
+  "slide_count": {
+    "min": 7,
+    "max": 9
+  },
+  "tone": "安静、有思辨感、留白多",
+  "must_keep": [
+    "核心观点：好软件应该在该停的地方让人停下来",
+    "引语：工具太顺手的时候，手就不思考了",
+    "好的慢的三个特征：只在不可逆动作前出现、提供信息而非只问确定、熟手可跳过新手不会误跳",
+    "给设计者的问题：这一步省掉之后，用户还有机会改主意吗？",
+    "结尾引语：快是手艺，慢是分寸"
+  ],
+  "brand": {
+    "colors": [],
+    "fonts": [],
+    "logo": null
+  },
+  "delivery": {
+    "mode": "presenter",
+    "software": "Keynote"
+  },
+  "language": "zh-CN",
+  "notes": "行业分享会 20 分钟单元中的 10 分钟观点演讲。",
+  "imagery": "none"
+}

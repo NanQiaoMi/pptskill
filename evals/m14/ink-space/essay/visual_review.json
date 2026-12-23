@@ -1,0 +1,825 @@
+{
+  "schema_version": 1,
+  "deck": "m14n2-essay",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-23T07:47:43Z",
+      "reviewer": "agent",
+      "notes": "M14 N2 东方留白首轮；作者自评，打分前按自动检查和截图改过几处",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m14n2-essay/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "ink-space/cover-hero",
+        "02_speed": "ink-space/statement",
+        "03_craftsman": null,
+        "04_good_friction": null,
+        "05_lost_pauses": "ink-space/two-column-compare",
+        "06_good_slow": null,
+        "07_question": null,
+        "08_closing": null
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "墨断开处的朱印最先被看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上下各留一大片空纸"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题列比其他页偏左，右侧空出一栏"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "72px 竖排楷体字距均匀"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "全页只有印章一处红"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "停笔就是标题的意思，不靠解释"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "墨、纸、印三样都在规范内"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "标题清楚，24px 署名远看偏小"
+            }
+          },
+          "overall_note": "均分 4.62。优势：墨断开处的朱印最先被看到；短板：标题列比其他页偏左，右侧空出一栏。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "墨断开处的朱印最先被看到"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_speed": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 3,
+              "observation": "密线先抢眼，“快”字排在标题末尾，不够突出"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右侧和下方留白足"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "横线左端参差，与左边距不齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "76px 两列竖排，断句自然"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有墨色和灰"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "没有停顿的横线直接画出了快"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面同一种墨"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "远看是一片急促的线，说明 28px 可读"
+            }
+          },
+          "overall_note": "均分 4.50。优势：右侧和下方留白足；短板：密线先抢眼，“快”字排在标题末尾，不够突出。",
+          "rework": [],
+          "intent": {
+            "met": false,
+            "observation": "密线先抢眼，“快”字排在标题末尾，不够突出"
+          },
+          "page_avg": 4.5,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_craftsman": {
+          "archetype": "pull-quote",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "黑色木结居中，木纹都绕着它走"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "木纹上下出血，右侧较紧"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题与左列顶端对齐，署名右缘对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "引语逐字保留，署名离末字偏近"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "墨与灰两色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "木纹遇阻改道，讲的正是阻力"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "木纹是新画法，线感与其他页一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "引语远看清楚，22px 署名略小"
+            }
+          },
+          "overall_note": "均分 4.50。优势：黑色木结居中，木纹都绕着它走；短板：木纹上下出血，右侧较紧。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "黑色木结居中，木纹都绕着它走"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_good_friction": {
+          "archetype": "editorial-spread",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "三处断口同等重，没有哪一行更突出"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "行距均匀，底部说明离主体略远"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三行的起笔、断口、收笔全部对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "标签与停顿名分出两级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "墨与浅灰"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "断口放停顿名，意思清楚但形状偏像进度条"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "延续封面的断笔"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "停顿名 32px 可读，18px 说明远看吃力"
+            }
+          },
+          "overall_note": "均分 4.25。优势：三行的起笔、断口、收笔全部对齐；短板：三处断口同等重，没有哪一行更突出。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三处断口同等重，没有哪一行更突出"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_lost_pauses": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "上排实心压过下排空心，但六个圆大小相同"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "两排间距匀，左侧内容偏满"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三列中心对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "标签 28px，上下两级分明"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "墨与浅灰"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "实与空的对照成立，圆本身较抽象"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与结尾的墨滴呼应"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "实空对比远看成立，18px 图例偏小"
+            }
+          },
+          "overall_note": "均分 4.25。优势：三列中心对齐；短板：上排实心压过下排空心，但六个圆大小相同。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "上排实心压过下排空心，但六个圆大小相同"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_good_slow": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1,200 是全页第一眼"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "数字、墨点、说明排得较满"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "数字、点阵、说明同一左边线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "衬线大数字配楷体“人”，大小反差强"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有墨色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一点一人，数量是真的"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "点阵与墨滴同源"
+            },
+            "distance_legibility": {
+              "score": 3,
+              "observation": "大数字很清楚，最后一行信息多，远看费力"
+            }
+          },
+          "overall_note": "均分 4.50。优势：1,200 是全页第一眼；短板：大数字很清楚，最后一行信息多，远看费力。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1,200 是全页第一眼"
+          },
+          "page_avg": 4.5,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_question": {
+          "archetype": "callout-focus",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "折回的墨先被看到，问句靠标题带出"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右下和中间留白充足"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "文字对齐左边距，墨的折点没有对应线"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "两行 28px 正文一深一浅"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "墨到灰，表示前后两段"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "走出去又折回，就是反悔"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面的断笔成对"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "形状和标题远看都清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：右下和中间留白充足；短板：折回的墨先被看到，问句靠标题带出。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "折回的墨先被看到，问句靠标题带出"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_closing": {
+          "archetype": "pull-quote",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "88px 两列标题与墨滴互相平衡"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "四周宽松，收得安静"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "墨滴与文字之间没有共同的线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "全套最大的标题，两句对仗"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有墨色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "飞白是快，墨滴是慢，与两句话一一对应"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "用回了前面的笔和滴"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远看只剩两句话和一滴墨"
+            }
+          },
+          "overall_note": "均分 4.75。优势：88px 两列标题与墨滴互相平衡；短板：墨滴与文字之间没有共同的线。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "88px 两列标题与墨滴互相平衡"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 8,
+        "passing_slides": 8,
+        "failing_slides": 0,
+        "deck_avg": 4.48,
+        "min_dimension_score": 3,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    },
+    {
+      "round": 2,
+      "timestamp": "2026-12-23T07:48:47Z",
+      "reviewer": "agent",
+      "notes": "第二轮：只改 02 页，把“快”单独放大",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m14n2-essay/validation/round2.json",
+      "exemplars_used": {
+        "01_cover": "ink-space/cover-hero",
+        "02_speed": "ink-space/statement",
+        "03_craftsman": null,
+        "04_good_friction": null,
+        "05_lost_pauses": "ink-space/two-column-compare",
+        "06_good_slow": null,
+        "07_question": null,
+        "08_closing": null
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "墨断开处的朱印最先被看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上下各留一大片空纸"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题列比其他页偏左，右侧空出一栏"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "72px 竖排楷体字距均匀"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "全页只有印章一处红"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "停笔就是标题的意思，不靠解释"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "墨、纸、印三样都在规范内"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "标题清楚，24px 署名远看偏小"
+            }
+          },
+          "overall_note": "均分 4.62。优势：墨断开处的朱印最先被看到；短板：标题列比其他页偏左，右侧空出一栏。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "墨断开处的朱印最先被看到"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_speed": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "168px 的“快”和急促的横线一左一右，一眼看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右侧和下方留白足"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "横线左端参差，与左边距不齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "52px 竖排引出 168px 单字，大小反差清楚"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有墨色和灰"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "没有停顿的横线直接画出了快"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面同一种墨"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "远看是一片急促的线，说明 28px 可读"
+            }
+          },
+          "overall_note": "均分 4.75。优势：“快”单独放大；短板：横线左端参差，与左边距不齐。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "“快”已是全页最大的字"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_craftsman": {
+          "archetype": "pull-quote",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "黑色木结居中，木纹都绕着它走"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "木纹上下出血，右侧较紧"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题与左列顶端对齐，署名右缘对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "引语逐字保留，署名离末字偏近"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "墨与灰两色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "木纹遇阻改道，讲的正是阻力"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "木纹是新画法，线感与其他页一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "引语远看清楚，22px 署名略小"
+            }
+          },
+          "overall_note": "均分 4.50。优势：黑色木结居中，木纹都绕着它走；短板：木纹上下出血，右侧较紧。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "黑色木结居中，木纹都绕着它走"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_good_friction": {
+          "archetype": "editorial-spread",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "三处断口同等重，没有哪一行更突出"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "行距均匀，底部说明离主体略远"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三行的起笔、断口、收笔全部对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "标签与停顿名分出两级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "墨与浅灰"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "断口放停顿名，意思清楚但形状偏像进度条"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "延续封面的断笔"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "停顿名 32px 可读，18px 说明远看吃力"
+            }
+          },
+          "overall_note": "均分 4.25。优势：三行的起笔、断口、收笔全部对齐；短板：三处断口同等重，没有哪一行更突出。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三处断口同等重，没有哪一行更突出"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_lost_pauses": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "上排实心压过下排空心，但六个圆大小相同"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "两排间距匀，左侧内容偏满"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三列中心对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "标签 28px，上下两级分明"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "墨与浅灰"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "实与空的对照成立，圆本身较抽象"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与结尾的墨滴呼应"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "实空对比远看成立，18px 图例偏小"
+            }
+          },
+          "overall_note": "均分 4.25。优势：三列中心对齐；短板：上排实心压过下排空心，但六个圆大小相同。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "上排实心压过下排空心，但六个圆大小相同"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_good_slow": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1,200 是全页第一眼"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "数字、墨点、说明排得较满"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "数字、点阵、说明同一左边线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "衬线大数字配楷体“人”，大小反差强"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有墨色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一点一人，数量是真的"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "点阵与墨滴同源"
+            },
+            "distance_legibility": {
+              "score": 3,
+              "observation": "大数字很清楚，最后一行信息多，远看费力"
+            }
+          },
+          "overall_note": "均分 4.50。优势：1,200 是全页第一眼；短板：大数字很清楚，最后一行信息多，远看费力。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1,200 是全页第一眼"
+          },
+          "page_avg": 4.5,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_question": {
+          "archetype": "callout-focus",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "折回的墨先被看到，问句靠标题带出"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右下和中间留白充足"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "文字对齐左边距，墨的折点没有对应线"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "两行 28px 正文一深一浅"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "墨到灰，表示前后两段"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "走出去又折回，就是反悔"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面的断笔成对"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "形状和标题远看都清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：右下和中间留白充足；短板：折回的墨先被看到，问句靠标题带出。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "折回的墨先被看到，问句靠标题带出"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_closing": {
+          "archetype": "pull-quote",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "88px 两列标题与墨滴互相平衡"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "四周宽松，收得安静"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "墨滴与文字之间没有共同的线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "全套最大的标题，两句对仗"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有墨色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "飞白是快，墨滴是慢，与两句话一一对应"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "用回了前面的笔和滴"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远看只剩两句话和一滴墨"
+            }
+          },
+          "overall_note": "均分 4.75。优势：88px 两列标题与墨滴互相平衡；短板：墨滴与文字之间没有共同的线。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "88px 两列标题与墨滴互相平衡"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 8,
+        "passing_slides": 8,
+        "failing_slides": 0,
+        "deck_avg": 4.52,
+        "min_dimension_score": 3,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

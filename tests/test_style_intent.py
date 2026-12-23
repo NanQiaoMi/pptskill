@@ -86,7 +86,7 @@ def test_style_samples_default_to_recommended_top3(tmp_path: Path) -> None:
     assert slugs[0] == "editorial-magazine" and len(slugs) == 3
     assert [c["recommendation"]["rank"] for c in result["candidates"]] == [1, 2, 3]
     manifest = json.loads((deck / "style_samples" / "candidates.json").read_text(encoding="utf-8"))
-    assert len(manifest["recommendation"]) == 4
+    assert len(manifest["recommendation"]) == len(style_recommend.FLAGSHIPS)
     html = (deck / "style_samples" / "index.html").read_text(encoding="utf-8")
     assert "★ 按内容推荐" in html and "引语占比" in html
 

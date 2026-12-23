@@ -14,13 +14,16 @@ $PY "$SKILL_DIR/scripts/texture_kit.py" render "$DECK/diagrams/01_x.json" --styl
 | `carve` | 刀痕，中间粗、两头尖 | `box` | `pattern`：`rings` 年轮或 `lines` 横刻 |
 | `scissor` | 不齐的剪刀边 | `box` | `points`：3–12 个 0–1 的点；`amplitude` 0–12 |
 | `isometric` | 叠层线稿，带引线和编号 | `box`、`layers`（2–5 层，`name` 必填、`note` 可选） | `focus`：重点层的名称 |
+| `drops` | 一排墨点，面积等于数值，带名称和标签 | `box`、`items`（2–6 项，`name`、`value` 必填） | 每项 `label` 显示文字、`dark` 是否浓墨 |
+| `seal` | 一枚朱印，刻一个字 | `box`（边长 40–96 的正方形）、`text` | — |
 | `rays` | 半圆放射线，一根对应一格 | `box` | `count` 8–120、`lit` 亮起几根 |
 
 - `color` 可选 `ink`、`accent`、`muted`、`context`，不接受色值。
 - `id` 默认 `texture-diagram`，自定义须以 `-diagram` 结尾；分镜里 `visual.carrier` 写 `diagram`。
 - 换 `seed` 就换一只手：形状大小不变，只有手工痕迹不同。
 - 画材是画法，不是装饰。先按 `references/visual-ideas.md` 想清楚这页要说什么，再选画材。
-- 旗舰 4 套原有风格不用画材铺底；它们的禁用清单仍然有效。
+- `ink-space` 用 `brush`、`wash`、`drops`、`seal`；其余 4 套旗舰风格不用画材铺底，它们的禁用清单仍然有效。
+- `seal` 只给 `ink-space` 用，全套一枚。
 
 ## 图表
 

@@ -2,7 +2,7 @@
 
 这里保存 `deck-designer` 的全部风格预设，分为两层：
 
-1. **旗舰风格（`tier: "flagship"`，4 套）**：具备完整设计系统（风格 DNA 文档 `references/styles/<id>.md`、1280×720 网格、`type.roles` 角色字号阶梯、标志性构图母题与明确禁用清单）。**G2 默认从旗舰 4 套中选择候选**，每套在对比页展示 **封面 + 数据/KPI 页 + 图文页** 3 张样稿。
+1. **旗舰风格（`tier: "flagship"`，5 套）**：具备完整设计系统（风格 DNA 文档 `references/styles/<id>.md`、1280×720 网格、`type.roles` 角色字号阶梯、标志性构图母题与明确禁用清单）。**G2 默认从旗舰 5 套中选择候选**，每套在对比页展示 **封面 + 数据/KPI 页 + 图文页** 3 张样稿。
 2. **经典兼容预设（`tier: "legacy"`，8 套）**：保留用于向后兼容与历史样例回归；如显式指定仍可生成 2 张样稿并落盘为 `style.json`。
 
 风格不是简单换色板，而是一套有明确设计立场的网格、字排、图像与禁用规则系统。选择前先完成 `outline.md`，否则样稿会漂亮但没有内容。
@@ -17,6 +17,7 @@
 | `editorial-magazine.json` | 杂志编辑风 | `references/styles/editorial-magazine.md` | `editorial` / `narrative` | `claude` | Source Serif 4 / 思源宋体 SC + 思源黑体 SC | 观点长文、品牌故事、研究专题、人物案例 |
 | `swiss-data.json` | 瑞士极简 / 数据新闻 | `references/styles/swiss-data.md` | `data-journalism` / `pyramid` | `material` | Inter + 思源黑体 SC | 经营复盘、数据报告、技术基准、结论先行提案 |
 | `cn-launch-stage.json` | 国内大厂发布会 | `references/styles/cn-launch-stage.md` | `dark-tech` / `showcase` | `apple` | Inter Display + 思源黑体 SC Heavy | 旗舰新品发布、大会主屏、强冲击数据与 3D 硬件 |
+| `ink-space.json` | 东方留白 | `references/styles/ink-space.md` | `ink-notes` / `narrative` | `claude` | 霞鹜文楷轻便版 + Source Serif 4 | 文化、手艺、品牌故事、安静的演讲；不主动推荐给董事会、财务、合规与数据密集的汇报 |
 
 ---
 
@@ -35,7 +36,7 @@
 
 ---
 
-## 3. 怎么选 G2 候选（默认从旗舰 4 套选 3 套）
+## 3. 怎么选 G2 候选（默认从旗舰 5 套选 3 套）
 
 G2 默认只给 3 个差异显著的候选，避免把选择变成逛画廊。`style_samples.py` 不传 `--presets` 时默认生成：
 
@@ -43,7 +44,7 @@ G2 默认只给 3 个差异显著的候选，避免把选择变成逛画廊。`s
 keynote-apple, editorial-magazine, swiss-data
 ```
 
-（发布会 / 硬件 / 强舞台场景可把其中一个替换为 `cn-launch-stage`，或一次展示全部 4 套旗舰）。推荐选型逻辑：
+（发布会 / 硬件 / 强舞台场景可把其中一个替换为 `cn-launch-stage`，或一次展示全部 5 套旗舰）。推荐选型逻辑：
 
 1. **稳妥主选**：最贴合 `brief.purpose` 与内容密度的一套——例如数据复盘选 `swiss-data`，深度观点/品牌故事选 `editorial-magazine`，旗舰发布选 `cn-launch-stage` 或 `keynote-apple`。
 2. **表达型备选**：拉开叙事气质的第二套——例如从 `editorial-magazine` 与 `keynote-apple` 之间对比「温润纸媒」与「画廊极简」。
@@ -122,11 +123,11 @@ python skill/deck-designer/scripts/validate.py style my-style.json
 python skill/deck-designer/scripts/style_samples.py work/my-deck
 ```
 
-或显式指定全部 4 套旗舰 / 自定义组合：
+或显式指定全部 5 套旗舰 / 自定义组合：
 
 ```bash
 python skill/deck-designer/scripts/style_samples.py work/my-deck \
-  --presets keynote-apple,editorial-magazine,swiss-data,cn-launch-stage
+  --presets keynote-apple,editorial-magazine,swiss-data,cn-launch-stage,ink-space
 ```
 
 浏览器打开 `work/my-deck/style_samples/index.html`（或用 `snapshot.py` 渲染 PNG 联系表查看）。确认后落盘：

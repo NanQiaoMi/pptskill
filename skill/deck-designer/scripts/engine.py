@@ -2530,6 +2530,8 @@ def export_deck(
             returncode=result.returncode,
         )
 
+    vertical_columns = _load_local_script("vertical_text").join_columns(exported)
+
     font_report = _postprocess_exported_fonts(
         exported,
         deck,
@@ -2556,6 +2558,7 @@ def export_deck(
             "embed_fonts": embed_fonts,
             "bundle_fonts": bundle_fonts,
             "font_embed": font_report,
+            "vertical_columns": vertical_columns,
             "native_charts": chart_report.to_dict() if chart_report else None,
         }
     return exported

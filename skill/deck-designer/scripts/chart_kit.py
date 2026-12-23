@@ -106,6 +106,7 @@ def build_theme(style: dict[str, Any]) -> Theme:
 
     palette = {key: str(value).upper() for key, value in style["palette"].items()}
     extra = dict(style_registry.kit(style).chart)
+    accent = palette["text"] if extra.pop("focus", "") == "text" else palette["accent"]
     stacks = engine.role_font_stacks(style)
     body = stacks.get("body") or engine.canonical_font_stack(style, role="body")
     number = stacks.get("numeric") or body
@@ -121,7 +122,7 @@ def build_theme(style: dict[str, Any]) -> Theme:
     if values["gradient"] and palette["accent"] != values["gradient"][1]:
         values["gradient"] = None  # recoloured style: never keep the preset's own hue
     return Theme(
-        bg=palette["bg"], text=palette["text"], muted=palette["muted"], accent=palette["accent"],
+        bg=palette["bg"], text=palette["text"], muted=palette["muted"], accent=accent,
         rule=palette.get("border", context), context=context, context_line=context_line, context_ramp=tuple(ramp), baseline=baseline,
         body_font=body, number_font=number,
         number_serif=number.lstrip("'\"").casefold().startswith(("source serif", "georgia", "noto serif")),
@@ -265,7 +266,8 @@ class Canvas:
     def width(self, text: str, size: float, *, bold: bool = False, number: bool = False) -> float:
         # Slack: PowerPoint and the engine's own estimate run wider than Chrome, serifs most of all.
         serif = number and self.theme.number_serif
-        return (1.1 if serif else 1.04) * page_visuals.text_width(text, size, serif=serif, bold=bold)
+        slack = 1.1 if serif else 1.08 if "WenKai" in self.theme.body_font else 1.04  # WenKai: wider spaces and points
+        return slack * page_visuals.text_width(text, size, serif=serif, bold=bold)
 
     def is_focus(self, name: str) -> bool:
         return bool(self.data.focus) and name == self.data.focus
@@ -285,7 +287,7 @@ class Canvas:
                 self.uses_gradient = True
         over, ink = "", self.theme.bg
         if self.theme.texture and not segment:  # stacked segments touch each other: a material would blur them
-            over = texture_kit.bar_texture(self.theme.texture, (x, y, w, h), f"{self.data.id}:{name}")
+            over = texture_kit.bar_texture(self.theme.texture, (x, y, w, h), f"{self.data.id}:{name}", standing=self.data.type != "bar")
             if self.theme.texture == "halftone" and (fill == self.theme.accent or not over):
                 over = ""  # the item that matters is printed solid
             elif self.theme.texture == "halftone":
