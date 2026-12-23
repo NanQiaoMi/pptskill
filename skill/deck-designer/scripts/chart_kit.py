@@ -41,6 +41,7 @@ if str(SCRIPT_DIR) not in sys.path:
 
 import page_visuals  # noqa: E402
 import style_registry  # noqa: E402
+import texture_kit  # noqa: E402
 from style_registry import PRESET_DIR  # noqa: E402,F401 - re-exported for callers
 
 FLAGSHIPS = style_registry.flagships()
@@ -78,6 +79,7 @@ class Theme:
     body_font: str
     number_font: str
     number_serif: bool
+    texture: str | None = None  # a material of texture_kit for bars and columns
 
 
 def _rgb(color: str) -> tuple[int, int, int]:
@@ -238,6 +240,7 @@ class Canvas:
     marks: list[Mark] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     uses_gradient: bool = False
+    textured: bool = False
     pieces: list[tuple[str, tuple[float, float, float, float], list[str]]] = field(default_factory=list)
     # For `engine.py export --native-charts` (chart_native.py): the chart(s) PowerPoint can hold
     # itself, and the drawn parts it cannot, which stay as ordinary shapes next to them.
@@ -280,7 +283,17 @@ class Canvas:
             if fill == self.theme.accent and self.theme.gradient:
                 fill = f"url(#{self.data.id}-accent)"
                 self.uses_gradient = True
+        over, ink = "", self.theme.bg
+        if self.theme.texture and not segment:  # stacked segments touch each other: a material would blur them
+            over = texture_kit.bar_texture(self.theme.texture, (x, y, w, h), f"{self.data.id}:{name}")
+            if self.theme.texture == "halftone" and (fill == self.theme.accent or not over):
+                over = ""  # the item that matters is printed solid
+            elif self.theme.texture == "halftone":
+                fill, ink = _mix(self.theme.bg, fill, 0.4), fill
         self.parts.append(f'<rect x="{_n(x)}" y="{_n(y)}" width="{_n(w)}" height="{_n(h)}"{corner} fill="{fill}"/>')
+        if over:
+            self.textured = True
+            self.parts.append(f'<path d="{over}" fill="{ink}"/>')
 
     def line(
         self, x1: float, y1: float, x2: float, y2: float, stroke: str, width: float, *, dash: bool = False, bound: bool = False
@@ -326,6 +339,8 @@ class Canvas:
 
     def native(self, kind: str, frame: tuple[float, ...], plot: tuple[float, ...], series: list[dict[str, Any]], **extra: Any) -> None:
         """Describe the same data as a PowerPoint chart; `frame` and `plot` are (x, y, width, height)."""
+        if self.textured:
+            extra["lost"] = [*extra.get("lost", []), "柱条上的手工纹理"]
         self.natives.append(dict(id=self.data.id, kind=kind, frame=frame, plot=plot, series=series,
                                  categories=self.data.categories, axis_color=self.theme.baseline) | extra)
 

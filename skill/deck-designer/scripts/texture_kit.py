@@ -1,0 +1,464 @@
+#!/usr/bin/env python3
+"""Hand-made materials as plain vector shapes: dots, brush, wash, knife, scissors, line drawing (M14 PR N1).
+
+    texture_kit.py render data.json --style style.json --into svg_output/01_x.svg
+    texture_kit.py specimens --out DIR                 # one page per material
+
+Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x, y, width, height];
+``color`` is ink, accent, muted or context; the same data and ``seed`` always draw the same picture)::
+
+    {"material": "halftone", "box": [...], "shape": "circle", "fade": "down", "cell": 12}
+    {"material": "brush", "box": [...], "share": 0.341}
+    {"material": "wash", "box": [...], "peaks": [[0.3, 1.0, 0.12], [0.6, 0.5, 0.15]]}
+    {"material": "carve", "box": [...], "pattern": "rings"}
+    {"material": "scissor", "box": [...], "points": [[0, 0], [1, 0.1], [0.9, 1], [0, 0.9]]}
+    {"material": "isometric", "box": [...], "focus": "停一下", "layers": [{"name": "按下", "note": "动作发生"}]}
+    {"material": "rays", "box": [...], "count": 100, "lit": 34}
+
+Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
+exact rectangle, and a material only removes ink inside it. See references/textures.md.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import random
+import re
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Callable, Iterable
+from xml.sax.saxutils import escape, quoteattr
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+Point = tuple[float, float]
+W, H = 1280.0, 720.0
+MAX_DOTS = 3000
+BAR_TEXTURES = ("halftone", "brush", "carve", "scissor")
+
+
+class TextureError(ValueError):
+    """The material cannot be drawn like this; the message says what to change."""
+
+
+def _n(value: float) -> str:
+    return f"{value:.1f}".rstrip("0").rstrip(".") if round(value, 1) % 1 else f"{value:.0f}"
+
+
+# ---------------------------------------------------------------- geometry: every function returns one path
+
+
+def polygon(points: Iterable[Point]) -> str:
+    return "M" + "L".join(f"{_n(x)} {_n(y)}" for x, y in points) + "Z"
+
+
+def dots(spots: Iterable[tuple[float, float, float]]) -> str:
+    """Circles (x, y, radius) as one path, so a whole screen of dots is a single shape."""
+    return "".join(
+        f"M{_n(x - r)} {_n(y)}a{r:.2f} {r:.2f} 0 1 0 {2 * r:.2f} 0a{r:.2f} {r:.2f} 0 1 0 {-2 * r:.2f} 0Z" for x, y, r in spots
+    )
+
+
+def halftone(box: tuple[float, float, float, float], tone: Callable[[float, float], float], cell: float) -> list[tuple[float, float, float]]:
+    """Dots on a staggered screen; ``tone`` gives darkness 0-1 at a point. No dot leaves the box."""
+    x, y, w, h = box
+    out, row, cy = [], 0, y + cell / 2
+    while cy <= y + h - cell / 4:
+        cx = x + cell * (0.5 if row % 2 == 0 else 1.0)
+        while cx <= x + w - cell / 4:
+            dark = max(0.0, min(1.0, tone(cx, cy)))
+            r = min(cell * 0.56 * math.sqrt(dark), cx - x, x + w - cx, cy - y, y + h - cy)
+            if dark > 0.05 and r > 0.4:
+                out.append((cx, cy, r))
+            cx += cell
+        cy += cell * 0.866
+        row += 1
+    return out
+
+
+def cut(start: Point, end: Point, width: float) -> str:
+    """One stroke of a knife: full in the middle, pointed at both ends."""
+    (x1, y1), (x2, y2) = start, end
+    length = math.dist(start, end) or 1.0
+    nx, ny = (y1 - y2) / length * width, (x2 - x1) / length * width  # a quadratic reaches half its control offset
+    mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+    return f"M{_n(x1)} {_n(y1)}Q{_n(mx + nx)} {_n(my + ny)} {_n(x2)} {_n(y2)}Q{_n(mx - nx)} {_n(my - ny)} {_n(x1)} {_n(y1)}Z"
+
+
+def rough(points: list[Point], amplitude: float, rnd: random.Random, step: float = 30.0) -> list[Point]:
+    """The outline as scissors would cut it: short straight snips, never outside the given shape's reach."""
+    out: list[Point] = []
+    cx, cy = sum(p[0] for p in points) / len(points), sum(p[1] for p in points) / len(points)
+    for a, b in zip(points, points[1:] + points[:1]):
+        count = max(1, round(math.dist(a, b) / step))
+        for i in range(count):
+            x, y = a[0] + (b[0] - a[0]) * i / count, a[1] + (b[1] - a[1]) * i / count
+            pull = rnd.uniform(0, amplitude) / (math.dist((x, y), (cx, cy)) or 1.0)  # inwards only
+            out.append((x + (cx - x) * pull, y + (cy - y) * pull))
+    return out
+
+
+def bar_texture(kind: str, box: tuple[float, float, float, float], seed: str) -> str:
+    """Background-coloured marks (or dots, for halftone) laid over one chart bar.
+
+    They stay at least 2px inside the ends that carry the value, so its length reads as without them.
+    """
+    if kind not in BAR_TEXTURES:
+        raise TextureError(f"unknown bar texture {kind!r}; use one of {', '.join(BAR_TEXTURES)}")
+    x, y, w, h = box
+    rnd = random.Random(seed)
+    if kind == "halftone":
+        return dots(halftone(box, lambda *_: 0.34, 10.0)) if min(w, h) >= 10 else ""
+    across = h > w  # a standing column: work along its height, then swap the axes back
+    length, thick = (h, w) if across else (w, h)
+
+    def at(along: float, over: float) -> Point:
+        return (x + over, y + h - along) if across else (x + along, y + over)
+
+    if length < 24 or thick < 10:
+        return ""
+    marks: list[str] = []
+    if kind == "carve":
+        rows = max(2, round(thick / 11))
+        for i in range(rows):
+            over, along = thick * (i + 0.5) / rows, rnd.uniform(3, 20)
+            while along < length - 14:
+                end = min(along + rnd.uniform(26, 90), length - 3)
+                if end - along > 10:
+                    marks.append(cut(at(along, over + rnd.uniform(-1, 1)), at(end, over + rnd.uniform(-1, 1)), 2.6))
+                along = end + rnd.uniform(8, 22)
+    elif kind == "brush":  # the brush runs dry towards the end of the stroke
+        for i in range(max(3, round(thick / 6))):
+            over = rnd.uniform(3, thick - 3)
+            start = length * rnd.uniform(0.35, 0.8)
+            end = min(length - 3, start + length * rnd.uniform(0.15, 0.5))
+            if end - start > 8:
+                marks.append(cut(at(start, over), at(end, over + rnd.uniform(-1, 1)), rnd.uniform(0.8, 2.2)))
+    else:  # scissor: only the long sides are cut unevenly
+        for side in (0.0, thick):
+            count = max(2, round(length / 34))
+            inner = [at(length * i / count, abs(side - rnd.uniform(0.3, 3.0))) for i in range(1, count)]
+            marks.append(polygon([at(0, side), *inner, at(length, side)]))
+    return "".join(marks)
+
+
+# ---------------------------------------------------------------- materials
+
+
+@dataclass
+class Sheet:
+    raw: dict[str, Any]
+    box: tuple[float, float, float, float]
+    id: str
+    theme: Any  # chart_kit.Theme
+    rnd: random.Random
+    parts: list[str] = field(default_factory=list)
+
+    def color(self, default: str) -> str:
+        name = str(self.raw.get("color") or default)
+        colors = {"ink": self.theme.text, "accent": self.theme.accent, "muted": self.theme.muted, "context": self.theme.context}
+        if name not in colors:
+            raise TextureError(f"color 要是 {'、'.join(colors)} 之一")
+        return colors[name]
+
+    def number(self, key: str, default: float, low: float, high: float) -> float:
+        value = self.raw.get(key, default)
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not low <= value <= high:
+            raise TextureError(f"`{key}` 要是 {low:g}–{high:g} 之间的数字")
+        return float(value)
+
+    def fill(self, d: str, color: str, extra: str = "") -> None:
+        self.parts.append(f'<path d="{d}" fill="{color}"{extra}/>')
+
+    def text(self, x: float, y: float, text: str, size: float, color: str, weight: int = 400, anchor: str = "start") -> None:
+        self.parts.append(
+            f'<text x="{_n(x)}" y="{_n(y)}" font-family={quoteattr(self.theme.body_font)} font-size="{_n(size)}" '
+            f'font-weight="{weight}" fill="{color}" text-anchor="{anchor}">{escape(text)}</text>'
+        )
+
+
+def draw_halftone(s: Sheet) -> None:
+    x, y, w, h = s.box
+    shape, fade, cell = str(s.raw.get("shape") or "rect"), str(s.raw.get("fade") or "none"), s.number("cell", 12, 8, 32)
+    ramps: dict[str, Callable[[float, float], float]] = {
+        "none": lambda u, v: 0.5, "down": lambda u, v: v, "up": lambda u, v: 1 - v, "right": lambda u, v: u, "left": lambda u, v: 1 - u,
+        "center": lambda u, v: 1 - 2 * math.hypot(u - 0.5, v - 0.5),
+    }
+    if shape not in ("rect", "circle") or fade not in ramps:
+        raise TextureError(f"shape 要是 rect 或 circle；fade 要是 {'、'.join(ramps)} 之一")
+    if w * h / (cell * cell * 0.866) > MAX_DOTS:
+        raise TextureError(f"网点超过 {MAX_DOTS} 个，会拖慢 PPT；请把 cell 调大到 {math.ceil(math.sqrt(w * h / 0.866 / MAX_DOTS))} 以上")
+    r = min(w, h) / 2
+
+    def tone(px: float, py: float) -> float:
+        if shape == "circle" and math.hypot(px - x - w / 2, py - y - h / 2) > r - cell / 2:
+            return 0.0
+        return ramps[fade]((px - x) / w, (py - y) / h)
+
+    s.fill(dots(halftone(s.box, tone, cell)), s.color("ink"))
+
+
+def draw_brush(s: Sheet) -> None:
+    x, y, w, h = s.box
+    if h > 160 or w < 3 * h:
+        raise TextureError("brush 是一笔横画：高度不超过 160，宽度至少是高度的 3 倍")
+
+    def stroke(left: float, width: float, color: str) -> None:
+        def side(edge: float, inward: float) -> list[Point]:
+            return [(left + width * i / 24, edge + inward * h * (0.03 + 0.05 * s.rnd.random())) for i in range(1, 24)]
+
+        # A round head and a frayed tail, both reaching the exact ends; only the long sides breathe.
+        reach = min(0.3 * h, 0.2 * width)
+        inside = lambda points: [p for p in points if left + reach < p[0] < left + width - 0.8 * reach]  # noqa: E731
+        head = [(left + reach * (1 - math.sin(a)), y + h * (0.5 - 0.44 * math.cos(a))) for a in (math.pi * i / 10 for i in range(10, -1, -1))]
+        tips = [0.0 if i == 4 else reach * (0.7 if i % 2 else 0.12) * s.rnd.uniform(0.5, 1) for i in range(9)]
+        tail = [(left + width - tip, y + h * (0.1 + 0.8 * i / 8)) for i, tip in enumerate(tips)]
+        s.fill(polygon([*head, *inside(side(y, 1)), *tail, *reversed(inside(side(y + h, -1)))]), color)
+        hairs = []
+        for _ in range(round(h / 3)):
+            over, start = s.rnd.uniform(0.12, 0.88) * h, s.rnd.uniform(0.45, 0.85)
+            end = min(0.995, start + s.rnd.uniform(0.12, 0.5))
+            hairs.append(cut((left + start * width, y + over), (left + end * width, y + over + s.rnd.uniform(-2, 2)), s.rnd.uniform(0.7, 2.6)))
+        s.fill("".join(hairs), s.theme.bg)
+
+    if "share" not in s.raw:
+        stroke(x, w, s.color("ink"))
+        return
+    share, gap = s.number("share", 0, 0.02, 0.98), 4.0
+    stroke(x + w * share + gap / 2, w * (1 - share) - gap / 2, s.theme.context)
+    stroke(x, w * share - gap / 2, s.color("accent"))
+
+
+def draw_wash(s: Sheet) -> None:
+    x, y, w, h = s.box
+    peaks = s.raw.get("peaks") or [[0.3, 1.0, 0.12], [0.55, 0.55, 0.14], [0.78, 0.3, 0.1]]
+    if not 1 <= len(peaks) <= 6 or any(
+        len(p) != 3 or not (0 <= p[0] <= 1 and 0 < p[1] <= 1 and 0.03 <= p[2] <= 0.4) for p in peaks
+    ):
+        raise TextureError("peaks 要 1–6 座山，每座是 [位置 0–1, 高度 0–1, 宽度 0.03–0.4]")
+    raw = [sum(a * math.exp(-(((i / 120) - m) / sp) ** 2) for m, a, sp in peaks) for i in range(121)]
+    phase = s.rnd.uniform(0, 6)
+    # Sines are zero at both ends, so the ridge melts into the paper instead of being cut off.
+    heights = [v * math.sin(math.pi * i / 120) ** 0.4 * (1 + 0.03 * math.sin(i * 0.9 + phase)) for i, v in enumerate(raw)]
+    top = max(heights)
+    ridge = [(x + w * i / 120, y + h * (1 - 0.98 * v / top)) for i, v in enumerate(heights)]
+    color, name = s.color("muted"), f"{s.id}-fade"
+    s.parts.append(
+        f'<defs><linearGradient id="{name}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{color}" stop-opacity="0.6"/>'
+        f'<stop offset="1" stop-color="{color}" stop-opacity="0"/></linearGradient></defs>'
+    )
+    s.fill(polygon([*ridge, (x + w, y + h), (x, y + h)]), f"url(#{name})")
+
+
+def draw_carve(s: Sheet) -> None:
+    x, y, w, h = s.box
+    pattern, rnd = str(s.raw.get("pattern") or "rings"), s.rnd
+    if pattern == "lines":
+        s.fill(polygon([(x, y), (x + w, y), (x + w, y + h), (x, y + h)]), s.color("ink"))
+        marks, over = [], 12.0
+        while over < h - 10:
+            along = rnd.uniform(8, 40)
+            while along < w - 30:
+                end = min(along + rnd.uniform(40, 150), w - 8)
+                marks.append(cut((x + along, y + over), (x + end, y + over + rnd.uniform(-1.5, 1.5)), 3.4))
+                along = end + rnd.uniform(12, 34)
+            over += 14
+        s.fill("".join(marks), s.theme.bg)
+        return
+    if pattern != "rings":
+        raise TextureError("pattern 要是 rings 或 lines")
+    cx, cy, radius = x + w / 2, y + h / 2, min(w, h) / 2
+    waves = [(2, 0.05), (3, 0.032), (7, 0.014)]
+    phases = [rnd.uniform(0, 6.3) for _ in waves]
+    limit = 1 + sum(a for _, a in waves)
+
+    def at(angle: float, r: float) -> Point:
+        r *= (1 + sum(a * math.sin(k * angle + p) for (k, a), p in zip(waves, phases))) / limit
+        return cx + r * math.cos(angle), cy + r * math.sin(angle)
+
+    turn = 2 * math.pi
+    s.fill(polygon(at(turn * i / 200, radius) for i in range(200)), s.color("ink"))
+    grooves, r = [], radius * 0.96
+    while r > radius * 0.08:
+        angle, left = rnd.uniform(0, turn), turn
+        gap = radius * (0.026 + 0.042 * rnd.random() ** 2)
+        while left > 0.25:  # each groove is cut in several strokes, thin at both ends
+            span = min(left, rnd.uniform(0.5, 1.7))
+            steps = max(6, int(span * 12))
+            bend = [(angle + span * 0.955 * i / steps, gap * 0.26 * min(1, 3.2 * math.sin(math.pi * i / steps)) + 0.1) for i in range(steps + 1)]
+            grooves.append(polygon([at(a, r + half) for a, half in bend] + [at(a, r - half) for a, half in reversed(bend)]))
+            angle, left = angle + span, left - span
+        r -= gap
+    s.fill("".join(grooves), s.theme.bg)
+    s.fill(dots([(*at(0, 0), radius * 0.03)]), s.theme.accent)
+
+
+def draw_scissor(s: Sheet) -> None:
+    x, y, w, h = s.box
+    points = s.raw.get("points") or [[0, 0], [1, 0], [1, 1], [0, 1]]
+    if not 3 <= len(points) <= 12 or any(len(p) != 2 or not all(0 <= v <= 1 for v in p) for p in points):
+        raise TextureError("points 要 3–12 个点，每个是 [横 0–1, 纵 0–1]")
+    s.fill(polygon(rough([(x + w * u, y + h * v) for u, v in points], s.number("amplitude", 5, 0, 12), s.rnd)), s.color("accent"))
+
+
+def draw_isometric(s: Sheet) -> None:
+    import page_visuals  # noqa: PLC0415
+
+    x, y, w, h = s.box
+    layers, focus = s.raw.get("layers") or [], str(s.raw.get("focus") or "")
+    if not 2 <= len(layers) <= 5 or not all(isinstance(item, dict) and item.get("name") for item in layers):
+        raise TextureError("isometric 要 2–5 层 layers，每层写 name，可加 note")
+    if focus and focus not in [item["name"] for item in layers]:
+        raise TextureError(f"focus {focus!r} 不在 layers 里")
+    label_w = 1.05 * max(max(page_visuals.text_width(str(i["name"]), 26, bold=True), page_visuals.text_width(str(i.get("note") or ""), 22)) for i in layers)
+    half, thick, line = min((w - label_w - 104) / 2, h * 0.36), 14.0, 2.5
+    pitch = (h - half - thick - line) / (len(layers) - 1)
+    if half < 80 or pitch < 72:
+        raise TextureError("放不下：加大 box、减少层数或缩短文字")
+    cx, ink, paper = x + half + line, s.theme.text, s.theme.bg
+
+    def face(points: list[Point], fill: str) -> None:
+        s.fill(polygon(points), fill, f' stroke="{ink}" stroke-width="{line}" stroke-linejoin="round"')
+
+    import chart_kit  # noqa: PLC0415
+
+    side, dark = chart_kit._mix(paper, ink, 0.12), chart_kit._mix(paper, ink, 0.26)
+    centers = [y + line / 2 + half / 2 + pitch * i for i in range(len(layers))]
+    if len(layers) > 1:
+        s.parts.append(f'<line x1="{_n(cx)}" y1="{_n(centers[0])}" x2="{_n(cx)}" y2="{_n(centers[-1])}" stroke="{ink}" stroke-width="1.5" stroke-dasharray="6 6"/>')
+    for index in range(len(layers) - 1, -1, -1):  # from the bottom, so upper plates cover lower ones
+        cy = centers[index]
+        west, north, east, south = (cx - half, cy), (cx, cy - half / 2), (cx + half, cy), (cx, cy + half / 2)
+        face([west, south, (cx, south[1] + thick), (west[0], cy + thick)], side)
+        face([south, east, (east[0], cy + thick), (cx, south[1] + thick)], dark)
+        face([north, east, south, west], s.theme.accent if layers[index]["name"] == focus else paper)
+    left = x + 2 * half + line
+    for index, (item, cy) in enumerate(zip(layers, centers), 1):
+        hot = item["name"] == focus
+        badge = s.theme.accent if hot else ink
+        s.parts.append(f'<line x1="{_n(left + 4)}" y1="{_n(cy)}" x2="{_n(left + 40)}" y2="{_n(cy)}" stroke="{ink}" stroke-width="2"/>')
+        s.fill(dots([(left + 60, cy, 20)]), badge)
+        s.text(left + 60, cy + 8, str(index), 22, paper, 700, "middle")
+        note = str(item.get("note") or "")
+        s.text(left + 96, cy + (-3 if note else 9), str(item["name"]), 26, ink, 700)
+        if note:
+            s.text(left + 96, cy + 27, note, 22, s.theme.muted)
+
+
+def draw_rays(s: Sheet) -> None:
+    x, y, w, h = s.box
+    count, lit = s.raw.get("count", 100), s.raw.get("lit", 0)
+    if not all(isinstance(v, int) and not isinstance(v, bool) for v in (count, lit)) or not 8 <= count <= 120 or not 0 <= lit <= count:
+        raise TextureError("count 要是 8–120 的整数，lit 是其中发亮的根数")
+    outer = min(w / 2, h)
+    cx, cy, inner = x + w / 2, y + h, outer * 0.5
+    step = math.pi / count
+
+    def ray(index: int, reach: float, width: float) -> str:
+        a = math.pi + step * (index + 0.5)
+        half = step * width / 2
+        return polygon([(cx + r * math.cos(t), cy + r * math.sin(t)) for r, t in ((inner, a - half), (reach, a - half), (reach, a + half), (inner, a + half))])
+
+    if lit < count:
+        s.fill("".join(ray(i, outer * 0.86, 0.35) for i in range(lit, count)), s.theme.context_line)
+    if lit:
+        s.fill("".join(ray(i, outer, 0.7) for i in range(lit)), s.color("accent"))
+
+
+MATERIALS: dict[str, Callable[[Sheet], None]] = {
+    "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
+    "scissor": draw_scissor, "isometric": draw_isometric, "rays": draw_rays,
+}
+
+
+# ---------------------------------------------------------------- render
+
+
+def render(raw: dict[str, Any], style: dict[str, Any]) -> str:
+    import chart_kit  # noqa: PLC0415 - chart_kit draws bars with this module
+
+    material = str(raw.get("material") or "")
+    if material not in MATERIALS:
+        raise TextureError(f"unknown material {material!r}; use one of {', '.join(MATERIALS)}")
+    name = str(raw.get("id") or "texture-diagram")
+    if not re.fullmatch(r"[a-z][a-z0-9-]*-diagram", name):
+        raise TextureError(f"id {name!r} must end in `-diagram`")
+    box = raw.get("box")
+    if not isinstance(box, list) or len(box) != 4 or any(isinstance(v, bool) or not isinstance(v, (int, float)) for v in box):
+        raise TextureError("box 要是 [x, y, 宽, 高]")
+    x, y, w, h = map(float, box)
+    if x < 0 or y < 0 or x + w > W or y + h > H or w < 40 or h < 24:
+        raise TextureError("box 要在 1280×720 的页面内，至少 40×24")
+    sheet = Sheet(raw, (x, y, w, h), name, chart_kit.build_theme(style), random.Random(f"{material}:{raw.get('seed', 1)}"))
+    MATERIALS[material](sheet)
+    bounds = " ".join(_n(v) for v in (x, y, w, h))
+    return f'<g id="{name}" data-pptx-bounds="{bounds}">\n    ' + "\n    ".join(sheet.parts) + "\n  </g>"
+
+
+SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
+    "halftone": ("网点：深浅由点的大小决定", {"shape": "circle", "fade": "down", "cell": 13, "box": [440, 184, 400, 400]}),
+    "brush": ("一笔浓墨接一笔淡墨，长度就是占比", {"share": 0.341, "box": [100, 340, 1080, 72]}),
+    "wash": ("远山的底边化进纸里", {"box": [100, 220, 1080, 300]}),
+    "carve": ("年轮由一刀一刀刻出来", {"pattern": "rings", "box": [430, 176, 420, 420]}),
+    "scissor": ("色块保留剪刀走过的边", {"points": [[0, 0.1], [0.72, 0], [1, 0.45], [0.86, 1], [0.1, 0.92]], "box": [400, 184, 480, 400]}),
+    "isometric": ("在按下和发出之间，多一层停顿", {"focus": "停一下", "box": [300, 176, 680, 424], "layers": [
+        {"name": "按下", "note": "动作发生"}, {"name": "停一下", "note": "看清后果"}, {"name": "发出", "note": "不可撤回"}]}),
+    "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),
+}
+
+
+def write_specimens(out: Path) -> list[Path]:
+    import chart_kit  # noqa: PLC0415
+    import style_registry  # noqa: PLC0415
+
+    written = []
+    for preset in style_registry.flagships():
+        style = style_registry.read_preset(preset)
+        folder = out / preset
+        (folder / "svg_output").mkdir(parents=True, exist_ok=True)
+        (folder / "style.json").write_text(json.dumps(style, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        for number, (name, (headline, data)) in enumerate(SPECIMENS.items(), 1):
+            page = chart_kit.sample_page(headline, render({"material": name, **data}, style), style, "虚构内容，仅用于展示画材")
+            path = folder / "svg_output" / f"{number:02d}_{name}.svg"
+            path.write_text(page, encoding="utf-8")
+            written.append(path)
+    return written
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    commands = parser.add_subparsers(dest="command", required=True)
+    ren = commands.add_parser("render", help="Render one material as an SVG group")
+    ren.add_argument("data", type=Path)
+    ren.add_argument("--style", type=Path, required=True)
+    ren.add_argument("--into", type=Path, help="Slide SVG: replace the group with the same id, or add it before the footer")
+    spe = commands.add_parser("specimens", help="Write one page per material for each flagship style")
+    spe.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "render":
+            import chart_kit  # noqa: PLC0415
+
+            raw = json.loads(args.data.read_text(encoding="utf-8"))
+            group = render(raw, json.loads(args.style.read_text(encoding="utf-8")))
+            if args.into:
+                page = args.into.read_text(encoding="utf-8")
+                args.into.write_text(chart_kit.insert_group(page, group, str(raw.get("id") or "texture-diagram")), encoding="utf-8")
+                print(f"Material written into {args.into}")
+            else:
+                print(group)
+        else:
+            print(f"{len(write_specimens(args.out))} specimen pages written to {args.out}")
+    except (ValueError, OSError, KeyError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

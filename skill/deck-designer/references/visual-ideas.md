@@ -67,6 +67,7 @@ $PY "$SKILL_DIR/scripts/idea_kit.py" render "$DECK/diagrams/06_x.json" --style "
 
 - 数据 JSON 都要有 `box`：`[x, y, 宽, 高]`。`id` 默认 `idea-diagram`，自定义须以 `-diagram` 结尾。
 - 分镜里 `visual.carrier` 写 `diagram`。
+- 需要网点、笔触、刀痕、叠层线稿这类画材时，见 `references/textures.md`。
 - `edge` 会生成两组，中间留给文字；其他组不要压进它们的范围，否则导出会失败。
 - `unfinished` 是矢量图形，**不能直接改字**。页面上另留一个可编辑的标题，并在备注里写明。笔画连在一起的字（如“成”）拿不掉一笔，换“心、永、寸、快”。
 - `linework` 只用用户提供或已获准的照片。

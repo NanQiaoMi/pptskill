@@ -1,0 +1,32 @@
+# 画材（`scripts/texture_kit.py`）
+
+把有手工感的画法做成可复用的矢量图形：同样的数据和 `seed` 每次画出同样的结果，颜色只取自 `style.json`。
+
+```bash
+$PY "$SKILL_DIR/scripts/texture_kit.py" render "$DECK/diagrams/01_x.json" --style "$DECK/style.json" --into "$DECK/svg_output/01_x.svg"
+```
+
+| `material` | 画面 | 必填 | 可选 |
+|---|---|---|---|
+| `halftone` | 网点，深浅由点的大小决定 | `box` | `shape`（`rect` / `circle`）、`fade`（`none` / `up` / `down` / `left` / `right` / `center`）、`cell` 点距 8–32 |
+| `brush` | 一笔横画，圆头起笔、枯笔收尾 | `box`（宽 ≥ 高的 3 倍） | `share` 0.02–0.98：一浓一淡两笔，长度就是占比 |
+| `wash` | 远山淡墨，底边化进纸里 | `box` | `peaks`：每座山 `[位置, 高度, 宽度]`，都是 0–1 |
+| `carve` | 刀痕，中间粗、两头尖 | `box` | `pattern`：`rings` 年轮或 `lines` 横刻 |
+| `scissor` | 不齐的剪刀边 | `box` | `points`：3–12 个 0–1 的点；`amplitude` 0–12 |
+| `isometric` | 叠层线稿，带引线和编号 | `box`、`layers`（2–5 层，`name` 必填、`note` 可选） | `focus`：重点层的名称 |
+| `rays` | 半圆放射线，一根对应一格 | `box` | `count` 8–120、`lit` 亮起几根 |
+
+- `color` 可选 `ink`、`accent`、`muted`、`context`，不接受色值。
+- `id` 默认 `texture-diagram`，自定义须以 `-diagram` 结尾；分镜里 `visual.carrier` 写 `diagram`。
+- 换 `seed` 就换一只手：形状大小不变，只有手工痕迹不同。
+- 画材是画法，不是装饰。先按 `references/visual-ideas.md` 想清楚这页要说什么，再选画材。
+- 旗舰 4 套原有风格不用画材铺底；它们的禁用清单仍然有效。
+
+## 图表
+
+预设的 `kit.chart.texture` 可设为 `halftone`、`brush`、`carve` 或 `scissor`，柱图、条图和瀑布图会自动用上。
+
+- 柱条仍是精确的矩形，画材只在矩形内部留白，代表数值的那一端保持完整。
+- `halftone` 时，重点项印实色，其余项印网点。
+- 堆叠图各段相邻，不用画材。
+- 用 `--native-charts` 导出可编辑图表时，画材会丢失，导出结果里会写明。
