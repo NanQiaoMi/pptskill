@@ -55,11 +55,5 @@ keynote-apple → editorial-magazine → swiss-data → cn-launch-stage → ink-
 
 ## 校准
 
-基线评测里 6 份材料的风格由人工选定，这张表对 6 份都排出了相同的第 1 名：
-- ops-review、meeting-notes：swiss-data；
-- essay、case-study：editorial-magazine；
-- training：keynote-apple；
-- launch：cn-launch-stage。
-
-但这份基线标注本身就是我们自己写的，所以真正的验收标准是 M12 验收时"用户认可推荐的风格 ≥ 5/6"。
-调整权重时，先跑 `tests/test_style_intent.py`，确认这 6 份材料的排名没有被无意改变。
+这张表只是起点，真正的标准是用户认不认可推荐的风格。
+调整权重时，先跑 `tests/test_style_intent.py`，确认固定评测材料的排名没有被无意改变。

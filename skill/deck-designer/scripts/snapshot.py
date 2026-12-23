@@ -23,6 +23,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -287,6 +288,9 @@ def _chrome_command(
     return command
 
 
+RENDER_ATTEMPTS = 3
+
+
 def _render_svg_with_chrome(
     chrome: str,
     svg_path: Path,
@@ -329,30 +333,36 @@ def _render_svg_with_chrome(
             profile_dir,
             virtual_time_budget_ms=2000 if font_css else 1500,
         )
-        try:
-            completed = subprocess.run(
-                command,
-                capture_output=True,
-                text=True,
-                encoding="utf-8",
-                errors="replace",
-                timeout=60,
-                check=False,
-            )
-        except subprocess.TimeoutExpired:
-            errors.append(f"Chrome timed out while rendering {svg_path.name}")
-            return None
-        except OSError as exc:
-            errors.append(f"cannot start Chrome for {svg_path.name}: {exc}")
-            return None
-
-        if not output_path.is_file() or output_path.stat().st_size == 0:
-            detail = (completed.stderr or completed.stdout).strip()
-            errors.append(
-                f"Chrome did not produce a PNG for {svg_path.name}"
-                + (f": {detail[-400:]}" if detail else "")
-            )
-            return None
+        # Chrome sometimes dies while starting when the computer is busy; the same page then renders on the next try.
+        for attempt in range(1, RENDER_ATTEMPTS + 1):
+            try:
+                completed = subprocess.run(
+                    command,
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    errors="replace",
+                    timeout=60,
+                    check=False,
+                )
+            except subprocess.TimeoutExpired:
+                errors.append(f"Chrome timed out while rendering {svg_path.name}")
+                return None
+            except OSError as exc:
+                errors.append(f"cannot start Chrome for {svg_path.name}: {exc}")
+                return None
+            else:
+                if output_path.is_file() and output_path.stat().st_size > 0:
+                    break
+                detail = (completed.stderr or completed.stdout).strip()
+                problem = f"Chrome did not produce a PNG for {svg_path.name}" + (f": {detail[-400:]}" if detail else "")
+            output_path.unlink(missing_ok=True)
+            if attempt == RENDER_ATTEMPTS:
+                errors.append(problem)
+                return None
+            time.sleep(attempt)
+        if attempt > 1:
+            warnings.append(f"{svg_path.name} needed {attempt} tries to render")
         warning = _normalize_png(output_path, width, height)
         if warning:
             warnings.append(warning)

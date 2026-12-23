@@ -20,7 +20,7 @@
   - `fonts.lock.json`：Inter、Source Serif 4、Noto Sans SC、Noto Serif SC、霞鹜文楷轻便版、得意黑等 OFL 字体锁定清单
   - `.fonts/` / `vendor/ppt-master/`：本地字体与只读引擎（均被 `.gitignore` 忽略，不提交入 Git）
   - `samples/`：`product-launch/`（纯文本+apple+抠图）、`web-article/`（HTML+claude+配图+抠图）、`pdf-report/`（PDF+material+配图+抠图）；旗舰基准 `flowos-stage/`（cn-launch-stage）、`async-essay/`（editorial-magazine），lint 须 0 告警
-  - `evals/`：M12 评测集（6 份虚构材料）、`run_eval.py` 评分与盲选脚本、M12 前基线（`baseline/`）、M12 结果（`m12/`）与结论 `report.md`、M13 素材与动效验收（`m13/`，结论见其 `README.md`）、M14 新画风整套实测（`m14/`）
+  - `evals/`：M12 评测集（6 份虚构材料）、`run_eval.py` 评分与盲选脚本、`cold_start.py` 冷启动验收（隔离文件夹、匿名打分材料、对回名字）、M12 前基线（`baseline/`）、M12 结果（`m12/`）与结论 `report.md`、M13 素材与动效验收（`m13/`，结论见其 `README.md`）、M14 新画风整套实测（`m14/`）
   - `tests/`：单元与全链路集成测试（含反模板 lint、字体嵌入、范例页与视觉评审测试）
   - `docs/`：`blueprint.md`、`implementation-design.md`、`m0-m6-execution-plan.md`、`m9-aesthetic-plan.md`、`DECISIONS.md`、`spikes/`
   - `.github/workflows/ci.yml`：PR 与 `main` 分支 CI 门禁
