@@ -1,0 +1,96 @@
+{
+ "name": "孔版双色",
+ "description": "米色纸上只用蓝、珊瑚两种油墨，叠印出的第三种深色就是重点；网点、几何形和得意黑大标题。",
+ "preset": "riso-duotone",
+ "tier": "flagship",
+ "dna_doc": "references/styles/riso-duotone.md",
+ "engine": {
+  "visual_style": "zine",
+  "mode": "narrative"
+ },
+ "palette": {
+  "bg": "#F6EFE2",
+  "text": "#2A3FC4",
+  "muted": "#2A3FC4",
+  "accent": "#FF6452",
+  "surface": "#FBE3D6",
+  "border": "#BFC2E0"
+ },
+ "grid": {
+  "columns": 12,
+  "margin_x": 84,
+  "margin_y": 72,
+  "gutter": 28,
+  "baseline": 8
+ },
+ "type": {
+  "latin": "Inter",
+  "cjk": "Noto Sans SC",
+  "display": "Smiley Sans Oblique",
+  "title_weight": 400,
+  "scale": 1.4,
+  "body_px": 24,
+  "roles": {
+   "display": {
+    "family": "Smiley Sans Oblique, Inter",
+    "fallback": "Noto Sans SC, SimHei, sans-serif",
+    "weight": 400,
+    "tracking": 0.0,
+    "size_px": 132,
+    "line_height": 1.08
+   },
+   "heading": {
+    "family": "Smiley Sans Oblique, Inter",
+    "fallback": "Noto Sans SC, SimHei, sans-serif",
+    "weight": 400,
+    "tracking": 0.0,
+    "size_px": 60,
+    "line_height": 1.15
+   },
+   "body": {
+    "family": "Inter, Noto Sans SC",
+    "fallback": "Microsoft YaHei, sans-serif",
+    "weight": 400,
+    "tracking": 0.0,
+    "size_px": 24,
+    "line_height": 1.5
+   },
+   "numeric": {
+    "family": "Smiley Sans Oblique, Inter",
+    "fallback": "Noto Sans SC, SimHei, sans-serif",
+    "weight": 400,
+    "tracking": 0.0,
+    "size_px": 240,
+    "line_height": 1.0
+   },
+   "caption": {
+    "family": "Inter, Noto Sans SC",
+    "fallback": "Microsoft YaHei, sans-serif",
+    "weight": 400,
+    "tracking": 0.0,
+    "size_px": 20,
+    "line_height": 1.45
+   }
+  }
+ },
+ "shape_language": "圆、半圆、矩形等大块几何形，一种墨印实色、另一种墨印网点；两墨相叠处是第三种深色；边缘干净，不加描边、圆角卡片和投影",
+ "image_direction": "Two-ink risograph print of one single everyday subject, bold flat geometric shapes, only cobalt blue (#2A3FC4) and coral (#FF6452) on warm paper (#F6EFE2), coarse halftone dots for mid tones, visible darker overlap where both inks meet, large empty paper area, clean edges, no outlines, no gradients, no paper stains, no fake ageing, no third ink, no text or watermarks.",
+ "image_edge_fade": false,
+ "signature_moves": [
+  "叠印：蓝与珊瑚重叠出深色，重叠处就是这一页的重点",
+  "一实一网：一种墨印满，另一种墨印网点，两方一眼分清",
+  "长度叠印：两组数画在同一根条上，深色是共有的部分",
+  "形状接力：同一个图形从蓝变红，中间一步是叠印",
+  "得意黑大标题：左上角起，一到两行，画面从下边和右边出血"
+ ],
+ "forbidden": [
+  "禁止第三种油墨：除蓝、珊瑚、两者叠出的深色和纸色外不出现别的颜色",
+  "禁止用珊瑚色写字；文字只用蓝、深色，或印在深色上的纸色",
+  "禁止做旧污渍、折痕、套印错位的假瑕疵",
+  "禁止描边、圆角卡片、投影与渐变",
+  "禁止没有含义的网点铺底和零散几何装饰",
+  "禁止正文小于 24px 或图注小于 18px"
+ ],
+ "motion_language": "material",
+ "reference_images": []
+}

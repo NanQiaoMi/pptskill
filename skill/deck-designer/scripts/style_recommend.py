@@ -80,6 +80,8 @@ RULES: tuple[Rule, ...] = (
     Rule("tech-talk", "用途是技术分享", lambda f: f.purpose == "tech-talk"),
     # --- subject and audience (brief.title / audience / notes, content_map.deck.thesis)
     Rule("culture", "题材：文化 / 手艺 / 非遗", _topic_has("文化", "手艺", "手工艺", "非遗", "工匠", "匠人", "茶叶", "茶道", "诗词", "书画", "博物馆", "heritage", "handcraft")),
+    Rule("community", "题材：社区 / 公益 / 市集 / 活动", _topic_has("社区", "公益", "志愿", "市集", "集市", "邻里", "街坊", "社团", "音乐节", "community", "volunteer", "neighbourhood", "neighborhood")),
+    Rule("young", "对象是年轻人或学生", _topic_has("年轻", "青年", "学生", "校园", "潮流", "青春", "创作者", "student", "campus")),
     Rule("formal", "对象是董事会、财务或合规", _topic_has("董事会", "财务", "合规", "审计", "监管", "board of directors", "compliance", "audit")),
     # --- content_map.deck.data_density (numbers per 1,000 source characters)
     Rule("dense-data", "数据密度高（每千字 ≥ 60 个数字）", _density(60, None)),

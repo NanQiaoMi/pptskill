@@ -26,6 +26,7 @@ FLAGSHIP_NAMES = (
     "swiss-data",
     "cn-launch-stage",
     "ink-space",
+    "riso-duotone",
 )
 
 LEGACY_NAMES = (
@@ -42,6 +43,20 @@ LEGACY_NAMES = (
 ALL_PRESET_NAMES = FLAGSHIP_NAMES + LEGACY_NAMES
 
 EXPECTED_FLAGSHIP = {
+    "riso-duotone": {
+        "visual_style": "zine",
+        "mode": "narrative",
+        "bg": "#F6EFE2",
+        "text": "#2A3FC4",
+        "muted": "#2A3FC4",
+        "accent": "#FF6452",
+        "surface": "#FBE3D6",
+        "border": "#BFC2E0",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "material",
+        "dna_doc": "references/styles/riso-duotone.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -700,6 +715,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "keynote-apple": False,
         "cn-launch-stage": True,
         "ink-space": False,
+        "riso-duotone": False,
     }
     for name in FLAGSHIP_NAMES:
         data = json.loads((PRESET_DIR / f"{name}.json").read_text(encoding="utf-8"))

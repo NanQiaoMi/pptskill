@@ -101,12 +101,23 @@ def contrast(a: str, b: str) -> float:
     return (high + 0.05) / (low + 0.05)
 
 
+def overprint(a: str, b: str, bg: str = "#FFFFFF") -> str:
+    """The colour two inks make where they overlap: darker on light paper, lighter on a dark ground."""
+    if _luminance(bg) >= 0.18:
+        parts = (x * y / 255 for x, y in zip(_rgb(a), _rgb(b)))
+    else:
+        parts = (255 - (255 - x) * (255 - y) / 255 for x, y in zip(_rgb(a), _rgb(b)))
+    return "#" + "".join(f"{round(p):02X}" for p in parts)
+
+
 def build_theme(style: dict[str, Any]) -> Theme:
     import engine  # noqa: PLC0415 - heavy, only for the font stacks
 
     palette = {key: str(value).upper() for key, value in style["palette"].items()}
     extra = dict(style_registry.kit(style).chart)
-    accent = palette["text"] if extra.pop("focus", "") == "text" else palette["accent"]
+    accent = {
+        "text": palette["text"], "overprint": overprint(palette["text"], palette["accent"], palette["bg"]),
+    }.get(extra.pop("focus", ""), palette["accent"])
     stacks = engine.role_font_stacks(style)
     body = stacks.get("body") or engine.canonical_font_stack(style, role="body")
     number = stacks.get("numeric") or body
