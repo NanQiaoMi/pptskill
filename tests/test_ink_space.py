@@ -14,6 +14,7 @@ import deck_lint
 import pytest
 import style_recommend
 import style_registry
+import style_samples
 import texture_kit
 import vertical_text
 from lxml import etree
@@ -125,6 +126,36 @@ def test_recommended_for_crafts_but_never_for_the_board() -> None:
 
 
 # ---------------------------------------------------------------- vertical titles
+
+
+def test_english_keywords_match_whatever_their_capitals() -> None:
+    def signals(title: str) -> set[str]:
+        facts = style_recommend.facts_from({"title": title, "tone": "Warm"}, None)
+        return {rule.id for rule in style_recommend.RULES if rule.test(facts)}
+
+    assert {"formal", "tone-warm"} <= signals("Audit Committee Priorities")
+    assert "culture" in signals("Cultural Heritage")
+
+
+def test_a_full_vertical_title_stays_on_the_page_and_a_longer_one_is_not_cut() -> None:
+    def drawn(title: str) -> tuple[str, list[float]]:
+        sample = style_samples.SampleContent(title, "副标题", "", "要点", ("一", "二", "三"), "zh-CN")
+        block, _ = style_samples._ink_title(STYLE, sample, title, 72)
+        group = ET.fromstring(block)
+        return "".join(group.itertext()).replace("\n", "").replace(" ", ""), [float(y) for y in re.findall(r'y="([\d.]+)"', block)]
+
+    full = "山里的茶在等一阵春风和雨水落下"[:16]
+    text, ys = drawn("一二三四五六七八")
+    assert text == "一二三四五六七八" and max(ys) < 656
+    assert sorted(drawn(full)[0]) == sorted(full)
+    longer = "山里的茶在等一阵春风和雨水落下来之后再开始"
+    assert drawn(longer)[0] == longer
+
+
+def test_large_drops_leave_room_for_the_line_between_them() -> None:
+    items = [{"name": "一", "value": 5}, {"name": "二", "value": 5}]
+    group = ET.fromstring(texture_kit.render({"material": "drops", "box": [0, 0, 1280, 720], "items": items}, STYLE))
+    assert [float(r.get("width")) for r in group.iter() if r.tag.endswith("rect")] == [36.0]
 
 
 def _box(number: int, text: str, x: int, y: int, size: int = 58, align: str = "ctr") -> str:

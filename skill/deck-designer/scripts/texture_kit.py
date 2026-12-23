@@ -401,10 +401,10 @@ def draw_drops(s: Sheet) -> None:
     labels = [(str(i["name"]), str(i.get("label") or f"{i['value']:g}")) for i in items]
     widths = [max(page_visuals.text_width(t, 28) for t in pair) for pair in labels]
     gap, spread = 44.0, 1.11  # the soaked rings reach past the core
-    slots = lambda k: [max(2 * k * math.sqrt(v), t) for v, t in zip(values, widths)]  # noqa: E731
+    slots = lambda k: [max(2 * spread * k * math.sqrt(v), t) for v, t in zip(values, widths)]  # noqa: E731
     high = (h - 112) / (2 * spread * math.sqrt(max(values)))
     low = 0.0
-    room = w - gap * (len(items) - 1) - (spread - 1) * 2 * high * math.sqrt(max(values))
+    room = w - gap * (len(items) - 1)
     if sum(slots(high)) > room:
         for _ in range(40):
             middle = (low + high) / 2
@@ -414,7 +414,7 @@ def draw_drops(s: Sheet) -> None:
     if min(radii) < 7:
         raise TextureError("放不下，或数值相差太大：加大 box，或改用条形图")
     big = max(radii)
-    cy, left = y + spread * big, x + (spread - 1) * radii[0]
+    cy, left = y + spread * big, x
     centers = []
     for slot in slots(high):
         centers.append(left + slot / 2)
