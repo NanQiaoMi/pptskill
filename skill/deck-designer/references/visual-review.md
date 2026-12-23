@@ -209,6 +209,7 @@ visual_review.py check <deck_dir> [--md validation/visual_review.md]
    - **任何维度不得无理由高于参考范本水准**；如果你确信当前页在某一维度确实做得比范本更好，必须在对应 `observation` 中明确写出“优于范本之处”的可见对比事实（例如：“优于范本：本页主数字字距与右下留白比例更克制，且图像羽化边界比范本更自然”）。
    - **lint 量化封顶（由 `record` 强制执行）**：`deck_lint` 对某页报 `CONTENT_VERTICAL_BALANCE`（底部空置 ≥27% 或中段空带 ≥19% 安全区高度）或 `WHITESPACE_RATIO`（覆盖率 >65%）时，该页 `whitespace_breathing` **≤ 3**；分数超出封顶时 `record` 直接报错拒绝写入。几何量化已经测出空洞，评审者不能用“有意留白”把它说成 5 分。
    - **主角与强调封顶（M12）**：某页报 `HERO_NOT_DOMINANT` 或 `HERO_MISSING`（分镜声明的主角不是最大元素、或根本不在页面上）→ 该页 `focal_hierarchy` **≤ 3**；报 `EMPHASIS_OVERUSE`（主角外强调色文字 > 2 段）→ `color_restraint` **≤ 3**。
+   - **立意核对（M13）**：写了 `visual_idea` 的页，先遮住文案看图、写下猜到的意思，再对照 `meaning`，填 `intent.idea_conveyed`。为 false 时该页 `image_integration` **≤ 3**，`record` 会拒绝更高的分数。
    - **画面封顶（M13）**：报 `VISUAL_CARRIER_MISSING`（计划的载体没画出来）或 `TYPE_ONLY_RUN`（连续 3 页只有文字，涉及的每一页都算）→ `image_integration` **≤ 3**；报 `LAYOUT_REPEAT` 的两页 → `style_consistency` **≤ 3**。`packet` 会列出每页计划画面的 `job`，按画面是否讲清这件事打分。
    - **设计意图核对（M12）**：分镜写了 `design_intent` 的页，评分 JSON 必须带 `intent: {"met": true|false, "observation": "画面里能证明的具体事实"}`；`packet` 会在每页旁列出意图、模板里预置待填项。`met` 为 false 时该页 `focal_hierarchy` **≤ 3**，`record` 会拒绝更高的分数。判断标准是"观众第一眼是否看到焦点、是否得到那种感觉"，而不是"有没有照着手段清单做"。
    - **事实错误先修后评**：某页报 `FACT_TRACE`（页面数字在原文找不到，且未在 `derived` 登记算式）时，`record` 直接拒绝写入该轮评分——好看的页面不能抵消一个错数字。

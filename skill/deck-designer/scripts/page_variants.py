@@ -4,6 +4,7 @@
 Run through ``engine.py page-variants``:
 
   (no flag)  choose pages and compositions; write variants/<slide>/brief.md for the author
+  --ideas F  compare 2-3 visual ideas instead: F is {"<slide>": [{meaning, image, why, ...}, ...]}
   --render   check the drafts, render them and build variants/index.html to compare them
   --choose   move the chosen draft to svg_output/, note its composition, archive the others
 
@@ -31,6 +32,7 @@ import deck_lint
 import engine
 import page_visuals
 import snapshot
+import visual_idea
 from slide_selector import resolve_slide_ids
 
 LETTERS = "ABC"
@@ -167,12 +169,63 @@ def prepare(deck: Path, slides_spec: str | None, count: int) -> dict[str, Any]:
         (folder / "brief.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
         pages.append(page)
     if pages:
-        plan = _read(deck / "variants" / PLAN)
-        new = {p["slide_id"] for p in pages}
-        kept = [p for p in plan.get("pages") or [] if p["slide_id"] not in new]
-        merged = sorted([*kept, *pages], key=lambda p: ids.index(p["slide_id"]) if p["slide_id"] in ids else len(ids))
-        _write(deck / "variants" / PLAN, {"pages": merged})
+        _merge_plan(deck, pages, ids)
     return {"ok": bool(pages), "pages": pages, "skipped": skipped}
+
+
+def prepare_ideas(deck: Path, source: Path) -> dict[str, Any]:
+    """The same page drawn from two or three different ideas (PR U)."""
+    slides = _board(deck)["slides"]
+    ids = [str(s["id"]) for s in slides]
+    wanted = _read(source)
+    if not wanted:
+        raise ValueError(f"{source} 里没有立意；格式是 {{\"页面\": [{{\"meaning\": …, \"image\": …, \"why\": …}}, …]}}")
+    pages = []
+    for ref, ideas in wanted.items():
+        found = resolve_slide_ids(ids, ref)
+        if len(found) != 1:
+            raise ValueError(f"{ref!r} 要正好指定一页")
+        slide_id = found[0]
+        slide = slides[ids.index(slide_id)]
+        if not isinstance(ideas, list) or not 2 <= len(ideas) <= len(LETTERS):
+            raise ValueError(f"{slide_id} 要写 2–3 个立意")
+        if not isinstance(slide.get("design_intent"), dict):
+            raise ValueError(f"{slide_id} 还没有 design_intent，先在分镜里写好焦点和感受")
+        drafts = []
+        for letter, idea in zip(LETTERS, ideas):
+            wrong = visual_idea.problems(idea, slide)
+            comp = idea.get("composition") if isinstance(idea, dict) else None
+            if comp and composition.get(str(slide.get("archetype")), str(comp)) is None:
+                wrong.append(f"{slide.get('archetype')} 没有构图 {comp}")
+            if wrong:
+                raise ValueError(f"{slide_id} 的立意 {letter}：" + "；".join(wrong))
+            drafts.append({
+                "letter": letter, "composition": comp or slide.get("composition"), "name": idea["meaning"], "why": idea["image"],
+                "idea": {k: v for k, v in idea.items() if k != "composition"}, "file": f"{slide_id}/idea-{letter.lower()}.svg",
+            })
+        folder = deck / "variants" / slide_id
+        folder.mkdir(parents=True, exist_ok=True)
+        lines = [
+            f"# {slide_id}：同一句话，{len(drafts)} 个立意", "", f"- 这页要说：{slide.get('message') or ''}",
+            "- 标题、主角和数字不变；说明文字可以随画面增减，但只能用原文有的内容。",
+            f"- 每稿用同样的元素 id：{'、'.join('`' + str(u['id']) + '`' for u in slide['motion'].get('units', []))}。",
+            "- 先画画面，再放文字。画完把 72px 以下的字全遮住看一遍：对比页会给出这张图。",
+        ]
+        for d in drafts:
+            lines += ["", f"## {d['letter']} · {d['name']}", "", f"- 画到：`variants/{d['file']}`", f"- 画面：{d['why']}",
+                      f"- 怎么对应：{d['idea']['why']}"]
+        (folder / "brief.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        pages.append({"slide_id": slide_id, "message": str(slide.get("message") or ""), "drafts": drafts})
+    _merge_plan(deck, pages, ids)
+    return {"ok": True, "pages": pages, "skipped": []}
+
+
+def _merge_plan(deck: Path, pages: list[dict[str, Any]], ids: list[str]) -> None:
+    plan = _read(deck / "variants" / PLAN)
+    new = {p["slide_id"] for p in pages}
+    kept = [p for p in plan.get("pages") or [] if p["slide_id"] not in new]
+    merged = sorted([*kept, *pages], key=lambda p: ids.index(p["slide_id"]) if p["slide_id"] in ids else len(ids))
+    _write(deck / "variants" / PLAN, {"pages": merged})
 
 
 # ------------------------------------------------------------------ check and compare
@@ -199,12 +252,50 @@ def _copy_difference(first: tuple[Counter[str], set[str]], later: tuple[Counter[
     return "；".join(parts)
 
 
+def _apply(slide: dict[str, Any], draft: dict[str, Any]) -> dict[str, Any]:
+    """The storyboard page as this draft would leave it."""
+    page = dict(slide)
+    if draft.get("composition"):
+        page["composition"] = draft["composition"]
+    if draft.get("idea"):
+        page["design_intent"] = {**(slide.get("design_intent") or {}), "visual_idea": draft["idea"]}
+    return page
+
+
+def _missing_copy(slide: dict[str, Any], root: ET.Element) -> list[str]:
+    """Headline and hero must survive a change of picture; labels may come and go."""
+    text = "".join("".join(t.itertext()) for t in root.iter() if t.tag.rsplit("}", 1)[-1] == "text")
+    text = "".join(text.split())
+    copy = slide.get("copy") or {}
+    wanted = [copy.get("headline") or (slide.get("content") or {}).get("headline"), copy.get("hero")]
+    return [str(w) for w in wanted if w and "".join(str(w).split()) not in text]
+
+
+def _without_copy(root: ET.Element) -> str:
+    """The page with everything but its display type removed: does the picture speak alone?"""
+    bare = ET.fromstring(ET.tostring(root))
+
+    def strip(parent: ET.Element, inherited: float) -> None:
+        for child in list(parent):
+            size = float(re.sub(r"[^\d.]", "", child.get("font-size") or "") or inherited)
+            if child.tag.rsplit("}", 1)[-1] == "text":
+                if max([size, *(float(re.sub(r"[^\d.]", "", s.get("font-size") or "") or 0) for s in child)]) < 72:
+                    parent.remove(child)
+            else:
+                strip(child, size)
+
+    strip(bare, 16.0)
+    ET.register_namespace("", "http://www.w3.org/2000/svg")  # the page is inlined in HTML, which knows no ns0: prefix
+    ET.register_namespace("xlink", "http://www.w3.org/1999/xlink")
+    return ET.tostring(bare, encoding="unicode")
+
+
 def _draft_deck(deck: Path, target: Path, board: dict[str, Any], slide_id: str, draft: dict[str, Any]) -> None:
     """A one-page deck holding this draft, so the usual checks and renderer apply unchanged."""
     (target / "svg_output").mkdir(parents=True)
     slide = next(s for s in board["slides"] if s["id"] == slide_id)
     motion = {k: v for k, v in slide["motion"].items() if k != "morph_to_next"}
-    page = {**slide, "composition": draft["composition"], "motion": motion}
+    page = {**_apply(slide, draft), "motion": motion}
     _write(target / "storyboard.json", {**board, "slides": [page]})
     for name in ("style.json", "content_map.json", "brief.json"):
         if (deck / name).is_file():
@@ -236,7 +327,7 @@ def _check_draft(
     deck: Path, board: dict[str, Any], slide: dict[str, Any], draft: dict[str, Any], *, shoot: bool
 ) -> ET.Element | None:
     """Problems of one draft on its own; returns its SVG root when there is one."""
-    draft.update(problems=[], notes=[], png=None)
+    draft.update(problems=[], notes=[], png=None, bare=None)
     path = deck / "variants" / draft["file"]
     if not path.is_file():
         draft["problems"].append(f"还没有画：variants/{draft['file']}")
@@ -251,6 +342,10 @@ def _check_draft(
     missing = [u for u in unit_ids if u not in present]
     if missing:
         draft["problems"].append("缺少元素：" + "、".join(missing))
+    if draft.get("idea"):
+        gone = _missing_copy(slide, root)
+        if gone:
+            draft["problems"].append("标题或主角不见了：" + "、".join(gone))
     with tempfile.TemporaryDirectory(prefix="deck-variant-") as folder:
         single = Path(folder) / "deck"
         _draft_deck(deck, single, board, slide["id"], draft)
@@ -270,6 +365,13 @@ def _check_draft(
                 draft["png"] = f"{slide['id']}/{target.name}"
             else:
                 draft["problems"].append("无法截图：" + "；".join(shot.errors))
+            if draft.get("idea") and shot.images:
+                (single / "svg_output" / f"{slide['id']}.svg").write_text(_without_copy(root), encoding="utf-8")
+                bare = snapshot.render_snapshots(single)
+                if bare.images:
+                    target = path.with_name(f"{path.stem}-bare.png")
+                    shutil.copy2(bare.images[0], target)
+                    draft["bare"] = f"{slide['id']}/{target.name}"
     return root
 
 
@@ -297,7 +399,7 @@ def check_pages(deck: Path, pages: list[dict[str, Any]], *, shoot: bool) -> None
                     later["problems"].append(
                         f"和 {earlier['letter']} 太像（相似度 {alike:.2f}，上限 {limit:g}），请重画"
                     )
-            difference = _copy_difference(_copy(drawn[0][1]), _copy(root)) if i else ""
+            difference = _copy_difference(_copy(drawn[0][1]), _copy(root)) if i and not later.get("idea") else ""
             if difference:
                 later["problems"].append(f"文案和 {drawn[0][0]['letter']} 不一致：{difference}；多稿只换构图，不换内容")
 
@@ -309,6 +411,13 @@ def render(deck: Path, spec: str | None) -> dict[str, Any]:
     index.write_text(_compare_html(deck, pages), encoding="utf-8")
     ok = not any(d["problems"] for p in pages for d in p["drafts"])
     return {"ok": ok, "index": str(index), "pages": pages}
+
+
+def _bare_html(draft: dict[str, Any]) -> str:
+    if not draft.get("bare"):
+        return ""
+    src = html.escape(draft["bare"])
+    return f'<details><summary>遮住文案看</summary><img src="{src}" alt="{draft["letter"]} 稿去掉小字后的画面"></details>'
 
 
 def _compare_html(deck: Path, pages: list[dict[str, Any]]) -> str:
@@ -325,7 +434,7 @@ def _compare_html(deck: Path, pages: list[dict[str, Any]]) -> str:
             problems = "".join(f"<li>{e(p)}</li>" for p in draft["problems"])
             cards.append(
                 f'<figure>{picture}<figcaption><b>{draft["letter"]}</b><span>{e(draft["name"])}</span>'
-                f'<p>{e(draft["why"])}</p>{f"<ul>{problems}</ul>" if problems else ""}</figcaption></figure>'
+                f'<p>{e(draft["why"])}</p>{_bare_html(draft)}{f"<ul>{problems}</ul>" if problems else ""}</figcaption></figure>'
             )
         number = page["slide_id"].split("_", 1)[0]
         sections.append(
@@ -333,12 +442,15 @@ def _compare_html(deck: Path, pages: list[dict[str, Any]]) -> str:
             f'<div class="row">{"".join(cards)}</div></section>'
         )
     first = pages[0]["slide_id"].split("_", 1)[0]
+    intro = "同一页的标题和主角不变，每稿用不同的画面来说。" if any(
+        d.get("idea") for p in pages for d in p["drafts"]
+    ) else "同一页的文字和数字完全一样，只有摆法不同。"
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>选构图 · {e(deck.name)}</title>
+<title>每页选一稿 · {e(deck.name)}</title>
 <style>
 * {{ box-sizing: border-box; }}
 body {{ margin: 0; padding: 40px clamp(20px, 4vw, 64px) 64px; background: #ececee; color: #1b1b1d; font: 16px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }}
@@ -355,6 +467,10 @@ a:focus-visible {{ outline: 3px solid #0a5bd3; outline-offset: 3px; }}
 figcaption {{ display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: baseline; padding-top: 12px; }}
 figcaption b {{ font-size: 28px; line-height: 1; }}
 figcaption span {{ font-size: 18px; font-weight: 600; }}
+figcaption details {{ grid-column: 2; margin-top: 8px; }}
+summary {{ cursor: pointer; color: #0a5bd3; }}
+summary:focus-visible {{ outline: 3px solid #0a5bd3; outline-offset: 3px; }}
+details img {{ margin-top: 8px; }}
 figcaption p, figcaption ul {{ grid-column: 2; margin: 2px 0 0; color: #55555b; }}
 figcaption ul {{ padding-left: 1.1em; color: #a32018; }}
 </style>
@@ -362,7 +478,7 @@ figcaption ul {{ padding-left: 1.1em; color: #a32018; }}
 <body>
 <header>
 <h1>每页选一稿</h1>
-<p>同一页的文字和数字完全一样，只有摆法不同。点图可以放大。选好后告诉我页码和字母，例如“{e(first)} 选 B”；都不满意就说哪里不对，我重画。</p>
+<p>{intro}点图可以放大。选好后告诉我页码和字母，例如“{e(first)} 选 B”；都不满意就说哪里不对，我重画。</p>
 </header>
 {"".join(sections)}
 </body>
@@ -387,7 +503,7 @@ def choose(deck: Path, picks: list[str]) -> dict[str, Any]:
         page = pages[ids.index(found[0])]
         if any(p is page for p, _ in decisions):
             raise ValueError(f"{found[0]} 选了两次")
-        draft = next((d for d in page["drafts"] if answer.upper() == d["letter"] or answer == d["composition"]), None)
+        draft = next((d for d in page["drafts"] if answer.upper() == d["letter"] or (answer == d["composition"] and not d.get("idea"))), None)
         if draft is None:
             raise ValueError(f"{found[0]} 没有 {answer!r}；可选：" + "、".join(d["letter"] for d in page["drafts"]))
         decisions.append((page, draft))
@@ -410,10 +526,11 @@ def choose(deck: Path, picks: list[str]) -> dict[str, Any]:
         for item in (deck / "variants" / slide_id).iterdir():
             shutil.move(str(item), archive / item.name)
         (deck / "variants" / slide_id).rmdir()
-        next(s for s in board["slides"] if s["id"] == slide_id)["composition"] = draft["composition"]
+        slide = next(s for s in board["slides"] if s["id"] == slide_id)
+        slide.update(_apply(slide, draft))
         pages.remove(page)
         done.append(
-            {"slide_id": slide_id, "letter": draft["letter"], "composition": draft["composition"],
+            {"slide_id": slide_id, "letter": draft["letter"], "composition": draft["composition"], "name": draft["name"],
              "archive": archive.relative_to(deck).as_posix(), "notes": draft["notes"]}
         )
     _write(deck / "storyboard.json", board)
@@ -429,6 +546,8 @@ def run(args: argparse.Namespace) -> int:
     deck = Path(args.deck_dir).expanduser().resolve()
     if args.choose:
         result = choose(deck, args.choose)
+    elif args.ideas:
+        result = prepare_ideas(deck, args.ideas.expanduser())
     elif args.render:
         result = render(deck, args.slides)
     else:
@@ -438,7 +557,7 @@ def run(args: argparse.Namespace) -> int:
         return 0 if result["ok"] else 1
     if args.choose:
         for item in result["chosen"]:
-            print(f"{item['slide_id']}：用 {item['letter']}（{item['composition']}），其余稿件在 {item['archive']}/")
+            print(f"{item['slide_id']}：用 {item['letter']}（{item['name']}），其余稿件在 {item['archive']}/")
             for text in item["notes"]:
                 print(f"  提醒：{text}")
         if result["undecided"]:
@@ -447,7 +566,7 @@ def run(args: argparse.Namespace) -> int:
     for page in result["pages"]:
         print(f"{page['slide_id']}：{page['message']}")
         for draft in page["drafts"]:
-            print(f"  {draft['letter']} {draft['name']}（{draft['composition']}）— {draft['why']}")
+            print(f"  {draft['letter']} {draft['name']}{'' if draft.get('idea') else '（' + draft['composition'] + '）'} — {draft['why']}")
             for text in draft.get("problems", []):
                 print(f"    要改：{text}")
             for text in draft.get("notes", []):

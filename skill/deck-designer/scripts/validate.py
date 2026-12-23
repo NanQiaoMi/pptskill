@@ -703,6 +703,7 @@ def _check_storyboard(data: dict[str, Any], result: ValidationResult) -> None:
                             "could not be resolved"
                         )
 
+    ideas: list[str] = []
     plans_visuals = any(isinstance(s, dict) and isinstance(s.get("visual"), dict) for s in slides)
     for index, slide in enumerate(slides):
         if not isinstance(slide, dict):
@@ -733,6 +734,14 @@ def _check_storyboard(data: dict[str, Any], result: ValidationResult) -> None:
                     f"slide {slide_id!r} design_intent.focal {focal!r} is not the copy.hero {hero!r}; "
                     "the focal element and the hero should be the same thing"
                 )
+            idea = intent.get("visual_idea")
+            if isinstance(idea, dict):
+                ideas.append(str(slide_id))
+                unit = idea.get("source_unit")
+                if unit and unit not in (slide.get("content_units") or []):
+                    result.warnings.append(
+                        f"slide {slide_id!r} design_intent.visual_idea.source_unit {unit!r} is not in its content_units"
+                    )
         visual = slide.get("visual")
         if isinstance(visual, dict):
             stray = [u for u in visual.get("source_units") or [] if u not in (slide.get("content_units") or [])]
@@ -751,6 +760,11 @@ def _check_storyboard(data: dict[str, Any], result: ValidationResult) -> None:
             problem = check_derived_expression(str(derived.get("expr", "")), str(derived.get("value", "")))
             if problem:
                 result.errors.append(f"slide {slide_id!r} derived[{d_index}]: {problem}")
+
+    if len(ideas) > 3:
+        result.warnings.append(
+            f"{len(ideas)} slides declare a visual_idea ({', '.join(ideas)}); keep it to 3 so the strong pages stay strong"
+        )
 
     run_start = 0
     for index in range(1, len(slides) + 1):

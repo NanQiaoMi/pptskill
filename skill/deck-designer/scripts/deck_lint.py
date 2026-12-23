@@ -2710,6 +2710,14 @@ def _content_y_spans(
                 _tx, ty, _sx, sy = _element_transform(box)
                 p1, p2 = ty + sy * y1_raw, ty + sy * y2_raw
                 y_spans.append((min(p1, p2), max(p1, p2)))
+        elif tag == "path" and not box.chrome and not _is_in_decoration(box.element, box.ancestors):
+            import page_visuals  # noqa: PLC0415 - imports this module
+
+            ys = [y for _x, y in page_visuals.path_points(box.element.get("d") or "")]
+            if ys:
+                _tx, ty, _sx, sy = _element_transform(box)
+                p1, p2 = ty + sy * min(ys), ty + sy * max(ys)
+                y_spans.append((min(p1, p2), max(p1, p2)))
 
     return y_spans
 
@@ -3590,6 +3598,27 @@ def _check_visual_craft(
             )
 
 
+def _check_visual_ideas(storyboard: dict[str, Any], findings: list[LintFinding]) -> None:
+    """PR U: once a deck plans visual ideas, the first page people see should have one too."""
+    slides = [s for s in storyboard.get("slides") or [] if isinstance(s, dict)]
+    if not any((s.get("design_intent") or {}).get("visual_idea") for s in slides):
+        return
+    for slide in slides:
+        if slide.get("role") == "cover" and not (slide.get("design_intent") or {}).get("visual_idea"):
+            findings.append(
+                LintFinding(
+                    code="IDEA_MISSING",
+                    severity="warning",
+                    owning_layer="storyboard",
+                    slide_id=str(slide.get("id")),
+                    message=(
+                        f"Slide {slide.get('id')} is the cover but has no design_intent.visual_idea, while other slides do. "
+                        "Write what its picture says (engine.py suggest-ideas)."
+                    ),
+                )
+            )
+
+
 def _check_asset_plan(
     deck: Path,
     storyboard: dict[str, Any],
@@ -3935,6 +3964,8 @@ def lint_deck(
 
     if craft and craft_pages:
         _check_visual_craft(craft_pages, config, findings)
+    if include_deck_rules:
+        _check_visual_ideas(storyboard, findings)
     _check_asset_plan(deck, storyboard, craft_pages, findings)
     _check_asset_look(deck, storyboard, style, craft_pages, findings)
     if parsed_count:
