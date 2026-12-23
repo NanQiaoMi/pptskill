@@ -49,6 +49,7 @@
   1. 通过 `scripts/fetch_fonts.sh` 与 `fonts.lock.json` 获取可安装嵌入（OFL-1.1、`fsType=0`）的静态 TrueType 字体（Inter、Source Serif 4、Noto Sans SC、Noto Serif SC）至 `.fonts/`（不入库）；无头截图阶段由 `snapshot.py` 注入带引号字体名的 `@font-face` 渲染。
   2. 在 `engine.py export` 之后，由 `fonts.py` 对 `.pptx` 执行后处理：将 `ppt/theme/theme1.xml` 及 slide XML 中的 `<a:ea>` / `<a:latin>` 回写为 `style.json` 声明的目标字体（抵消只读引擎 `FONT_FALLBACK_WIN` 对 Noto Sans/Serif SC 静默映射为微软雅黑/宋体的行为），并用 `fontTools` 按全 deck 字符集子集化后封装为 W3C EOT 2.2 `.fntdata` 写入 `p:embeddedFontLst`。
   3. 同时支持随包字体输出（`--bundle-fonts`）以兼容不支持 PPTX 内嵌字体的 Apple Keynote，以及作为真机 PowerPoint 若不生效时的零返工回退方案。
+  4. 霞鹜文楷轻便版与得意黑（M14）不在引擎的中文字体名单里，汉字会被改成宋体或雅黑。做法是在字体栈里紧跟引擎认识的替身（`KaiTi` / `SimHei`），导出后回写真名；用到这两种字体的 deck，主题字体按页面实际所用回写，其余 deck 沿用 `style.json`。得意黑 `fsType=8`（可编辑嵌入），OFL 1.1 允许嵌入文档。
 - **排除方案**：在 `.pptx` 中裸塞 `.ttf` 或 Word `.odttf`；修改 `vendor/ppt-master` 字体映射表；强迫用户全量手装字体且不做嵌入式封装。
 - **理由**：实测 CJK 子集化 EOT 仅增约 135–173 KB，既可保持只读引擎零改动，又能兼顾自动加载与 Keynote/二次编辑兜底。
 

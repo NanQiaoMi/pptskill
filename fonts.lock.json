@@ -267,6 +267,53 @@
       "license": "OFL-1.1",
       "sha256": "0229a09de5a93334b425f4a1933d7fb8532a34a61546b478bf13b06615449b4d",
       "bytes": 14785376
+    },
+    {
+      "file": "LXGWWenKaiLite-Regular.ttf",
+      "family": "LXGW WenKai Lite",
+      "typeface": "LXGW WenKai Lite",
+      "slot": "regular",
+      "weight": 400,
+      "style": "normal",
+      "format": "static-ttf",
+      "outlines": "glyf",
+      "url": "https://github.com/lxgw/LxgwWenKai-Lite/releases/download/v1.530/LXGWWenKaiLite-Regular.ttf",
+      "version": "1.530",
+      "license": "OFL-1.1",
+      "sha256": "f799a538a3355877e597a0ae04050e897932c9ae7689eb9227c2953c5dd549ea",
+      "bytes": 13949472
+    },
+    {
+      "file": "LXGWWenKaiLite-Medium.ttf",
+      "family": "LXGW WenKai Lite",
+      "typeface": "LXGW WenKai Lite Medium",
+      "slot": "regular",
+      "weight": 500,
+      "style": "normal",
+      "format": "static-ttf",
+      "outlines": "glyf",
+      "url": "https://github.com/lxgw/LxgwWenKai-Lite/releases/download/v1.530/LXGWWenKaiLite-Medium.ttf",
+      "version": "1.530",
+      "license": "OFL-1.1",
+      "sha256": "9282063131640c9558a102560cf6d6f8ecc4bb441e74f2bcff032ce4786238d0",
+      "bytes": 13801408
+    },
+    {
+      "file": "SmileySans-Oblique.ttf",
+      "family": "Smiley Sans Oblique",
+      "typeface": "Smiley Sans Oblique",
+      "slot": "regular",
+      "weight": 400,
+      "style": "normal",
+      "format": "static-ttf",
+      "outlines": "glyf",
+      "url": "https://github.com/atelier-anchor/smiley-sans/releases/download/v2.0.1/smiley-sans-v2.0.1.zip",
+      "version": "2.0.1",
+      "license": "OFL-1.1",
+      "sha256": "b447d7e781f08bc95c4c9f23ba71ed2b8ebb639aa7184485c71c4ca5afcd25c4",
+      "bytes": 2629764,
+      "archive_member": "SmileySans-Oblique.ttf",
+      "archive_sha256": "299c0be6c960ae37361762eca76f7d0cd516615435bb96c0d4b98a1e70178a07"
     }
   ]
 }

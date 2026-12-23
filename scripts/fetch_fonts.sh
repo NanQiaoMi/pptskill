@@ -85,6 +85,16 @@ print(h.hexdigest())
 PY
 }
 
+extract_member() {
+  "${PYTHON_BIN}" - "$1" "$2" "$3" <<'PY'
+import sys, zipfile
+with zipfile.ZipFile(sys.argv[1]) as archive:
+    data = archive.read(sys.argv[2])
+with open(sys.argv[3], "wb") as out:
+    out.write(data)
+PY
+}
+
 write_ofl_license() {
   local out_file="$1"
   local tmp_file="${out_file}.tmp.$$"
@@ -96,6 +106,9 @@ Bundled Font Copyright Notices (SIL Open Font License 1.1)
 - Source Serif 4: Copyright 2014-2023 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
 - Noto Sans SC: Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
 - Noto Serif SC: Copyright 2017-2024 Adobe (http://www.adobe.com/).
+- LXGW WenKai Lite: Copyright 2021-2026 LXGW (https://github.com/lxgw/LxgwWenKai-Lite), with Reserved Font Name '霞鹜', '霞鶩', '落霞孤鹜', '落霞孤鶩' and 'LXGW'.
+  Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)
+- Smiley Sans: Copyright 2022-2024 atelierAnchor (https://atelier-anchor.com), with Reserved Font Name 'Smiley' and '得意黑'.
 
 ------------------------------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
@@ -210,7 +223,7 @@ import json, sys
 with open(sys.argv[1], "r", encoding="utf-8") as fh:
     data = json.load(fh)
 for item in data.get("fonts", []):
-    print(f"{item['file']}\t{item['sha256']}\t{item['url']}\t{item.get('bytes', 0)}")
+    print(f"{item['file']}\t{item['sha256']}\t{item['url']}\t{item.get('bytes', 0)}\t{item.get('archive_member', '-')}\t{item.get('archive_sha256', '-')}")
 PY
 )"
 
@@ -224,7 +237,7 @@ VERIFIED=0
 DOWNLOADED=0
 FAILED=0
 
-while IFS=$'\t' read -r filename expected_sha url expected_bytes; do
+while IFS=$'\t' read -r filename expected_sha url expected_bytes member archive_sha; do
   [[ -n "${filename}" ]] || continue
   TOTAL=$((TOTAL + 1))
   target="${FONTS_DIR}/${filename}"
@@ -258,6 +271,18 @@ while IFS=$'\t' read -r filename expected_sha url expected_bytes; do
     echo "      deck-designer works offline without .fonts/ (embedding/local font rendering will skip gracefully)." >&2
     FAILED=$((FAILED + 1))
     continue
+  fi
+
+  if [[ "${member}" != "-" ]]; then
+    # Published only as an archive: check the archive, then take the one pinned file out of it.
+    if [[ "$(sha256_file "${tmp_file}")" != "${archive_sha}" ]] \
+      || ! extract_member "${tmp_file}" "${member}" "${tmp_file}.member"; then
+      rm -f "${tmp_file}" "${tmp_file}.member"
+      echo "Error: archive for ${filename} failed sha256 verification or lacks ${member}." >&2
+      FAILED=$((FAILED + 1))
+      continue
+    fi
+    mv -f "${tmp_file}.member" "${tmp_file}"
   fi
 
   actual_sha="$(sha256_file "${tmp_file}")"

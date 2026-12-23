@@ -24,6 +24,7 @@ import struct
 import sys
 import tempfile
 import zipfile
+from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -78,6 +79,13 @@ FAMILY_ALIASES: dict[str, str] = {
     "思源宋体": "Noto Serif SC",
     "思源宋体 sc": "Noto Serif SC",
     "思源宋体 cn": "Noto Serif SC",
+    "lxgw wenkai lite": "LXGW WenKai Lite",
+    "lxgw wenkai": "LXGW WenKai Lite",
+    "霞鹜文楷 轻便版": "LXGW WenKai Lite",
+    "霞鹜文楷": "LXGW WenKai Lite",
+    "smiley sans oblique": "Smiley Sans Oblique",
+    "smiley sans": "Smiley Sans Oblique",
+    "得意黑": "Smiley Sans Oblique",
 }
 
 # CSS aliases emitted alongside canonical family names so SVGs using either
@@ -99,9 +107,16 @@ CANONICAL_CSS_ALIASES: dict[str, tuple[str, ...]] = {
         "思源宋体 SC",
         "思源宋体",
     ),
+    "LXGW WenKai Lite": ("LXGW WenKai", "霞鹜文楷 轻便版", "霞鹜文楷"),
+    "Smiley Sans Oblique": ("Smiley Sans", "得意黑"),
 }
 
-CJK_FAMILIES = frozenset({"Noto Sans SC", "Noto Serif SC"})
+# The read-only engine does not know these faces are Chinese: on its own it would set their Han
+# characters in SimSun or YaHei. Each has a face the engine does know; it carries the text through
+# the export, is renamed back here, and is the closest look where the embedded font cannot load.
+CJK_STAND_INS = {"LXGW WenKai Lite": "KaiTi", "Smiley Sans Oblique": "SimHei"}
+
+CJK_FAMILIES = frozenset({"Noto Sans SC", "Noto Serif SC", *CJK_STAND_INS})
 SERIF_CJK_FAMILIES = frozenset({"Noto Serif SC"})
 SANS_CJK_FAMILIES = frozenset({"Noto Sans SC"})
 SERIF_LATIN_FAMILIES = frozenset({"Source Serif 4"})
@@ -124,6 +139,9 @@ BUILTIN_CATALOG: tuple[dict[str, Any], ...] = (
     {"file": "NotoSerifSC-Regular.ttf", "family": "Noto Serif SC", "typeface": "Noto Serif SC", "slot": "regular", "weight": 400, "style": "normal"},
     {"file": "NotoSerifSC-Bold.ttf", "family": "Noto Serif SC", "typeface": "Noto Serif SC", "slot": "bold", "weight": 700, "style": "normal"},
     {"file": "NotoSerifSC-Black.ttf", "family": "Noto Serif SC", "typeface": "Noto Serif SC Black", "slot": "regular", "weight": 900, "style": "normal"},
+    {"file": "LXGWWenKaiLite-Regular.ttf", "family": "LXGW WenKai Lite", "typeface": "LXGW WenKai Lite", "slot": "regular", "weight": 400, "style": "normal"},
+    {"file": "LXGWWenKaiLite-Medium.ttf", "family": "LXGW WenKai Lite", "typeface": "LXGW WenKai Lite Medium", "slot": "regular", "weight": 500, "style": "normal"},
+    {"file": "SmileySans-Oblique.ttf", "family": "Smiley Sans Oblique", "typeface": "Smiley Sans Oblique", "slot": "regular", "weight": 400, "style": "normal"},
 )
 
 WEIGHT_NAME_MAP: dict[str, int] = {
@@ -151,6 +169,9 @@ Bundled Font Copyright Notices (SIL Open Font License 1.1)
 - Source Serif 4: Copyright 2014-2023 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
 - Noto Sans SC: Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
 - Noto Serif SC: Copyright 2017-2024 Adobe (http://www.adobe.com/).
+- LXGW WenKai Lite: Copyright 2021-2026 LXGW (https://github.com/lxgw/LxgwWenKai-Lite), with Reserved Font Name '霞鹜', '霞鶩', '落霞孤鹜', '落霞孤鶩' and 'LXGW'.
+  Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)
+- Smiley Sans: Copyright 2022-2024 atelierAnchor (https://atelier-anchor.com), with Reserved Font Name 'Smiley' and '得意黑'.
 
 ------------------------------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
@@ -1168,6 +1189,11 @@ def _build_rewrite_maps(
                 ea_map[alias_key] = canonical
             else:
                 latin_map[alias_key] = canonical
+    for family, stand_in in CJK_STAND_INS.items():
+        if family in resolved_families:
+            ea_map[stand_in.casefold()] = family
+            # The engine files the face itself under latin, whatever name the page used.
+            latin_map.update({alias: family for alias, name in FAMILY_ALIASES.items() if name == family})
 
     # Undo vendor/ppt-master FONT_FALLBACK_WIN substitutions
     has_sans_cjk = bool(resolved_families & SANS_CJK_FAMILIES)
@@ -1203,6 +1229,23 @@ def _build_rewrite_maps(
     return latin_map, ea_map
 
 
+def lost_cjk_stacks(stacks: list[str]) -> list[str]:
+    """Font stacks whose Chinese would silently leave the export in another face.
+
+    ``'Source Serif 4', 'LXGW WenKai Lite'`` loses the second name inside the engine; naming the
+    stand-in right after it (``..., 'KaiTi'``) keeps it.
+    """
+    problems = []
+    for stack in dict.fromkeys(stacks):
+        names = _parse_family_list(stack)
+        canon = [canonicalize_family(name) for name in names]
+        first = next((i for i, name in enumerate(canon) if _is_cjk_family(name)), None)
+        stand_in = CJK_STAND_INS.get(canon[first]) if first else None
+        if stand_in and (names[first + 1 : first + 2] or [""])[0].casefold() != stand_in.casefold():
+            problems.append(f"font stack {stack!r}: put '{stand_in}' right after {names[first]!r}, or its Chinese exports in another face")
+    return problems
+
+
 def _rewrite_theme_fonts(
     theme_xml: bytes,
     *,
@@ -1210,8 +1253,13 @@ def _rewrite_theme_fonts(
     minor_latin: str | None,
     major_ea: str | None,
     minor_ea: str | None,
+    rename: Callable[[str, str], tuple[str, str]] | None = None,
 ) -> tuple[bytes, int]:
-    """Update majorFont/minorFont latin & ea typefaces in ppt/theme/theme*.xml."""
+    """Update majorFont/minorFont latin & ea typefaces in ppt/theme/theme*.xml.
+
+    Runs point at the theme fonts the engine picked from the pages. ``rename`` turns that pair back
+    into the faces the pages asked for; without it the faces declared in style.json are written.
+    """
     if not any((major_latin, minor_latin, major_ea, minor_ea)):
         return theme_xml, 0
     root = ET.fromstring(theme_xml)
@@ -1224,6 +1272,9 @@ def _rewrite_theme_fonts(
         node = root.find(f".//{{{DML_NS}}}{bucket}")
         if node is None:
             continue
+        if rename is not None:
+            picked = [node.find(f"{{{DML_NS}}}{tag}") for tag in ("latin", "ea")]
+            latin_face, ea_face = rename(*("" if el is None else el.get("typeface", "") for el in picked))
         if latin_face:
             for tag in ("latin", "cs"):
                 el = node.find(f"{{{DML_NS}}}{tag}")
@@ -1249,8 +1300,12 @@ def _rewrite_slide_fonts(
     xml_bytes: bytes,
     latin_map: dict[str, str],
     ea_map: dict[str, str],
+    own_cjk_faces: frozenset[str] = frozenset(),
 ) -> tuple[bytes, int]:
-    """Rewrite explicit engine-substituted <a:latin>/<a:cs>/<a:ea> typefaces."""
+    """Rewrite explicit engine-substituted <a:latin>/<a:cs>/<a:ea> typefaces.
+
+    A run whose latin face is in ``own_cjk_faces`` asked for that Chinese face, so its ea follows.
+    """
     if not latin_map and not ea_map:
         return xml_bytes, 0
     root = ET.fromstring(xml_bytes)
@@ -1270,6 +1325,13 @@ def _rewrite_slide_fonts(
             if replacement and replacement != tf:
                 elem.set("typeface", replacement)
                 changes += 1
+    for props in root.iter() if own_cjk_faces else ():
+        latin, ea = props.find(f"{{{DML_NS}}}latin"), props.find(f"{{{DML_NS}}}ea")
+        if latin is None or ea is None or latin.get("typeface") not in own_cjk_faces:
+            continue
+        if ea.get("typeface") != latin.get("typeface"):
+            ea.set("typeface", latin.get("typeface"))
+            changes += 1
     if not changes:
         return xml_bytes, 0
     return ET.tostring(root, encoding="utf-8", xml_declaration=True), changes
@@ -1497,8 +1559,20 @@ def embed_pptx(
 
     # 1. Rewrite engine-substituted theme & slide font names back to intended families
     latin_map, ea_map = _build_rewrite_maps(resolution)
+    own_cjk_faces = frozenset(a.typeface for a in resolution.fonts if a.family in CJK_STAND_INS)
+    if own_cjk_faces and deck is not None:
+        stacks = [
+            stack
+            for page in sorted((deck / "svg_output").glob("*.svg"))
+            for stack in re.findall(r'font-family\s*=\s*"([^"]+)"', page.read_text(encoding="utf-8"))
+        ]
+        warnings_out.extend(lost_cjk_stacks(stacks))
     theme_rewrites = 0
     slide_rewrites = 0
+
+    def page_faces(latin: str, ea: str) -> tuple[str, str]:
+        latin = latin_map.get(latin.strip().casefold(), latin)
+        return latin, latin if latin in own_cjk_faces else ea_map.get(ea.strip().casefold(), ea)
 
     for name in list(entries):
         if name.startswith("ppt/theme/theme") and name.endswith(".xml"):
@@ -1508,6 +1582,7 @@ def embed_pptx(
                 minor_latin=resolution.latin_family,
                 major_ea=resolution.heading_cjk_family,
                 minor_ea=resolution.cjk_family,
+                rename=page_faces if own_cjk_faces else None,
             )
             entries[name] = updated
             theme_rewrites += count
@@ -1518,7 +1593,7 @@ def embed_pptx(
             or (name.startswith("ppt/slideMasters/slideMaster") and name.endswith(".xml"))
             or re.fullmatch(r"ppt/charts/chart\d+\.xml", name)
         ):
-            updated, count = _rewrite_slide_fonts(entries[name], latin_map, ea_map)
+            updated, count = _rewrite_slide_fonts(entries[name], latin_map, ea_map, own_cjk_faces)
             entries[name] = updated
             slide_rewrites += count
 

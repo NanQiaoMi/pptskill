@@ -99,7 +99,7 @@ $PY "$REPO_ROOT/vendor/ppt-master/scripts/attribution_guard.py"
 
 ### 3.3 首次字体拉取与环境自检
 
-旗舰风格使用本地 `.fonts/` 中的 15 个 SIL OFL-1.1 静态 TrueType 字体（`Inter`、`Source Serif 4`、`Noto Sans SC`、`Noto Serif SC`），供 `snapshot.py` 无头渲染与 `engine.py export` 子集嵌入。首次运行或 `.fonts/` 缺失时先执行：
+旗舰风格使用本地 `.fonts/` 中的 18 个 SIL OFL-1.1 静态 TrueType 字体（`Inter`、`Source Serif 4`、`Noto Sans SC`、`Noto Serif SC`、`LXGW WenKai Lite`、`Smiley Sans Oblique`），供 `snapshot.py` 无头渲染与 `engine.py export` 子集嵌入。首次运行或 `.fonts/` 缺失时先执行：
 
 ```bash
 bash "$REPO_ROOT/scripts/fetch_fonts.sh"          # 下载并校验 SHA-256（幂等，已有则跳过）
