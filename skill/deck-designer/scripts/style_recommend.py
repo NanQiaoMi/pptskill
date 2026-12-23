@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -61,6 +62,15 @@ def _topic_has(*words: str) -> Callable[[Facts], bool]:
     return lambda f: any(word in f.topic.casefold() for word in words)
 
 
+# "history" is also a word for a log: version history, order history and the like are not stories of the past.
+_LOG = "version|revision|release|commit|git|change|edit|order|purchase|payment|billing|transaction|credit|browser|browsing|search|chat|call|job|run|login|medical|patient"
+_ENGLISH_HISTORY = re.compile(rf"(?<!\w)(?:(?:({_LOG})[\s-]+)?(?:history|histories)|historic)(?!\w)")
+
+
+def _tells_history(f: Facts) -> bool:
+    return any(match.group(1) is None for match in _ENGLISH_HISTORY.finditer(f.topic.casefold()))
+
+
 def _density(low: float | None, high: float | None) -> Callable[[Facts], bool]:
     def test(f: Facts) -> bool:
         if f.data_density is None:
@@ -83,6 +93,7 @@ RULES: tuple[Rule, ...] = (
     Rule("culture", "题材：文化 / 手艺 / 非遗", _topic_has("文化", "手艺", "手工艺", "非遗", "工匠", "匠人", "茶叶", "茶道", "诗词", "书画", "博物馆", "heritage", "handcraft")),
     Rule("community", "题材：社区 / 公益 / 市集 / 活动", _topic_has("社区", "公益", "志愿", "市集", "集市", "邻里", "街坊", "社团", "音乐节", "community", "volunteer", "neighbourhood", "neighborhood")),
     Rule("young", "对象是年轻人或学生", _topic_has("年轻", "青年", "学生", "校园", "潮流", "青春", "创作者", "student", "campus")),
+    Rule("history", "题材：人物 / 历史 / 行业故事", lambda f: _tells_history(f) or _topic_has("人物", "历史", "口述", "往事", "纪念", "周年", "传记", "老一辈", "老工人", "守灯", "渔民", "矿工", "biography", "anniversary")(f)),
     Rule("formal", "对象是董事会、财务或合规", _topic_has("董事会", "财务", "合规", "审计", "监管", "board of directors", "compliance", "audit")),
     # --- content_map.deck.data_density (numbers per 1,000 source characters)
     Rule("dense-data", "数据密度高（每千字 ≥ 60 个数字）", _density(60, None)),

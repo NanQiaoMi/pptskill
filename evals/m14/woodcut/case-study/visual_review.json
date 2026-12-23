@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "deck": "m14n4-case",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-23T15:55:12Z",
+      "reviewer": "agent",
+      "notes": "M14 N4 木刻版画首轮；作者自评，打分前按自动检查和截图改过几处",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m14n4-case/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "woodcut/cover-hero",
+        "02_client": "woodcut/big-kpi",
+        "03_problem": "woodcut/data-spotlight",
+        "04_root_causes": null,
+        "05_solution": "woodcut/process-flow",
+        "06_results": null,
+        "07_voice": null,
+        "08_renewal": "woodcut/big-kpi",
+        "09_next": "woodcut/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "红灯先被看见，再读到标题，两者几乎同重"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左侧一整块空纸面"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "文字齐左边距，货架从右侧出血"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "72px 两行宋体黑，断句自然，比画面略小"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "黑、纸色和一处红"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一面黑货架只有一个货位亮着，就是方案本身"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "定下黑是找不到、刻开是看得清"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "缩小后仍能看到红灯和标题"
+            }
+          },
+          "overall_note": "均分 4.62。优势：左侧一整块空纸面；短板：红灯先被看见，再读到标题，两者几乎同重。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红灯先被看见，再读到标题，两者几乎同重"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_client": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9 万单最大，层级清楚"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上半页宽松，标题与数字间略空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "六栋房子等距，占满左右边距"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "190、60、26px 三级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有黑与纸色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "六栋仓库对应六座，数量准确，但画法普通"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "刀痕走法与其他页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字与仓库远看清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：9 万单最大，层级清楚；短板：上半页宽松，标题与数字间略空。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9 万单最大，层级清楚"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_problem": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1.2% 是第一眼"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右侧刻痕铺满，左侧宽松"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "刻痕板右边到边距，左列文字齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "140px 数字与 64px 标题分明"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有黑与纸色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "一千刀缺十二刀，数量准确，但要走近才数得出"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "刻痕板延续计数画法，密度比别页高"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚，缺口远看偏弱"
+            }
+          },
+          "overall_note": "均分 4.38。优势：1.2% 是第一眼；短板：右侧刻痕铺满，左侧宽松。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.2% 是第一眼"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_root_causes": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "标题先读，三幅并列没有主次，符合三个并列原因"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "三列间距一致，下方有余地"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三列等宽，图与文字左边线一致"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "标题、34px 小标题、24px 说明"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "没有红，留给下一页"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "单子和两件衣服好懂，十人图要看注脚"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "与下一页同一版式，形成对照"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "三幅图和小标题清楚"
+            }
+          },
+          "overall_note": "均分 4.38。优势：三列等宽，图与文字左边线一致；短板：标题先读，三幅并列没有主次，符合三个并列原因。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先读，三幅并列没有主次，符合三个并列原因"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_solution": {
+          "archetype": "process-flow",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "红灯最先被看见"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "与上一页同样疏密，底部多一行分期"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三列与上一页完全对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "字号与上一页一致"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "全页只有灯是红"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "灯、扫码线、隔开的衣服，每幅对应一个动作"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "三幅由暗变亮，接住上一页"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "三幅图远看都能认出"
+            }
+          },
+          "overall_note": "均分 4.75。优势：红灯最先被看见；短板：与上一页同样疏密，底部多一行分期。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红灯最先被看见"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_results": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "0.1% 与右侧条形各占一边，先后靠大小区分"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右之间留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "条形同一起点，标签右对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "数字与标题清楚，条形标签 26px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "没有另外用红"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "条形准确，刻亮代表改造后，但仍是图表"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "沿用木柱画法"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "主数字清楚，条端标签偏小"
+            }
+          },
+          "overall_note": "均分 4.50。优势：左右之间留得开；短板：0.1% 与右侧条形各占一边，先后靠大小区分。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "0.1% 与右侧条形各占一边，先后靠大小区分"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_voice": {
+          "archetype": "pull-quote",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "引语最大，人和灯随后"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上半页开阔"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "出血画面与文字分开，署名右对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "64px 两行，署名两级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有灯是红"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "新人朝灯伸手，把话画了出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "光锥与范例同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "引语、人和灯远看都清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：引语最大，人和灯随后；短板：上半页开阔。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "引语最大，人和灯随后"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_renewal": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "2 家最大，两扇亮门印证"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "数字与画面之间留白充足"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三家店等宽等距"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "数字、56px 结论、26px 说明"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "没有红"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "两家亮一家暗，直接是数据，店面画法略简单"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "刻开代表留下，含义不变"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "门开与门关一眼可分"
+            }
+          },
+          "overall_note": "均分 4.88。优势：2 家最大，两扇亮门印证；短板：两家亮一家暗，直接是数据，店面画法略简单。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "2 家最大，两扇亮门印证"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_next": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "标题与货架各占一边"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左中大片空白"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "货架贴右出血，斜坡没有落在网格上"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "76px 两行，行动一行"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只在空着的货位"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "封面货架反白，箱子顺坡回来，坡道略抽象"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "首尾呼应"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题与货架远看清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：左中大片空白；短板：标题与货架各占一边。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题与货架各占一边"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 9,
+        "passing_slides": 9,
+        "failing_slides": 0,
+        "deck_avg": 4.61,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

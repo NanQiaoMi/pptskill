@@ -121,7 +121,7 @@ def test_recommended_for_crafts_but_never_for_the_board() -> None:
         return [s.preset for s in style_recommend.recommend(style_recommend.Facts(**facts))]
 
     assert rank(purpose="keynote", topic="青溪竹纸：一门手艺的一百天", tone_text="安静")[0] == "ink-space"
-    assert rank(purpose="exec-report", topic="董事会成员", tone_text="克制", data_density=70)[-2:] == ["ink-space", "riso-duotone"]
+    assert rank(purpose="exec-report", topic="董事会成员", tone_text="克制", data_density=70)[-3:] == ["ink-space", "riso-duotone", "woodcut"]
     assert "ink-space" not in rank(purpose="keynote", topic="合规与审计培训", tone_text="安静")[:2]
 
 

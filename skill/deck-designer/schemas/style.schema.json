@@ -442,6 +442,9 @@
             "community": {
               "type": "number"
             },
+            "history": {
+              "type": "number"
+            },
             "young": {
               "type": "number"
             },

@@ -51,7 +51,7 @@ $PY "$DK" render "$DECK/diagrams/03_launch.json" --style "$DECK/style.json" \
 
 ## 4. 风格与动画
 
-- 节点样式跟随 `style.json`：keynote-apple 圆形、editorial-magazine 衬线数字、swiss-data 方块、cn-launch-stage 描边圆、ink-space 墨色圆点、riso-duotone 淡蓝圆（重点为叠印深色）。
+- 节点样式跟随 `style.json`：keynote-apple 圆形、editorial-magazine 衬线数字、swiss-data 方块、cn-launch-stage 描边圆、ink-space 墨色圆点、riso-duotone 淡蓝圆（重点为叠印深色）、woodcut 方块（重点为朱红）。
 - 图标不是示意图的必需品。`editorial-magazine` 和 `swiss-data` 不用图标，用数字和线条。
 - `process` 按步骤依次出现，`before-after` 逐行出现、重点行最后；其余类型整体入场。只需在分镜里写这张图的 `id`。
 - 导出后文字是文本框，连线和箭头是 PowerPoint 原生形状，可以直接改。
