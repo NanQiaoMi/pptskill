@@ -1,0 +1,514 @@
+{
+  "schema_version": 1,
+  "deck": "m14n5-case",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-23T17:15:48Z",
+      "reviewer": "agent",
+      "notes": "M14 N5 清晰手册首轮；作者自评，打分前按自动检查和截图改过几处",
+      "input_file": "work/m14n5-case/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "clear-manual/cover-hero",
+        "02_why": "clear-manual/big-kpi",
+        "03_principle": "clear-manual/statement",
+        "04_five_steps": "clear-manual/process-flow",
+        "05_canary": null,
+        "06_thresholds": "clear-manual/data-spotlight",
+        "07_rollback_first": null,
+        "08_red_lines": null,
+        "09_mistakes": null,
+        "10_practice": "clear-manual/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "抽出来的橙块第一眼就看到，标题随后"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左侧大片深蓝，图不挤"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "文字齐 64 边距，积木居右"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "76px 两行，断句自然，字形普通"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有深蓝、浅灰蓝和一块橙"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "抽出一块就是标题说的事"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "定下积木是系统、橙是这次变更"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "缩小后积木和标题都清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：抽出来的橙块第一眼就看到，标题随后；短板：76px 两行，断句自然，字形普通。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "抽出来的橙块第一眼就看到，标题随后"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_why": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "62% 与橙色方阵先后清楚"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "数字与图之间略近"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两堆积木斜放，边界不落在栏线上"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "190px 数字、56px 标题、24px 说明"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "橙只给跳过流程的 21 次"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "47 块可以逐个数出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "沿用积木"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "哪堆是什么原因要看注脚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：62% 与橙色方阵先后清楚；短板：数字与图之间略近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "62% 与橙色方阵先后清楚"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_principle": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "全橙的一堆先抢眼，标题随后"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上方与中间留得开"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两组等宽，图比标题低半页"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "左下一句和右侧说明之间距离偏远"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "橙是受影响的部分，注脚写明"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一眼看懂两种后果的差别"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "和封面同一个积木"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "差别远看也清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：上方与中间留得开；短板：全橙的一堆先抢眼，标题随后。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "全橙的一堆先抢眼，标题随后"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_five_steps": {
+          "archetype": "process-flow",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "斜走的五道门有明确先后，没有单一重点"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左下和右上各有空白，文字一侧偏密"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "文字跟着门走，成等距台阶"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "26 与 22px 两级，行距偏紧"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有要过门的那一块是橙"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一块积木依次过五道门，数量对得上"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "新出现的门，画法一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "22px 说明在后排偏小"
+            }
+          },
+          "overall_note": "均分 4.38。优势：只有要过门的那一块是橙；短板：斜走的五道门有明确先后，没有单一重点。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "斜走的五道门有明确先后，没有单一重点"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_canary": {
+          "archetype": "timeline",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "三块地并列，橙色面积带出先后"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "图、数字、时间线三层分开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三列等宽，时间线满栏"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "44px 比例与 24px 说明清楚"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "橙只表示已放量"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一格 1%，面积就是数据；时间线等比例"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "尺寸线与范例同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "三档差别远看可辨"
+            }
+          },
+          "overall_note": "均分 4.75。优势：图、数字、时间线三层分开；短板：三块地并列，橙色面积带出先后。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三块地并列，橙色面积带出先后"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_thresholds": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "三根柱子同等分量，靠虚线统一"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "柱子上方偏空，下方略紧"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "等距居中，虚线贯穿"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "44px 阈值清楚"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "橙是越线的那截"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "越线和掉下去一看就懂，但只是示意"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "积木画法一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "阈值和方向远看清楚"
+            }
+          },
+          "overall_note": "均分 4.62。优势：等距居中，虚线贯穿；短板：三根柱子同等分量，靠虚线统一。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三根柱子同等分量，靠虚线统一"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_rollback_first": {
+          "archetype": "callout-focus",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "92px 标题最先，随后是缺口和拆开的橙块"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左中留白充足"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "左下一句与右侧编号不在一条线上"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "一大一小两级，层级干脆"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "橙只给抽出来的那块"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "先抽出、再拆开，把先后画了出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "缺口和封面呼应"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题与图远看清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：92px 标题最先，随后是缺口和拆开的橙块；短板：左下一句与右侧编号不在一条线上。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "92px 标题最先，随后是缺口和拆开的橙块"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_red_lines": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "三条并列，数据库最重，第三条偏轻"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "图与文字间距一致"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三列等宽，编号对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "30 与 24px 两级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "橙是不能碰的，回滚那条没有橙"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "周五最后三分之一要看文字才懂"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "门沿用第 4 页"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "主文字清楚，注脚里的例外偏小"
+            }
+          },
+          "overall_note": "均分 4.38。优势：三列等宽，编号对齐；短板：三条并列，数据库最重，第三条偏轻。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三条并列，数据库最重，第三条偏轻"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_mistakes": {
+          "archetype": "summary-takeaways",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "三幅并列，扩散的那块最抢眼"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "三幅图大小不一，中间一幅偏松"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三列对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "30 与 24px 两级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "橙是出问题的地方，注脚写明"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "一行配置画成小块，靠文字才明白"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "积木一致，与上一页同版式"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "三句标题远看清楚"
+            }
+          },
+          "overall_note": "均分 4.38。优势：三列对齐；短板：三幅并列，扩散的那块最抢眼。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三幅并列，扩散的那块最抢眼"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "10_practice": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "积木比标题略重"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左侧与上方留白足"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "位置与封面一致"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "76、26、24px 三级，行动可再大"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有装回去的那块是橙"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "封面抽出的那块回到原位"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "首尾呼应"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题与积木清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：左侧与上方留白足；短板：积木比标题略重。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "积木比标题略重"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 10,
+        "passing_slides": 10,
+        "failing_slides": 0,
+        "deck_avg": 4.59,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

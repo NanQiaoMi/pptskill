@@ -310,7 +310,7 @@
               "type": "integer",
               "minimum": 0
             },
-            "focus": { "enum": ["text", "overprint"], "description": "text: the focus item is drawn in the text colour and the accent stays out of charts and diagrams. overprint: it is drawn in the colour that text and accent make where they overlap" },
+            "focus": { "enum": ["text", "overprint", "readable"], "description": "text: the focus item is drawn in the text colour and the accent stays out of charts and diagrams. overprint: it is drawn in the colour that text and accent make where they overlap. readable: the accent, darkened (or lightened on a dark page) until small labels in it can be read" },
             "baseline": {
               "const": "text"
             },
@@ -443,6 +443,9 @@
               "type": "number"
             },
             "history": {
+              "type": "number"
+            },
+            "howto": {
               "type": "number"
             },
             "young": {

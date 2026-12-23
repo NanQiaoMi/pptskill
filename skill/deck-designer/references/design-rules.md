@@ -197,7 +197,7 @@ anchor → breathing → breathing → dense → breathing → anchor
 - **一行只放一对**：大数字和说明它的图可以并排；第三块内容放到下方、写成一句注释，或拆到下一页。大数字（≥ 72px）、图和第三块排成一行、其中有间距不足 64px 时报 `COLUMN_CROWDING`。三点等重的短内容仍可用三栏。
 - **整块颜色是重音**：与页面底色反差明显、至少贴住两条页边、占画布 30% 以上的纯色块算一页"整块颜色"。每套内容页最多 2 页、不相邻，留给转折处；封面和结尾另计。超出或相邻报 `BLEED_PAGE_BUDGET`。
 - **色块里的内容上下均衡**：下方比上方多空出色块高度的 20% 以上，报 `CONTENT_VERTICAL_BALANCE`（`kind: colour_block`）。把内容放到中间、放大，或缩短色块。
-- 三条都随 `visual` 字段启用，阈值按 72 张范例页校准（范例 0 误报），确有需要时在 `style.json` 的 `lint_overrides` 调整。
+- 三条都随 `visual` 字段启用，阈值按 80 张范例页校准（范例 0 误报），确有需要时在 `style.json` 的 `lint_overrides` 调整。
 
 ## 3. 颜色与对比度
 

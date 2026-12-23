@@ -3547,6 +3547,57 @@ def _flagship_woodcut_media(style: dict[str, Any], sample: SampleContent) -> str
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _manual_crate(focus: str) -> list[dict[str, Any]]:
+    """A plain crate taken apart: it stands for whatever the reader is about to open."""
+    parts = [
+        ("base", [0, 0, 0], [60, 46, 4]), ("back", [0, 0, 4], [60, 3, 24]), ("side", [0, 3, 4], [3, 43, 24]),
+        ("one", [8, 8, 4], [20, 32, 12]), ("two", [32, 8, 4], [22, 14, 16]), ("three", [32, 26, 4], [22, 14, 9]), ("lid", [0, 0, 28], [60, 46, 3]),
+    ]
+    lift = {"lid": 62, focus: 26}
+    return [{"name": name, "at": at, "size": size, "move": [0, 0, lift.get(name, 0)]} for name, at, size in parts]
+
+
+def _flagship_manual_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    title, _ = _top_title(style, sample.title, 76 if len(sample.title) <= 12 else 60, lines=4, width=500, weight=700)
+    subtitle = _wrap_text(sample.subtitle, 460, 26, max_lines=3)
+    parts = [
+        title,
+        _group("subtitle", (84, 540, 500, 136), _text_lines(84, 578, 26, p["text"], subtitle, line_step=38, weight=500, font_family=_role_font_stack(style, "body"))),
+        _ink_material(style, material="isometric", id="crate-diagram", box=[660, 64, 536, 592], parts=_manual_crate("one"), focus="one"),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_manual_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    title, _ = _top_title(style, sample.points[0] or sample.content_heading, 56, weight=700)
+    names = ("Seat", "Slats", "Rails", "Legs") if english else ("座面", "靠背条", "横档", "后腿")
+    items = [{"name": names[0], "value": 6, "repeat": 5}, *({"name": name, "value": value} for name, value in zip(names[1:], (30, 32, 40)))]
+    note = "Years each chair part lasts. Sample figures for style comparison only" if english else "一把椅子里每个零件能用的年数；示例数据，仅用于比较风格"
+    parts = [
+        title,
+        _ink_material(style, material="dimension", id="years-diagram", box=[84, 196, 1112, 410], unit="yr" if english else "年", mark=30, focus=names[0], items=items),
+        _group("footer", (84, 632, 1112, 36), _text(84, 658, 20, p["muted"], note, weight=400, font_family=_role_font_stack(style, "body")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_manual_media(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    title, _ = _top_title(style, sample.content_heading, 56, weight=700)
+    points = [_one_line(text, 500, 26) for text in sample.points if text]
+    rows = [_text(84, 330 + index * 84, 26, p["text"], text, weight=700 if index == 0 else 400, font_family=_role_font_stack(style, "body"))
+            for index, text in enumerate(points)]
+    parts = [
+        title,
+        _group("points", (84, 280, 540, 290), "\n".join(rows)),
+        _ink_material(style, material="isometric", id="crate-diagram", box=[680, 180, 516, 470], parts=_manual_crate("two"), focus="two"),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -3555,6 +3606,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "ink-space": (_flagship_ink_cover, _flagship_ink_data, _flagship_ink_media),
     "riso-duotone": (_flagship_riso_cover, _flagship_riso_data, _flagship_riso_media),
     "woodcut": (_flagship_woodcut_cover, _flagship_woodcut_data, _flagship_woodcut_media),
+    "clear-manual": (_flagship_manual_cover, _flagship_manual_data, _flagship_manual_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
@@ -3567,6 +3619,7 @@ _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
     "ink-notes": "ink-space",
     "zine": "riso-duotone",
     "vintage-poster": "woodcut",
+    "blueprint": "clear-manual",
 }
 
 

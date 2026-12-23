@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="ending" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F2F6F7"/>
+<g id="chair-diagram" data-pptx-bounds="620 90 500 600"><path d="M875.6 497.8L860.7 506.5L860.7 134.2L875.6 125.6ZM1006.8 422.1L997.8 427.3L997.8 399.1L1006.8 394ZM1006.8 339.8L998.6 344.6L998.6 318.6L1006.8 313.9ZM1006.8 292.2L998.6 297L998.6 271L1006.8 266.3ZM1006.8 244.6L998.6 249.4L998.6 223.4L1006.8 218.7ZM1025.6 584.4L1010.6 593.1L1010.6 220.8L1025.6 212.2Z" fill="#B7CBD6" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M845.7 497.8L860.7 506.5L860.7 134.2L845.7 125.6ZM862.9 349.4L997.8 427.3L997.8 399.1L862.9 321.2ZM722 417.8L731 423L731 394.8L722 389.6ZM703.2 580.1L718.2 588.7L718.2 402.6L703.2 394ZM863.7 266.7L998.6 344.6L998.6 318.6L863.7 240.7ZM863.7 219.1L998.6 297L998.6 271L863.7 193.1ZM863.7 171.5L998.6 249.4L998.6 223.4L863.7 145.5ZM870.4 503.5L879.4 508.7L879.4 480.5L870.4 475.3Z" fill="#DDE8ED" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M860.7 116.9L875.6 125.6L860.7 134.2L845.7 125.6ZM871.9 316L1006.8 394L997.8 399.1L862.9 321.2ZM849.4 316L858.4 321.2L731 394.8L722 389.6ZM871.9 236L1006.8 313.9L998.6 318.6L863.7 240.7ZM871.9 188.4L1006.8 266.3L998.6 271L863.7 193.1ZM871.9 140.7L1006.8 218.7L998.6 223.4L863.7 145.5ZM1010.6 203.5L1025.6 212.2L1010.6 220.8L995.6 212.2Z" fill="#FFFFFF" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M858.4 349.4L731 423L731 394.8L858.4 321.2ZM733.2 580.1L718.2 588.7L718.2 402.6L733.2 394ZM865.9 503.5L856.9 508.7L856.9 480.5L865.9 475.3Z" fill="#B7CBD6" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M722 430.7L856.9 508.7L856.9 480.5L722 402.6ZM995.6 584.4L1010.6 593.1L1010.6 220.8L995.6 212.2ZM853.2 666.6L868.2 675.3L868.2 489.2L853.2 480.5Z" fill="#DDE8ED" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M718.2 385.3L733.2 394L718.2 402.6L703.2 394ZM731 397.4L865.9 475.3L856.9 480.5L722 402.6ZM997.8 401.7L1006.8 406.9L879.4 480.5L870.4 475.3Z" fill="#FFFFFF" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1006.8 435.1L879.4 508.7L879.4 480.5L1006.8 406.9ZM883.1 666.6L868.2 675.3L868.2 489.2L883.1 480.5Z" fill="#B7CBD6" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M868.2 471.9L883.1 480.5L868.2 489.2L853.2 480.5Z" fill="#FFFFFF" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M839.3 294.2L1015.5 395.9L863.7 483.5L687.5 381.8Z" fill="#FF8A55" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1015.5 410.6L863.7 498.3L863.7 483.5L1015.5 395.9Z" fill="#C4400C" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M687.5 396.5L863.7 498.3L863.7 483.5L687.5 381.8Z" fill="#F2581B" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/></g>
+<g id="headline" data-pptx-bounds="64 78 520 224"><text x="64" y="164" font-size="76" font-weight="700" fill="#12324A">坐下吧，</text>
+<text x="64" y="264" font-size="76" font-weight="700" fill="#12324A">它好了</text></g>
+<g id="subtitle" data-pptx-bounds="64 312 520 56"><text x="64" y="350" font-size="26" font-weight="500" fill="#12324A">下一次，大约在六年以后</text></g>
+<g id="action" data-pptx-bounds="64 596 520 76"><text x="64" y="624" font-size="22" font-weight="500" fill="#12324A">图纸贴在座面底下，</text>
+<text x="64" y="658" font-size="22" font-weight="500" fill="#12324A">单买一块座面，就能再修一次</text></g>
+</svg>

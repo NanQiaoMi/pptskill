@@ -110,6 +110,12 @@ def overprint(a: str, b: str, bg: str = "#FFFFFF") -> str:
     return "#" + "".join(f"{round(p):02X}" for p in parts)
 
 
+def readable(color: str, bg: str, ratio: float = 4.5) -> str:
+    """The same hue, moved away from the page just far enough for small words."""
+    end = "#000000" if _luminance(bg) >= 0.18 else "#FFFFFF"
+    return next(c for c in (_mix(color, end, i / 50) for i in range(51)) if contrast(c, bg) >= ratio or c == end)
+
+
 def build_theme(style: dict[str, Any]) -> Theme:
     import engine  # noqa: PLC0415 - heavy, only for the font stacks
 
@@ -117,6 +123,7 @@ def build_theme(style: dict[str, Any]) -> Theme:
     extra = dict(style_registry.kit(style).chart)
     accent = {
         "text": palette["text"], "overprint": overprint(palette["text"], palette["accent"], palette["bg"]),
+        "readable": readable(palette["accent"], palette["bg"], 4.8),
     }.get(extra.pop("focus", ""), palette["accent"])
     stacks = engine.role_font_stacks(style)
     body = stacks.get("body") or engine.canonical_font_stack(style, role="body")
