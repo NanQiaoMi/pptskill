@@ -13,6 +13,7 @@ import argparse
 import copy
 import html
 import json
+import math
 import re
 import sys
 from dataclasses import dataclass
@@ -3345,11 +3346,111 @@ def _flagship_cn_launch_media(style: dict[str, Any], sample: SampleContent) -> s
     return _svg_document(style, sample, "content", body, defs=defs)
 
 
+INK_TITLE_HEIGHT = 592
+INK_COLUMN = 8  # characters in one vertical column
+
+
+def _ink_letters(title: str) -> str:
+    """What a vertical title shows: no spaces, no punctuation marks between phrases."""
+    return re.sub(r"[\s，。、：:,.！!？?]+", "", title)
+
+
+def _ink_columns(style: dict[str, Any], title: str, size: int, right: int, top: int, *, longest: int = INK_COLUMN) -> tuple[str, int]:
+    """A vertical title in at most two columns, read from the right; returns it with its left edge."""
+    text = _ink_letters(title)
+    cut = len(text)
+    if len(text) > longest:  # break after a particle near the middle rather than inside a word
+        middle = len(text) / 2
+        breaks = [i + 1 for i, c in enumerate(text) if c in "的是了在把与和让" and abs(i + 1 - middle) <= 2]
+        cut = min(longest, min(breaks, key=lambda i: abs(i - middle)) if breaks else math.ceil(middle))
+    columns = [c for c in (text[:cut], text[cut : cut + longest]) if c]
+    size = min(size, int(INK_TITLE_HEIGHT / (1.18 * max(map(len, columns), default=1))))  # a full column still ends on the page
+    pitch, step = round(size * 1.18), round(size * 1.5)
+    parts = []
+    for index, column in enumerate(columns):
+        x = right - size // 2 - index * step
+        parts.append(
+            _text_lines(x, top + round(size * 0.88), size, _palette(style)["text"], list(column), line_step=pitch, weight=400,
+                        anchor="middle", font_family=_role_font_stack(style, "heading"))
+        )
+    return "\n".join(parts), right - size - (len(columns) - 1) * step
+
+
+def _ink_title(style: dict[str, Any], sample: SampleContent, title: str, size: int) -> tuple[str, int]:
+    """The page title: vertical on the right for Chinese that fits two columns, else two horizontal lines at the top."""
+    if _is_english(sample.language) or len(_ink_letters(title)) > 2 * INK_COLUMN or sum(map(_is_cjk, title)) < 0.8 * len(re.sub(r"\W", "", title)):
+        small = min(size, 56)
+        lines = _wrap_text(title, 1000, small, max_lines=2)
+        body = _text_lines(84, 72 + small, small, _palette(style)["text"], lines, line_step=round(small * 1.2), weight=400,
+                           font_family=_role_font_stack(style, "heading"))
+        return _group("headline", (84, 60, 1112, 80 + round(small * 1.2)), body), 1196
+    body, left = _ink_columns(style, title, size, 1184, 72)
+    return _group("headline", (left - 8, 64, 1200 - left, INK_TITLE_HEIGHT), body), left - 8
+
+
+def _ink_material(style: dict[str, Any], **data: Any) -> str:
+    import texture_kit  # noqa: PLC0415 - only this style draws with it
+
+    return "  " + texture_kit.render(data, style)
+
+
+def _flagship_ink_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    title, left = _ink_title(style, sample, sample.title, 72)
+    body = _role_font_stack(style, "body")
+    subtitle = _wrap_text(sample.subtitle, 520, 28, max_lines=2)
+    seal = next((c for c in sample.title if _is_cjk(c)), "")
+    parts = [
+        title,
+        _ink_material(style, material="brush", id="ink-diagram", box=[84, 312, 640, 120], seed=3, color="ink"),
+        _group("subtitle", (84, 588, 560, 84), _text_lines(84, 616, 28, p["muted"], subtitle, line_step=40, weight=400, font_family=body)),
+    ]
+    if seal and not english:
+        parts.append(_ink_material(style, material="seal", id="seal-diagram", box=[min(left - 80, 900), 588, 56, 56], text=seal))
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_ink_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    title, _ = _ink_title(style, sample, sample.points[0] or sample.content_heading, 52)
+    body = _role_font_stack(style, "body")
+    parts = [
+        title,
+        _group("metric", (76, 168, 620, 244), _text(76, 340, 200, p["text"], "71%", weight=400, font_family=_role_font_stack(style, "numeric"), letter_spacing=-6)),
+        _ink_material(style, material="brush", id="share-diagram", box=[84, 424, 840, 84], share=0.71, seed=4, color="ink"),
+        _group("legend", (84, 524, 840, 56), "\n".join([
+            _text(84, 560, 28, p["text"], "Waiting, 71 days" if english else "等待 71 天", weight=400, font_family=body),
+            _text(690, 560, 28, p["muted"], "Work, 29 days" if english else "动手 29 天", weight=400, font_family=body),
+        ])),
+        _group("footer", (84, 632, 840, 32), _text(84, 656, 18, p["muted"], "Sample figures for style comparison only" if english else "示例数据，仅用于比较风格", weight=400, font_family=body), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_ink_media(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    title, _ = _ink_title(style, sample, sample.content_heading, 52)
+    points = [_one_line(text, 760, 28) for text in sample.points if text]
+    rows = []
+    for index, text in enumerate(points):
+        y = 460 + index * 60
+        rows.append(_text(84, y, 28, p["text"] if index == 0 else p["muted"], text, weight=400, font_family=_role_font_stack(style, "body")))
+    parts = [
+        title,
+        _ink_material(style, material="wash", id="wash-diagram", box=[84, 196, 820, 190], seed=2, peaks=[[0.34, 1.0, 0.13], [0.62, 0.45, 0.16]]),
+        _group("points", (84, 420, 840, 180), "\n".join(rows)),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
     "swiss-data": (_flagship_swiss_cover, _flagship_swiss_data, _flagship_swiss_media),
     "cn-launch-stage": (_flagship_cn_launch_cover, _flagship_cn_launch_data, _flagship_cn_launch_media),
+    "ink-space": (_flagship_ink_cover, _flagship_ink_data, _flagship_ink_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
@@ -3359,6 +3460,7 @@ _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
     "swiss-minimal": "swiss-data",
     "dark-tech": "cn-launch-stage",
     "glassmorphism": "cn-launch-stage",
+    "ink-notes": "ink-space",
 }
 
 

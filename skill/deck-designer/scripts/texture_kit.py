@@ -14,6 +14,8 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "scissor", "box": [...], "points": [[0, 0], [1, 0.1], [0.9, 1], [0, 0.9]]}
     {"material": "isometric", "box": [...], "focus": "停一下", "layers": [{"name": "按下", "note": "动作发生"}]}
     {"material": "rays", "box": [...], "count": 100, "lit": 34}
+    {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
+    {"material": "seal", "box": [...], "text": "等"}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
 exact rectangle, and a material only removes ink inside it. See references/textures.md.
@@ -103,10 +105,11 @@ def rough(points: list[Point], amplitude: float, rnd: random.Random, step: float
     return out
 
 
-def bar_texture(kind: str, box: tuple[float, float, float, float], seed: str) -> str:
+def bar_texture(kind: str, box: tuple[float, float, float, float], seed: str, standing: bool | None = None) -> str:
     """Background-coloured marks (or dots, for halftone) laid over one chart bar.
 
     They stay at least 2px inside the ends that carry the value, so its length reads as without them.
+    ``standing``: the bar grows upwards, even while it is still wider than tall.
     """
     if kind not in BAR_TEXTURES:
         raise TextureError(f"unknown bar texture {kind!r}; use one of {', '.join(BAR_TEXTURES)}")
@@ -114,7 +117,7 @@ def bar_texture(kind: str, box: tuple[float, float, float, float], seed: str) ->
     rnd = random.Random(seed)
     if kind == "halftone":
         return dots(halftone(box, lambda *_: 0.34, 10.0)) if min(w, h) >= 10 else ""
-    across = h > w  # a standing column: work along its height, then swap the axes back
+    across = h > w if standing is None else standing  # a standing column: work along its height, then swap the axes back
     length, thick = (h, w) if across else (w, h)
 
     def at(along: float, over: float) -> Point:
@@ -157,6 +160,7 @@ class Sheet:
     id: str
     theme: Any  # chart_kit.Theme
     rnd: random.Random
+    accent: str  # the palette accent, also where charts focus in ink
     parts: list[str] = field(default_factory=list)
 
     def color(self, default: str) -> str:
@@ -370,9 +374,77 @@ def draw_rays(s: Sheet) -> None:
         s.fill("".join(ray(i, outer, 0.7) for i in range(lit)), s.color("accent"))
 
 
+def drop(cx: float, cy: float, radius: float, rnd: random.Random) -> list[tuple[str, float]]:
+    """One drop of ink as (path, opacity): the core keeps the exact radius, two paler rings soak outwards."""
+    layers = []
+    for reach, wobble, opacity in ((1.085, 0.016, 0.16), (1.04, 0.010, 0.32), (1.0, 0.004, 1.0)):
+        waves = [(k, a, rnd.uniform(0, 6)) for k, a in ((4, 0.5), (9, 0.5), (17, 0.6), (31, 0.4))]
+        edge = []
+        for i in range(120):
+            t = 2 * math.pi * i / 120
+            r = radius * reach * (1 + wobble * sum(a * math.sin(k * t + phase) for k, a, phase in waves))
+            edge.append((cx + r * math.cos(t), cy + r * math.sin(t)))
+        layers.append((polygon(edge), opacity))
+    return layers
+
+
+def draw_drops(s: Sheet) -> None:
+    import page_visuals  # noqa: PLC0415
+
+    x, y, w, h = s.box
+    items = s.raw.get("items") or []
+    if not 2 <= len(items) <= 6 or not all(isinstance(i, dict) and i.get("name") for i in items):
+        raise TextureError("drops 要 2–6 个 items，每个写 name 和 value")
+    values = [i.get("value") for i in items]
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or v <= 0 for v in values):
+        raise TextureError("drops 的 value 要是大于 0 的数字：墨点面积就是它")
+    labels = [(str(i["name"]), str(i.get("label") or f"{i['value']:g}")) for i in items]
+    widths = [max(page_visuals.text_width(t, 28) for t in pair) for pair in labels]
+    gap, spread = 44.0, 1.11  # the soaked rings reach past the core
+    slots = lambda k: [max(2 * spread * k * math.sqrt(v), t) for v, t in zip(values, widths)]  # noqa: E731
+    high = (h - 112) / (2 * spread * math.sqrt(max(values)))
+    low = 0.0
+    room = w - gap * (len(items) - 1)
+    if sum(slots(high)) > room:
+        for _ in range(40):
+            middle = (low + high) / 2
+            low, high = (middle, high) if sum(slots(middle)) <= room else (low, middle)
+        high = low
+    radii = [high * math.sqrt(v) for v in values]
+    if min(radii) < 7:
+        raise TextureError("放不下，或数值相差太大：加大 box，或改用条形图")
+    big = max(radii)
+    cy, left = y + spread * big, x
+    centers = []
+    for slot in slots(high):
+        centers.append(left + slot / 2)
+        left += slot + gap
+    for (a, ra), (b, rb) in zip(zip(centers, radii), list(zip(centers, radii))[1:]):
+        start, end = a + ra * spread + 4, b - rb * spread - 4
+        s.parts.append(f'<rect x="{_n(start)}" y="{_n(cy - 1)}" width="{_n(end - start)}" height="2" fill="{s.theme.muted}"/>')
+    base = cy + spread * big + 44
+    for item, (name, label), cx, radius in zip(items, labels, centers, radii):
+        dark = bool(item.get("dark"))
+        for d, opacity in drop(cx, cy, radius, s.rnd):
+            s.fill(d, s.theme.text if dark else s.theme.context, f' fill-opacity="{opacity}"' if opacity < 1 else "")
+        s.text(cx, base, name, 28, s.theme.text, 400, "middle")
+        s.text(cx, base + 40, label, 28, s.theme.text if dark else s.theme.muted, 400, "middle")
+
+
+def draw_seal(s: Sheet) -> None:
+    x, y, w, h = s.box
+    text = str(s.raw.get("text") or "")
+    if len(text) != 1 or abs(w - h) > 1 or not 40 <= w <= 96:
+        raise TextureError("印章只刻一个字，box 是边长 40–96 的正方形")
+    red = s.accent
+    s.fill(polygon(rough([(x, y), (x + w, y), (x + w, y + h), (x, y + h)], 1.6, s.rnd, 12)), red)
+    s.parts.append(f'<rect x="{_n(x + 3)}" y="{_n(y + 3)}" width="{_n(w - 6)}" height="{_n(h - 6)}" fill="{red}"/>')
+    s.text(x + w / 2, y + h * 0.75, text, round(w * 0.7), s.theme.bg, 400, "middle")
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
-    "scissor": draw_scissor, "isometric": draw_isometric, "rays": draw_rays,
+    "scissor": draw_scissor, "isometric": draw_isometric, "rays": draw_rays, "drops": draw_drops, "seal": draw_seal,
 }
 
 
@@ -394,7 +466,7 @@ def render(raw: dict[str, Any], style: dict[str, Any]) -> str:
     x, y, w, h = map(float, box)
     if x < 0 or y < 0 or x + w > W or y + h > H or w < 40 or h < 24:
         raise TextureError("box 要在 1280×720 的页面内，至少 40×24")
-    sheet = Sheet(raw, (x, y, w, h), name, chart_kit.build_theme(style), random.Random(f"{material}:{raw.get('seed', 1)}"))
+    sheet = Sheet(raw, (x, y, w, h), name, chart_kit.build_theme(style), random.Random(f"{material}:{raw.get('seed', 1)}"), str(style["palette"]["accent"]).upper())
     MATERIALS[material](sheet)
     bounds = " ".join(_n(v) for v in (x, y, w, h))
     return f'<g id="{name}" data-pptx-bounds="{bounds}">\n    ' + "\n    ".join(sheet.parts) + "\n  </g>"
@@ -408,6 +480,10 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "scissor": ("色块保留剪刀走过的边", {"points": [[0, 0.1], [0.72, 0], [1, 0.45], [0.86, 1], [0.1, 0.92]], "box": [400, 184, 480, 400]}),
     "isometric": ("在按下和发出之间，多一层停顿", {"focus": "停一下", "box": [300, 176, 680, 424], "layers": [
         {"name": "按下", "note": "动作发生"}, {"name": "停一下", "note": "看清后果"}, {"name": "发出", "note": "不可撤回"}]}),
+    "drops": ("墨点越大，等得越久", {"box": [100, 176, 1080, 420], "items": [
+        {"name": "砍竹", "value": 4, "label": "4 天"}, {"name": "沤竹", "value": 60, "label": "60 天", "dark": True},
+        {"name": "蒸煮", "value": 9, "label": "9 天"}, {"name": "抄纸", "value": 16, "label": "16 天"}]}),
+    "seal": ("一方印，只刻一个字", {"text": "等", "box": [592, 320, 96, 96]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),
 }
 

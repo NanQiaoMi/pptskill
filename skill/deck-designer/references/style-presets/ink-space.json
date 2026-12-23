@@ -1,0 +1,151 @@
+{
+  "name": "东方留白",
+  "description": "宣纸底色、霞鹜文楷竖排标题、浓淡两笔墨与一枚朱印，画面大半留给空白。",
+  "preset": "ink-space",
+  "tier": "flagship",
+  "dna_doc": "references/styles/ink-space.md",
+  "engine": {
+    "visual_style": "ink-notes",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#F1ECE1",
+    "text": "#1D1C1A",
+    "muted": "#5F5A51",
+    "accent": "#A5322A",
+    "surface": "#E6DFD1",
+    "border": "#C2BCB0"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 84,
+    "margin_y": 72,
+    "gutter": 28,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Source Serif 4",
+    "cjk": "LXGW WenKai Lite",
+    "display": "LXGW WenKai Lite Medium",
+    "title_weight": 400,
+    "scale": 1.4,
+    "body_px": 24,
+    "roles": {
+      "display": {
+        "family": "LXGW WenKai Lite Medium, LXGW WenKai Lite",
+        "fallback": "KaiTi, STKaiti, serif",
+        "weight": 400,
+        "size_px": 96,
+        "line_height": 1.16,
+        "tracking": 0.0
+      },
+      "heading": {
+        "family": "LXGW WenKai Lite Medium, LXGW WenKai Lite",
+        "fallback": "KaiTi, STKaiti, serif",
+        "weight": 400,
+        "size_px": 56,
+        "line_height": 1.2,
+        "tracking": 0.0
+      },
+      "body": {
+        "family": "LXGW WenKai Lite",
+        "fallback": "KaiTi, STKaiti, serif",
+        "weight": 400,
+        "size_px": 28,
+        "line_height": 1.5,
+        "tracking": 0.0
+      },
+      "numeric": {
+        "family": "Source Serif 4, Georgia",
+        "fallback": "Cambria, Times New Roman, serif",
+        "weight": 400,
+        "size_px": 200,
+        "line_height": 1.0,
+        "tracking": -0.03
+      },
+      "caption": {
+        "family": "LXGW WenKai Lite",
+        "fallback": "KaiTi, STKaiti, serif",
+        "weight": 400,
+        "size_px": 18,
+        "line_height": 1.45,
+        "tracking": 0.0
+      }
+    }
+  },
+  "shape_language": "毛边的墨块、干笔飞白与洇开的墨点；浓墨是重点，淡墨是其余，朱印全套只盖一次；不用边框、卡片和分隔线",
+  "image_direction": "Quiet documentary photograph of one single subject from Chinese craft or nature, such as a sheet of paper, a bamboo culm, a bowl or a pair of working hands, soft overcast daylight, near-monochrome ink and rice-paper palette (#F1ECE1, #1D1C1A), subject small and placed to one side, at least two thirds calm empty background, matte texture, no props arranged for show, no lanterns, no clouds, no dragons, no red decoration, no text or watermarks.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "右侧竖排标题：一列不超过 8 字、最多两列，从右往左读",
+    "一浓一淡两笔：两段墨的长度就是占比",
+    "墨点流程：每一滴的面积等于数值，深色是要讲的那几步",
+    "穿过边界的物象：竹竿走进白纸、倒影落进水里，变化发生在边界上",
+    "一枚朱印：全套只盖一次，刻的是题眼那个字"
+  ],
+  "forbidden": [
+    "禁止堆砌山水、祥云、灯笼、龙纹、窗棂等符号",
+    "禁止第二枚印章，禁止把朱红用在图表、正文和线条上",
+    "禁止毛笔字效果字体、书法描边与做旧纸纹图片",
+    "禁止卡片、边框、投影与渐变色块",
+    "禁止竖排超过两列或一列超过 8 字",
+    "禁止正文小于 24px 或图注小于 18px"
+  ],
+  "motion_language": "claude",
+  "reference_images": [],
+  "kit": {
+    "order": 5,
+    "summary": "竖排楷体、浓淡墨与大面积空白，适合文化、手艺、品牌故事与安静的演讲",
+    "chart": {
+      "focus": "text",
+      "context": "#C2BCB0",
+      "context_line": "#8B867C",
+      "context_ramp": [
+        "#5F5A51",
+        "#8B867C",
+        "#C2BCB0",
+        "#DAD4C7"
+      ],
+      "bar_max": 52.0,
+      "rx": 0.0,
+      "focus_size": 32.0,
+      "line_width": 3.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 1.5,
+      "max_items": 6,
+      "texture": "brush"
+    },
+    "diagram": {
+      "marker": "circle",
+      "link_width": 2
+    },
+    "centered": false,
+    "vertical_titles": true,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 2,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: handmade paper, bamboo, unglazed clay and ink, soft overcast daylight from the left, one subject per picture, level camera, wide empty background",
+    "recommend": {
+      "exec-report": -3,
+      "product-launch": -1,
+      "keynote": 1.5,
+      "case-study": 0.5,
+      "pitch": -2,
+      "tech-talk": -1,
+      "training": -1,
+      "culture": 4,
+      "formal": -3,
+      "dense-data": -3,
+      "some-data": -1,
+      "few-numbers": 1,
+      "quotes": 1,
+      "tone-reflective": 2,
+      "tone-warm": 0.5,
+      "no-images": 0.5
+    }
+  }
+}

@@ -69,6 +69,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 
 - 页面标题是否真的被这张图证明。例如中间有一个月下降，就不能写"连续六个月回升"。
 - `cn-launch-stage` 每图最多 4 项（超出会提醒），旁边要配主倍数大数字。
+- `ink-space` 每图最多 6 项，重点项用浓墨而不是朱红。
 - `swiss-data` 每张数据页左下角要写来源和口径。
 
 ## 页面里的分组

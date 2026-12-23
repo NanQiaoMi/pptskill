@@ -15,6 +15,7 @@ thresholds are calibrated on the 32 flagship exemplars, which must stay silent.
 
 from __future__ import annotations
 
+import dataclasses
 import math
 import re
 import sys
@@ -238,6 +239,44 @@ _PATH_TOKEN_RE = re.compile(r"[MmLlHhVvCcSsQqTtAaZz]|[-+]?(?:\d+\.?\d*|\.\d+)(?:
 _PATH_ARGS = {"m": 2, "l": 2, "h": 1, "v": 1, "c": 6, "s": 4, "q": 4, "t": 2, "a": 7}
 
 
+def join_vertical(lines: list[TextLine]) -> list[TextLine]:
+    """Vertical titles as the eye reads them: characters stacked under each other are one line, and
+    neighbouring columns of one group are one title. Before finalize a column is one <text>, after
+    it every character has its own, so only their positions count."""
+    runs: list[list[TextLine]] = []
+    for line in lines:
+        last = runs[-1][-1] if runs else None
+        if (
+            last and len(last.text) == len(line.text) == 1
+            and last.group == line.group and last.size == line.size
+            and abs(last.left + last.right - line.left - line.right) <= 0.4 * line.size
+            and 0.8 * line.size <= line.baseline - last.baseline <= 2 * line.size
+        ):
+            runs[-1].append(line)
+        else:
+            runs.append([line])
+
+    def merged(parts: list[TextLine]) -> TextLine:
+        left, top, right, bottom = _bounds(parts)
+        text = "".join(part.text for part in parts)
+        return dataclasses.replace(parts[0], text=text, left=left, top=top, right=right, bottom=bottom)
+
+    out: list[TextLine] = []
+    title: TextLine | None = None  # the column just before this one, if the run before was a column
+    for run in runs:
+        if len(run) < 2:
+            out += run
+            title = None
+            continue
+        column = merged(run)
+        if title and title.group == column.group and title.size == column.size and 0 <= title.left - column.right < column.size:
+            out[-1] = merged([title, column])
+        else:
+            out.append(column)
+        title = out[-1]
+    return out
+
+
 def path_points(d: str) -> list[tuple[float, float]]:
     """End and control points of a path (enough for a bounding box)."""
     points: list[tuple[float, float]] = []
@@ -352,6 +391,7 @@ def _holds_text(shape: Shape, lines: list[TextLine]) -> bool:
 
 MARK_MIN_PX = 6.0  # thinner than this is a hairline rule, not a picture
 IMAGE_MIN_CANVAS_RATIO = 0.04
+MANY_MARKS = 12
 # type-art: one very large word or number, or a multi-line quote that fills the page
 TYPE_ART_MIN_PX = 72.0
 TYPE_ART_DISPLAY_PX = 40.0
@@ -402,7 +442,11 @@ def detect_visuals(root: ET.Element) -> set[str]:
         1 for node in child.iter() if node.get("marker-end")
     ) for child in root):
         found.add("diagram")  # rows joined only by thin arrows, as in a before/after diagram
-    if _table_grid(lines):
+    if any(dl._DIAGRAM_ID_RE.match(child.get("id") or "") and any(
+        (node.get("d") or "").count("M") >= MANY_MARKS for node in child.iter()
+    ) for child in root):
+        found.add("diagram")  # hundreds of dots or strokes merged into one shape to keep the page light
+    if _table_grid(join_vertical(lines)):
         found.add("table")
     display_area = sum(
         (line.right - line.left) * (line.bottom - line.top) for line in lines if line.size >= TYPE_ART_DISPLAY_PX
@@ -635,7 +679,7 @@ def page_blocks(root: ET.Element) -> list[PageBlock]:
         name = child.get("id") or ""
         wrapper = ET.Element("svg", dict(root.attrib))
         wrapper.append(child)
-        lines = text_lines(wrapper)
+        lines = join_vertical(text_lines(wrapper))
         drawn = [s for s in shapes(wrapper) if not _is_rule(s) and s.width < 0.75 * canvas_w]
         big = [line for line in lines if line.size >= BLOCK_DISPLAY_PX]
         piece = dl._CHART_GROUP_RE.match(name.casefold())

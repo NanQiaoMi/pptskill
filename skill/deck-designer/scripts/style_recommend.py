@@ -32,6 +32,7 @@ FLAGSHIPS = style_registry.flagships()
 @dataclass(frozen=True)
 class Facts:
     purpose: str = ""
+    topic: str = ""  # title, audience, notes and thesis
     tone_text: str = ""
     delivery: str = "presenter"
     data_density: float | None = None
@@ -51,8 +52,13 @@ class Rule:
         return {name: weight for name, weight in weights.items() if weight is not None}
 
 
+# Keywords are written in lower case; the text they are looked for in may not be.
 def _tone_has(*words: str) -> Callable[[Facts], bool]:
-    return lambda f: any(word in f.tone_text for word in words)
+    return lambda f: any(word in f.tone_text.casefold() for word in words)
+
+
+def _topic_has(*words: str) -> Callable[[Facts], bool]:
+    return lambda f: any(word in f.topic.casefold() for word in words)
 
 
 def _density(low: float | None, high: float | None) -> Callable[[Facts], bool]:
@@ -73,6 +79,9 @@ RULES: tuple[Rule, ...] = (
     Rule("case-study", "用途是客户案例", lambda f: f.purpose == "case-study"),
     Rule("pitch", "用途是融资路演", lambda f: f.purpose == "pitch"),
     Rule("tech-talk", "用途是技术分享", lambda f: f.purpose == "tech-talk"),
+    # --- subject and audience (brief.title / audience / notes, content_map.deck.thesis)
+    Rule("culture", "题材：文化 / 手艺 / 非遗", _topic_has("文化", "手艺", "手工艺", "非遗", "工匠", "匠人", "茶叶", "茶道", "诗词", "书画", "博物馆", "heritage", "handcraft")),
+    Rule("formal", "对象是董事会、财务或合规", _topic_has("董事会", "财务", "合规", "审计", "监管", "board of directors", "compliance", "audit")),
     # --- content_map.deck.data_density (numbers per 1,000 source characters)
     Rule("dense-data", "数据密度高（每千字 ≥ 60 个数字）", _density(60, None)),
     Rule("some-data", "数据密度中（每千字 30–60 个数字）", _density(30, 60)),
@@ -110,8 +119,10 @@ def facts_from(brief: dict[str, Any] | None, content_map: dict[str, Any] | None)
     tone_parts = [str(brief.get("tone") or "")]
     tone_parts.extend(str(t) for t in deck.get("tone") or [])
     delivery = (brief.get("delivery") or {}).get("mode") or "presenter"
+    topic = " ".join(str(v or "") for v in (brief.get("title"), brief.get("audience"), brief.get("notes"), deck.get("thesis")))
     return Facts(
         purpose=str(brief.get("purpose") or ""),
+        topic=topic,
         tone_text=" ".join(tone_parts),
         delivery=str(delivery),
         data_density=deck.get("data_density"),

@@ -101,9 +101,13 @@ def test_quadrant_points_follow_their_scores():
 @pytest.mark.parametrize("preset,kind", CASES)
 def test_only_the_focus_uses_the_accent(preset, kind):
     accent = PRESETS[preset]["palette"]["accent"].upper()
-    assert accent in diagram_kit.render(_data(kind), PRESETS[preset]).svg
+    lit = diagram_kit.render(_data(kind), PRESETS[preset]).svg
     plain = diagram_kit.render(_data(kind, focus=""), PRESETS[preset])
     assert accent not in plain.svg and plain.warnings
+    if chart_kit.build_theme(PRESETS[preset]).accent == accent:
+        assert accent in lit
+    else:  # the style focuses in ink and keeps its accent for something else
+        assert accent not in lit and lit != plain.svg
 
 
 @pytest.mark.parametrize("kind,extra,message", [

@@ -1,0 +1,520 @@
+{
+ "deck": "m14n2-essay",
+ "canvas": "ppt169",
+ "language": "zh-CN",
+ "motion_language": "claude",
+ "slides": [
+  {
+   "id": "01_cover",
+   "role": "cover",
+   "archetype": "cover-hero",
+   "message": "好软件应该在该停的地方让人停下来。",
+   "content_units": [
+    "u23"
+   ],
+   "fit_reason": "封面页：标题里的\"慢\"字放大成画面。",
+   "content": {
+    "headline": "慢一点的工具",
+    "support": [
+     "好软件，会在该停的地方让你停下来"
+    ]
+   },
+   "hierarchy": [
+    "headline",
+    "stroke",
+    "mark",
+    "resume",
+    "subtitle"
+   ],
+   "density": "anchor",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "headline",
+      "role": "hero"
+     },
+     {
+      "id": "stroke",
+      "role": "secondary"
+     },
+     {
+      "id": "mark",
+      "role": "supporting"
+     },
+     {
+      "id": "resume",
+      "role": "supporting"
+     },
+     {
+      "id": "subtitle",
+      "role": "supporting"
+     }
+    ],
+    "transition": "none"
+   },
+   "notes": "安静开场，停两秒再说话。",
+   "design_intent": {
+    "focal": "慢一点的工具",
+    "feeling": "好奇",
+    "reading_path": "media→headline→support",
+    "whitespace": "generous"
+   },
+   "copy": {
+    "headline": "慢一点的工具",
+    "hero": "慢一点的工具",
+    "support": [
+     "好软件，会在该停的地方让你停下来"
+    ],
+    "emphasis": []
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "一笔墨走到一半停下，印章盖在空处"
+   }
+  },
+  {
+   "id": "02_speed",
+   "role": "content",
+   "archetype": "statement",
+   "message": "过去十年，软件几乎只追求一个指标：快。",
+   "content_units": [
+    "u03",
+    "u05"
+   ],
+   "fit_reason": "一个判断、一个字，撑满一页就够。",
+   "content": {
+    "headline": "十年只求一个快",
+    "support": [
+     "每一次停顿，都被视为流失的信号"
+    ]
+   },
+   "hierarchy": [
+    "headline",
+    "speed-diagram",
+    "support"
+   ],
+   "density": "anchor",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "headline",
+      "role": "hero"
+     },
+     {
+      "id": "speed-diagram",
+      "role": "secondary"
+     },
+     {
+      "id": "support",
+      "role": "supporting"
+     }
+    ],
+    "transition": "default",
+    "why": "同一话题继续"
+   },
+   "notes": "说完\"快\"停一下。",
+   "copy": {
+    "headline": "十年只求一个快",
+    "hero": "快",
+    "support": [
+     "每一次停顿，都被视为流失的信号"
+    ],
+    "emphasis": []
+   },
+   "design_intent": {
+    "focal": "快",
+    "feeling": "紧张",
+    "reading_path": "media→headline→support",
+    "whitespace": "generous"
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "满页横线没有一处空隙"
+   }
+  },
+  {
+   "id": "03_craftsman",
+   "role": "content",
+   "archetype": "pull-quote",
+   "message": "适度的阻力让人保持思考。",
+   "content_units": [
+    "u09",
+    "u08"
+   ],
+   "fit_reason": "原文有真实引语，侧注补上木纹的画面。",
+   "content": {
+    "headline": "工具太顺手的时候，手就不思考了",
+    "support": [
+     "做了三十年家具的老师傅"
+    ]
+   },
+   "hierarchy": [
+    "headline",
+    "media",
+    "attribution"
+   ],
+   "density": "breathing",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "headline",
+      "role": "hero"
+     },
+     {
+      "id": "media",
+      "role": "secondary"
+     },
+     {
+      "id": "attribution",
+      "role": "supporting"
+     }
+    ],
+    "transition": "section",
+    "why": "情绪从紧张转到温暖，故事在这里转折"
+   },
+   "notes": "用木匠的故事过渡到软件。",
+   "copy": {
+    "headline": "工具太顺手的时候，手就不思考了",
+    "hero": "手就不思考了",
+    "support": [
+     "做了三十年家具的老师傅"
+    ],
+    "emphasis": []
+   },
+   "design_intent": {
+    "focal": "手就不思考了",
+    "feeling": "温暖",
+    "reading_path": "media→headline→support",
+    "whitespace": "generous"
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "木纹绕过木结，阻力让人看见走向"
+   }
+  },
+  {
+   "id": "04_good_friction",
+   "role": "content",
+   "archetype": "editorial-spread",
+   "message": "撤回、确认、审查都是有意保留的摩擦，为了让人多想一秒。",
+   "content_units": [
+    "u10",
+    "u11"
+   ],
+   "fit_reason": "一个主张带三个例子，主张占大头，例子退到侧栏。",
+   "content": {
+    "headline": "动手之前，多想一秒",
+    "support": [
+     "撤回倒计时、确认框、审查"
+    ]
+   },
+   "hierarchy": [
+    "headline",
+    "row-1",
+    "row-2",
+    "row-3"
+   ],
+   "density": "breathing",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "headline",
+      "role": "hero"
+     },
+     {
+      "id": "row-1",
+      "role": "secondary"
+     },
+     {
+      "id": "row-2",
+      "role": "supporting"
+     },
+     {
+      "id": "row-3",
+      "role": "supporting"
+     }
+    ],
+    "transition": "default",
+    "why": "同一话题继续"
+   },
+   "notes": "三个例子都是大家每天遇到的。",
+   "copy": {
+    "headline": "动手之前，多想一秒",
+    "hero": "多想一秒",
+    "support": [
+     "撤回倒计时、确认框、审查"
+    ],
+    "emphasis": []
+   },
+   "design_intent": {
+    "focal": "多想一秒",
+    "feeling": "释然",
+    "reading_path": "media→headline→support",
+    "whitespace": "generous"
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "三笔墨都在中间断开，空处写着停顿"
+   }
+  },
+  {
+   "id": "05_lost_pauses",
+   "role": "content",
+   "archetype": "two-column-compare",
+   "message": "每一处便利都换走了一次停下来想的机会。",
+   "content_units": [
+    "u12",
+    "u13",
+    "u14",
+    "u15"
+   ],
+   "fit_reason": "三组得失，立场在失去这一边，所以收窄得到、铺开失去。",
+   "content": {
+    "headline": "省下一步，少一次停顿",
+    "support": [
+     "得到的便利和一起消失的停顿"
+    ]
+   },
+   "hierarchy": [
+    "headline",
+    "gained",
+    "lost"
+   ],
+   "density": "breathing",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "headline",
+      "role": "hero"
+     },
+     {
+      "id": "gained",
+      "role": "secondary"
+     },
+     {
+      "id": "lost",
+      "role": "supporting"
+     }
+    ],
+    "transition": "default",
+    "why": "同一话题继续"
+   },
+   "notes": "不是批评这些功能，是看清代价。",
+   "copy": {
+    "headline": "省下一步，少一次停顿",
+    "hero": "少一次停顿",
+    "support": [
+     "得到的便利和一起消失的停顿"
+    ],
+    "emphasis": []
+   },
+   "design_intent": {
+    "focal": "少一次停顿",
+    "feeling": "冷静",
+    "reading_path": "media→headline→support",
+    "whitespace": "generous"
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "上排实心是便利，下排空心是失去的停顿"
+   }
+  },
+  {
+   "id": "06_good_slow",
+   "role": "content",
+   "archetype": "three-pillar",
+   "message": "好的慢只在不可逆前出现、给出信息、熟手可以跳过。",
+   "content_units": [
+    "u18"
+   ],
+   "fit_reason": "恰好三个特征；用第二个特征里的例子当主角，避免三栏等权。",
+   "content": {
+    "headline": "好的慢，告诉你后果",
+    "support": [
+     "会收到这封邮件"
+    ]
+   },
+   "hierarchy": [
+    "metric",
+    "headline",
+    "people-diagram",
+    "traits"
+   ],
+   "density": "breathing",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "metric",
+      "role": "hero"
+     },
+     {
+      "id": "headline",
+      "role": "secondary"
+     },
+     {
+      "id": "people-diagram",
+      "role": "supporting"
+     },
+     {
+      "id": "traits",
+      "role": "supporting"
+     }
+    ],
+    "transition": "default",
+    "why": "同一话题继续"
+   },
+   "notes": "1,200 人的例子最容易记住。",
+   "copy": {
+    "headline": "好的慢，告诉你后果",
+    "hero": "1,200 人",
+    "support": [
+     "会收到这封邮件"
+    ],
+    "emphasis": []
+   },
+   "design_intent": {
+    "focal": "1,200 人",
+    "feeling": "专注",
+    "reading_path": "media→headline→support",
+    "whitespace": "generous"
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "一千二百个墨点，一点就是一个收件人"
+   }
+  },
+  {
+   "id": "07_question",
+   "role": "content",
+   "archetype": "callout-focus",
+   "message": "设计评审时多问一句：省掉之后，用户还有机会改主意吗？",
+   "content_units": [
+    "u20",
+    "u21"
+   ],
+   "fit_reason": "整页只留一个问题，让听众自己回答。",
+   "content": {
+    "headline": "省掉以后，还能反悔吗",
+    "support": [
+     "这一步省掉之后，用户还有机会改主意吗？"
+    ]
+   },
+   "hierarchy": [
+    "headline",
+    "media",
+    "support"
+   ],
+   "density": "anchor",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "headline",
+      "role": "hero"
+     },
+     {
+      "id": "media",
+      "role": "secondary"
+     },
+     {
+      "id": "support",
+      "role": "supporting"
+     }
+    ],
+    "transition": "default",
+    "why": "同一话题继续"
+   },
+   "notes": "念完问题，留三秒沉默。",
+   "copy": {
+    "headline": "省掉以后，还能反悔吗",
+    "hero": "还能反悔吗",
+    "support": [
+     "这一步省掉之后，用户还有机会改主意吗？"
+    ],
+    "emphasis": []
+   },
+   "design_intent": {
+    "focal": "还能反悔吗",
+    "feeling": "好奇",
+    "reading_path": "media→headline→support",
+    "whitespace": "generous"
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "一笔墨走出去又折回来"
+   }
+  },
+  {
+   "id": "08_closing",
+   "role": "ending",
+   "archetype": "pull-quote",
+   "message": "快是手艺，慢是分寸。",
+   "content_units": [
+    "u22",
+    "u23"
+   ],
+   "fit_reason": "用原文结尾的引语收束，后半句放大。",
+   "content": {
+    "headline": "快是手艺，慢是分寸",
+    "support": [
+     "好工具，让你在该停的地方停下来"
+    ]
+   },
+   "hierarchy": [
+    "headline",
+    "fast",
+    "slow",
+    "support"
+   ],
+   "density": "anchor",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "headline",
+      "role": "hero"
+     },
+     {
+      "id": "fast",
+      "role": "secondary"
+     },
+     {
+      "id": "slow",
+      "role": "supporting"
+     },
+     {
+      "id": "support",
+      "role": "supporting"
+     }
+    ],
+    "transition": "section",
+    "why": "情绪从好奇转到释然，故事在这里转折"
+   },
+   "notes": "说完就结束，不加总结。",
+   "design_intent": {
+    "focal": "慢是分寸",
+    "feeling": "释然",
+    "reading_path": "media→headline→support",
+    "whitespace": "generous"
+   },
+   "copy": {
+    "headline": "快是手艺，慢是分寸",
+    "hero": "慢是分寸",
+    "support": [
+     "好工具，让你在该停的地方停下来"
+    ],
+    "emphasis": []
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "上面一笔飞白是快，下面一滴墨是慢"
+   }
+  }
+ ]
+}

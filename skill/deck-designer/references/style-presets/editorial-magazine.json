@@ -125,6 +125,7 @@
     "recommend": {
       "keynote": 2,
       "case-study": 3,
+      "culture": 1.5,
       "few-numbers": 1.5,
       "quotes": 2,
       "reading": 1,

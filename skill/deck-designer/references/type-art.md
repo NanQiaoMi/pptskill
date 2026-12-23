@@ -28,5 +28,5 @@ $PY "$TK" render "$DECK/diagrams/05_quote.json" --style "$DECK/style.json" \
 
 - 一套演示最多 2 页，且不要连着用；同一种做法不重复。
 - `crop` 不把字推出画布：引擎不接受出界的文字。
-- `vertical` 每列是一个文本框、每字一段换行，改字时逐字替换。`swiss-data` 用它会给出提醒。
+- `vertical` 导出时每列合成一个竖排文本框，在 PowerPoint 里直接改字；标题若做逐字动画则不合并。`swiss-data` 用它会给出提醒。
 - 数字必须来自材料，`FACT_TRACE` 照常检查。

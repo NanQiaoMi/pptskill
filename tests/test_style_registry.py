@@ -41,7 +41,7 @@ def _edit(path: Path, change) -> None:
 
 
 def test_order_and_neutral_defaults() -> None:
-    assert style_registry.flagships()[:4] == ("keynote-apple", "editorial-magazine", "swiss-data", "cn-launch-stage")
+    assert style_registry.flagships()[:5] == ("keynote-apple", "editorial-magazine", "swiss-data", "cn-launch-stage", "ink-space")
     for unknown in (None, {}, "", "my-brand", {"preset": "swiss-minimal"}):
         assert style_registry.kit(unknown) == style_registry.NEUTRAL
 
