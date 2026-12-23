@@ -165,3 +165,22 @@ def test_recommended_for_people_and_history(topic: str) -> None:
 def test_not_recommended_for_the_board_or_dense_data() -> None:
     assert "woodcut" not in _rank(purpose="exec-report", topic="董事会：历史业绩复盘", tone_text="克制", data_density=70)[:3]
     assert "woodcut" not in _rank(purpose="product-launch", topic="新款耳机发布")[:3]
+
+
+@pytest.mark.parametrize(
+    ("topic", "told"),
+    [
+        ("A history of the harbour", True),
+        ("Harbour Histories", True),
+        ("The Historic Mill", True),
+        ("Version history and the history of the mill", True),
+        ("Order History redesign", False),
+        ("Git-history cleanup", False),
+        ("Historical data platform", False),
+    ],
+)
+def test_english_history_is_a_story_not_a_log(topic: str, told: bool) -> None:
+    rule = next(r for r in style_recommend.RULES if r.id == "history")
+    assert rule.test(style_recommend.Facts(topic=topic)) is told
+    if told:
+        assert _rank(purpose="keynote", topic=topic)[0] == "woodcut"
