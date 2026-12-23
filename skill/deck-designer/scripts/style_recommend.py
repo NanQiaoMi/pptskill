@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Content-driven flagship style recommendation (M12.4).
 
-Scores the four flagship Style DNAs from what the material actually is:
+Scores the flagship Style DNAs from what the material actually is:
 ``brief.json`` (purpose, tone words, delivery mode) and the deck-level facts
 of ``content_map.json`` (data density, quote ratio, tone, image availability).
 
-The scoring is a plain, readable weight table (``RULES``) — no black box.
+The scoring is a plain, readable weight table — no black box: ``RULES`` names the signals, and
+each preset's ``kit.recommend`` gives the points it gets for them.
 ``references/style-presets/recommend.md`` documents the same table and a test
 keeps the two in sync (``--table`` prints it).
 """
@@ -19,8 +20,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
-FLAGSHIPS = ("keynote-apple", "editorial-magazine", "swiss-data", "cn-launch-stage")
-SHORT = {"keynote-apple": "KA", "editorial-magazine": "EM", "swiss-data": "SD", "cn-launch-stage": "CN"}
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import style_registry  # noqa: E402
+
+FLAGSHIPS = style_registry.flagships()
 
 
 @dataclass(frozen=True)
@@ -35,9 +41,14 @@ class Facts:
 
 @dataclass(frozen=True)
 class Rule:
+    id: str  # the key of this signal in a preset's `kit.recommend`
     signal: str  # human-readable condition, shown in reasons and in recommend.md
     test: Callable[[Facts], bool]
-    deltas: dict[str, float]
+
+    @property
+    def deltas(self) -> dict[str, float]:
+        weights = {name: style_registry.kit(name).recommend.get(self.id) for name in FLAGSHIPS}
+        return {name: weight for name, weight in weights.items() if weight is not None}
 
 
 def _tone_has(*words: str) -> Callable[[Facts], bool]:
@@ -55,39 +66,32 @@ def _density(low: float | None, high: float | None) -> Callable[[Facts], bool]:
 
 RULES: tuple[Rule, ...] = (
     # --- purpose (brief.purpose)
-    Rule("用途是经营复盘 / 进展汇报", lambda f: f.purpose in {"exec-report", "status-briefing"}, {"swiss-data": 3, "keynote-apple": 1}),
-    Rule("用途是产品发布", lambda f: f.purpose == "product-launch", {"cn-launch-stage": 3, "keynote-apple": 2}),
-    Rule("用途是主题演讲", lambda f: f.purpose == "keynote", {"editorial-magazine": 2, "keynote-apple": 2}),
-    Rule("用途是培训课程", lambda f: f.purpose == "training", {"keynote-apple": 3, "swiss-data": 1}),
-    Rule("用途是客户案例", lambda f: f.purpose == "case-study", {"editorial-magazine": 3, "swiss-data": 1}),
-    Rule("用途是融资路演", lambda f: f.purpose == "pitch", {"keynote-apple": 2, "swiss-data": 1, "cn-launch-stage": 1}),
-    Rule("用途是技术分享", lambda f: f.purpose == "tech-talk", {"swiss-data": 2, "keynote-apple": 2}),
+    Rule("exec-report", "用途是经营复盘 / 进展汇报", lambda f: f.purpose in {"exec-report", "status-briefing"}),
+    Rule("product-launch", "用途是产品发布", lambda f: f.purpose == "product-launch"),
+    Rule("keynote", "用途是主题演讲", lambda f: f.purpose == "keynote"),
+    Rule("training", "用途是培训课程", lambda f: f.purpose == "training"),
+    Rule("case-study", "用途是客户案例", lambda f: f.purpose == "case-study"),
+    Rule("pitch", "用途是融资路演", lambda f: f.purpose == "pitch"),
+    Rule("tech-talk", "用途是技术分享", lambda f: f.purpose == "tech-talk"),
     # --- content_map.deck.data_density (numbers per 1,000 source characters)
-    Rule("数据密度高（每千字 ≥ 60 个数字）", _density(60, None), {"swiss-data": 3}),
-    Rule("数据密度中（每千字 30–60 个数字）", _density(30, 60), {"swiss-data": 1.5}),
-    Rule("几乎没有数字（每千字 < 10 个）", _density(None, 10), {"editorial-magazine": 1.5, "keynote-apple": 1, "swiss-data": -1}),
+    Rule("dense-data", "数据密度高（每千字 ≥ 60 个数字）", _density(60, None)),
+    Rule("some-data", "数据密度中（每千字 30–60 个数字）", _density(30, 60)),
+    Rule("few-numbers", "几乎没有数字（每千字 < 10 个）", _density(None, 10)),
     # --- content_map.deck.quote_ratio
-    Rule("引语占比 ≥ 10%", lambda f: (f.quote_ratio or 0) >= 0.1, {"editorial-magazine": 2}),
+    Rule("quotes", "引语占比 ≥ 10%", lambda f: (f.quote_ratio or 0) >= 0.1),
     # --- brief.delivery.mode
-    Rule("阅读型交付（不上台讲）", lambda f: f.delivery == "reading", {"swiss-data": 1.5, "editorial-magazine": 1, "keynote-apple": -1, "cn-launch-stage": -1.5}),
-    Rule("自动播放 / 视频", lambda f: f.delivery in {"self-running", "video"}, {"cn-launch-stage": 1, "keynote-apple": 1}),
+    Rule("reading", "阅读型交付（不上台讲）", lambda f: f.delivery == "reading"),
+    Rule("self-running", "自动播放 / 视频", lambda f: f.delivery in {"self-running", "video"}),
     # --- tone words (brief.tone free text + content_map.deck.tone enum)
-    Rule("语气：数据 / 结论 / 克制 / 严谨", _tone_has("数据", "结论", "克制", "严谨", "客观", "analytical", "sober"), {"swiss-data": 1.5}),
-    Rule("语气：安静 / 思辨 / 留白 / 人情味", _tone_has("安静", "思辨", "留白", "人情味", "叙事", "reflective"), {"editorial-magazine": 1.5}),
-    Rule("语气：温暖", _tone_has("温暖", "warm"), {"editorial-magazine": 1, "keynote-apple": 0.5}),
-    Rule("语气：张力 / 震撼 / 舞台感", _tone_has("张力", "震撼", "舞台", "激动", "inspiring", "celebratory", "urgent"), {"cn-launch-stage": 2}),
-    Rule("语气：简洁 / 步骤清楚 / 耐心", _tone_has("简洁", "步骤", "耐心", "可操作", "instructional"), {"keynote-apple": 1.5}),
+    Rule("tone-rigorous", "语气：数据 / 结论 / 克制 / 严谨", _tone_has("数据", "结论", "克制", "严谨", "客观", "analytical", "sober")),
+    Rule("tone-reflective", "语气：安静 / 思辨 / 留白 / 人情味", _tone_has("安静", "思辨", "留白", "人情味", "叙事", "reflective")),
+    Rule("tone-warm", "语气：温暖", _tone_has("温暖", "warm")),
+    Rule("tone-dramatic", "语气：张力 / 震撼 / 舞台感", _tone_has("张力", "震撼", "舞台", "激动", "inspiring", "celebratory", "urgent")),
+    Rule("tone-instructional", "语气：简洁 / 步骤清楚 / 耐心", _tone_has("简洁", "步骤", "耐心", "可操作", "instructional")),
     # --- content_map.deck.image_availability
-    Rule("有原文图片或计划生图", lambda f: f.image_availability in {"source-images", "generate"}, {"editorial-magazine": 0.5, "cn-launch-stage": 0.5, "keynote-apple": 0.5}),
-    Rule("无图可用", lambda f: f.image_availability == "none", {"swiss-data": 0.5}),
+    Rule("has-images", "有原文图片或计划生图", lambda f: f.image_availability in {"source-images", "generate"}),
+    Rule("no-images", "无图可用", lambda f: f.image_availability == "none"),
 )
-
-ONE_LINERS = {
-    "keynote-apple": "浅色画廊舞台、一页一个想法，适合需要讲清楚步骤或产品的现场讲解",
-    "editorial-magazine": "杂志式衬线排版与大留白，适合观点、叙事与带引语的长文",
-    "swiss-data": "数据新闻式网格与直接标注图表，适合数字多、要下结论的汇报",
-    "cn-launch-stage": "深色发布会舞台与受控光效，适合要制造张力的发布与路演",
-}
 
 
 @dataclass
@@ -97,7 +101,7 @@ class StyleScore:
     reasons: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
-        return {"preset": self.preset, "score": round(self.score, 2), "reasons": self.reasons, "summary": ONE_LINERS[self.preset]}
+        return {"preset": self.preset, "score": round(self.score, 2), "reasons": self.reasons, "summary": style_registry.kit(self.preset).summary}
 
 
 def facts_from(brief: dict[str, Any] | None, content_map: dict[str, Any] | None) -> Facts:
@@ -154,12 +158,12 @@ def render_markdown(scores: list[StyleScore]) -> str:
     for rank, item in enumerate(scores, 1):
         label = f"`{item.preset}`" + (" **推荐**" if rank == 1 else "")
         why = "；".join(item.reasons) or "没有命中的信号"
-        lines.append(f"| {rank} | {label} | {item.score:g} | {ONE_LINERS[item.preset]}。{why} |")
+        lines.append(f"| {rank} | {label} | {item.score:g} | {style_registry.kit(item.preset).summary}。{why} |")
     return "\n".join(lines) + "\n"
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Rank the 4 flagship styles from brief.json + content_map.json")
+    parser = argparse.ArgumentParser(description="Rank the flagship styles from brief.json + content_map.json")
     parser.add_argument("deck_dir", nargs="?", type=Path)
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--table", action="store_true", help="print the weight table (as in recommend.md)")

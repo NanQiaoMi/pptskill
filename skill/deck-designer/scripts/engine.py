@@ -31,6 +31,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 from slide_selector import format_slide_scope, resolve_slide_ids  # noqa: E402
+from style_registry import flagships  # noqa: E402
 from validate import resolve_morph_pairs, validate_file  # noqa: E402
 
 ENGINE_VERSION = "6.11.0"
@@ -43,12 +44,7 @@ STYLES_DNA_DIR = SKILL_DIR / "references" / "styles"
 DEFAULT_EXEMPLARS_DIR = SKILL_DIR / "references" / "exemplars"
 EXEMPLAR_FULL_SVG_MAX_BYTES = 12 * 1024
 EXEMPLAR_EXCERPT_MAX_CHARS = 6000
-FLAGSHIP_PRESETS = (
-    "keynote-apple",
-    "editorial-magazine",
-    "swiss-data",
-    "cn-launch-stage",
-)
+FLAGSHIP_PRESETS = flagships()
 TYPOGRAPHY_ROLE_ORDER = ("display", "heading", "body", "numeric", "caption")
 GENERIC_CSS_FONT_FAMILIES = frozenset(
     {

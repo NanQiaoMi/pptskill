@@ -35,7 +35,8 @@ if str(SCRIPT_DIR) not in sys.path:
 import chart_kit  # noqa: E402
 import diagram_kit as dk  # noqa: E402
 import page_visuals  # noqa: E402
-from chart_kit import FLAGSHIPS, PRESET_DIR, _n  # noqa: E402
+import style_registry  # noqa: E402
+from chart_kit import FLAGSHIPS, _n  # noqa: E402
 from diagram_kit import DiagramError as TypeArtError  # noqa: E402
 
 W, H = 1280.0, 720.0
@@ -279,20 +280,20 @@ def render(raw: dict[str, Any], style: dict[str, Any], *, bottom: float = BOTTOM
     art_id = str(raw.get("id") or "type-art")
     if not re.fullmatch(r"type-art|[a-z][a-z0-9-]*-type", art_id):
         raise TypeArtError(f"id {art_id!r} must be `type-art` or end in `-type`")
-    preset, theme = str(style.get("preset", "")), chart_kit.build_theme(style)
+    kit, theme = style_registry.kit(style), chart_kit.build_theme(style)
     font = dk.heading_font(style, "display")
-    look = dk.LOOKS.get(preset, dk.Look())
+    look = dk.look_of(style)
     sheet = dk.Sheet(art_id, (0.0, 0.0, W, H), theme, look, 1.0, [], "", raw)
     role = (style.get("type", {}).get("roles") or {}).get("display") or {}
     page = Page(
         sheet, raw, float(style.get("grid", {}).get("margin_x", 80)), font, int(role.get("weight", 700)),
-        font.lstrip("'\"").casefold().startswith(("source serif", "georgia", "noto serif")), preset == "cn-launch-stage", min(bottom, BOTTOM),
+        font.lstrip("'\"").casefold().startswith(("source serif", "georgia", "noto serif")), kit.stage_titles, min(bottom, BOTTOM),
     )
     RECIPES[recipe](page)
     sheet.check()
     warnings = []
-    if recipe == "vertical" and preset == "swiss-data":
-        warnings.append("swiss-data 全程左对齐，竖排标题和它的网格冲突；建议换 contrast 或 glyph")
+    if recipe == "vertical" and not kit.vertical_titles:
+        warnings.append(f"{style['preset']} 全程左对齐，竖排标题和它的网格冲突；建议换 contrast 或 glyph")
     # The engine estimates lines up to 7% wider than we do.
     boxes = page.frames + [(l - 0.07 * (r - l), t - 8, r + 0.1 * (r - l), b + 0.3 * (b - t)) for (l, t, r, b), _ in sheet.texts]
     x, y = max(0.0, min(b[0] for b in boxes)), max(0.0, min(b[1] for b in boxes))
@@ -328,7 +329,7 @@ def specimen_page(name: str, style: dict[str, Any]) -> str:
 def write_specimens(out: Path) -> list[Path]:
     written = []
     for preset in FLAGSHIPS:
-        style = json.loads((PRESET_DIR / f"{preset}.json").read_text(encoding="utf-8"))
+        style = style_registry.read_preset(preset)
         folder = out / preset
         (folder / "svg_output").mkdir(parents=True, exist_ok=True)
         (folder / "style.json").write_text(json.dumps(style, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

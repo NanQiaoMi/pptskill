@@ -29,6 +29,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import style_registry  # noqa: E402
 from slide_selector import resolve_slide_ids  # noqa: E402
 from validate import wcag_contrast_ratio  # noqa: E402
 
@@ -3767,7 +3768,7 @@ def _check_asset_look(
         return
     problems = []
     preset = str(style.get("preset") or "")
-    limit = asset_plan.STYLE_BUDGETS.get(preset, asset_plan.DEFAULT_BUDGET)[1]
+    limit = style_registry.kit(preset).max_cutouts
     if len(distinct) > limit:
         problems.append(f"{len(distinct)} different assets (this style: at most {limit}); reuse one with reuse_of")
     if not asset_plan.shared_direction(storyboard, style):

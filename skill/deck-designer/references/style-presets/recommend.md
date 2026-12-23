@@ -13,7 +13,7 @@ $PY "$SKILL_DIR/scripts/style_samples.py" "$DECK"               # 生成前 3 �
 
 每命中一条信号，就把表中的分数加到对应风格上；空格表示 0 分。同分时按
 keynote-apple → editorial-magazine → swiss-data → cn-launch-stage 的顺序排。
-规则源码在 `scripts/style_recommend.py` 的 `RULES`，下表由 `style_recommend.py --table` 生成，
+信号定义在 `scripts/style_recommend.py` 的 `RULES`，每套风格的分数写在各自预设的 `kit.recommend`；下表由 `style_recommend.py --table` 生成，
 测试会检查两者一致。
 
 | 信号 | `keynote-apple` | `editorial-magazine` | `swiss-data` | `cn-launch-stage` |

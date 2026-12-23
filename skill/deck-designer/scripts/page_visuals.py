@@ -28,6 +28,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import deck_lint as dl  # noqa: E402
+import style_registry  # noqa: E402
 
 CARRIERS = ("chart", "diagram", "image", "icon-set", "type-art", "table")
 
@@ -422,15 +423,11 @@ def detect_visuals(root: ET.Element) -> set[str]:
 NON_TEXT_VISUALS = frozenset({"chart", "diagram", "image", "icon-set"})
 
 
-# These styles replace generic icons with numerals, rules and charts (see their style DNA).
-ICON_FREE_STYLES = ("editorial-magazine", "swiss-data")
-
-
 def suggest_carriers(units: list[dict[str, Any]], style: dict[str, Any] | None = None) -> list[tuple[str, str]]:
     """Up to two (carrier, form) suggestions for the units of one page, most important unit first."""
     order = {"core": 0, "support": 1, "detail": 2}
     out: list[tuple[str, str]] = []
-    icon_free = str((style or {}).get("preset", "")) in ICON_FREE_STYLES
+    icon_free = not style_registry.kit(style).icons
     for unit in sorted(units, key=lambda u: order.get(str(u.get("weight")), 1)):
         for carrier, form in SHAPE_CARRIERS.get(str(unit.get("shape")), ()):
             if (carrier == "chart" and not unit.get("numbers")) or (carrier == "icon-set" and icon_free):

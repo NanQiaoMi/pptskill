@@ -19,6 +19,7 @@ for folder in (ROOT / "skill" / "deck-designer" / "scripts", ROOT / "evals"):
 import asset_kit  # noqa: E402
 import asset_plan  # noqa: E402
 import chart_kit  # noqa: E402
+import style_registry  # noqa: E402
 import deck_lint  # noqa: E402
 import fonts  # noqa: E402
 import motion_plan  # noqa: E402
@@ -61,7 +62,7 @@ def test_carried_asset_sits_inside_the_running_header_and_footer(tmp_path: Path)
 
 def test_style_supplies_the_shared_direction_when_the_deck_has_none() -> None:
     style = {"preset": "cn-launch-stage"}
-    assert asset_plan.shared_direction({}, style) == asset_plan.SET_DIRECTIONS["cn-launch-stage"]
+    assert asset_plan.shared_direction({}, style) == style_registry.kit("cn-launch-stage").set_direction != ""
     assert asset_plan.shared_direction({"imagery": {"set_direction": "own light"}}, style) == "own light"
     assert asset_plan.shared_direction({}, {}) == ""
 

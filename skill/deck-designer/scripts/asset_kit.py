@@ -38,6 +38,7 @@ if str(SCRIPT_DIR) not in sys.path:
 import asset_plan  # noqa: E402
 import deck_lint as dl  # noqa: E402
 import page_visuals as pv  # noqa: E402
+import style_registry  # noqa: E402
 from slide_selector import resolve_slide_ids  # noqa: E402
 
 RECIPES = ("hero-object", "corner-bleed", "title-backing", "beside-number", "overlap", "carry")
@@ -50,8 +51,6 @@ CONTENT_X, CONTENT_Y = 80.0, 64.0  # the flagship styles' content margins
 TEXT_GAP, SHAPE_GAP = 24.0, 16.0
 BLEED = 0.25
 BACKING_OPACITY = {"dark": 0.30, "light": 0.22}
-# Only this flagship style allows one soft light behind its main object (style DNA §3).
-GLOW_STYLES = frozenset({"cn-launch-stage"})
 
 # Lint thresholds, for a 1280px wide canvas.
 MIN_VISIBLE_EDGE = 90.0
@@ -505,7 +504,7 @@ def place_on_page(
         placement = carry(asset, page, earlier_height=seen[3] - seen[1])
     else:
         raise PlacementError(f"不认识的配方 {recipe!r}，可用：{', '.join(RECIPES)}")
-    placement.glow = recipe == "hero-object" and str(style.get("preset")) in GLOW_STYLES and not page.has_glow
+    placement.glow = recipe == "hero-object" and style_registry.kit(style).stage_light and not page.has_glow
     svg = write_group(
         svg, group_id, f"../images/{path.name}", placement,
         accent=str(palette.get("accent") or "#FFFFFF"), canvas=(page.width, page.height),

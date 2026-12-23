@@ -32,6 +32,7 @@ import deck_lint
 import engine
 import page_visuals
 import snapshot
+import style_registry
 import visual_idea
 from slide_selector import resolve_slide_ids
 
@@ -98,7 +99,7 @@ def pick_compositions(
         for s in slides[max(0, index - 2) : index]
     ]
     has_photo = any((i.get("kind") or "photo") == "photo" for i in slide.get("images") or [])
-    left_aligned = str(style.get("preset") or "") not in composition.CENTERED_STYLES
+    left_aligned = not style_registry.kit(style).centered
     present = str(slide.get("composition") or "")
     out, needs_picture = [], []
     for comp, why in composition.ranking(archetype, _page_units(slide, units), style, recent):

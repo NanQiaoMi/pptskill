@@ -49,6 +49,7 @@ if str(SCRIPT_DIR) not in sys.path:
 
 import asset_plan  # noqa: E402
 import engine  # noqa: E402
+import style_registry  # noqa: E402
 import validate  # noqa: E402
 
 REPO_ROOT = SCRIPT_DIR.parents[2]
@@ -82,7 +83,6 @@ ASPECT_DIMENSIONS: dict[str, tuple[int, int]] = {
 }
 
 PHOTO_JPEG_QUALITY = 90
-SHARP_EDGE_FLAGSHIP_PRESETS = frozenset({"editorial-magazine", "swiss-data", "keynote-apple"})
 _FULL_BLEED_ROLE_TOKENS = ("full-bleed", "full_bleed", "fullbleed", "bleed")
 _DIRECTION_TOKENS = ("left", "right", "top", "bottom")
 
@@ -402,9 +402,7 @@ def resolve_edge_fade(
     if isinstance(style, dict):
         if isinstance(style.get("image_edge_fade"), bool):
             return bool(style["image_edge_fade"])
-        preset = str(style.get("preset") or "").strip().casefold()
-        if preset in SHARP_EDGE_FLAGSHIP_PRESETS:
-            return False
+        return style_registry.kit(style).soft_image_edge
     return True
 
 

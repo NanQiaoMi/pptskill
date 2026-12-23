@@ -92,5 +92,47 @@
     "禁止嵌套容器或卡片套卡片"
   ],
   "motion_language": "apple",
-  "reference_images": []
+  "reference_images": [],
+  "kit": {
+    "order": 1,
+    "summary": "浅色画廊舞台、一页一个想法，适合需要讲清楚步骤或产品的现场讲解",
+    "chart": {
+      "context": "#C7C7CC",
+      "context_line": "#8E8E93",
+      "context_ramp": ["#8E8E93", "#B8B8BF", "#D2D2D7", "#E3E3E8"],
+      "bar_max": 24.0,
+      "rx": 2.0,
+      "focus_size": 28.0,
+      "line_width": 4.0,
+      "grid_lines": 0,
+      "baseline_width": 1.0
+    },
+    "diagram": {
+      "marker": "circle",
+      "centered": true
+    },
+    "centered": true,
+    "vertical_titles": true,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": true,
+    "soft_image_edge": false,
+    "max_photos": 2,
+    "max_cutouts": 2,
+    "set_direction": "Shared set: brushed anodized aluminum, optical white glass and matte ceramic, soft overhead diffused light with one gentle rim highlight, eye-level three-quarter camera",
+    "recommend": {
+      "exec-report": 1,
+      "product-launch": 2,
+      "keynote": 2,
+      "training": 3,
+      "pitch": 2,
+      "tech-talk": 2,
+      "few-numbers": 1,
+      "reading": -1,
+      "self-running": 1,
+      "tone-warm": 0.5,
+      "tone-instructional": 1.5,
+      "has-images": 0.5
+    }
+  }
 }

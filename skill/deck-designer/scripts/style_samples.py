@@ -21,18 +21,12 @@ from typing import Any, Iterable, Sequence
 from xml.sax.saxutils import escape as xml_escape
 
 from engine import canonical_font_stack
+from style_registry import PRESET_DIR, flagships
 from validate import validate_data, validate_file, wcag_contrast_ratio
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
 SKILL_DIR = SCRIPTS_DIR.parent
-PRESET_DIR = SKILL_DIR / "references" / "style-presets"
-
-FLAGSHIP_PRESETS = (
-    "keynote-apple",
-    "editorial-magazine",
-    "swiss-data",
-    "cn-launch-stage",
-)
+FLAGSHIP_PRESETS = flagships()
 
 LEGACY_PRESETS = (
     "swiss-minimal",
@@ -45,11 +39,7 @@ LEGACY_PRESETS = (
     "warm-humanist",
 )
 
-DEFAULT_PRESETS = (
-    "keynote-apple",
-    "editorial-magazine",
-    "swiss-data",
-)
+DEFAULT_PRESETS = FLAGSHIP_PRESETS[:3]
 
 ALL_PRESETS = FLAGSHIP_PRESETS + LEGACY_PRESETS
 
@@ -506,7 +496,9 @@ def load_preset(name_or_path: str | Path) -> dict[str, Any]:
     data = _read_json(path)
     if data is None:
         raise StyleSampleError(f"cannot read style JSON: {path}")
-    return _validate_style_dict(data, str(path))
+    style = _validate_style_dict(data, str(path))
+    style.pop("kit", None)  # belongs to the preset; a deck's style.json only names it
+    return style
 
 
 def _resolve_candidates(
@@ -4244,7 +4236,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--recommend",
         action="store_true",
-        help="print the content-driven ranking of the 4 flagship styles and exit",
+        help="print the content-driven ranking of the flagship styles and exit",
     )
     parser.add_argument(
         "--select",

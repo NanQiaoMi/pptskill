@@ -18,6 +18,7 @@ from __future__ import annotations
 import json
 import math
 import re
+import sys
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
@@ -25,47 +26,23 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit, urlunsplit
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import style_registry  # noqa: E402
+
 SECONDS_PER_IMAGE = 35  # measured on the local gateway for one 1K image
 PROBE_TIMEOUT = 6.0
 ORIGINAL_SUFFIXES = frozenset({".jpg", ".jpeg", ".png", ".webp"})
 ORIGINAL_MIN_EDGE = 1000  # below this a picture looks soft at half a slide on a projector
 LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
 
-# (max photos, max transparent assets) per deck; from each style DNA §6.
-STYLE_BUDGETS: dict[str, tuple[int, int]] = {
-    "cn-launch-stage": (2, 3),
-    "keynote-apple": (2, 2),
-    "editorial-magazine": (3, 2),
-    "swiss-data": (2, 0),
-}
-DEFAULT_BUDGET = (2, 1)
-
-# One shared look for every generated asset of a deck: material, light, camera.
-SET_DIRECTIONS: dict[str, str] = {
-    "cn-launch-stage": (
-        "Shared set: dark anodized titanium and smoked optical glass, one razor-thin cool rim light "
-        "from the upper right, slightly low three-quarter camera"
-    ),
-    "keynote-apple": (
-        "Shared set: brushed anodized aluminum, optical white glass and matte ceramic, soft overhead "
-        "diffused light with one gentle rim highlight, eye-level three-quarter camera"
-    ),
-    "editorial-magazine": (
-        "Shared set: handmade paper, unglazed ceramic, linen and dried botanicals, warm late-afternoon "
-        "window light from the left, calm eye-level camera"
-    ),
-    "swiss-data": (
-        "Shared set: concrete, steel and white plaster in desaturated tones, hard natural daylight, "
-        "straight frontal architectural camera"
-    ),
-}
-
 # How well an archetype carries each kind; pages below 2 are never suggested.
 PHOTO_FIT = {
     "cover-hero": 6, "split-media": 5, "full-bleed-overlay": 5, "editorial-spread": 4,
     "section-break": 2, "closing-cta": 2, "pull-quote": 2, "statement": 2,
 }
-SWISS_PHOTO_FIT = {"cover-hero": 6, "split-media": 4, "full-bleed-overlay": 4, "section-break": 2}
 CUTOUT_FIT = {
     "closing-cta": 5, "split-media": 4, "cover-hero": 4, "statement": 3,
     "section-break": 3, "big-kpi": 3, "callout-focus": 2,
@@ -119,7 +96,7 @@ def set_direction(storyboard: dict[str, Any]) -> str:
 
 def shared_direction(storyboard: dict[str, Any], style: dict[str, Any]) -> str:
     """The deck's own direction, else the style's: hand-written slots still get one material and light."""
-    return set_direction(storyboard) or SET_DIRECTIONS.get(str(style.get("preset") or ""), "")
+    return set_direction(storyboard) or style_registry.kit(style).set_direction
 
 
 def image_file(deck: Path, image: dict[str, Any]) -> Path:
@@ -262,14 +239,14 @@ def estimate_seconds(images: int, concurrency: int) -> int:
     return math.ceil(images / max(1, concurrency)) * SECONDS_PER_IMAGE
 
 
-def _fit(slide: dict[str, Any], kind: str, preset: str, shapes: set[str]) -> int:
+def _fit(slide: dict[str, Any], kind: str, kit: style_registry.Kit, shapes: set[str]) -> int:
     carrier = str((slide.get("visual") or {}).get("carrier") or "")
     if carrier in CARRIERS_WITHOUT_IMAGE:
         return 0
     archetype = str(slide.get("archetype"))
     if kind == "cutout":
         return 0 if slide.get("density") == "dense" else CUTOUT_FIT.get(archetype, 0)
-    base = (SWISS_PHOTO_FIT if preset == "swiss-data" else PHOTO_FIT).get(archetype, 0)
+    base = (PHOTO_FIT if kit.photo_fit is None else kit.photo_fit).get(archetype, 0)
     if carrier == "image":
         base += 4
     if "case" in shapes:
@@ -303,13 +280,14 @@ def suggest_assets(deck_dir: Path | str) -> AssetPlan:
     if not slides:
         raise ValueError(f"No readable storyboard.json with slides in {deck}")
     preset = str(_load(deck / "style.json").get("preset") or "")
+    kit = style_registry.kit(preset)
     units = {
         str(u.get("id")): str(u.get("shape"))
         for u in _load(deck / "content_map.json").get("units") or []
         if isinstance(u, dict)
     }
     mode = imagery_mode(deck) or "auto"
-    plan = AssetPlan(mode=mode, set_direction=set_direction(board) or SET_DIRECTIONS.get(preset, ""))
+    plan = AssetPlan(mode=mode, set_direction=set_direction(board) or kit.set_direction)
     plan.originals = find_originals(deck)
     if mode == "none":
         plan.note = "用户选择不要生图。"
@@ -319,7 +297,7 @@ def suggest_assets(deck_dir: Path | str) -> AssetPlan:
     plan.existing = len(used)
     taken = {str(s.get("id")) for s in slides if s.get("images")}
     ids = {str(i.get("id")) for i in used}
-    max_photo, max_cutout = STYLE_BUDGETS.get(preset, DEFAULT_BUDGET)
+    max_photo, max_cutout = kit.max_photos, kit.max_cutouts
     if mode == "photo-only":
         max_cutout = 0
     # Never more than half the pages, so images stay the exception that marks key pages.
@@ -330,7 +308,7 @@ def suggest_assets(deck_dir: Path | str) -> AssetPlan:
         ranked = []
         for index, slide in enumerate(slides):
             shapes = {units.get(str(u), "") for u in slide.get("content_units") or []}
-            score = _fit(slide, kind, preset, shapes)
+            score = _fit(slide, kind, kit, shapes)
             if score >= 2 and str(slide.get("id")) not in taken:
                 ranked.append((-score, index, slide))
         for _, index, slide in sorted(ranked, key=lambda r: r[:2])[: max(0, min(quota, room))]:
@@ -340,7 +318,7 @@ def suggest_assets(deck_dir: Path | str) -> AssetPlan:
                 continue
             if kind == "photo":
                 role, aspect, safe = PHOTO_LAYOUT.get(archetype, ("hero-visual", "4:3", "none"))
-                if preset == "cn-launch-stage" and archetype in ("cover-hero", "closing-cta"):
+                if kit.stage_titles and archetype in ("cover-hero", "closing-cta"):
                     safe = "top"  # centred stage titles sit in the upper two thirds
                 purpose = "定下整份 deck 的气氛" if archetype == "cover-hero" else "让观众看到这页说的场景"
                 entry = {"id": image_id, "role": role, "kind": kind, "aspect": aspect, "safe_zone": safe}
