@@ -521,6 +521,7 @@ $PY "$SKILL_DIR/scripts/engine.py" g4-verify "$DECK" --md "$DECK/validation/visu
 | ⑤–⑥ 有示意图的页 | `references/diagrams.md` | 6 种示意图的数据格式、选型与生成命令 |
 | ⑤–⑥ 引语、观点、章节页 | `references/type-art.md` | 4 种文字画面的做法与限制 |
 | ⑤–⑥ 封面与重点页 | `references/visual-ideas.md` | 画面立意的写法、5 种画法与反例 |
+| ⑥ 需要手工感画面时 | `references/textures.md` | 7 种画材（网点、笔触、淡墨、刀痕、剪边、叠层线稿、放射线）的数据格式 |
 | ⑥b 动效 | `references/motion/README.md`（已在阶段 ⑤ 加载，按需复核） | 动效编译、预演与 G3 验收 |
 | ⑦b 自检与评审 | `references/qa-checklist.md` + `references/visual-review.md` | 三层自检、8 维评分锚点与反注水规则 |
 
