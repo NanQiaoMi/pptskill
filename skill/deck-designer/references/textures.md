@@ -16,13 +16,15 @@ $PY "$SKILL_DIR/scripts/texture_kit.py" render "$DECK/diagrams/01_x.json" --styl
 | `isometric` | 叠层线稿，带引线和编号 | `box`、`layers`（2–5 层，`name` 必填、`note` 可选） | `focus`：重点层的名称 |
 | `drops` | 一排墨点，面积等于数值，带名称和标签 | `box`、`items`（2–6 项，`name`、`value` 必填） | 每项 `label` 显示文字、`dark` 是否浓墨 |
 | `seal` | 一枚朱印，刻一个字 | `box`（边长 40–96 的正方形）、`text` | — |
+| `overprint` | 两种墨叠印，重叠处变深 | `box` | `share` 0.05–0.95：两个圆，重叠面积占一个圆的比例；或 `items`（2–6 项，`name`、`a`、`b`）加 `left` / `right`：同一根条上深色是两数共有、露出的颜色是谁多 |
 | `rays` | 半圆放射线，一根对应一格 | `box` | `count` 8–120、`lit` 亮起几根 |
 
 - `color` 可选 `ink`、`accent`、`muted`、`context`，不接受色值。
 - `id` 默认 `texture-diagram`，自定义须以 `-diagram` 结尾；分镜里 `visual.carrier` 写 `diagram`。
 - 换 `seed` 就换一只手：形状大小不变，只有手工痕迹不同。
 - 画材是画法，不是装饰。先按 `references/visual-ideas.md` 想清楚这页要说什么，再选画材。
-- `ink-space` 用 `brush`、`wash`、`drops`、`seal`；其余 4 套旗舰风格不用画材铺底，它们的禁用清单仍然有效。
+- `ink-space` 用 `brush`、`wash`、`drops`、`seal`；`riso-duotone` 用 `halftone`、`overprint`；其余 4 套旗舰风格不用画材铺底，它们的禁用清单仍然有效。
+- 自己画叠印时，用 `texture_kit.overlap(形状, 另一个凸多边形)` 求真正重叠的部分，颜色用 `chart_kit.overprint(蓝, 红, 纸)`。
 - `seal` 只给 `ink-space` 用，全套一枚。
 
 ## 图表

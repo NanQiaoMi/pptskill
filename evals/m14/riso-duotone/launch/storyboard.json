@@ -1,0 +1,510 @@
+{
+ "deck": "m14n3-launch",
+ "canvas": "ppt169",
+ "language": "zh-CN",
+ "motion_language": "material",
+ "slides": [
+  {
+   "id": "01_cover",
+   "role": "cover",
+   "archetype": "cover-hero",
+   "message": "声屿 Aria 让人在喧嚣里听清自己想听的声音。",
+   "content_units": [
+    "u10"
+   ],
+   "fit_reason": "封面页。",
+   "content": {
+    "headline": "声屿 Aria",
+    "support": [
+     "听清自己想听的声音"
+    ]
+   },
+   "hierarchy": [
+    "headline",
+    "island",
+    "media"
+   ],
+   "density": "anchor",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "headline",
+      "role": "hero"
+     },
+     {
+      "id": "island",
+      "role": "secondary"
+     },
+     {
+      "id": "media",
+      "role": "supporting"
+     },
+     {
+      "id": "subtitle",
+      "role": "supporting"
+     }
+    ],
+    "transition": "none"
+   },
+   "notes": "暗场，等三秒。",
+   "design_intent": {
+    "focal": "声屿 Aria",
+    "feeling": "好奇",
+    "reading_path": "hero→media→support",
+    "whitespace": "generous"
+   },
+   "copy": {
+    "headline": "声屿 Aria",
+    "hero": "声屿 Aria",
+    "support": [
+     "听清自己想听的声音"
+    ],
+    "emphasis": []
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "蓝色的岛站在红色的噪声海里"
+   }
+  },
+  {
+   "id": "02_commute",
+   "role": "content",
+   "archetype": "big-kpi",
+   "message": "通勤者每天在地铁公交上度过 72 分钟，噪声 75–85 分贝。",
+   "content_units": [
+    "u02",
+    "u03"
+   ],
+   "fit_reason": "一个带单位的时长，发布会大字报。",
+   "content": {
+    "headline": "每天，在 75–85 分贝里度过",
+    "support": [
+     "一根竖条是一分钟"
+    ]
+   },
+   "hierarchy": [
+    "metric",
+    "label",
+    "noise-diagram"
+   ],
+   "density": "anchor",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "metric",
+      "role": "hero"
+     },
+     {
+      "id": "label",
+      "role": "secondary"
+     },
+     {
+      "id": "noise-diagram",
+      "role": "supporting"
+     }
+    ],
+    "transition": "default"
+   },
+   "notes": "相当于站在一台吸尘器旁边。",
+   "copy": {
+    "headline": "每天，在 75–85 分贝里度过",
+    "hero": "72 分钟",
+    "support": [
+     "一根竖条是一分钟"
+    ],
+    "emphasis": []
+   },
+   "design_intent": {
+    "focal": "72 分钟",
+    "feeling": "震撼",
+    "reading_path": "hero→media→support",
+    "whitespace": "generous"
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "七十二根竖条把人淹没"
+   }
+  },
+  {
+   "id": "03_volume",
+   "role": "content",
+   "archetype": "data-spotlight",
+   "message": "58% 的通勤用户习惯把音量开到 70% 以上。",
+   "content_units": [
+    "u04"
+   ],
+   "fit_reason": "占比类数字，配一条音量刻度当图。",
+   "content": {
+    "headline": "的通勤用户，把音量开到 70% 以上",
+    "support": [
+     "红圈是开大的音量"
+    ]
+   },
+   "hierarchy": [
+    "metric",
+    "headline",
+    "people-diagram"
+   ],
+   "density": "anchor",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "metric",
+      "role": "hero"
+     },
+     {
+      "id": "headline",
+      "role": "secondary"
+     },
+     {
+      "id": "people-diagram",
+      "role": "supporting"
+     }
+    ],
+    "transition": "default"
+   },
+   "notes": "问现场：你的音量现在是多少？",
+   "copy": {
+    "headline": "的通勤用户，把音量开到 70% 以上",
+    "hero": "58%",
+    "support": [
+     "红圈是开大的音量"
+    ],
+    "emphasis": []
+   },
+   "design_intent": {
+    "focal": "58%",
+    "feeling": "紧张",
+    "reading_path": "hero→media→support",
+    "whitespace": "generous"
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "一百个点里五十八个套着红圈"
+   }
+  },
+  {
+   "id": "04_claim",
+   "role": "content",
+   "archetype": "statement",
+   "message": "我们想做一副让你不需要调大音量的耳机。",
+   "content_units": [
+    "u05",
+    "u06"
+   ],
+   "fit_reason": "两句转折的主张，一页只说一句。",
+   "content": {
+    "headline": "不需要调大音量",
+    "support": [
+     "不想再做一副“更响”的耳机"
+    ]
+   },
+   "hierarchy": [
+    "headline",
+    "setup",
+    "plus-diagram"
+   ],
+   "density": "anchor",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "headline",
+      "role": "hero"
+     },
+     {
+      "id": "setup",
+      "role": "secondary"
+     },
+     {
+      "id": "plus-diagram",
+      "role": "supporting"
+     }
+    ],
+    "transition": "default"
+   },
+   "notes": "全场唯一一次主张。",
+   "copy": {
+    "headline": "不需要调大音量",
+    "hero": "不需要调大音量",
+    "support": [
+     "不想再做一副“更响”的耳机"
+    ],
+    "emphasis": []
+   },
+   "design_intent": {
+    "focal": "不需要调大音量",
+    "feeling": "释然",
+    "reading_path": "hero→media→support",
+    "whitespace": "generous"
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "音量加号正在消失"
+   }
+  },
+  {
+   "id": "05_reveal",
+   "role": "content",
+   "archetype": "split-media",
+   "message": "自适应降噪最高 52 分贝，嘈杂时先降噪、再提醒调低音量。",
+   "content_units": [
+    "u07"
+   ],
+   "fit_reason": "并列特性里只挑降噪当主角，另一半留给产品画面。",
+   "content": {
+    "headline": "先降噪，再提醒你调低音量",
+    "support": [
+     "最高降噪深度 · 每秒采样 4,800 次"
+    ]
+   },
+   "hierarchy": [
+    "headline",
+    "media",
+    "metric"
+   ],
+   "density": "anchor",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "headline",
+      "role": "hero"
+     },
+     {
+      "id": "media",
+      "role": "secondary"
+     },
+     {
+      "id": "metric",
+      "role": "supporting"
+     },
+     {
+      "id": "label",
+      "role": "supporting"
+     }
+    ],
+    "transition": "default"
+   },
+   "notes": "产品揭示，全场只一次。",
+   "copy": {
+    "headline": "先降噪，再提醒你调低音量",
+    "hero": "52 分贝",
+    "support": [
+     "最高降噪深度 · 每秒采样 4,800 次"
+    ],
+    "emphasis": []
+   },
+   "design_intent": {
+    "focal": "52 分贝",
+    "feeling": "震撼",
+    "reading_path": "hero→media→support",
+    "whitespace": "generous"
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "噪声的网点碰到耳机就变小"
+   }
+  },
+  {
+   "id": "06_battery",
+   "role": "content",
+   "archetype": "data-spotlight",
+   "message": "单次 11 小时，配合充电盒 40 小时，单耳 4.6 克。",
+   "content_units": [
+    "u07"
+   ],
+   "fit_reason": "续航与重量都是数字，用总续航当主角。",
+   "content": {
+    "headline": "戴一整天，单耳 4.6 克",
+    "support": [
+     "开启降噪，单次 11 小时",
+     "配合充电盒，总计 40 小时",
+     "单耳比上一代轻 18%"
+    ]
+   },
+   "hierarchy": [
+    "metric",
+    "headline",
+    "hours-diagram"
+   ],
+   "density": "breathing",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "metric",
+      "role": "hero"
+     },
+     {
+      "id": "headline",
+      "role": "secondary"
+     },
+     {
+      "id": "hours-diagram",
+      "role": "supporting"
+     },
+     {
+      "id": "support",
+      "role": "supporting"
+     }
+    ],
+    "transition": "default"
+   },
+   "notes": "充电 10 分钟可用 3 小时。",
+   "copy": {
+    "headline": "戴一整天，单耳 4.6 克",
+    "hero": "40 小时",
+    "support": [
+     "开启降噪，单次 11 小时",
+     "配合充电盒，总计 40 小时",
+     "单耳比上一代轻 18%"
+    ],
+    "emphasis": []
+   },
+   "design_intent": {
+    "focal": "40 小时",
+    "feeling": "冷静",
+    "reading_path": "hero→media→support",
+    "whitespace": "generous"
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "四十格就是四十小时，前十一格是单次"
+   }
+  },
+  {
+   "id": "07_result",
+   "role": "content",
+   "archetype": "big-kpi",
+   "message": "200 名通勤者连续四周，平均收听音量下降 23%。",
+   "content_units": [
+    "u08"
+   ],
+   "fit_reason": "唯一的结果数字，独占一页。",
+   "content": {
+    "headline": "平均收听音量",
+    "support": [
+     "200 名通勤者，连续四周内测"
+    ]
+   },
+   "hierarchy": [
+    "metric",
+    "headline",
+    "volume-diagram"
+   ],
+   "density": "anchor",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "metric",
+      "role": "hero"
+     },
+     {
+      "id": "headline",
+      "role": "secondary"
+     },
+     {
+      "id": "volume-diagram",
+      "role": "supporting"
+     },
+     {
+      "id": "source",
+      "role": "supporting"
+     }
+    ],
+    "transition": "default"
+   },
+   "notes": "这是内测数据，如实说明样本。",
+   "copy": {
+    "headline": "平均收听音量",
+    "hero": "-23%",
+    "support": [
+     "200 名通勤者，连续四周内测"
+    ],
+    "emphasis": []
+   },
+   "design_intent": {
+    "focal": "-23%",
+    "feeling": "释然",
+    "reading_path": "hero→media→support",
+    "whitespace": "generous"
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "红圈的面积就是降下来的 23%"
+   }
+  },
+  {
+   "id": "08_price",
+   "role": "ending",
+   "archetype": "closing-cta",
+   "message": "售价 899 元，首发两周内 799 元，5 月 20 日开售。",
+   "content_units": [
+    "u09"
+   ],
+   "fit_reason": "结尾页。",
+   "content": {
+    "headline": "首发 799 元",
+    "support": [
+     "两周后恢复 899 元",
+     "5 月 20 日开售",
+     "雾白 · 岩灰 · 海盐蓝"
+    ]
+   },
+   "hierarchy": [
+    "headline",
+    "island",
+    "support"
+   ],
+   "density": "anchor",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "headline",
+      "role": "hero"
+     },
+     {
+      "id": "island",
+      "role": "secondary"
+     },
+     {
+      "id": "support",
+      "role": "supporting"
+     },
+     {
+      "id": "media",
+      "role": "supporting"
+     }
+    ],
+    "transition": "default"
+   },
+   "notes": "报价后停顿，等掌声。",
+   "design_intent": {
+    "focal": "799 元",
+    "feeling": "温暖",
+    "reading_path": "hero→media→support",
+    "whitespace": "generous"
+   },
+   "copy": {
+    "headline": "首发 799 元",
+    "hero": "799 元",
+    "support": [
+     "两周后恢复 899 元",
+     "5 月 20 日开售",
+     "雾白 · 岩灰 · 海盐蓝"
+    ],
+    "emphasis": []
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "同一座岛，噪声的海退到脚下"
+   }
+  }
+ ]
+}

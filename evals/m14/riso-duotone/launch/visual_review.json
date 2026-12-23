@@ -1,0 +1,418 @@
+{
+  "schema_version": 1,
+  "deck": "m14n3-launch",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-23T14:37:04Z",
+      "reviewer": "agent",
+      "notes": "M14 N3 孔版双色首轮；作者自评，打分前按自动检查和截图改过几处",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m14n3-launch/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "riso-duotone/cover-hero",
+        "02_commute": "riso-duotone/big-kpi",
+        "03_volume": "riso-duotone/data-spotlight",
+        "04_claim": "riso-duotone/statement",
+        "05_reveal": null,
+        "06_battery": "riso-duotone/data-spotlight",
+        "07_result": "riso-duotone/big-kpi",
+        "08_price": "riso-duotone/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "名字和岛一左一右，岛的色块更重"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上半页和右上留白充足"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "文字齐左边距，岛从右侧出血"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "132px 中英两行得意黑，气口一致"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有蓝、红和叠色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "岛是“屿”，红色的海是噪声，名字直接变成画面"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "建立了蓝是你、红是噪声的用色"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远看是人站在岛上，标题清楚"
+            }
+          },
+          "overall_note": "均分 4.62。优势：上半页和右上留白充足；短板：名字和岛一左一右，岛的色块更重。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "名字和岛一左一右，岛的色块更重"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_commute": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "72 是第一眼，其次是被竖条盖住的人"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "竖条占满下半页，中部偏挤"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "竖条左右正好到两侧边距"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "240px 数字配 72px 单位，反差清楚"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "叠色只出现在人被盖住的地方"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "一根一分钟是真实数量，人形较简单"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "延续封面用色"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "竖条与人远看成立，20px 图注偏小"
+            }
+          },
+          "overall_note": "均分 4.62。优势：72 是第一眼，其次是被竖条盖住的人；短板：竖条占满下半页，中部偏挤。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "72 是第一眼，其次是被竖条盖住的人"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_volume": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "58% 是全页最大最深的字"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "点阵较满，文字一侧宽松"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "点阵与图注同一左边线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "250px 数字带 56px 结论，两级分明"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "三种颜色同时大面积出现，略闹"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "一百个点里五十八个套红圈，数量准确"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "叠色仍表示被噪声盖住"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字与多数人套红圈远看清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：58% 是全页最大最深的字；短板：点阵较满，文字一侧宽松。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "58% 是全页最大最深的字"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_claim": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "标题与加号同样重，先后不够明确"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "四周宽松，是全套的停顿页"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题与加号中线接近，但没有严格对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "112px 两行断句自然"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有蓝和红"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "加号正在变淡，但单看容易想到医疗标志"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "网点用法与前后一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "标题清楚，淡掉的部分远看偏弱"
+            }
+          },
+          "overall_note": "均分 4.25。优势：四周宽松，是全套的停顿页；短板：标题与加号同样重，先后不够明确。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题与加号同样重，先后不够明确"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_reveal": {
+          "archetype": "split-media",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "耳机最先被看到，52 分贝在左下偏晚"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左侧标题与数字之间留得较空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题、数字、说明同一左边线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "64、190、26px 三级清楚"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只在右侧，叠色只在耳机上"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "噪声碰到耳机就变稀，画出了降噪"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "首次把前面的红与蓝放进同一件产品"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "产品轮廓远看一眼可认"
+            }
+          },
+          "overall_note": "均分 4.62。优势：64、190、26px 三级清楚；短板：耳机最先被看到，52 分贝在左下偏晚。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "耳机最先被看到，52 分贝在左下偏晚"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_battery": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "40 小时突出，但标题与数字并列"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上半页右侧文字较散"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四十格与两段文字起点都对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "三级字号清楚"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "用了规定的浅蓝，没有红"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "格子是真的四十格，但只是普通条形，寓意弱"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "没有红色噪声，和前后页的联系最弱"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "数字清楚，说明文字偏多"
+            }
+          },
+          "overall_note": "均分 4.00。优势：四十格与两段文字起点都对齐；短板：格子是真的四十格，但只是普通条形，寓意弱。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "40 小时突出，但标题与数字并列"
+          },
+          "page_avg": 4.0,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_result": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "-23% 与缩小的圆互相印证"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右都有余地"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "文字齐左，圆与数字中线接近"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "220px 数字配 60px 标题"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红已退成一圈细边"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "圈的面积就是 23%，数据即画面"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "红色退到边缘，承接整套叙事"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字和圆远看都清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：-23% 与缩小的圆互相印证；短板：文字齐左，圆与数字中线接近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "-23% 与缩小的圆互相印证"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_price": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "799 与岛分据两侧，价格不是唯一焦点"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上半页开阔"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "文字齐左，岛与封面同一位置"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "首发、价格、日期三级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只剩脚下一条"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "和封面同一座岛，水位退下去了"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "首尾呼应"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "价格和岛远看清楚，颜色名较小"
+            }
+          },
+          "overall_note": "均分 4.62。优势：上半页开阔；短板：799 与岛分据两侧，价格不是唯一焦点。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "799 与岛分据两侧，价格不是唯一焦点"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 8,
+        "passing_slides": 8,
+        "failing_slides": 0,
+        "deck_avg": 4.52,
+        "min_dimension_score": 3,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

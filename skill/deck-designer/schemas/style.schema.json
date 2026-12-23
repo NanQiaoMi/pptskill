@@ -310,7 +310,7 @@
               "type": "integer",
               "minimum": 0
             },
-            "focus": { "const": "text", "description": "The focus item is drawn in the text colour; the accent stays out of charts and diagrams" },
+            "focus": { "enum": ["text", "overprint"], "description": "text: the focus item is drawn in the text colour and the accent stays out of charts and diagrams. overprint: it is drawn in the colour that text and accent make where they overlap" },
             "baseline": {
               "const": "text"
             },
@@ -437,6 +437,12 @@
               "type": "number"
             },
             "culture": {
+              "type": "number"
+            },
+            "community": {
+              "type": "number"
+            },
+            "young": {
               "type": "number"
             },
             "formal": {

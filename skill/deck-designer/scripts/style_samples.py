@@ -3445,12 +3445,74 @@ def _flagship_ink_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _riso_title(style: dict[str, Any], title: str, size: int, *, lines: int = 1, width: int = 1060) -> tuple[str, int]:
+    """The page title at the top left; returns it with its lower edge."""
+    wrapped = _wrap_text(title, width, size, max_lines=lines)
+    step = round(size * 1.12)
+    bottom = 72 + step * len(wrapped) + round(size * 0.2)
+    body = _text_lines(84, 72 + round(size * 0.88), size, _palette(style)["text"], wrapped, line_step=step, weight=400,
+                       font_family=_role_font_stack(style, "heading"))
+    return _group("headline", (84, 56, width + 52, bottom - 56), body), bottom
+
+
+def _flagship_riso_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    size = 104 if len(sample.title) <= 12 else 80
+    title, bottom = _riso_title(style, sample.title, size, lines=2)
+    subtitle = _wrap_text(sample.subtitle, 330, 26, max_lines=3)
+    top = max(bottom + 8, 300)
+    parts = [
+        title,
+        _ink_material(style, material="overprint", id="overprint-diagram", box=[470, top, 726, 676 - top], share=0.3),
+        _group("subtitle", (84, 540, 350, 136), _text_lines(84, 578, 26, p["text"], subtitle, line_step=38, weight=500, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_riso_data(style: dict[str, Any], sample: SampleContent) -> str:
+    import chart_kit  # noqa: PLC0415
+
+    p = _palette(style)
+    english = _is_english(sample.language)
+    title, _ = _riso_title(style, sample.points[0] or sample.content_heading, 60)
+    names = ("Fiction", "Comics", "Manuals") if english else ("小说", "漫画", "工具书")
+    items = [{"name": n, "a": a, "b": b} for n, a, b in zip(names, (180, 90, 110), (170, 150, 40))]
+    dark = chart_kit.overprint(p["text"], p["accent"], p["bg"])
+    body = _role_font_stack(style, "body")
+    parts = [
+        title,
+        _ink_material(style, material="overprint", id="match-diagram", box=[84, 236, 760, 330], items=items,
+                      left="left" if english else "剩", right="short" if english else "缺"),
+        _group("metric", (880, 300, 316, 270), "\n".join([
+            _text(1196, 456, 160, dark, "300", weight=400, anchor="end", font_family=_role_font_stack(style, "numeric")),
+            _text(1196, 510, 24, p["text"], "books found a new reader" if english else "本书换到了新主人", weight=500, anchor="end", font_family=body),
+        ])),
+        _group("footer", (84, 628, 1000, 36), _text(84, 654, 20, p["text"], "Dark: brought and wanted. Sample figures for style comparison only" if english else "深色是带来又有人要的；示例数据，仅用于比较风格", weight=400, font_family=body), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_riso_media(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    title, _ = _riso_title(style, sample.content_heading, 60)
+    points = [_one_line(text, 540, 26) for text in sample.points if text]
+    rows = [_text(84, 330 + index * 84, 26, p["text"], text, weight=500 if index == 0 else 400, font_family=_role_font_stack(style, "body"))
+            for index, text in enumerate(points)]
+    parts = [
+        title,
+        _group("points", (84, 280, 580, 290), "\n".join(rows)),
+        _ink_material(style, material="halftone", id="sun-diagram", box=[760, 220, 400, 400], shape="circle", fade="down", cell=16, color="ink"),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
     "swiss-data": (_flagship_swiss_cover, _flagship_swiss_data, _flagship_swiss_media),
     "cn-launch-stage": (_flagship_cn_launch_cover, _flagship_cn_launch_data, _flagship_cn_launch_media),
     "ink-space": (_flagship_ink_cover, _flagship_ink_data, _flagship_ink_media),
+    "riso-duotone": (_flagship_riso_cover, _flagship_riso_data, _flagship_riso_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
@@ -3461,6 +3523,7 @@ _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
     "dark-tech": "cn-launch-stage",
     "glassmorphism": "cn-launch-stage",
     "ink-notes": "ink-space",
+    "zine": "riso-duotone",
 }
 
 

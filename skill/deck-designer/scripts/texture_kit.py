@@ -16,6 +16,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "rays", "box": [...], "count": 100, "lit": 34}
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
+    {"material": "overprint", "box": [...], "share": 0.4}                    # two circles; the overlap is 40% of each
+    {"material": "overprint", "box": [...], "left": "剩", "right": "缺",      # bars; the overlap is the smaller value
+     "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
 exact rectangle, and a material only removes ink inside it. See references/textures.md.
@@ -90,6 +93,39 @@ def cut(start: Point, end: Point, width: float) -> str:
     nx, ny = (y1 - y2) / length * width, (x2 - x1) / length * width  # a quadratic reaches half its control offset
     mx, my = (x1 + x2) / 2, (y1 + y2) / 2
     return f"M{_n(x1)} {_n(y1)}Q{_n(mx + nx)} {_n(my + ny)} {_n(x2)} {_n(y2)}Q{_n(mx - nx)} {_n(my - ny)} {_n(x1)} {_n(y1)}Z"
+
+
+def overlap(shape: list[Point], window: list[Point]) -> list[Point]:
+    """The part of a convex polygon inside another one: where two inks really print over each other."""
+    if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(window, window[1:] + window[:1])) < 0:
+        window = window[::-1]
+    out = shape
+    for (px, py), (qx, qy) in zip(window, window[1:] + window[:1]):
+        source, out = out, []
+        for start, end in zip(source, source[1:] + source[:1]):
+            u, v = ((qx - px) * (y - py) - (qy - py) * (x - px) for x, y in (start, end))
+            if u >= 0:
+                out.append(start)
+            if u * v < 0:
+                k = u / (u - v)
+                out.append((start[0] + (end[0] - start[0]) * k, start[1] + (end[1] - start[1]) * k))
+        if len(out) < 3:
+            return []
+    return out
+
+
+def circle(cx: float, cy: float, r: float, sides: int = 120) -> list[Point]:
+    return [(cx + r * math.cos(2 * math.pi * i / sides), cy + r * math.sin(2 * math.pi * i / sides)) for i in range(sides)]
+
+
+def lens_distance(share: float) -> float:
+    """How far apart two circles of radius 1 stand when their overlap is ``share`` of one circle."""
+    low, high = 0.0, 2.0
+    for _ in range(50):
+        d = (low + high) / 2
+        area = (2 * math.acos(d / 2) - d / 2 * math.sqrt(4 - d * d)) / math.pi
+        low, high = (d, high) if area > share else (low, d)
+    return (low + high) / 2
 
 
 def rough(points: list[Point], amplitude: float, rnd: random.Random, step: float = 30.0) -> list[Point]:
@@ -442,9 +478,67 @@ def draw_seal(s: Sheet) -> None:
     s.text(x + w / 2, y + h * 0.75, text, round(w * 0.7), s.theme.bg, 400, "middle")
 
 
+def _inks(theme: Any, accent: str) -> tuple[str, str]:
+    """The first ink and the colour it makes with the accent. Text that is nearly black (or white) would
+    swallow the overlap, so such styles print their secondary text colour instead."""
+    import chart_kit  # noqa: PLC0415
+
+    for ink in (theme.text, theme.muted):
+        both = chart_kit.overprint(ink, accent, theme.bg)
+        if chart_kit.contrast(ink, both) >= 1.35:
+            break
+    return ink, both
+
+
+def draw_overprint(s: Sheet) -> None:
+    import page_visuals  # noqa: PLC0415
+
+    x, y, w, h = s.box
+    ink, both = _inks(s.theme, s.accent)
+    if "items" not in s.raw:
+        share, cell = s.number("share", 0.4, 0.05, 0.95), s.number("cell", 13, 8, 32)
+        apart = lens_distance(share)
+        r = min(h / 2, w / (2 + apart))
+        left, right, cy = x + w / 2 - r * apart / 2, x + w / 2 + r * apart / 2, y + h / 2
+        first = circle(left, cy, r)
+        spots = halftone((right - r, cy - r, 2 * r, 2 * r), lambda px, py: 0.62 if math.hypot(px - right, py - cy) < r - cell / 2 else 0.0, cell)
+        s.fill(polygon(first), ink)
+        s.fill(dots(spots), s.accent)
+        s.fill("".join(polygon(part) for part in (overlap(circle(*spot, 14), first) for spot in spots) if part), both)
+        return
+    items = s.raw["items"]
+    if not isinstance(items, list) or not 2 <= len(items) <= 6 or not all(isinstance(i, dict) and i.get("name") for i in items):
+        raise TextureError("overprint 要 2–6 个 items，每个写 name、a 和 b")
+    if any(isinstance(i.get(k), bool) or not isinstance(i.get(k), (int, float)) or i[k] < 0 for i in items for k in "ab") or not all(
+        i["a"] + i["b"] for i in items
+    ):
+        raise TextureError("overprint 的 a、b 要是不小于 0 的数字，同一项不能都是 0")
+    words = {1: str(s.raw.get("left") or ""), -1: str(s.raw.get("right") or "")}
+    note = lambda i: f"{words[1 if i['a'] > i['b'] else -1]} {abs(i['a'] - i['b']):g}".strip() if i["a"] != i["b"] else ""  # noqa: E731
+    wide = lambda text: 1.06 * page_visuals.text_width(text, 24, bold=True)  # noqa: E731
+    start = x + max(wide(str(i["name"])) for i in items) + 24
+    room = min((x + w - start - wide(note(i)) - 14) / max(i["a"], i["b"]) for i in items)
+    pitch = h / (len(items) - 0.3)
+    bar = 0.7 * pitch
+    if room <= 0 or bar < 30:
+        raise TextureError("放不下：加大 box 或减少项目")
+    for index, item in enumerate(items):
+        top, base = y + pitch * index, y + pitch * index + bar / 2 + 9
+        shared, whole = min(item["a"], item["b"]) * room, max(item["a"], item["b"]) * room
+        s.text(x, base, str(item["name"]), 24, s.theme.text, 500)
+        for left, width, color in ((start, shared, both), (start + shared, whole - shared, ink if item["a"] > item["b"] else s.accent)):
+            if width > 0.05:
+                s.parts.append(f'<rect x="{_n(left)}" y="{_n(top)}" width="{_n(width)}" height="{_n(bar)}" fill="{color}"/>')
+        label = f"{min(item['a'], item['b']):g}"
+        if shared > wide(label) + 24:
+            s.text(start + 16, base, label, 24, s.theme.bg, 700)
+        if note(item):
+            s.text(start + whole + 14, base, note(item), 24, s.theme.text, 700)
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
-    "scissor": draw_scissor, "isometric": draw_isometric, "rays": draw_rays, "drops": draw_drops, "seal": draw_seal,
+    "scissor": draw_scissor, "isometric": draw_isometric, "rays": draw_rays, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
 }
 
 
@@ -484,6 +578,7 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
         {"name": "砍竹", "value": 4, "label": "4 天"}, {"name": "沤竹", "value": 60, "label": "60 天", "dark": True},
         {"name": "蒸煮", "value": 9, "label": "9 天"}, {"name": "抄纸", "value": 16, "label": "16 天"}]}),
     "seal": ("一方印，只刻一个字", {"text": "等", "box": [592, 320, 96, 96]}),
+    "overprint": ("两种墨叠在一起，才有第三种颜色", {"share": 0.34, "box": [200, 190, 880, 400]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),
 }
 
