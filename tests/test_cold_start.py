@@ -193,3 +193,15 @@ def test_snapshot_tries_again_when_chrome_dies(tmp_path: Path, monkeypatch: pyte
     assert result.ok is drawn_at_all and len(calls) == (2 if drawn_at_all else snapshot.RENDER_ATTEMPTS)
     assert any("2 tries" in w for w in result.warnings) is drawn_at_all
     assert bool(result.errors) is not drawn_at_all
+
+
+def test_packet_refuses_a_deck_whose_pictures_are_missing(tmp_path: Path) -> None:
+    deck = _deck(tmp_path / "deck", ["red"])
+    page = next((deck / "svg_output").glob("*.svg"))
+    page.write_text(page.read_text("utf-8").replace("</svg>", '<image href="../images/a.png"/></svg>'), encoding="utf-8")
+    assert cold_start.missing_images(deck) == ["../images/a.png"]
+    with pytest.raises(SystemExit, match="pictures are missing"):
+        cold_start._render(deck, tmp_path / "out")
+    (deck / "images").mkdir()
+    (deck / "images/a.png").write_bytes(b"x")
+    assert cold_start.missing_images(deck) == []

@@ -14,6 +14,7 @@ import argparse
 import html
 import json
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -140,10 +141,20 @@ def _svg_dir(source: Path) -> Path:
     raise SystemExit(f"no pages in {source}")
 
 
+def missing_images(source: Path) -> list[str]:
+    """Pictures the pages point to that are not there: a broken-image icon would be scored as bad design."""
+    pages = _svg_dir(source)
+    links = {href for page in pages.glob("*.svg") for href in re.findall(r"""href=["']([^"'#][^"']*)""", page.read_text("utf-8"))}
+    found = {href for href in links if (source / "svg_output" / href).is_file()}
+    return sorted(href for href in links - found if not re.match(r"data:|https?:", href))
+
+
 def _render(source: Path, target: Path) -> int:
     """PNG pages called 01.png, 02.png ...: file names from the deck would give it away."""
     import snapshot  # noqa: PLC0415
 
+    if missing := missing_images(source):
+        raise SystemExit(f"{source}: pictures are missing: {', '.join(missing)}")
     with tempfile.TemporaryDirectory(prefix="judge-") as tmp:
         deck = Path(tmp) / "deck"
         shutil.copytree(_svg_dir(source), deck / "svg_output")
