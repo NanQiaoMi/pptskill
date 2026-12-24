@@ -1,0 +1,164 @@
+{
+  "name": "漫画分镜",
+  "description": "把一件事画成一页分镜：格子的大小就是时间或分量，格与格之间的空白是停顿，斜切的格线是冲突，冲出格子的是突破。黑白两色，洋红只给重点。",
+  "preset": "comic",
+  "tier": "flagship",
+  "dna_doc": "references/styles/comic.md",
+  "engine": {
+    "visual_style": "brutalist",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#FFFFFF",
+    "text": "#111114",
+    "muted": "#5E5E68",
+    "accent": "#E6006E",
+    "surface": "#ECEBEF",
+    "border": "#111114"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Sans SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 26,
+    "roles": {
+      "display": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "size_px": 112,
+        "line_height": 1.2,
+        "tracking": 0
+      },
+      "heading": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "size_px": 50,
+        "line_height": 1.25,
+        "tracking": 0
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 500,
+        "size_px": 26,
+        "line_height": 1.5,
+        "tracking": 0
+      },
+      "numeric": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "size_px": 180,
+        "line_height": 1.0,
+        "tracking": 0
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 500,
+        "size_px": 20,
+        "line_height": 1.4,
+        "tracking": 0
+      }
+    }
+  },
+  "shape_language": "所有画面由分镜格组成：白格、7px 黑框、直角；同一页的格子有大有小，格缝 14px，停顿处的格缝可以放到半页宽。人物只用没有五官的剪影、一只手和一两件物件。平涂，黑色块要大，洋红只给一处重点",
+  "image_direction": "Flat black-and-white panel drawing of one real everyday object or one hand from the material, thick even black outlines (#111114) on plain white (#FFFFFF), large solid black areas, magenta (#E6006E) only on the single thing that matters, straight-edged panel borders, speed lines pointing at the subject, at least one panel left almost empty, people only as plain faceless silhouettes, no existing comic characters, no imitation of any artist or publisher, no speech in the picture, no sound-effect lettering, no text or watermarks.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "格子的面积等于时间或分量，最要紧的那格最大",
+    "格与格之间的空白就是停顿，越宽停得越久",
+    "斜切的格线只出现在卡住、争抢的地方",
+    "一套里只让一两件东西冲出格子，那就是突破",
+    "洋红只给一处重点，其余全是黑和白"
+  ],
+  "forbidden": [
+    "禁止模仿任何现成漫画的角色、画风、对白框样式和拟声字",
+    "禁止画五官、表情符号、汗滴和爆炸星形",
+    "禁止格子大小和数字对不上；示意的大小要在注脚写明",
+    "禁止每页都是一排同样大的格子",
+    "禁止把斜切、出格、速度线当花边，没有冲突、突破和重点就不用",
+    "禁止洋红用在两处以上不相干的地方",
+    "禁止网点铺满整页，一页最多一处",
+    "禁止渐变、投影、圆角框和第四种颜色",
+    "禁止正文小于 24px 或图注小于 20px"
+  ],
+  "motion_language": "material",
+  "reference_images": [],
+  "kit": {
+    "order": 16,
+    "summary": "把一件事画成一页分镜，格子的面积就是时间，适合流程复盘、用户体验、服务改进和故事开场",
+    "chart": {
+      "context": "#3A3A42",
+      "context_line": "#111114",
+      "context_ramp": [
+        "#111114",
+        "#3A3A42",
+        "#5E5E68",
+        "#D9D9DE"
+      ],
+      "bar_max": 72.0,
+      "rx": 0.0,
+      "focus_size": 32.0,
+      "line_width": 7.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 5.0,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "square",
+      "link_width": 7
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 0,
+    "set_direction": "Shared set: plain white page, thick black panel borders, faceless silhouettes, one hand and one or two everyday objects, magenta on one thing only, no existing comic references",
+    "recommend": {
+      "service": 5,
+      "exec-report": -1.5,
+      "product-launch": 0.5,
+      "keynote": 1,
+      "training": 1,
+      "case-study": 1.5,
+      "tech-talk": 0.5,
+      "pitch": -1,
+      "culture": -2,
+      "history": 0.5,
+      "young": 1.5,
+      "school": -0.5,
+      "method": 0.5,
+      "howto": -0.5,
+      "process": 1,
+      "nature": -2.5,
+      "game": 0.5,
+      "gala": -0.5,
+      "formal": -5,
+      "dense-data": -2.5,
+      "some-data": 0,
+      "few-numbers": 0.5,
+      "quotes": 0,
+      "tone-reflective": -1.5,
+      "tone-warm": 0,
+      "tone-dramatic": 1.5,
+      "tone-instructional": 0.5,
+      "tone-rigorous": -1,
+      "no-images": 1
+    }
+  }
+}

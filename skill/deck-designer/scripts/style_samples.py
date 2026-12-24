@@ -4103,6 +4103,79 @@ def _flagship_glass_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _comic_shapes(shapes: Sequence[tuple[str, str, str, float]]) -> str:
+    """Panels, objects and speed lines from ``texture_kit``, one line of markup each."""
+    from types import SimpleNamespace  # noqa: PLC0415
+
+    import texture_kit  # noqa: PLC0415 - only this style draws with it
+
+    sheet = SimpleNamespace(parts=[])
+    texture_kit.put(sheet, shapes)
+    return "\n".join("  " + part for part in sheet.parts)
+
+
+def _comic_headline(style: dict[str, Any], text: str) -> str:
+    return _group("headline", (60, 44, 1160, 80), _text(64, 102, 46, _palette(style)["text"], _one_line(text, 1140, 46), weight=900, font_family=_role_font_stack(style, "heading")))
+
+
+def _flagship_comic_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import random  # noqa: PLC0415
+
+    import texture_kit as kit  # noqa: PLC0415
+
+    p = _palette(style)
+    ink, paper, hot = p["text"], p["bg"], p["accent"]
+    size, most = next(((z, n) for z, n in ((112, 2), (88, 3), (68, 4)) if len(_wrap_text(sample.title, 510, z, max_lines=9)) <= n), (52, 5))
+    title = _wrap_text(sample.title, 510, size, max_lines=most)
+    step = round(size * 1.24)
+    subtitle = _wrap_text(sample.subtitle, 420, 26, max_lines=3)
+    big = [(700.3, 92), (1256, 92), (1256, 696), (506, 696)]
+    lines = kit.speed_lines(900, 560, 200, 190, big, 84, random.Random(3), 0.018)
+    scene = [(kit.polygon([(24, 24), (700, 24), (560, 460), (24, 460)]), paper, ink, kit.FRAME), (kit.polygon(big), hot, ink, kit.FRAME), (lines, ink, "", 0.0),
+             (kit.polygon([(24, 482), (553, 482), (484, 696), (24, 696)]), ink, ink, kit.FRAME), *kit.prop("point", 880, 506, 490, ink, paper), *kit.prop("button", 900, 656, 118, ink, paper)]
+    parts = [
+        _group("scene", (0, 0, 1280, 720), _comic_shapes(scene), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (50, 40, 540, 410), _text_lines(60, 64 + round(size * 0.92), size, ink, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (50, 510, 440, 150), _text_lines(60, 560, 26, paper, subtitle, line_step=42, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_comic_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    names = ("Order", "Brew", "Find the cup", "Pick up") if english else ("点单", "做咖啡", "找是哪一杯", "拿走")
+    note = "The area of a panel is its seconds; one cup is one second. Sample figures for style comparison only" if english else "格子的面积就是秒数，一只杯子是一秒；示例数据，仅用于比较风格"
+    parts = [
+        _comic_headline(style, sample.points[0] or sample.content_heading),
+        _ink_material(style, material="panels", id="panels-diagram", box=[64, 150, 1152, 500], unit="s" if english else "秒", focus=names[2], items=[
+            {"name": names[0], "value": 6, "scene": "person"}, {"name": names[1], "value": 12, "scene": "clock", "dark": True},
+            {"name": names[2], "value": 18, "scene": "cup", "count": 18}, {"name": names[3], "value": 4, "scene": "grip", "cut": True}]),
+        _group("footer", (60, 668, 1160, 34), _text(64, 692, 20, p["text"], note, weight=500, font_family=_role_font_stack(style, "body")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_comic_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import random  # noqa: PLC0415
+
+    import texture_kit as kit  # noqa: PLC0415
+
+    p = _palette(style)
+    ink, paper, hot = p["text"], p["bg"], p["accent"]
+    points = [_one_line(text, 1140, 26) for text in sample.points if text][:3]
+    first, second, third = ([(64, 144), (380, 144), (340, 480), (64, 480)], [(396, 144), (860, 144), (860, 480), (356, 480)], [(1000, 144), (1216, 144), (1216, 480), (1000, 480)])
+    lines = kit.speed_lines(640, 400, 130, 90, second, 64, random.Random(5), 0.016)
+    scene = [(kit.polygon(first) + kit.polygon(third), ink, ink, kit.FRAME), *kit.prop("clock", 205, 402, 180, ink, paper, hot, share=0.3), (kit.polygon(second), hot, ink, kit.FRAME), (lines, ink, "", 0.0),
+             *kit.prop("point", 618, 378, 230, ink, paper), *kit.prop("button", 640, 462, 62, ink, paper), *kit.prop("envelope", 1108, 366, 100, ink, paper)]
+    parts = [
+        _comic_headline(style, sample.content_heading),
+        _group("panels-diagram", (60, 140, 1160, 344), _comic_shapes(scene)),
+        _group("points", (60, 508, 1160, 172), _text_lines(64, 550, 26, ink, points, line_step=50, weight=500, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -4119,6 +4192,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "metro": (_flagship_metro_cover, _flagship_metro_data, _flagship_metro_media),
     "pixel": (_flagship_pixel_cover, _flagship_pixel_data, _flagship_pixel_media),
     "glass": (_flagship_glass_cover, _flagship_glass_data, _flagship_glass_media),
+    "comic": (_flagship_comic_cover, _flagship_comic_data, _flagship_comic_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
