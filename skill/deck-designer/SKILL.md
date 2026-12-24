@@ -241,7 +241,7 @@ $PY "$SKILL_DIR/scripts/content_analyze.py" validate "$DECK" --final
 | `metro` | 线路图：粗线、圆站和换乘环，线长就是时间，换乘就是交接 | 思源黑体 900 | `material` |
 | `pixel` | 像素游戏：夜空底上的横版闯关，坑是难点，一块砖就是一个人 | 思源黑体 900 | `material` |
 | `glass` | 彩窗：粗铅条切开的几何玻璃，面积就是份额，灰的还没做到 | 思源黑体 900 | `material` |
-| `comic` | 漫画分镜：白底粗黑框，格子面积就是时间，洋红只给重点 | 思源黑体 900 | `material` |
+| `comic` | 漫画分镜：纸白底粗黑框，格子面积就是时间，洋红只给重点 | 思源黑体 900 | `material` |
 | `riso-duotone` | 孔版双色：两种油墨叠印、网点、大块几何形，重叠处就是重点 | 得意黑（标题、数字）+ Inter / 思源黑体 | `material` |
 
 运行 `style_samples.py` 生成 3 套差异明显的旗舰样稿（每套 3 张：封面 + 数据/KPI 页 + 图文页；可一次指定全部 16 套）。**默认候选按内容推荐**（M12）：读 `brief.json` 与 `content_map.json`（用途、题材、数据密度、引语占比、语气、交付方式）给 16 套旗舰打分，生成前 3 名，第 1 名在对比板上标「★ 按内容推荐」并写明理由；规则见 `references/style-presets/recommend.md`。向用户展示时先说推荐哪套、为什么，再让用户自己选：
