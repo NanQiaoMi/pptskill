@@ -324,3 +324,24 @@ def test_authoring_brief_points_chart_pages_to_the_toolkit():
     lines = "\n".join(engine._copy_spec_lines({"id": "03_x", "visual": {"carrier": "chart", "job": "看差距"}}))
     assert "chart_kit.py" in lines and "charts/03_x.json" in lines
     assert "chart_kit" not in "\n".join(engine._copy_spec_lines({"id": "03_x", "visual": {"carrier": "table", "job": "x"}}))
+
+
+@pytest.mark.parametrize(
+    ("values", "extra", "ok"),
+    [
+        (["1.1 万", "5,400"], {}, False),
+        (["1.86 亿", "9,000 万"], {}, False),
+        (["11,000", "5,400"], {}, True),
+        (["1.1 万", "0.54 万"], {"axis_min": "0"}, True),
+        (["1.1 万", "0"], {}, True),
+        (["6,350", "3,410"], {"target": {"value": "1 万"}}, False),
+    ],
+)
+def test_mixed_units_are_refused_instead_of_drawn_wrong(values, extra, ok) -> None:
+    raw = {"type": "slope", "categories": ["改版前", "改版后"], "series": [{"name": "打卡", "values": values}], **extra}
+    for use in (chart_kit.load_data, chart_kit.suggest):
+        if ok:
+            use(raw)
+        else:
+            with pytest.raises(chart_kit.ChartError, match="different units"):
+                use(raw)

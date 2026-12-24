@@ -201,6 +201,35 @@ def parse_value(raw: Any) -> Value | None:
     return Value(float(match.group(0).replace(",", "").replace("−", "-").replace(" ", "")), text)
 
 
+_UNIT_RE = re.compile(r"\d\s*(万亿|亿|万)")
+
+
+def _check_units(raw: dict[str, Any]) -> None:
+    """`1.1 万` next to `5,400` would be drawn as 1.1 and 5400: a fall that looks like a rise."""
+    def unit(value: Any) -> str:
+        found = _UNIT_RE.search(str(value))
+        return found[1] if found else ""
+
+    def zero(value: Any) -> bool:
+        parsed = parse_value(value)
+        return parsed is None or parsed.number == 0
+
+    values = [v for s in raw.get("series") or [] for v in s.get("values") or []]
+    values += [spec["value"] for key in ("target", "average") if (spec := raw.get(key))]
+    if unit(raw.get("axis_min")):
+        values.append(raw["axis_min"])
+    first: dict[str, Any] = {}
+    for value in values:
+        if not zero(value):
+            first.setdefault(unit(value), value)
+    if len(first) > 1:
+        shown = " / ".join(repr(str(v)) for v in first.values())
+        raise ChartError(
+            f"values use different units ({shown}) and would be drawn to the wrong size; write them all in one unit, "
+            "e.g. '11,000' and '5,400', and register the converted one in the slide's `derived`"
+        )
+
+
 @dataclass(frozen=True)
 class Series:
     name: str
@@ -246,6 +275,7 @@ def load_data(raw: dict[str, Any]) -> Data:
     ]
     if not categories or not series:
         raise ChartError("categories and series are required")
+    _check_units(raw)
     for item in series:
         if len(item.values) != len(categories):
             raise ChartError(f"series {item.name!r} has {len(item.values)} values for {len(categories)} categories")
@@ -1227,6 +1257,7 @@ def suggest(raw: dict[str, Any]) -> list[tuple[str, str]]:
     series = [[parse_value(v) for v in s.get("values") or []] for s in raw.get("series") or []]
     if not categories or not series:
         raise ChartError("categories and series are required")
+    _check_units(raw)
     timed = all(_TIME_RE.search(cat) for cat in categories)
     known = [[v for v in values if v is not None] for values in series]
     flat = [v for values in known for v in values]
