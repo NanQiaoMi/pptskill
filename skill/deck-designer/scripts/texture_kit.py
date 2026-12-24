@@ -38,6 +38,10 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
      "items": [{"name": "第二关", "value": 91, "label": "91"}, {"name": "第三关", "value": 29, "lit": 21}]}
     {"material": "level", "box": [...], "tile": 32, "depth": 5,              # a strip of level; a pit is exactly that many tiles wide
      "items": [{"land": 6, "hero": "walk"}, {"pit": 10, "jump": 8, "pad": 2, "bricks": 12}, {"land": 4, "flag": true}]}
+    {"material": "panes", "box": [...], "focus": "住户",                     # leaded glass; the glass you see is the share
+     "items": [{"name": "住户", "value": 46, "pieces": 4}, {"name": "街道", "value": 27}, {"name": "没着落", "value": 12, "todo": true}]}
+    {"material": "window", "box": [...], "light": true,                       # one pane for one: broken, being mended, lit
+     "items": [{"panes": 5, "loose": true}, {"panes": 8, "lit": 5}, {"panes": 11, "lit": [{"color": 1, "count": 6}, {"color": 2, "count": 5}]}]}
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
     {"material": "overprint", "box": [...], "share": 0.4}                    # two circles; the overlap is 40% of each
@@ -51,6 +55,7 @@ exact rectangle, and a material only removes ink inside it. See references/textu
 from __future__ import annotations
 
 import argparse
+import colorsys
 import json
 import math
 import random
@@ -1218,6 +1223,299 @@ def draw_level(s: Sheet) -> None:
             s.fill(path, color)
 
 
+# ---------------------------------------------------------------- leaded glass
+
+UNLIT = "#8E9096"  # glass that is not there yet; the same grey in every style
+Pane = list[tuple[Point, float]]  # corner, and how wide the lead is on the edge that starts there
+
+
+def _centre(points: list[Point]) -> Point:
+    return sum(p[0] for p in points) / len(points), sum(p[1] for p in points) / len(points)
+
+
+def _split(pane: Pane, normal: Point, share: float, lead: float) -> tuple[Pane, Pane]:
+    """One straight cut across a convex pane; the first part has ``share`` of the area."""
+    corners = [p for p, _ in pane]
+    along = [p[0] * normal[0] + p[1] * normal[1] for p in corners]
+
+    def parts(at: float) -> list[Pane]:
+        out: list[Pane] = []
+        for sign in (-1, 1):
+            side: Pane = []
+            for (a, width), (b, _), u, v in zip(pane, pane[1:] + pane[:1], along, along[1:] + along[:1]):
+                u, v = sign * (u - at), sign * (v - at)
+                if u >= 0:
+                    side.append((a, width))
+                if u * v < 0:
+                    k = u / (u - v)
+                    side.append(((a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k), lead if u > 0 else width))
+            out.append(side)
+        return out
+
+    low, high, whole = min(along), max(along), area(corners)
+    for _ in range(34):
+        middle = (low + high) / 2
+        low, high = (low, middle) if area([p for p, _ in parts(middle)[0]]) > share * whole else (middle, high)
+    first, second = parts((low + high) / 2)
+    return first, second
+
+
+def seen(pane: Pane) -> list[Point]:
+    """The glass that is left once the lead has covered half its width along every edge."""
+    out = corners = [p for p, _ in pane]
+    turn = 1 if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(corners, corners[1:] + corners[:1])) > 0 else -1
+    for (a, width), (b, _) in zip(pane, pane[1:] + pane[:1]):
+        length = math.dist(a, b)
+        if length < 1e-6 or not width:
+            continue
+        nx, ny = -(b[1] - a[1]) / length * turn, (b[0] - a[0]) / length * turn
+        ox, oy, far = a[0] + nx * width / 2, a[1] + ny * width / 2, 4000.0
+        ux, uy = (b[0] - a[0]) / length, (b[1] - a[1]) / length
+        out = overlap(out, [(ox - ux * far, oy - uy * far), (ox + ux * far, oy + uy * far), (ox + ux * far + nx * far, oy + uy * far + ny * far), (ox - ux * far + nx * far, oy - uy * far + ny * far)])
+    return out
+
+
+def _plan(pane: Pane, weights: list[float], rnd: random.Random, lead: float, upright: bool = False) -> Any:
+    """Where to cut, decided once: (how many go to the first side, direction of the cut, first side, second side)."""
+    if len(weights) == 1:
+        return None
+    total, best = sum(weights), 1
+    for k in range(1, len(weights)):
+        if abs(sum(weights[:k]) / total - 0.5) < abs(sum(weights[:best]) / total - 0.5):
+            best = k
+    xs, ys = [p[0] for p, _ in pane], [p[1] for p, _ in pane]
+    across = upright or max(xs) - min(xs) >= 1.05 * (max(ys) - min(ys))
+    tilt = math.radians(rnd.choice((-1, 1)) * (rnd.uniform(3, 7) if upright else rnd.uniform(8, 22)))
+    normal = (math.cos(tilt), math.sin(tilt)) if across else (math.sin(tilt), math.cos(tilt))
+    first, second = _split(pane, normal, sum(weights[:best]) / total, lead)
+    return best, normal, _plan(first, weights[:best], rnd, lead, upright), _plan(second, weights[best:], rnd, lead, upright)
+
+
+def _cut_up(pane: Pane, weights: list[float], plan: Any, lead: float) -> list[Pane]:
+    if plan is None:
+        return [pane]
+    k, normal, one, two = plan
+    first, second = _split(pane, normal, sum(weights[:k]) / sum(weights), lead)
+    return _cut_up(first, weights[:k], one, lead) + _cut_up(second, weights[k:], two, lead)
+
+
+def leaded(pane: Pane, shares: list[float], pieces: list[int], rnd: random.Random, lead: float = 16.0, thin: float = 8.0, upright: bool = False) -> list[list[Pane]]:
+    """Cut one window into a pane per share, each again into ``pieces``.
+
+    What is exact is the glass you can see: the lead takes more from small panes than from big ones, so the
+    cuts are moved until the visible areas, not the cut ones, are in proportion.
+    """
+    plan = _plan(pane, shares, rnd, lead, upright)
+    parts = [[1.0] if n == 1 else [rnd.uniform(1.5, 1.9) * (n - 1), *(rnd.uniform(0.6, 1.0) for _ in range(n - 1))] for n in pieces]
+    inner = [_plan(p, w, rnd, thin) for p, w in zip(_cut_up(pane, shares, plan, lead), parts)]
+    aim, out = list(shares), []
+    for _ in range(60):
+        out = [_cut_up(p, w, i, thin) for p, w, i in zip(_cut_up(pane, aim, plan, lead), parts, inner)]
+        glass = [sum(area(seen(p)) for p in group) for group in out]
+        if min(glass) <= 0:
+            raise TextureError("放不下：最小的一块玻璃被铅条盖住了；加大 box，或把小项合并")
+        ratio = [s / sum(shares) * sum(glass) / g for s, g in zip(shares, glass)]
+        if max(abs(r - 1) for r in ratio) < 2e-5:
+            break
+        aim = [a * r for a, r in zip(aim, ratio)]
+    return out
+
+
+def seat(glass: list[Point], width: float, height: float, pad: float = 24.0) -> Point | None:
+    """Top left corner of a block of words that fits on this pane, near its middle; None when it does not fit."""
+    (cx, cy), inside = _centre(glass), []
+    xs, ys = [p[0] for p in glass], [p[1] for p in glass]
+    turn = 1 if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(glass, glass[1:] + glass[:1])) > 0 else -1
+
+    def deep(px: float, py: float) -> float:
+        return min(turn * ((b[0] - a[0]) * (py - a[1]) - (b[1] - a[1]) * (px - a[0])) / (math.dist(a, b) or 1) for a, b in zip(glass, glass[1:] + glass[:1]) if math.dist(a, b) > 0.01)
+
+    for i in range(25):
+        for j in range(25):
+            left, top = min(xs) + (max(xs) - min(xs)) * i / 24, min(ys) + (max(ys) - min(ys)) * j / 24
+            if min(deep(px, py) for px in (left, left + width) for py in (top, top + height)) >= pad:
+                inside.append((math.dist((left + width / 2, top + height / 2), (cx, cy)), left, top))
+    return min(inside)[1:] if inside else None
+
+
+def _lead_color(s: Sheet) -> str:
+    from chart_kit import _luminance  # noqa: PLC0415
+
+    return min((s.theme.bg, s.theme.text), key=_luminance)
+
+
+def _ink_on(s: Sheet, color: str) -> str:
+    from chart_kit import contrast  # noqa: PLC0415
+
+    return max((s.theme.text, s.theme.bg), key=lambda ink: contrast(ink, color))
+
+
+def _glass_colors(s: Sheet) -> tuple[str, ...]:
+    """Accent first, then the ordinary panes; a pane as dark as the lead would vanish into it, so it is lightened."""
+    from chart_kit import _mix, contrast  # noqa: PLC0415
+
+    lead = _lead_color(s)
+    return tuple(c if contrast(c, lead) >= 1.35 else _mix(c, "#FFFFFF", 0.3) for c in (s.accent, *s.theme.context_ramp))
+
+
+def _glass_color(s: Sheet, number: Any) -> str:
+    colors = _glass_colors(s)
+    if not _whole(number, 1, len(colors)):
+        raise TextureError(f"color 要是 1–{len(colors)} 的整数，1 是重点色")
+    return colors[number - 1]
+
+
+def _frame(s: Sheet) -> Pane:
+    """The whole window. On a dark page the lead is the page itself; on a light one it is drawn, with a frame."""
+    x, y, w, h = s.box
+    lead = _lead_color(s)
+    edge = 0.0
+    if lead != s.theme.bg:
+        s.parts.append(f'<rect x="{_n(x)}" y="{_n(y)}" width="{_n(w)}" height="{_n(h)}" fill="{lead}"/>')
+        edge = 24.0
+    return [((x, y), edge), ((x + w, y), edge), ((x + w, y + h), edge), ((x, y + h), edge)]
+
+
+def sunlit(color: str) -> str:
+    """The same glass with the sun behind it: one step lighter, just as strong."""
+    r, g, b = (int(color[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    hue, light, strong = colorsys.rgb_to_hls(r, g, b)
+    return "#" + "".join(f"{round(c * 255):02X}" for c in colorsys.hls_to_rgb(hue, light + (0.97 - light) * (0.22 if light < 0.45 else 0.32), strong * (0.62 if light < 0.45 else 1)))
+
+
+def _paint(s: Sheet, panes: list[tuple[list[Point], str]], sun: set[str]) -> None:
+    """One shape per colour, and a slanting band of light, coming in from the right, over the colours in ``sun``."""
+    x, y, w, h = s.box
+    band = [(x + w, y - h * 0.1), (x + w, y + h * 0.36), (x + w - 1.5 * h, y + h * 1.36), (x + w - 2.3 * h, y + h * 1.36)]
+    base: dict[str, str] = {}
+    lit: dict[str, str] = {}
+    for glass, color in panes:
+        base[color] = base.get(color, "") + polygon(glass)
+        if color in sun and len(ray := overlap(glass, band)) > 2 and area(ray) > 30:
+            lit[color] = lit.get(color, "") + polygon(ray)
+    for color, d in base.items():
+        s.fill(d, color)
+    for color, d in lit.items():
+        s.fill(d, sunlit(color))
+
+
+def draw_panes(s: Sheet) -> None:
+    """Shares of a whole as leaded glass: the glass you see is exactly the share, grey is what nobody has given yet."""
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 2 <= len(items) <= 6 or not all(isinstance(i, dict) for i in items):
+        raise TextureError("items 要有 2–6 份；再多就看不出谁大谁小，把小项合并成“其他”")
+    values = [i.get("value") for i in items]
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v <= 0 for v in values):
+        raise TextureError("每份的 value 要是大于 0 的数字：玻璃露出来的面积就是它")
+    if min(values) < 0.03 * sum(values):
+        raise TextureError("有一份不到 3%，切出来是一条缝；合并小项，或改用条形图")
+    pieces = [i.get("pieces", 1) for i in items]
+    if any(not _whole(p, 1, 6) for p in pieces):
+        raise TextureError("pieces 是同一份里再分几块，要是 1–6 的整数")
+    names, focus = [str(i.get("name") or "") for i in items], str(s.raw.get("focus") or "")
+    if focus and focus not in names:
+        raise TextureError(f"focus「{focus}」不在 items 里")
+    ramp, colors = iter(_glass_colors(s)[1:]), []
+    for item, name in zip(items, names):
+        if item.get("todo") and focus and name == focus:
+            raise TextureError("重点那份不能同时是没做到的灰玻璃")
+        colors.append(UNLIT if item.get("todo") else s.accent if focus and name == focus else _glass_color(s, item["color"]) if "color" in item else next(ramp, None))
+    if None in colors:
+        raise TextureError("颜色不够分：最多四份普通玻璃，再加一份重点、一份灰的")
+    labels = [str(i["label"]) if i.get("label") is not None else f"{v / sum(values) * 100:.0f}%" for i, v in zip(items, values)]
+    whole, lead, big = _frame(s), s.number("lead", 16, 6, 30), s.number("size", 132, 50, 200)
+    while True:
+        groups = [[seen(p) for p in group] for group in leaded(whole, [float(v) for v in values], pieces, random.Random(f"panes:{s.raw.get('seed', 1)}"), lead)]
+        words = [_words(max(group, key=area), label, name, big if color == s.accent else 50.0) for group, label, name, color in zip(groups, labels, names, colors)]
+        tight = next((i for i, w in enumerate(words) if w is None), None)
+        if tight is None:
+            break
+        if pieces[tight] == 1:
+            raise TextureError(f"「{names[tight] or labels[tight]}」写不进自己那块玻璃；写短一点，加大 box，或把 name、label 留空、字写在窗外")
+        pieces[tight] -= 1  # fewer seams, a larger pane for the words
+    _paint(s, [(g, c) for group, c in zip(groups, colors) for g in group], {s.accent} if s.raw.get("light", True) else set())
+    for (left, top, size), label, name, color in zip(words, labels, names, colors):
+        ink, base = _ink_on(s, color), top + (0.74 * size if label else -14)
+        if label:
+            s.text(left, base, label, size, ink, 900)
+        if name:
+            s.text(left + (2 if label else 0), base + 38, name, 26, ink, 700)
+
+
+def _words(glass: list[Point], label: str, name: str, largest: float) -> tuple[float, float, float] | None:
+    """Where the number and its name go on a pane, and how large the number can be."""
+    from page_visuals import text_width  # noqa: PLC0415
+
+    if not label and not name:
+        return 0.0, 0.0, 50.0
+    for size in dict.fromkeys(min(z, largest) for z in (largest, 110.0, 92.0, 72.0, 50.0)):
+        wide = 1.04 * max(text_width(label, size, bold=True), text_width(name, 26, bold=True))
+        if spot := seat(glass, wide, (0.74 * size if label else 0) + (40 if name else 0)):
+            return *spot, size
+    return None
+
+
+def draw_window(s: Sheet) -> None:
+    """One window in stages, a pane for a pane: loose pieces, then set but still grey, then lit."""
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 1 <= len(items) <= 5 or not all(isinstance(i, dict) for i in items):
+        raise TextureError("items 要有 1–5 段，每段写 panes（几块）和 lit（亮了几块）")
+    if any(not _whole(i.get("panes"), 1, 120) for i in items) or sum(i["panes"] for i in items) > 120:
+        raise TextureError("一块玻璃代表一个：panes 要是 1–120 的整数，合计不超过 120")
+    fill = str(s.raw.get("fill") or "scatter")
+    if fill not in ("scatter", "left", "right"):
+        raise TextureError("fill 要是 scatter、left 或 right：先亮哪一边")
+    plans = []
+    for item in items:
+        lit = item.get("lit", 0)
+        lit = [{"color": item.get("color", 2), "count": lit}] if not isinstance(lit, list) else lit
+        if not all(isinstance(g, dict) and _whole(g.get("count"), 0, item["panes"]) for g in lit) or sum(g["count"] for g in lit) > item["panes"]:
+            raise TextureError("lit 是亮了的块数，或 [{color, count}]，合计不能超过 panes")
+        if item.get("loose") and sum(g["count"] for g in lit):
+            raise TextureError("loose 是还散着的碎片，不能同时亮着")
+        plans.append([_glass_color(s, g.get("color", 2)) for g in lit for _ in range(g["count"])])
+    lead = s.number("lead", 16, 6, 30)
+    stages = _cut_up(whole := _frame(s), counts := [float(i["panes"]) for i in items], _plan(whole, counts, s.rnd, lead, True), lead)
+    out: list[tuple[list[Point], str]] = []
+    holes = ""
+    for item, stage, colors in zip(items, stages, plans):
+        hand = random.Random(f"window:{s.raw.get('seed', 1)}")  # the same window every time: equal stages are cut alike
+        cells = [seen(group[0]) for group in leaded(stage, [1.0] * item["panes"], [1] * item["panes"], hand, s.number("thin", 9, 4, 20))]
+        if min(area(c) for c in cells) < 500:
+            raise TextureError("放不下：玻璃会小到数不清，加大 box，或让一块代表 10 个")
+        if item.get("loose"):
+            holes += polygon(seen(stage))
+            cells = [_loose(c, seen(stage), hand) for c in cells]
+        order = list(range(len(cells)))
+        if fill == "scatter":
+            hand.shuffle(order)
+        else:
+            order.sort(key=lambda i: _centre(cells[i])[0], reverse=fill == "right")
+        shade = dict(zip(order, colors))
+        out += [(c, shade.get(i, UNLIT)) for i, c in enumerate(cells)]
+    if holes:  # what is outside: a night sky, darker towards the ground
+        from chart_kit import _mix  # noqa: PLC0415
+
+        x, y, w, h = s.box
+        night = s.color("surface", "night")
+        s.fill(holes, night)
+        dusk = [overlap(seen(stage), [(x, y + h * 0.42), (x + w, y + h * 0.42 - w * 0.3), (x + w, y + h), (x, y + h)]) for item, stage in zip(items, stages) if item.get("loose")]
+        s.fill("".join(polygon(d) for d in dusk if d), _mix(night, _lead_color(s), 0.3))
+    _paint(s, out, set(_glass_colors(s)) if s.raw.get("light", True) else set())
+
+
+def _loose(glass: list[Point], hole: list[Point], rnd: random.Random) -> list[Point]:
+    """A piece that has come out of its place: smaller, turned a little, still inside the hole."""
+    (cx, cy), turn, small = _centre(glass), math.radians(rnd.choice((-1, 1)) * rnd.uniform(6, 20)), 0.72
+    for _ in range(12):
+        c, k = math.cos(turn) * small, math.sin(turn) * small
+        piece = [(cx + (x - cx) * c - (y - cy) * k, cy + (x - cx) * k + (y - cy) * c) for x, y in glass]
+        if abs(area(overlap(piece, hole)) - area(piece)) < 1:
+            return piece
+        turn, small = turn * 0.7, small * 0.95
+    return piece
+
+
 def draw_seats(s: Sheet) -> None:
     """A fan of seats, one cell for one: the dark ones are the ends of the back rows, the same number left and right."""
     x, y, w, h = s.box
@@ -1385,7 +1683,7 @@ def draw_overprint(s: Sheet) -> None:
 
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
-    "scissor": draw_scissor, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
+    "scissor": draw_scissor, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
 }
 
 
@@ -1442,6 +1740,10 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
         {"name": name, "value": value, "label": str(value)} for name, value in zip(("第一关", "第二关", "第三关", "第四关"), (100, 91, 29, 24))]}),
     "level": ("坑有十格，最多跳八格", {"tile": 48, "depth": 4, "box": [80, 200, 1120, 420], "items": [
         {"land": 6, "hero": "walk"}, {"pit": 10, "jump": 8}, {"land": 7, "flag": True}]}),
+    "panes": ("修窗的钱，住户自己凑了快一半", {"focus": "住户自己凑", "box": [64, 160, 1152, 470], "items": [
+        {"name": "街道补贴", "value": 27, "pieces": 3}, {"name": "玻璃厂送", "value": 15, "pieces": 2}, {"name": "没着落", "value": 12, "todo": True}, {"name": "住户自己凑", "value": 46, "pieces": 4}]}),
+    "window": ("二十四块玻璃，从碎到亮", {"light": True, "box": [64, 170, 1152, 420], "items": [
+        {"panes": 5, "loose": True}, {"panes": 8, "lit": 5}, {"panes": 11, "lit": [{"color": 1, "count": 5}, {"color": 2, "count": 3}, {"color": 3, "count": 3}]}]}),
     "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),
 }

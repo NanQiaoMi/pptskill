@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#17161C"/>
+<g id="headline" data-pptx-bounds="60 40 1160 78"><text x="64" y="98" font-size="50" font-weight="900" fill="#F1E9D2">修窗的钱，楼里人自己凑了快一半</text></g>
+<g id="money-diagram" data-pptx-bounds="64 136 1152 512">
+    <path d="M64 136L427.7 136L344.5 483.6L64 378ZM148.4 648L64 648L64 386.6L192.5 434.9ZM305.1 648L156.6 648L200.1 437.8L342.6 491.4Z" fill="#0E6E66"/>
+    <path d="M444.2 136L788.4 136L666.8 440.6L393.5 347.8Z" fill="#8A1F45"/>
+    <path d="M584 648L321.5 648L389.7 363.4L660.9 455.5Z" fill="#8E9096"/>
+    <path d="M805.6 136L954.5 136L1124.7 648L601.2 648ZM963 136L1216 136L1216 362.2L1052.2 404.5ZM1216 370.4L1216 648L1133.2 648L1054.8 412.1Z" fill="#FFAE1A"/>
+    <path d="M986 230.8L1052.1 429.6L724.5 648L601.2 648L693.7 416.3ZM1135.3 136L1216 136L1216 320.3L1113.5 388.7L1052.2 404.5L993 226.4ZM1059 425L1054.8 412.1L1093.2 402.2Z" fill="#FFC65E"/>
+    <text x="170.1" y="288.9" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="50" font-weight="900" fill="#F1E9D2" text-anchor="start">27%</text>
+    <text x="172.1" y="326.9" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="700" fill="#F1E9D2" text-anchor="start">街道补贴</text>
+    <text x="492.2" y="261.9" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="50" font-weight="900" fill="#F1E9D2" text-anchor="start">15%</text>
+    <text x="494.2" y="299.9" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="700" fill="#F1E9D2" text-anchor="start">老玻璃厂送的</text>
+    <text x="434.7" y="530.8" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="50" font-weight="900" fill="#17161C" text-anchor="start">12%</text>
+    <text x="436.7" y="568.8" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="700" fill="#17161C" text-anchor="start">还没着落</text>
+    <text x="710.3" y="553.7" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="132" font-weight="900" fill="#17161C" text-anchor="start">46%</text>
+    <text x="712.3" y="591.7" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="700" fill="#17161C" text-anchor="start">住户自己凑的</text>
+  </g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="60 664 1160 36"><text x="64" y="692" font-size="20" font-weight="500" fill="#F1E9D2">每种颜色的玻璃面积就是那份钱的比例，灰的还没着落；虚构示例</text></g>
+</svg>
