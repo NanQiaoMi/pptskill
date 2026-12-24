@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="ending" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F6F5F0"/>
+<g id="back-lines" data-pptx-role="decoration" data-pptx-bounds="0 380 1280 340"><path d="M-20 540L156 540Q190 540 214 516L278.8 451.2Q300 430 330 430L360 430" fill="none" stroke="#1660B0" stroke-width="26"/><path d="M-20 600L216 600Q250 600 274 576L398.8 451.2Q420 430 450 430L480 430" fill="none" stroke="#1660B0" stroke-width="26"/><path d="M-20 660L276 660Q310 660 334 684L390 740" fill="none" stroke="#1660B0" stroke-width="26"/><path d="M640 410L1130 410M640 450L1130 450" fill="none" stroke="#D62A2A" stroke-width="6"/><path d="M-20 430L640 430" fill="none" stroke="#D62A2A" stroke-width="46"/><circle cx="640" cy="430" r="38" fill="#FFFFFF" stroke="#1A1C20" stroke-width="12"/><circle cx="1130" cy="430" r="46" fill="#FFFFFF" stroke="#1A1C20" stroke-width="14"/></g>
+<g id="headline" data-pptx-bounds="60 50 960 150"><text x="64" y="164" font-size="104" font-weight="900" fill="#1A1C20">下一站，退货入库</text></g>
+<g id="subtitle" data-pptx-bounds="60 206 700 56"><text x="68" y="244" font-size="28" font-weight="700" fill="#1A1C20">2027 年，接入同一套系统</text></g>
+<g id="now" data-pptx-bounds="540 318 200 50"><text x="640" y="354" font-size="28" font-weight="900" fill="#1A1C20" text-anchor="middle">仓库拣货</text></g>
+<g id="next" data-pptx-bounds="1030 308 200 50"><text x="1130" y="344" font-size="28" font-weight="900" fill="#1A1C20" text-anchor="middle">退货入库</text></g>
+<g id="brands" data-pptx-bounds="56 470 200 50"><text x="64" y="504" font-size="28" font-weight="900" fill="#1A1C20">三家品牌</text></g>
+<g id="renewed" data-pptx-bounds="500 516 640 130"><text x="504" y="580" font-size="50" font-weight="900" fill="#1A1C20">2<tspan font-size="28" dx="10">家已续约</tspan></text><text x="506" y="628" font-size="28" font-weight="500" fill="#1A1C20">此前有 3 家品牌提出终止合作</text></g>
+</svg>
