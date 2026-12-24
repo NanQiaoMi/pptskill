@@ -1,0 +1,164 @@
+{
+  "name": "彩窗",
+  "description": "整页是一扇铅条窗：每块玻璃露出来的面积就是它的份额，灰玻璃是还没做到，琥珀色是重点，光从右边照进来；几何分割，不带宗教图案。",
+  "preset": "glass",
+  "tier": "flagship",
+  "dna_doc": "references/styles/glass.md",
+  "engine": {
+    "visual_style": "swiss-minimal",
+    "mode": "showcase"
+  },
+  "palette": {
+    "bg": "#17161C",
+    "text": "#F1E9D2",
+    "muted": "#F1E9D2",
+    "accent": "#FFAE1A",
+    "surface": "#2B3A8C",
+    "border": "#8E9096"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Sans SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 26,
+    "roles": {
+      "display": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "size_px": 116,
+        "line_height": 1.2,
+        "tracking": 0
+      },
+      "heading": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "size_px": 50,
+        "line_height": 1.25,
+        "tracking": 0
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 700,
+        "size_px": 26,
+        "line_height": 1.5,
+        "tracking": 0
+      },
+      "numeric": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "size_px": 150,
+        "line_height": 1.0,
+        "tracking": 0
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 500,
+        "size_px": 20,
+        "line_height": 1.4,
+        "tracking": 0
+      }
+    }
+  },
+  "shape_language": "直线切开的不规则多边形，拼在一起没有空隙；粗铅条 14–18px 分开不同的份，细铅条 8–9px 只是同一份里的拼缝；平涂，斜光带是同一种玻璃亮一档，不圆角",
+  "image_direction": "Flat modern leaded-glass composition of one single real subject from the material, built only from irregular straight-edged panes separated by thick near-black lead lines (#17161C), milk glass (#F1E9D2), deep teal (#0E6E66), wine (#8A1F45) and indigo (#2B3A8C), amber (#FFAE1A) only on the one part that matters, grey (#8E9096) only for panes still missing, one slanting band of light from the right shown as a lighter flat tint, no pointed arches, no rose windows, no saints or religious figures, no symmetry, no gradients, no text or watermarks.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "整页就是一扇窗：粗铅条把页面切成几块，字写在整块的玻璃上",
+    "玻璃露出来的面积就是份额，铅条遮住的不算",
+    "灰玻璃只表示还没做到，补上以后才有颜色",
+    "琥珀只给一页里的重点，斜光带从右边照进来",
+    "碎、补、亮是同一扇窗，块数可以数"
+  ],
+  "forbidden": [
+    "禁止宗教人物、教堂尖拱、花窗玫瑰和左右对称的花格",
+    "禁止同一种玻璃颜色在一套里换意思",
+    "禁止灰玻璃当装饰或当普通底色",
+    "禁止一页出现两处不相干的琥珀色",
+    "禁止字压在铅条上；字离铅条至少 24px",
+    "禁止面积和数字对不上；示意的分块要在注脚写明",
+    "禁止渐变、投影、半透明和圆角",
+    "禁止正文小于 24px 或图注小于 20px"
+  ],
+  "motion_language": "material",
+  "reference_images": [],
+  "kit": {
+    "order": 15,
+    "summary": "整页是一扇铅条窗，玻璃面积就是份额、灰的还没做到，适合预算构成、募资共建和完成度",
+    "chart": {
+      "context": "#0E6E66",
+      "context_line": "#2F9A8B",
+      "context_ramp": [
+        "#0E6E66",
+        "#8A1F45",
+        "#2B3A8C",
+        "#F1E9D2"
+      ],
+      "bar_max": 72.0,
+      "rx": 0.0,
+      "focus_size": 32.0,
+      "line_width": 8.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 4.0,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "square",
+      "link_width": 8
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 0,
+    "set_direction": "Shared set: near-black lead lines, irregular straight-edged panes, the same three glass colours with one fixed meaning each, amber only on the point, grey only for what is missing, one band of light from the right, no religious motifs",
+    "recommend": {
+      "shares": 5,
+      "community": 1.5,
+      "product-launch": 0.5,
+      "case-study": 0.5,
+      "keynote": 0.5,
+      "exec-report": -1.5,
+      "pitch": 0.5,
+      "training": -0.5,
+      "tech-talk": -1,
+      "formal": -4,
+      "culture": -0.5,
+      "history": -1,
+      "nature": -1.5,
+      "process": -0.5,
+      "game": -2,
+      "gala": -0.5,
+      "method": -0.5,
+      "howto": -2,
+      "young": 0.5,
+      "school": 0,
+      "dense-data": -1.5,
+      "some-data": 0.5,
+      "few-numbers": -0.5,
+      "quotes": -1,
+      "tone-reflective": -1,
+      "tone-warm": 0.5,
+      "tone-dramatic": 0.5,
+      "tone-instructional": -0.5,
+      "tone-rigorous": -0.5,
+      "no-images": 1
+    }
+  }
+}

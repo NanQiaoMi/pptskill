@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "deck": "m16-glass-launch",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-24T18:15:57Z",
+      "reviewer": "agent",
+      "notes": "M16 彩窗首轮；作者自评，打分前按自动检查和截图改过几处",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/wt/glass/work/m16/glass-launch/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "glass/cover-hero",
+        "02_commute": "glass/big-kpi",
+        "03_volume": "glass/data-spotlight",
+        "04_claim": "glass/statement",
+        "05_reveal": null,
+        "06_battery": "glass/big-kpi",
+        "07_light": "glass/data-spotlight",
+        "08_result": "glass/data-spotlight",
+        "09_price": "glass/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题和琥珀窗扇一左一右，先读到名字"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左侧一整块石绿，安静得正好"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题守左边距；窗扇斜切，没有对齐物"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "138px 标题配 32px 副题，层次清楚"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "酒红、石绿、琥珀三种颜色各有意思"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "噪声被一道窗扇挡在外面，不用解释"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "铅条、碎玻璃、光带都立住了"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "缩小后仍是一边碎一边静"
+            }
+          },
+          "overall_note": "均分 4.88。优势：标题和琥珀窗扇一左一右，先读到名字；短板：标题守左边距；窗扇斜切，没有对齐物。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "噪声被一道窗扇挡在外面，不用解释"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_commute": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "72 最大，旁边的碎玻璃负责压迫感"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左栏三组数字间距均匀，右侧故意排满"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "左栏对齐，窗与左栏的分界稍硬"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "180、50、26px 三级清楚"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "整片酒红，情绪对但偏单调"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "七十二块真能数，块与块大小一样"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "画材 window 的标准用法"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "数字远看清楚，单块玻璃远看变成纹理"
+            }
+          },
+          "overall_note": "均分 4.25。优势：72 最大，旁边的碎玻璃负责压迫感；短板：左栏三组数字间距均匀，右侧故意排满。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "七十二块真能数，块与块大小一样"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_volume": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "58% 压住整页"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右侧石绿很空，是有意的安静，但略显没画完"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "左右两段说明同一基线"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "230、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "酒红对石绿，没有第三种颜色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "面积正好 58%，中间那条碎带更多是装饰"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "沿用封面的左右对峙，方向反过来"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字和两大块颜色远看清楚"
+            }
+          },
+          "overall_note": "均分 4.38。优势：58% 压住整页；短板：右侧石绿很空，是有意的安静，但略显没画完。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "面积正好 58%，中间那条碎带更多是装饰"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_claim": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "一句话在正中，别的都在外面"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "框内留白很足"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "窗框略歪是手工感，文字居中准确"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "104px 主张配 30px 小字"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "三色和封面一致"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四面噪声围着一块安静，就是主张本身"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "窗框与碎玻璃延续封面"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远看只剩框和一句话"
+            }
+          },
+          "overall_note": "均分 4.88。优势：一句话在正中，别的都在外面；短板：窗框略歪是手工感，文字居中准确。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四面噪声围着一块安静，就是主张本身"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_reveal": {
+          "archetype": "diagram-topology",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "耳机和 52 两个焦点分量接近"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左栏两段说明加标题，稍满"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "文字左对齐，耳机跨在窗缝上"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "170、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "琥珀只给耳机"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "外侧碎、内侧静说得清，但耳机切面偏硬，乍看有点像吹风机"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "切割方式和别页一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "26px 说明在大屏上偏小"
+            }
+          },
+          "overall_note": "均分 4.12。优势：切割方式和别页一致；短板：耳机和 52 两个焦点分量接近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "外侧碎、内侧静说得清，但耳机切面偏硬，乍看有点像吹风机"
+          },
+          "page_avg": 4.12,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_battery": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "标题、窗、11 三处都在抢"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "下方三组文字间距宽松"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三组共用一条基线"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "150、50、26px 清楚"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "琥珀和石绿两色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "四十块里十一块亮，能数；10 分钟充电没有画出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "窗横贯整页，是这套的标准页"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "三组数字远看清楚"
+            }
+          },
+          "overall_note": "均分 4.25。优势：三组共用一条基线；短板：标题、窗、11 三处都在抢。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四十块里十一块亮，能数；10 分钟充电没有画出来"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_light": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "4.6 在琥珀里最先看到，右边那只也很重"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "两只耳机之间有空，右下角偏空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两只同高同大，数字没有共用基线"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "96px 与 50px 差距偏小"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "琥珀、乳白、灰各有意思"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "切掉的 18% 和分出的 65% 面积都准，但要看注脚才知道两种灰不同"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "外形和上一页同一只，去掉了外圈铅条"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "灰色部分远看能分辨"
+            }
+          },
+          "overall_note": "均分 4.00。优势：4.6 在琥珀里最先看到，右边那只也很重；短板：4.6 在琥珀里最先看到，右边那只也很重。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "切掉的 18% 和分出的 65% 面积都准，但要看注脚才知道两种灰不同"
+          },
+          "page_avg": 4.0,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_result": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "琥珀里的 23% 最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "下方大片酒红只放两行字，略空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "四条竖铅条就是四周，标题守边距"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "100、50、26px，主数字可以更大"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "琥珀和酒红的比例就是数据"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "噪声退下去、光进来，刚好 23%；斜线走势是示意"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "光带和铅条与前页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远看就是一条往下走的线"
+            }
+          },
+          "overall_note": "均分 4.50。优势：琥珀里的 23% 最先看到；短板：下方大片酒红只放两行字，略空。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "噪声退下去、光进来，刚好 23%；斜线走势是示意"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_price": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "799 最大，日期第二"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上半三种颜色和价格，下半留静"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "横铅条把价格和日期分开，左边距一致"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "190、64、28px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "三种产品色是新加的颜色，靠名字说明"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "噪声不见了，只剩价格和安静；三块颜色是耳机的颜色"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "收在封面同一种石绿上"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "价格和日期远看清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：799 最大，日期第二；短板：上半三种颜色和价格，下半留静。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "噪声不见了，只剩价格和安静；三块颜色是耳机的颜色"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 9,
+        "passing_slides": 9,
+        "failing_slides": 0,
+        "deck_avg": 4.42,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}
