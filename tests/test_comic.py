@@ -19,7 +19,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ROOT / "skill/deck-designer/references/exemplars/comic"
 STYLE = style_registry.read_preset("comic")
-INK, PAPER, HOT = "#111114", "#FFFFFF", "#E6006E"
+INK, PAPER, HOT = "#111114", "#FFFCF2", "#E0006B"
 ORDER = {
     "cover-hero": "cover", "section-break": "section", "statement": "content", "big-kpi": "content",
     "data-spotlight": "content", "two-column-compare": "content", "process-flow": "content", "closing-cta": "ending",

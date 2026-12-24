@@ -64,9 +64,9 @@
 
 | 角色 | Hex | 相对 `bg` 对比度 | 画面占比 | 使用规则 |
 |---|---|---:|---:|---|
-| `bg` 白 | `#FFFFFF` | — | `45%–80%` | 纸面和普通的格子 |
+| `bg` 纸白 | `#FFFCF2` | — | `45%–80%` | 纸面和普通的格子 |
 | `text` 墨黑 | `#111114` | `18.8:1` | `10%–45%` | 字、格框、大块黑格 |
-| `accent` 洋红 | `#E6006E` | `4.58:1` | `2%–25%` | 只给重点那一格、那个数字 |
+| `accent` 洋红 | `#E0006B` | `4.58:1` | `2%–25%` | 只给重点那一格、那个数字 |
 | `muted` 中灰 | `#5E5E68` | `6.4:1` | `0%–5%` | 图表的次要标签；页面上的字都用墨黑 |
 | `context` 深灰 | `#3A3A42` | `11.3:1` | `0%–10%` | 图表里的普通项 |
 | `surface` 浅灰 | `#ECEBEF` | `1.19:1` | `0%–10%` | 表格隔行，很少用 |
@@ -182,7 +182,7 @@
 
 ### 只在用户要求单独出图时使用的提示词段落
 
-> Flat black-and-white panel drawing of one real everyday object or one hand from the material, thick even black outlines (#111114) on plain white (#FFFFFF), large solid black areas, magenta (#E6006E) only on the single thing that matters, straight-edged panel borders, speed lines pointing at the subject, at least one panel left almost empty, people only as plain faceless silhouettes, no existing comic characters, no imitation of any artist or publisher, no speech in the picture, no sound-effect lettering, no text or watermarks.
+> Flat black-and-white panel drawing of one real everyday object or one hand from the material, thick even black outlines (#111114) on warm newsprint white (#FFFCF2), large solid black areas, magenta (#E0006B) only on the single thing that matters, straight-edged panel borders, speed lines pointing at the subject, at least one panel left almost empty, people only as plain faceless silhouettes, no existing comic characters, no imitation of any artist or publisher, no speech in the picture, no sound-effect lettering, no text or watermarks.
 
 ---
 
