@@ -4054,6 +4054,55 @@ def _flagship_pixel_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_glass_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    size = next((z for z in (120, 104, 84, 68, 60, 56) if len(lines := _wrap_text(sample.title, 560, z, max_lines=9)) <= (2 if z > 84 else 3 if z > 68 else 4) and len(lines[-1]) > 1), 48)
+    title = _wrap_text(sample.title, 560, size, max_lines=6)
+    step = round(size * 1.24)
+    top = max(72, 236 - step * len(title) // 2)
+    subtitle = _wrap_text(sample.subtitle, 520, 28, max_lines=2)
+    window = _ink_material(style, material="window", id="window-diagram", box=[0, 0, 1280, 720], seed=4, items=[
+        {"panes": 9, "lit": [{"color": 4, "count": 9}]}, {"panes": 10, "lit": [{"color": 1, "count": 3}, {"color": 2, "count": 3}, {"color": 3, "count": 2}]}])
+    glass = f'  <path d="M0 0H705L668 452L0 512Z" fill="{p["text"]}"/>\n  <path d="M0 530L667 470L647 720H0Z" fill="{p["surface"]}"/>\n'
+    lead = f'  <path d="M0 0H723L664 720H0Z" fill="{p["bg"]}"/>\n'
+    parts = [
+        window.replace("<g ", '<g data-pptx-role="decoration" ', 1).replace("</g>", lead + glass + "</g>"),
+        _group("headline", (60, top - 12, 596, step * len(title) + 40), _text_lines(64, top + round(size * 0.92), size, p["bg"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (60, 566, 560, 100), _text_lines(64, 602, 28, p["text"], subtitle, line_step=42, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _glass_headline(style: dict[str, Any], text: str) -> str:
+    return _group("headline", (60, 40, 1160, 78), _text(64, 98, 50, _palette(style)["text"], _one_line(text, 1120, 50), weight=900, font_family=_role_font_stack(style, "heading")))
+
+
+def _flagship_glass_data(style: dict[str, Any], sample: SampleContent) -> str:
+    english = _is_english(sample.language)
+    names = ("City grant", "Glassworks", "Still missing", "Neighbours") if english else ("街道补贴", "老玻璃厂送", "还没着落", "住户自己凑")
+    note = "The glass you see is each share, grey is still missing. Sample figures for style comparison only" if english else "每种颜色的玻璃面积就是它的比例，灰的还没着落；示例数据，仅用于比较风格"
+    items = [{"name": name, "value": value, "pieces": pieces, "todo": value == 12} for name, value, pieces in zip(names, (27, 15, 12, 46), (3, 2, 1, 3))]
+    parts = [
+        _glass_headline(style, sample.points[0] or sample.content_heading),
+        _ink_material(style, material="panes", id="shares-diagram", box=[64, 136, 1152, 512], focus=names[3], seed=4, items=items),
+        _group("footer", (60, 664, 1160, 36), _text(64, 692, 20, _palette(style)["text"], note, weight=500, font_family=_role_font_stack(style, "body")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_glass_media(style: dict[str, Any], sample: SampleContent) -> str:
+    points = [_one_line(text, 1140, 26) for text in sample.points if text][:3]
+    window = _ink_material(style, material="window", id="window-diagram", box=[0, 140, 1280, 350], seed=3, light=True, items=[
+        {"panes": 6, "loose": True}, {"panes": 8, "lit": [{"color": 2, "count": 3}, {"color": 3, "count": 2}]},
+        {"panes": 10, "lit": [{"color": 1, "count": 5}, {"color": 2, "count": 3}, {"color": 3, "count": 2}]}])
+    parts = [
+        _glass_headline(style, sample.content_heading),
+        window,
+        _group("points", (60, 508, 1160, 172), _text_lines(64, 550, 26, _palette(style)["text"], points, line_step=50, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -4069,6 +4118,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "qinglv": (_flagship_qinglv_cover, _flagship_qinglv_data, _flagship_qinglv_media),
     "metro": (_flagship_metro_cover, _flagship_metro_data, _flagship_metro_media),
     "pixel": (_flagship_pixel_cover, _flagship_pixel_data, _flagship_pixel_media),
+    "glass": (_flagship_glass_cover, _flagship_glass_data, _flagship_glass_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

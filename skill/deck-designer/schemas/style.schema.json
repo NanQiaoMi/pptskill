@@ -493,6 +493,9 @@
             "game": {
               "type": "number"
             },
+            "shares": {
+              "type": "number"
+            },
             "young": {
               "type": "number"
             },

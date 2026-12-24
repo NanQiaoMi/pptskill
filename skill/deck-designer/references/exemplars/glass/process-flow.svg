@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#17161C"/>
+<g id="headline" data-pptx-bounds="60 40 1160 78"><text x="64" y="98" font-size="50" font-weight="900" fill="#F1E9D2">先捡、再补，最后等天亮</text></g>
+<g id="window-diagram" data-pptx-bounds="0 140 1280 350">
+    <path d="M0 140L324 140L300 490L0 490Z" fill="#2B3A8C"/>
+    <path d="M320.5 190.8L300 490L0 490L0 287Z" fill="#252F6A"/>
+    <path d="M25.9 153.6L90.6 164.1L114.8 289.3L12.1 238.2ZM138.4 153.6L239.6 177L184.3 299.9L154.8 282.7ZM273.8 170.1L320.9 178.9L284 321.5L225.6 290.7ZM40.6 408.2L11.3 309.1L137.4 310.6L153.1 344.3ZM168.9 465.4L31.9 487.8L23.9 438.9L144.5 389.4ZM267.6 478.6L200.2 457.4L219 337.5L300.7 393.9ZM631.6 140L721.4 140L734.3 270.7L599.4 302ZM629.7 490L592 490L540.8 324.9L682.7 291.9ZM755.9 490L639 490L692.6 289.6L735.2 279.8Z" fill="#8E9096"/>
+    <path d="M340 140L474.1 140L517.7 280.5L335 213.3ZM582.5 490L463.7 490L442.1 346.4L532.5 328.4ZM830.2 140L957.9 140L995.9 262.7L883.6 285.1ZM962.3 490L772 490L765.3 422.9L945.9 380.9Z" fill="#8A1F45"/>
+    <path d="M521 291.3L529.8 319.8L324.9 360.5L334.4 222.7ZM454.6 490L316 490L324.3 369.8L433.3 348.2ZM483.5 140L622.4 140L589.8 304.3L538.2 316.3ZM1066.3 490L971.4 490L940.3 283L998.6 271.4ZM1138.6 140L1280 140L1280 229.4L1105.4 264.1ZM1023.5 321.4L1014.2 291.4L1240.6 246.4L1199.4 380.3Z" fill="#0E6E66"/>
+    <path d="M737.4 140L820.6 140L874.6 286.9L754.3 310.8ZM764.5 413.8L755.2 319.8L931.5 284.7L944.6 372ZM967.3 140L1129.3 140L1095.5 266.1L1011.5 282.8ZM1165.6 490L1075.7 490L1026.8 332L1196.7 388.9ZM1280 238.6L1280 490L1175 490L1250.6 244.4Z" fill="#FFAE1A"/>
+    <path d="M937.2 322.6L944.6 372L810.3 403.2ZM1109.7 213.1L1095.5 266.1L1011.5 282.8L1009.6 276.6ZM1053.2 417.2L1026.8 332L1129.5 366.4ZM1280 238.6L1280 266L1234.7 296.2L1250.6 244.4Z" fill="#FFC65E"/>
+    <path d="M944 490L772 490L766.2 431.2L787.3 417.8L945.9 380.9L960.6 478.9Z" fill="#A8496B"/>
+    <path d="M968.9 473.4L945.5 317.4L1001.7 281.6L1045.4 422.4ZM1224.9 140L1280 140L1280 229.4L1105.4 264.1L1121 206ZM1023.5 321.4L1014.2 291.4L1240.6 246.4L1222.8 304.1L1138.9 360Z" fill="#359890"/>
+  </g>
+<g id="step1" data-pptx-bounds="60 504 276 152"><text x="64" y="556" font-size="50" font-weight="900" fill="#F1E9D2">捡</text><text x="64" y="600" font-size="26" font-weight="500" fill="#F1E9D2">碎片一块不扔，<tspan x="64" dy="40">按位置编上号</tspan></text></g>
+<g id="step2" data-pptx-bounds="348 504 400 152"><text x="352" y="556" font-size="50" font-weight="900" fill="#F1E9D2">补</text><text x="352" y="600" font-size="26" font-weight="500" fill="#F1E9D2">缺的颜色，<tspan x="352" dy="40">请老厂重新烧</tspan></text></g>
+<g id="step3" data-pptx-bounds="772 504 420 152"><text x="776" y="556" font-size="50" font-weight="900" fill="#F1E9D2">亮</text><text x="776" y="600" font-size="26" font-weight="500" fill="#F1E9D2">铅条焊牢，<tspan x="776" dy="40">光自己会进来</tspan></text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="60 664 1160 36"><text x="64" y="692" font-size="20" font-weight="500" fill="#F1E9D2">同一扇窗的三段，24 块玻璃：6 块刚捡回来，8 块在补，10 块亮了；虚构示例</text></g>
+</svg>
