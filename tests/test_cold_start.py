@@ -96,6 +96,22 @@ def _packet(tmp_path: Path) -> Path:
     return out
 
 
+def test_packet_takes_a_first_round_that_was_made_read_only(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    kept = _deck(tmp_path / "cold", ["#FFFFFF"], first=["#ABCDEF"]) / "first_round/svg_output"
+    modes: list[int] = []
+    monkeypatch.setattr(
+        snapshot, "render_snapshots",
+        lambda deck, **_: modes.append((deck / "svg_output").stat().st_mode & 0o200) or snapshot.SnapshotResult(ok=False),
+    )
+    kept.chmod(0o555)
+    try:
+        with pytest.raises(SystemExit):
+            cold_start._render(tmp_path / "cold", tmp_path / "out")
+    finally:
+        kept.chmod(0o755)
+    assert modes == [0o200]
+
+
 def test_packet_tells_the_judge_nothing_about_where_a_deck_is_from(tmp_path: Path, drawn: None) -> None:
     out = _packet(tmp_path)
     key = json.loads((out / "key.json").read_text("utf-8"))

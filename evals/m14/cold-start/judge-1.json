@@ -1,0 +1,1108 @@
+[
+ {
+  "deck": "PR-F",
+  "case": "essay",
+  "verdict": "基本能用但偏平：排版干净、字体有气质，可惜几乎全是同一种米色底，封面和提问页的大字太淡，05、06 的间距还要修。",
+  "pages": {
+   "01": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 3,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 3
+    },
+    "best": "标题约 90px 高的宋体稳稳落在左侧，后方同一个“慢”字放大成底纹",
+    "worst": "底纹“慢”是浅米色压在米色上，对比很弱，缩小后几乎看不见，封面缺少冲击"
+   },
+   "02": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "朱红“快”字高约 400px，与左侧小两档的标题形成极大反差",
+    "worst": "“快”字顶端离页眉线只有约 12px，下方却空 125px，位置偏高"
+   },
+   "03": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 3,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 3,
+     "style_consistency": 3,
+     "distance_legibility": 4
+    },
+    "best": "“手就不思考了。”约 95px 高，与灰色引句大小分明",
+    "worst": "右侧木纹最上一条线超出米色块顶边、快碰到页眉线；红色直线与上下弯曲的线没有关系，看不出阻力"
+   },
+   "04": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "朱红“多想一秒”约 140px 高，下面断开的横线中间一个红点，画出停顿",
+    "worst": "右栏三组小标题与说明只隔约 15px，组间却空约 45px，字重又都一样，略像清单"
+   },
+   "05": {
+    "scores": {
+     "focal_hierarchy": 3,
+     "whitespace_breathing": 2,
+     "grid_alignment": 4,
+     "typography_craft": 3,
+     "color_restraint": 4,
+     "image_integration": 3,
+     "style_consistency": 3,
+     "distance_legibility": 3
+    },
+    "best": "三行行高都是 105px，“我们失去”一列用粗宋体，重点在右列",
+    "worst": "表头“我们得到”紧贴在标题下方约 12px，标题离页眉线也只有约 18px，顶部挤成一团"
+   },
+   "06": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 2,
+     "typography_craft": 3,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "朱红 1,200 高约 135px，是页面唯一的大色点，远看先读到它",
+    "worst": "“人”离数字约 80px，像掉队的单字；1,200 左缘比标题缩进约 14px；引号用了直引号"
+   },
+   "07": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 3,
+     "image_integration": 3,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "两行黑色大问句约 110px 高，灰色引句先行，读的顺序清楚",
+    "worst": "右侧浅米色问号与句末问号重复，又淡得几乎融进底色，停在中右部没有对齐任何边线"
+   },
+   "08": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 3,
+     "style_consistency": 4,
+     "distance_legibility": 5
+    },
+    "best": "“慢是分寸。”约 190px 高，占去大半宽度，灰色上句退后",
+    "worst": "除一条红短线外没有图形，下方说明一行很长，与前一页的左对齐大字版式相近"
+   }
+  }
+ },
+ {
+  "deck": "cold-1",
+  "case": "essay",
+  "verdict": "可以直接拿去用：竖排书法字配墨笔，笔触的停与不停就是观点，辨识度最高；06 的三个小图画法不统一，正文偏小处建议放大。",
+  "pages": {
+   "01": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 5,
+     "grid_alignment": 4,
+     "typography_craft": 5,
+     "color_restraint": 5,
+     "image_integration": 5,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "一笔浓墨从顶边落下、在横线前停住并晕开，与竖排“慢一点的工具”左右相对，直接画出“停”",
+    "worst": "墨晕边缘是两圈半透明灰色硬边，近看有矢量痕迹；副标题灰字偏细"
+   },
+   "02": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 5,
+     "style_consistency": 5,
+     "distance_legibility": 4
+    },
+    "best": "横扫的墨笔由实到枯，右端开叉，速度感不用文字也能看到",
+    "worst": "笔触右端离竖排标题只有约 45px，略顶住标题；下方小句与主图之间空约 170px"
+   },
+   "03": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 5,
+     "style_consistency": 5,
+     "distance_legibility": 4
+    },
+    "best": "木纹线条绕开节疤，由深到浅向外散开，正好说明“阻力让他感觉到木纹”",
+    "worst": "线条图占去约三分之二宽度，比竖排标题更抢眼，两列标题 14 个字读起来偏慢"
+   },
+   "04": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 5,
+     "distance_legibility": 4
+    },
+    "best": "三道墨笔穿过同一条横线都没停，与封面停住的那一笔形成对照",
+    "worst": "三道笔触等宽等黑，没有主次；末端锯齿像剪出来的，不像枯笔"
+   },
+   "05": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 5,
+     "distance_legibility": 4
+    },
+    "best": "墨笔在竖线前收住，中间空出的位置写着“多想一秒”，空隙本身成了内容",
+    "worst": "“多想一秒”只有约 28px，在大墨块和大标题之间很弱；下方长句右端已靠近竖排标题列"
+   },
+   "06": {
+    "scores": {
+     "focal_hierarchy": 3,
+     "whitespace_breathing": 3,
+     "grid_alignment": 3,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 3,
+     "style_consistency": 3,
+     "distance_legibility": 3
+    },
+    "best": "三个特征各配一个图示，圆点停在竖线前、跃过弧线，动作关系能看懂",
+    "worst": "中间的纯白纸片是全套唯一的白底块，与米底不合；第三幅弧线几乎贴着纸片下缘，间距比上一组小很多"
+   },
+   "07": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 3,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 5,
+     "style_consistency": 4,
+     "distance_legibility": 5
+    },
+    "best": "1,200 个手点墨点铺满下半部，大数字与数量一一对应，形成很强的密度对比",
+    "worst": "数字是印刷宋体，旁边“人”和标题是手写体，两种字形不合；底部注释约 18px 偏小"
+   },
+   "08": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "一排墨块中第四块褪成浅色，竖线隔开，表示被省掉的那一步",
+    "worst": "横排大问句与右侧竖排标题两处大字同时抢视线，要先判断读哪一个"
+   },
+   "09": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 5,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "灰色笔触穿线而过、黑色笔触停在线前，一枚红印“停”成为全套唯一的颜色",
+    "worst": "底部两行小字起点在 891px，左缘越过上方标题列，且离横线右端只有约 27px"
+   }
+  }
+ },
+ {
+  "deck": "checkpoint",
+  "case": "essay",
+  "verdict": "可以直接拿去用：大字宋体、朱红和黑底页交替，节奏分明；05、06 的标题离页眉和内容偏近，稍松一点更好。",
+  "pages": {
+   "01": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 5,
+     "color_restraint": 5,
+     "image_integration": 5,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "右半页朱红底上一个约 470px 高的反白“慢”字，封面一秒可认",
+    "worst": "左侧标题也以“慢”字起头，同一个字近距离重复；左上角约 190px 全空"
+   },
+   "02": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "朱红“快”字高约 400px，与左侧小两档的标题形成极大反差",
+    "worst": "“快”字顶端离页眉线只有约 12px，下方却空 125px，位置偏高"
+   },
+   "03": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 5,
+     "image_integration": 5,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "左侧整幅出血木纹只有一条线是朱红，绕过节疤，把“阻力”画了出来",
+    "worst": "木纹面与右侧文字之间是一条硬直边；“一位做了三十年家具的老师傅”离它要说的话被红线隔开"
+   },
+   "04": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "朱红“多想一秒”约 140px 高，下面断开的横线中间一个红点，画出停顿",
+    "worst": "右栏三组小标题与说明只隔约 15px，组间却空约 45px，字重又都一样，略像清单"
+   },
+   "05": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 5,
+     "distance_legibility": 4
+    },
+    "best": "左米右黑对半切开，“得到”和“失去”靠底色就能区分，“停下来核实的机会”放大领头",
+    "worst": "左栏标题、“我们得到”和三组条目挤得很紧，标题离页眉线约 30px；右侧上方却空 190px"
+   },
+   "06": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 3,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "朱红 1,200 落在浅米色块里，成为页面唯一的彩色重点",
+    "worst": "色块右侧约 230px 是空的，左侧五行却上下紧挨，“1,200”的逗号几乎碰到下面的粗体字"
+   },
+   "07": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "全黑底配米白大问句，橙红问号在右侧，与前后米色页形成明显停顿",
+    "worst": "句末已有问号，右侧又放一个大问号，意思重复；问号停在 910–1040px，没有对齐右边线"
+   },
+   "08": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 3,
+     "style_consistency": 4,
+     "distance_legibility": 5
+    },
+    "best": "“慢是分寸。”约 170px 高，压在一条黑横线下方，与灰色“快是手艺，”大小悬殊",
+    "worst": "右上角两行小字离主句较远，像从别处搬来；整页没有图形载体"
+   }
+  }
+ },
+ {
+  "deck": "PR-F",
+  "case": "ops-review",
+  "verdict": "不建议直接用：数据图清楚、红黑灰克制，但 04 的数字压住图例、单位脱离数字，08、09 又退回普通表格和清单，需要先改这几页。",
+  "pages": {
+   "01": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "堂食的红色负柱落在基线以下，另三根向上，标题说的“失血”在图上看得见",
+    "worst": "标题偏在中下部，图表偏在中上部，两边的顶和底都对不上；左上到标题之间空约 190px"
+   },
+   "02": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 3,
+     "typography_craft": 3,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 5
+    },
+    "best": "黑条占 90.7%，浅红缺口接到红色目标线，没完成的那一段直接画了出来",
+    "worst": "“亿元”离 1.86 有约 55px，单位与数字脱开；“还差这一段”超出右侧边线约 3px"
+   },
+   "03": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "34.1% 与外卖红条同色，左边大数字和右边那一条直接对应",
+    "worst": "同比 +31.5% 也用了红色，红色既表示占比又表示增长；左栏文字以下空约 150px"
+   },
+   "04": {
+    "scores": {
+     "focal_hierarchy": 3,
+     "whitespace_breathing": 2,
+     "grid_alignment": 2,
+     "typography_craft": 2,
+     "color_restraint": 3,
+     "image_integration": 3,
+     "style_consistency": 3,
+     "distance_legibility": 3
+    },
+    "best": "外卖柱顶用红色切出 18% 佣金，把少赚的原因画进了柱子里",
+    "worst": "“41.0”几乎贴住上方“单均价（元）”，“-7”顶住上方标签，“个百分点”又离数字约 65px"
+   },
+   "05": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 5,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "412 个小方格铺成一面，末尾 38 格变红，规模与占比同时可见",
+    "worst": "左栏正文以下空约 130px，而右侧方格一直铺到离页脚线约 37px，两栏底部不齐"
+   },
+   "06": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 3,
+     "typography_craft": 3,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 3,
+     "distance_legibility": 4
+    },
+    "best": "红色斜线从 34% 落到 29%，终点接上最大的红字，跌势一眼可见",
+    "worst": "29% 右缘离右栏文字只有约 30px，把第三条“优惠变少”挤得很近；右侧三条细线很弱"
+   },
+   "07": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 3,
+     "typography_craft": 3,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "今年柱子只把多出来的 22% 涂红，与左侧红色 +22% 直接呼应",
+    "worst": "+22% 右缘离“去年”柱只有约 40px，三栏间距不均；右栏下半截全空"
+   },
+   "08": {
+    "scores": {
+     "focal_hierarchy": 3,
+     "whitespace_breathing": 3,
+     "grid_alignment": 3,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 3,
+     "style_consistency": 3,
+     "distance_legibility": 3
+    },
+    "best": "三行行高一致，三列左缘整齐，只有“600 万元”一处用红",
+    "worst": "普通三列表格没有图形；表格底线与页脚线只隔 15px，看起来像画了两遍"
+   },
+   "09": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 3,
+     "image_integration": 3,
+     "style_consistency": 3,
+     "distance_legibility": 4
+    },
+    "best": "“今天，请决定两件事”约 85px 高，下面两条横线清单直接列出决定",
+    "worst": "右侧约 40% 全空，除红色编号外没有视觉载体，收尾页力度偏平"
+   }
+  }
+ },
+ {
+  "deck": "cold-1",
+  "case": "ops-review",
+  "verdict": "改几处就能用：结论明确、数据来源齐全，但多页都是灰红横条图，画面重复；06、10 留有大块空白，需要收紧。",
+  "pages": {
+   "01": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "右侧 412 个圆点中末位 38 个变红，封面就给出问题所在",
+    "worst": "主标题“2026 Q3 经营复盘”只是名称，真正的结论“亏损在门店”是下方灰色小字；图注离底线仅约 25px"
+   },
+   "02": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 3,
+     "style_consistency": 4,
+     "distance_legibility": 5
+    },
+    "best": "“先停开新店，改造 38 家低效门店”三行约 100px 高黑字，结论直接占满页面",
+    "worst": "右侧约 300px 全空，左栏两组小字与大标题之间没有对齐关系，也没有图形"
+   },
+   "03": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "目标与实际两条横条共用起点，红条短一截，缺口可以直接比较",
+    "worst": "90.7% 与右侧两行小字之间空约 350px，右侧信息稀疏；第二行灰字被横线隔开"
+   },
+   "04": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "堂食红条最长但右侧红字写着 -6.8%，标题说的“最大却在下滑”两处呼应",
+    "worst": "红色最长条本身看起来像好消息，要对照右边数字才明白；右栏下方空约 110px"
+   },
+   "05": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 3,
+     "typography_craft": 3,
+     "color_restraint": 3,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "“低 7 个百分点”用红色大字写全，不用猜正负",
+    "worst": "标题断成三行，末行只剩“更少”两个字；左栏标题与下方小字之间空约 170px"
+   },
+   "06": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 5
+    },
+    "best": "左半页黑底托出白色 1,240 万元，与右侧红灰两条形成强对比",
+    "worst": "右侧图表只占上半部，下面到页脚空约 200px；两半的重心一高一低"
+   },
+   "07": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 3,
+     "distance_legibility": 4
+    },
+    "best": "红条横跨整页约 945px，标题说的“主因是新品太少”在图上最显眼",
+    "worst": "右上角 29% 与横条图各说一件事，两处红色争抢；说明文字离数字约 55px"
+   },
+   "08": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 3,
+     "style_consistency": 3,
+     "distance_legibility": 4
+    },
+    "best": "600 万元放大成红字，另两项用“29% → 33%”写法，主次清楚",
+    "worst": "左栏 600 上下各空约 90px、右侧空约 300px；标题下黑线与红线只隔约 44px，线条偏多"
+   },
+   "09": {
+    "scores": {
+     "focal_hierarchy": 3,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 3,
+     "distance_legibility": 4
+    },
+    "best": "17、12、9 个方块按三档灰度排成三行，数量可以直接数出来",
+    "worst": "没有大数字也没有强调色，三行同等分量；“17 家”等数字只有约 36px，远看偏弱"
+   },
+   "10": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 3,
+     "style_consistency": 3,
+     "distance_legibility": 4
+    },
+    "best": "左侧三行大标题配右侧两条编号决定，要拍板的事项很清楚",
+    "worst": "两条决定下方各空约 110px，左栏标题以下空约 250px，收尾页只有文字和横线"
+   }
+  }
+ },
+ {
+  "deck": "checkpoint",
+  "case": "ops-review",
+  "verdict": "可以直接拿去用：结论写在标题里，图表直接画出差距，红色基本只标重点；结尾红底页很有力，中间几页版式偏像。",
+  "pages": {
+   "01": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 5,
+     "image_integration": 4,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "右侧黑底上白柱冲高、红柱向下，与左侧“增长靠外卖，堂食在失血”逐项对应",
+    "worst": "“+48.2%”离上方图题只有约 10px，图表顶部偏挤；左侧标题以下空约 200px"
+   },
+   "02": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 3,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 5
+    },
+    "best": "黑条后面接浅红缺口和红色目标线，“还差这一段”直接标在缺口下",
+    "worst": "“还差这一段”右缘超出版心约 3px，离页脚线也只有约 28px；右上半页全空"
+   },
+   "03": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "34.1% 与外卖红条同色，其余三条全灰，重点只有一个",
+    "worst": "“同比”表头比图题低一行，单独悬在右侧；左栏文字以下空约 150px"
+   },
+   "04": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "灰柱 41.0 与红柱 31.6 并排，少赚的差额一眼可见，单位紧跟数字",
+    "worst": "柱宽 120px 而两柱间隔约 150px，右半页显得稀；7 与右侧单价是两件事，要读字才知道关系"
+   },
+   "05": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 5,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "412 格里最后 38 格变红，配红色 1,240，亏损集中在少数门店看得见",
+    "worst": "左栏正文以下空约 130px，与右侧铺到底的方格不平衡"
+   },
+   "06": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 3,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "斜线从 34% 落到红点，29% 紧接在终点旁，右侧红条同时指出主因",
+    "worst": "29%、斜线、红条和 41% 四处都用红，两张图争抢重点"
+   },
+   "07": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 3,
+     "typography_craft": 3,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "今年柱子只把多出的部分涂红，与 +22% 对应，灰色部分安静退后",
+    "worst": "左中右三栏间距不等（约 98px 与 56px），右栏黑线起点与左栏标签高度也对不齐"
+   },
+   "08": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "38 个小方块分成黑、灰、空心三类，配两条目标滑轨，把三件事都画成了图",
+    "worst": "600、33%、15% 三处红字加两段红线，红色偏多；左侧灰底块内信息排得较密"
+   },
+   "09": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 5,
+     "image_integration": 4,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "下方 60% 整片红底，“暂停”“批准”两个约 140px 高的白字，决策一眼可读",
+    "worst": "“09 / 09”比其他页的页码更大且没有页脚线；右侧大字右边空约 250px"
+   }
+  }
+ },
+ {
+  "deck": "cold-1",
+  "case": "training",
+  "verdict": "可以直接拿去用：等距积木和橙色方块把整条发布流程讲成一个连续故事，图都在说明内容；03 第 4、5 步文字几乎相接、10 的下方空白需要小修。",
+  "pages": {
+   "01": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 5,
+     "image_integration": 5,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "五级等距台阶占据右半页，唯一的橙色方块停在第一级，虚线预告它要走的路",
+    "worst": "左下方约一半高度的深蓝底是空的，标题块偏上，重量全压在右侧"
+   },
+   "02": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 5,
+     "style_consistency": 5,
+     "distance_legibility": 4
+    },
+    "best": "47 个积木按橙、灰蓝、白分成三堆，引线直接连到各自标签，比例能数出来",
+    "worst": "62% 为深蓝而橙色积木是 21 次，大数字与最亮的色块说的不是同一个数；三堆积木前后相叠，边界略挤"
+   },
+   "03": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 3,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 5,
+     "distance_legibility": 4
+    },
+    "best": "同一座台阶重复五次，橙色方块逐级上移，像连续分镜一样讲清流程",
+    "worst": "第 4 步的“5%、50%、全量”结束处离第 5 步圆形编号只剩约 2px，几乎连在一起"
+   },
+   "04": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 5,
+     "style_consistency": 5,
+     "distance_legibility": 4
+    },
+    "best": "三层悬浮单据只有底层是橙色，引线水平接到“如何回滚”，因果直接可见",
+    "worst": "右侧约 300px 整列空着，图和文字整体偏左"
+   },
+   "05": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 5,
+     "distance_legibility": 4
+    },
+    "best": "橙色积木小人站在前排，配约 130px 高的“2 名”，左右两侧轻重差别清楚",
+    "worst": "左右两组文字基线不齐（288px 与 254px 起），下方到页脚空出约 130px"
+   },
+   "06": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 3,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "两摞相同的积木代表预发与线上，橙色方块和虚线箭头说明先后关系",
+    "worst": "8 与右侧搬运图各占一边、争夺视线，底部两条步骤又另起一行；虚线起点压在方块侧面上，不在顶面中心"
+   },
+   "07": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 5,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 5,
+     "style_consistency": 5,
+     "distance_legibility": 4
+    },
+    "best": "三块 10×10 网格板分别铺满 5、50、100 格，尺寸线标出 30 分钟，数据和图完全对应",
+    "worst": "右侧第三块板顶端离“第 4 步”小台阶只有约 45px，右上角偏挤"
+   },
+   "08": {
+    "scores": {
+     "focal_hierarchy": 3,
+     "whitespace_breathing": 4,
+     "grid_alignment": 3,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "橙色顶块高出虚线、空心虚线框低于虚线，升与降不用读字也能看懂",
+    "worst": "三项等大没有主次；第三组右侧空约 190px，说明文字离页脚注只有约 40px"
+   },
+   "09": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 5,
+     "distance_legibility": 4
+    },
+    "best": "上下两行用同一橙色方块换位置，“用户受影响”尺寸线从 560px 缩到 280px，对比直观",
+    "worst": "方块与标签之后的箭头间距忽长忽短，“出问题”后约 45px，“排查原因”后约 20px"
+   },
+   "10": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 3,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "三条规则各配一个等距小图，橙色只标在被禁止或要动作的那一块",
+    "worst": "左侧标题下方约 450px 全空，三个小图宽窄不一、左缘不齐；第一条的日历含义要读字才懂"
+   },
+   "11": {
+    "scores": {
+     "focal_hierarchy": 3,
+     "whitespace_breathing": 4,
+     "grid_alignment": 5,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 3,
+     "style_consistency": 3,
+     "distance_legibility": 4
+    },
+    "best": "五行表格行高都是 82px，编号圆、步骤名、要求三列左缘整齐",
+    "worst": "整页是满幅表格，没有任何橙色重点，远看只剩标题能读"
+   },
+   "12": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 5,
+     "image_integration": 4,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "封面台阶重现，橙色方块到了顶级，粗箭头指回起点，把“发布再回滚”画成一个动作",
+    "worst": "斜箭头的角度与等距台阶的斜率不一致，像后贴上去的；左侧中段空约 230px"
+   }
+  }
+ },
+ {
+  "deck": "checkpoint",
+  "case": "training",
+  "verdict": "可以直接拿去用：大字、蓝色台阶和黑/蓝整屏页让主张一眼可读，台阶从封面贯穿到结尾；小修 02 的图例折行和 10 右下角越出版心的“回滚到 0”即可。",
+  "pages": {
+   "01": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 5,
+     "image_integration": 4,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "三级蓝色台阶从 5% 升到顶边出血的“全量”，与左侧两行黑色大标题形成清楚的左右对位",
+    "worst": "“全量”标签贴在右上角、离顶边约 25px，与 5%、50% 标在柱子上方的位置不一致"
+   },
+   "02": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 3,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 5
+    },
+    "best": "蓝色 62% 高约 165px，右侧 47 个圆点用深蓝、浅蓝、灰三档拆出 21/8/18",
+    "worst": "图例三项折成两行，“其他原因”孤零零落在第二行；点阵右缘停在 1134px，没有对齐 1180px 版心"
+   },
+   "03": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 3,
+     "style_consistency": 4,
+     "distance_legibility": 5
+    },
+    "best": "纯黑底上只有一行约 140px 高的白字“让损失可控”，四周全部留空",
+    "worst": "除文字外没有任何视觉载体；上方灰色小句的句号让它看起来略偏左"
+   },
+   "04": {
+    "scores": {
+     "focal_hierarchy": 3,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 3,
+     "image_integration": 3,
+     "style_consistency": 3,
+     "distance_legibility": 4
+    },
+    "best": "只有第 4 个圆放大并变蓝，“灰度发布”同步变蓝，重点步骤一眼可见",
+    "worst": "灰色圆圈加细箭头的五步流程是通用模板画法，圆与下方步骤名之间空了约 80px"
+   },
+   "05": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 5,
+     "distance_legibility": 4
+    },
+    "best": "三级台阶按 5%、50%、100% 的真实比例画高，蓝色由浅到深，与封面同形",
+    "worst": "“全量”离柱顶约 55px 且说明横排，另两档说明在数字下方，三处标注写法不统一；深蓝大方块比 5% 更抢眼"
+   },
+   "06": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 3,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "左侧两行“三条红线”大字对右侧三条等距粗横线，间距都是 164px，节奏整齐",
+    "worst": "标题叫“红线”，强调却是蓝色；三行右半侧全空，除横线外没有图形载体"
+   },
+   "07": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 5
+    },
+    "best": "黑底上亮蓝 0.5 高约 190px，明显压过右侧黑色的 20% 和 1%",
+    "worst": "“个百分点”缩成小字放在数字下方约 45px 处，与 0.5 脱开，远看容易只读到 0.5"
+   },
+   "08": {
+    "scores": {
+     "focal_hierarchy": 3,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 3,
+     "style_consistency": 3,
+     "distance_legibility": 4
+    },
+    "best": "正确做法一列用大一号粗体，最后一行“先回滚，再复盘”连同箭头变蓝，落点明确",
+    "worst": "“常见做法”文字与箭头之间空出约 250–320px，横向阅读断开，整体仍是普通表格"
+   },
+   "09": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "蓝底白字“先回滚”宽约 730px，“再复盘”缩到三分之一并变浅，大小直接表达先后",
+    "worst": "“再复盘”孤悬在右侧，与主词之间留 70px 空隙，浅蓝字对比度也弱一些"
+   },
+   "10": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 3,
+     "typography_craft": 3,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "封面的蓝色台阶再次出现，与左侧两行大标题呼应收尾",
+    "worst": "右下角“回滚到 0”伸到 1250px，越出 1180px 版心、离画边仅 30px，与台阶的关系也不清楚"
+   }
+  }
+ }
+]

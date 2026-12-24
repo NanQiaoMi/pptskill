@@ -142,6 +142,7 @@ def _render(source: Path, target: Path) -> int:
     with tempfile.TemporaryDirectory(prefix="judge-") as tmp:
         deck = Path(tmp) / "deck"
         shutil.copytree(_svg_dir(source), deck / "svg_output")
+        (deck / "svg_output").chmod(0o755)  # the kept first round may be read-only; the snapshot writes beside the pages
         if (source / "images").is_dir():
             shutil.copytree(source / "images", deck / "images")
         for name in ("style.json", "storyboard.json"):

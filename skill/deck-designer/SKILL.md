@@ -190,7 +190,7 @@ $PY "$SKILL_DIR/scripts/content_analyze.py" validate "$DECK"    # 原文摘录/�
 2. 逐个检查 `core` 单元的 `shape` / `weight` / `emotion`，纠正规则判断错的地方：
    - 规则只看字面，例如"三个特征"判为 `parallel`、"从 34% 降到 29%"判为 `trend`；
    - 修正时只改语义字段，**不改 `excerpt` / `lines` / `numbers`**，这三项必须与原文逐字一致；
-3. 一个单元里有几件要分到不同页的事（如"五步法"整段成了一个单元）时，拆成几个：复制该单元，换成新的 `id`（如 `u06a`、`u06b`），各自的 `excerpt` / `lines` / `numbers` 只留原文里对应的那段；原单元的 `must_keep` 改挂到真正承载它的新单元上，再删掉原单元；
+3. 一个单元里有几件要分到不同页的事（如"五步法"整段成了一个单元）时，拆成几个：复制该单元，换成没用过的新 `id`（`u` 加 2–3 位数字，接着最大的编号往下排，如 `u18`、`u19`；`u06a` 这种写法通不过校验），各自的 `excerpt` / `lines` / `numbers` 只留原文里对应的那段；原单元的 `must_keep` 改挂到真正承载它的新单元上，再删掉原单元；
 4. 免责声明、署名、会议元信息等无关单元保持 `detail`，不必删除；
 5. 把 `status` 改为 `reviewed`，运行 `content_analyze.py summary "$DECK"` 刷新 `content_map.md`。
 
