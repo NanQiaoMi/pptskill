@@ -175,3 +175,9 @@ def test_blind_page_hides_the_answer_and_writes_a_matching_key(tmp_path, capsys)
         first = "旧" if key[f"c{index}"]["A"] == "baseline" else "新"
         other = "新" if first == "旧" else "旧"
         assert page.index(f"{first}&lt;{index}&gt;") < page.index(f"{other}&lt;{index}&gt;")
+
+
+def test_numbers_right_after_chinese_are_read_whole() -> None:
+    # A line break inside a sentence glues the text: 「合计亏损」+「1,240 万元」
+    assert run_eval.extract_numbers("合计亏损1,240 万元，增长14.2%") == ["1240", "14.2"]
+    assert run_eval.extract_numbers("2026 Q3") == ["2026"]
