@@ -2,7 +2,7 @@
   "metrics_version": 1,
   "case": "launch",
   "deck": "glass-launch",
-  "pipeline_sha": "71088ce",
+  "pipeline_sha": "9cd0e10",
   "style": "彩窗",
   "structure": {
     "slide_count": 9,
@@ -86,9 +86,9 @@
   },
   "visual_review": {
     "passed": true,
-    "deck_avg": 4.42,
+    "deck_avg": 4.49,
     "first_round_deck_avg": 4.42,
-    "rounds": 1,
+    "rounds": 2,
     "min_dimension_score": 4
   }
 }
