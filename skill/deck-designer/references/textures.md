@@ -27,12 +27,16 @@ $PY "$SKILL_DIR/scripts/texture_kit.py" render "$DECK/diagrams/01_x.json" --styl
 | `gauge` | 半圆按比例切开 | `box`、`share` 0.01–0.99 | `color` 这一份、`rest` 其余 |
 | `peaks` | 一座山一个数，山脚同线，高度就是数值 | `box`、`items` 1–10 个（`value`，可写 `name`、`label`） | `focus` 石青金边的那座；某一项 `bare: true` 画成秃山；`spread` 0.8–3 山脚重叠多少 |
 | `river` | 从左到右一条水，每段的宽度就是数值 | `box`、`items` 1–6 段（`value`） | 每段 `color`，`mud` 是浊水、`line` 是石绿；`sway` 0–80 起伏 |
+| `track` | 一条线路，从左到右的长度就是数值，每段换一条线 | `box`、`items` 1–7 段（`value`，可写 `name`、`label`、`line` 1–5） | `unit` 单位；`ticks` 一个白点一个单位（要整数、每单位至少 22px）；`scale` 整条线代表多少，两条线比长短要写一样；`rest` 没走的部分画成虚线，`rest_end` 是否画终点站；`climb` 上下错开多少 |
+| `merge` | 几条线并进主线，只表示合并，不表示数值 | `box`、`items` 2–7 条（`name`、`line`） | `main` 主线是哪条；`stops` 并线后的站，0–1 从小到大，最多 6 个；`lead` 并线前走多长 |
+| `bricks` | 一堆一堆的砖，一块就是一个人或一次 | `box`、`items` 1–8 堆（`value` 整数 1–400，合计 ≤ 600；可写 `name`、`label`、`lit`、`columns`） | `columns` 每排几块；`gap` 堆间隔几块；`focus` 整堆变重点色，`lit` 只变其中几块；`hero` 小人站在哪一堆上 |
+| `level` | 一段横版关卡，坑宽严格等于格数 | `box`、`items` 1–24 段，每段写 `land` 或 `pit`（格数） | `tile` 每格多大；`depth` 地面几格厚；`cell` 像素大小；`land` 可加 `hero`、`flag`（`"off"` 是没走到）；`pit` 可加 `jump` 能跳几格、`pad` 垫几格、`bricks` 填几块、`hero` |
 
 - `color` 可选 `ink`、`accent`、`muted`、`context`、`border`，不接受色值。
 - `id` 默认 `texture-diagram`，自定义须以 `-diagram` 结尾；分镜里 `visual.carrier` 写 `diagram`。
 - 换 `seed` 就换一只手：形状大小不变，只有手工痕迹不同。
 - 画材是画法，不是装饰。先按 `references/visual-ideas.md` 想清楚这页要说什么，再选画材。
-- `ink-space` 用 `brush`、`wash`、`drops`、`seal`；`riso-duotone` 用 `halftone`、`overprint`；`woodcut` 用 `carve`；`clear-manual` 用 `isometric`、`dimension`；`papercut` 用 `scissor`；`art-deco` 用 `seats`、`rays`；`bauhaus` 用 `heap`、`gauge`；`qinglv` 用 `peaks`、`river`；其余 4 套旗舰风格不用画材铺底，它们的禁用清单仍然有效。
+- `ink-space` 用 `brush`、`wash`、`drops`、`seal`；`riso-duotone` 用 `halftone`、`overprint`；`woodcut` 用 `carve`；`clear-manual` 用 `isometric`、`dimension`；`papercut` 用 `scissor`；`art-deco` 用 `seats`、`rays`；`bauhaus` 用 `heap`、`gauge`；`qinglv` 用 `peaks`、`river`；`metro` 用 `track`、`merge`；`pixel` 用 `bricks`、`level`；其余 4 套旗舰风格不用画材铺底，它们的禁用清单仍然有效。
 - 自己画叠印时，用 `texture_kit.overlap(形状, 另一个凸多边形)` 求真正重叠的部分，颜色用 `chart_kit.overprint(蓝, 红, 纸)`。
 - `seal` 只给 `ink-space` 用，全套一枚。
 - 立体积木：x 朝右下，y 朝左下，z 朝上；两块不能占同一处地方。同一件东西要画几页时，直接用 `iso_kit.py` 的 `picture()` 和 `merge()`，每页共用一份零件表。

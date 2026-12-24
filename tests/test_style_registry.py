@@ -41,7 +41,7 @@ def _edit(path: Path, change) -> None:
 
 
 def test_order_and_neutral_defaults() -> None:
-    assert style_registry.flagships()[:12] == ("keynote-apple", "editorial-magazine", "swiss-data", "cn-launch-stage", "ink-space", "riso-duotone", "woodcut", "clear-manual", "papercut", "art-deco", "bauhaus", "qinglv")
+    assert style_registry.flagships()[:14] == ("keynote-apple", "editorial-magazine", "swiss-data", "cn-launch-stage", "ink-space", "riso-duotone", "woodcut", "clear-manual", "papercut", "art-deco", "bauhaus", "qinglv", "metro", "pixel")
     for unknown in (None, {}, "", "my-brand", {"preset": "swiss-minimal"}):
         assert style_registry.kit(unknown) == style_registry.NEUTRAL
 
@@ -82,7 +82,8 @@ def test_schema_and_rules_agree_on_the_signals() -> None:
 
 def test_scripts_do_not_name_styles_in_code() -> None:
     """Only the hand-drawn G2 samples and prompt wording may name a flagship."""
-    named = re.compile("|".join(map(re.escape, style_registry.flagships())))
+    names = "|".join(map(re.escape, style_registry.flagships()))
+    named = re.compile(rf"""(?<=["',])(?:{names})(?=["',])""")  # as a value or in a list: "pixel" is also a plain word
     found = {p.name for p in (SKILL / "scripts").glob("*.py") if named.search(p.read_text("utf-8"))}
     assert found <= {"style_samples.py", "engine.py"}
 

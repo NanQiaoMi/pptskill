@@ -33,6 +33,8 @@ FLAGSHIP_NAMES = (
     "art-deco",
     "bauhaus",
     "qinglv",
+    "metro",
+    "pixel",
 )
 
 LEGACY_NAMES = (
@@ -146,6 +148,34 @@ EXPECTED_FLAGSHIP = {
         "cjk": "Noto Serif SC",
         "motion": "claude",
         "dna_doc": "references/styles/qinglv.md",
+    },
+    "metro": {
+        "visual_style": "soft-rounded",
+        "mode": "narrative",
+        "bg": "#F6F5F0",
+        "text": "#1A1C20",
+        "muted": "#1A1C20",
+        "accent": "#D62A2A",
+        "surface": "#FFFFFF",
+        "border": "#B9BBB8",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "material",
+        "dna_doc": "references/styles/metro.md",
+    },
+    "pixel": {
+        "visual_style": "pixel-art",
+        "mode": "narrative",
+        "bg": "#191A3D",
+        "text": "#FFF4D6",
+        "muted": "#FFF4D6",
+        "accent": "#FF4D5E",
+        "surface": "#2B2D63",
+        "border": "#A8603A",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "material",
+        "dna_doc": "references/styles/pixel.md",
     },
     "ink-space": {
         "visual_style": "ink-notes",
@@ -812,6 +842,8 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "art-deco": False,
         "bauhaus": False,
         "qinglv": False,
+        "metro": False,
+        "pixel": False,
     }
     for name in FLAGSHIP_NAMES:
         data = json.loads((PRESET_DIR / f"{name}.json").read_text(encoding="utf-8"))

@@ -204,3 +204,8 @@ def test_not_recommended_for_boards_or_lyrical_topics() -> None:
 
 def test_manuals_still_go_to_the_manual_style() -> None:
     assert _rank(purpose="training", topic="设备安装操作指南", tone_text="步骤清楚")[0] == "clear-manual"
+
+
+def test_colleagues_from_other_teams_are_an_audience_not_a_topic() -> None:
+    assert style_recommend.recommend(style_recommend.Facts(purpose="status-briefing", topic="本周产品会 产品负责人与跨部门同事"))[0].preset != "metro"
+    assert style_recommend.recommend(style_recommend.Facts(purpose="keynote", topic="跨部门协作怎么提速"))[0].preset == "metro"
