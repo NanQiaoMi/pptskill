@@ -1,0 +1,94 @@
+{
+  "metrics_version": 1,
+  "case": "launch",
+  "deck": "m14n7-launch",
+  "pipeline_sha": "9e73fd6",
+  "style": "装饰艺术",
+  "structure": {
+    "slide_count": 8,
+    "in_brief_range": true,
+    "storyboard_errors": 0,
+    "distinct_archetypes": 5,
+    "diversity_ratio": 0.62,
+    "diversity_floor_met": true,
+    "max_same_archetype_run": 1,
+    "density_counts": {
+      "anchor": 4,
+      "breathing": 3,
+      "dense": 1
+    },
+    "max_dense_run": 1,
+    "headlines_over_limit": []
+  },
+  "content": {
+    "screen_source": "svg",
+    "must_keep": {
+      "total": 7,
+      "covered": 7,
+      "rate": 1.0,
+      "items": [
+        {
+          "item": "通勤者每天 72 分钟，车厢噪声 75–85 分贝",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 0.78
+        },
+        {
+          "item": "58% 的通勤用户习惯把音量开到 70% 以上",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 1.0
+        },
+        {
+          "item": "主张：一副让你不需要调大音量的耳机",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 0.93
+        },
+        {
+          "item": "自适应降噪最高 52 分贝；安静音量提醒",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 0.67
+        },
+        {
+          "item": "续航 11 小时 / 总计 40 小时，单耳 4.6 克",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 0.5
+        },
+        {
+          "item": "内测 200 人四周，平均收听音量下降 23%",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 0.9
+        },
+        {
+          "item": "售价 899 元，首发 799 元，5 月 20 日开售",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 1.0
+        }
+      ]
+    },
+    "number_trace": {
+      "total": 18,
+      "traced": 18,
+      "rate": 1.0,
+      "untraced": []
+    },
+    "archetype_fit_flags": []
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 0,
+    "by_code": {}
+  },
+  "visual_review": {
+    "passed": true,
+    "deck_avg": 4.53,
+    "first_round_deck_avg": 4.53,
+    "rounds": 1,
+    "min_dimension_score": 4
+  }
+}

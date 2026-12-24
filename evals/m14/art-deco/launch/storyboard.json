@@ -1,0 +1,556 @@
+{
+  "deck": "m14n7-launch",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "apple",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "声屿 Aria 让人在喧嚣里听清自己想听的声音。",
+      "content_units": [
+        "u10"
+      ],
+      "fit_reason": "一台老收音机的面板就是标题，下面两个旋钮。",
+      "content": {
+        "headline": "声屿 Aria",
+        "support": [
+          "听清自己想听的声音"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "subtitle"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "暗场，等三秒。旋钮会一直用到最后。",
+      "copy": {
+        "headline": "声屿 Aria",
+        "hero": "声屿 Aria",
+        "support": [
+          "听清自己想听的声音"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "声屿 Aria",
+        "feeling": "好奇",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一台老收音机的面板就是标题，下面两个旋钮"
+      }
+    },
+    {
+      "id": "02_commute",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "通勤者每天在地铁公交上度过 72 分钟，噪声 75–85 分贝。",
+      "content_units": [
+        "u02",
+        "u03"
+      ],
+      "fit_reason": "一圈七十二根线，一根一分钟，把人围在中间。",
+      "content": {
+        "headline": "每天，泡在噪声里",
+        "support": [
+          "地铁和公交",
+          "城市通勤者平均每天",
+          "75–85 分贝",
+          "像站在吸尘器旁边"
+        ]
+      },
+      "hierarchy": [
+        "minutes-diagram",
+        "headline",
+        "left",
+        "right"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "minutes-diagram",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "left",
+            "role": "supporting"
+          },
+          {
+            "id": "right",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "停一下，让大家想想早上那趟车。",
+      "copy": {
+        "headline": "每天，泡在噪声里",
+        "hero": "72 分钟",
+        "support": [
+          "地铁和公交",
+          "城市通勤者平均每天",
+          "75–85 分贝",
+          "像站在吸尘器旁边"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "72",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一圈七十二根线，一根一分钟，把人围在中间"
+      }
+    },
+    {
+      "id": "03_volume",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "58% 的通勤用户习惯把音量开到 70% 以上。",
+      "content_units": [
+        "u04"
+      ],
+      "fit_reason": "一百个旋钮里有五十八个拧过了七成。",
+      "content": {
+        "headline": "我们只好越开越响",
+        "support": [
+          "的通勤用户",
+          "习惯把音量开到 70% 以上"
+        ]
+      },
+      "hierarchy": [
+        "metric",
+        "headline",
+        "dials-diagram",
+        "label"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "dials-diagram",
+            "role": "supporting"
+          },
+          {
+            "id": "label",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "问现场：你的音量现在是多少？",
+      "copy": {
+        "headline": "我们只好越开越响",
+        "hero": "58%",
+        "support": [
+          "的通勤用户",
+          "习惯把音量开到 70% 以上"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "58%",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一百个旋钮里有五十八个拧过了七成"
+      }
+    },
+    {
+      "id": "04_claim",
+      "role": "content",
+      "archetype": "statement",
+      "message": "我们想做一副让你不需要调大音量的耳机。",
+      "content_units": [
+        "u05",
+        "u06"
+      ],
+      "fit_reason": "一只大旋钮停在低处，后面的刻度都暗着。",
+      "content": {
+        "headline": "不需要调大音量",
+        "support": [
+          "我们不想再做一副“更响”的耳机"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "dial-diagram",
+        "setup"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "dial-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "setup",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "全场唯一一次主张。",
+      "copy": {
+        "headline": "不需要调大音量",
+        "hero": "不需要调大音量",
+        "support": [
+          "我们不想再做一副“更响”的耳机"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "不需要调大音量",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一只大旋钮停在低处，后面的刻度都暗着"
+      }
+    },
+    {
+      "id": "05_reveal",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "自适应降噪最高 52 分贝，嘈杂时先降噪、再建议调低音量。",
+      "content_units": [
+        "u07"
+      ],
+      "fit_reason": "幕布拉开，一对耳机站在光里。",
+      "content": {
+        "headline": "先降噪，再请你调低音量",
+        "support": [
+          "地铁里最高降噪深度",
+          "每秒采样环境声 4,800 次"
+        ]
+      },
+      "hierarchy": [
+        "buds-diagram",
+        "headline",
+        "metric",
+        "label"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "buds-diagram",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "metric",
+            "role": "supporting"
+          },
+          {
+            "id": "label",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "产品揭示，全场只一次。",
+      "copy": {
+        "headline": "先降噪，再请你调低音量",
+        "hero": "52 分贝",
+        "support": [
+          "地铁里最高降噪深度",
+          "每秒采样环境声 4,800 次"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "耳机",
+        "feeling": "震撼",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "幕布拉开，一对耳机站在光里"
+      }
+    },
+    {
+      "id": "06_battery",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "单次 11 小时，配合充电盒 40 小时，单耳 4.6 克。",
+      "content_units": [
+        "u07"
+      ],
+      "fit_reason": "四十层的塔，一层一小时，底下十一层是单次。",
+      "content": {
+        "headline": "戴一整天，不用惦记电",
+        "support": [
+          "小时，配合充电盒",
+          "11 小时",
+          "单次，开启降噪",
+          "4.6 克",
+          "单耳，比上代轻 18%",
+          "10 分钟",
+          "充电，再听 3 小时"
+        ]
+      },
+      "hierarchy": [
+        "tower-diagram",
+        "headline",
+        "metric",
+        "single",
+        "weight",
+        "charge"
+      ],
+      "density": "dense",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "tower-diagram",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "metric",
+            "role": "supporting"
+          },
+          {
+            "id": "single",
+            "role": "supporting"
+          },
+          {
+            "id": "weight",
+            "role": "supporting"
+          },
+          {
+            "id": "charge",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "外壳用了 65% 再生塑料，口头带过。",
+      "copy": {
+        "headline": "戴一整天，不用惦记电",
+        "hero": "40",
+        "support": [
+          "小时，配合充电盒",
+          "11 小时",
+          "单次，开启降噪",
+          "4.6 克",
+          "单耳，比上代轻 18%",
+          "10 分钟",
+          "充电，再听 3 小时"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "四十层塔",
+        "feeling": "释然",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "四十层的塔，一层一小时，底下十一层是单次"
+      }
+    },
+    {
+      "id": "07_result",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "200 名通勤者连续四周，平均收听音量下降 23%。",
+      "content_units": [
+        "u08"
+      ],
+      "fit_reason": "同一只旋钮，一百格里暗掉二十三格。",
+      "content": {
+        "headline": "四周后，音量降了下来",
+        "support": [
+          "200 名",
+          "通勤者参加内测",
+          "平均音量",
+          "和四周前相比"
+        ]
+      },
+      "hierarchy": [
+        "dial-diagram",
+        "headline",
+        "left",
+        "right"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "dial-diagram",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "left",
+            "role": "supporting"
+          },
+          {
+            "id": "right",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "这是内测数据，如实说明样本。",
+      "copy": {
+        "headline": "四周后，音量降了下来",
+        "hero": "−23%",
+        "support": [
+          "200 名",
+          "通勤者参加内测",
+          "平均音量",
+          "和四周前相比"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "−23%",
+        "feeling": "释然",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "同一只旋钮，一百格里暗掉二十三格"
+      }
+    },
+    {
+      "id": "08_price",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "售价 899 元，首发两周内 799 元，5 月 20 日开售。",
+      "content_units": [
+        "u09"
+      ],
+      "fit_reason": "戏院招牌写着价格，三扇门后是三只调低了的旋钮。",
+      "content": {
+        "headline": "首发 799 元",
+        "support": [
+          "5 月 20 日",
+          "官方商城与线下门店",
+          "首发两周内",
+          "之后恢复 899 元",
+          "三种颜色",
+          "雾白 · 岩灰 · 海盐蓝"
+        ],
+        "cta": "5 月 20 日开售"
+      },
+      "hierarchy": [
+        "headline",
+        "door1",
+        "door2",
+        "door3"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "door1",
+            "role": "secondary"
+          },
+          {
+            "id": "door2",
+            "role": "supporting"
+          },
+          {
+            "id": "door3",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "报价后停顿，等掌声。",
+      "copy": {
+        "headline": "首发 799 元",
+        "hero": "首发 799 元",
+        "support": [
+          "5 月 20 日",
+          "官方商城与线下门店",
+          "首发两周内",
+          "之后恢复 899 元",
+          "三种颜色",
+          "雾白 · 岩灰 · 海盐蓝"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "首发 799 元",
+        "feeling": "温暖",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "戏院招牌写着价格，三扇门后是三只调低了的旋钮"
+      }
+    }
+  ]
+}
