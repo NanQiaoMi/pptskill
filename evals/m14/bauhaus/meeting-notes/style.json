@@ -1,0 +1,97 @@
+{
+ "name": "包豪斯几何",
+ "description": "只用圆、方、三角和三原色：先给每种形状一个固定意思，再用它们的滚动、阻挡、切开和拼合讲完整套；个数和面积都按数字来。",
+ "preset": "bauhaus",
+ "tier": "flagship",
+ "dna_doc": "references/styles/bauhaus.md",
+ "engine": {
+  "visual_style": "swiss-minimal",
+  "mode": "showcase"
+ },
+ "palette": {
+  "bg": "#F0ECE2",
+  "text": "#16161A",
+  "muted": "#16161A",
+  "accent": "#D8321F",
+  "surface": "#F2B81B",
+  "border": "#1F4E9E",
+  "accent_text": "#B3261A"
+ },
+ "grid": {
+  "columns": 12,
+  "margin_x": 64,
+  "margin_y": 56,
+  "gutter": 24,
+  "baseline": 8
+ },
+ "type": {
+  "latin": "Inter",
+  "cjk": "Noto Sans SC",
+  "title_weight": 900,
+  "scale": 1.4,
+  "body_px": 26,
+  "roles": {
+   "display": {
+    "family": "Inter, Noto Sans SC",
+    "fallback": "Microsoft YaHei, sans-serif",
+    "weight": 900,
+    "tracking": 0.02,
+    "size_px": 120,
+    "line_height": 1.15
+   },
+   "heading": {
+    "family": "Inter, Noto Sans SC",
+    "fallback": "Microsoft YaHei, sans-serif",
+    "weight": 900,
+    "tracking": 0,
+    "size_px": 52,
+    "line_height": 1.2
+   },
+   "body": {
+    "family": "Inter, Noto Sans SC",
+    "fallback": "Microsoft YaHei, sans-serif",
+    "weight": 500,
+    "tracking": 0,
+    "size_px": 26,
+    "line_height": 1.5
+   },
+   "numeric": {
+    "family": "Inter, Noto Sans SC",
+    "fallback": "Microsoft YaHei, sans-serif",
+    "weight": 900,
+    "tracking": 0,
+    "size_px": 240,
+    "line_height": 1.0
+   },
+   "caption": {
+    "family": "Inter, Noto Sans SC",
+    "fallback": "Microsoft YaHei, sans-serif",
+    "weight": 500,
+    "tracking": 0,
+    "size_px": 20,
+    "line_height": 1.4
+   }
+  }
+ },
+ "shape_language": "纯正的圆、方、直角三角，平涂，不描边；形状站在同一条黑色地面上，靠滚动、阻挡、切开、拼合产生关系；封面和结尾允许一条斜线贯穿画面",
+ "image_direction": "Flat geometric composition of one single real mechanism from the material, built only from perfect circles, squares and right triangles resting on one thick black floor line, exactly five flat colours: warm paper (#F0ECE2), red (#D8321F), blue (#1F4E9E), yellow (#F2B81B), black (#16161A), no outlines, no gradients, no shadows, no random decorative shapes, no faces, no text or watermarks, not in the manner of any named artist.",
+ "image_edge_fade": false,
+ "signature_moves": [
+  "三种形状各有一个固定意思，整套不变",
+  "球被方块挡住：问题就是那一下接触",
+  "方块锯一刀变成两块坡：解决办法来自同一件东西",
+  "一堆球靠着墙堆成三角：一颗代表一个",
+  "半圆仪表：扇区按比例"
+ ],
+ "forbidden": [
+  "禁止没有含义的圆点、方块、斜线和构成式装饰",
+  "禁止同一种形状在一套里换意思",
+  "禁止只用红蓝两色区分数据",
+  "禁止内容页斜排标题；斜标题只用在封面和结尾",
+  "禁止渐变、投影、描边和圆角",
+  "禁止复刻任何现成的海报或课程作品",
+  "禁止正文小于 22px 或图注小于 20px"
+ ],
+ "motion_language": "material",
+ "reference_images": []
+}

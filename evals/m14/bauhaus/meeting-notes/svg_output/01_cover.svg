@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="cover" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F0ECE2"/>
+<g id="back-well" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M0 120L700 397.1L700 720L0 720Z" fill="#F2B81B"/><path d="M700 200L860 200L860 560L1100 560L1100 200L1280 200L1280 720L700 720Z" fill="#1F4E9E"/><circle cx="980" cy="450" r="110" fill="#D8321F"/></g>
+<g id="headline" data-pptx-bounds="40 196 650 420"><g transform="rotate(21.6 56 300)"><text x="56" y="300" font-size="116" font-weight="900" fill="#16161A" letter-spacing="2">入口藏深了</text></g></g>
+<g id="subtitle" data-pptx-bounds="56 640 630 56"><text x="64" y="680" font-size="28" font-weight="700" fill="#16161A">本周产品会：日活掉了 9%，四件事已分工</text></g>
+</svg>

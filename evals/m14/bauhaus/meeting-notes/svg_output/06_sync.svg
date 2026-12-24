@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F0ECE2"/>
+<g id="headline" data-pptx-bounds="60 44 1160 76"><text x="64" y="100" font-size="52" font-weight="900" fill="#16161A">“无法同步”的投诉，是平时的四倍多</text></g>
+<g id="usual-diagram" data-pptx-bounds="64 300 400 300"><rect x="190" y="413.5" width="186.5" height="186.5" fill="#1F4E9E"/><circle cx="130" cy="540" r="60" fill="#D8321F"/><text x="283.3" y="540.7" font-size="96" font-weight="900" fill="#F0ECE2" text-anchor="middle">10</text></g>
+<g id="surge-diagram" data-pptx-bounds="540 196 680 404"><rect x="670" y="200" width="400" height="400" fill="#1F4E9E"/><circle cx="610" cy="540" r="60" fill="#D8321F"/><text x="870" y="466" font-size="240" font-weight="900" fill="#F0ECE2" text-anchor="middle">46</text></g>
+<g id="back-floor" data-pptx-role="decoration" data-pptx-bounds="0 600 1280 120"><rect x="0" y="600" width="1280" height="120" fill="#16161A"/></g>
+<g id="usual" data-pptx-bounds="186 616 440 42"><text x="190" y="646" font-size="26" font-weight="700" fill="#F0ECE2">平时一周，约十条</text></g>
+<g id="surge" data-pptx-bounds="666 616 560 42"><text x="670" y="646" font-size="26" font-weight="700" fill="#F0ECE2">上周；服务器迁移的后遗症，周五前修好</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="60 664 740 36"><text x="64" y="690" font-size="20" font-weight="500" fill="#F0ECE2">方块面积按条数画</text></g>
+</svg>
