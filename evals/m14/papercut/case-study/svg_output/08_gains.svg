@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FBF1DE"/>
+<g id="headline" data-pptx-bounds="72 56 1136 88"><text x="72" y="122" font-size="56" font-weight="900" fill="#1B2742">拣得更快，学得更快，赔得更少</text></g>
+<g id="gain1-diagram" data-pptx-bounds="70 190 332 420"><path d="M74 353.3L136 353.3L218 353.3L221 540L142 540L71 540Z" fill="#F7B731"/>
+<path d="M244 250L306 250L388 250L391 540L312 540L241 540Z" fill="#1F6A4B"/>
+<text x="72" y="337.3" font-size="28" font-weight="700" fill="#1B2742">85 件</text>
+<text x="242" y="234" font-size="36" font-weight="900" fill="#1B2742">132 件</text>
+<text x="72" y="592" font-size="26" font-weight="700" fill="#1B2742">人均每小时拣货</text></g>
+<g id="gain2-diagram" data-pptx-bounds="474 190 332 420"><path d="M478 250L540 250L622 250L625 540L546 540L475 540Z" fill="#F7B731"/>
+<path d="M648 491.7L710 491.7L792 491.7L795 540L716 540L645 540Z" fill="#1F6A4B"/>
+<text x="476" y="234" font-size="28" font-weight="700" fill="#1B2742">4 小时</text>
+<text x="646" y="475.7" font-size="36" font-weight="900" fill="#1B2742">40 分钟</text>
+<text x="476" y="592" font-size="26" font-weight="700" fill="#1B2742">新人上岗培训</text></g>
+<g id="gain3-diagram" data-pptx-bounds="878 190 332 420"><path d="M882 250L944 250L1026 250L1029 540L950 540L879 540Z" fill="#F7B731"/>
+<path d="M1052 500.8L1114 500.8L1196 500.8L1199 540L1120 540L1049 540Z" fill="#1F6A4B"/>
+<text x="880" y="234" font-size="28" font-weight="700" fill="#1B2742">340 万元</text>
+<text x="1050" y="484.8" font-size="36" font-weight="900" fill="#1B2742">46 万元</text>
+<text x="880" y="592" font-size="26" font-weight="700" fill="#1B2742">季度退换货成本</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="72 660 1136 32"><text x="72" y="682" font-size="20" font-weight="500" fill="#1B2742">黄色是改造前，绿色是改造后；每组纸片的高度按数值剪。2026 年 6–9 月，对比上年同期</text></g>
+</svg>

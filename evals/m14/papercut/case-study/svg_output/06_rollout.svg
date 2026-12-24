@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FBF1DE"/>
+<g id="headline" data-pptx-bounds="72 56 1136 88"><text x="72" y="122" font-size="56" font-weight="900" fill="#1B2742">先换两座，再换全部</text></g>
+<g id="houses-diagram" data-pptx-bounds="66 172 846 262"><path d="M72 290L70.9 220.6L127.3 178L186.2 220.6L188 290L155.5 290L156 243L103.6 243L104.5 290ZM202 290L200 220.6L258.5 178L319.2 220.6L318 290L285.5 290L286.1 243L234.1 243L234.5 290ZM522 290L522.9 220.6L582 178L638.3 220.6L638 290L605.5 290L604.8 243L554.2 243L554.5 290ZM652 290L653.5 220.6L706.3 178L766.6 220.6L768 290L735.5 290L734.8 243L685.3 243L684.5 290ZM782 290L782.4 220.6L836.8 178L899.2 220.6L898 290L865.5 290L865.7 243L814.9 243L814.5 290ZM522 430L522 360.6L583.3 318L638.3 360.6L638 430L605.5 430L606.1 383L554.3 383L554.5 430ZM652 430L654 360.6L707.3 318L769.7 360.6L768 430L735.5 430L736.2 383L684.7 383L684.5 430ZM782 430L780.4 360.6L839.8 318L899.6 360.6L898 430L865.5 430L864.6 383L814.3 383L814.5 430Z" fill="#1F6A4B" fill-rule="evenodd"/>
+<path d="M332 290L332.5 220.6L386.2 178L447.1 220.6L448 290L415.5 290L415.5 243L365.1 243L364.5 290ZM72 430L71.1 360.6L130.9 318L189.9 360.6L188 430L155.5 430L156.4 383L104.7 383L104.5 430ZM202 430L203 360.6L263.5 318L317.5 360.6L318 430L285.5 430L286.4 383L234.8 383L234.5 430ZM332 430L330.9 360.6L388.6 318L447.5 360.6L448 430L415.5 430L415 383L365.5 383L364.5 430Z" fill="#F7B731" fill-rule="evenodd"/></g>
+<g id="metric" data-pptx-bounds="940 180 268 176"><text x="940" y="310" font-size="150" font-weight="900" fill="#1B2742">6<tspan font-size="56" dx="12">座</tspan></text></g>
+<g id="support" data-pptx-bounds="940 366 268 70"><text x="944" y="410" font-size="26" font-weight="500" fill="#1B2742">仓库全部用上新办法</text></g>
+<g id="weeks-diagram" data-pptx-bounds="72 460 1136 108">
+    <path d="M78.5 464L253.8 467.4L502.4 464L489.4 564L328.9 560.5L78.5 564Z" fill="#F7B731"/>
+    <text x="99" y="523.4" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="700" fill="#1B2742" text-anchor="start">一期 6 周</text>
+    <path d="M512.4 464L798 467L1201.5 464L1201.5 564L923.3 567.4L499.4 564Z" fill="#F7B731"/>
+    <text x="526.4" y="523.4" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="700" fill="#1B2742" text-anchor="start">二期 10 周</text>
+  </g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="72 660 1136 32"><text x="72" y="682" font-size="20" font-weight="500" fill="#1B2742">纸条的长度按周数剪；绿色是已经换上新办法的仓库</text></g>
+</svg>
