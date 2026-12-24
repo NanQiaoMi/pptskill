@@ -484,6 +484,9 @@
             "method": {
               "type": "number"
             },
+            "nature": {
+              "type": "number"
+            },
             "young": {
               "type": "number"
             },

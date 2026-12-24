@@ -3814,6 +3814,84 @@ def _flagship_bauhaus_media(style: dict[str, Any], sample: SampleContent) -> str
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _qinglv_hill(style: dict[str, Any], x: float, base: float, height: float, width: float, kind: str, seed: float = 0.0) -> str:
+    """One mountain of the scroll: ``main`` has the gold ridge, ``far`` is azurite, ``green`` malachite, ``bare`` ochre."""
+    import chart_kit  # noqa: PLC0415
+    import texture_kit  # noqa: PLC0415 - only this style draws with it
+
+    theme, accent, mix = chart_kit.build_theme(style), _palette(style)["accent"], chart_kit._mix
+    green, moss, ochre = theme.context_line, theme.context, theme.rule
+    coats = {
+        "green": (green, moss, mix(moss, ochre, 0.5), ochre),
+        "bare": (mix(ochre, theme.text, 0.28), mix(ochre, theme.text, 0.12), ochre, mix(ochre, theme.bg, 0.4)),
+    }.get(kind, (accent, green, moss, ochre))
+    ribs = {"green": mix(green, theme.text, 0.2), "bare": mix(ochre, theme.text, 0.45)}.get(kind, mix(accent, green, 0.35))
+    gold = mix(ochre, "#8A5200", 0.4) if kind == "main" else ""
+    parts = texture_kit.mountain(x, base, height, width, coats, ribs, gold, seed, 0.1 if kind == "main" else 0.0)
+    return "\n".join(f'  <path d="{d}" fill="{color}"/>' for d, color in parts)
+
+
+def _qinglv_water(top: float, color: str) -> str:
+    import texture_kit  # noqa: PLC0415
+
+    edge = [(x * 20.0, top - 34 * math.sin(x * 20 / 240 + 0.6)) for x in range(65)]
+    return f'  <path d="{texture_kit.polygon([*edge, (1280, 720), (0, 720)])}" fill="{color}"/>'
+
+
+def _flagship_qinglv_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    size = 96 if len(_wrap_text(sample.title, 640, 96, max_lines=9)) == 1 else 60 if len(_wrap_text(sample.title, 640, 60, max_lines=9)) <= 2 else 46
+    title = _wrap_text(sample.title, 640, size, max_lines=3)
+    step = round(size * 1.25)
+    bottom = 72 + step * len(title)
+    subtitle = _wrap_text(sample.subtitle, 560, 26, max_lines=2)
+    hills = [
+        _qinglv_hill(style, 640, 660, 270, 640, "green", 2), _qinglv_hill(style, 1010, 660, 530, 700, "main", 1),
+        _qinglv_hill(style, 280, 660, 260, 600, "far", 4), _qinglv_hill(style, 1240, 690, 300, 440, "far", 3), _qinglv_water(610, p["accent"]),
+    ]
+    parts = [
+        _group("scroll", (0, 0, 1280, 720), "\n".join(hills), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (60, 60, 680, bottom - 60), _text_lines(64, 64 + size, size, p["text"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (60, bottom + 4, 600, 96), _text_lines(68, bottom + 40, 26, p["text"], subtitle, line_step=38, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _qinglv_headline(style: dict[str, Any], text: str) -> str:
+    return _group("headline", (60, 44, 1160, 80), _text(64, 102, 46, _palette(style)["text"], _one_line(text, 1140, 46), weight=900, font_family=_role_font_stack(style, "heading")))
+
+
+def _flagship_qinglv_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    unit = "clear days in 2023" if english else "天水清，2023 年"
+    note = "Each mountain is as high as that year had clear days. Sample figures for style comparison only" if english else "山的高度就是当年水清的天数；示例数据，仅用于比较风格"
+    body = _role_font_stack(style, "body")
+    values = (41, 58, 66, 97, 120, 158, 190, 214, 251, 286)
+    items = [{"value": v, "name": str(2014 + i) if i in (0, 9) else "", **({"label": "41"} if not i else {})} for i, v in enumerate(values)]
+    label = _text(770, 262, 120, p["text"], "286", weight=900, anchor="end", font_family=_role_font_stack(style, "numeric")) + "\n" + _text(770, 306, 26, p["text"], unit, weight=700, anchor="end", font_family=body) + "\n"
+    peaks = _ink_material(style, material="peaks", id="days-diagram", box=[40, 150, 1200, 506], focus="2023", items=items)
+    parts = [
+        _qinglv_headline(style, sample.points[0] or sample.content_heading),
+        peaks.replace("</g>", label + "  </g>"),
+        _group("footer", (60, 668, 1160, 34), _text(64, 692, 20, p["text"], note, weight=700, font_family=body), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_qinglv_media(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    points = [_one_line(text, 1140, 26) for text in sample.points if text][:3]
+    hills = [_qinglv_hill(style, 230, 424, 140, 370, "bare", 1), _qinglv_hill(style, 620, 424, 206, 420, "green", 3), _qinglv_hill(style, 1000, 424, 282, 500, "main", 5)]
+    parts = [
+        _qinglv_headline(style, sample.content_heading),
+        _group("hills-diagram", (30, 140, 1220, 284), "\n".join(hills)),
+        _ink_material(style, material="river", id="river-diagram", box=[0, 424, 1280, 76], sway=6, items=[{"value": 22, "color": "mud"}, {"value": 38, "color": "line"}, {"value": 58}]),
+        _group("points", (60, 520, 1160, 160), _text_lines(64, 560, 26, p["text"], points, line_step=48, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -3826,6 +3904,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "papercut": (_flagship_papercut_cover, _flagship_papercut_data, _flagship_papercut_media),
     "art-deco": (_flagship_deco_cover, _flagship_deco_data, _flagship_deco_media),
     "bauhaus": (_flagship_bauhaus_cover, _flagship_bauhaus_data, _flagship_bauhaus_media),
+    "qinglv": (_flagship_qinglv_cover, _flagship_qinglv_data, _flagship_qinglv_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
@@ -3840,6 +3919,7 @@ _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
     "vintage-poster": "woodcut",
     "blueprint": "clear-manual",
     "paper-cut": "papercut",
+    "ink-wash": "qinglv",
 }
 
 

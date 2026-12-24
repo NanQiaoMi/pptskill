@@ -25,12 +25,14 @@ $PY "$SKILL_DIR/scripts/texture_kit.py" render "$DECK/diagrams/01_x.json" --styl
 | `seats` | 扇形座位，一格代表一个；没亮的在后排两端 | `box`、`count` 40–2000 | `lit` 亮起几格 |
 | `heap` | 一颗一个的球堆：左边靠墙堆成三角（被挡住），右边排成方（过去了） | `box`、`count` 3–300 | `passed` 0–100、`color` 球、`wall` 墙的颜色 |
 | `gauge` | 半圆按比例切开 | `box`、`share` 0.01–0.99 | `color` 这一份、`rest` 其余 |
+| `peaks` | 一座山一个数，山脚同线，高度就是数值 | `box`、`items` 1–10 个（`value`，可写 `name`、`label`） | `focus` 石青金边的那座；某一项 `bare: true` 画成秃山；`spread` 0.8–3 山脚重叠多少 |
+| `river` | 从左到右一条水，每段的宽度就是数值 | `box`、`items` 1–6 段（`value`） | 每段 `color`，`mud` 是浊水、`line` 是石绿；`sway` 0–80 起伏 |
 
 - `color` 可选 `ink`、`accent`、`muted`、`context`、`border`，不接受色值。
 - `id` 默认 `texture-diagram`，自定义须以 `-diagram` 结尾；分镜里 `visual.carrier` 写 `diagram`。
 - 换 `seed` 就换一只手：形状大小不变，只有手工痕迹不同。
 - 画材是画法，不是装饰。先按 `references/visual-ideas.md` 想清楚这页要说什么，再选画材。
-- `ink-space` 用 `brush`、`wash`、`drops`、`seal`；`riso-duotone` 用 `halftone`、`overprint`；`woodcut` 用 `carve`；`clear-manual` 用 `isometric`、`dimension`；`papercut` 用 `scissor`；`art-deco` 用 `seats`、`rays`；`bauhaus` 用 `heap`、`gauge`；其余 4 套旗舰风格不用画材铺底，它们的禁用清单仍然有效。
+- `ink-space` 用 `brush`、`wash`、`drops`、`seal`；`riso-duotone` 用 `halftone`、`overprint`；`woodcut` 用 `carve`；`clear-manual` 用 `isometric`、`dimension`；`papercut` 用 `scissor`；`art-deco` 用 `seats`、`rays`；`bauhaus` 用 `heap`、`gauge`；`qinglv` 用 `peaks`、`river`；其余 4 套旗舰风格不用画材铺底，它们的禁用清单仍然有效。
 - 自己画叠印时，用 `texture_kit.overlap(形状, 另一个凸多边形)` 求真正重叠的部分，颜色用 `chart_kit.overprint(蓝, 红, 纸)`。
 - `seal` 只给 `ink-space` 用，全套一枚。
 - 立体积木：x 朝右下，y 朝左下，z 朝上；两块不能占同一处地方。同一件东西要画几页时，直接用 `iso_kit.py` 的 `picture()` 和 `merge()`，每页共用一份零件表。

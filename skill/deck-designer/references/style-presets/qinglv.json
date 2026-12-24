@@ -1,0 +1,158 @@
+{
+  "name": "青绿长卷",
+  "description": "绢色底上的石青石绿山水：山的高度就是数值，还没长好的是赭石秃山，一条水贯穿整套。",
+  "preset": "qinglv",
+  "tier": "flagship",
+  "dna_doc": "references/styles/qinglv.md",
+  "engine": {
+    "visual_style": "ink-wash",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#E9D8B0",
+    "text": "#12333F",
+    "muted": "#12333F",
+    "accent": "#1E5C8C",
+    "surface": "#86AE86",
+    "border": "#C9A565"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Source Serif 4",
+    "cjk": "Noto Serif SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 26,
+    "roles": {
+      "display": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 900,
+        "size_px": 104,
+        "line_height": 1.2,
+        "tracking": 0
+      },
+      "heading": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 900,
+        "size_px": 50,
+        "line_height": 1.25,
+        "tracking": 0
+      },
+      "body": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 700,
+        "size_px": 26,
+        "line_height": 1.5,
+        "tracking": 0
+      },
+      "numeric": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 900,
+        "size_px": 200,
+        "line_height": 1.0,
+        "tracking": 0
+      },
+      "caption": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 700,
+        "size_px": 20,
+        "line_height": 1.4,
+        "tracking": 0
+      }
+    }
+  },
+  "shape_language": "一座座山和一条水：山披着石青、石绿、苔绿，一瓣一瓣垂到赭石山脚，峰顶散开几道细山筋；重点的山勾一道金边。平涂，不渐变，不描黑边",
+  "image_direction": "Flat blue-green landscape in the manner of mineral pigment painting on aged silk, one single real place from the material, mountains layered from azurite (#1E5C8C) at the peak through malachite (#2F8A78) and moss (#86AE86) to an ochre foot (#C9A565) on plain silk ground (#E9D8B0), one winding pale river, thin gold line only on the main ridge, more than half the picture left as empty silk, no pagodas, no cranes, no clouds, no lanterns, no figures in costume, no seals, no text or watermarks, not a copy of any existing painting.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "山的高度就是数值，山脚站在同一条地平线上",
+    "石青封顶、金线勾边的那座山是重点，一页一座",
+    "赭石秃山：还没做好、正在亏的那一处",
+    "一条水贯穿整套，颜色由浊黄到石绿再到石青，宽窄可以按数值画",
+    "封面和结尾是同一片山，结尾的山更青、水更宽"
+  ],
+  "forbidden": [
+    "禁止祥云、仙鹤、亭台、灯笼、龙凤、印章等现成符号",
+    "禁止照搬任何现存古画的构图",
+    "禁止渐变、投影、做旧纹理和毛笔字效果字体",
+    "禁止一页里超过一座石青金边的山",
+    "禁止把石绿、苔绿和赭石用在文字上",
+    "禁止山高和数值对不上；只作背景的山不许挨着数字",
+    "禁止正文小于 24px 或图注小于 20px"
+  ],
+  "motion_language": "claude",
+  "reference_images": [],
+  "kit": {
+    "order": 12,
+    "summary": "石青石绿的重彩山水，山高就是数值，适合文旅、城市、环保、国潮品牌和年度回顾",
+    "chart": {
+      "context": "#86AE86",
+      "context_line": "#2F8A78",
+      "context_ramp": [
+        "#2F8A78",
+        "#86AE86",
+        "#B9BE8C",
+        "#C9A565"
+      ],
+      "bar_max": 60.0,
+      "rx": 0.0,
+      "focus_size": 32.0,
+      "line_width": 5.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 2.0,
+      "max_items": 8
+    },
+    "diagram": {
+      "marker": "circle",
+      "link_width": 4
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: aged silk ground, the same four mineral bands on every mountain, one river, flat colour, no figures, no symbols",
+    "recommend": {
+      "nature": 5,
+      "culture": 2.5,
+      "history": 1.5,
+      "keynote": 1.5,
+      "case-study": 0.5,
+      "exec-report": -1.5,
+      "pitch": -2,
+      "tech-talk": -2,
+      "training": -1.5,
+      "product-launch": 0,
+      "formal": -3,
+      "dense-data": -2,
+      "some-data": 0.5,
+      "few-numbers": 0,
+      "young": -0.5,
+      "school": -0.5,
+      "gala": 0.5,
+      "method": -1.5,
+      "howto": -3,
+      "tone-reflective": 0.5,
+      "tone-warm": 1,
+      "tone-dramatic": 1,
+      "tone-rigorous": -1,
+      "tone-instructional": -1,
+      "no-images": 0.5
+    }
+  }
+}

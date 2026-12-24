@@ -27,6 +27,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "seats", "box": [...], "count": 1200, "lit": 1032}         # one cell for one person
     {"material": "heap", "box": [...], "count": 91, "passed": 9}            # one ball for one, held up by a wall
     {"material": "gauge", "box": [...], "share": 0.786}                     # a half disc cut at that share
+    {"material": "peaks", "box": [...], "focus": "2023",                     # mountains; the height is the value
+     "items": [{"name": "2014", "value": 41, "label": "41"}, {"name": "2023", "value": 286, "bare": true}]}
+    {"material": "river", "box": [...], "items": [{"value": 100}, {"value": 34, "color": "accent"}]}  # its width is the value
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
     {"material": "overprint", "box": [...], "share": 0.4}                    # two circles; the overlap is 40% of each
@@ -274,7 +277,7 @@ class Sheet:
 
     def color(self, default: str, key: str = "color") -> str:
         name = str(self.raw.get(key) or default)
-        colors = {"ink": self.theme.text, "accent": self.theme.accent, "muted": self.theme.muted, "context": self.theme.context, "border": self.theme.rule, "surface": self.surface or self.theme.context}
+        colors = {"ink": self.theme.text, "accent": self.theme.accent, "muted": self.theme.muted, "context": self.theme.context, "border": self.theme.rule, "surface": self.surface or self.theme.context, "line": self.theme.context_line}
         if name not in colors:
             raise TextureError(f"{key} 要是 {'、'.join(colors)} 之一")
         return colors[name]
@@ -786,6 +789,116 @@ def draw_gauge(s: Sheet) -> None:
     s.fill(sector(0, math.pi * share), s.color("accent"))
 
 
+def mountain(cx: float, base: float, h: float, w: float, colors: tuple[str, str, str, str], ribs: str = "", gold: str = "", seed: float = 0.0, skew: float = 0.0) -> list[tuple[str, str]]:
+    """One mountain as (path, colour) pairs, exactly ``h`` high: an ochre foot, then three coats that hang down in lobes."""
+    steps = 120
+    shape = []
+    for i in range(steps + 1):
+        t = i / steps * 2 - 1
+        u = min(1.0, abs(t - skew) / (1 - skew if t > skew else 1 + skew))
+        v = (1 - u) ** 1.25 * (1 + 0.55 * u)
+        v += 0.05 * math.sin(math.pi * u) * (abs(math.sin(u * 9 + seed)) - 0.5) * min(1.0, u * 5)
+        shape.append((t, cx + t * w / 2, max(0.0, min(1.0, v))))
+    parts = [(polygon([(x, base - h * v) for _, x, v in shape] + [(cx + w / 2, base), (cx - w / 2, base)]), colors[3])]
+    lobes = max(3, round(w / 75))
+    for level, (low, color) in enumerate(((0.30, colors[2]), (0.52, colors[1]), (0.75, colors[0]))):
+        edge = [(x, v, low + 0.10 - 0.13 * abs(math.sin(math.pi * lobes * (1 - 0.18 * level) * (t - skew) / 2 + seed + level * 0.9))) for t, x, v in shape]
+        coat = [point for point in edge if point[1] > point[2] + 0.002]
+        if len(coat) > 2:
+            parts.append((polygon([(x, base - h * v) for x, v, _ in coat] + [(x, base - h * hem) for x, _, hem in reversed(coat)]), color))
+    if ribs and h > 90:
+        path, top = "", cx + skew * w / 2
+        for lean in (-0.62, -0.3, 0.04, 0.36, 0.66):
+            left, right = [], []
+            for step in range(13):
+                q = step / 12
+                down = 0.06 + q * (0.62 - 0.16 * abs(lean))
+                x = top + lean * w * 0.36 * down**1.25 + math.sin(q * 5 + seed + lean * 4) * w * 0.008
+                half = w * 0.0048 * math.sin(math.pi * min(1.0, q + 0.02))
+                left.append((x - half, base - h * (1 - down) * 0.97))
+                right.append((x + half, base - h * (1 - down) * 0.97))
+            path += polygon(left + right[::-1])
+        parts.append((path, ribs))
+    if gold:
+        crest = [(x, base - h * v) for _, x, v in shape if v > 0.3]
+        parts.append((polygon(crest + [(x, y + 5) for x, y in reversed(crest)]), gold))
+    return parts
+
+
+def draw_peaks(s: Sheet) -> None:
+    """Mountains on one horizon: the height is the value, the azurite one with a gold ridge is the point."""
+    x, y, w, h = s.box
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 1 <= len(items) <= 10 or not all(isinstance(i, dict) for i in items):
+        raise TextureError("items 要有 1–10 座山")
+    values = [i.get("value") for i in items]
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or v <= 0 for v in values):
+        raise TextureError("每座山的 value 要是大于 0 的数字")
+    names, focus = [str(i.get("name") or "") for i in items], str(s.raw.get("focus") or "")
+    if focus and focus not in names:
+        raise TextureError(f"focus「{focus}」不在 items 里")
+    spread = s.number("spread", 1.7, 0.8, 3.0)
+    labels = any(i.get("label") for i in items)
+    foot, head = 40.0 if any(names) else 0.0, 46.0 if labels else 0.0
+    slot = w / (len(items) - 1 + spread)
+    unit = (h - foot - head) / max(values)
+    import chart_kit  # noqa: PLC0415
+
+    base, c, mix = y + h - foot, s.theme, chart_kit._mix
+    green, moss, border, paper = c.context_line, c.context, c.rule, c.bg
+    s.parts.append(f'<path d="M{_n(x)} {_n(base)}H{_n(x + w)}" stroke="{border}" stroke-width="2" fill="none"/>')
+    texts = []
+    for i, item in enumerate(items):
+        cx, tall = x + slot * (spread / 2 + i), values[i] * unit
+        if item.get("bare"):
+            coats, ribs = (mix(border, c.text, 0.28), mix(border, c.text, 0.12), border, mix(border, paper, 0.4)), mix(border, c.text, 0.45)
+        elif names[i] == focus and focus:
+            coats, ribs = (s.accent, green, moss, border), mix(s.accent, green, 0.35)
+        else:
+            coats, ribs = (green, moss, mix(moss, border, 0.5), border), mix(green, c.text, 0.2)
+        gold = mix(border, "#8A5200", 0.4) if names[i] == focus and focus else ""
+        for path, color in mountain(cx, base, tall, slot * spread, coats, ribs, gold, seed=i * 1.7 + float(s.raw.get("seed", 1)) - 1):
+            s.fill(path, color)
+        if item.get("label"):
+            texts.append((cx, base - tall - 14, str(item["label"]), 32, 900))
+        if names[i]:
+            texts.append((cx, base + 32, names[i], 24, 700))
+    for cx, ty, text, size, weight in texts:
+        s.text(cx, ty, text, size, c.text, weight, "middle")
+
+
+def draw_river(s: Sheet) -> None:
+    """One stream from left to right; at each stop its width is the value, and between stops it changes smoothly."""
+    x, y, w, h = s.box
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 1 <= len(items) <= 6 or not all(isinstance(i, dict) for i in items):
+        raise TextureError("items 要有 1–6 段水")
+    values = [i.get("value") for i in items]
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or v <= 0 for v in values):
+        raise TextureError("每段水的 value 要是大于 0 的数字")
+    sway = s.number("sway", 14, 0, 80)
+    if h - 2 * sway < 12:
+        raise TextureError("box 太矮，放不下水的起伏；调小 sway 或加高 box")
+    unit, part, phase = (h - 2 * sway) / max(values), w / len(items), float(s.raw.get("seed", 1))
+
+    def bank(at: float) -> tuple[float, float]:
+        place = at * len(items)  # the middle 60% of a stretch keeps its exact width
+        i = min(len(items) - 1, int(place))
+        inside, wide = place - i, values[i]
+        near = i + 1 if inside > 0.8 else i - 1 if inside < 0.2 else i
+        if 0 <= near < len(items) and near != i:
+            share = (inside - 0.8) / 0.4 if inside > 0.8 else (0.2 - inside) / 0.4
+            wide += (values[near] - wide) * (share * share * (3 - 2 * share))
+        middle = y + h / 2 + sway * math.sin(at * w / 150 + phase)
+        return middle - wide * unit / 2, middle + wide * unit / 2
+
+    for i, item in enumerate(items):
+        name = str(item.get("color") or s.raw.get("color") or "accent")
+        color = "#8A6B3C" if name == "mud" else Sheet({"color": name}, s.box, s.id, s.theme, s.rnd, s.accent, s.surface).color("accent")
+        edge = [(part * (i + k / 40) / w, x + part * (i + k / 40)) for k in range(41)]
+        s.fill(polygon([(px, bank(at)[0]) for at, px in edge] + [(px, bank(at)[1]) for at, px in reversed(edge)]), color)
+
+
 def draw_seats(s: Sheet) -> None:
     """A fan of seats, one cell for one: the dark ones are the ends of the back rows, the same number left and right."""
     x, y, w, h = s.box
@@ -953,7 +1066,7 @@ def draw_overprint(s: Sheet) -> None:
 
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
-    "scissor": draw_scissor, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
+    "scissor": draw_scissor, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
 }
 
 
@@ -999,6 +1112,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "overprint": ("两种墨叠在一起，才有第三种颜色", {"share": 0.34, "box": [200, 190, 880, 400]}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
+    "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
+        {"name": name, "value": value, **({"label": str(value)} if value in (41, 286) else {})} for name, value in zip(map(str, range(2014, 2024)), (41, 58, 66, 97, 120, 158, 190, 214, 251, 286))]}),
+    "river": ("水从浊到清，越走越宽", {"box": [0, 250, 1280, 220], "items": [{"value": 20, "color": "mud"}, {"value": 45, "color": "line"}, {"value": 90}]}),
     "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),
 }

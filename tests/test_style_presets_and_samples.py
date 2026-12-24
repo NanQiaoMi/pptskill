@@ -32,6 +32,7 @@ FLAGSHIP_NAMES = (
     "papercut",
     "art-deco",
     "bauhaus",
+    "qinglv",
 )
 
 LEGACY_NAMES = (
@@ -131,6 +132,20 @@ EXPECTED_FLAGSHIP = {
         "cjk": "Noto Sans SC",
         "motion": "material",
         "dna_doc": "references/styles/bauhaus.md",
+    },
+    "qinglv": {
+        "visual_style": "ink-wash",
+        "mode": "narrative",
+        "bg": "#E9D8B0",
+        "text": "#12333F",
+        "muted": "#12333F",
+        "accent": "#1E5C8C",
+        "surface": "#86AE86",
+        "border": "#C9A565",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/qinglv.md",
     },
     "ink-space": {
         "visual_style": "ink-notes",
@@ -796,6 +811,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "papercut": False,
         "art-deco": False,
         "bauhaus": False,
+        "qinglv": False,
     }
     for name in FLAGSHIP_NAMES:
         data = json.loads((PRESET_DIR / f"{name}.json").read_text(encoding="utf-8"))
