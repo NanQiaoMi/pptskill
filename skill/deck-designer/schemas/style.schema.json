@@ -481,6 +481,9 @@
             "gala": {
               "type": "number"
             },
+            "method": {
+              "type": "number"
+            },
             "young": {
               "type": "number"
             },

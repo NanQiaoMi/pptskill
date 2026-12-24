@@ -25,6 +25,8 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "rays", "box": [...], "count": 100, "lit": 34}
     {"material": "rays", "box": [...], "count": 60, "lit": 42, "full": true}  # a whole ring, clockwise from twelve
     {"material": "seats", "box": [...], "count": 1200, "lit": 1032}         # one cell for one person
+    {"material": "heap", "box": [...], "count": 91, "passed": 9}            # one ball for one, held up by a wall
+    {"material": "gauge", "box": [...], "share": 0.786}                     # a half disc cut at that share
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
     {"material": "overprint", "box": [...], "share": 0.4}                    # two circles; the overlap is 40% of each
@@ -267,13 +269,14 @@ class Sheet:
     theme: Any  # chart_kit.Theme
     rnd: random.Random
     accent: str  # the palette accent, also where charts focus in ink
+    surface: str = ""
     parts: list[str] = field(default_factory=list)
 
-    def color(self, default: str) -> str:
-        name = str(self.raw.get("color") or default)
-        colors = {"ink": self.theme.text, "accent": self.theme.accent, "muted": self.theme.muted, "context": self.theme.context, "border": self.theme.rule}
+    def color(self, default: str, key: str = "color") -> str:
+        name = str(self.raw.get(key) or default)
+        colors = {"ink": self.theme.text, "accent": self.theme.accent, "muted": self.theme.muted, "context": self.theme.context, "border": self.theme.rule, "surface": self.surface or self.theme.context}
         if name not in colors:
-            raise TextureError(f"color 要是 {'、'.join(colors)} 之一")
+            raise TextureError(f"{key} 要是 {'、'.join(colors)} 之一")
         return colors[name]
 
     def number(self, key: str, default: float, low: float, high: float) -> float:
@@ -737,6 +740,52 @@ def fan_rows(count: int, rows: list[float]) -> list[int]:
     return [b - a for a, b in zip(out, out[1:])]
 
 
+def heap_columns(count: int) -> list[int]:
+    """Column heights that climb by one towards the wall; a number that is no full triangle lacks single balls on the slope."""
+    size = math.ceil((math.sqrt(8 * count + 1) - 1) / 2)
+    missing = size * (size + 1) // 2 - count
+    return [height - (height <= missing) for height in range(1, size + 1)]
+
+
+def draw_heap(s: Sheet) -> None:
+    """Balls piled against a wall, one ball for one: those held up on the left, those that got past on the right."""
+    x, y, w, h = s.box
+    count, passed = s.raw.get("count"), s.raw.get("passed", 0)
+    if not all(isinstance(v, int) and not isinstance(v, bool) for v in (count, passed)) or not 3 <= count <= 300 or not 0 <= passed <= 100:
+        raise TextureError("count 要是 3–300 的整数（被挡住的），passed 是 0–100 的整数（过去的）")
+    left = heap_columns(count)
+    side = math.ceil(math.sqrt(passed))
+    wall = 3.2  # in ball widths
+    pitch = min(w / (len(left) + wall + (side + 0.4 if side else 0)), h / (max(left[-1], 1) + 0.3))
+    if pitch < 9:
+        raise TextureError("放不下：球会小到数不清，加大 box 或让一颗代表 10 个")
+    floor, edge = y + h, x + pitch * len(left)
+
+    def ball(column: float, row: int) -> str:
+        return polygon(circle(column + pitch / 2, floor - pitch * (row + 0.5), pitch * 0.46, 32))
+
+    s.fill("".join(ball(x + pitch * c, r) for c, height in enumerate(left) for r in range(height)), s.color("accent"))
+    if passed:
+        start = edge + pitch * (wall + 0.2)
+        s.fill("".join(ball(start + pitch * (i // side), i % side) for i in range(passed)), s.color("accent"))
+    top = floor - pitch * (left[-1] + 0.3)
+    s.fill(polygon([(edge + pitch * 0.1, top), (edge + pitch * (wall - 0.1), top), (edge + pitch * (wall - 0.1), floor), (edge + pitch * 0.1, floor)]), s.color("context", "wall"))
+
+
+def draw_gauge(s: Sheet) -> None:
+    """A half disc on the floor; the sector from the left is exactly ``share`` of it."""
+    x, y, w, h = s.box
+    share = s.number("share", 0.5, 0.01, 0.99)
+    radius, cx, cy = min(w / 2, h), x + w / 2, y + h
+
+    def sector(a: float, b: float) -> str:
+        steps = max(2, math.ceil((b - a) / math.pi * 60))
+        return polygon([(cx, cy), *((cx - radius * math.cos(a + (b - a) * i / steps), cy - radius * math.sin(a + (b - a) * i / steps)) for i in range(steps + 1))])
+
+    s.fill(sector(math.pi * share, math.pi), s.color("context", "rest"))
+    s.fill(sector(0, math.pi * share), s.color("accent"))
+
+
 def draw_seats(s: Sheet) -> None:
     """A fan of seats, one cell for one: the dark ones are the ends of the back rows, the same number left and right."""
     x, y, w, h = s.box
@@ -904,7 +953,7 @@ def draw_overprint(s: Sheet) -> None:
 
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
-    "scissor": draw_scissor, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
+    "scissor": draw_scissor, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
 }
 
 
@@ -926,7 +975,7 @@ def render(raw: dict[str, Any], style: dict[str, Any]) -> str:
     x, y, w, h = map(float, box)
     if x < 0 or y < 0 or x + w > W or y + h > H or w < 40 or h < 24:
         raise TextureError("box 要在 1280×720 的页面内，至少 40×24")
-    sheet = Sheet(raw, (x, y, w, h), name, chart_kit.build_theme(style), random.Random(f"{material}:{raw.get('seed', 1)}"), str(style["palette"]["accent"]).upper())
+    sheet = Sheet(raw, (x, y, w, h), name, chart_kit.build_theme(style), random.Random(f"{material}:{raw.get('seed', 1)}"), str(style["palette"]["accent"]).upper(), str(style["palette"].get("surface") or ""))
     MATERIALS[material](sheet)
     bounds = " ".join(_n(v) for v in (x, y, w, h))
     svg = f'<g id="{name}" data-pptx-bounds="{bounds}">\n    ' + "\n    ".join(sheet.parts) + "\n  </g>"
@@ -948,6 +997,8 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
         {"name": "蒸煮", "value": 9, "label": "9 天"}, {"name": "抄纸", "value": 16, "label": "16 天"}]}),
     "seal": ("一方印，只刻一个字", {"text": "等", "box": [592, 320, 96, 96]}),
     "overprint": ("两种墨叠在一起，才有第三种颜色", {"share": 0.34, "box": [200, 190, 880, 400]}),
+    "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
+    "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),
 }

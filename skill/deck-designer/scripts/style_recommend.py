@@ -95,6 +95,7 @@ RULES: tuple[Rule, ...] = (
     Rule("young", "对象是年轻人或学生", _topic_has("年轻", "青年", "学生", "校园", "潮流", "青春", "创作者", "student", "campus")),
     Rule("school", "题材：学校 / 儿童 / 亲子", _topic_has("学校", "小学", "中学", "幼儿园", "上学", "儿童", "孩子", "亲子", "家长", "少年", "school", "children", "kindergarten")),
     Rule("gala", "题材：年会 / 颁奖 / 庆典 / 首演", _topic_has("年会", "颁奖", "庆典", "晚宴", "晚会", "盛典", "首演", "开幕", "戏院", "剧院", "周年庆", "gala", "award", "premiere")),
+    Rule("method", "题材：设计 / 建筑 / 方法论 / 工作坊", _topic_has("设计团队", "设计师", "设计课", "设计思维", "设计方法", "方法论", "工作坊", "创意", "建筑", "workshop", "design thinking", "architecture")),
     Rule("history", "题材：人物 / 历史 / 行业故事", lambda f: _tells_history(f) or _topic_has("人物", "历史", "口述", "往事", "纪念", "周年", "传记", "老一辈", "老工人", "守灯", "渔民", "矿工", "biography", "anniversary")(f)),
     Rule("howto", "题材：操作指南 / 说明书 / 安装维修", _topic_has("操作指南", "使用指南", "使用手册", "操作手册", "说明书", "安装", "维修", "拆装", "组装", "保养", "how to", "user guide", "assembly", "installation")),
     Rule("formal", "对象是董事会、财务或合规", _topic_has("董事会", "财务", "合规", "审计", "监管", "board of directors", "compliance", "audit")),

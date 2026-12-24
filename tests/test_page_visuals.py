@@ -51,7 +51,7 @@ def _craft(deck: Path, **kwargs) -> dict[str, list[deck_lint.LintFinding]]:
 def test_exemplars_trip_no_spacing_or_repeat_rule() -> None:
     config = deck_lint.DEFAULT_LINT_CONFIG
     files = sorted(EXEMPLARS.glob("*/*.svg"))
-    assert len(files) == 96
+    assert len(files) == 104
     signatures: dict[str, list] = {}
     for path in files:
         root = ET.parse(path).getroot()

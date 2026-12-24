@@ -3750,6 +3750,70 @@ def _flagship_deco_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _bauhaus_ball(style: dict[str, Any], x: float, y: float, radius: float) -> str:
+    return f'  <circle cx="{x:.1f}" cy="{y:.1f}" r="{radius:g}" fill="{_palette(style)["accent"]}"/>'
+
+
+def _flagship_bauhaus_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    slope, radius, edge, top = 380 / 960, 132, 960, 120
+    ball_x = edge - radius
+    ball = _bauhaus_ball(style, ball_x, top + slope * ball_x - radius * math.hypot(1, slope), radius)
+    sheet = [f'  <path d="M0 {top}L{edge} 500L1280 500L1280 720L0 720Z" fill="{p["surface"]}"/>', _deco_boxes([(edge, 180, 320, 320)], p["border"]), ball]
+    display, body = _role_font_stack(style, "display"), _role_font_stack(style, "body")
+    parts = [_group("slope", (0, 0, 1280, 720), "\n".join(sheet), extra_attrs='data-pptx-role="decoration"')]
+    if len(_wrap_text(sample.title, 740, 112, max_lines=9)) == 1:  # short enough to roll down the slope with the ball
+        words = _text(56, 300, 112, p["text"], sample.title, weight=900, font_family=display)
+        angle = math.degrees(math.atan(slope))
+        parts.append(_group("headline", (40, 196, 800, 444), f'  <g transform="rotate({angle:.2f} 56 300)">\n{words}\n  </g>'))
+        subtitle = _one_line(sample.subtitle, 1040, 26)
+        parts.append(_group("subtitle", (120, 646, 1100, 50), _text(1216, 680, 26, p["text"], subtitle, weight=700, anchor="end", font_family=body)))
+    else:
+        lines = _wrap_text(sample.title, 1130, 56, max_lines=2)
+        parts.append(_group("headline", (56, 520, 1168, 160), _text_lines(64, 580, 56, p["text"], lines, line_step=70, weight=900, font_family=display)))
+        subtitle = _wrap_text(sample.subtitle, 560, 26, max_lines=2)
+        parts.append(_group("subtitle", (640, 56, 580, 100), _text_lines(648, 92, 26, p["text"], subtitle, line_step=40, weight=700, font_family=body)))
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_bauhaus_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    title = _one_line(sample.points[0] or sample.content_heading, 1140, 48)
+    stuck, done = ("waiting for review", "actually made") if english else ("停在“等评审”", "真的做了出来")
+    note = "One ball is one idea. Sample figures for style comparison only" if english else "每颗球是一个想法；示例数据，仅用于比较风格"
+    body = _role_font_stack(style, "body")
+    label = _text(64, 262, 120, p["text"], "91", weight=900) + "\n" + _text(64, 310, 26, p["text"], stuck, weight=700, font_family=body) + "\n"
+    heap = _ink_material(style, material="heap", id="ideas-diagram", box=[64, 148, 724, 492], count=91, passed=9, wall="border")
+    parts = [
+        _group("headline", (56, 44, 1164, 76), _text(64, 98, 48, p["text"], title, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _group("floor", (0, 640, 1280, 80), _deco_boxes([(0, 640, 1280, 80)], p["text"]), extra_attrs='data-pptx-role="decoration"'),
+        heap.replace("</g>", label + "  </g>"),
+        _group("done", (820, 330, 400, 310), _text(836, 584, 200, p["text"], "9", weight=900) + "\n" + _text(990, 584, 26, p["text"], done, weight=700, font_family=body)),
+        _group("footer", (56, 660, 1164, 40), _text(64, 690, 20, p["bg"], note, weight=500, font_family=body), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_bauhaus_media(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    title = _one_line(sample.content_heading, 1140, 48)
+    points = [_one_line(text, 1140, 26) for text in sample.points if text][:3]
+    floor, side, radius = 420, 200, 62
+    ramp = lambda x: f'  <path d="M{x} {floor}L{x + side} {floor - side}L{x + 2 * side} {floor}Z" fill="{p["surface"]}"/>'  # noqa: E731
+    shapes = [
+        _bauhaus_ball(style, 126, floor - radius, radius), _deco_boxes([(188, floor - side, side, side)], p["border"]),
+        ramp(760), _bauhaus_ball(style, 760 + side + 112, floor - side + 112 - radius * math.sqrt(2), radius),
+    ]
+    parts = [
+        _group("headline", (56, 44, 1164, 76), _text(64, 98, 48, p["text"], title, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _group("floor", (0, floor, 1280, 720 - floor), _deco_boxes([(0, floor, 1280, 720 - floor)], p["text"]), extra_attrs='data-pptx-role="decoration"'),
+        _group("turn-diagram", (56, 170, 1164, 250), "\n".join(shapes)),
+        _group("points", (56, 456, 1164, 190), _text_lines(64, 500, 26, p["bg"], points, line_step=56, weight=500, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -3761,6 +3825,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "clear-manual": (_flagship_manual_cover, _flagship_manual_data, _flagship_manual_media),
     "papercut": (_flagship_papercut_cover, _flagship_papercut_data, _flagship_papercut_media),
     "art-deco": (_flagship_deco_cover, _flagship_deco_data, _flagship_deco_media),
+    "bauhaus": (_flagship_bauhaus_cover, _flagship_bauhaus_data, _flagship_bauhaus_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

@@ -74,6 +74,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 - `clear-manual` 每图最多 8 项；比较年数、分钟、长度时优先用画材 `dimension`（尺寸线），占比和趋势仍用普通图表。
 - `papercut` 每图最多 6 项；总量分成几份时优先用画材 `scissor`（一条纸剪几段，或一张圆纸剪掉一块），排名和趋势仍用普通图表。
 - `art-deco` 每图最多 6 项；数得过来的一群优先用画材 `seats`（一格一个），占比和时长用 `rays` 加 `full`，排名和趋势仍用普通图表。
+- `bauhaus` 每图最多 6 项；“多少被挡住、多少过去了”优先用画材 `heap`（一颗一个），单个占比用 `gauge`；红蓝深浅接近，不能只靠这两色区分。
 - `riso-duotone` 每图最多 6 项，重点项印成蓝与珊瑚叠出的深色，其余项印珊瑚网点。
 - `swiss-data` 每张数据页左下角要写来源和口径。
 

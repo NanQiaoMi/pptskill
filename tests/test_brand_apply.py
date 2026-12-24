@@ -100,7 +100,7 @@ def test_only_the_accent_changes_and_words_stay_readable(preset: str) -> None:
     style = brand_apply.recolour(before, GREEN)
     palette = style["palette"]
     assert validate.validate_data("style", style).ok
-    assert {k: v for k, v in palette.items() if k not in ("accent", "accent_text")} == {k: v for k, v in before["palette"].items() if k != "accent"}
+    assert {k: v for k, v in palette.items() if k not in ("accent", "accent_text")} == {k: v for k, v in before["palette"].items() if k not in ("accent", "accent_text")}
     assert palette["accent"] == GREEN
     assert chart_kit.contrast(palette.get("accent_text", GREEN), palette["bg"]) >= 4.5
     assert chart_kit.contrast(style["brand"]["on_color"], GREEN) >= 3

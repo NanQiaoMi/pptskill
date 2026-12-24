@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="cover" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F0ECE2"/>
+<g id="back-slope" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M0 120L960 500L1280 500L1280 720L0 720Z" fill="#F2B81B"/><rect x="960" y="180" width="320" height="320" fill="#1F4E9E"/><circle cx="828" cy="305.8" r="132" fill="#D8321F"/></g>
+<g id="headline" data-pptx-bounds="40 196 800 444"><g transform="rotate(21.6 56 300)"><text x="56" y="300" font-size="124" font-weight="900" fill="#16161A" letter-spacing="2">挪开那块木头</text></g></g>
+<g id="subtitle" data-pptx-bounds="760 646 460 50"><text x="1216" y="680" font-size="28" font-weight="700" fill="#16161A" text-anchor="end">一个设计团队，怎样把想法做出来</text></g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F0ECE2"/>
+<g id="headline" data-pptx-bounds="60 44 1160 76"><text x="64" y="100" font-size="52" font-weight="900" fill="#16161A">返工还在，只剩四分之一</text></g>
+<g id="before-diagram" data-pptx-bounds="64 212 620 388"><rect x="300" y="216" width="384" height="384" fill="#1F4E9E"/><circle cx="230" cy="530" r="70" fill="#D8321F"/><text x="332" y="300" font-size="96" font-weight="900" fill="#F0ECE2">36</text><text x="332" y="350" font-size="26" font-weight="700" fill="#F0ECE2">小时返工</text></g>
+<g id="after-diagram" data-pptx-bounds="744 212 476 388"><rect x="812" y="408" width="192" height="192" fill="#1F4E9E"/><circle cx="908" cy="338" r="70" fill="#D8321F"/><text x="1032" y="530" font-size="96" font-weight="900" fill="#16161A">9</text><text x="1032" y="580" font-size="26" font-weight="700" fill="#16161A">小时返工</text></g>
+<g id="back-floor" data-pptx-role="decoration" data-pptx-bounds="0 600 1280 120"><rect x="0" y="600" width="1280" height="120" fill="#16161A"/></g>
+<g id="before" data-pptx-bounds="296 616 380 44"><text x="300" y="650" font-size="26" font-weight="700" fill="#F0ECE2">评审放在最后</text></g>
+<g id="after" data-pptx-bounds="808 616 410 44"><text x="812" y="650" font-size="26" font-weight="700" fill="#F0ECE2">评审放在开头</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="60 664 740 36"><text x="64" y="690" font-size="20" font-weight="500" fill="#F0ECE2">方块面积按小时数画；虚构示例</text></g>
+</svg>
