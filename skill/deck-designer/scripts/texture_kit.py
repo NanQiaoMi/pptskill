@@ -38,6 +38,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
      "items": [{"name": "第二关", "value": 91, "label": "91"}, {"name": "第三关", "value": 29, "lit": 21}]}
     {"material": "level", "box": [...], "tile": 32, "depth": 5,              # a strip of level; a pit is exactly that many tiles wide
      "items": [{"land": 6, "hero": "walk"}, {"pit": 10, "jump": 8, "pad": 2, "bricks": 12}, {"land": 4, "flag": true}]}
+    {"material": "panels", "box": [...], "unit": "秒", "focus": "找杯子",       # comic panels; the area is the value, the order is the time
+     "items": [{"name": "点单", "value": 6, "scene": "person"}, {"name": "找杯子", "value": 18, "scene": "cup", "count": 18}, {"name": "拿走", "value": 4, "cut": true}]}
+    {"material": "burst", "box": [...], "subject": "grip", "out": 0.12, "lines": 64, "slant": 90}  # one thing that breaks out of its panel
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
     {"material": "overprint", "box": [...], "share": 0.4}                    # two circles; the overlap is 40% of each
@@ -1382,10 +1385,265 @@ def draw_overprint(s: Sheet) -> None:
         if note(item):
             s.text(start + whole + 14, base, note(item), 24, s.theme.text, 700)
 
+# ---------------------------------------------------------------- comic panels: the size of a panel is its weight
+
+
+Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
+FRAME = 7.0
+PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
+
+
+def _trace(points: Iterable[Point]) -> str:
+    return "M" + "L".join(f"{_n(x)} {_n(y)}" for x, y in points)
+
+
+def prop(name: str, x: float, base: float, h: float, ink: str, paper: str, hot: str = "", edge: float | None = None, share: float = 0.0) -> list[Shape]:
+    """One original, very plain object standing on ``base``, ``h`` tall, centred on ``x``. ``hot`` colours its one important
+    part; without it that part is ink (or stays paper). ``edge`` is where the sleeve of ``grip`` ends on the right."""
+    line = max(2.0, min(8.0, h * (0.05 if name in ("envelope", "button") else 0.026)))
+
+    def at(points: Iterable[Point], k: float) -> list[Point]:
+        return [(x + a * k, base + b * k) for a, b in points]
+
+    if name in ("cup", "grip"):
+        w = h * 0.62
+        foot, top = w * 0.36, w * 0.5
+        side = [foot + (top - foot) * q / 0.84 for q in (0.22, 0.62)]
+        body = [(x - foot, base), (x + foot, base), (x + top, base - h * 0.84), (x - top, base - h * 0.84)]
+        lid = [(x + a * top, base - h * b) for a, b in ((-1.1, 0.83), (1.1, 0.83), (1.1, 0.895), (0.92, 0.9), (0.84, 1), (-0.84, 1), (-0.92, 0.9), (-1.1, 0.895))]
+        band = [(x - side[0], base - h * 0.22), (x + side[0], base - h * 0.22), (x + side[1], base - h * 0.62), (x - side[1], base - h * 0.62)]
+        out = [(polygon(body), paper, ink, line), (polygon(band), hot or ink, ink, line), (polygon(lid), ink, "", 0.0)]
+        if name == "grip":
+            out += _grip(x, base, h / 616, edge if edge is not None else x + h * 0.58, ink, paper)
+        return out
+    if name == "envelope":
+        w, half = h * 1.56, h * 0.78
+        flap = [(x - half, base - h), (x, base - h * 0.38), (x + half, base - h)]
+        return [(polygon([(x - w / 2, base - h), (x + w / 2, base - h), (x + w / 2, base), (x - w / 2, base)]), hot or paper, ink, line), (_trace(flap), "", ink, line)]
+    if name == "person":
+        head = [(x + a, b) for a, b in circle(0, base - h * 0.78, h * 0.21, 40)]
+        chest = [(x - h * 0.44 * math.cos(math.pi * i / 24), base - h * 0.5 * math.sin(math.pi * i / 24)) for i in range(25)]
+        return [(polygon(head) + polygon(chest), hot or ink, "", 0.0)]
+    if name == "clock":
+        c, radius = base - h / 2, h / 2 - line / 2
+        wedge = [(x, c)] + [(x + radius * 0.74 * math.sin(2 * math.pi * share * i / 60), c - radius * 0.74 * math.cos(2 * math.pi * share * i / 60)) for i in range(61)]
+        ticks = "".join(_trace([(x + radius * q * math.sin(math.pi * i / 6), c - radius * q * math.cos(math.pi * i / 6)) for q in (0.82, 0.93)]) for i in range(12))
+        hands = _trace([(x, c - radius * 0.62), (x, c), (x + radius * 0.4, c + radius * 0.22)])
+        face = [(polygon(circle(x, c, radius, 72)), paper, ink, line)]
+        return face + ([(polygon(wedge), hot or ink, "", 0.0), (ticks, "", ink, line * 0.7)] if share else [(ticks + hands, "", ink, line)])
+    if name == "button":
+        w = h * 2.4
+        cap = [(x + math.copysign(abs(math.cos(t)) ** 0.5, math.cos(t)) * w * 0.36, base - h * 0.45 - math.sin(t) ** 0.6 * h * 0.55) for t in (math.pi * i / 24 for i in range(25))]
+        return [(polygon(cap), hot or paper, ink, line), (polygon([(x - w / 2, base - h * 0.45), (x + w / 2, base - h * 0.45), (x + w / 2, base), (x - w / 2, base)]), ink, "", 0.0)]
+    if name == "point":  # a hand coming down from above; the finger tip touches ``base``
+        k = h / 400
+        back = at([(-26, -312), (164, -312), (172, -168), (-26, -196)], k)
+        finger, curled, thumb = at([(0, -27), (0, -210)], k), [at([(a, -192), (a, b)], k) for a, b in ((57, -146), (110, -150), (153, -164))], at([(-10, -262), (-56, -186)], k)
+        limbs = [("".join(_trace(q) for q in (finger, curled[0], curled[1])), 50.0), (_trace(curled[2]), 42.0), (_trace(thumb), 40.0)]
+        out = [(d, "", ink, (wide + 2 * FRAME) * k) for d, wide in limbs] + [(polygon(back), paper, ink, 2 * FRAME * k)]
+        out += [(d, "", paper, wide * k) for d, wide in limbs] + [(polygon(at([(-19, -318), (157, -318), (165, -168), (-19, -196)], k)), paper, "", 0.0)]
+        nail = _trace(at([(0, -22), (0, -38)], k))
+        cuff = at([(-44, -304), (182, -304), (194, -400), (-56, -400)], k)
+        return out + [(nail, "", ink, 32 * k), (nail, "", paper, 22 * k), (polygon(cuff), ink, "", 0.0)]
+    raise TextureError(f"没有「{name}」这个物件；可用 {'、'.join(PROPS)}")
+
+
+def _grip(ox: float, oy: float, k: float, edge: float, ink: str, paper: str) -> list[Shape]:
+    """A right hand around the cup: four fingers in front, the sleeve leaves on the right."""
+    def f(x: float, y: float) -> Point:
+        return ox + x * k, oy + (y - 652) * k
+
+    tips = ((-78, 316), (-100, 386), (-94, 457), (-68, 525))
+    ends = ((210, 300), (210, 372), (210, 444), (210, 515))
+    reach = max(230.0, min(300.0, (edge - ox) / k))
+    fingers = "".join(_trace([f(*a), f(*b)]) for a, b in zip(tips, ends))
+    nails = "".join(_trace([f(a + 2, b), f(a + 20, b - 1)]) for a, b in tips)
+
+    def along(i: int, x: float) -> float:
+        return tips[i][1] + (ends[i][1] - tips[i][1]) * (x - tips[i][0]) / (ends[i][0] - tips[i][0])
+
+    def upper(x: float) -> float:
+        return 271.5 - (x - 208) * 0.147
+
+    def lower(x: float) -> float:
+        return 543.5 + (x - 208) * 0.158
+
+    palm = [f(130, 276.4), f(208, 271.5), f(reach, upper(reach)), f(reach, lower(reach)), f(208, 543.5), f(130, 546.3)]
+    gaps = "".join(polygon([f(124, along(i, 124) + 28.5), f(212, (ends[i][1] + ends[i + 1][1]) / 2), f(124, along(i + 1, 124) - 28.5)]) for i in range(3))
+    rim = _trace([f(185, 269.6), f(208, 268), f(reach, upper(reach) - 3.5)]) + _trace([f(185, 548), f(208, 547), f(reach, lower(reach) + 3.5)])
+    out = [(fingers, "", ink, 71 * k), (fingers, "", paper, 57 * k), (polygon(palm), paper, "", 0.0), (gaps, ink, "", 0.0), (rim, "", ink, FRAME * k),
+           (nails, "", ink, 37 * k), (nails, "", paper, 27 * k)]
+    left = f(286, 0)[0]
+    if edge > left:
+        out.append((polygon([f(286, 228), (edge, f(0, 208)[1]), (edge, f(0, 644)[1]), f(286, 614)]), ink, "", 0.0))
+    return out
+
+
+def put(s: Sheet, shapes: Iterable[Shape]) -> None:
+    for d, fill, stroke, width in shapes:
+        cap = ' stroke-linecap="round"' if stroke and not fill else ""
+        s.parts.append(f'<path d="{d}" fill="{fill or "none"}"' + (f' stroke="{stroke}" stroke-width="{_n(width)}"{cap} stroke-linejoin="{"miter" if fill else "round"}"' if stroke else "") + "/>")
+
+
+def speed_lines(cx: float, cy: float, rx: float, ry: float, panel: list[Point], count: int, rnd: random.Random, thick: float = 0.016) -> str:
+    """Wedges that start at the panel's edge and end in a point around the subject: look here. One path, cut to the panel."""
+    out = ""
+    for i in range(count):
+        a, half, start = (i + rnd.uniform(-0.35, 0.35)) * 2 * math.pi / count, rnd.uniform(0.55, 1.45) * thick, rnd.uniform(1, 1.5)
+        wedge = [(cx + rx * start * math.cos(a), cy + ry * start * math.sin(a)), (cx + 1500 * math.cos(a - half), cy + 1500 * math.sin(a - half)), (cx + 1500 * math.cos(a + half), cy + 1500 * math.sin(a + half))]
+        cut = overlap(wedge, panel)
+        out += polygon(cut) if len(cut) > 2 and area(cut) > 6 else ""
+    return out
+
+
+def _wide(text: str, size: float) -> float:
+    return sum(1.0 if ord(c) > 0x2E80 else 0.6 for c in text) * size
+
+
+def _splits(count: int, rows: int) -> list[tuple[int, ...]]:
+    if rows == 1:
+        return [(count,)]
+    return [(first, *rest) for first in range(1, count - rows + 2) for rest in _splits(count - first, rows - 1)]
+
+
+def panel_strip(values: list[float], cuts: list[bool], box: tuple[float, float, float, float], gap: float, need: list[float], rows: list[int] | None = None) -> list[list[Point]]:
+    """Corners of one panel per value, read left to right and then down. Every area is the same multiple of its value:
+    a row is as tall as its sum asks for, and a slanted gutter leans around its middle, which moves no area.
+
+    ``need`` is the narrowest each panel may be. One row is tried first, then two, then three."""
+    x, y, w, h = box
+    options = [tuple(rows)] if rows else [split for n in range(1, min(3, len(values)) + 1) for split in _splits(len(values), n)]
+    best: tuple[float, list[list[Point]]] | None = None
+    narrow = 0.0
+    used = 0
+    for split in options:
+        if best and len(split) > used:
+            break
+        starts = [sum(split[:i]) for i in range(len(split))]
+        if any(cuts[i] for i in starts):
+            continue
+        weight = [sum(values[a:a + n]) / (w - gap * (n - 1)) for a, n in zip(starts, split)]
+        unit = (h - gap * (len(split) - 1)) / sum(weight)
+        top, out, slack = y, [], 9e9
+        for start, n, share in zip(starts, split, weight):
+            tall = unit * share
+            widths = [values[i] * unit / tall for i in range(start, start + n)]
+            left = x
+            lean = [min(34.0, tall * 0.1, widths[j] * 0.22, widths[j - 1] * 0.22) if j and cuts[start + j] else 0.0 for j in range(n)] + [0.0]
+            for j, wide in enumerate(widths):
+                a, b = lean[j], lean[j + 1]
+                out.append([(left + a, top), (left + wide + b, top), (left + wide - b, top + tall), (left - a, top + tall)])
+                slack = min(slack, wide - a - b - need[start + j], (tall - 110) * 2)
+                left += wide + gap
+            top += tall + gap
+        narrow = max(narrow, min(p[1][0] - p[0][0] for p in out))
+        if slack >= 0 and (best is None or slack > best[0]):
+            best, used = (slack, out), len(split)
+    if best is None:
+        raise TextureError(f"最窄的格子只有 {narrow:.0f}px，放不下字和画面：加大 box、把相邻的小格合并，或去掉这一格的 scene，把画面放到格外")
+    return best[1]
+
+
+def draw_panels(s: Sheet) -> None:
+    """A row of comic panels whose areas are the values. When the smallest would be too narrow, the row breaks into two or three."""
+    from chart_kit import contrast  # noqa: PLC0415
+
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 2 <= len(items) <= 8 or not all(isinstance(i, dict) for i in items):
+        raise TextureError("items 要有 2–8 格")
+    values = [i.get("value") for i in items]
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or v <= 0 for v in values):
+        raise TextureError("每一格的 value 要是大于 0 的数字：格子的面积就是它")
+    names, unit = [str(i.get("name") or "") for i in items], str(s.raw.get("unit") or "")
+    focus = str(s.raw.get("focus") or "")
+    if focus and focus not in names:
+        raise TextureError(f"focus「{focus}」不在 items 里")
+    cuts = [bool(i.get("cut")) for i in items]
+    if cuts[0]:
+        raise TextureError("cut 让这一格左边的格线斜切，第一格左边没有格线")
+    rows = s.raw.get("rows")
+    if rows is not None and (not isinstance(rows, list) or not all(_whole(n, 1, 8) for n in rows) or sum(rows) != len(items)):
+        raise TextureError("rows 是每一行放几格，例如 [2, 2]，加起来要等于格数")
+    if rows and any(cuts[sum(rows[:i])] for i in range(len(rows))):
+        raise TextureError("斜切的格线要在同一行的两格之间；这一格排在了行首")
+    for item in items:
+        if item.get("scene") is not None and item["scene"] not in PROPS:
+            raise TextureError(f"scene 要是 {'、'.join(PROPS)} 之一；别的画面自己画在格子里")
+        if not _whole(item.get("count", 1), 1, 40):
+            raise TextureError("count 是这一格里画几个，要是 1–40 的整数")
+    gap, big, small = s.number("gap", 14, 8, 60), s.number("size", 40, 28, 72), s.number("name_size", 26, 20, 40)
+    labels = [str(i["label"]) if i.get("label") is not None else f"{v:g}{' ' + unit if unit else ''}" for i, v in zip(items, values)]
+    need = [max(s.number("min_width", 130, 60, 400), _wide(label, big) + 44, _wide(name, small) + 44) for label, name in zip(labels, names)]
+    panels = panel_strip([float(v) for v in values], cuts, s.box, gap, need, rows)
+    ink, paper, hot = s.theme.text, s.theme.bg, s.accent
+    looks = ["hot" if focus and name == focus else "dark" if item.get("dark") else "plain" for item, name in zip(items, names)]
+    for look, fill in (("plain", paper), ("dark", ink), ("hot", hot)):
+        if frames := "".join(polygon(p) for p, own in zip(panels, looks) if own == look):
+            put(s, [(frames, fill, ink, FRAME)])
+    texts = []
+    for panel, item, name, label, look in zip(panels, items, names, labels, looks):
+        left, right = max(panel[0][0], panel[3][0]) + 22, min(panel[1][0], panel[2][0]) - 22
+        top, bottom = panel[0][1], panel[2][1]
+        words = ink if look == "plain" else paper if look == "dark" or contrast(paper, hot) >= contrast(ink, hot) else ink
+        texts += [(left, top + 16 + big * 0.9, label, big, words, 900)] + ([(left, top + 24 + big * 0.9 + small * 1.25, name, small, words, 700)] if name else [])
+        if item.get("scene"):
+            taken = max(_wide(label, big), _wide(name, small)) + 40
+            under, beside = (left, top + 44 + big * 0.9 + small * 1.25, right, bottom - 22), (left + taken, top + 26, right, bottom - 22)
+            count, wide = item.get("count", 1), PROPS[item["scene"]]
+
+            def fit(region: tuple[float, float, float, float]) -> tuple[float, int]:
+                a, b, c, d = region
+                return max(((min((c - a) / columns / wide / 1.14, (d - b) / math.ceil(count / columns) / 1.16), columns) for columns in range(1, count + 1)), default=(0.0, 1))
+
+            (tall, columns), region = max(((fit(r), r) for r in (under, beside)), key=lambda q: q[0][0])
+            if tall < 34:
+                raise TextureError(f"「{name}」这一格放不下画面：加大 box，减少 count，或去掉 scene，把画面放到格外")
+            tall = min(tall, 230.0)
+            a, b, c, d = region
+            deep, layers = math.ceil(count / columns), []
+            stepx, stepy = min((c - a) / columns, tall * wide * 1.5), min((d - b) / deep, tall * 1.3)
+            for i in range(count):
+                cx = (a + c) / 2 + (i % columns - (columns - 1) / 2) * stepx
+                edge = min(panel[1][0], panel[2][0]) - FRAME / 2 if item["scene"] == "grip" else None
+                foot = (b + d) / 2 + (i // columns - (deep - 1) / 2) * stepy + tall / 2
+                layers.append(prop(item["scene"], cx - (0.17 * tall if item["scene"] == "point" else 0.12 * tall if item["scene"] == "grip" else 0), foot, tall, *((paper, ink) if look == "dark" else (ink, paper)), edge=edge))
+            put(s, [("".join(one[k][0] for one in layers), *layers[0][k][1:]) for k in range(len(layers[0]))])
+    for tx, ty, text, letters, color, weight in texts:
+        s.text(tx, ty, text, letters, color, weight)
+
+
+def draw_burst(s: Sheet) -> None:
+    """One subject that breaks out of the top of its panel, with speed lines that end around it."""
+    x, y, w, h = s.box
+    subject = str(s.raw.get("subject") or "cup")
+    if subject not in PROPS:
+        raise TextureError(f"subject 要是 {'、'.join(PROPS)} 之一")
+    out, slant, at = s.number("out", 0.12, 0.05, 0.5), s.number("slant", 0, 0, 240), s.number("at", 0.5, 0.15, 0.85)
+    count, room = s.number("lines", 72, 0, 160), 26.0
+    fills = {"accent": s.accent, "bg": s.theme.bg, "ink": s.theme.text}
+    fill = str(s.raw.get("fill") or "accent")
+    if fill not in fills:
+        raise TextureError(f"fill 要是 {'、'.join(fills)} 之一")
+    tall = h - room - FRAME
+    if (wide := tall * PROPS[subject]) + slant > w - 40:
+        raise TextureError(f"box 太窄，放不下 {tall:.0f}px 高的主体；加宽到 {math.ceil(wide + slant + 40)} 以上")
+    top = y + FRAME / 2 + tall * out
+    a, b, d = x + FRAME / 2, x + w - FRAME / 2, y + h - FRAME / 2
+    panel = [(a + slant, top), (b, top), (b, d), (a, d)]
+    cx, base = min(max(x + slant / 2 + (w - slant / 2) * at, a + slant + wide / 2), b - wide / 2), y + h - room
+    put(s, [(polygon(panel), fills[fill], s.theme.text, FRAME)])
+    ink, paper = s.theme.text, s.theme.bg
+    if count:
+        lines = speed_lines(cx, base - tall / 2, wide * 0.52, tall * 0.44, panel, round(count), s.rnd, 0.02)
+        s.fill(lines, paper if fill == "ink" else ink)
+    if subject == "point":
+        cx -= tall * 0.16
+    put(s, prop(subject, cx, base, tall, ink, paper, s.accent if fill != "accent" and subject in ("envelope", "button", "person") else "", b - 3 if subject == "grip" else None, 0.0))
+
 
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
-    "scissor": draw_scissor, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
+    "scissor": draw_scissor, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panels": draw_panels, "burst": draw_burst, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
 }
 
 
@@ -1442,6 +1700,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
         {"name": name, "value": value, "label": str(value)} for name, value in zip(("第一关", "第二关", "第三关", "第四关"), (100, 91, 29, 24))]}),
     "level": ("坑有十格，最多跳八格", {"tile": 48, "depth": 4, "box": [80, 200, 1120, 420], "items": [
         {"land": 6, "hero": "walk"}, {"pit": 10, "jump": 8}, {"land": 7, "flag": True}]}),
+    "panels": ("四十秒里，十八秒在找是哪一杯", {"unit": "秒", "focus": "找是哪一杯", "box": [80, 150, 1120, 490], "items": [
+        {"name": "点单", "value": 6, "scene": "person"}, {"name": "做咖啡", "value": 12, "scene": "clock", "dark": True}, {"name": "找是哪一杯", "value": 18, "scene": "cup", "count": 18}, {"name": "拿走", "value": 4, "scene": "grip", "cut": True}]}),
+    "burst": ("伸手就是自己那杯", {"subject": "grip", "out": 0.14, "slant": 90, "box": [360, 150, 700, 490]}),
     "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),
 }
