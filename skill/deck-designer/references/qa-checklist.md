@@ -65,7 +65,7 @@ $PY "$SKILL_DIR/scripts/engine.py" verify-alignment "$DECK" --json
 $PY "$SKILL_DIR/scripts/engine.py" validate-animations "$DECK"
 ```
 
-画页过程中可以先用 `--stage early` 快速拦截；G4 必须用 `--stage final`。
+画页过程中用 `engine.py check-pages`（技术质检和设计规则一起跑）；G4 必须用 `--stage final`。
 
 ### 1.2 通过标准
 

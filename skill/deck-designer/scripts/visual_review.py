@@ -15,6 +15,7 @@ on explicit quality thresholds.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import copy
 import json
 import math
@@ -58,7 +59,7 @@ LAYER_REPAIR_GUIDANCE: dict[str, str] = {
     "storyboard": "回到 `storyboard.json` 更换 `archetype`、修正 `density` 或调整 `hierarchy`。",
     "style": "回到 `style.json`（及风格预设/DNA）修正色板、字体搭配或字阶比例。",
     "authoring": "回到对应页 `svg_output/<slide_id>.svg` 精修构图、网格对齐、字号断行、留白与风格手法。",
-    "image": "回到 `image_pipeline.py` 重生/重选配图或抠图，修正安全区、色调与构图。",
+    "image": "有配图的页：回到 `image_pipeline.py` 重生/重选配图或抠图，修正安全区、色调与构图；没有配图的页：改图表、示意图或大字本身，不必去生图。",
 }
 
 
@@ -1089,6 +1090,7 @@ LINT_SCORE_CAPS: dict[str, tuple[str, int]] = {
     "VISUAL_CARRIER_MISSING": ("image_integration", 3),
     "TYPE_ONLY_RUN": ("image_integration", 3),
     "LAYOUT_REPEAT": ("style_consistency", 3),
+    "CHART_FORM_REPEAT": ("style_consistency", 3),
     # M14: how the page divides its width, and how often a deck changes its page colour
     "COLUMN_CROWDING": ("whitespace_breathing", 3),
     "BLEED_PAGE_BUDGET": ("style_consistency", 3),
@@ -1990,6 +1992,11 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Only rebuild side-by-side PNGs and scores template for selected slides (e.g. '03,05')",
     )
+    p_packet.add_argument(
+        "--no-page-check",
+        action="store_true",
+        help="Skip the check-pages requirement; only for decks that were not drawn with this Skill",
+    )
     p_packet.add_argument("--json", action="store_true", help="Print JSON summary to stdout")
 
     p_record = sub.add_parser(
@@ -2042,6 +2049,21 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.command == "packet":
+        if not args.no_page_check and args.deck_dir.expanduser().is_dir():
+            import engine  # noqa: PLC0415 - only the command needs it
+
+            chosen = None
+            if args.slides is not None:
+                known = [str(s["id"]) for s in _discover_slides(args.deck_dir.expanduser().resolve())[0]]
+                with contextlib.suppress(ValueError):  # build_review_packet explains a wrong selector
+                    chosen = resolve_slide_ids(known, args.slides)
+            if stale := engine.unchecked_pages(args.deck_dir, chosen):
+                print(
+                    f"ERROR: not checked since they were drawn or changed: {', '.join(stale)}. "
+                    f"Run `engine.py check-pages {args.deck_dir}` until it passes, then review.",
+                    file=sys.stderr,
+                )
+                return 1
         result = build_review_packet(
             args.deck_dir,
             exemplars_dir=args.exemplars,

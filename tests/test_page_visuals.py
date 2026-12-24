@@ -228,7 +228,7 @@ def test_exemplars_trip_no_whitespace_rule() -> None:
     for path in sorted(EXEMPLARS.glob("*/*.svg")):
         paper = json.loads((presets / f"{path.parent.name}.json").read_text(encoding="utf-8"))["palette"]["bg"]
         findings: list[deck_lint.LintFinding] = []
-        slide = {"id": path.stem, "role": "content"}
+        slide = {"id": path.stem, "role": "content", "archetype": path.stem.split("--")[0]}
         deck_lint._check_visual_craft(
             [(slide, ET.parse(path).getroot())], dict(deck_lint.DEFAULT_LINT_CONFIG), findings, paper
         )

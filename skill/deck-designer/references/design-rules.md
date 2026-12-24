@@ -197,7 +197,9 @@ anchor → breathing → breathing → dense → breathing → anchor
 - **一行只放一对**：大数字和说明它的图可以并排；第三块内容放到下方、写成一句注释，或拆到下一页。大数字（≥ 72px）、图和第三块排成一行、其中有间距不足 64px 时报 `COLUMN_CROWDING`。三点等重的短内容仍可用三栏。
 - **整块颜色是重音**：与页面底色反差明显、至少贴住两条页边、占画布 30% 以上的纯色块算一页"整块颜色"。每套内容页最多 2 页、不相邻，留给转折处；封面和结尾另计。超出或相邻报 `BLEED_PAGE_BUDGET`。
 - **色块里的内容上下均衡**：下方比上方多空出色块高度的 20% 以上，报 `CONTENT_VERTICAL_BALANCE`（`kind: colour_block`）。把内容放到中间、放大，或缩短色块。
-- 三条都随 `visual` 字段启用，阈值按 80 张范例页校准（范例 0 误报），确有需要时在 `style.json` 的 `lint_overrides` 调整。
+- **每一栏都要撑得住**：一页分成左右几栏时，任何一栏（宽 ≥ 260px）的内容不能停在半路、下面空出 40% 以上的高度，报 `CONTENT_VERTICAL_BALANCE`（`kind: column_empty`）。放大内容、补上属于它的画面、让它对着另一栏居中，或者整页只留一栏。封面、章节页、大字报和引语页除外。整页空多空少不是问题，某一栏空一半才显得没做完。
+- **同一种图别一直用**：横条图（或竖柱）连续超过 2 页、或全套超过 3 页，报 `CHART_FORM_REPEAT`。换成更贴意思的画法：前后变化用斜线（`slope`），占比用"一格代表一个"，离目标的差距用一根条标出缺口，两个数直接用大字。
+- 这几条都随 `visual` 字段启用，阈值按 80 张范例页校准（范例 0 误报），确有需要时在 `style.json` 的 `lint_overrides` 调整。
 
 ## 3. 颜色与对比度
 
@@ -435,7 +437,7 @@ entrance_spiral
 | 反模板纪律（卡片/胶囊/进度条/留白） | `deck_lint.py`（`CARD_COUNT` / `NESTED_CARD` / `PILL_TAG_COUNT` / `PROGRESS_BAR_DECOR` / `WHITESPACE_RATIO` / `KICKER_REPETITION`） | 是否精准兑现风格 DNA |
 | 原型与内容形状是否合身 | `deck_lint.py`（`ARCHETYPE_CONTENT_FIT`）+ `engine.py suggest-archetypes` | 版式是否服务于这页的论证 |
 | 主角、强调与数字出处 | `deck_lint.py`（`HERO_NOT_DOMINANT` / `HERO_MISSING` / `EMPHASIS_OVERUSE` / `FACT_TRACE`） | 主角是不是这页真正要说的那件事 |
-| 画面载体、版式重复与元素间距 | `deck_lint.py`（`VISUAL_CARRIER_MISSING` / `TYPE_ONLY_RUN` / `LAYOUT_REPEAT` / `ELEMENT_CROWDING` / `UNIT_DETACHED` / `COLUMN_CROWDING` / `BLEED_PAGE_BUDGET`） | 画面有没有把 `visual.job` 讲清楚 |
+| 画面载体、版式重复与元素间距 | `deck_lint.py`（`VISUAL_CARRIER_MISSING` / `TYPE_ONLY_RUN` / `LAYOUT_REPEAT` / `ELEMENT_CROWDING` / `UNIT_DETACHED` / `COLUMN_CROWDING` / `BLEED_PAGE_BUDGET` / `CHART_FORM_REPEAT`） | 画面有没有把 `visual.job` 讲清楚 |
 | 对比度 | `deck_lint.py` | 颜色是否有语义 |
 | 动画纪律 | `deck_lint.py` | 节奏是否舒服 |
 | 分组 ID / bounds | `engine.py verify-alignment` + `deck_lint.py` | 构图是否平衡 |

@@ -50,7 +50,7 @@ _UNITS = (
 )
 _UNIT_RE = "|".join(re.escape(u) for u in _UNITS)
 _NUMBER_RE = re.compile(
-    r"(?<![\w.])(?P<sign>[+\-−]?)(?P<int>\d{1,3}(?:,\d{3})+|\d+)(?:\.(?P<frac>\d+))?"
+    r"(?<![A-Za-z0-9_.])(?P<sign>[+\-−]?)(?P<int>\d{1,3}(?:,\d{3})+|\d+)(?:\.(?P<frac>\d+))?"
     r"(?:\s?(?P<unit>" + _UNIT_RE + r"))?"
 )
 _CJK_RUN_RE = re.compile(r"[㐀-䶿一-鿿]+")

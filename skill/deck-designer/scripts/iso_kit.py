@@ -86,7 +86,10 @@ def _cover(one: list[Point], two: list[Point]) -> bool:
 
 
 def merge(stack: Iterable[Face]) -> list[tuple[str, list[list[Point]]]]:
-    """Fewer shapes, same picture: join faces of one style, keeping the order of every two faces that overlap."""
+    """Fewer shapes, same picture: join faces of one style, keeping the order of every two faces that overlap.
+
+    Faces that overlap each other never share a shape: the edge of the hidden one would show through.
+    """
     items = list(stack)
     under = [{i for i in range(j) if _cover(items[i][1], items[j][1])} for j in range(len(items))]
     done: set[int] = set()
@@ -97,7 +100,7 @@ def merge(stack: Iterable[Face]) -> list[tuple[str, list[list[Point]]]]:
             took: list[int] = []
             ready = set(done)
             for i, (name, _) in enumerate(items):  # what is under a face always comes earlier in the list
-                if name == style and i not in ready and under[i] <= ready:
+                if name == style and i not in ready and under[i] <= done:
                     took.append(i)
                     ready.add(i)
             if len(took) > len(best):

@@ -121,6 +121,13 @@ DEFAULT_LINT_CONFIG: dict[str, Any] = {
     # Calibrated on the 32 flagship exemplars, see page_visuals.py.
     "max_type_only_run": 2,
     "layout_repeat_similarity": 0.80,
+    # Same kind of chart again and again (M14 PR W): in a row, and in the whole deck.
+    "max_chart_form_run": 2,
+    "max_chart_form_pages": 3,
+    # A column that stops this far above the footer. Calibrated on 75 pages scored by a blind judge.
+    "column_max_empty_ratio": 0.40,
+    "column_gutter_px": 40.0,
+    "column_min_width_px": 260.0,  # narrower ones are items of a row or vertical titles
     "crowding_label_ratio": 0.40,
     "crowding_display_ratio": 0.20,
     "crowding_display_px": 96.0,
@@ -3506,7 +3513,9 @@ def _check_fact_trace(
 # M13: visual carriers, repeated layouts and element spacing
 
 # Findings about several slides: `details.slides` lists all of them.
-MULTI_SLIDE_CODES = frozenset({"TYPE_ONLY_RUN", "LAYOUT_REPEAT", "BLEED_PAGE_BUDGET"})
+MULTI_SLIDE_CODES = frozenset({"TYPE_ONLY_RUN", "LAYOUT_REPEAT", "BLEED_PAGE_BUDGET", "CHART_FORM_REPEAT"})
+_CHART_FORM_NAMES = {"bar": "horizontal bars", "column": "standing columns"}
+_COLUMN_EMPTY_EXEMPT = frozenset({"cover-hero", "section-break", "statement", "pull-quote"})
 
 
 def _check_visual_craft(
@@ -3612,6 +3621,40 @@ def _check_visual_craft(
                 )
             )
 
+        if slide.get("role") != "cover" and slide.get("archetype") not in _COLUMN_EMPTY_EXEMPT:
+            _canvas_w, canvas_h = _canvas_size(root)
+            limit = float(config["column_max_empty_ratio"])
+            for column in page_visuals.hollow_columns(
+                root,
+                top=float(config["safe_margin_y"]),
+                bottom=canvas_h * 0.867,  # the footer starts here
+                gutter=float(config["column_gutter_px"]),
+                min_width=float(config["column_min_width_px"]),
+            ):
+                if column.empty < limit:
+                    continue
+                findings.append(
+                    LintFinding(
+                        code="CONTENT_VERTICAL_BALANCE",
+                        severity="warning",
+                        owning_layer="svg",
+                        slide_id=slide_id,
+                        message=(
+                            f"Slide {slide_id}: the column at x {column.left:.0f}-{column.right:.0f} ends at "
+                            f"y={column.bottom:.0f} and leaves {column.empty:.0%} of the height empty below it. "
+                            "Enlarge its content, bring in something that belongs there, centre it against the "
+                            "other column, or give the page to one of the two."
+                        ),
+                        details={
+                            "kind": "column_empty",
+                            "column_px": [round(column.left), round(column.right)],
+                            "content_bottom_y": round(column.bottom),
+                            "empty_ratio": round(column.empty, 3),
+                            "max_empty_ratio": limit,
+                        },
+                    )
+                )
+
         blocks = page_visuals.colour_blocks(root, paper)
         if blocks and slide.get("role") not in {"cover", "ending"}:
             bleed.append((position, slide_id))
@@ -3686,6 +3729,38 @@ def _check_visual_craft(
                 )
             )
         run = []
+
+    max_run, max_pages = int(config["max_chart_form_run"]), int(config["max_chart_form_pages"])
+    drawn = [
+        (str(slide.get("id")), page_visuals.chart_forms(root)) for slide, root in pages if slide.get("role") == "content"
+    ]
+    for form, name in _CHART_FORM_NAMES.items():
+        used = [slide_id for slide_id, forms in drawn if form in forms]
+        runs: list[list[str]] = [[]]
+        for slide_id, forms in drawn:
+            if form in forms:
+                runs[-1].append(slide_id)
+            elif runs[-1]:
+                runs.append([])
+        longest = max(runs, key=len)
+        if len(longest) <= max_run and len(used) <= max_pages:
+            continue
+        ids = used if len(used) > max_pages else longest
+        findings.append(
+            LintFinding(
+                code="CHART_FORM_REPEAT",
+                severity="warning",
+                owning_layer="storyboard",
+                slide_id=ids[-1],
+                message=(
+                    f"{len(ids)} content slides draw {name}: {', '.join(ids)} (limit {max_run} in a row, "
+                    f"{max_pages} in the deck). Keep them where values are ranked and draw what the others mean: "
+                    "a before/after as a slope, a share of a whole as one square per item, a gap to a goal as one "
+                    "bar with the missing part marked, two numbers as big type."
+                ),
+                details={"slides": ids, "form": form, "longest_run": len(longest), "total": len(used)},
+            )
+        )
 
     # Covers and endings may mirror each other, and morph pairs share a layout on purpose.
     threshold = float(config["layout_repeat_similarity"])

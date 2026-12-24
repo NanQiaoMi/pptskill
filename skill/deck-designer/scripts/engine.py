@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import hashlib
 import importlib
 import io
 import json
@@ -1258,7 +1259,8 @@ def authoring_brief(
             "xml",
         ),
         "",
-        "- The first visual child MUST be the full-canvas background primitive:",
+        "- The first visual child MUST be the full-canvas background primitive (the fill below is the usual page "
+        "colour; where the Style DNA gives cover, section or closing pages another ground, use that one):",
         "",
         _markdown_fence(
             f'<rect id="bg" data-pptx-role="background" x="0" y="0" '
@@ -1506,6 +1508,12 @@ def authoring_brief(
             "`image_integration <= 3`).",
             "- [ ] **`LAYOUT_REPEAT`**: no two content slides place the same kinds of blocks in the same "
             "positions (unmet → `style_consistency <= 3`).",
+            "- [ ] **`CHART_FORM_REPEAT`**: horizontal bars (or standing columns) on at most 2 slides in a row and "
+            "3 in the deck. Bars rank values; draw a before/after as a slope, a share as one square per item, a gap "
+            "to a goal as one bar with the missing part marked (unmet → `style_consistency <= 3`).",
+            "- [ ] **No column stops halfway (`CONTENT_VERTICAL_BALANCE`)**: when the page has two columns, neither "
+            "leaves 40% of the height empty below it. Closing slides too: end on the picture, colour ground or giant "
+            "words the deck opened with, never on a plain list with rules.",
             "- [ ] **`ELEMENT_CROWDING` / `UNIT_DETACHED`**: keep >= 0.4x the label size between a label and the "
             "number under it, and >= 0.2x the size of a 96px+ number to whatever sits beside it; put a unit in "
             "a `<tspan>` of the number's own `<text>`, never at a guessed x.",
@@ -2287,6 +2295,76 @@ def quality_check(
     }
 
 
+PAGE_CHECKS = Path("validation") / "page_checks.json"
+MAX_UNCHECKED_PAGES = 4
+
+
+def _page_hashes(deck: Path) -> dict[str, str]:
+    return {
+        path.stem: hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted((deck / "svg_output").glob("*.svg"))
+    }
+
+
+def check_pages(deck_dir: Path | str) -> dict[str, Any]:
+    """Both machine checks on the pages drawn so far, remembered so the review can tell what was checked."""
+
+    import deck_lint  # noqa: PLC0415 - heavy, only needed here
+
+    deck = _resolve_deck_path(deck_dir, must_exist=True)
+    hashes = _page_hashes(deck)
+    if not hashes:
+        raise FileNotFoundError(f"no pages in {deck / 'svg_output'}")
+    planned = [str(slide.get("id")) for slide in _read_json(deck / "storyboard.json").get("slides") or []]
+    missing = [slide_id for slide_id in planned if slide_id not in hashes]
+    record = deck / PAGE_CHECKS
+    known = json.loads(record.read_text(encoding="utf-8")).get("pages", {}) if record.is_file() else {}
+    fresh = [slide_id for slide_id in hashes if slide_id not in known]
+
+    quality = quality_check(deck, stage="early" if missing else "final")
+    errors: list[str] = []
+    if not quality["ok"]:
+        lines = [line.strip() for line in (quality["stdout"] + "\n" + quality["stderr"]).splitlines()]
+        errors += [f"quality-check: {line}" for line in lines if "[ERROR]" in line and "With errors:" not in line] or [
+            f"quality-check failed, see {quality['report']}"
+        ]
+    if not missing:
+        errors += [f"verify-alignment: {error}" for error in verify_alignment(deck).errors]
+    # While pages are missing, only what is wrong with the drawn ones counts.
+    drawn = [slide_id for slide_id in planned if slide_id in hashes] if missing else None
+    report = deck_lint.lint_deck(deck, slides=drawn, include_deck_rules=not missing)
+    warnings: list[str] = []
+    for finding in report.findings:
+        (errors if finding.severity == "error" else warnings).append(f"{finding.code}: {finding.message}")
+
+    ok = not errors
+    pages = {slide_id: digest for slide_id, digest in known.items() if slide_id in hashes}
+    pages.update(hashes if ok else {slide_id: "" for slide_id in fresh})
+    record.parent.mkdir(parents=True, exist_ok=True)
+    record.write_text(json.dumps({"schema_version": 1, "ok": ok, "pages": pages}, indent=2) + "\n", encoding="utf-8")
+    return {
+        "ok": ok,
+        "checked": len(hashes),
+        "missing": missing,
+        "new_pages": fresh,
+        "too_many_new_pages": len(fresh) > MAX_UNCHECKED_PAGES,
+        "errors": errors,
+        "warnings": warnings,
+        "record": str(record),
+    }
+
+
+def unchecked_pages(deck_dir: Path | str, slides: Sequence[str] | None = None) -> list[str]:
+    """Pages that were never passed by ``check-pages``, or changed since."""
+
+    deck = Path(deck_dir).expanduser().resolve()
+    record = deck / PAGE_CHECKS
+    passed = json.loads(record.read_text(encoding="utf-8")).get("pages", {}) if record.is_file() else {}
+    return [
+        slide_id for slide_id, digest in _page_hashes(deck).items()
+        if passed.get(slide_id) != digest and (slides is None or slide_id in slides)
+    ]
+
+
 def list_groups(deck_dir: Path | str) -> dict[str, Any]:
     """List animatable direct-root group ids using animation_config.py."""
 
@@ -2922,6 +3000,28 @@ def _command_quality_check(args: argparse.Namespace) -> int:
     return int(result["returncode"])
 
 
+def _command_check_pages(args: argparse.Namespace) -> int:
+    result = check_pages(args.deck_dir)
+    if args.json:
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0 if result["ok"] else 1
+    for error in result["errors"]:
+        print(f"ERROR   {error}")
+    for warning in result["warnings"]:
+        print(f"WARNING {warning}")
+    print(
+        f"{'PASS' if result['ok'] else 'FAIL'}: {result['checked']} page(s) checked, "
+        f"{len(result['errors'])} error(s), {len(result['warnings'])} warning(s)"
+        + (f"; still to draw: {', '.join(result['missing'])}" if result["missing"] else "")
+    )
+    if result["too_many_new_pages"]:
+        print(
+            f"NOTE: {len(result['new_pages'])} new pages in one go. Check every 2-{MAX_UNCHECKED_PAGES} pages: "
+            "the same mistake is then fixed once, not on every page."
+        )
+    return 0 if result["ok"] else 1
+
+
 def _command_list_groups(args: argparse.Namespace) -> int:
     result = list_groups(args.deck_dir)
     for line in result["lines"]:
@@ -3163,6 +3263,11 @@ def build_parser() -> argparse.ArgumentParser:
     quality.add_argument("--stage", choices=("early", "final"), default="final")
     quality.add_argument("--json", action="store_true")
     quality.set_defaults(func=_command_quality_check)
+
+    pages = subparsers.add_parser("check-pages", help="Quality gate and design rules on the pages drawn so far")
+    pages.add_argument("deck_dir")
+    pages.add_argument("--json", action="store_true")
+    pages.set_defaults(func=_command_check_pages)
 
     groups = subparsers.add_parser("list-groups", help="List animatable group ids")
     groups.add_argument("deck_dir")

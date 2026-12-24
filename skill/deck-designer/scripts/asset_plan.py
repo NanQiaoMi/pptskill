@@ -393,7 +393,7 @@ def _save(path: Path, data: dict[str, Any]) -> None:
 
 # ------------------------------------------------------------------ checks before sending
 
-_NUMBER_RE = re.compile(r"(?<![\w#.])\d+(?:[.,]\d+)*(?!\s?(?:mm|cm|°|k\b|degrees?\b|:\d|x\d))(?![\d.,]*\d)", re.I)
+_NUMBER_RE = re.compile(r"(?<![A-Za-z0-9_#.])\d+(?:[.,]\d+)*(?!\s?(?:mm|cm|°|k\b|degrees?\b|:\d|x\d))(?![\d.,]*\d)", re.I)
 _CJK_RUN_RE = re.compile(r"[\u4e00-\u9fff]{4,}")
 _LATIN_RE = re.compile(r"[A-Za-z][A-Za-z0-9]{2,}")
 

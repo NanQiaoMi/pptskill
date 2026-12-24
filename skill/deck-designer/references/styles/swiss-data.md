@@ -47,10 +47,10 @@ C07=652  C08=750  C09=848  C10=946  C11=1044 C12=1142
 
 | 角色 | 主字体（`family`） | 跨平台回退栈（`fallback`） | 字重 | 基准字号 | 允许区间 | 行高 | 字距（`tracking`） | 用途 |
 |---|---|---|---:|---:|---|---:|---:|---|
-| `display` | `Inter, Source Han Sans SC` | `Arial, Segoe UI, Microsoft YaHei, sans-serif` | `700` | `72px` | `64–88px` | `1.08` | `-0.025em` | 封面标题、章节号与大字主张 |
+| `display` | `Inter, Source Han Sans SC` | `Arial, Segoe UI, Microsoft YaHei, sans-serif` | `700` | `72px` | `64–88px`（整页只有一句主张时到 `112px`） | `1.08` | `-0.025em` | 封面标题、章节号与大字主张 |
 | `heading` | `Inter, Source Han Sans SC` | `Arial, Segoe UI, Microsoft YaHei, sans-serif` | `700` | `44px` | `40–48px` | `1.18` | `-0.015em` | 结论式页面标题（Action Title） |
 | `body` | `Inter, Source Han Sans SC` | `Arial, Segoe UI, Microsoft YaHei, sans-serif` | `400` | `22px` | `22–24px` | `1.55` | `0.0em` | 方法论说明、数据解读、表格正文 |
-| `numeric` | `Inter, Source Han Sans SC` | `Consolas, Segoe UI, Arial, sans-serif` | `700` | `96px` | `72–112px` | `1.00` | `-0.02em` | KPI 主数字、图表大标注（强制等宽数字对齐） |
+| `numeric` | `Inter, Source Han Sans SC` | `Consolas, Segoe UI, Arial, sans-serif` | `700` | `96px` | `72–112px`（整页只有一个数字时到 `136px`） | `1.00` | `-0.02em` | KPI 主数字、图表大标注（强制等宽数字对齐） |
 | `caption` | `Inter, Source Han Sans SC` | `Consolas, Segoe UI, Microsoft YaHei, sans-serif` | `500` | `16px` | `16–18px` | `1.40` | `0.03em` | 坐标轴刻度、直接数据标签、口径与来源 |
 
 ### 排版细则

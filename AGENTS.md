@@ -37,6 +37,9 @@ python3 scripts/fetch_vendor.py --check
 .venv/bin/python vendor/ppt-master/scripts/attribution_guard.py
 .venv/bin/python skill/deck-designer/scripts/engine.py check-env
 
+# 画页时每 2–4 页查一次；没通过的页不能进入视觉评审
+.venv/bin/python skill/deck-designer/scripts/engine.py check-pages <deck>
+
 # 运行全部测试
 .venv/bin/pytest -v
 

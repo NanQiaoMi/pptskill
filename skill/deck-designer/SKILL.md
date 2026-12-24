@@ -99,7 +99,7 @@ $PY "$REPO_ROOT/vendor/ppt-master/scripts/attribution_guard.py"
 
 ### 3.3 首次字体拉取与环境自检
 
-旗舰风格使用本地 `.fonts/` 中的 18 个 SIL OFL-1.1 静态 TrueType 字体（`Inter`、`Source Serif 4`、`Noto Sans SC`、`Noto Serif SC`、`LXGW WenKai Lite`、`Smiley Sans Oblique`），供 `snapshot.py` 无头渲染与 `engine.py export` 子集嵌入。首次运行或 `.fonts/` 缺失时先执行：
+旗舰风格使用本地 `.fonts/` 中的 18 个 SIL OFL-1.1 静态 TrueType 字体（`Inter`、`Source Serif 4`、`Noto Sans SC`、`Noto Serif SC`、`LXGW WenKai Lite`、`Smiley Sans Oblique`），供 `snapshot.py` 无头渲染与 `engine.py export` 子集嵌入。`.fonts/` 已在就不用拉取，直接跑下面的 `check-env`（列出 18 个字体即可用）。只有缺字体、且 `$REPO_ROOT/scripts/fetch_fonts.sh` 存在时才执行；单独拷出来的文件夹没有这个脚本，请从完整仓库拷一份 `.fonts/`：
 
 ```bash
 bash "$REPO_ROOT/scripts/fetch_fonts.sh"          # 下载并校验 SHA-256（幂等，已有则跳过）
@@ -128,7 +128,7 @@ $PY "$SKILL_DIR/scripts/engine.py" check-env
 | ④ | 风格选择 + 范例预读 | `style_samples.py`（默认旗舰 8 套选 3，每套 3 张样稿）→ **G2 定稿后立刻打开 `references/exemplars/<chosen>/*.png`** | `style_samples/index.html`、`style.json` | **⛔ G2** |
 | ⑤ | 分镜与画页规范 | `references/styles/<id>.md` + `archetypes.md` + `typography.md` + `motion/README.md` + `engine.py authoring-brief` | `storyboard.json`、`authoring-prompt.md` | — |
 | ⑤b | 配图与透明素材（默认执行，`brief.imagery=none` 时跳过） | `image_pipeline.py`（`doctor`/`suggest`/`generate`/`select`/`fallback`） | `images/<id>.jpg`（photo）、`images/<id>.png`（cutout） | 2 候选择优 |
-| ⑥ | 范例校准 + 画页 | 复核匹配范例 PNG → 写 `svg_output/*.svg` → `finalize` / `verify-alignment` / `quality-check` / `sync-notes` | `svg_output/*.svg`、`notes/*.md` | — |
+| ⑥ | 范例校准 + 画页 | 复核匹配范例 PNG → 写 `svg_output/*.svg` → 每 2–4 页 `check-pages` → `finalize` / `sync-notes` | `svg_output/*.svg`、`notes/*.md` | — |
 | ⑥a | 一页多稿（封面 + 1–2 张核心页） | `engine.py page-variants`（规划 → 画稿 → `--render` → `--choose`） | `variants/index.html` | 用户选稿，不算审核关 |
 | ⑥b | 动效编译与预演 | `motion_compile.py`、`preview_motion.py` | `animations.json`、`preview/index.html` | **⛔ G3** |
 | ⑦ | 原生导出 + 字体嵌入 | `engine.py export "$DECK" --with-notes [--bundle-fonts]` | `exports/<deck-name>.pptx`（稳定最新件）+ 时间戳归档 | — |
@@ -186,12 +186,13 @@ $PY "$SKILL_DIR/scripts/content_analyze.py" validate "$DECK"    # 原文摘录/�
 - 它承载的 `brief.must_keep` 序号。
 
 复核草稿（直接编辑 `content_map.json`）：
-1. 填写 `deck.thesis`（一句话主张，≤ 30 个 CJK 等效字）与 `deck.tone`（最多 3 个）；
+1. 填写 `deck.thesis`（一句话主张，≤ 30 个 CJK 等效字）与 `deck.tone`（最多 3 个，只能用这些英文值：`analytical` / `urgent` / `reflective` / `inspiring` / `instructional` / `warm` / `celebratory` / `sober`）；
 2. 逐个检查 `core` 单元的 `shape` / `weight` / `emotion`，纠正规则判断错的地方：
    - 规则只看字面，例如"三个特征"判为 `parallel`、"从 34% 降到 29%"判为 `trend`；
    - 修正时只改语义字段，**不改 `excerpt` / `lines` / `numbers`**，这三项必须与原文逐字一致；
-3. 免责声明、署名、会议元信息等无关单元保持 `detail`，不必删除；
-4. 把 `status` 改为 `reviewed`，运行 `content_analyze.py summary "$DECK"` 刷新 `content_map.md`。
+3. 一个单元里有几件要分到不同页的事（如"五步法"整段成了一个单元）时，拆成几个：复制该单元，换成新的 `id`（如 `u06a`、`u06b`），各自的 `excerpt` / `lines` / `numbers` 只留原文里对应的那段；原单元的 `must_keep` 改挂到真正承载它的新单元上，再删掉原单元；
+4. 免责声明、署名、会议元信息等无关单元保持 `detail`，不必删除；
+5. 把 `status` 改为 `reviewed`，运行 `content_analyze.py summary "$DECK"` 刷新 `content_map.md`。
 
 ### 阶段 ③：大纲（⛔ G1）
 
@@ -276,10 +277,11 @@ $PY "$SKILL_DIR/scripts/validate.py" style "$DECK/style.json"
 - **切换按页面关系选**（M13）：`motion.transition` 写这页和上一页的关系——`default` 同一话题、`advance` 步骤或时间推进、`section` 换章、`continuity` 同一对象延续（Morph）。先跑 `$PY "$SKILL_DIR/scripts/motion_plan.py" suggest "$DECK" --write`，它只填还没决定的页并把理由写进 `motion.why`；不合适就改；
 - **原型要合身**（M12）：先跑 `$PY "$SKILL_DIR/scripts/engine.py" suggest-archetypes "$DECK"`，它按每页内容单元的形状、风格 DNA 首选/避用与节奏规则给出前 3 名及理由（只作建议）。选定后在该页写 `fit_reason`（一句话：为什么这个原型装得下这页内容）；硬约束见 `archetypes.md` §21.5（如 `three-pillar` 必须恰好 3 点、`big-kpi` 必须有数字），违反会被 `ARCHETYPE_CONTENT_FIT` 报 error；
 - **同一原型换着摆**（M13）：封面、观点、大数字、数据、对比、三点并列、引语、结尾这 8 个原型各有 3–4 种构图，写进该页 `composition`。`suggest-archetypes` 的「构图」列给出建议，并避开前两页的相似摆法；选法见 `archetypes.md` §21.6。画页规范会给出模块位置和对应范例；
-- **每页写文案计划**（M12）：`content_units` 抄大纲的 `- 内容单元：`；内容页写 `copy`——`headline`（断言式、一行 ≤ 26 字）、`hero`（这一页唯一的主角：一个带单位的数字，或一个短语）、`emphasis`（主角外至多 2 处强调色）。主角必须是全页最大的字，并列栏也要分出主次；
+- **每页写文案计划**（M12）：`content_units` 抄大纲的 `- 内容单元：`；内容页写 `copy`——`headline`（断言式、一行 ≤ 26 字）、`hero`（这一页唯一的主角：一个带单位的数字，或一个短语）、`emphasis`（主角外至多 2 处强调色）。主角必须是全页最大的字，并列栏也要分出主次；只有构图选 `even`（两边地位相同）的对比页不写 `hero`；
 - **先写设计意图再画**（M12）：内容页写 `design_intent`——`focal`（与 `copy.hero` 一致）、`feeling`（震撼 / 冷静 / 权威 / 温暖 / 紧张 / 释然 / 好奇 / 专注 选 1）、`reading_path`（如 `hero→headline→support`）、`whitespace`（须与 `density` 一致）。每种感觉对应的设计手段见 `design-rules.md` §2.6，`authoring-brief` 会逐页注入；视觉评审逐页核对意图是否达成，未达成时 `focal_hierarchy ≤ 3`。整套的感觉要有起伏，不要每页都"震撼"；
 - **封面和一两张重点页先写立意**（M13）：`design_intent.visual_idea` 写 `meaning`（画面本身在说什么）、`image`（画什么）、`why`（怎么对应），每套最多 3 页。先跑 `engine.py suggest-ideas "$DECK"` 取方向；自查方法是遮住文案看图还懂不懂。写法、5 种画法与反例见 `references/visual-ideas.md`；
-- **先定画面再画**（M13）：每页写 `visual`——`carrier`（`chart` / `diagram` / `image` / `icon-set` / `type-art` / `table` 选 1）、`job`（这幅画面要让观众看懂什么，一句话）、`source_units`。`suggest-archetypes` 的「画面载体」列给出建议；选法见 `design-rules.md` §2.7。任一页写了 `visual`，整份 deck 就启用画面与间距检查（`VISUAL_CARRIER_MISSING` / `TYPE_ONLY_RUN` / `LAYOUT_REPEAT` / `ELEMENT_CROWDING` / `UNIT_DETACHED` / `COLUMN_CROWDING` / `BLEED_PAGE_BUDGET`）；一行只放一个大数字和它的图，整块颜色的内容页每套最多 2 页、不相邻，见 §2.8。不设图表或配图的数量指标，没有可画的内容就用 `type-art`；
+- **先定画面再画**（M13）：每页写 `visual`——`carrier`（`chart` / `diagram` / `image` / `icon-set` / `type-art` / `table` 选 1）、`job`（这幅画面要让观众看懂什么，一句话）、`source_units`。`suggest-archetypes` 的「画面载体」列给出建议；选法见 `design-rules.md` §2.7。任一页写了 `visual`，整份 deck 就启用画面与间距检查（`VISUAL_CARRIER_MISSING` / `TYPE_ONLY_RUN` / `LAYOUT_REPEAT` / `ELEMENT_CROWDING` / `UNIT_DETACHED` / `COLUMN_CROWDING` / `BLEED_PAGE_BUDGET` / `CHART_FORM_REPEAT`）；一行只放一个大数字和它的图，整块颜色的内容页每套最多 2 页、不相邻，见 §2.8。不设图表或配图的数量指标，没有可画的内容就用 `type-art`；
+- **先排好整套的画法再画**（M14）：列一遍每页打算画什么。横条图（或竖柱）最多连续 2 页、全套 3 页，它只适合排名次；前后变化画斜线，占比画"一格代表一个"，离目标差多少画一根条并标出缺口，只有两个数时直接用大字。结尾页回到封面的画面、整块颜色或特大字，不要只剩文字和横线；
 - **图表用工具画**（M13）：`carrier` 为 `chart` 的页，把数据写进 `<deck>/charts/<slide_id>.json`，用 `chart_kit.py suggest-charts` 选图型、`render --into` 写入页面，不手算坐标。格式与选型见 `references/charts.md`；用户要自己改图表数字时，导出加 `--native-charts` 多出一份可编辑版，并转告命令列出的"要手动改"内容（见该文件第 6 节）；
 - **示意图和文字画面也用工具画**（M13）：流程、循环、层级、中心辐射、2×2、前后变化用 `diagram_kit.py render --into`（`references/diagrams.md`）；整页大字用 `type_kit.py render --into`（`references/type-art.md`，每套最多 2 页）。内容写进 `<deck>/diagrams/<slide_id>.json`，不手算坐标。
 - **推算数字要登记**：页面上任何不是原文逐字出现的数字（合计、差值、比例），在该页 `derived` 写 `{"value": "16", "expr": "6 + 10", "from": ["u07"]}`；`validate` 会核算算式，`deck_lint` 的 `FACT_TRACE` 会拦下没出处的数字；
@@ -355,13 +357,23 @@ $PY "$SKILL_DIR/scripts/image_pipeline.py" select "$DECK" --choice <id>=<1|2> --
   - 严禁 Programmer Art（空心圆/空方块/手搓火柴棍图标）；需要图标且风格 DNA 允许时，用 `engine.py sync-icons` + `finalize --only embed-icons`。
 - **SVG 纯净度**：仅用呈现属性；颜色大写 `#RRGGBB` / `none` / `url(#id)`；禁止 `<style>`、`class`、`mask`、`@font-face`、HTML 实体；**禁止写 `font-variant-numeric`**（引擎未注册该属性，数值右对齐请用 `'Inter'` + `text-anchor="end"`）；图表组只写 `id="chart"` / `id="<x>-chart"`，**不要写 `data-pptx-role="chart"`**。
 
-每画完 2–4 页即跑早期拦截，全部画完后跑最终技术校验与备注拆分：
+**每画完 2–4 页就跑一次，通过了再画下一批**（⛔ 不要用一个脚本把整套画完再查：同一个错会出现在每一页）：
+
+```bash
+$PY "$SKILL_DIR/scripts/engine.py" check-pages "$DECK"      # 技术质检 + 设计规则，只看已经画好的页
+$PY "$SKILL_DIR/scripts/snapshot.py" "$DECK" --slides 01,02,03  # 看一眼刚画的这几页，再往下画
+```
+
+- `ERROR` 必须清零；`WARNING` 逐条修，或在 `qa-report.md` 写明理由。
+- 它会记下哪些页通过了检查。**有页面没通过，或通过后又改过，`visual_review.py packet` 会拒绝生成评审包**，再跑一次 `check-pages` 即可。
+- 第一批画完时停一下，对照范例页看配色、字号和留白，方向对了再继续。
+
+全部画完后：
 
 ```bash
 $PY "$SKILL_DIR/scripts/engine.py" finalize "$DECK" --only embed-icons align-images
-$PY "$SKILL_DIR/scripts/engine.py" verify-alignment "$DECK" --json
-$PY "$SKILL_DIR/scripts/engine.py" quality-check "$DECK" --stage final --json
-$PY "$SKILL_DIR/scripts/engine.py" sync-notes "$DECK"
+$PY "$SKILL_DIR/scripts/engine.py" check-pages "$DECK"       # 页齐了会加上对齐校验和整套规则
+$PY "$SKILL_DIR/scripts/engine.py" sync-notes "$DECK"        # 讲稿以 storyboard.json 的备注为准，直接改 notes/total.md 会被覆盖
 ```
 
 > **关于旗舰 OFL 字体的预期提示**：使用本地 OFL 字体（`'Inter'`、`'Source Serif 4'` 等）时，`quality-check` 会对每页输出一条非阻断 `[WARN] Font stack exports non-PPT-safe typeface(s)`——这是旗舰风格的**预期提示**（退出码仍为 `0`），后续 `engine.py export` 会自动完成字体子集嵌入与名称回写。
@@ -383,7 +395,8 @@ $PY "$SKILL_DIR/scripts/engine.py" page-variants "$DECK" --choose 01=B --choose 
 - 想比较的是**意思**而不是摆法时，写 2–3 个立意并用 `page-variants "$DECK" --ideas <json>`（`references/visual-ideas.md` §3）：标题和主角不变，说明小字可随画面增减。
 - 把对比页发给用户，说明每稿适合什么情况和你的推荐；用户说"都行"时用推荐稿。
 - `--choose` 把选中的稿子写进 `svg_output/` 和 `storyboard.json` 的 `composition`，其余连同原来那页存到 `variants/archive/`，不会被导出。有"图片没用上"的提醒时，用 `image_pipeline.py` 换掉或在分镜里删掉该图片位。
-- 选完重跑 `quality-check`，再进入 ⑥b。之后想换稿，从归档里取出对应 SVG 覆盖 `svg_output/`，并改 `composition`。
+- 选完重跑 `check-pages`，再进入 ⑥b。
+- **没有用户可以选时也不要跳过封面**：封面出 2 稿，自己看图选一稿，把理由记进 `qa-report.md`。之后想换稿，从归档里取出对应 SVG 覆盖 `svg_output/`，并改 `composition`。
 
 ### 阶段 ⑥b：动效编译与预演（⛔ G3）
 
@@ -458,7 +471,7 @@ $PY "$SKILL_DIR/scripts/visual_review.py" packet "$DECK"
    - 严格执行硬封顶（SaaS 卡片套卡片+药丸+进度条 → `style_consistency ≤ 2`；Programmer Art → `focal_hierarchy ≤ 2` & `image_integration ≤ 2`；25% 读不清主旨 → `distance_legibility ≤ 2`）；
    - 单页均分 ≥ 4.5 须写明具体过人之处；有范例对照时不得无理由高于范例水准；
    - 未达标页必须填写 `rework`（指明 `owning_layer` 与可执行动作）。
-   - **lint 量化封顶（`record` 强制执行）**：`deck_lint` 对某页报 `CONTENT_VERTICAL_BALANCE`（底部空洞/中段断层）或 `WHITESPACE_RATIO` 时，该页 `whitespace_breathing` 不得高于 3，否则 `record` 直接拒绝；先修 SVG 消除告警再给高分。
+   - **lint 量化封顶（`record` 强制执行）**：`deck_lint` 对某页报 `CONTENT_VERTICAL_BALANCE`（底部空洞/中段断层/某一栏下面空着）或 `WHITESPACE_RATIO` 时，该页 `whitespace_breathing` 不得高于 3，否则 `record` 直接拒绝；先修 SVG 消除告警再给高分。
 4. 记录并校验结果：
 
 ```bash
@@ -549,7 +562,7 @@ $PY "$SKILL_DIR/scripts/engine.py" g4-verify "$DECK" --md "$DECK/validation/visu
 交付前逐项核对，全部为真方可放行：
 
 ```text
-[ ] 已运行 scripts/fetch_fonts.sh（或 --check 通过），本地 .fonts/ 已就绪
+[ ] engine.py check-env 列出 18 个本地字体
 [ ] G1（outline.md）、G2（旗舰 style.json）、G3（preview/index.html）均已获用户确认
 [ ] 画页前已逐类目查看匹配的范例 PNG，且无照抄范例文案
 [ ] 正文 ≥ 22px、图注/标签 ≥ 16px（仅 footer/page-number ≥ 12px）；内容页 ≤ 3 档字号

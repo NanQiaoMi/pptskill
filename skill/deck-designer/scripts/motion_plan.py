@@ -69,8 +69,9 @@ def step_marker(text: str) -> tuple[str, int] | None:
     if found := _STEP_RE.search(text):
         raw, unit = (found.group(1), found.group(2)) if found.group(1) else (found.group(4), found.group(3).lower())
         return unit, _CN.get(raw) or int(raw)
-    if found := _QUARTER_RE.search(text):
-        return "季度", int(found.group(1))
+    quarters = {int(q) for q in _QUARTER_RE.findall(text)}
+    if quarters:  # “Q3 没完成，Q4 停开新店” compares two quarters; it is not a step of its own
+        return ("季度", quarters.pop()) if len(quarters) == 1 else None
     if found := _YEAR_RE.search(text):
         return "年", int(found.group(1))
     return None
@@ -116,7 +117,7 @@ def _relation(deck: Path, before: dict[str, Any], after: dict[str, Any]) -> Sugg
         source, target, value = number
         return Suggestion(slide_id, "continuity", f"{value} 从上一页的主角变成这页的依据", (source, target, "hero-number"))
     first, second = step_marker(_title(before)), step_marker(_title(after))
-    if first and second and first[0] == second[0] and second[1] > first[1]:
+    if before.get("role") != "cover" and first and second and first[0] == second[0] and second[1] > first[1]:
         return Suggestion(slide_id, "advance", f"从{first[1]}到{second[1]}（{first[0]}），内容向前推进")
     if before.get("archetype") == after.get("archetype") and after.get("archetype") in ("timeline", "process-flow"):
         return Suggestion(slide_id, "advance", "两页是同一条流程的前后段")

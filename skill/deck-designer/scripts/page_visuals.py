@@ -584,6 +584,72 @@ def layout_similarity(a: LayoutSignature, b: LayoutSignature) -> float:
     )
 
 
+# ---------------------------------------------------------------- repeated charts, hollow columns
+
+BAR_MAX_THICKNESS_PX = 170.0
+BAR_MIN_LENGTH_PX = 100.0
+
+
+def chart_forms(root: ET.Element) -> set[str]:
+    """``bar`` (lying) and ``column`` (standing): two or more marks of one thickness and different
+    lengths that start on one line. Layout checks miss them, because the bars move around the page."""
+    marks = [s for s in shapes(root) if s.kind in {"rect", "path"} and s.filled and not _is_rule(s)]
+    found: set[str] = set()
+    for form, start, thick, long in (("bar", "left", "height", "width"), ("column", "bottom", "width", "height")):
+        rows: dict[tuple[int, int], list[Shape]] = {}
+        for mark in marks:
+            rows.setdefault((round(getattr(mark, start) / 2), round(getattr(mark, thick) / 2)), []).append(mark)
+        for row in rows.values():
+            lengths = {round(getattr(mark, long)) for mark in row}
+            thickness = getattr(row[0], thick)
+            if len(lengths) >= 2 and thickness <= BAR_MAX_THICKNESS_PX and max(lengths) >= max(
+                BAR_MIN_LENGTH_PX, 1.5 * thickness
+            ):
+                found.add(form)
+    return found
+
+
+@dataclass(frozen=True)
+class HollowColumn:
+    left: float
+    right: float
+    bottom: float  # where its content ends
+    empty: float  # share of the height below that
+
+
+def hollow_columns(root: ET.Element, *, top: float, bottom: float, gutter: float, min_width: float) -> list[HollowColumn]:
+    """What each column of the page leaves empty below its content, for pages with two or more columns.
+
+    A headline across the page would join all columns, so it is left out when it does. Total empty space
+    says little about how a page feels; a column that stops halfway does (M14 PR W, 75 judged pages).
+    """
+    canvas_w, canvas_h = dl._canvas_size(root)
+    parts: list[Any] = [t for t in join_vertical(text_lines(root)) if t.top < bottom]
+    parts += [
+        s for s in shapes(root)
+        if not _is_rule(s) and (s.kind != "rect" or s.width * s.height <= 0.25 * canvas_w * canvas_h)  # a panel is ground
+    ]
+    for pool in (parts, [p for p in parts if p.bottom >= 0.27 * canvas_h]):
+        columns: list[list[Any]] = []
+        edge = 0.0
+        for part in sorted(pool, key=lambda p: p.left):
+            if columns and part.left <= edge + gutter:
+                columns[-1].append(part)
+                edge = max(edge, part.right)
+            else:
+                columns.append([part])
+                edge = part.right
+        if len(columns) < 2:
+            continue
+        out = []
+        for column in columns:
+            left, _top, right, low = _bounds(column)
+            if right - left >= min_width:
+                out.append(HollowColumn(left, right, low, max(0.0, bottom - low) / (bottom - top)))
+        return out
+    return []
+
+
 # ---------------------------------------------------------------- spacing
 
 
