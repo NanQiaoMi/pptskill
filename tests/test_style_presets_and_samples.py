@@ -196,10 +196,10 @@ EXPECTED_FLAGSHIP = {
     "comic": {
         "visual_style": "brutalist",
         "mode": "narrative",
-        "bg": "#FFFFFF",
+        "bg": "#FFFCF2",
         "text": "#111114",
         "muted": "#5E5E68",
-        "accent": "#E6006E",
+        "accent": "#E0006B",
         "surface": "#ECEBEF",
         "border": "#111114",
         "latin": "Inter",
