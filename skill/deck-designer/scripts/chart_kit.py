@@ -80,6 +80,12 @@ class Theme:
     number_font: str
     number_serif: bool
     texture: str | None = None  # a material of texture_kit for bars and columns
+    accent_text: str = ""  # the accent as words, when the accent itself is too weak for them
+
+    @property
+    def accent_line(self) -> str:
+        """The accent as a thin line or a small dot."""
+        return self.accent_text if self.accent_text and contrast(self.accent, self.bg) < 3 else self.accent
 
 
 def _rgb(color: str) -> tuple[int, int, int]:
@@ -116,6 +122,25 @@ def readable(color: str, bg: str, ratio: float = 4.5) -> str:
     return next(c for c in (_mix(color, end, i / 50) for i in range(51)) if contrast(c, bg) >= ratio or c == end)
 
 
+def legible(svg: str, style: dict[str, Any]) -> str:
+    """Words and thin lines in the accent take ``palette.accent_text``: a brand colour (brand_apply.py) may be
+    too weak for them on this paper. Areas keep the colour itself."""
+    palette = style["palette"]
+    words = str(palette.get("accent_text") or "").upper()
+    if not words:
+        return svg
+    accent = re.escape(str(palette["accent"]))
+    svg = re.sub(rf'(<(?:text|tspan)\b[^>]*\bfill="){accent}"', rf'\g<1>{words}"', svg, flags=re.I)
+    if contrast(str(palette["accent"]), str(palette["bg"])) >= 3:
+        return svg
+
+    def thin(tag: re.Match[str]) -> str:
+        width = re.search(r'stroke-width="([\d.]+)"', tag[0])
+        return re.sub(rf'stroke="{accent}"', f'stroke="{words}"', tag[0], flags=re.I) if not width or float(width[1]) <= 8 else tag[0]
+
+    return re.sub(rf'<[a-z]+\b[^>]*\bstroke="{accent}"[^>]*>', thin, svg, flags=re.I)
+
+
 def build_theme(style: dict[str, Any]) -> Theme:
     import engine  # noqa: PLC0415 - heavy, only for the font stacks
 
@@ -123,7 +148,8 @@ def build_theme(style: dict[str, Any]) -> Theme:
     extra = dict(style_registry.kit(style).chart)
     accent = {
         "text": palette["text"], "overprint": overprint(palette["text"], palette["accent"], palette["bg"]),
-        "readable": readable(palette["accent"], palette["bg"], 4.8),
+        # a brand colour stays exact on areas; its words already have accent_text
+        "readable": palette["accent"] if palette.get("accent_text") else readable(palette["accent"], palette["bg"], 4.8),
     }.get(extra.pop("focus", ""), palette["accent"])
     stacks = engine.role_font_stacks(style)
     body = stacks.get("body") or engine.canonical_font_stack(style, role="body")
@@ -136,6 +162,7 @@ def build_theme(style: dict[str, Any]) -> Theme:
         baseline_width=1.0, bar_max=32.0, rx=0.0, focus_size=26.0, line_width=3.0, grid_lines=0, max_items=8, gradient=None
     )
     values.update(extra)
+    values["accent_text"] = palette.get("accent_text", "") if accent == palette["accent"] else ""
     values["gradient"] = tuple(values["gradient"]) if values["gradient"] else None
     if values["gradient"] and palette["accent"] != values["gradient"][1]:
         values["gradient"] = None  # recoloured style: never keep the preset's own hue
@@ -370,7 +397,7 @@ class Canvas:
 
     def value_style(self, focus: bool) -> dict[str, Any]:
         if focus:
-            return dict(size=self.theme.focus_size, fill=self.theme.accent, weight=700, number=True)
+            return dict(size=self.theme.focus_size, fill=self.theme.accent_text or self.theme.accent, weight=700, number=True)
         return dict(size=LABEL, fill=self.theme.text if not self.data.focus else self.theme.muted, weight=600, number=True)
 
     def value_width(self, label: str, focus: bool) -> float:
@@ -693,7 +720,7 @@ def draw_line(c: Canvas) -> None:
         c.text(xs[i], bottom - 10, cats[i], anchor="middle", fill=c.theme.muted, bound=every == 1)
 
     for item in sorted(series, key=lambda s: s is main):
-        color = c.theme.accent if item is main else c.theme.context_line
+        color = c.theme.accent_line if item is main else c.theme.context_line
         for run in _runs(item.values):
             points = [(xs[i], ypos(item.values[i].number)) for i in run]  # type: ignore[union-attr]
             if c.data.raw.get("area") and item is main:
@@ -728,7 +755,7 @@ def draw_line(c: Canvas) -> None:
         dots = [i for i in range(len(cats)) if len(cats) <= 8]
         rows = []
         for item, last, _label in ends:
-            color = c.theme.accent if item is main else c.theme.context_line
+            color = c.theme.accent_line if item is main else c.theme.context_line
             shown = {last, *(dots if item is main else [])}
             rows.append(dict(
                 name=item.name or c.data.title, values=item.values, color=color, labels=labels[item.name],
@@ -827,7 +854,7 @@ def draw_slope(c: Canvas) -> None:
         item, a, b = pairs[index]
         assert a is not None and b is not None
         focus = single or c.is_focus(item.name)
-        color = c.theme.accent if focus else c.theme.context_line
+        color = c.theme.accent_line if focus else c.theme.context_line
         c.polyline([(x0, ypos(a.number)), (x1, ypos(b.number))], color, c.theme.line_width if focus else 2.0)
         for x, value in ((x0, a), (x1, b)):
             c.dot(x, ypos(value.number), 6.0 if focus else 4.5, color, value=value.number, name=item.name)
@@ -887,9 +914,9 @@ def draw_dumbbell(c: Canvas) -> None:
         y = top + pitch * (index + 0.5)
         xa, xb = xpos(a.number), xpos(b.number)
         c.text(left, _middle(y, LABEL), cat, weight=700 if focus else 400, fill=c.theme.text if focus else c.theme.muted)
-        c.line(xa, y, xb, y, c.theme.accent if focus else c.theme.context_line, 5.0 if focus else 3.0)
+        c.line(xa, y, xb, y, c.theme.accent_line if focus else c.theme.context_line, 5.0 if focus else 3.0)
         c.dot(xa, y, 8.0, c.theme.context_line, value=a.number, name=f"{cat}/{first.name}")
-        c.dot(xb, y, 8.0, c.theme.accent if focus or not c.data.focus else plain, value=b.number, name=f"{cat}/{second.name}")
+        c.dot(xb, y, 8.0, c.theme.accent_line if focus or not c.data.focus else plain, value=b.number, name=f"{cat}/{second.name}")
         outer = -1 if xa <= xb else 1
         c.text(xa + outer * (GAP + 6), _middle(y, LABEL), a.label, anchor="end" if outer < 0 else "start",
                number=True, weight=500, fill=c.theme.muted)
@@ -1085,7 +1112,7 @@ def draw_small_multiples(c: Canvas) -> None:
             (x + 5 + (w - 10) * i / (len(cats) - 1), y1 - (v.number - low) / (high - low) * (y1 - y0))  # type: ignore[union-attr]
             for i, v in enumerate(item.values)
         ]
-        color = c.theme.accent if focus else c.theme.context_line
+        color = c.theme.accent_line if focus else c.theme.context_line
         c.polygon([(points[0][0], zero), *points, (points[-1][0], zero)], color, 0.16)
         c.polyline(points, color, c.theme.line_width if focus else max(2.0, c.theme.line_width - 1))
         c.dot(*points[-1], 5.0, color, value=last.number, name=item.name)
@@ -1156,7 +1183,8 @@ def render(raw: dict[str, Any], style: dict[str, Any]) -> Chart:
         f'<g id="{name}" data-pptx-bounds="{" ".join(_n(v) for v in box)}">\n    ' + "\n    ".join(parts) + "\n  </g>"
         for name, box, parts in [(data.id, (x, y, w, h), canvas.parts), *canvas.pieces]
     )
-    return Chart(svg, canvas.marks, canvas.warnings, canvas.natives, canvas.chrome, canvas.chrome_texts)
+    chrome = [legible(part, style) for part in canvas.chrome]
+    return Chart(legible(svg, style), canvas.marks, canvas.warnings, canvas.natives, chrome, canvas.chrome_texts)
 
 
 def remove_pieces(svg_text: str, chart_id: str) -> str:

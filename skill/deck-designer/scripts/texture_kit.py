@@ -871,7 +871,8 @@ def render(raw: dict[str, Any], style: dict[str, Any]) -> str:
     sheet = Sheet(raw, (x, y, w, h), name, chart_kit.build_theme(style), random.Random(f"{material}:{raw.get('seed', 1)}"), str(style["palette"]["accent"]).upper())
     MATERIALS[material](sheet)
     bounds = " ".join(_n(v) for v in (x, y, w, h))
-    return f'<g id="{name}" data-pptx-bounds="{bounds}">\n    ' + "\n    ".join(sheet.parts) + "\n  </g>"
+    svg = f'<g id="{name}" data-pptx-bounds="{bounds}">\n    ' + "\n    ".join(sheet.parts) + "\n  </g>"
+    return chart_kit.legible(svg, style)
 
 
 SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {

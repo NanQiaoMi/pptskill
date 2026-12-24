@@ -689,7 +689,7 @@ def render(raw: dict[str, Any], style: dict[str, Any]) -> Diagram:
         f'<g id="{name}" data-pptx-bounds="{" ".join(_n(v) for v in box)}">\n    ' + "\n    ".join(parts) + "\n  </g>"
         for name, box, parts in groups
     )
-    return Diagram(svg, scale, warnings, sheet)
+    return Diagram(chart_kit.legible(svg, style), scale, warnings, sheet)
 
 
 # ---------------------------------------------------------------- specimens

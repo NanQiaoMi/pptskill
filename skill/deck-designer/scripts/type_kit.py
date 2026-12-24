@@ -300,7 +300,7 @@ def render(raw: dict[str, Any], style: dict[str, Any], *, bottom: float = BOTTOM
     right, low = min(W, max(b[2] for b in boxes)), min(H, max(b[3] for b in boxes))
     bounds = " ".join(_n(v) for v in (x, y, right - x, low - y))
     svg = f'<g id="{art_id}" data-pptx-bounds="{bounds}">\n    ' + "\n    ".join(sheet.parts) + "\n  </g>"
-    return TypeArt(svg, warnings, page)
+    return TypeArt(chart_kit.legible(svg, style), warnings, page)
 
 
 # ---------------------------------------------------------------- specimens

@@ -21,6 +21,8 @@ from pathlib import Path
 from typing import Any, Iterable, Sequence
 from xml.sax.saxutils import escape as xml_escape
 
+import brand_apply
+import chart_kit
 from engine import canonical_font_stack
 from style_registry import PRESET_DIR, flagships
 from validate import validate_data, validate_file, wcag_contrast_ratio
@@ -3744,6 +3746,10 @@ def render_content_svg(style: dict[str, Any], sample: SampleContent) -> str:
     return builder(style, sample)
 
 
+def _in_brand(svg: str, style: dict[str, Any]) -> str:
+    return chart_kit.legible(brand_apply.follow(svg, style), style)
+
+
 def render_style_slides(
     style: dict[str, Any],
     sample: SampleContent,
@@ -3756,19 +3762,19 @@ def render_style_slides(
                 "id": "cover",
                 "label": "Cover",
                 "file": FLAGSHIP_SAMPLE_FILES[0],
-                "svg": render_cover_svg(style, sample),
+                "svg": _in_brand(render_cover_svg(style, sample), style),
             },
             {
                 "id": "data",
                 "label": "Data / KPI",
                 "file": FLAGSHIP_SAMPLE_FILES[1],
-                "svg": render_data_svg(style, sample),
+                "svg": _in_brand(render_data_svg(style, sample), style),
             },
             {
                 "id": "media",
                 "label": "Image + Text",
                 "file": FLAGSHIP_SAMPLE_FILES[2],
-                "svg": render_media_svg(style, sample),
+                "svg": _in_brand(render_media_svg(style, sample), style),
             },
         ]
     return [
@@ -3776,13 +3782,13 @@ def render_style_slides(
             "id": "cover",
             "label": "Cover",
             "file": SAMPLE_FILES[0],
-            "svg": render_cover_svg(style, sample),
+            "svg": _in_brand(render_cover_svg(style, sample), style),
         },
         {
             "id": "content",
             "label": "Content",
             "file": SAMPLE_FILES[1],
-            "svg": render_content_svg(style, sample),
+            "svg": _in_brand(render_content_svg(style, sample), style),
         },
     ]
 
@@ -3939,6 +3945,8 @@ def _panel_html(
             + (f"（{html.escape(reasons)}）" if reasons else "")
             + "</p>"
         )
+    for note in entry.get("brand_notes") or []:
+        tier_html += f'<p class="candidate-sub">{html.escape(str(note))}</p>'
     selected_html = (
         '<span class="selected-pill">已选定 / SELECTED</span>'
         if selected
@@ -4190,6 +4198,8 @@ def _public_candidate(entry: dict[str, Any]) -> dict[str, Any]:
     }
     if entry.get("recommendation"):
         payload["recommendation"] = entry.get("recommendation")
+    if entry.get("brand_notes"):
+        payload["brand_notes"] = entry["brand_notes"]
     if entry.get("data"):
         payload["data"] = entry.get("data")
     if entry.get("media"):
@@ -4230,10 +4240,11 @@ def generate_style_samples(
     sample_root = deck / "style_samples"
     sample_root.mkdir(parents=True, exist_ok=True)
 
+    brief = _read_json(deck / "brief.json")
     entries: list[dict[str, Any]] = []
     for candidate in resolved:
         slug = candidate["slug"]
-        style = candidate["style"]
+        style, brand_notes = brand_apply.dress(candidate["style"], brief)
         candidate_root = sample_root / slug
         svg_dir = candidate_root / "svg_output"
         validation_dir = candidate_root / "validation"
@@ -4275,6 +4286,8 @@ def generate_style_samples(
             "slides": slide_entries,
             "style": style,
         }
+        if brand_notes:
+            entry["brand_notes"] = brand_notes
         if candidate["preset"] in recommendations:
             entry["recommendation"] = recommendations[candidate["preset"]]
         if data_rec:
@@ -4486,7 +4499,7 @@ def select_style(
             )
 
     style = _validate_style_dict(
-        copy.deepcopy(selected["style"]),
+        brand_apply.dress(selected["style"], _read_json(deck / "brief.json"))[0],
         f"selected candidate {selected.get('slug')}",
     )
     style_path = deck / "style.json"

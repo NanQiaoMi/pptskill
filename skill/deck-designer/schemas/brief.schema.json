@@ -83,6 +83,10 @@
         },
         "logo": {
           "type": ["string", "null"]
+        },
+        "logo_reverse": {
+          "type": ["string", "null"],
+          "description": "The light version of the logo, for dark pages"
         }
       }
     },

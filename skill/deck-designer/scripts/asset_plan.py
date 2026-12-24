@@ -30,6 +30,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+import brand_apply  # noqa: E402
 import style_registry  # noqa: E402
 
 SECONDS_PER_IMAGE = 35  # measured on the local gateway for one 1K image
@@ -96,7 +97,7 @@ def set_direction(storyboard: dict[str, Any]) -> str:
 
 def shared_direction(storyboard: dict[str, Any], style: dict[str, Any]) -> str:
     """The deck's own direction, else the style's: hand-written slots still get one material and light."""
-    return set_direction(storyboard) or style_registry.kit(style).set_direction
+    return set_direction(storyboard) or brand_apply.shared_direction(style_registry.kit(style).set_direction, style)
 
 
 def image_file(deck: Path, image: dict[str, Any]) -> Path:
@@ -279,7 +280,8 @@ def suggest_assets(deck_dir: Path | str) -> AssetPlan:
     slides = [s for s in board.get("slides") or [] if isinstance(s, dict)]
     if not slides:
         raise ValueError(f"No readable storyboard.json with slides in {deck}")
-    preset = str(_load(deck / "style.json").get("preset") or "")
+    style = _load(deck / "style.json")
+    preset = str(style.get("preset") or "")
     kit = style_registry.kit(preset)
     units = {
         str(u.get("id")): str(u.get("shape"))
@@ -287,7 +289,7 @@ def suggest_assets(deck_dir: Path | str) -> AssetPlan:
         if isinstance(u, dict)
     }
     mode = imagery_mode(deck) or "auto"
-    plan = AssetPlan(mode=mode, set_direction=set_direction(board) or kit.set_direction)
+    plan = AssetPlan(mode=mode, set_direction=set_direction(board) or brand_apply.shared_direction(kit.set_direction, style))
     plan.originals = find_originals(deck)
     if mode == "none":
         plan.note = "用户选择不要生图。"

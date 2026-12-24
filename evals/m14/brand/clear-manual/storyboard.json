@@ -1,0 +1,233 @@
+{
+  "deck": "clear-manual",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "material",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "哪块地渴了，就浇哪块",
+      "fit_reason": "几块地里只有一块在浇水",
+      "content": {
+        "headline": "哪块地渴了，就浇哪块",
+        "support": [
+          "山禾春耕计划 · 按需灌溉"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "support",
+        "land-diagram"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "support",
+            "role": "secondary"
+          },
+          {
+            "id": "land-diagram",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "copy": {
+        "headline": "哪块地渴了，就浇哪块",
+        "hero": "就浇哪块",
+        "support": [
+          "山禾春耕计划 · 按需灌溉"
+        ],
+        "emphasis": []
+      },
+      "notes": "几块地里只有一块在浇水",
+      "design_intent": {
+        "focal": "哪块地渴了，就浇哪块",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "几块地里只有一块在浇水"
+      }
+    },
+    {
+      "id": "02_water",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "同一亩地，滴灌省下一半多的水",
+      "fit_reason": "三根条比较每亩用水",
+      "content": {
+        "headline": "同一亩地，滴灌省下一半多的水",
+        "support": [
+          "大水漫灌 320 方",
+          "喷灌 210 方",
+          "滴灌 140 方"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "water-chart"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "water-chart",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "copy": {
+        "headline": "同一亩地，滴灌省下一半多的水",
+        "hero": "同一亩地，滴灌省下一半多的水",
+        "support": [
+          "大水漫灌 320 方",
+          "喷灌 210 方",
+          "滴灌 140 方"
+        ],
+        "emphasis": []
+      },
+      "notes": "三根条比较每亩用水",
+      "design_intent": {
+        "focal": "同一亩地，滴灌省下一半多的水",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "chart",
+        "job": "三根条比较每亩用水"
+      }
+    },
+    {
+      "id": "03_steps",
+      "role": "content",
+      "archetype": "process-flow",
+      "message": "每天四步，只浇缺水的地",
+      "fit_reason": "四步流程，第三步是重点",
+      "content": {
+        "headline": "每天四步，只浇缺水的地",
+        "support": [
+          "测土",
+          "比对",
+          "只浇缺水的地",
+          "复查"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "steps-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "steps-diagram",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "copy": {
+        "headline": "每天四步，只浇缺水的地",
+        "hero": "每天四步，只浇缺水的地",
+        "support": [
+          "测土",
+          "比对",
+          "只浇缺水的地",
+          "复查"
+        ],
+        "emphasis": []
+      },
+      "notes": "四步流程，第三步是重点",
+      "design_intent": {
+        "focal": "每天四步，只浇缺水的地",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "四步流程，第三步是重点"
+      }
+    },
+    {
+      "id": "04_close",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "今春，先改三块地",
+      "fit_reason": "三块地都开始浇水",
+      "content": {
+        "headline": "今春，先改三块地",
+        "support": [
+          "三月装好阀门，四月开始按需浇"
+        ],
+        "cta": "三月装好阀门，四月开始按需浇"
+      },
+      "hierarchy": [
+        "headline",
+        "support",
+        "land-diagram"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "support",
+            "role": "secondary"
+          },
+          {
+            "id": "land-diagram",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "copy": {
+        "headline": "今春，先改三块地",
+        "hero": "先改三块地",
+        "support": [
+          "三月装好阀门，四月开始按需浇"
+        ],
+        "emphasis": []
+      },
+      "notes": "三块地都开始浇水",
+      "design_intent": {
+        "focal": "今春，先改三块地",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "三块地都开始浇水"
+      }
+    }
+  ]
+}

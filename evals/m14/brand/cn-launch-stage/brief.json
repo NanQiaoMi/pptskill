@@ -1,0 +1,31 @@
+{
+  "title": "山禾春耕：让每块地自己说渴不渴",
+  "purpose": "proposal",
+  "audience": "合作社负责人",
+  "duration_min": 5,
+  "slide_count": {
+    "min": 4,
+    "max": 4
+  },
+  "tone": "踏实、清楚",
+  "must_keep": [
+    "滴灌每亩 140 方",
+    "今春先改三块地"
+  ],
+  "brand": {
+    "colors": [
+      "#00A36C"
+    ],
+    "fonts": [
+      "方正兰亭黑"
+    ],
+    "logo": "images/brand-logo.png",
+    "logo_reverse": "images/brand-logo-reverse.png"
+  },
+  "delivery": {
+    "mode": "presenter",
+    "software": "PowerPoint 365"
+  },
+  "language": "zh-CN",
+  "notes": "虚构品牌与数据，仅用于验收品牌套用。"
+}

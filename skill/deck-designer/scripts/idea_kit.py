@@ -393,10 +393,11 @@ def render(raw: dict[str, Any], style: dict[str, Any], *, root: Path | None = No
     RECIPES[recipe](canvas)
     groups = [(idea_id, canvas.frame or canvas.box, canvas.parts)]
     groups += [(f"{idea_id}-{name}", piece_box, parts) for name, piece_box, parts in canvas.pieces]
-    return "\n  ".join(
+    svg = "\n  ".join(
         f'<g id="{name}" data-pptx-bounds="{" ".join(_n(v) for v in frame)}">\n    ' + "\n    ".join(parts) + "\n  </g>"
         for name, frame, parts in groups
     )
+    return chart_kit.legible(svg, style)
 
 
 # ---------------------------------------------------------------- specimens

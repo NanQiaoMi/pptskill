@@ -1107,6 +1107,20 @@ def _check_font_hierarchy(
     )
 
 
+def _check_brand(deck: Path, selected_ids: list[str] | None, findings: list[LintFinding]) -> None:
+    """A confirmed brand must reach the style, and no page may keep the style's own accent or bend the logo."""
+    import brand_apply  # noqa: PLC0415
+
+    for item in brand_apply.findings(deck):
+        if selected_ids is None or not item["slide"] or item["slide"] in selected_ids:
+            findings.append(
+                LintFinding(
+                    code=item["code"], severity="warning" if not item["slide"] else "error", owning_layer=item["layer"],
+                    slide_id=item["slide"] or None, message=item["message"],
+                )
+            )
+
+
 def _check_style_contrast(
     style: dict[str, Any] | None,
     findings: list[LintFinding],
@@ -3414,9 +3428,10 @@ def _check_copy_discipline(
     accent = _normalize_color(palette.get("accent")) if isinstance(palette, dict) else None
     if not accent:
         return
+    accent_text = _normalize_color(palette.get("accent_text")) or accent
     accent_runs = [
         run for run in runs
-        if run.fill == accent and not run.in_chart and run not in hero_runs
+        if run.fill in (accent, accent_text) and not run.in_chart and run not in hero_runs
     ]
     limit = int(config.get("max_emphasis_runs", 2))
     if len(accent_runs) > limit:
@@ -4128,6 +4143,7 @@ def lint_deck(
         _check_consecutive_archetypes(slides_list, findings)
         _check_archetype_content_fit(deck, slides_list, selected_ids, findings)
     _check_style_contrast(style, findings)
+    _check_brand(deck, selected_ids, findings)
 
     palette = style.get("palette") if isinstance(style, dict) else None
     fallback_background = (

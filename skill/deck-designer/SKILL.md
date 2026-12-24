@@ -166,6 +166,8 @@ $PY "$SKILL_DIR/scripts/engine.py" ingest "$DECK" /path/to/doc.pdf https://examp
 $PY "$SKILL_DIR/scripts/validate.py" brief "$DECK/brief.json"
 ```
 
+用户有品牌色、标志或旧 PPT 时，读 `references/brand.md`：先用 `brand_apply.py extract` 列出旧 PPT 里的颜色、字体和标志，**经用户确认**后再 `apply`。旧 PPT 只在本机读取。
+
 非 PowerPoint 交付软件时，编译器会自动将 Morph 降级为 fade；且 Apple Keynote 不读取 PPTX 内嵌字体（导出时应加 `--bundle-fonts`）。提前告知用户。
 
 ### 阶段 ②b：内容解析（`content_map.json`）
@@ -254,6 +256,8 @@ $PY "$SKILL_DIR/scripts/style_samples.py" "$DECK" \
 $PY "$SKILL_DIR/scripts/style_samples.py" "$DECK" --select <chosen>
 $PY "$SKILL_DIR/scripts/validate.py" style "$DECK/style.json"
 ```
+
+`brief.json` 里有品牌色时，样稿已经换成品牌色；某套风格合不来会在对比板上写明原因，照实告诉用户。
 
 **⛔ G2：用户选定风格后再进入分镜。** 选定后**立即**完成两件事（必须在写 `storyboard.json` 与生图之前）：
 1. 加载对应的风格 DNA 文档 `references/styles/<chosen>.md`；
@@ -529,6 +533,7 @@ $PY "$SKILL_DIR/scripts/engine.py" g4-verify "$DECK" --md "$DECK/validation/visu
 |---|---|---|
 | 全程 | 本 `SKILL.md` | 流程、审核关、命令与返工协议 |
 | ② 访谈 | `references/interview.md` | 按场景提问，生成 `brief.json` |
+| ②④⑥ 用户有品牌 | `references/brand.md` | 从旧 PPT 提取、确认、套用、放标志和检查 |
 | ③ 大纲 | `references/narrative-patterns.md` + `references/archetypes.md` | 选叙事结构、页面节奏与 20 个精确 `archetype` ID |
 | ④ 风格 | `references/style-presets/README.md` | 9 套旗舰风格索引与 G2 选型 |
 | ④ G2 选定后（分镜/生图前） | `references/styles/<chosen>.md` + **`references/exemplars/<chosen>/*.{png,md}`** | **所选风格 DNA + 先看范例 PNG 校准图文槽位、出血与报眉** |
@@ -574,6 +579,7 @@ $PY "$SKILL_DIR/scripts/engine.py" g4-verify "$DECK" --md "$DECK/validation/visu
 [ ] Layer 2（deck_lint.py）：0 error；全部审美 warning 已修复或在 qa-report.md 记录理由
 [ ] Layer 3（visual_review.py check）：PASS（单页 ≥ 4.0、任意单维 ≥ 3、整套 ≥ 4.2）
 [ ] exports/<deck-name>.pptx 稳定最新交付件已生成且字体已子集嵌入（Keynote/深度编辑场景已附 --bundle-fonts）
+[ ] 有品牌时：颜色、字体、标志都经用户确认，`brand_apply.py check` 通过，不能嵌入的字体已告诉用户
 [ ] vendor/ppt-master/ 未被修改（attribution_guard.py 退出码 0）
 [ ] 用户已审阅 contact_sheet.png、关键页截图与 qa-report.md 并确认交付
 ```

@@ -1318,10 +1318,22 @@ def authoring_brief(
             "|---|---|",
         ]
     )
-    for token in ("bg", "text", "muted", "accent", "surface", "border"):
+    for token in ("bg", "text", "muted", "accent", "accent_text", "surface", "border"):
         value = palette.get(token)
         if value:
             lines.append(f"| `{token}` | `{value}` |")
+    brand = style.get("brand")
+    if isinstance(brand, dict) and brand.get("color"):
+        lines.extend(
+            [
+                "",
+                f"**Brand colour**: this deck uses `{brand['color']}` wherever the style document, the exemplars or "
+                f"their notes show the style's own accent `{brand.get('replaced')}`. Never draw the old accent.",
+                f"- Areas: `{palette.get('accent')}`; words on such an area: `{brand.get('on_color')}`.",
+                f"- Accent words and lines thinner than 8px: `{palette.get('accent_text') or palette.get('accent')}`.",
+                "- Status colours that carry meaning (up/down, pass/fail) are not brand colours: leave them alone.",
+            ]
+        )
 
     shape_language = str(style.get("shape_language") or "").strip()
     image_direction = str(style.get("image_direction") or "").strip()

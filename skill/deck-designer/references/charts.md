@@ -62,7 +62,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 
 - 长度与数值成比例；长度类图表一律从 0 开始，写 `axis_min` 会被拒绝。
 - 数值直接标在图上，没有图例框；标签挤在一起时自动错开。
-- 配色、线宽、圆角、网格线按各旗舰风格 DNA 第 7 节；品牌改色后跟随 `style.json` 的 `accent`。
+- 配色、线宽、圆角、网格线按各旗舰风格 DNA 第 7 节；品牌改色后跟随 `style.json` 的 `accent`；数字和细线在品牌色太浅时自动用 `accent_text`。
 - 输出只含呈现属性，字号 ≥ 18px，不需要改 `vendor/`。
 
 ## 5. 仍要你判断的事

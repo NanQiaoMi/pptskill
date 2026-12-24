@@ -26,6 +26,29 @@
       "type": "string",
       "minLength": 1
     },
+    "brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Written by brand_apply.py: the brand put on this style",
+      "properties": {
+        "color": { "$ref": "#/$defs/color" },
+        "replaced": { "$ref": "#/$defs/color", "description": "The style's own accent" },
+        "on_color": { "$ref": "#/$defs/color", "description": "Words on an area in the brand colour" },
+        "fonts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "used", "embedded"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "used": { "type": "boolean" },
+              "embedded": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
     "tier": {
       "type": "string",
       "enum": ["flagship", "legacy"]
@@ -144,6 +167,10 @@
         },
         "border": {
           "$ref": "#/$defs/color"
+        },
+        "accent_text": {
+          "$ref": "#/$defs/color",
+          "description": "The accent for words and thin lines, when the accent (a brand colour) is too weak for them; written by brand_apply.py"
         }
       }
     },
