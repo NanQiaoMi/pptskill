@@ -2,7 +2,7 @@
   "metrics_version": 1,
   "case": "case-study",
   "deck": "metro-case",
-  "pipeline_sha": "1d7d65c",
+  "pipeline_sha": "96179d1",
   "style": "线路图",
   "structure": {
     "slide_count": 9,
@@ -86,9 +86,9 @@
   },
   "visual_review": {
     "passed": true,
-    "deck_avg": 4.4,
+    "deck_avg": 4.46,
     "first_round_deck_avg": 4.4,
-    "rounds": 1,
+    "rounds": 2,
     "min_dimension_score": 4
   }
 }

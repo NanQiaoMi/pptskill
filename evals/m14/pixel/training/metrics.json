@@ -2,7 +2,7 @@
   "metrics_version": 1,
   "case": "training",
   "deck": "training",
-  "pipeline_sha": "1d7d65c",
+  "pipeline_sha": "96179d1",
   "style": "像素游戏",
   "structure": {
     "slide_count": 11,
@@ -66,8 +66,8 @@
       ]
     },
     "number_trace": {
-      "total": 23,
-      "traced": 23,
+      "total": 24,
+      "traced": 24,
       "rate": 1.0,
       "untraced": []
     },
@@ -80,9 +80,9 @@
   },
   "visual_review": {
     "passed": true,
-    "deck_avg": 4.39,
+    "deck_avg": 4.47,
     "first_round_deck_avg": 4.39,
-    "rounds": 1,
+    "rounds": 2,
     "min_dimension_score": 3
   }
 }

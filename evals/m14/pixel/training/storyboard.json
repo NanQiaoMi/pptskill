@@ -358,7 +358,7 @@
       "content": {
         "headline": "一段一段放人过桥",
         "support": [
-          "5%",
+          "50%",
           "全量",
           "看 30 分钟",
           "再看 30 分钟",
@@ -393,9 +393,9 @@
       "notes": "一块砖就是 1% 的流量。每到一面旗先停，看指标。",
       "copy": {
         "headline": "一段一段放人过桥",
-        "hero": "50%",
+        "hero": "5%",
         "support": [
-          "5%",
+          "50%",
           "全量",
           "看 30 分钟",
           "再看 30 分钟",
@@ -405,7 +405,7 @@
         "emphasis": []
       },
       "design_intent": {
-        "focal": "50%",
+        "focal": "5%",
         "feeling": "专注",
         "reading_path": "hero→media→support",
         "whitespace": "balanced"
@@ -425,7 +425,7 @@
       ],
       "fit_reason": "平路上冒出两堆红砖、塌下一个坑，小人都在往回走。",
       "content": {
-        "headline": "路面一变样，就往回跳",
+        "headline": "有一条越线，马上回滚",
         "support": [
           "错误率 +0.5 个百分点",
           "P99 延迟 +20%",
@@ -433,7 +433,6 @@
         ]
       },
       "hierarchy": [
-        "metric",
         "headline",
         "m1",
         "m2",
@@ -445,16 +444,12 @@
       "motion": {
         "units": [
           {
-            "id": "metric",
+            "id": "headline",
             "role": "hero"
           },
           {
-            "id": "headline",
-            "role": "secondary"
-          },
-          {
             "id": "m1",
-            "role": "supporting"
+            "role": "secondary"
           },
           {
             "id": "m2",
@@ -473,7 +468,7 @@
       },
       "notes": "都是和发布前比。核心转化看下单和支付成功率。",
       "copy": {
-        "headline": "路面一变样，就往回跳",
+        "headline": "有一条越线，马上回滚",
         "hero": "有一条越线，马上回滚",
         "support": [
           "错误率 +0.5 个百分点",
