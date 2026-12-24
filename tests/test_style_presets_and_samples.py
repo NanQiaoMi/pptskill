@@ -35,6 +35,8 @@ FLAGSHIP_NAMES = (
     "qinglv",
     "metro",
     "pixel",
+    "glass",
+    "comic",
 )
 
 LEGACY_NAMES = (
@@ -176,6 +178,34 @@ EXPECTED_FLAGSHIP = {
         "cjk": "Noto Sans SC",
         "motion": "material",
         "dna_doc": "references/styles/pixel.md",
+    },
+    "glass": {
+        "visual_style": "swiss-minimal",
+        "mode": "showcase",
+        "bg": "#17161C",
+        "text": "#F1E9D2",
+        "muted": "#F1E9D2",
+        "accent": "#FFAE1A",
+        "surface": "#2B3A8C",
+        "border": "#8E9096",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "material",
+        "dna_doc": "references/styles/glass.md",
+    },
+    "comic": {
+        "visual_style": "brutalist",
+        "mode": "narrative",
+        "bg": "#FFFFFF",
+        "text": "#111114",
+        "muted": "#5E5E68",
+        "accent": "#E6006E",
+        "surface": "#ECEBEF",
+        "border": "#111114",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "material",
+        "dna_doc": "references/styles/comic.md",
     },
     "ink-space": {
         "visual_style": "ink-notes",
@@ -844,6 +874,8 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "qinglv": False,
         "metro": False,
         "pixel": False,
+        "glass": False,
+        "comic": False,
     }
     for name in FLAGSHIP_NAMES:
         data = json.loads((PRESET_DIR / f"{name}.json").read_text(encoding="utf-8"))

@@ -103,7 +103,7 @@ def test_every_fit_entry_is_a_schema_archetype() -> None:
 
 
 def test_dna_preferences_parse_all_flagship_styles(tmp_path: Path) -> None:
-    for name in ("keynote-apple", "editorial-magazine", "swiss-data", "cn-launch-stage", "ink-space", "riso-duotone", "woodcut", "clear-manual", "papercut", "art-deco", "bauhaus", "qinglv", "metro", "pixel"):
+    for name in ("keynote-apple", "editorial-magazine", "swiss-data", "cn-launch-stage", "ink-space", "riso-duotone", "woodcut", "clear-manual", "papercut", "art-deco", "bauhaus", "qinglv", "metro", "pixel", "glass", "comic"):
         style = json.loads(
             (ROOT / f"skill/deck-designer/references/style-presets/{name}.json").read_text(encoding="utf-8")
         )

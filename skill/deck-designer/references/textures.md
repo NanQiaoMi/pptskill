@@ -31,15 +31,21 @@ $PY "$SKILL_DIR/scripts/texture_kit.py" render "$DECK/diagrams/01_x.json" --styl
 | `merge` | 几条线并进主线，只表示合并，不表示数值 | `box`、`items` 2–7 条（`name`、`line`） | `main` 主线是哪条；`stops` 并线后的站，0–1 从小到大，最多 6 个；`lead` 并线前走多长 |
 | `bricks` | 一堆一堆的砖，一块就是一个人或一次 | `box`、`items` 1–8 堆（`value` 整数 1–400，合计 ≤ 600；可写 `name`、`label`、`lit`、`columns`） | `columns` 每排几块；`gap` 堆间隔几块；`focus` 整堆变重点色，`lit` 只变其中几块；`hero` 小人站在哪一堆上 |
 | `level` | 一段横版关卡，坑宽严格等于格数 | `box`、`items` 1–24 段，每段写 `land` 或 `pit`（格数） | `tile` 每格多大；`depth` 地面几格厚；`cell` 像素大小；`land` 可加 `hero`、`flag`（`"off"` 是没走到）；`pit` 可加 `jump` 能跳几格、`pad` 垫几格、`bricks` 填几块、`hero` |
+| `panes` | 一扇铅条窗切成几份，露出来的玻璃面积就是份额 | `box`、`items` 2–6 份（`value`；可写 `name`、`label`、`pieces` 1–6 块、`todo` 还没着落的灰玻璃、`color` 1–5） | `focus` 重点那份用重点色和最大的数字；`lead` 粗铅条宽；`size` 重点数字最大字号；`light` 要不要斜光带；`seed` 换一种切法 |
+| `window` | 同一扇窗分几段，一块玻璃就是一个：散的、灰的、亮的 | `box`、`items` 1–5 段（`panes` 整数，合计 ≤ 120；`lit` 亮了几块，或 `[{color, count}]`；`loose` 还散着） | `fill` 先亮哪一边（`scatter`、`left`、`right`）；`lead` 段与段的铅条，`thin` 段内的铅条；`light` 要不要斜光带；`seed` 换一种切法 |
+| `panels` | 一排分镜格，每格面积严格等于数值 | `box`、`items` 2–8 格（`value` 大于 0；可写 `name`、`label`、`dark`、`cut`、`scene`、`count`） | `unit` 单位；`focus` 哪一格变重点色；`gap` 格缝；`rows` 每行几格（不写就自动排成 1–3 行）；`min_width` 最窄多少；`cut` 让这一格左边的格线斜切；`scene` 可选 `cup`、`grip`、`point`、`button`、`envelope`、`person`、`clock` |
+| `burst` | 一件主体冲出格子上沿，速度线围着它 | `box`、`subject`（同上面的 `scene`） | `out` 冲出主体高度的几成（0.05–0.5）；`slant` 左边线斜多少；`at` 主体的左右位置；`lines` 速度线几条；`fill` 格子底色 `accent`、`bg`、`ink` |
 
 - `color` 可选 `ink`、`accent`、`muted`、`context`、`border`，不接受色值。
 - `id` 默认 `texture-diagram`，自定义须以 `-diagram` 结尾；分镜里 `visual.carrier` 写 `diagram`。
 - 换 `seed` 就换一只手：形状大小不变，只有手工痕迹不同。
 - 画材是画法，不是装饰。先按 `references/visual-ideas.md` 想清楚这页要说什么，再选画材。
-- `ink-space` 用 `brush`、`wash`、`drops`、`seal`；`riso-duotone` 用 `halftone`、`overprint`；`woodcut` 用 `carve`；`clear-manual` 用 `isometric`、`dimension`；`papercut` 用 `scissor`；`art-deco` 用 `seats`、`rays`；`bauhaus` 用 `heap`、`gauge`；`qinglv` 用 `peaks`、`river`；`metro` 用 `track`、`merge`；`pixel` 用 `bricks`、`level`；其余 4 套旗舰风格不用画材铺底，它们的禁用清单仍然有效。
+- `ink-space` 用 `brush`、`wash`、`drops`、`seal`；`riso-duotone` 用 `halftone`、`overprint`；`woodcut` 用 `carve`；`clear-manual` 用 `isometric`、`dimension`；`papercut` 用 `scissor`；`art-deco` 用 `seats`、`rays`；`bauhaus` 用 `heap`、`gauge`；`qinglv` 用 `peaks`、`river`；`metro` 用 `track`、`merge`；`pixel` 用 `bricks`、`level`；`glass` 用 `panes`、`window`；`comic` 用 `panels`、`burst`；其余 4 套旗舰风格不用画材铺底，它们的禁用清单仍然有效。
 - 自己画叠印时，用 `texture_kit.overlap(形状, 另一个凸多边形)` 求真正重叠的部分，颜色用 `chart_kit.overprint(蓝, 红, 纸)`。
 - `seal` 只给 `ink-space` 用，全套一枚。
 - 立体积木：x 朝右下，y 朝左下，z 朝上；两块不能占同一处地方。同一件东西要画几页时，直接用 `iso_kit.py` 的 `picture()` 和 `merge()`，每页共用一份零件表。
+- `panes` 的铅条不算面积，露出来的玻璃误差小于 0.5%；灰玻璃在所有风格里都只表示“还没做到”。
+- `panels` 的格子窄得放不下主体时会自动换行，还放不下就报错并说明最窄多宽；别为了好看改格子大小。
 - 自己剪形状：光滑轮廓用 `texture_kit.snip()` 剪成短直线，叶子形的洞用 `leaf()`，和主体放进同一个 `<path fill-rule="evenodd">`；要按份量剪时用 `area()` 核对面积。
 
 ## 图表
