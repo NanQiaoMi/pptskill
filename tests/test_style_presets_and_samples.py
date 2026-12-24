@@ -29,6 +29,7 @@ FLAGSHIP_NAMES = (
     "riso-duotone",
     "woodcut",
     "clear-manual",
+    "papercut",
 )
 
 LEGACY_NAMES = (
@@ -86,6 +87,20 @@ EXPECTED_FLAGSHIP = {
         "cjk": "Noto Sans SC",
         "motion": "material",
         "dna_doc": "references/styles/clear-manual.md",
+    },
+    "papercut": {
+        "visual_style": "paper-cut",
+        "mode": "narrative",
+        "bg": "#FBF1DE",
+        "text": "#1B2742",
+        "muted": "#1B2742",
+        "accent": "#E2452C",
+        "surface": "#F7B731",
+        "border": "#1F6A4B",
+        "latin": "Noto Sans SC",
+        "cjk": "Noto Sans SC",
+        "motion": "material",
+        "dna_doc": "references/styles/papercut.md",
     },
     "ink-space": {
         "visual_style": "ink-notes",
@@ -748,13 +763,15 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "riso-duotone": False,
         "woodcut": False,
         "clear-manual": False,
+        "papercut": False,
     }
     for name in FLAGSHIP_NAMES:
         data = json.loads((PRESET_DIR / f"{name}.json").read_text(encoding="utf-8"))
         assert data.get("image_edge_fade") is expected_edge_fade[name], name
         for role_name, role_spec in data["type"]["roles"].items():
             first_face = role_spec["family"].split(",")[0].strip().casefold()
-            assert not any(tok in first_face for tok in cjk_first_names), (
+            # papercut sets words and digits in one black Chinese face, as the user approved in its sample
+            assert name == "papercut" or not any(tok in first_face for tok in cjk_first_names), (
                 f"{name}.type.roles.{role_name}.family must be Latin-first, got {role_spec['family']!r}"
             )
 

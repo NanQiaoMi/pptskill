@@ -93,6 +93,7 @@ RULES: tuple[Rule, ...] = (
     Rule("culture", "题材：文化 / 手艺 / 非遗", _topic_has("文化", "手艺", "手工艺", "非遗", "工匠", "匠人", "茶叶", "茶道", "诗词", "书画", "博物馆", "heritage", "handcraft")),
     Rule("community", "题材：社区 / 公益 / 市集 / 活动", _topic_has("社区", "公益", "志愿", "市集", "集市", "邻里", "街坊", "社团", "音乐节", "community", "volunteer", "neighbourhood", "neighborhood")),
     Rule("young", "对象是年轻人或学生", _topic_has("年轻", "青年", "学生", "校园", "潮流", "青春", "创作者", "student", "campus")),
+    Rule("school", "题材：学校 / 儿童 / 亲子", _topic_has("学校", "小学", "中学", "幼儿园", "上学", "儿童", "孩子", "亲子", "家长", "少年", "school", "children", "kindergarten")),
     Rule("history", "题材：人物 / 历史 / 行业故事", lambda f: _tells_history(f) or _topic_has("人物", "历史", "口述", "往事", "纪念", "周年", "传记", "老一辈", "老工人", "守灯", "渔民", "矿工", "biography", "anniversary")(f)),
     Rule("howto", "题材：操作指南 / 说明书 / 安装维修", _topic_has("操作指南", "使用指南", "使用手册", "操作手册", "说明书", "安装", "维修", "拆装", "组装", "保养", "how to", "user guide", "assembly", "installation")),
     Rule("formal", "对象是董事会、财务或合规", _topic_has("董事会", "财务", "合规", "审计", "监管", "board of directors", "compliance", "audit")),

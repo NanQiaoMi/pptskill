@@ -448,6 +448,9 @@
             "howto": {
               "type": "number"
             },
+            "school": {
+              "type": "number"
+            },
             "young": {
               "type": "number"
             },

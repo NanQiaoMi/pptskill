@@ -215,9 +215,9 @@ def text_lines(root: ET.Element) -> list[TextLine]:
             down = max(_ink_extent(piece)[1] * size for piece, size in pieces)
             left, right = tx + sx * start, tx + sx * (start + width)
             top, bottom = ty + sy * (baseline - up), ty + sy * (baseline + down)
-            for x, y, w, h, _fill, painted in containers:
+            for x, y, w, h, _fill, painted, *outline in containers:
                 # a band drawn over the feet of a big word hides them
-                if painted > order[element] and x <= left and right <= x + w and top < y < bottom <= y + h:
+                if not outline and painted > order[element] and x <= left and right <= x + w and top < y < bottom <= y + h:
                     bottom = y
             out.append(
                 TextLine(

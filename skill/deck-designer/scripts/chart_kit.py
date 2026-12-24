@@ -879,6 +879,8 @@ def draw_dumbbell(c: Canvas) -> None:
     head = [first, second]
     widths = [c.width(s.name, LABEL, bold=True) for s in head]
     spots = spread([xpos(s.values[0].number) for s in head], widths, left + label_w + 20, right, gap=20)  # type: ignore[union-attr]
+    # one ink for the focus and for secondary words: the other rows take the frame colour
+    plain = c.theme.rule if c.theme.muted == c.theme.accent else c.theme.muted
     for item, x, color in zip(head, spots, (c.theme.muted, c.theme.accent)):
         c.text(x, top - 20, item.name, anchor="middle", weight=600, fill=color)
     def row(index: int, cat: str, a: Value, b: Value, focus: bool) -> None:
@@ -887,7 +889,7 @@ def draw_dumbbell(c: Canvas) -> None:
         c.text(left, _middle(y, LABEL), cat, weight=700 if focus else 400, fill=c.theme.text if focus else c.theme.muted)
         c.line(xa, y, xb, y, c.theme.accent if focus else c.theme.context_line, 5.0 if focus else 3.0)
         c.dot(xa, y, 8.0, c.theme.context_line, value=a.number, name=f"{cat}/{first.name}")
-        c.dot(xb, y, 8.0, c.theme.accent if focus or not c.data.focus else c.theme.muted, value=b.number, name=f"{cat}/{second.name}")
+        c.dot(xb, y, 8.0, c.theme.accent if focus or not c.data.focus else plain, value=b.number, name=f"{cat}/{second.name}")
         outer = -1 if xa <= xb else 1
         c.text(xa + outer * (GAP + 6), _middle(y, LABEL), a.label, anchor="end" if outer < 0 else "start",
                number=True, weight=500, fill=c.theme.muted)

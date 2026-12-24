@@ -650,21 +650,65 @@ def _page_background(root: ET.Element, fallback: str | None) -> str | None:
     return full_canvas_color or _normalize_color(fallback) or "#FFFFFF"
 
 
-def _filled_containers(
-    root: ET.Element,
-) -> list[tuple[float, float, float, float, str, int]]:
-    """Filled rects and circles as (x, y, w, h, fill, paint order)."""
-    containers: list[tuple[float, float, float, float, str, int]] = []
+_STRAIGHT_PATH_RE = re.compile(r"[MLZ\d\s.,+-]+")
+
+
+def _straight_outlines(d: str) -> list[list[tuple[float, float]]]:
+    """The closed polygons of a path made of straight lines (cut paper); [] when it has curves."""
+    if not _STRAIGHT_PATH_RE.fullmatch(d):
+        return []
+    rings = []
+    for part in d.split("M"):
+        numbers = [float(value) for value in re.findall(r"-?\d*\.?\d+", part)]
+        if len(numbers) >= 6 and len(numbers) % 2 == 0:
+            rings.append(list(zip(numbers[::2], numbers[1::2])))
+    return rings
+
+
+def _inside(ring: list[tuple[float, float]], x: float, y: float) -> bool:
+    hit = False
+    for (ax, ay), (bx, by) in zip(ring, ring[1:] + ring[:1]):
+        if (ay > y) != (by > y) and x < ax + (y - ay) * (bx - ax) / (by - ay):
+            hit = not hit
+    return hit
+
+
+def _filled_containers(root: ET.Element) -> list[tuple[Any, ...]]:
+    """Filled rects, circles and straight-edged paths as (x, y, w, h, fill, paint order[, contains])."""
+    containers: list[tuple[Any, ...]] = []
     order = {element: index for index, element in enumerate(root.iter())}
     for box in _walk(root):
         if box.hidden:
             continue
         element = box.element
         kind = _local_name(element.tag)
-        if kind not in {"rect", "circle"}:
+        if kind not in {"rect", "circle", "path"}:
             continue
         fill = _normalize_color(_effective_attribute(element, box.ancestors, "fill"))
         if fill is None:
+            continue
+        if kind == "path":
+            if any(
+                (_number(_effective_attribute(element, box.ancestors, name), 1.0) or 0.0) < 0.9
+                for name in ("opacity", "fill-opacity")
+            ):
+                continue  # a tint, such as the area under a curve, is not the colour behind the words
+            rings = [
+                [(box.tx + box.sx * px, box.ty + box.sy * py) for px, py in ring]
+                for ring in _straight_outlines(element.get("d") or "")
+            ]
+            if not rings:
+                continue
+            xs, ys = [p[0] for ring in rings for p in ring], [p[1] for ring in rings for p in ring]
+            holes = _effective_attribute(element, box.ancestors, "fill-rule") == "evenodd"
+
+            def contains(px: float, py: float, rings: Any = rings, holes: bool = holes) -> bool:
+                hits = sum(_inside(ring, px, py) for ring in rings)
+                return hits % 2 == 1 if holes else hits > 0
+
+            containers.append(
+                (min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys), fill, order[element], contains)
+            )
             continue
         if kind == "circle":
             cx, cy, r = (_number(element.get(name), 0.0) or 0.0 for name in ("cx", "cy", "r"))
@@ -690,7 +734,7 @@ def _filled_containers(
 
 
 def _topmost_fill(
-    containers: list[tuple[float, float, float, float, str, int]],
+    containers: list[tuple[Any, ...]],
     x: float,
     y: float,
     fallback: str | None,
@@ -698,9 +742,10 @@ def _topmost_fill(
 ) -> str | None:
     """Fill under a text painted at position ``before``; later shapes are not its background."""
     selected = fallback
-    for left, top, width, height, fill, order in containers:
+    for left, top, width, height, fill, order, *contains in containers:
         if order < before and left <= x <= left + width and top <= y <= top + height:
-            selected = fill
+            if not contains or contains[0](x, y):
+                selected = fill
     return selected
 
 

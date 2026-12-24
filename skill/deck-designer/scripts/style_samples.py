@@ -3598,6 +3598,69 @@ def _flagship_manual_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _cut_paper(style: dict[str, Any], points: list[tuple[float, float]], holes: list[list[tuple[float, float]]], color: str) -> str:
+    import texture_kit  # noqa: PLC0415 - only this style draws with it
+
+    d = "".join(texture_kit.polygon(ring) for ring in (points, *holes))
+    return f'  <path d="{d}" fill="{_palette(style)[color]}" fill-rule="evenodd"/>'
+
+
+def _flagship_papercut_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    title, _ = _top_title(style, sample.title, 88 if len(sample.title) <= 10 else 64, lines=4, width=480, weight=900)
+    subtitle = _wrap_text(sample.subtitle, 460, 26, max_lines=3)
+    sheet = _cut_paper(style, [(0, 0), (1280, 0), (1280, 720), (0, 720)], [], "surface")
+    parts = [
+        _group("sheet", (0, 0, 1280, 720), sheet, extra_attrs='data-pptx-role="decoration"'),
+        title,
+        _group("subtitle", (84, 540, 480, 136), _text_lines(84, 578, 26, p["text"], subtitle, line_step=38, weight=500, font_family=_role_font_stack(style, "body"))),
+        _ink_material(style, material="scissor", id="piece-diagram", box=[620, 60, 600, 600], share=0.24, angle=-32, color="border"),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_papercut_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    title, _ = _top_title(style, sample.points[0] or sample.content_heading, 56, weight=900)
+    names = ("In the shade", "In the sun") if english else ("有树荫", "晒着走")
+    unit = "m" if english else "米"
+    note = "An 800 m walk to school, cut to length. Sample figures for style comparison only" if english else "一条 800 米的上学路，按长度剪成两段；示例数据，仅用于比较风格"
+    family = xml_escape(_role_font_stack(style, "numeric"), {'"': "&quot;"})
+    number = (f'    <text x="80" y="408" font-size="224" font-weight="900" fill="{p["text"]}" font-family="{family}">530'
+              f'<tspan font-size="56" dx="14">{unit}</tspan></text>')
+    parts = [
+        title,
+        _group("metric", (76, 210, 1120, 270), number),
+        _ink_material(style, material="scissor", id="road-diagram", box=[84, 490, 1112, 116], focus=names[1],
+                      items=[{"name": names[0], "value": 270, "label": f"270 {unit}"}, {"name": names[1], "value": 530, "label": f"530 {unit}"}]),
+        _group("footer", (84, 632, 1112, 36), _text(84, 658, 20, p["muted"], note, weight=500, font_family=_role_font_stack(style, "body")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_papercut_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import random  # noqa: PLC0415
+
+    import texture_kit  # noqa: PLC0415
+
+    p = _palette(style)
+    title, _ = _top_title(style, sample.content_heading, 56, width=530, weight=900, lines=2)
+    points = [_one_line(text, 500, 26) for text in sample.points if text]
+    rows = [_text(84, 370 + index * 84, 26, p["text"], text, weight=700 if index == 0 else 500, font_family=_role_font_stack(style, "body"))
+            for index, text in enumerate(points)]
+    rnd = random.Random(4)
+    leaves = [texture_kit.leaf(980 + side * 16, 650 - 150 * n, 250 - 30 * n, math.radians(angle), rnd) for n in range(3) for side, angle in ((-1, -150), (1, -30))]
+    leaves.append(texture_kit.leaf(980, 210, 160, math.radians(-90), rnd))
+    stem = [(974, 720), (977, 222), (983, 222), (988, 720)]
+    parts = [
+        title,
+        _group("points", (84, 320, 560, 290), "\n".join(rows)),
+        _group("leaves-diagram", (680, 0, 600, 720), _cut_paper(style, [(706, 0), (1280, 0), (1280, 720), (684, 720), (694, 400)], [*leaves, stem], "border")),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -3607,6 +3670,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "riso-duotone": (_flagship_riso_cover, _flagship_riso_data, _flagship_riso_media),
     "woodcut": (_flagship_woodcut_cover, _flagship_woodcut_data, _flagship_woodcut_media),
     "clear-manual": (_flagship_manual_cover, _flagship_manual_data, _flagship_manual_media),
+    "papercut": (_flagship_papercut_cover, _flagship_papercut_data, _flagship_papercut_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
@@ -3620,6 +3684,7 @@ _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
     "zine": "riso-duotone",
     "vintage-poster": "woodcut",
     "blueprint": "clear-manual",
+    "paper-cut": "papercut",
 }
 
 

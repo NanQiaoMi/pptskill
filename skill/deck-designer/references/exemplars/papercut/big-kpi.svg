@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FBF1DE"/>
+<g id="metric" data-pptx-bounds="64 180 560 322"><text x="64" y="420" font-size="260" font-weight="900" fill="#1B2742">21<tspan font-size="56" dx="14">度</tspan></text>
+</g>
+<g id="headline" data-pptx-bounds="72 56 560 88"><text x="72" y="122" font-size="56" font-weight="900" fill="#1B2742">没有树荫，地面热了</text></g>
+<g id="support" data-pptx-bounds="72 506 520 100"><text x="72" y="538" font-size="26" font-weight="500" fill="#1B2742">下午三点，同一条人行道</text>
+<text x="72" y="580" font-size="26" font-weight="500" fill="#1B2742">晒着的地面和树下的地面</text></g>
+<g id="ground-diagram" data-pptx-bounds="690 130 526 516"><path d="M700 140.8L812 140.8L936 140.8L942 640L820 640L696 640Z" fill="#E2452C"/>
+<path d="M980 342.4L1090 342.4L1208 342.4L1212 640L1100 640L976 640Z" fill="#1F6A4B"/>
+<text x="724" y="204.8" font-size="56" font-weight="900" fill="#FBF1DE">52°</text>
+<text x="724" y="612" font-size="32" font-weight="700" fill="#FBF1DE">晒着</text>
+<text x="1004" y="406.4" font-size="56" font-weight="900" fill="#FBF1DE">31°</text>
+<text x="1004" y="612" font-size="32" font-weight="700" fill="#FBF1DE">树下</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="72 660 1136 32"><text x="72" y="682" font-size="20" font-weight="500" fill="#1B2742">两张纸的高度从 0 度量起，按温度剪；虚构示例</text></g>
+</svg>

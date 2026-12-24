@@ -14,6 +14,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "carve", "box": [...], "pattern": "light", "from": [0.5, 0.4], "lit": 0.8}   # light cut out of a black block
     {"material": "carve", "box": [...], "pattern": "tally", "count": 41, "every": 10}          # one cut each
     {"material": "scissor", "box": [...], "points": [[0, 0], [1, 0.1], [0.9, 1], [0, 0.9]]}
+    {"material": "scissor", "box": [...], "share": 0.34, "angle": 0}         # a paper disc with that share of its area cut off
+    {"material": "scissor", "box": [...], "focus": "没有树荫",               # one strip cut to length
+     "items": [{"name": "有树荫", "value": 270, "label": "270 米"}, {"name": "没有树荫", "value": 530}]}
     {"material": "isometric", "box": [...], "focus": "停一下", "layers": [{"name": "按下", "note": "动作发生"}]}
     {"material": "isometric", "box": [...], "focus": "座面",                  # an object built from blocks, see iso_kit.py
      "parts": [{"name": "座面", "at": [0, 0, 43], "size": [44, 40, 3], "move": [0, 0, 30], "label": "座面 ×1"}]}
@@ -147,6 +150,58 @@ def rough(points: list[Point], amplitude: float, rnd: random.Random, step: float
     return out
 
 
+def area(points: list[Point]) -> float:
+    return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(points, points[1:] + points[:1]))) / 2
+
+
+def snip(points: list[Point], rnd: random.Random, step: float = 34.0, wobble: float = 1.6, closed: bool = True) -> list[Point]:
+    """A smooth outline cut with scissors: straight snips of uneven length, with a soft corner between them.
+
+    Give it many close points. ``closed=False`` keeps both ends where they are, so two sheets can share one cut.
+    """
+    out, walked, due = [], 0.0, 0.0
+    ahead = points[1:] + points[:1] if closed else points[1:]
+    for index, (a, b) in enumerate(zip(points, ahead)):
+        if walked >= due:
+            loose = wobble if closed or index else 0.0
+            out.append((a[0] + rnd.uniform(-loose, loose), a[1] + rnd.uniform(-loose, loose)))
+            due = walked + step * rnd.uniform(0.55, 1.5)
+        walked += math.dist(a, b)
+    return out if closed else [*out, points[-1]]
+
+
+def leaf(x: float, y: float, length: float, angle: float, rnd: random.Random, width: float = 0.2) -> list[Point]:
+    """One leaf from its stalk at (x, y); cut it out of a crown with ``fill-rule="evenodd"``."""
+    side = ((0, 0), (0.2, 0.62), (0.45, 1), (0.7, 0.78), (1, 0), (0.74, -0.72), (0.42, -1), (0.17, -0.55))
+    spots = [(length * t, width * length * v * rnd.uniform(0.9, 1.1)) for t, v in side]
+    c, k = math.cos(angle), math.sin(angle)
+    return [(x + u * c - v * k, y + u * k + v * c) for u, v in spots]
+
+
+def bitten(cx: float, cy: float, r: float, share: float, angle: float, seed: str) -> tuple[list[Point], list[Point]]:
+    """A paper disc with one curved cut: (what is left, the piece). The piece is ``share`` of the disc's area."""
+    bite = r * max(0.66, math.sqrt(share) + 0.12)
+    turn = lambda px, py: (cx + px * math.cos(angle) - py * math.sin(angle), cy + px * math.sin(angle) + py * math.cos(angle))  # noqa: E731
+
+    def halves(apart: float) -> tuple[list[Point], list[Point]]:
+        along = (r * r - bite * bite + apart * apart) / (2 * apart)
+        wide = math.acos(max(-1.0, min(1.0, along / r)))  # half the disc's edge that goes with the piece
+        inner = math.acos(max(-1.0, min(1.0, (apart - along) / bite)))
+        arc = lambda ox, rad, a, b: [turn(ox + rad * math.cos(a + (b - a) * i / 200), rad * math.sin(a + (b - a) * i / 200)) for i in range(201)]  # noqa: E731
+        rnd, step = random.Random(seed), max(16.0, r * 0.19)
+        keep = snip(arc(0, r, wide, 2 * math.pi - wide), rnd, step, 1.4, closed=False)
+        gone = snip(arc(0, r, -wide, wide), rnd, step, 1.4, closed=False)
+        seam = snip(arc(apart, bite, math.pi + inner, math.pi - inner), rnd, step, 1.0, closed=False)  # one cut, two edges
+        return keep + seam[1:-1], gone + seam[::-1][1:-1]
+
+    near, far = abs(r - bite) + 0.01 * r, r + bite - 0.01 * r
+    for _ in range(40):
+        middle = (near + far) / 2
+        rest, piece = halves(middle)
+        near, far = (middle, far) if area(piece) > share * (area(rest) + area(piece)) else (near, middle)
+    return halves((near + far) / 2)
+
+
 def bar_texture(kind: str, box: tuple[float, float, float, float], seed: str, standing: bool | None = None) -> str:
     """Background-coloured marks (or dots, for halftone) laid over one chart bar.
 
@@ -186,8 +241,8 @@ def bar_texture(kind: str, box: tuple[float, float, float, float], seed: str, st
                 marks.append(cut(at(start, over), at(end, over + rnd.uniform(-1, 1)), rnd.uniform(0.8, 2.2)))
     else:  # scissor: only the long sides are cut unevenly
         for side in (0.0, thick):
-            count = max(2, round(length / 34))
-            inner = [at(length * i / count, abs(side - rnd.uniform(0.3, 3.0))) for i in range(1, count)]
+            count = max(2, round(length / 110))
+            inner = [at(length * (i + rnd.uniform(-0.22, 0.22)) / count, abs(side - rnd.uniform(0.4, 2.6))) for i in range(1, count)]
             marks.append(polygon([at(0, side), *inner, at(length, side)]))
     return "".join(marks)
 
@@ -207,7 +262,7 @@ class Sheet:
 
     def color(self, default: str) -> str:
         name = str(self.raw.get("color") or default)
-        colors = {"ink": self.theme.text, "accent": self.theme.accent, "muted": self.theme.muted, "context": self.theme.context}
+        colors = {"ink": self.theme.text, "accent": self.theme.accent, "muted": self.theme.muted, "context": self.theme.context, "border": self.theme.rule}
         if name not in colors:
             raise TextureError(f"color 要是 {'、'.join(colors)} 之一")
         return colors[name]
@@ -403,10 +458,68 @@ def _carve_tally(s: Sheet) -> None:
 
 def draw_scissor(s: Sheet) -> None:
     x, y, w, h = s.box
+    if "items" in s.raw:
+        _scissor_strip(s)
+        return
+    if "share" in s.raw:
+        share, angle = s.number("share", 0.3, 0.03, 0.6), math.radians(s.number("angle", 0, -180, 180))
+        r = min(w, h) / 2 / (1 + 0.5 * 0.16)
+        away = 0.16 * r
+        cx, cy = x + w / 2 - away / 2 * math.cos(angle), y + h / 2 - away / 2 * math.sin(angle)
+        rest, piece = bitten(cx, cy, r - 1.5, share, angle, s.rnd.random().hex())
+        s.fill(polygon(rest), s.color("context"))
+        s.fill(polygon([(px + away * math.cos(angle), py + away * math.sin(angle)) for px, py in piece]), s.accent)
+        return
     points = s.raw.get("points") or [[0, 0], [1, 0], [1, 1], [0, 1]]
     if not 3 <= len(points) <= 12 or any(len(p) != 2 or not all(0 <= v <= 1 for v in p) for p in points):
         raise TextureError("points 要 3–12 个点，每个是 [横 0–1, 纵 0–1]")
-    s.fill(polygon(rough([(x + w * u, y + h * v) for u, v in points], s.number("amplitude", 5, 0, 12), s.rnd)), s.color("accent"))
+    s.fill(polygon(rough([(x + w * u, y + h * v) for u, v in points], s.number("amplitude", 5, 0, 12), s.rnd, 90.0)), s.color("accent"))
+
+
+def _scissor_strip(s: Sheet) -> None:
+    """One strip of paper cut into lengths: half way up, every piece is exactly as long as its value."""
+    import chart_kit  # noqa: PLC0415
+    import page_visuals  # noqa: PLC0415
+
+    x, y, w, h = s.box
+    items, focus = s.raw["items"], str(s.raw.get("focus") or "")
+    if not isinstance(items, list) or not 2 <= len(items) <= 6 or not all(
+        isinstance(i, dict) and i.get("name") and isinstance(i.get("value"), (int, float)) and not isinstance(i["value"], bool) and i["value"] > 0 for i in items
+    ):
+        raise TextureError("scissor 要 2–6 个 items，每个写 name 和大于 0 的 value，可加 label")
+    if focus and focus not in [i["name"] for i in items]:
+        raise TextureError(f"focus {focus!r} 不在 items 里")
+    if h < 84:
+        raise TextureError("放不下：纸条要至少 84px 高")
+    words = [f"{i['name']} {i.get('label') or format(i['value'], 'g')}" for i in items]
+    fills = [s.accent if i["name"] == focus else s.theme.context for i in items]
+    inks = [max((s.theme.text, s.theme.bg), key=lambda c: chart_kit.contrast(c, fill)) for fill in fills]  # noqa: B023
+    sizes = [26 if chart_kit.contrast(ink, fill) >= 4.5 else 32 for ink, fill in zip(inks, fills)]  # weaker contrast, bigger words
+    wide = [1.05 * page_visuals.text_width(text, size, bold=True) for text, size in zip(words, sizes)]
+    gap, lean, j = 10.0, min(18.0, h * 0.12), 4.0
+    room = w - lean - gap * (len(items) - 1)
+    whole = sum(i["value"] for i in items)
+    outside = [n for n, i in enumerate(items) if i["value"] / whole * room < wide[n] + 2 * lean + 20]
+    tall = h - (48 if outside else 0) - 2 * j
+    top, base, left, edge = y + j, y + j + tall, x + lean / 2, -1e9
+    for n, item in enumerate(items):
+        long = item["value"] / whole * room
+        if long < 2 * lean:
+            raise TextureError(f"{item['name']!r} 太短，剪不出来：把几个小项合并，或者改用条图")
+        tilt = [0.0 if n == 0 else lean / 2, 0.0 if n == len(items) - 1 else lean / 2]
+        sway = lambda at: at + s.rnd.uniform(-j, j)  # noqa: E731
+        a, b = left, left + long
+        sheet = [(a + tilt[0], top), (a + long * 0.42, sway(top)), (b + tilt[1], top), (b - tilt[1], base), (a + long * 0.6, sway(base)), (a - tilt[0], base)]
+        s.fill(polygon(sheet), fills[n])
+        if n in outside:
+            start = max(x, min(left + long / 2 - wide[n] / 2, x + w - wide[n]))
+            if start < edge + 16:
+                raise TextureError("放不下：短的几段文字会挤在一起，合并小项或加宽 box")
+            edge = start + wide[n]
+            s.text(start, y + h - 8, words[n], sizes[n], s.theme.text, 700)
+        else:
+            s.text(left + lean / 2 + 14, top + tall / 2 + 0.36 * sizes[n], words[n], sizes[n], inks[n], 700)
+        left += long + gap
 
 
 def draw_isometric(s: Sheet) -> None:
@@ -675,10 +788,10 @@ def draw_seal(s: Sheet) -> None:
 
 def _inks(theme: Any, accent: str) -> tuple[str, str]:
     """The first ink and the colour it makes with the accent. Text that is nearly black (or white) would
-    swallow the overlap, so such styles print their secondary text colour instead."""
+    swallow the overlap, so such styles print their secondary text colour, or their frame colour, instead."""
     import chart_kit  # noqa: PLC0415
 
-    for ink in (theme.text, theme.muted):
+    for ink in (theme.text, theme.muted, theme.rule):
         both = chart_kit.overprint(ink, accent, theme.bg)
         if chart_kit.contrast(ink, both) >= 1.35:
             break
@@ -766,7 +879,7 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "brush": ("一笔浓墨接一笔淡墨，长度就是占比", {"share": 0.341, "box": [100, 340, 1080, 72]}),
     "wash": ("远山的底边化进纸里", {"box": [100, 220, 1080, 300]}),
     "carve": ("年轮由一刀一刀刻出来", {"pattern": "rings", "box": [430, 176, 420, 420]}),
-    "scissor": ("色块保留剪刀走过的边", {"points": [[0, 0.1], [0.72, 0], [1, 0.45], [0.86, 1], [0.1, 0.92]], "box": [400, 184, 480, 400]}),
+    "scissor": ("一张纸，剪走三分之一", {"share": 0.34, "box": [360, 180, 560, 420]}),
     "isometric": ("在按下和发出之间，多一层停顿", {"focus": "停一下", "box": [300, 176, 680, 424], "layers": [
         {"name": "按下", "note": "动作发生"}, {"name": "停一下", "note": "看清后果"}, {"name": "发出", "note": "不可撤回"}]}),
     "dimension": ("三十年里，只要换四次座面", {"unit": "年", "mark": 30, "focus": "座面", "box": [100, 176, 1080, 420], "items": [
