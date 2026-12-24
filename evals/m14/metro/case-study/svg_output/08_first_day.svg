@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F6F5F0"/>
+<g id="headline" data-pptx-bounds="60 60 1160 270"><text x="64" y="170" font-size="96" font-weight="900" fill="#1A1C20">“现在新人第一天下午<tspan x="64" dy="126">就能上岗。”</tspan></text></g>
+<g id="who" data-pptx-bounds="60 336 1160 50"><text x="68" y="372" font-size="28" font-weight="500" fill="#1A1C20">周岚，禾川运营总监：错误率反而比老员工以前还低</text></g>
+<g id="training-diagram" data-pptx-bounds="64 470 1152 64">
+    <path d="M88.5 502L272.3 502" fill="none" stroke="#D62A2A" stroke-width="26"/>
+    <path d="M272.3 502L1191.5 502" fill="none" stroke="#B9BBB8" stroke-width="10" stroke-dasharray="1 22" stroke-linecap="round"/>
+    <circle cx="88.5" cy="502" r="21" fill="#FFFFFF" stroke="#1A1C20" stroke-width="7"/>
+    <circle cx="272.3" cy="502" r="21" fill="#FFFFFF" stroke="#1A1C20" stroke-width="7"/>
+    <circle cx="1191.5" cy="502" r="21" fill="#FFFFFF" stroke="#1A1C20" stroke-width="7"/>
+  </g>
+<g id="metric" data-pptx-bounds="60 540 500 124"><text x="64" y="612" font-size="50" font-weight="900" fill="#1A1C20">40<tspan font-size="28" dx="10">分钟，培训结束</tspan></text></g>
+<g id="before" data-pptx-bounds="880 560 340 72"><text x="1212" y="612" font-size="28" font-weight="900" fill="#1A1C20" text-anchor="end">原来要 4 小时</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="60 668 1160 34"><text x="64" y="692" font-size="20" font-weight="500" fill="#1A1C20">线长按培训时长画，虚线是省下的</text></g>
+</svg>

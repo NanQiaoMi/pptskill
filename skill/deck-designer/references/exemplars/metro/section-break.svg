@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="section" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F6F5F0"/>
+<g id="back-lines" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><rect x="0" y="130" width="690" height="200" fill="#1660B0"/><rect x="910" y="350" width="370" height="200" fill="#1A7F4E"/><path d="M690 230L910 450" fill="none" stroke="#1A1C20" stroke-width="310" stroke-linecap="round"/><path d="M690 230L910 450" fill="none" stroke="#FFFFFF" stroke-width="226" stroke-linecap="round"/></g>
+<g id="headline" data-pptx-bounds="60 160 440 140"><text x="64" y="268" font-size="104" font-weight="900" fill="#FFFFFF">堵在换乘</text></g>
+<g id="next" data-pptx-bounds="1100 410 160 80"><text x="1104" y="468" font-size="50" font-weight="900" fill="#FFFFFF">卫生</text></g>
+<g id="support" data-pptx-bounds="60 560 700 110"><text x="64" y="612" font-size="28" font-weight="700" fill="#1A1C20">消防办完，再去卫生窗口，<tspan x="64" dy="42">每换一次，队要从头排一次</tspan></text></g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F6F5F0"/>
+<g id="headline" data-pptx-bounds="60 44 1160 80"><text x="64" y="102" font-size="50" font-weight="900" fill="#1A1C20">五条线并成一条，只改三处</text></g>
+<g id="merge-diagram" data-pptx-bounds="64 160 1152 296">
+    <path d="M134 190L164 190Q194 190 215.2 211.2L294.3 290.3Q312 308 337 308L362 308" fill="none" stroke="#1660B0" stroke-width="26"/>
+    <text x="64" y="199" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="900" fill="#1A1C20" text-anchor="start">消防</text>
+    <path d="M134 426L164 426Q194 426 215.2 404.8L294.3 325.7Q312 308 337 308L362 308" fill="none" stroke="#7A3E98" stroke-width="26"/>
+    <text x="64" y="435" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="900" fill="#1A1C20" text-anchor="start">税务</text>
+    <path d="M134 249L164 249Q194 249 215.2 270.2L235.3 290.3Q253 308 278 308L303 308" fill="none" stroke="#1A7F4E" stroke-width="26"/>
+    <text x="64" y="258" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="900" fill="#1A1C20" text-anchor="start">卫生</text>
+    <path d="M134 367L164 367Q194 367 215.2 345.8L235.3 325.7Q253 308 278 308L303 308" fill="none" stroke="#F0B400" stroke-width="26"/>
+    <text x="64" y="376" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="900" fill="#1A1C20" text-anchor="start">街道</text>
+    <path d="M134 308L1027 308" fill="none" stroke="#D62A2A" stroke-width="26"/>
+    <text x="64" y="317" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="900" fill="#1A1C20" text-anchor="start">工商</text>
+    <circle cx="312" cy="308" r="28" fill="#FFFFFF" stroke="#1A1C20" stroke-width="7"/>
+    <circle cx="669.5" cy="308" r="21" fill="#FFFFFF" stroke="#1A1C20" stroke-width="7"/>
+    <circle cx="1027" cy="308" r="21" fill="#FFFFFF" stroke="#1A1C20" stroke-width="7"/>
+  </g>
+<g id="step1" data-pptx-bounds="282 474 350 176"><text x="286" y="528" font-size="44" font-weight="900" fill="#1A1C20">一次收齐</text><text x="286" y="582" font-size="26" font-weight="500" fill="#1A1C20">五套表合成一套，<tspan x="286" dy="40">材料只交一遍</tspan></text></g>
+<g id="step2" data-pptx-bounds="641 474 350 176"><text x="645" y="528" font-size="44" font-weight="900" fill="#1A1C20">后台流转</text><text x="645" y="582" font-size="26" font-weight="500" fill="#1A1C20">部门之间自己传，<tspan x="645" dy="40">不用人来回跑</tspan></text></g>
+<g id="step3" data-pptx-bounds="1001 474 250 176"><text x="1005" y="528" font-size="44" font-weight="900" fill="#1A1C20">同一天发证</text><text x="1005" y="582" font-size="26" font-weight="500" fill="#1A1C20">五张证一起出，<tspan x="1005" dy="40">当天就能开门</tspan></text></g>
+</svg>

@@ -1,0 +1,94 @@
+{
+  "metrics_version": 1,
+  "case": "case-study",
+  "deck": "metro-case",
+  "pipeline_sha": "1d7d65c",
+  "style": "线路图",
+  "structure": {
+    "slide_count": 9,
+    "in_brief_range": true,
+    "storyboard_errors": 0,
+    "distinct_archetypes": 8,
+    "diversity_ratio": 0.89,
+    "diversity_floor_met": true,
+    "max_same_archetype_run": 1,
+    "density_counts": {
+      "anchor": 2,
+      "breathing": 5,
+      "dense": 2
+    },
+    "max_dense_run": 1,
+    "headlines_over_limit": []
+  },
+  "content": {
+    "screen_source": "svg",
+    "must_keep": {
+      "total": 7,
+      "covered": 7,
+      "rate": 1.0,
+      "items": [
+        {
+          "item": "禾川：6 座仓库、18 万平方米、日均出库 9 万单",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 1.0
+        },
+        {
+          "item": "双十一拣货错误率 1.2%，退换货成本 340 万元，3 家品牌提出终止合作",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 0.95
+        },
+        {
+          "item": "三个根源：纸质拣货单、临时工占比超 60%、相似 SKU 相邻",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 0.87
+        },
+        {
+          "item": "方案：灯光拣选、扫码复核、相似 SKU 分区；一期 2 座仓库 6 周、二期全部 6 座 10 周",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 0.88
+        },
+        {
+          "item": "结果：错误率 1.2% → 0.1%，人均每小时 85 → 132 件，培训 4 小时 → 40 分钟，退换货成本 340 万 → 46 万",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 0.92
+        },
+        {
+          "item": "周岚引语：现在新人第一天下午就能上岗",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 0.87
+        },
+        {
+          "item": "3 家欲终止合作的品牌中 2 家已续约",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 1.0
+        }
+      ]
+    },
+    "number_trace": {
+      "total": 17,
+      "traced": 17,
+      "rate": 1.0,
+      "untraced": []
+    },
+    "archetype_fit_flags": []
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 0,
+    "by_code": {}
+  },
+  "visual_review": {
+    "passed": true,
+    "deck_avg": 4.4,
+    "first_round_deck_avg": 4.4,
+    "rounds": 1,
+    "min_dimension_score": 4
+  }
+}

@@ -30,6 +30,10 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "peaks", "box": [...], "focus": "2023",                     # mountains; the height is the value
      "items": [{"name": "2014", "value": 41, "label": "41"}, {"name": "2023", "value": 286, "bare": true}]}
     {"material": "river", "box": [...], "items": [{"value": 100}, {"value": 34, "color": "accent"}]}  # its width is the value
+    {"material": "track", "box": [...], "unit": "天", "ticks": true, "scale": 23,  # a transit line; left to right is the value
+     "items": [{"name": "工商", "value": 3}, {"name": "消防", "value": 5, "line": 2}], "rest": 15}   # rest: the dashed part not travelled
+    {"material": "merge", "box": [...], "main": "工商", "stops": [0.2, 0.6, 1],    # lines that become one
+     "items": [{"name": "工商"}, {"name": "消防", "line": 2}]}
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
     {"material": "overprint", "box": [...], "share": 0.4}                    # two circles; the overlap is 40% of each
@@ -899,6 +903,130 @@ def draw_river(s: Sheet) -> None:
         s.fill(polygon([(px, bank(at)[0]) for at, px in edge] + [(px, bank(at)[1]) for at, px in reversed(edge)]), color)
 
 
+RAIL, RING = 26.0, 7.0  # how thick a transit line and the ring of a station are
+
+
+def rail(points: list[Point], radius: float = 34.0) -> str:
+    """The centre line of a transit line: straight runs at 0, 45 or 90 degrees, rounded where it turns."""
+    path = f"M{_n(points[0][0])} {_n(points[0][1])}"
+    for before, corner, after in zip(points, points[1:], points[2:]):
+        reach = min(radius, math.dist(before, corner) / 2, math.dist(corner, after) / 2)
+        (ax, ay), (bx, by) = ((corner[0] + (p[0] - corner[0]) * reach / math.dist(p, corner), corner[1] + (p[1] - corner[1]) * reach / math.dist(p, corner)) for p in (before, after))
+        path += f"L{_n(ax)} {_n(ay)}Q{_n(corner[0])} {_n(corner[1])} {_n(bx)} {_n(by)}"
+    return path + f"L{_n(points[-1][0])} {_n(points[-1][1])}"
+
+
+def _run(s: Sheet, points: list[Point], color: str, width: float = RAIL) -> None:
+    s.parts.append(f'<path d="{rail(points)}" fill="none" stroke="{color}" stroke-width="{_n(width)}"/>')
+
+
+def _station(s: Sheet, x: float, y: float, r: float = 21.0) -> None:
+    s.parts.append(f'<circle cx="{_n(x)}" cy="{_n(y)}" r="{_n(r)}" fill="#FFFFFF" stroke="{s.theme.text}" stroke-width="{_n(RING)}"/>')
+
+
+def _line_color(s: Sheet, item: dict[str, Any]) -> str:
+    number = item.get("line", 1)
+    if isinstance(number, bool) or not isinstance(number, int) or not 1 <= number <= 1 + len(s.theme.context_ramp):
+        raise TextureError(f"line 要是 1–{1 + len(s.theme.context_ramp)} 的整数，1 是主线")
+    return (s.accent, *s.theme.context_ramp)[number - 1]
+
+
+def draw_track(s: Sheet) -> None:
+    """One trip from left to right: every stretch is as long as its value, and a new line starts at each station."""
+    from page_visuals import text_width  # noqa: PLC0415
+
+    x, y, w, h = s.box
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 1 <= len(items) <= 7 or not all(isinstance(i, dict) for i in items):
+        raise TextureError("items 要有 1–7 段路")
+    values = [i.get("value") for i in items]
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or v <= 0 for v in values):
+        raise TextureError("每段路的 value 要是大于 0 的数字")
+    rest = s.number("rest", 0, 0, 1e9)
+    total = sum(values) + rest
+    scale = s.number("scale", total, 1e-9, 1e12)
+    if total > scale * 1.0001:
+        raise TextureError(f"整条线合计 {total:g}，超过了 scale {scale:g}；两条线要比长短时，scale 都写最长那条的合计")
+    pad = 21.0 + RING / 2  # the end stations stay inside the box
+    unit = (w - 2 * pad) / scale
+    named = any(i.get("name") for i in items)
+    climb = s.number("climb", 60 if len(items) > 1 else 0, 0, 160)
+    need = climb + 2 * pad + (named + (named and climb > 0)) * 40
+    if h < need:
+        raise TextureError(f"box 高度至少要 {math.ceil(need)}")
+    high = y + (h - climb) / 2
+    levels = [high + (climb if i % 2 == 0 else 0) for i in range(len(items))] if len(items) > 1 else [y + h / 2 + (20 if named else 0)]
+    ticks = bool(s.raw.get("ticks"))
+    if ticks and (any(v != int(v) for v in values) or unit < 22):
+        raise TextureError("ticks 是一个白点一个单位：value 要是整数，而且每个单位至少 22px 宽")
+    at, height, spots, stations, words = x + pad, levels[0], [], [(x + pad, levels[0])], []
+    for item, value, level in zip(items, values, levels):
+        end, slope = at + value * unit, abs(level - height)
+        if end - at < slope + 24:
+            raise TextureError(f"「{item.get('name') or value}」这段太短，放不下转弯；调小 climb 或加宽 box")
+        _run(s, [(at, height), (at + slope, level), (end, level)] if slope else [(at, level), (end, level)], _line_color(s, item))
+        if ticks:
+            for step in range(1, int(value)):
+                along = step * unit
+                spots.append((at + along, height + (level - height) * min(1.0, along / slope) if slope else level, 5.0))
+        if item.get("name"):
+            text = f"{item['name']} {item.get('label') or f'{value:g} ' + str(s.raw.get('unit') or '')}".strip()
+            below = climb > 0 and level > high
+            words.append(((at + slope + end) / 2, level + 52 if below else level - 32, text, end - at - slope))
+        at, height = end, level
+        stations.append((at, height))
+    if rest:
+        s.parts.append(f'<path d="M{_n(at)} {_n(height)}L{_n(at + rest * unit)} {_n(height)}" fill="none" stroke="{s.theme.rule}" stroke-width="10" stroke-dasharray="1 22" stroke-linecap="round"/>')
+        if s.raw.get("rest_end", True):
+            stations.append((at + rest * unit, height))
+    if spots:
+        s.fill(dots(spots), "#FFFFFF")
+    for sx, sy in stations:
+        _station(s, sx, sy)
+    for cx, ty, text, room in words:
+        size = s.number("size", 26, 20, 40)
+        if text_width(text, size, bold=True) > room + 40:
+            raise TextureError(f"「{text}」比这段路还宽；写短一点，或加宽 box")
+        s.text(cx, ty, text, size, s.theme.text, 900, "middle")
+
+
+def draw_merge(s: Sheet) -> None:
+    """Several lines run into the main one, and it goes on alone from stop to stop: one line for one thing merged."""
+    from page_visuals import text_width  # noqa: PLC0415
+
+    x, y, w, h = s.box
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 2 <= len(items) <= 7 or not all(isinstance(i, dict) for i in items):
+        raise TextureError("items 要有 2–7 条线")
+    names = [str(i.get("name") or "") for i in items]
+    main = str(s.raw.get("main") or names[len(names) // 2])
+    if main not in names:
+        raise TextureError(f"main「{main}」不在 items 里")
+    stops = s.raw.get("stops") or [1]
+    if not isinstance(stops, list) or len(stops) > 6 or any(isinstance(v, bool) or not isinstance(v, (int, float)) or not 0 <= v <= 1 for v in stops) or stops != sorted(set(stops)):
+        raise TextureError("stops 是 1–6 个站的位置，0 是并线处，1 是终点，从小到大")
+    gap = (h - 60) / (len(items) - 1)
+    if gap < RAIL + 12:
+        raise TextureError(f"{len(items)} 条线挤在一起了；box 高度至少要 {math.ceil((RAIL + 12) * (len(items) - 1) + 60)}")
+    keep = names.index(main)
+    rows = [y + 30 + gap * i for i in range(len(items))]
+    room = max(text_width(n, 26, bold=True) for n in names)
+    left = x + (room + 18 if room else 0)
+    joined = left + s.number("lead", 90, 40, 600) + max(abs(r - rows[keep]) for r in rows)
+    end = x + w - 32
+    if joined + 60 > end:
+        raise TextureError("box 太窄，并线以后没有地方走了")
+    for i in sorted(range(len(items)), key=lambda i: (i == keep, -abs(i - keep))):
+        drop = abs(rows[i] - rows[keep])
+        bend = joined - max(abs(r - rows[keep]) for r in rows)
+        path = [(left, rows[i]), (bend, rows[i]), (bend + drop, rows[keep]), (min(end, bend + drop + 50), rows[keep])] if drop else [(left, rows[i]), (joined + (end - joined) * stops[-1], rows[i])]
+        _run(s, path, _line_color(s, items[i]))
+        if names[i]:
+            s.text(x, rows[i] + 9, names[i], 26, s.theme.text, 900)
+    for stop in stops:
+        _station(s, joined + (end - joined) * stop, rows[keep], 28.0 if stop == 0 else 21.0)
+
+
 def draw_seats(s: Sheet) -> None:
     """A fan of seats, one cell for one: the dark ones are the ends of the back rows, the same number left and right."""
     x, y, w, h = s.box
@@ -1066,7 +1194,7 @@ def draw_overprint(s: Sheet) -> None:
 
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
-    "scissor": draw_scissor, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
+    "scissor": draw_scissor, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
 }
 
 
@@ -1115,6 +1243,10 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
         {"name": name if value in (41, 286) else "", "value": value, **({"label": str(value)} if value in (41, 286) else {})} for name, value in zip(map(str, range(2014, 2024)), (41, 58, 66, 97, 120, 158, 190, 214, 251, 286))]}),
     "river": ("水从浊到清，越走越宽", {"box": [0, 250, 1280, 220], "items": [{"value": 20, "color": "mud"}, {"value": 45, "color": "line"}, {"value": 90}]}),
+    "track": ("五个窗口跑完，一共二十三天", {"unit": "天", "ticks": True, "box": [64, 260, 1152, 220], "items": [
+        {"name": "工商", "value": 3}, {"name": "消防", "value": 5, "line": 2}, {"name": "卫生", "value": 4, "line": 3}, {"name": "街道", "value": 6, "line": 4}, {"name": "税务", "value": 5, "line": 5}]}),
+    "merge": ("五条线并成一条", {"main": "工商", "stops": [0, 0.5, 1], "box": [64, 230, 1152, 280], "items": [
+        {"name": "消防", "line": 2}, {"name": "卫生", "line": 3}, {"name": "工商"}, {"name": "街道", "line": 4}, {"name": "税务", "line": 5}]}),
     "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),
 }
