@@ -1,0 +1,747 @@
+{
+  "deck": "m15-pixel-training",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "material",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "学完能独立完成一次低风险变更的发布：先准备好退路，再往前走。",
+      "content_units": [
+        "u02",
+        "u03"
+      ],
+      "fit_reason": "小人身边立着存档旗，前面才是坑。",
+      "content": {
+        "headline": "先存个档，再往前跳",
+        "support": [
+          "新员工培训 · 入职 30 天内",
+          "如何安全地发布一次线上变更"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "kicker",
+        "subtitle"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "kicker",
+            "role": "secondary"
+          },
+          {
+            "id": "subtitle",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "开场问：谁已经自己发过线上？旗就是回滚点，整套都会用到它。",
+      "copy": {
+        "headline": "先存个档，再往前跳",
+        "hero": "先存个档，再往前跳",
+        "support": [
+          "新员工培训 · 入职 30 天内",
+          "如何安全地发布一次线上变更"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "先存个档，再往前跳",
+        "feeling": "好奇",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "小人身边立着存档旗，前面才是坑"
+      }
+    },
+    {
+      "id": "02_incidents",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "去年 47 次线上事故中 29 次（62%）由变更引起，其中 21 次跳过了流程。",
+      "content_units": [
+        "u04"
+      ],
+      "fit_reason": "四十七块砖堆在路上，红的是跳过流程的二十一块。",
+      "content": {
+        "headline": "事故大多是自己改出来的",
+        "support": [
+          "去年 47 次线上事故，29 次由变更引起",
+          "其中 21 次跳过了流程"
+        ]
+      },
+      "hierarchy": [
+        "metric",
+        "headline",
+        "incidents-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "incidents-diagram",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "停一下，让大家数一数红砖。跳过的可能只是一步。",
+      "copy": {
+        "headline": "事故大多是自己改出来的",
+        "hero": "62%",
+        "support": [
+          "去年 47 次线上事故，29 次由变更引起",
+          "其中 21 次跳过了流程"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "62%",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "四十七块砖堆在路上，红的是跳过流程的二十一块"
+      },
+      "derived": [
+        {
+          "value": "18",
+          "expr": "47 - 29",
+          "from": [
+            "u04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03_why",
+      "role": "content",
+      "archetype": "statement",
+      "message": "流程不是为了慢，而是为了让出错时损失可控。",
+      "content_units": [
+        "u05"
+      ],
+      "fit_reason": "小人摔进坑里，点线把它送回上一面旗。",
+      "content": {
+        "headline": "流程不是为了慢，是让损失可控",
+        "support": [
+          "摔下去，只退回上一面旗"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "support"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "support",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "旗越密，摔一次退得越少。",
+      "copy": {
+        "headline": "流程不是为了慢，是让损失可控",
+        "hero": "是让损失可控",
+        "support": [
+          "摔下去，只退回上一面旗"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "是让损失可控",
+        "feeling": "释然",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "小人摔进坑里，点线把它送回上一面旗"
+      }
+    },
+    {
+      "id": "04_five",
+      "role": "content",
+      "archetype": "process-flow",
+      "message": "发布五步法：写变更单、代码审查、预发验证、灰度发布、发布后观察。",
+      "content_units": [
+        "u06"
+      ],
+      "fit_reason": "五级台阶一级比一级高，每级放着这一步要做的事。",
+      "content": {
+        "headline": "发布五步，一步一关",
+        "support": [
+          "写变更单",
+          "代码审查",
+          "预发验证",
+          "灰度发布",
+          "发布后观察"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "steps-diagram",
+        "step1",
+        "step2",
+        "step3",
+        "step4",
+        "step5"
+      ],
+      "density": "dense",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "steps-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "step1",
+            "role": "supporting"
+          },
+          {
+            "id": "step2",
+            "role": "supporting"
+          },
+          {
+            "id": "step3",
+            "role": "supporting"
+          },
+          {
+            "id": "step4",
+            "role": "supporting"
+          },
+          {
+            "id": "step5",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "变更单写三样：改了什么、影响哪些服务、如何回滚。没有回滚方案的变更单不会被批准。",
+      "copy": {
+        "headline": "发布五步，一步一关",
+        "hero": "发布五步，一步一关",
+        "support": [
+          "写变更单",
+          "代码审查",
+          "预发验证",
+          "灰度发布",
+          "发布后观察"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "发布五步，一步一关",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "五级台阶一级比一级高，每级放着这一步要做的事"
+      }
+    },
+    {
+      "id": "05_review",
+      "role": "content",
+      "archetype": "diagram-topology",
+      "message": "普通变更至少 1 名同组工程师批准；涉及支付、鉴权、数据迁移的要 2 名。",
+      "content_units": [
+        "u06"
+      ],
+      "fit_reason": "坑有几格，就要几个同事各垫一块砖。",
+      "content": {
+        "headline": "普通改动，一人点头；要紧的，两人点头",
+        "support": [
+          "至少 1 名同组工程师批准，就能往下走",
+          "涉及支付、鉴权、数据迁移",
+          "2 名批准，其中 1 名是模块负责人"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "headline2",
+        "one-diagram",
+        "two-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "headline2",
+            "role": "secondary"
+          },
+          {
+            "id": "one-diagram",
+            "role": "supporting"
+          },
+          {
+            "id": "two-diagram",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "问现场：改短信模板要几个人？改支付回调要几个人？",
+      "copy": {
+        "headline": "普通改动，一人点头；要紧的，两人点头",
+        "hero": "要紧的，两人点头",
+        "support": [
+          "至少 1 名同组工程师批准，就能往下走",
+          "涉及支付、鉴权、数据迁移",
+          "2 名批准，其中 1 名是模块负责人"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "要紧的，两人点头",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "坑有几格，就要几个同事各垫一块砖"
+      }
+    },
+    {
+      "id": "06_canary",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "灰度节奏：5% 观察 30 分钟，50% 观察 30 分钟，再全量。",
+      "content_units": [
+        "u06",
+        "u09"
+      ],
+      "fit_reason": "一百块砖的桥，分三段放人，每段尽头一面旗。",
+      "content": {
+        "headline": "一段一段放人过桥",
+        "support": [
+          "5%",
+          "全量",
+          "看 30 分钟",
+          "再看 30 分钟",
+          "再盯 2 小时",
+          "没看够时间就全量，是常见错误"
+        ]
+      },
+      "hierarchy": [
+        "bridge-diagram",
+        "headline",
+        "rule"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "bridge-diagram",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "rule",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "一块砖就是 1% 的流量。每到一面旗先停，看指标。",
+      "copy": {
+        "headline": "一段一段放人过桥",
+        "hero": "50%",
+        "support": [
+          "5%",
+          "全量",
+          "看 30 分钟",
+          "再看 30 分钟",
+          "再盯 2 小时",
+          "没看够时间就全量，是常见错误"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "50%",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一百块砖的桥，分三段放人，每段尽头一面旗"
+      }
+    },
+    {
+      "id": "07_rollback",
+      "role": "content",
+      "archetype": "three-pillar",
+      "message": "错误率 +0.5 个百分点、P99 延迟 +20%、核心转化 -1%，任何一条越线就回滚。",
+      "content_units": [
+        "u08"
+      ],
+      "fit_reason": "平路上冒出两堆红砖、塌下一个坑，小人都在往回走。",
+      "content": {
+        "headline": "路面一变样，就往回跳",
+        "support": [
+          "错误率 +0.5 个百分点",
+          "P99 延迟 +20%",
+          "核心转化 −1%"
+        ]
+      },
+      "hierarchy": [
+        "metric",
+        "headline",
+        "m1",
+        "m2",
+        "m3",
+        "road-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "m1",
+            "role": "supporting"
+          },
+          {
+            "id": "m2",
+            "role": "supporting"
+          },
+          {
+            "id": "m3",
+            "role": "supporting"
+          },
+          {
+            "id": "road-diagram",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "都是和发布前比。核心转化看下单和支付成功率。",
+      "copy": {
+        "headline": "路面一变样，就往回跳",
+        "hero": "有一条越线，马上回滚",
+        "support": [
+          "错误率 +0.5 个百分点",
+          "P99 延迟 +20%",
+          "核心转化 −1%"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "有一条越线，马上回滚",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "平路上冒出两堆红砖、塌下一个坑，小人都在往回走"
+      }
+    },
+    {
+      "id": "08_redlines",
+      "role": "content",
+      "archetype": "three-pillar",
+      "message": "三条红线：周五 16:00 后与节前不发布、窗口内不改库结构、回滚无需批准。",
+      "content_units": [
+        "u07"
+      ],
+      "fit_reason": "一周的最后一格是红的，数据库最底下一层是红的，回旗的路是空的。",
+      "content": {
+        "headline": "两处不碰，一处不等",
+        "support": [
+          "周五 16:00 以后不发布",
+          "节假日前一天也不发布",
+          "发布窗口内不改数据库结构",
+          "怀疑有问题直接回滚，不用等任何人批准"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "lines-diagram",
+        "line1",
+        "line2",
+        "line3"
+      ],
+      "density": "dense",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "lines-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "line1",
+            "role": "supporting"
+          },
+          {
+            "id": "line2",
+            "role": "supporting"
+          },
+          {
+            "id": "line3",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "紧急修复除外，需要值班经理批准。",
+      "copy": {
+        "headline": "两处不碰，一处不等",
+        "hero": "两处不碰，一处不等",
+        "support": [
+          "周五 16:00 以后不发布",
+          "节假日前一天也不发布",
+          "发布窗口内不改数据库结构",
+          "怀疑有问题直接回滚，不用等任何人批准"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "两处不碰，一处不等",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一周的最后一格是红的，数据库最底下一层是红的，回旗的路是空的"
+      }
+    },
+    {
+      "id": "09_small",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "去年有 8 次事故来自一行配置改动，起因是以为改动很小就跳过预发。",
+      "content_units": [
+        "u09"
+      ],
+      "fit_reason": "八个只有一格宽的小坑，每个坑底一块红砖。",
+      "content": {
+        "headline": "坑再小，照样会掉下去",
+        "support": [
+          "次事故，来自一行配置改动",
+          "以为“改动很小”，就跳过了预发"
+        ]
+      },
+      "hierarchy": [
+        "metric",
+        "headline",
+        "holes-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "holes-diagram",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "一行配置也要走预发。",
+      "copy": {
+        "headline": "坑再小，照样会掉下去",
+        "hero": "8 次",
+        "support": [
+          "次事故，来自一行配置改动",
+          "以为“改动很小”，就跳过了预发"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "8",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "八个只有一格宽的小坑，每个坑底一块红砖"
+      }
+    },
+    {
+      "id": "10_order",
+      "role": "content",
+      "archetype": "statement",
+      "message": "正确顺序永远是：先回滚，再复盘。",
+      "content_units": [
+        "u09",
+        "u07"
+      ],
+      "fit_reason": "小人先从坑里跳出来，红砖留在坑底。",
+      "content": {
+        "headline": "先回滚，再复盘",
+        "support": [
+          "人先上来，原因回头再查"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "support"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "support",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "先止血再查因。请全班一起念一遍。",
+      "copy": {
+        "headline": "先回滚，再复盘",
+        "hero": "先回滚，再复盘",
+        "support": [
+          "人先上来，原因回头再查"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "先回滚，再复盘",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "小人先从坑里跳出来，红砖留在坑底"
+      }
+    },
+    {
+      "id": "11_practice",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "最后 10 分钟，每人在沙箱里完成一次完整发布，并故意触发一次回滚。",
+      "content_units": [
+        "u10"
+      ],
+      "fit_reason": "小人从一面旗跳向另一面旗，坑还在，这次敢跳了。",
+      "content": {
+        "headline": "现在，自己走一遍",
+        "support": [
+          "最后 10 分钟，在沙箱里",
+          "完成一次完整发布",
+          "再故意触发一次回滚"
+        ],
+        "cta": "在沙箱里完成一次发布和一次回滚"
+      },
+      "hierarchy": [
+        "headline",
+        "cta"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "cta",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "先发一次，再退一次，两样都做过才算会。",
+      "copy": {
+        "headline": "现在，自己走一遍",
+        "hero": "现在，自己走一遍",
+        "support": [
+          "最后 10 分钟，在沙箱里",
+          "完成一次完整发布",
+          "再故意触发一次回滚"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "现在，自己走一遍",
+        "feeling": "温暖",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "小人从一面旗跳向另一面旗，坑还在，这次敢跳了"
+      }
+    }
+  ]
+}

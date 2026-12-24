@@ -490,6 +490,9 @@
             "process": {
               "type": "number"
             },
+            "game": {
+              "type": "number"
+            },
             "young": {
               "type": "number"
             },
