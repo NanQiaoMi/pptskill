@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F6F5F0"/>
+<g id="headline" data-pptx-bounds="60 44 1160 80"><text x="64" y="102" font-size="50" font-weight="900" fill="#1A1C20">二十三天的路，现在四天走完</text></g>
+<g id="before" data-pptx-bounds="60 146 700 44"><text x="64" y="180" font-size="26" font-weight="700" fill="#1A1C20">原来：五个窗口，23 天</text></g>
+<g id="before-diagram" data-pptx-bounds="64 204 1152 210">
+    <path d="M88.5 339L232.4 339" fill="none" stroke="#D62A2A" stroke-width="26"/>
+    <path d="M232.4 339L268.3 303Q292.4 279 326.4 279L472.2 279" fill="none" stroke="#1660B0" stroke-width="26"/>
+    <path d="M472.2 279L508.1 315Q532.2 339 566.2 339L664 339" fill="none" stroke="#1A7F4E" stroke-width="26"/>
+    <path d="M664 339L699.9 303Q724 279 758 279L951.7 279" fill="none" stroke="#F0B400" stroke-width="26"/>
+    <path d="M951.7 279L987.7 315Q1011.7 339 1045.7 339L1191.5 339" fill="none" stroke="#7A3E98" stroke-width="26"/>
+    <path d="M131.5 339a5.00 5.00 0 1 0 10.00 0a5.00 5.00 0 1 0 -10.00 0ZM179.4 339a5.00 5.00 0 1 0 10.00 0a5.00 5.00 0 1 0 -10.00 0ZM275.3 291a5.00 5.00 0 1 0 10.00 0a5.00 5.00 0 1 0 -10.00 0ZM323.3 279a5.00 5.00 0 1 0 10.00 0a5.00 5.00 0 1 0 -10.00 0ZM371.2 279a5.00 5.00 0 1 0 10.00 0a5.00 5.00 0 1 0 -10.00 0ZM419.2 279a5.00 5.00 0 1 0 10.00 0a5.00 5.00 0 1 0 -10.00 0ZM515.1 327a5.00 5.00 0 1 0 10.00 0a5.00 5.00 0 1 0 -10.00 0ZM563.1 339a5.00 5.00 0 1 0 10.00 0a5.00 5.00 0 1 0 -10.00 0ZM611 339a5.00 5.00 0 1 0 10.00 0a5.00 5.00 0 1 0 -10.00 0ZM706.9 291a5.00 5.00 0 1 0 10.00 0a5.00 5.00 0 1 0 -10.00 0ZM754.9 279a5.00 5.00 0 1 0 10.00 0a5.00 5.00 0 1 0 -10.00 0ZM802.8 279a5.00 5.00 0 1 0 10.00 0a5.00 5.00 0 1 0 -10.00 0ZM850.8 279a5.00 5.00 0 1 0 10.00 0a5.00 5.00 0 1 0 -10.00 0ZM898.8 279a5.00 5.00 0 1 0 10.00 0a5.00 5.00 0 1 0 -10.00 0ZM994.7 327a5.00 5.00 0 1 0 10.00 0a5.00 5.00 0 1 0 -10.00 0ZM1042.6 339a5.00 5.00 0 1 0 10.00 0a5.00 5.00 0 1 0 -10.00 0ZM1090.6 339a5.00 5.00 0 1 0 10.00 0a5.00 5.00 0 1 0 -10.00 0ZM1138.5 339a5.00 5.00 0 1 0 10.00 0a5.00 5.00 0 1 0 -10.00 0Z" fill="#FFFFFF"/>
+    <circle cx="88.5" cy="339" r="21" fill="#FFFFFF" stroke="#1A1C20" stroke-width="7"/>
+    <circle cx="232.4" cy="339" r="21" fill="#FFFFFF" stroke="#1A1C20" stroke-width="7"/>
+    <circle cx="472.2" cy="279" r="21" fill="#FFFFFF" stroke="#1A1C20" stroke-width="7"/>
+    <circle cx="664" cy="339" r="21" fill="#FFFFFF" stroke="#1A1C20" stroke-width="7"/>
+    <circle cx="951.7" cy="279" r="21" fill="#FFFFFF" stroke="#1A1C20" stroke-width="7"/>
+    <circle cx="1191.5" cy="339" r="21" fill="#FFFFFF" stroke="#1A1C20" stroke-width="7"/>
+    <text x="160.4" y="391" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="900" fill="#1A1C20" text-anchor="middle">工商 3 天</text>
+    <text x="382.3" y="247" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="900" fill="#1A1C20" text-anchor="middle">消防 5 天</text>
+    <text x="598.1" y="391" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="900" fill="#1A1C20" text-anchor="middle">卫生 4 天</text>
+    <text x="837.8" y="247" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="900" fill="#1A1C20" text-anchor="middle">街道 6 天</text>
+    <text x="1101.6" y="391" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="900" fill="#1A1C20" text-anchor="middle">税务 5 天</text>
+  </g>
+<g id="after-diagram" data-pptx-bounds="64 460 1152 64">
+    <path d="M88.5 492L280.3 492" fill="none" stroke="#D62A2A" stroke-width="26"/>
+    <path d="M280.3 492L1191.5 492" fill="none" stroke="#B9BBB8" stroke-width="10" stroke-dasharray="1 22" stroke-linecap="round"/>
+    <path d="M131.5 492a5.00 5.00 0 1 0 10.00 0a5.00 5.00 0 1 0 -10.00 0ZM179.4 492a5.00 5.00 0 1 0 10.00 0a5.00 5.00 0 1 0 -10.00 0ZM227.4 492a5.00 5.00 0 1 0 10.00 0a5.00 5.00 0 1 0 -10.00 0Z" fill="#FFFFFF"/>
+    <circle cx="88.5" cy="492" r="21" fill="#FFFFFF" stroke="#1A1C20" stroke-width="7"/>
+    <circle cx="280.3" cy="492" r="21" fill="#FFFFFF" stroke="#1A1C20" stroke-width="7"/>
+    <circle cx="1191.5" cy="492" r="21" fill="#FFFFFF" stroke="#1A1C20" stroke-width="7"/>
+  </g>
+<g id="after" data-pptx-bounds="60 546 400 56"><text x="64" y="582" font-size="26" font-weight="700" fill="#1A1C20">现在：一个窗口，4 天</text></g>
+<g id="metric" data-pptx-bounds="700 526 520 150"><text x="1212" y="640" font-size="120" font-weight="900" fill="#1A1C20" text-anchor="end">19<tspan font-size="50" dx="10">天不用再跑</tspan></text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="60 672 620 32"><text x="64" y="692" font-size="20" font-weight="500" fill="#1A1C20">相邻两点隔一天，线长按天数画，虚线是省下的；虚构示例</text></g>
+</svg>

@@ -1,0 +1,160 @@
+{
+  "name": "线路图",
+  "description": "把一件事画成一张线路图：线是一条责任线或一个阶段，站是一步，换乘是交接，从左到右的长度就是时间，终点是结果。",
+  "preset": "metro",
+  "tier": "flagship",
+  "dna_doc": "references/styles/metro.md",
+  "engine": {
+    "visual_style": "soft-rounded",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#F6F5F0",
+    "text": "#1A1C20",
+    "muted": "#1A1C20",
+    "accent": "#D62A2A",
+    "surface": "#FFFFFF",
+    "border": "#B9BBB8"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Sans SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 26,
+    "roles": {
+      "display": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 104,
+        "line_height": 1.2
+      },
+      "heading": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 50,
+        "line_height": 1.2
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 500,
+        "tracking": 0,
+        "size_px": 26,
+        "line_height": 1.5
+      },
+      "numeric": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 120,
+        "line_height": 1.0
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 500,
+        "tracking": 0,
+        "size_px": 20,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "粗线、圆站和换乘环：线只走横、竖、45 度，转弯处是圆角；站是白心黑圈，白点是中间小站；同一颜色在整套里只代表同一条线。平涂，不渐变",
+  "image_direction": "Flat transit-diagram drawing of one single real process from the material, thick lines of one even width running only horizontally, vertically or at 45 degrees with rounded bends, round white stations with black rings, warm white ground (#F6F5F0), exactly five line colours: red (#D62A2A), blue (#1660B0), green (#1A7F4E), yellow (#F0B400), purple (#7A3E98), more than half the picture left empty, no trains, no city names, no route numbers, no operator logos, not the map of any real city, no text or watermarks.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "红线是主线，从封面一直走到结尾，其他颜色各代表一个部门或阶段",
+    "从左到右的长度就是时间，一段路一个白点一天，不走的那段画成灰色虚线",
+    "换乘站就是交接：两条线在大圆环里相遇",
+    "几条线并成一条：合并、统一收口",
+    "把线放大成一条宽带，标题写在带子里"
+  ],
+  "forbidden": [
+    "禁止使用任何真实城市地铁的标志、线路号牌、站名和地图",
+    "禁止只靠颜色区分线路，每条线都要直接标字",
+    "禁止在黄线上写字，也禁止用线路颜色写正文",
+    "禁止横、竖、45 度以外的角度和尖角转弯",
+    "禁止没有含义的线；一条线至少代表一个部门、阶段或人",
+    "禁止渐变、投影、描边线和小火车插图",
+    "禁止正文小于 24px 或图注小于 20px"
+  ],
+  "motion_language": "material",
+  "reference_images": [],
+  "kit": {
+    "order": 13,
+    "summary": "一件事画成一张线路图，线长就是时间、换乘就是交接，适合流程优化、跨部门协作、路线图和客户旅程",
+    "chart": {
+      "context": "#1660B0",
+      "context_line": "#1660B0",
+      "context_ramp": [
+        "#1660B0",
+        "#1A7F4E",
+        "#F0B400",
+        "#7A3E98"
+      ],
+      "bar_max": 30.0,
+      "rx": 15.0,
+      "focus_size": 32.0,
+      "line_width": 10.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 2.0,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "ring",
+      "link_width": 10
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: warm white ground, the same five line colours, one even line width, round white stations with black rings, no trains, no logos, no text",
+    "recommend": {
+      "process": 5,
+      "case-study": 1,
+      "keynote": 0.5,
+      "training": 0.5,
+      "tech-talk": 0.5,
+      "product-launch": -0.5,
+      "exec-report": 0,
+      "pitch": -1,
+      "formal": -4,
+      "culture": -3,
+      "history": -2,
+      "nature": -1.5,
+      "gala": -1.5,
+      "howto": 0,
+      "method": 0.5,
+      "young": 0.5,
+      "school": -0.5,
+      "dense-data": -1.5,
+      "some-data": 0.5,
+      "few-numbers": 0,
+      "quotes": -1,
+      "tone-reflective": -2.5,
+      "tone-warm": -0.5,
+      "tone-dramatic": 0,
+      "tone-instructional": 1,
+      "tone-rigorous": 0.5,
+      "no-images": 1
+    }
+  }
+}

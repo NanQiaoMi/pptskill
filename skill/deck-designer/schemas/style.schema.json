@@ -487,6 +487,9 @@
             "nature": {
               "type": "number"
             },
+            "process": {
+              "type": "number"
+            },
             "young": {
               "type": "number"
             },

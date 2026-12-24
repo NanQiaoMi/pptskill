@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F6F5F0"/>
+<g id="back-loop" data-pptx-role="decoration" data-pptx-bounds="0 60 1280 640"><path d="M-20 590L1000 590Q1060 590 1102.4 547.6L1147.6 502.4Q1190 460 1190 400L1190 280Q1190 220 1147.6 177.6L1102.4 132.4Q1060 90 1000 90L540 90Q480 90 437.6 132.4L392.4 177.6Q350 220 350 280L350 400Q350 460 392.4 502.4L437.6 547.6Q480 590 540 590L620 590" fill="none" stroke="#D62A2A" stroke-width="44"/><circle cx="560" cy="590" r="44" fill="#FFFFFF" stroke="#1A1C20" stroke-width="13"/><circle cx="1125" cy="525" r="34" fill="#FFFFFF" stroke="#1A1C20" stroke-width="11"/><text x="1068" y="522" font-size="28" font-weight="900" fill="#1A1C20" text-anchor="end">发现少一张</text></g>
+<g id="headline" data-pptx-bounds="440 170 600 316"><text x="452" y="300" font-size="112" font-weight="900" fill="#1A1C20">缺一张纸，<tspan x="452" dy="140">从头再来</tspan></text></g>
+<g id="support" data-pptx-bounds="616 632 604 56"><text x="620" y="676" font-size="28" font-weight="700" fill="#1A1C20">材料不齐，就得回第一个窗口重新取号</text></g>
+<g id="station" data-pptx-bounds="480 646 130 40"><text x="560" y="676" font-size="28" font-weight="900" fill="#1A1C20" text-anchor="middle">取号</text></g>
+</svg>

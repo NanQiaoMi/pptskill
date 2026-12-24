@@ -3892,6 +3892,89 @@ def _flagship_qinglv_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _metro_lines(lines: Sequence[tuple[Sequence[tuple[float, float]], str, float]], stations: Sequence[tuple[float, float, float]] = (), stops: Sequence[tuple[float, float]] = (), ink: str = "") -> str:
+    """Transit lines with rounded bends, small white stops on them, and ringed stations on top."""
+    import texture_kit  # noqa: PLC0415 - only this style draws with it
+
+    parts = [f'  <path d="{texture_kit.rail(list(points))}" fill="none" stroke="{color}" stroke-width="{width:g}"/>' for points, color, width in lines]
+    if stops:
+        parts.append(f'  <path d="{texture_kit.dots([(x, y, 6) for x, y in stops])}" fill="#FFFFFF"/>')
+    parts += [f'  <circle cx="{x:g}" cy="{y:g}" r="{r:g}" fill="#FFFFFF" stroke="{ink}" stroke-width="{max(6, round(r * 0.3))}"/>' for x, y, r in stations]
+    return "\n".join(parts)
+
+
+def _flagship_metro_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import chart_kit  # noqa: PLC0415
+
+    p = _palette(style)
+    blue, green, yellow, purple = chart_kit.build_theme(style).context_ramp[:4]
+    size = next((s for s in (100, 60) if len(_wrap_text(sample.title, 500, s, max_lines=9)) <= (2 if s == 100 else 3)), 46)
+    title = _wrap_text(sample.title, 500, size, max_lines=4)
+    step = round(size * 1.24)
+    bottom = 72 + step * len(title)
+    subtitle = _wrap_text(sample.subtitle, 440, 26, max_lines=2)
+    lines = [
+        ([(600, 740), (600, 370), (700, 270), (700, -20)], blue, 26), ([(1300, 130), (1000, 130), (810, 320), (810, 740)], green, 26),
+        ([(960, -20), (960, 440), (1080, 560), (1300, 560)], yellow, 26), ([(1070, -20), (1070, 410), (1160, 500), (1300, 500)], purple, 26),
+        ([(96, 604), (400, 604), (520, 484), (740, 484), (880, 344), (1196, 344)], p["accent"], 26),
+    ]
+    stations = [(96, 604, 24), (300, 604, 17), (600, 484, 30), (810, 414, 30), (960, 344, 30), (1070, 344, 30), (1196, 344, 24)]
+    stops = [(200, 604), (460, 544), (700, 130), (810, 620), (1190, 560), (1230, 500), (1190, 130)]
+    parts = [
+        _group("map", (0, 0, 1280, 720), _metro_lines(lines, stations, stops, p["text"]), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (60, 50, 580 if size > 90 else 520, bottom - 42), _text_lines(64, 60 + size, size, p["text"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (60, bottom + 16, 460, 92), _text_lines(68, bottom + 48, 26, p["text"], subtitle, line_step=38, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _metro_headline(style: dict[str, Any], text: str) -> str:
+    return _group("headline", (60, 44, 1160, 80), _text(64, 102, 46, _palette(style)["text"], _one_line(text, 1140, 46), weight=900, font_family=_role_font_stack(style, "heading")))
+
+
+def _flagship_metro_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    names = ("Trade", "Fire", "Health", "Street", "Tax") if english else ("工商", "消防", "卫生", "街道", "税务")
+    before, after = ("Before: five counters, 23 days", "Now: one counter, 4 days") if english else ("原来：五个窗口，23 天", "现在：一个窗口，4 天")
+    unit, saved = ("d", "days saved") if english else ("天", "天不用再跑")
+    note = "One day between two stops; the dashed part is saved. Sample figures for style comparison only" if english else "相邻两点隔一天，虚线是省下的；示例数据，仅用于比较风格"
+    body = _role_font_stack(style, "body")
+    items = [{"name": n, "value": v, "line": i} for i, (n, v) in enumerate(zip(names, (3, 5, 4, 6, 5)), 1)]
+    width = 760 if english else 640
+    parts = [
+        _metro_headline(style, sample.points[0] or sample.content_heading),
+        _group("before", (60, 146, 700, 44), _text(64, 180, 26, p["text"], before, weight=700, font_family=body)),
+        _ink_material(style, material="track", id="before-diagram", box=[64, 204, 1152, 210], unit=unit, ticks=True, scale=23, items=items),
+        _ink_material(style, material="track", id="after-diagram", box=[64, 460, 1152, 64], scale=23, rest=19, ticks=True, items=[{"value": 4}]),
+        _group("after", (60, 546, 480, 56), _text(64, 582, 26, p["text"], after, weight=700, font_family=body)),
+        _group("metric", (560, 526, 660, 148), _text(1212, 636, 30, p["text"], saved, weight=900, anchor="end", font_family=body) + "\n" + _text(1212 - _text_width(saved, 30) - 14, 636, 110, p["text"], "19", weight=900, anchor="end", font_family=_role_font_stack(style, "numeric"))),
+        _group("footer", (60, 676, width + 400, 30), _text(64, 698, 20, p["text"], note, weight=500, font_family=body), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_metro_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import chart_kit  # noqa: PLC0415
+
+    p = _palette(style)
+    blue, green, yellow, purple = chart_kit.build_theme(style).context_ramp[:4]
+    body, y = _role_font_stack(style, "body"), 300.0
+    lines = [([(-20, y + d * 56), (96, y + d * 56), (96 + abs(d) * 56, y), (300, y)], color, 26) for d, color in ((-2, blue), (-1, green), (1, yellow), (2, purple))]
+    lines.append(([(-20, y), (1130, y)], p["accent"], 26))
+    columns = [(228, 312), (564, 312), (900, 320)]
+    points = [text for text in sample.points if text][:3]
+    parts = [
+        _metro_headline(style, sample.content_heading),
+        _group("merge-diagram", (0, 160, 1280, 280), _metro_lines(lines, [(258, y, 28), (594, y, 21), (930, y, 21), (1130, y, 21)], (), p["text"])),
+        *(
+            _group(f"point{i}", (x - 4, 470, w, 170), _text_lines(x, 510, 26, p["text"], _wrap_text(text, w - 16, 26, max_lines=3), line_step=42, weight=700, font_family=body))
+            for i, ((x, w), text) in enumerate(zip(columns, points), 1)
+        ),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -3905,6 +3988,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "art-deco": (_flagship_deco_cover, _flagship_deco_data, _flagship_deco_media),
     "bauhaus": (_flagship_bauhaus_cover, _flagship_bauhaus_data, _flagship_bauhaus_media),
     "qinglv": (_flagship_qinglv_cover, _flagship_qinglv_data, _flagship_qinglv_media),
+    "metro": (_flagship_metro_cover, _flagship_metro_data, _flagship_metro_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
