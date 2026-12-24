@@ -9,10 +9,10 @@
     "mode": "narrative"
   },
   "palette": {
-    "bg": "#FFFFFF",
+    "bg": "#FFFCF2",
     "text": "#111114",
     "muted": "#5E5E68",
-    "accent": "#E6006E",
+    "accent": "#E0006B",
     "surface": "#ECEBEF",
     "border": "#111114"
   },
@@ -73,7 +73,7 @@
     }
   },
   "shape_language": "所有画面由分镜格组成：白格、7px 黑框、直角；同一页的格子有大有小，格缝 14px，停顿处的格缝可以放到半页宽。人物只用没有五官的剪影、一只手和一两件物件。平涂，黑色块要大，洋红只给一处重点",
-  "image_direction": "Flat black-and-white panel drawing of one real everyday object or one hand from the material, thick even black outlines (#111114) on plain white (#FFFFFF), large solid black areas, magenta (#E6006E) only on the single thing that matters, straight-edged panel borders, speed lines pointing at the subject, at least one panel left almost empty, people only as plain faceless silhouettes, no existing comic characters, no imitation of any artist or publisher, no speech in the picture, no sound-effect lettering, no text or watermarks.",
+  "image_direction": "Flat black-and-white panel drawing of one real everyday object or one hand from the material, thick even black outlines (#111114) on plain white (#FFFCF2), large solid black areas, magenta (#E0006B) only on the single thing that matters, straight-edged panel borders, speed lines pointing at the subject, at least one panel left almost empty, people only as plain faceless silhouettes, no existing comic characters, no imitation of any artist or publisher, no speech in the picture, no sound-effect lettering, no text or watermarks.",
   "image_edge_fade": false,
   "signature_moves": [
     "格子的面积等于时间或分量，最要紧的那格最大",
