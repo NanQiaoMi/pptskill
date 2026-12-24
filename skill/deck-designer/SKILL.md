@@ -415,7 +415,7 @@ $PY "$SKILL_DIR/scripts/engine.py" validate-animations "$DECK"
 $PY "$SKILL_DIR/scripts/preview_motion.py" "$DECK" -o "$DECK/preview/index.html"
 ```
 
-先按 `references/visual-review.md` 第 5 节「动画检查表」自查一遍，再打开 `preview/index.html`，让用户审查真实 SVG 入场顺序、节奏、切换与 Morph 补间。标着「预演看不出这种效果」的，请用户以 PowerPoint 播放为准。
+先按 `references/visual-review.md` 第 5 节「动画检查表」自查一遍，再打开 `preview/index.html`，让用户审查真实 SVG 入场顺序、节奏、切换与 Morph 补间。标着「预演看不出这种效果」的，请用户以 PowerPoint 播放为准。请用户看稿时可用 `engine.py review "$DECK"`：页面、选稿、动画和问题都在 `review/index.html` 里，意见能一键复制成清单。
 
 **⛔ G3：用户确认页面与动画后再导出。** 需调动效时改 `storyboard.json` 的 `motion` 或动态语言参数再重编译，不手改 `animations.json`。
 
@@ -545,6 +545,7 @@ $PY "$SKILL_DIR/scripts/engine.py" g4-verify "$DECK" --md "$DECK/validation/visu
 | ⑤–⑥ 引语、观点、章节页 | `references/type-art.md` | 4 种文字画面的做法与限制 |
 | ⑤–⑥ 封面与重点页 | `references/visual-ideas.md` | 画面立意的写法、5 种画法与反例 |
 | ⑥ 需要手工感画面时 | `references/textures.md` | 7 种画材（网点、笔触、淡墨、刀痕、剪边、叠层线稿、放射线）的数据格式 |
+| ②–⑦ 请用户看稿 | `references/review-desk.md` | 看稿页面的用法，收到修改清单后怎么改 |
 | ⑥b 动效 | `references/motion/README.md`（已在阶段 ⑤ 加载，按需复核） | 动效编译、预演与 G3 验收 |
 | ⑦b 自检与评审 | `references/qa-checklist.md` + `references/visual-review.md` | 三层自检、8 维评分锚点与反注水规则 |
 

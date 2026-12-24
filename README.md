@@ -143,6 +143,7 @@ export DECK="$PWD/work/flowos-launch"
 - **G2 风格**：默认从 9 套旗舰风格中选 3 套并排对比（每套 封面 + 数据/KPI + 图文 3 张样稿）；确认后才定稿 `style.json`。
 - **G3 页面与动画**：看真实 SVG、时间轴、Morph 补间；动画太花/太慢时改
   `storyboard.json` 或动态语言参数，不手改 `animations.json`。
+- **看稿**：`engine.py review <deck>` 把样稿、选稿、动画和检查结果放进一个本地网页，意见一键复制成修改清单，不联网、不上传。
 - **G4 终审**：`quality-check`、`deck_lint` 0 error（审美 warning 须修复或写入 `qa-report.md` 说明）；本地字体截图 → `visual_review.py` 8 维评审 PASS（单页 ≥ 4.0、单项 ≥ 3、整套 ≥ 4.2；最多自动返工 2 轮）；`attribution_guard.py` 退出 0；用户确认。
 
 ---
@@ -248,6 +249,7 @@ work/<deck>/
 ├── svg_output/*.svg
 ├── notes/*.md
 ├── exports/*.pptx
+├── review/index.html              # engine.py review：看稿、对比、写意见并复制修改清单
 ├── preview/index.html
 ├── snapshots/contact_sheet.png
 ├── validation/deck_lint.json

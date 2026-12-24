@@ -2936,6 +2936,15 @@ def _command_suggest_ideas(args: argparse.Namespace) -> int:
     return visual_idea.run(args)
 
 
+def _command_review(args: argparse.Namespace) -> int:
+    import review_desk  # noqa: PLC0415
+
+    index = review_desk.build(args.deck_dir)
+    print(f"看稿页面：{index}")
+    print("在浏览器里打开它；意见只存在那个浏览器里，复制修改清单后再关闭。")
+    return 0
+
+
 def _command_page_variants(args: argparse.Namespace) -> int:
     import page_variants  # noqa: PLC0415
 
@@ -3367,6 +3376,12 @@ def build_parser() -> argparse.ArgumentParser:
     step.add_argument("--choose", action="append", metavar="SLIDE=LETTER", help="Keep a draft, e.g. 01=B")
     variants_cmd.add_argument("--json", action="store_true")
     variants_cmd.set_defaults(func=_command_page_variants)
+
+    review_cmd = subparsers.add_parser(
+        "review", help="Build review/index.html: pages, drafts, styles, motion and check results on one local page"
+    )
+    review_cmd.add_argument("deck_dir")
+    review_cmd.set_defaults(func=_command_review)
 
     g4_ver = subparsers.add_parser(
         "g4-verify",
