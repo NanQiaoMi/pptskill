@@ -1113,7 +1113,7 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
-        {"name": name, "value": value, **({"label": str(value)} if value in (41, 286) else {})} for name, value in zip(map(str, range(2014, 2024)), (41, 58, 66, 97, 120, 158, 190, 214, 251, 286))]}),
+        {"name": name if value in (41, 286) else "", "value": value, **({"label": str(value)} if value in (41, 286) else {})} for name, value in zip(map(str, range(2014, 2024)), (41, 58, 66, 97, 120, 158, 190, 214, 251, 286))]}),
     "river": ("水从浊到清，越走越宽", {"box": [0, 250, 1280, 220], "items": [{"value": 20, "color": "mud"}, {"value": 45, "color": "line"}, {"value": 90}]}),
     "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),
