@@ -62,6 +62,7 @@ deck 目录不叫 `eval-<id>` 时，`score` / `freeze` 要加 `--case <id>`。
 .venv/bin/python evals/cold_start.py tally ~/deck-cold/judge-1
 ```
 
+- 只想看内容判断时，`kit` 加 `--until storyboard`：做到分镜就停，不画页面。
 - 打的是**第一轮**画面：新会话在评审和返工之前留一份 `first_round/`，与旧结果口径一致。
 - 评分表没填完、分数不是 1–5 的整数、没写看到了什么，都不出结果。
 - 目标：首轮均分 ≥ 4.4；视觉载体和留白 ≥ 4.0；任一维度比 PR F 低不超过 0.1；比检查点低不超过 0.15；编造数字、漏掉必留事实、lint 错误都是 0。

@@ -34,6 +34,11 @@ def test_kit_holds_the_request_and_the_skill_and_nothing_from_before(tmp_path: P
     assert all(item in task for item in case["brief"]["must_keep"]) and "first_round/svg_output" in task
 
 
+def test_kit_can_stop_at_the_storyboard(tmp_path: Path) -> None:
+    task = (cold_start.build_kit("launch", tmp_path / "kit", tools=(), until="storyboard") / "TASK.md").read_text("utf-8")
+    assert "只做到分镜" in task and "first_round" not in task and ".pptx`。" not in task
+
+
 def test_kit_forgets_commands_that_point_back_to_the_repository(tmp_path: Path) -> None:
     (tmp_path / "pip").write_text(f"#!{ROOT}/.venv/bin/python\n", encoding="utf-8")
     (tmp_path / "other").write_text("#!/bin/sh\n", encoding="utf-8")

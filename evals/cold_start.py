@@ -36,14 +36,20 @@ PILLARS = ("image_integration", "whitespace_breathing")
 # ---------------------------------------------------------------- kit
 
 
-def request_text(case: dict[str, Any]) -> str:
+TO_THE_END = """4. 所有页面第一次画完、机器检查也通过以后，**在开始视觉评审之前**，把 `work/deck/svg_output` 复制成 `work/deck/first_round/svg_output`，之后不再改动这份副本。
+5. 接着照常评审、返工、导出。"""
+TO_THE_STORYBOARD = """4. 这次**只做到分镜**：`content_map.json`、`outline.md`、`style.json`、`storyboard.json` 都写好，并通过 Skill 要求的校验。
+5. 到此停下，不画页面，不做动画，不导出。"""
+
+
+def request_text(case: dict[str, Any], *, until: str = "end") -> str:
     """The request in the words of a person, with the answers they would give in the interview."""
     b = case["brief"]
     keep = "\n".join(f"- {item}" for item in b["must_keep"])
     pages = b["slide_count"]
     return f"""# 请帮我做一份 PPT
 
-材料是 `input.md`，请用 `skill/deck-designer/SKILL.md` 里的流程，从头做到能交付的 `.pptx`。
+材料是 `input.md`，请用 `skill/deck-designer/SKILL.md` 里的流程，{"从头做到分镜" if until == "storyboard" else "从头做到能交付的 `.pptx`"}。
 
 - 标题：{b["title"]}
 - 用途：{PURPOSES.get(b["purpose"], b["purpose"])}（`{b["purpose"]}`）
@@ -61,8 +67,7 @@ def request_text(case: dict[str, Any]) -> str:
 1. 我不在旁边。需要我确认的地方，请选你最推荐的方案继续，并在 `skill-feedback.md` 里记下选了什么、为什么。
 2. 只使用这个文件夹里的东西：Skill 用这里的 `skill/`，不要用电脑上安装的同名 Skill，不要读文件夹以外的文件，也不要查找以前的稿子。不联网，不生成图片。
 3. 作品放在 `work/deck/`。Python 用 `.venv/bin/python`；`skill/`、`vendor/`、`.venv/`、`.fonts/` 只读，不要修改。
-4. 所有页面第一次画完、机器检查也通过以后，**在开始视觉评审之前**，把 `work/deck/svg_output` 复制成 `work/deck/first_round/svg_output`，之后不再改动这份副本。
-5. 接着照常评审、返工、导出。
+{TO_THE_STORYBOARD if until == "storyboard" else TO_THE_END}
 6. 全程在 `skill-feedback.md` 里如实记录：哪一步卡住了、哪里绕了路、哪些说明互相矛盾或找不到、你有没有违反 Skill 自己的要求。每条写明是哪个文件或命令。没有问题就写没有。
 """
 
@@ -83,7 +88,7 @@ def _forget_repository(folder: Path) -> None:
             path.unlink()
 
 
-def build_kit(case_id: str, out: Path, *, tools: tuple[str, ...] = TOOLS) -> Path:
+def build_kit(case_id: str, out: Path, *, tools: tuple[str, ...] = TOOLS, until: str = "end") -> Path:
     case = run_eval.load_case(case_id)
     out = out.resolve()
     if out == REPO_ROOT or REPO_ROOT in out.parents:
@@ -104,12 +109,12 @@ def build_kit(case_id: str, out: Path, *, tools: tuple[str, ...] = TOOLS) -> Pat
     _forget_repository(out / ".venv" / "bin")
     (out / "work").mkdir()
     shutil.copy2(case["input_path"], out / "input.md")
-    (out / "TASK.md").write_text(request_text(case), encoding="utf-8")
+    (out / "TASK.md").write_text(request_text(case, until=until), encoding="utf-8")
     return out
 
 
 def cmd_kit(args: argparse.Namespace) -> int:
-    print(build_kit(args.case, Path(args.out)))
+    print(build_kit(args.case, Path(args.out), until=args.until))
     return 0
 
 
@@ -321,6 +326,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(required=True)
     p = sub.add_parser("kit", help="material, request and Skill in a folder of their own")
     p.add_argument("case", choices=run_eval.list_cases())
+    p.add_argument("--until", choices=("end", "storyboard"), default="end", help="storyboard: stop before any page is drawn")
     p.add_argument("--out", required=True)
     p.set_defaults(func=cmd_kit)
     p = sub.add_parser("packet", help="nameless pages for the judge")

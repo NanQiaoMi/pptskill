@@ -66,7 +66,13 @@
         "focal": "为什么好文档胜过十场同步会议",
         "feeling": "好奇",
         "reading_path": "headline→subtitle",
-        "whitespace": "generous"
+        "whitespace": "generous",
+        "visual_idea": {
+          "meaning": "把话写下来，比再开一场会更安静也更清楚",
+          "image": "晨光里摊开的本子和一杯茶，桌边没有人",
+          "why": "空着的桌边是没有开的会，摊开的纸页是写好的文档",
+          "source_unit": "u01"
+        }
       },
       "visual": {
         "carrier": "image",
@@ -462,7 +468,13 @@
         "focal": "阅读即对齐",
         "feeling": "专注",
         "reading_path": "headline→standfirst→body",
-        "whitespace": "balanced"
+        "whitespace": "balanced",
+        "visual_idea": {
+          "meaning": "动笔的时候，思考才真正发生",
+          "image": "一只手正在纸上落笔的特写",
+          "why": "落笔的手是写作，正在成形的字是被补全的逻辑",
+          "source_unit": "u05"
+        }
       },
       "visual": {
         "carrier": "image",
