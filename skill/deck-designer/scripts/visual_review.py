@@ -1978,7 +1978,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_packet = sub.add_parser(
         "packet",
-        help="Build validation/review_packet/ with side-by-side PNGs, 25% strip, and review_packet.md.",
+        help="Build validation/review_packet/ with side-by-side PNGs, 25%% strip, and review_packet.md.",
     )
     p_packet.add_argument("deck_dir", type=Path, help="Deck working directory")
     p_packet.add_argument(

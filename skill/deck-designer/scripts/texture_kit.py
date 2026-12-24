@@ -23,6 +23,8 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "dimension", "box": [...], "unit": "年", "mark": 30, "focus": "座面",
      "items": [{"name": "座面", "value": 6, "repeat": 5}, {"name": "后腿", "value": 40}]}
     {"material": "rays", "box": [...], "count": 100, "lit": 34}
+    {"material": "rays", "box": [...], "count": 60, "lit": 42, "full": true}  # a whole ring, clockwise from twelve
+    {"material": "seats", "box": [...], "count": 1200, "lit": 1032}         # one cell for one person
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
     {"material": "overprint", "box": [...], "share": 0.4}                    # two circles; the overlap is 40% of each
@@ -53,7 +55,7 @@ if str(SCRIPT_DIR) not in sys.path:
 Point = tuple[float, float]
 W, H = 1280.0, 720.0
 MAX_DOTS = 3000
-BAR_TEXTURES = ("halftone", "brush", "carve", "scissor")
+BAR_TEXTURES = ("halftone", "brush", "carve", "scissor", "flute")
 
 
 class TextureError(ValueError):
@@ -239,6 +241,13 @@ def bar_texture(kind: str, box: tuple[float, float, float, float], seed: str, st
             end = min(length - 3, start + length * rnd.uniform(0.15, 0.5))
             if end - start > 8:
                 marks.append(cut(at(start, over), at(end, over + rnd.uniform(-1, 1)), rnd.uniform(0.8, 2.2)))
+    elif kind == "flute":  # straight grooves along the bar, closed at both ends, so the length stays whole
+        lines = max(1, round(thick / 16) - 1)
+        for i in range(lines):
+            over = thick * (i + 1) / (lines + 1)
+            start, end = 10.0, length - 10.0
+            if end - start > 12:
+                marks.append(polygon([at(start, over - 1.2), at(end, over - 1.2), at(end, over + 1.2), at(start, over + 1.2)]))
     else:  # scissor: only the long sides are cut unevenly
         for side in (0.0, thick):
             count = max(2, round(length / 110))
@@ -703,12 +712,13 @@ def draw_rays(s: Sheet) -> None:
     count, lit = s.raw.get("count", 100), s.raw.get("lit", 0)
     if not all(isinstance(v, int) and not isinstance(v, bool) for v in (count, lit)) or not 8 <= count <= 120 or not 0 <= lit <= count:
         raise TextureError("count 要是 8–120 的整数，lit 是其中发亮的根数")
-    outer = min(w / 2, h)
-    cx, cy, inner = x + w / 2, y + h, outer * 0.5
-    step = math.pi / count
+    full = s.raw.get("full", False)  # a whole ring that fills clockwise from twelve, or a half ring from the left
+    outer = min(w, h) / 2 if full else min(w / 2, h)
+    cx, cy, inner = x + w / 2, y + h / 2 if full else y + h, outer * 0.5
+    step = (2 if full else 1) * math.pi / count
 
     def ray(index: int, reach: float, width: float) -> str:
-        a = math.pi + step * (index + 0.5)
+        a = (-math.pi / 2 if full else math.pi) + step * (index + 0.5)
         half = step * width / 2
         return polygon([(cx + r * math.cos(t), cy + r * math.sin(t)) for r, t in ((inner, a - half), (reach, a - half), (reach, a + half), (inner, a + half))])
 
@@ -716,6 +726,54 @@ def draw_rays(s: Sheet) -> None:
         s.fill("".join(ray(i, outer * 0.86, 0.35) for i in range(lit, count)), s.theme.context_line)
     if lit:
         s.fill("".join(ray(i, outer, 0.7) for i in range(lit)), s.color("accent"))
+
+
+def fan_rows(count: int, rows: list[float]) -> list[int]:
+    """``count`` split over rows in proportion to their length; the parts always add up to ``count``."""
+    whole, done, out = sum(rows), 0.0, [0]
+    for row in rows:
+        done += row
+        out.append(round(count * done / whole))
+    return [b - a for a, b in zip(out, out[1:])]
+
+
+def draw_seats(s: Sheet) -> None:
+    """A fan of seats, one cell for one: the dark ones are the ends of the back rows, the same number left and right."""
+    x, y, w, h = s.box
+    count, lit = s.raw.get("count"), s.raw.get("lit", 0)
+    if not all(isinstance(v, int) and not isinstance(v, bool) for v in (count, lit)) or not 40 <= count <= 2000 or not 0 <= lit <= count:
+        raise TextureError("count 要是 40–2000 的整数，lit 是其中亮起的格数")
+    low = math.radians(12)  # where a row ends, measured from the floor
+    outer = min(w / 2 / math.cos(low), h / (1 - 0.48 * math.sin(low)))
+    inner, aisle, span = outer * 0.48, 0.055, math.pi - 2 * low - 0.055
+    cx, cy = x + w / 2, y + outer
+
+    def shape(n: int) -> tuple[float, list[float]]:
+        pitch = (outer - inner) / n
+        radii = [inner + pitch * i for i in range(n)]
+        return pitch / (sum(radii) * span / count), radii
+
+    _, radii = min((shape(n) for n in range(2, 25)), key=lambda c: abs(c[0] - 2.0))
+    deep = (outer - inner) / len(radii) * 0.7
+    if sum(radii) * span / count < 4 or deep < 7:
+        raise TextureError("放不下：格子会小到数不清，加大 box 或让一格代表 10 个")
+    seats = fan_rows(count, radii)
+    dark = count - lit
+    back = next((k for k in range(1, len(seats)) if dark <= 0.5 * sum(seats[-k:])), len(seats))
+    empty = [0] * (len(seats) - back) + fan_rows(dark, [float(n) for n in seats[-back:]])
+    on: list[str] = []
+    off: list[str] = []
+    for radius, total, gone in zip(radii, seats, empty):
+        step = span / total
+        air = min(1.7 / radius, step * 0.25)
+        for index in range(total):
+            a = math.pi - low - step * index - (aisle if index >= (total + 1) // 2 else 0)
+            ring = [(cx + r * math.cos(t), cy - r * math.sin(t)) for r, t in (
+                (radius, a - air / 2), (radius + deep, a - air / 2), (radius + deep, a - step + air / 2), (radius, a - step + air / 2))]
+            (off if index < (gone + 1) // 2 or index >= total - gone // 2 else on).append(polygon(ring))
+    for cells, color in ((off, s.theme.context), (on, s.color("accent"))):
+        if cells:
+            s.fill("".join(cells), color)
 
 
 def drop(cx: float, cy: float, radius: float, rnd: random.Random) -> list[tuple[str, float]]:
@@ -846,7 +904,7 @@ def draw_overprint(s: Sheet) -> None:
 
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
-    "scissor": draw_scissor, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
+    "scissor": draw_scissor, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
 }
 
 
@@ -890,6 +948,7 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
         {"name": "蒸煮", "value": 9, "label": "9 天"}, {"name": "抄纸", "value": 16, "label": "16 天"}]}),
     "seal": ("一方印，只刻一个字", {"text": "等", "box": [592, 320, 96, 96]}),
     "overprint": ("两种墨叠在一起，才有第三种颜色", {"share": 0.34, "box": [200, 190, 880, 400]}),
+    "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),
 }
 

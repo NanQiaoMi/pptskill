@@ -256,7 +256,7 @@ def glyph(p: Page) -> None:
     baseline = (TOP + p.bottom) / 2 + high / 2
     x = m - 0.04 * size
     p.big(x, baseline, word, size, t.accent, decoration=False, ink=(m, baseline - high, x + w, baseline + 0.02 * size))
-    p.statement(x + w + 64, W - m, bottom=baseline + 10, sizes=(44, 40, 36, 32), max_lines=4)
+    p.statement(x + w + 68, W - m, bottom=baseline + 10, sizes=(44, 40, 36, 32), max_lines=4)
 
 
 RECIPES: dict[str, Callable[[Page], None]] = {"crop": crop, "contrast": contrast, "vertical": vertical, "glyph": glyph}

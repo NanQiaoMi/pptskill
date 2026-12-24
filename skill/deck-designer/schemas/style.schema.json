@@ -350,7 +350,7 @@
               "minimum": 2
             },
             "texture": {
-              "enum": ["halftone", "brush", "carve", "scissor"],
+              "enum": ["halftone", "brush", "carve", "scissor", "flute"],
               "description": "Material of texture_kit for bars and columns; their size stays exact"
             },
             "gradient": {
@@ -476,6 +476,9 @@
               "type": "number"
             },
             "school": {
+              "type": "number"
+            },
+            "gala": {
               "type": "number"
             },
             "young": {

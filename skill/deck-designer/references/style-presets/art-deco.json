@@ -1,0 +1,156 @@
+{
+  "name": "装饰艺术",
+  "description": "像三十年代的戏院：墨绿底、纯色金、酒红幕布，左右对称，光从一点放射；台阶、扇形和放射线都数得出数目。",
+  "preset": "art-deco",
+  "tier": "flagship",
+  "dna_doc": "references/styles/art-deco.md",
+  "engine": {
+    "visual_style": "vintage-poster",
+    "mode": "showcase"
+  },
+  "palette": {
+    "bg": "#0F3B34",
+    "text": "#F6EAD0",
+    "muted": "#F6EAD0",
+    "accent": "#DDB25A",
+    "surface": "#8C2232",
+    "border": "#558C7B"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 72,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Source Serif 4",
+    "cjk": "Noto Serif SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 24,
+    "roles": {
+      "display": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 900,
+        "tracking": 0.12,
+        "size_px": 104,
+        "line_height": 1.15
+      },
+      "heading": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 900,
+        "tracking": 0.04,
+        "size_px": 54,
+        "line_height": 1.2
+      },
+      "body": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 700,
+        "tracking": 0.0,
+        "size_px": 24,
+        "line_height": 1.5
+      },
+      "numeric": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 900,
+        "tracking": 0.0,
+        "size_px": 160,
+        "line_height": 1.0
+      },
+      "caption": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 700,
+        "tracking": 0.0,
+        "size_px": 20,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "左右对称的几何大块：台阶、扇形、放射线、拱门；边缘挺直，纯色平涂；金色只画光和主体，不描金框，不用渐变假金属",
+  "image_direction": "Flat 1930s stage-poster geometry of one single real thing from the material, strictly symmetrical, stepped and fan shapes, light radiating from one point, only these flat colours: deep green (#0F3B34), darker green (#082621), flat gold (#DDB25A), ivory (#F6EAD0), wine red (#8C2232), no gradients, no metallic shine, no outlines, no frames, no people's faces, no text or watermarks, not in the manner of any named artist.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "一件真实的东西居中对称，标题长在它身上：招牌、门、舞台",
+    "光从一点放射，光的多少就是进展",
+    "扇形座位：一格代表一个，亮的格数就是数字",
+    "整圈放射线：六十根亮四十二根",
+    "地上地下两座台阶，高度按数值"
+  ],
+  "forbidden": [
+    "禁止渐变、高光和假金属",
+    "禁止每页套金框、角花和菱形分隔",
+    "禁止不对称的主体，禁止没有数目含义的放射线",
+    "禁止酒红写字或铺在绿底上写小字",
+    "禁止复刻任何现成的海报或建筑",
+    "禁止正文小于 22px 或图注小于 20px"
+  ],
+  "motion_language": "apple",
+  "reference_images": [],
+  "kit": {
+    "order": 10,
+    "summary": "墨绿、纯色金和酒红，左右对称、光从一点放射，适合年会、颁奖、周年庆和高端品牌",
+    "chart": {
+      "context": "#558C7B",
+      "context_line": "#558C7B",
+      "context_ramp": [
+        "#A9C2B0",
+        "#558C7B",
+        "#3D7465",
+        "#2E6355"
+      ],
+      "bar_max": 72.0,
+      "rx": 0.0,
+      "focus_size": 32.0,
+      "line_width": 5.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 2.0,
+      "max_items": 6,
+      "texture": "flute"
+    },
+    "diagram": {
+      "marker": "square",
+      "link_width": 3,
+      "centered": true
+    },
+    "centered": true,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: flat 1930s stage geometry, strict symmetry, deep green, flat gold, ivory and wine red, light from one point, no gradients, no frames",
+    "recommend": {
+      "gala": 4.5,
+      "keynote": 0.5,
+      "product-launch": 0.5,
+      "case-study": -0.5,
+      "training": -3,
+      "exec-report": -3,
+      "pitch": -1.5,
+      "tech-talk": -3,
+      "culture": 0.5,
+      "history": 0.5,
+      "school": -1,
+      "howto": -3,
+      "formal": -4,
+      "dense-data": -3,
+      "some-data": -0.5,
+      "few-numbers": 0.5,
+      "tone-rigorous": -1.5,
+      "tone-reflective": -1,
+      "tone-dramatic": 1.5,
+      "tone-instructional": -1.5,
+      "reading": -1,
+      "no-images": 1
+    }
+  }
+}

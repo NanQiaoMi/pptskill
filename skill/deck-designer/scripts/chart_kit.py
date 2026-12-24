@@ -341,7 +341,12 @@ class Canvas:
     def width(self, text: str, size: float, *, bold: bool = False, number: bool = False) -> float:
         # Slack: PowerPoint and the engine's own estimate run wider than Chrome, serifs most of all.
         serif = number and self.theme.number_serif
-        slack = 1.16 if serif and "Serif SC" in self.theme.number_font else 1.1 if serif else 1.08 if "WenKai" in self.theme.body_font else 1.04  # WenKai: wider spaces and points
+        if serif:
+            slack = 1.16 if "Serif SC" in self.theme.number_font else 1.1
+        elif "WenKai" in self.theme.body_font:
+            slack = 1.08  # wider spaces and points
+        else:
+            slack = 1.1 if "Serif" in self.theme.body_font.split(",")[0] else 1.04
         return slack * page_visuals.text_width(text, size, serif=serif, bold=bold)
 
     def is_focus(self, name: str) -> bool:

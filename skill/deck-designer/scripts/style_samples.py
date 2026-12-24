@@ -3663,6 +3663,93 @@ def _flagship_papercut_media(style: dict[str, Any], sample: SampleContent) -> st
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _deco_boxes(rects: list[tuple[float, float, float, float]], color: str) -> str:
+    import texture_kit  # noqa: PLC0415 - only this style draws with it
+
+    d = "".join(texture_kit.polygon([(x, y), (x + w, y), (x + w, y + h), (x, y + h)]) for x, y, w, h in rects)
+    return f'  <path d="{d}" fill="{color}"/>'
+
+
+def _deco_centred(style: dict[str, Any], lines: list[str], size: int, y: float, color: str, *, role: str = "heading", weight: int = 900, step: float = 1.2, x: float = 640) -> str:
+    return "\n".join(
+        _text(x, y + index * size * step, size, color, line, weight=weight, anchor="middle", font_family=_role_font_stack(style, role))
+        for index, line in enumerate(lines)
+    )
+
+
+def _flagship_deco_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import texture_kit  # noqa: PLC0415
+
+    p, deep = _palette(style), "#082621"
+    size = next((n for n in (96, 76, 60, 48) if len(_wrap_text(sample.title, 800, n, max_lines=9)) == 1), 48)
+    lines = _wrap_text(sample.title, 800, size, max_lines=2)
+    page = [(0.0, 0.0), (1280.0, 0.0), (1280.0, 720.0), (0.0, 720.0)]
+    light = "".join(
+        texture_kit.polygon(texture_kit.overlap(page, [(640, 330), *((640 + 1500 * math.cos(math.radians(a)), 330 - 1500 * math.sin(math.radians(a))) for a in (n * 20 + 14, n * 20 + 4))]))
+        for n in range(9)
+    )
+    steps = [(560, 268), (430, 216), (300, 150), (180, 84), (76, 24)]
+    walls = [(640 - w / 2, y, w, (steps[n - 1][1] if n else 330) - y) for n, (w, y) in enumerate(steps)]
+    bulbs = "".join(texture_kit.polygon(texture_kit.circle(640 + (n - 5.5) * 76, 358, 8, 24)) for n in range(12))
+    subtitle = _wrap_text(sample.subtitle, 900, 26, max_lines=2)
+    parts = [
+        _group("light", (0, 0, 1280, 330), f'  <path d="{light}" fill="#17503F"/>', extra_attrs='data-pptx-role="decoration"'),
+        _group("sign", (180, 330, 920, 220), "\n".join([
+            _deco_boxes([(180, 330, 920, 212)], p["text"]), _deco_boxes([(180, 330, 920, 56)], p["surface"]),
+            _deco_boxes([(180, 542, 920, 8)], p["accent"]), f'  <path d="{bulbs}" fill="{p["accent"]}"/>',
+        ]), extra_attrs='data-pptx-role="decoration"'),
+        _group("tower-diagram", (360, 24, 560, 306), _deco_boxes(walls, deep) + "\n" + _deco_boxes([(x, y, w, 6) for x, y, w, _ in walls], p["accent"])),
+        _group("headline", (220, 390, 840, 150), _deco_centred(style, lines, size, 464 + size * 0.36 - (len(lines) - 1) * size * 0.58, deep, step=1.16)),
+        _group("subtitle", (150, 576, 980, 92), _deco_centred(style, subtitle, 26, 612, p["text"], role="body", weight=700, step=1.5)),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_deco_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    title = _one_line(sample.points[0] or sample.content_heading, 1000, 50)
+    unit = "tickets sold" if english else "张票已售出"
+    note = "1,200 seats, one cell each; lit cells are sold. Sample figures for style comparison only" if english else "全场 1,200 座，每格一座，亮的是已售；示例数据，仅用于比较风格"
+    number = (f'    <text x="640" y="578" font-size="120" font-weight="900" fill="{p["text"]}" text-anchor="middle">1,032</text>\n'
+              f'    <text x="640" y="630" font-size="28" font-weight="700" fill="{p["text"]}" text-anchor="middle">{unit}</text>\n')
+    seats = _ink_material(style, material="seats", id="seats-diagram", box=[128, 152, 1024, 490], count=1200, lit=1032)
+    parts = [
+        _group("headline", (120, 48, 1040, 80), _deco_centred(style, [title], 50, 104, p["text"])),
+        seats.replace("</g>", number + "  </g>"),
+        _group("footer", (120, 660, 1040, 36), _deco_centred(style, [note], 20, 686, p["text"], role="body", weight=700), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_deco_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import texture_kit  # noqa: PLC0415
+
+    p, deep = _palette(style), "#082621"
+    title = _one_line(sample.content_heading, 1000, 50)
+    points = [_one_line(text, 1000, 26) for text in sample.points if text][:3]
+    left, top, width, base = 390, 156, 500, 484
+    rays = []
+    for n in range(11):
+        ring = [(640.0, float(base))]
+        for t in (math.pi * (n + 0.22) / 11, math.pi * (n + 0.78) / 11):
+            reach = min(width / 2 / max(abs(math.cos(t)), 1e-6), (base - top) / math.sin(t))
+            ring.append((640 + reach * math.cos(t), base - reach * math.sin(t)))
+        rays.append(texture_kit.polygon(ring))
+    sun = texture_kit.polygon([(640 + 104 * math.cos(math.pi * n / 40), base - 104 * math.sin(math.pi * n / 40)) for n in range(41)])
+    drapes = [[(left if side < 0 else left + width, top), (640 + side * 96, top), (640 + side * 150, 250), (640 + side * 198, 350), (640 + side * 190, base), (left if side < 0 else left + width, base)] for side in (-1, 1)]
+    drape = "".join(texture_kit.polygon(ring) for ring in drapes)
+    parts = [
+        _group("headline", (120, 48, 1040, 80), _deco_centred(style, [title], 50, 104, p["text"])),
+        _group("stage-diagram", (left - 16, top - 12, width + 32, base - top + 26), "\n".join([
+            _deco_boxes([(left - 16, top - 12, width + 32, base - top + 24)], p["accent"]), _deco_boxes([(left, top, width, base - top)], deep),
+            f'  <path d="{"".join(rays)}" fill="{p["accent"]}"/>', f'  <path d="{sun}" fill="{p["text"]}"/>', f'  <path d="{drape}" fill="{p["surface"]}"/>',
+        ])),
+        _group("points", (120, 520, 1040, 160), _deco_centred(style, points, 26, 556, p["text"], role="body", weight=700, step=1.75)),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -3673,6 +3760,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "woodcut": (_flagship_woodcut_cover, _flagship_woodcut_data, _flagship_woodcut_media),
     "clear-manual": (_flagship_manual_cover, _flagship_manual_data, _flagship_manual_media),
     "papercut": (_flagship_papercut_cover, _flagship_papercut_data, _flagship_papercut_media),
+    "art-deco": (_flagship_deco_cover, _flagship_deco_data, _flagship_deco_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
