@@ -3892,6 +3892,85 @@ def _flagship_qinglv_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _pixel_sky(style: dict[str, Any], stars: tuple[tuple[int, int], ...], base: float = 0.0) -> str:
+    """Stars, and with ``base`` a few stepped hills far away; both sit on the same 8px grid as the figures."""
+    import texture_kit  # noqa: PLC0415 - only this style draws with it
+
+    p, parts = _palette(style), []
+    if base:
+        hills = {(i, -j) for cx, high, top in ((40, 13, 8), (58, 9, 6), (70, 17, 4)) for j in range(1, high + 1) for i in range(cx - top // 2 - high + j, cx + top // 2 + high - j) if 0 <= i < 80}
+        parts.append(f'  <path d="{texture_kit.pixels(hills, 16, 0, base)}" fill="{p["surface"]}"/>')
+    parts.append(f'  <path d="{texture_kit.pixels(stars, 8)}" fill="#8E92D6"/>')
+    return "\n".join(parts)
+
+
+def _pixel_sprite(style: dict[str, Any], name: str, x: float, feet: float, size: float = 8.0, color: str = "") -> str:
+    import chart_kit  # noqa: PLC0415
+    import texture_kit  # noqa: PLC0415
+
+    parts = texture_kit.sprite(name, x, feet - len(texture_kit.SPRITES[name]) * size, size, chart_kit.build_theme(style), color=color)
+    return "\n".join(f'  <path d="{d}" fill="{fill}"/>' for d, fill in parts)
+
+
+def _flagship_pixel_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    size = next((z for z in (104, 80, 60) if len(_wrap_text(sample.title, 900, z, max_lines=9)) <= 2), 48)
+    title = _wrap_text(sample.title, 900, size, max_lines=3)
+    step = round(size * 1.22)
+    bottom = 64 + step * len(title)
+    subtitle = _wrap_text(sample.subtitle, 860, 28, max_lines=2)
+    level = _ink_material(style, material="level", id="level-diagram", box=[0, 240, 1280, 480], tile=64, depth=2, cell=16, items=[{"land": 7, "hero": "walk"}, {"pit": 8}, {"land": 5, "flag": True}])
+    hearts = [_pixel_sprite(style, "heart", 1016 + 72 * i, 104, color="" if not i else p["surface"]) for i in range(3)]
+    scene = [_pixel_sky(style, ((118, 36), (140, 24), (152, 46), (100, 50), (24, 62), (126, 58)), 720), "\n".join(level.split("\n")[1:-1]), *hearts]
+    parts = [
+        _group("scene", (0, 0, 1280, 720), "\n".join(scene), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (60, 48, 920, bottom - 40), _text_lines(64, 64 + round(size * 0.92), size, p["text"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (60, bottom + 12, 900, 92), _text_lines(68, bottom + 46, 28, p["text"], subtitle, line_step=40, weight=500, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _pixel_headline(style: dict[str, Any], text: str) -> str:
+    return _group("headline", (60, 44, 1160, 80), _text(64, 102, 46, _palette(style)["text"], _one_line(text, 1140, 46), weight=900, font_family=_role_font_stack(style, "heading")))
+
+
+def _flagship_pixel_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    names = ("Level 1", "Level 2", "Level 3", "Level 4") if english else ("第一关", "第二关", "第三关", "第四关")
+    unit = "left after level 3, down from 91" if english else "人过了第三关，上一关还有 91 人"
+    note = "One brick is one player still in the game. Sample figures for style comparison only" if english else "一块砖是一个玩家，看每关之后还剩多少人；示例数据，仅用于比较风格"
+    body = _role_font_stack(style, "body")
+    items = [{"name": name, "value": value, **({} if value == 29 else {"label": str(value)})} for name, value in zip(names, (100, 91, 29, 24))]
+    label = "\n".join([
+        _pixel_sprite(style, "fall", 644, 428),
+        _text(780, 372, 240, p["accent"], "29", weight=900, font_family=_role_font_stack(style, "numeric")),
+        _text(788, 424, 26, p["text"], unit, weight=500, font_family=body),
+    ]) + "\n"
+    bricks = _ink_material(style, material="bricks", id="levels-diagram", box=[64, 152, 1152, 508], columns=10, gap=0.3, focus=names[2], items=items)
+    parts = [
+        _group("sky", (0, 0, 1280, 720), _pixel_sky(style, ((78, 24), (92, 16), (152, 18), (88, 62), (150, 56))), extra_attrs='data-pptx-role="decoration"'),
+        _pixel_headline(style, sample.points[0] or sample.content_heading),
+        bricks.replace("</g>", label + "  </g>"),
+        _group("footer", (60, 668, 1160, 34), _text(64, 692, 20, p["text"], note, weight=500, font_family=body), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_pixel_media(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    points = [_one_line(text, 1140, 26) for text in sample.points if text][:3]
+    level = _ink_material(style, material="level", id="level-diagram", box=[0, 144, 1280, 336], tile=32, depth=4, items=[
+        {"land": 6, "hero": "walk"}, {"pit": 6, "hero": "jump"}, {"land": 5}, {"pit": 10, "pad": 3, "hero": "stand"}, {"land": 13, "flag": True}])
+    parts = [
+        _group("sky", (0, 0, 1280, 720), _pixel_sky(style, ((96, 14), (118, 24), (146, 18), (76, 24)), 480), extra_attrs='data-pptx-role="decoration"'),
+        _pixel_headline(style, sample.content_heading),
+        level,
+        _group("points", (60, 508, 1160, 172), _text_lines(64, 550, 26, p["text"], points, line_step=50, weight=500, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -3905,6 +3984,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "art-deco": (_flagship_deco_cover, _flagship_deco_data, _flagship_deco_media),
     "bauhaus": (_flagship_bauhaus_cover, _flagship_bauhaus_data, _flagship_bauhaus_media),
     "qinglv": (_flagship_qinglv_cover, _flagship_qinglv_data, _flagship_qinglv_media),
+    "pixel": (_flagship_pixel_cover, _flagship_pixel_data, _flagship_pixel_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
@@ -3920,6 +4000,7 @@ _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
     "blueprint": "clear-manual",
     "paper-cut": "papercut",
     "ink-wash": "qinglv",
+    "pixel-art": "pixel",
 }
 
 

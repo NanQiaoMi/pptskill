@@ -30,6 +30,10 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "peaks", "box": [...], "focus": "2023",                     # mountains; the height is the value
      "items": [{"name": "2014", "value": 41, "label": "41"}, {"name": "2023", "value": 286, "bare": true}]}
     {"material": "river", "box": [...], "items": [{"value": 100}, {"value": 34, "color": "accent"}]}  # its width is the value
+    {"material": "bricks", "box": [...], "columns": 10, "focus": "第三关", "hero": "第三关",  # one brick for one
+     "items": [{"name": "第二关", "value": 91, "label": "91"}, {"name": "第三关", "value": 29, "lit": 21}]}
+    {"material": "level", "box": [...], "tile": 32, "depth": 5,              # a strip of level; a pit is exactly that many tiles wide
+     "items": [{"land": 6, "hero": "walk"}, {"pit": 10, "jump": 8, "pad": 2, "bricks": 12}, {"land": 4, "flag": true}]}
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
     {"material": "overprint", "box": [...], "share": 0.4}                    # two circles; the overlap is 40% of each
@@ -899,6 +903,193 @@ def draw_river(s: Sheet) -> None:
         s.fill(polygon([(px, bank(at)[0]) for at, px in edge] + [(px, bank(at)[1]) for at, px in reversed(edge)]), color)
 
 
+# --- pixel art: every shape is a set of cells on one grid, and all cells of a colour are one path
+
+SPRITES: dict[str, tuple[str, ...]] = {  # V hood, D its shadow, C face, K eyes, Y belt; P pole, R flag; X heart
+    "stand": (".V......V.", ".VV.VV.VV.", ".VVVVVVVV.", ".VCCCCCCV.", ".VCKCCKCV.", ".VCCCCCCV.", "..VVVVVV..", "..VYYYYV..", "..DD..DD.."),
+    "walk": (".V......V.", ".VV.VV.VV.", ".VVVVVVVV.", ".VCCCCCCV.", ".VCCKCKCV.", ".VCCCCCCV.", "..VVVVVVV.", "..VYYYYV..", ".DD...DD.."),
+    "jump": (".V......V.", ".VV.VV.VV.", "VVVVVVVVVV", "VVCCCCCCVV", ".VCCKCKCV.", ".VCCCCCCV.", "..VVVVVV..", "..VYYYYVD.", ".DD......."),
+    "fall": ("V.V....V.V", "V.VVVVVV.V", "VVVVVVVVVV", ".VCCCCCCV.", ".VCKCCKCV.", ".VCCKKCCV.", "..VVVVVV..", "..VYYYYV..", "..D....D.."),
+    "flag": ("PRRRR..", "PRRRRR.", "PRRRRRR", "PRRRRR.", "PRRRR..", "P......", "P......", "P......", "P......", "P......"),
+    "heart": (".XX.XX.", "XXXXXXX", "XXXXXXX", ".XXXXX.", "..XXX..", "...X..."),
+}
+HOOD, HOOD_SHADE, SUN = "#8F7BFF", "#5E4BC4", "#FFC93C"
+
+
+def pixels(cells: Iterable[tuple[int, int]], size: float, x: float = 0.0, y: float = 0.0) -> str:
+    """One path for a set of (column, row) cells; equal runs in neighbouring rows become one rectangle."""
+    rows: dict[int, set[int]] = {}
+    for column, row in cells:
+        rows.setdefault(row, set()).add(column)
+    runs: dict[tuple[int, int], list[int]] = {}
+    for row, columns in rows.items():
+        for column in columns:
+            if column - 1 not in columns:
+                end = column
+                while end in columns:
+                    end += 1
+                runs.setdefault((column, end), []).append(row)
+    out = []
+    for (a, b), lines in runs.items():
+        lines.sort()
+        for row in lines:
+            if row - 1 not in lines:
+                last = row
+                while last in lines:
+                    last += 1
+                out.append((row, a, f"M{_n(x + a * size)} {_n(y + row * size)}H{_n(x + b * size)}V{_n(y + last * size)}H{_n(x + a * size)}Z"))
+    return "".join(path for *_, path in sorted(out))
+
+
+def sprite(name: str, x: float, y: float, size: float, theme: Any, mirror: bool = False, color: str = "") -> list[tuple[str, str]]:
+    """A figure as (path, colour) pairs. ``x, y`` is the top left; ``color`` replaces the flag or the heart's own colour."""
+    from chart_kit import contrast  # noqa: PLC0415
+
+    light, dark = (theme.text, theme.bg) if contrast(theme.text, "#000000") > contrast(theme.bg, "#000000") else (theme.bg, theme.text)
+    colors = {"V": HOOD, "D": HOOD_SHADE, "C": light, "K": dark, "Y": SUN, "P": theme.text, "R": color or theme.context, "X": color or theme.accent}
+    art = [row[::-1] if mirror else row for row in SPRITES[name]]
+    return [(pixels([(i, j) for j, row in enumerate(art) for i, cell in enumerate(row) if cell == key], size, x, y), colors[key]) for key in colors if any(key in row for row in art)]
+
+
+def brick_wall(count: int, columns: int, x: float, base: float, size: float, first: int = 0) -> str:
+    """``count`` separate bricks, row by row from the floor, left to right; ``first`` skips the places already taken."""
+    side = size - 2
+    return "".join(
+        f"M{_n(x + i % columns * size + 1)} {_n(base - (i // columns + 1) * size + 1)}h{_n(side)}v{_n(side)}h-{_n(side)}Z" for i in range(first, first + count))
+
+
+def _whole(value: Any, low: int, high: int) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and low <= value <= high
+
+
+def draw_bricks(s: Sheet) -> None:
+    """Stacks of bricks on one floor, one brick for one; the hero can stand on top of a stack."""
+    x, y, w, h = s.box
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 1 <= len(items) <= 8 or not all(isinstance(i, dict) for i in items):
+        raise TextureError("items 要有 1–8 堆砖")
+    if any(not _whole(i.get("value"), 1, 400) for i in items) or sum(i["value"] for i in items) > 600:
+        raise TextureError("一块砖代表一个：value 要是 1–400 的整数，合计不超过 600；数目太大时让一块代表 10 个或 100 个，并写进注脚")
+    if any(not _whole(i.get("lit", 0), 0, i["value"]) for i in items):
+        raise TextureError("lit 是其中变成重点色的块数，要是 0 到 value 之间的整数")
+    names = [str(i.get("name") or "") for i in items]
+    focus, hero = str(s.raw.get("focus") or ""), str(s.raw.get("hero") or "")
+    for key, name in (("focus", focus), ("hero", hero)):
+        if name and name not in names:
+            raise TextureError(f"{key}「{name}」不在 items 里")
+    wide = [i.get("columns", s.raw.get("columns", 5)) for i in items]
+    if any(not _whole(c, 1, 40) for c in wide):
+        raise TextureError("columns（每排几块）要是 1–40 的整数")
+    gap, pixel = s.number("gap", 1, 0, 12), s.number("cell", 8, 3, 16)
+    rows = [math.ceil(i["value"] / c) for i, c in zip(items, wide)]
+    foot, head = 44.0 if any(names) else 0.0, 56.0 if any(i.get("label") for i in items) else 0.0
+    figure = [9 * pixel if hero and n == hero else 0.0 for n in names]
+    size = math.floor(min(w / (sum(wide) + gap * (len(items) - 1)), *((h - foot - head - f) / r for r, f in zip(rows, figure))))
+    if size < 7:
+        raise TextureError("放不下：砖会小到数不清，加大 box、调整 columns，或让一块代表 10 个")
+    base = y + h - foot
+    left = x
+    normal, lit, texts = "", "", []
+    figures: list[tuple[str, str]] = []
+    for item, name, columns, tall, body in zip(items, names, wide, rows, figure):
+        value, red = item["value"], item["value"] if focus and name == focus else item.get("lit", 0)
+        normal += brick_wall(value - red, columns, left, base, size)
+        lit += brick_wall(red, columns, left, base, size, value - red)
+        top = base - tall * size
+        if body:
+            top_row = value - (tall - 1) * columns  # stand on the unfinished top row when it carries the hero, else beside it
+            span, feet, start = top_row * size, top, left
+            if top_row < columns and span < 8 * pixel <= (columns - top_row) * size:
+                span, feet, start = (columns - top_row) * size, top + size, left + span
+            figures += sprite("stand", start + (span - 10 * pixel) / 2, feet - 9 * pixel, pixel, s.theme)
+            top = min(top, feet - 9 * pixel)
+        middle = left + columns * size / 2
+        if item.get("label"):
+            texts.append((middle, top - 16, str(item["label"]), 40, 900))
+        if name:
+            texts.append((middle, base + 34, name, 24, 700))
+        left += (columns + gap) * size
+    for path, color in ((normal, s.color("context")), (lit, s.color("accent", "lit_color")), *figures):
+        if path:
+            s.fill(path, color)
+    for cx, ty, text, letters, weight in texts:
+        s.text(cx, ty, text, letters, s.theme.text, weight, "middle")
+
+
+def draw_level(s: Sheet) -> None:
+    """A strip of a side-scrolling level: every pit is exactly as many tiles wide as its number."""
+    x, y, w, h = s.box
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 1 <= len(items) <= 24 or not all(isinstance(i, dict) and ("land" in i) != ("pit" in i) for i in items):
+        raise TextureError("items 要有 1–24 段，每段写 land（地面格数）或 pit（坑的格数）其中一个")
+    counts = [i.get("land", i.get("pit")) for i in items]
+    if any(not _whole(c, 1, 60) for c in counts):
+        raise TextureError("land 和 pit 是格数，要是 1–60 的整数")
+    tile, pixel, depth = s.number("tile", 32, 8, 96), s.number("cell", 8, 3, 16), s.number("depth", 4, 1, 20)
+    if sum(counts) * tile > w + 0.5:
+        raise TextureError(f"{sum(counts)} 格放不进 box；tile 最大 {math.floor(w / sum(counts))}")
+    top = y + h - depth * tile
+    if top - y < 0:
+        raise TextureError("depth 太深，地面高过了 box；减少 depth 或调小 tile")
+    from chart_kit import _mix  # noqa: PLC0415
+
+    grass, shade, soil = s.color("context"), s.theme.context_line, s.theme.rule
+    cells: list[tuple[str, list[tuple[int, int]]]] = [(grass, []), (shade, []), (_mix(soil, "#1E0010", 1 / 3), [])]
+    dirt, fill, pads, dots = "", "", "", ""
+    figures: list[tuple[str, str]] = []
+    left, high = x, round(depth * tile / pixel)
+    for number, (item, count) in enumerate(zip(items, counts)):
+        right = x + w if number == len(items) - 1 and "land" in item else left + count * tile
+        middle, pose = (left + right) / 2, item.get("hero")
+        if pose is not None and (pose not in ("stand", "walk", "jump", "fall", "back")):
+            raise TextureError("hero 要是 stand、walk、back、jump 或 fall")
+        if "land" in item:
+            dirt += f"M{_n(left)} {_n(top)}H{_n(right)}V{_n(y + h)}H{_n(left)}Z"
+            a, b = round((left - x) / pixel), round((right - x) / pixel)
+            for i in range(a, b):
+                cells[0][1].extend([(i, 0), (i, 1)])
+                cells[1][1].extend([(i, 2)] + ([(i, 3)] if i % 5 in (1, 2) else []))
+                cells[2][1].extend((i, j) for j in range(5, high) if (i // 2 * 7919 ^ j * 104729) % 101 < 7)
+            if item.get("flag"):
+                at = right - 9 * pixel if pose in ("stand", "walk") else middle - 3 * pixel
+                figures += sprite("flag", at, top - 10 * pixel, pixel, s.theme, color=s.theme.context_line if item["flag"] == "off" else "")
+            if pose:
+                at = min(right - 12 * pixel, middle) - 8 * pixel if item.get("flag") else right - 11 * pixel if pose == "walk" else middle - 5 * pixel
+                figures += sprite("walk" if pose == "back" else pose, at, top - (14 if pose == "jump" else 9) * pixel, pixel, s.theme, mirror=pose == "back")
+        else:
+            inside, pad, jump = item.get("bricks", 0), item.get("pad", 0), item.get("jump", 0)
+            if not _whole(inside, 0, count * int(depth)):
+                raise TextureError(f"坑里最多放 {count * int(depth)} 块砖（宽 × depth）")
+            if not _whole(pad, 0, count - 2 if count > 2 else 0):
+                raise TextureError("pad 是坑中间垫的格数，两边至少各留一格")
+            if not _whole(jump, 0, 60):
+                raise TextureError("jump 是一次能跳的格数，要是 0–60 的整数")
+            fill += brick_wall(inside, count, left, y + h, tile)
+            pads += brick_wall(pad, pad or 1, left + (count - pad) // 2 * tile, top + tile, tile)
+            if jump:  # a dotted jump, taken from the left edge and exactly that long at ground level
+                reach, tall = jump * tile, min(top - y - 10 * pixel, jump * tile * 0.36)
+                if tall < pixel * 3:
+                    raise TextureError("地面上方太矮，画不下跳跃的弧线；加高 box 或减少 depth")
+                steps = max(6, round(reach / (pixel * 4)))
+                for k in range(1, steps + 1):
+                    u = k / steps
+                    px, py = left + reach * u - pixel / 2, top - 4 * tall * u * (1 - u) - pixel
+                    dots += f"M{_n(px)} {_n(round((py - top) / pixel) * pixel + top)}h{_n(pixel)}v{_n(pixel)}h-{_n(pixel)}Z"
+            if pose == "fall":
+                figures += sprite("fall", middle - 5 * pixel, min(top + 2 * pixel, y + h - 9 * pixel), pixel, s.theme)
+            elif pose:
+                figures += sprite(pose if pose != "back" else "walk", middle - 5 * pixel, top - (9 if pad else 15) * pixel, pixel, s.theme, mirror=pose == "back")
+        left = right
+    if dirt:
+        s.fill(dirt, soil)
+    for color, group in cells:
+        if group:
+            s.fill(pixels(group, pixel, x, top), color)
+    for path, color in ((fill, s.accent), (pads, SUN), (dots, s.theme.text), *figures):
+        if path:
+            s.fill(path, color)
+
+
 def draw_seats(s: Sheet) -> None:
     """A fan of seats, one cell for one: the dark ones are the ends of the back rows, the same number left and right."""
     x, y, w, h = s.box
@@ -1066,7 +1257,7 @@ def draw_overprint(s: Sheet) -> None:
 
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
-    "scissor": draw_scissor, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
+    "scissor": draw_scissor, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "bricks": draw_bricks, "level": draw_level, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
 }
 
 
@@ -1115,6 +1306,10 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
         {"name": name, "value": value, **({"label": str(value)} if value in (41, 286) else {})} for name, value in zip(map(str, range(2014, 2024)), (41, 58, 66, 97, 120, 158, 190, 214, 251, 286))]}),
     "river": ("水从浊到清，越走越宽", {"box": [0, 250, 1280, 220], "items": [{"value": 20, "color": "mud"}, {"value": 45, "color": "line"}, {"value": 90}]}),
+    "bricks": ("一百个人，第三关只剩二十九个", {"columns": 10, "focus": "第三关", "hero": "第三关", "box": [130, 160, 1020, 470], "items": [
+        {"name": name, "value": value, "label": str(value)} for name, value in zip(("第一关", "第二关", "第三关", "第四关"), (100, 91, 29, 24))]}),
+    "level": ("坑有十格，最多跳八格", {"tile": 48, "depth": 4, "box": [80, 200, 1120, 420], "items": [
+        {"land": 6, "hero": "walk"}, {"pit": 10, "jump": 8}, {"land": 7, "flag": True}]}),
     "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),
 }
