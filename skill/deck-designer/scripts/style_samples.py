@@ -4081,9 +4081,9 @@ def _flagship_comic_cover(style: dict[str, Any], sample: SampleContent) -> str:
     step = round(size * 1.24)
     subtitle = _wrap_text(sample.subtitle, 420, 26, max_lines=3)
     big = [(700.3, 92), (1256, 92), (1256, 696), (506, 696)]
-    lines = kit.speed_lines(900, 380, 215, 250, big, 84, random.Random(3), 0.018)
+    lines = kit.speed_lines(900, 560, 200, 190, big, 84, random.Random(3), 0.018)
     scene = [(kit.polygon([(24, 24), (700, 24), (560, 460), (24, 460)]), paper, ink, kit.FRAME), (kit.polygon(big), hot, ink, kit.FRAME), (lines, ink, "", 0.0),
-             (kit.polygon([(24, 482), (553, 482), (484, 696), (24, 696)]), ink, ink, kit.FRAME), *kit.prop("grip", 900, 652, 616, ink, paper, edge=1252)]
+             (kit.polygon([(24, 482), (553, 482), (484, 696), (24, 696)]), ink, ink, kit.FRAME), *kit.prop("point", 880, 506, 490, ink, paper), *kit.prop("button", 900, 656, 118, ink, paper)]
     parts = [
         _group("scene", (0, 0, 1280, 720), _comic_shapes(scene), extra_attrs='data-pptx-role="decoration"'),
         _group("headline", (50, 40, 540, 410), _text_lines(60, 64 + round(size * 0.92), size, ink, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
