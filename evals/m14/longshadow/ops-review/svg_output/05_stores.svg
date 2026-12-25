@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Smiley Sans Oblique', Inter, 'Noto Sans SC', SimHei, sans-serif" font-weight="400">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F6A21A"/>
+<g id="stores-diagram" data-pptx-bounds="64 56 1155 601"><path d="M64 558.3L234 558.3L322.1 362.6L152.1 362.6Z" fill="#3A1240" fill-rule="evenodd" data-sun="149.0 558.3 237.1 362.6"/>
+    <path d="M336.7 558.3L506.7 558.3L694.9 140L524.9 140Z" fill="#3A1240" fill-rule="evenodd" data-sun="421.7 558.3 609.9 140.0"/>
+    <path d="M111.5 562.3L186.5 562.3L186.5 513.4L111.5 513.4L111.5 562.3Z" fill="#FFF3DC" fill-rule="evenodd"/>
+    <path d="M173.5 562.3L186.5 562.3L186.5 513.4L173.5 513.4L173.5 562.3Z" fill="#E8CCA6" fill-rule="evenodd"/>
+    <path d="M118.8 552.5L149.8 552.5L149.8 529.7L118.8 529.7ZM157.2 562.3L170.2 562.3L170.2 529.7L157.2 529.7Z" fill="#B47027" fill-rule="evenodd"/>
+    <path d="M106.6 519.9L111.5 500.3L186.5 500.3L191.4 519.9L106.6 519.9Z" fill="#FFF3DC" fill-rule="evenodd"/>
+    <path d="M166 519.9L174.5 519.9L171.5 500.3L164 500.3ZM182.9 519.9L191.4 519.9L186.5 500.3L179 500.3ZM132 519.9L140.5 519.9L141.5 500.3L134 500.3ZM149 500.3L149 519.9L157.5 519.9L156.5 500.3ZM115.1 519.9L123.5 519.9L126.5 500.3L119 500.3Z" fill="#E8CCA6" fill-rule="evenodd"/>
+    <path d="M384.2 562.3L459.2 562.3L459.2 513.4L384.2 513.4L384.2 562.3Z" fill="#FFF3DC" fill-rule="evenodd"/>
+    <path d="M446.2 562.3L459.2 562.3L459.2 513.4L446.2 513.4L446.2 562.3Z" fill="#E8CCA6" fill-rule="evenodd"/>
+    <path d="M391.5 552.5L422.5 552.5L422.5 529.7L391.5 529.7ZM429.9 562.3L442.9 562.3L442.9 529.7L429.9 529.7Z" fill="#B47027" fill-rule="evenodd"/>
+    <path d="M379.3 519.9L384.2 500.3L459.2 500.3L464.1 519.9L379.3 519.9Z" fill="#FFF3DC" fill-rule="evenodd"/>
+    <path d="M438.7 519.9L447.1 519.9L444.2 500.3L436.7 500.3ZM455.6 519.9L464.1 519.9L459.2 500.3L451.7 500.3ZM404.7 519.9L413.2 519.9L414.2 500.3L406.7 500.3ZM421.7 500.3L421.7 519.9L430.2 519.9L429.2 500.3ZM387.8 519.9L396.2 519.9L399.2 500.3L391.7 500.3Z" fill="#E8CCA6" fill-rule="evenodd"/>
+    <text x="242.1" y="339" font-family="'Smiley Sans Oblique', 'Inter', 'Noto Sans SC', 'SimHei', sans-serif" font-size="56" font-weight="400" fill="#3A1240" text-anchor="middle">146 杯</text>
+    <text x="149" y="642" font-family="'Smiley Sans Oblique', 'Inter', 'Noto Sans SC', 'SimHei', sans-serif" font-size="34" font-weight="400" fill="#3A1240" text-anchor="middle">末位 38 家</text>
+    <text x="612.2" y="116.5" font-family="'Smiley Sans Oblique', 'Inter', 'Noto Sans SC', 'SimHei', sans-serif" font-size="56" font-weight="400" fill="#3A1240" text-anchor="middle">312 杯</text>
+    <text x="421.7" y="642" font-family="'Smiley Sans Oblique', 'Inter', 'Noto Sans SC', 'SimHei', sans-serif" font-size="34" font-weight="400" fill="#3A1240" text-anchor="middle">全网平均</text><text x="1104" y="350" font-size="138" fill="#3A1240" text-anchor="end">1,240</text><text x="1216" y="350" font-size="56" fill="#3A1240" text-anchor="end">万元</text><text x="1216" y="440" font-size="44" fill="#3A1240" text-anchor="end">末位 38 家直营店，本季合计亏损</text><text x="1216" y="528" font-size="28" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-weight="700" fill="#3A1240" text-anchor="end">38 家里有 29 家在写字楼底商，</text><text x="1216" y="570" font-size="28" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-weight="700" fill="#3A1240" text-anchor="end">工作日午后客流断档</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="756 668 465 33"><text x="1216" y="690" font-size="20" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-weight="500" fill="#3A1240" text-anchor="end">影长是一家店一天卖多少杯</text></g>
+</svg>

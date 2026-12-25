@@ -520,6 +520,9 @@
             "tradeoff": {
               "type": "number"
             },
+            "outlook": {
+              "type": "number"
+            },
             "young": {
               "type": "number"
             },
