@@ -1,0 +1,514 @@
+{
+  "schema_version": 1,
+  "deck": "m18-typescale-training",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-25T05:56:13Z",
+      "reviewer": "agent",
+      "notes": "M18 typescale 首轮；作者自评，打分前按自动检查和截图改过几处",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/wt/typescale/work/m18/typescale/training/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": null,
+        "02_incidents": null,
+        "03_why": null,
+        "04_five": null,
+        "05_canary": null,
+        "06_thresholds": null,
+        "07_redlines": null,
+        "08_small": null,
+        "09_order": null,
+        "10_practice": null
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "“退”占满右边大半页高，最先看到，再回头读前面五个字"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左上整片空着，“退”离“么”只有约50px，略挤"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "前五个字和说明同一条左边线，“退”的右边留约80px"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "600、104、36px 三级，悬殊很大"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "黄色只给“退”这一个字"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "最大的字就是这份培训的答案，去掉大小差别意思就没了"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "纯蓝底、真文字、压近页顶，定下整套画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "后排也能读出整句"
+            }
+          },
+          "overall_note": "均分 4.75。优势：“退”占满右边大半页高，最先看到，再回头读前面五个字；短板：左上整片空着，“退”离“么”只有约50px，略挤。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "“退”占满右边大半页高，最先看到，再回头读前面五个字"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_incidents": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "47 最大，顺着台阶读到 29、21，再看左下结论"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右上留空，左下结论离 29 约110px"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "47 和标题左对齐，三级台阶首尾相接"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "三个数按次数比例，标签和标题各一级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "这一页没有退路，所以不用黄色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "字号就是次数，和数字本身重复，寓意偏直"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "和范例的台阶画法一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚，标签36px 可读"
+            }
+          },
+          "overall_note": "均分 4.50。优势：47 最大，顺着台阶读到 29、21，再看左下结论；短板：右上留空，左下结论离 29 约110px。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "47 最大，顺着台阶读到 29、21，再看左下结论"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_why": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "右边巨大的“损失”压住页边，左边标题接着读"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左上到中间大片空白，小“损失”孤零零的正合适"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题和注脚左对齐；小“损失”和标签自成一组，位置略随意"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "336、84、56、36px，转了90度的字要侧头读"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有蓝和白"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "同一个词一大一小，就是可控与不可控"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "转90度压右边，和范例对比页同一手法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题清楚，大字隔很远也认得"
+            }
+          },
+          "overall_note": "均分 4.75。优势：右边巨大的“损失”压住页边，左边标题接着读；短板：标题和注脚左对齐；小“损失”和标签自成一组，位置略随意。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "右边巨大的“损失”压住页边，左边标题接着读"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_five": {
+          "archetype": "process-flow",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "五列一样大，标题次之，没有单一主角是有意的"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "五列之间匀称，第五列更长，右下偏满"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "五列等距261px，编号跟在列尾"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "竖排116px 等大，标题72px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有蓝和白"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "“一样大”就是“一样重要”，但看上去仍像一张清单"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "竖排压住页顶，和回滚页同一手法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "步骤名116px，后排清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：五列等距261px，编号跟在列尾；短板：五列一样大，标题次之，没有单一主角是有意的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "五列一样大，标题次之，没有单一主角是有意的"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_canary": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "“全”最大，5% 小到要找，次序清楚"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "50% 和“全”之间偏紧，左上标题留白够"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "5%、50% 和全站在同一条基线，标签不完全跟着数字左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "28、280、560px 严格按流量"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有蓝和白"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "字号就是放出去的流量，一眼看出每一步跨多大"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "按比例画字号，和第2页同一规则"
+            },
+            "distance_legibility": {
+              "score": 3,
+              "observation": "5% 只有28px，后排看不清，靠标题和讲解补"
+            }
+          },
+          "overall_note": "均分 4.38。优势：“全”最大，5% 小到要找，次序清楚；短板：5% 只有28px，后排看不清，靠标题和讲解补。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "“全”最大，5% 小到要找，次序清楚"
+          },
+          "page_avg": 4.38,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_thresholds": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "黄色“回滚”竖着占一整列，最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左边三行数字上下贴得较满，中间下方空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三行数字左对齐，“越线就”和第二行同高"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "320、128、96、36px 四级，层次清楚"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "黄色只给“回滚”"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "线写得小、动作写得大，读起来是一句话"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "竖排压近页顶，和封面同一个黄色意思"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字96px，清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：黄色“回滚”竖着占一整列，最先看到；短板：左边三行数字上下贴得较满，中间下方空。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "黄色“回滚”竖着占一整列，最先看到"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_redlines": {
+          "archetype": "callout-focus",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "巨大的“不”先看到，再横着读三句"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "三行间距均匀，标题与注脚略近"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "左列右对齐、右列左对齐，都让开“不”"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "512、72、32px，左列略小"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红线不是退路，没有用黄色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "三句话共用一个字，去掉它三句都不成立"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "大字两边住小字，和范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "“不”和右列清楚，左列32px 可读"
+            }
+          },
+          "overall_note": "均分 4.88。优势：巨大的“不”先看到，再横着读三句；短板：三行间距均匀，标题与注脚略近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "巨大的“不”先看到，再横着读三句"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_small": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "先看到 8，再去找左边那行小字"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "全页只有三段字，很安静"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三段字同一条基线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "560、72、28px，跨度最大的一页"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有蓝和白"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "改动小、后果大，直接用字的大小说出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "大小悬殊的安静页，和范例第2页呼应"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "“改了一行配置”只有28px，是有意的，但后排要靠讲解"
+            }
+          },
+          "overall_note": "均分 4.62。优势：先看到 8，再去找左边那行小字；短板：三段字同一条基线。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "先看到 8，再去找左边那行小字"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_order": {
+          "archetype": "callout-focus",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "先回滚横贯全页，再复盘退到右下"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左下整块空着，次序更明显"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "先字贴左边距，右下两行右对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "388、97、36px，四比一"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "黄色只给“回滚”"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "先做的大、后做的小，次序就是大小"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "压住页顶，和封面同一手法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "整份最清楚的一页"
+            }
+          },
+          "overall_note": "均分 4.88。优势：先回滚横贯全页，再复盘退到右下；短板：先字贴左边距，右下两行右对齐。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "先回滚横贯全页，再复盘退到右下"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "10_practice": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "第一行最大，黄色的第三行抢走一部分注意"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "三行排满上半页，底部说明有空间"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三行左右两头都对齐，说明同一条左边线"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "196、138、123px，后两行大小接近"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "黄色一整行面积不小，意思仍是退路"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "一面字墙有结尾的分量，但没有画出“自己走一遍”"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "字墙和范例结尾同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "三行都清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：三行左右两头都对齐，说明同一条左边线；短板：第一行最大，黄色的第三行抢走一部分注意。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "第一行最大，黄色的第三行抢走一部分注意"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 10,
+        "passing_slides": 10,
+        "failing_slides": 0,
+        "deck_avg": 4.65,
+        "min_dimension_score": 3,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

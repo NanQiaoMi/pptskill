@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#1F35E0"/>
+<g id="back-no" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><text x="394" y="452" font-size="512" font-weight="900" fill="#FFFFFF">不</text></g>
+<g id="rules-diagram" data-pptx-bounds="0 0 1280 720"><text x="372" y="190" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="end">周五 16:00 后与节前</text><text x="924" y="190" font-size="72" font-weight="900" fill="#FFFFFF">发布</text><text x="372" y="346" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="end">发布窗口内</text><text x="924" y="346" font-size="72" font-weight="900" fill="#FFFFFF">改库结构</text><text x="372" y="502" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="end">回滚</text><text x="924" y="502" font-size="72" font-weight="900" fill="#FFFFFF">需要批准</text><text x="60" y="640" font-size="72" font-weight="900" fill="#FFFFFF">三条红线，共用的是同一个“不”</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="424 668 804 34"><text x="1224" y="692" font-size="20" font-weight="500" fill="#FFFFFF" text-anchor="end">第一条：紧急修复除外，需要值班经理批准</text></g>
+</svg>
