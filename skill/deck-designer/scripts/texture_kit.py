@@ -55,6 +55,10 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "glyph_count", "box": [...], "char": "人", "value": 64, "shape": "64", "lit": 1, "unit": "个人"}  # one character for one (or `each`)
     {"material": "glyph_count", "box": [...], "char": "人", "arrange": "pile", "items": [{"name": "第一年", "value": 3}, {"name": "第二年", "value": 21}]}
     {"material": "glyph_giant", "box": [...], "char": "工", "scale": 1.6, "at": [0.5, 0.5], "title": ["慢一点的", "工具"]}  # cut by the page; the words live in its empty room
+    {"material": "core", "box": [...], "body": "puddle", "share": 0.27,         # one thing and what is inside it; the inside takes that share of its area
+     "inner": {"name": "加蛋的收入", "label": "27%"}, "rest": {"name": "其余收入", "label": "73%"}}
+    {"material": "slices", "box": [...], "body": "egg", "focus": "留下",          # one thing cut into pieces; the area of a piece is its value
+     "items": [{"name": "进货", "value": 100, "label": "1 元"}, {"name": "留下", "value": 60, "label": "6 角"}]}
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
     {"material": "overprint", "box": [...], "share": 0.4}                    # two circles; the overlap is 40% of each
@@ -83,6 +87,8 @@ from xml.sax.saxutils import escape, quoteattr
 SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
+
+import slice_shapes  # noqa: E402
 
 Point = tuple[float, float]
 W, H = 1280.0, 720.0
@@ -2087,14 +2093,20 @@ def draw_seal(s: Sheet) -> None:
 
 def _inks(theme: Any, accent: str) -> tuple[str, str]:
     """The first ink and the colour it makes with the accent. Text that is nearly black (or white) would
-    swallow the overlap, so such styles print their secondary text colour, or their frame colour, instead."""
+    swallow the overlap, so such styles print their secondary text colour, their frame colour, or a thinned text colour instead."""
     import chart_kit  # noqa: PLC0415
 
-    for ink in (theme.text, theme.muted, theme.rule):
+    def apart(ink: str) -> float:
         both = chart_kit.overprint(ink, accent, theme.bg)
-        if chart_kit.contrast(ink, both) >= 1.35:
-            break
-    return ink, both
+        return min(chart_kit.contrast(ink, both), chart_kit.contrast(accent, both))
+
+    inks = (theme.text, theme.muted, theme.rule)
+    ink = next((i for i in inks if apart(i) >= 1.35), None)
+    if ink is None:  # a poster style may own no middle tone: thin the text colour towards the paper
+        ink = max((*inks, *(chart_kit._mix(theme.text, theme.bg, k / 10) for k in range(2, 8))), key=apart)
+        if apart(ink) < 1.35:  # two light inks on a strong paper: only a dark shade of the paper stands off both
+            return ink, chart_kit._mix(theme.bg, "#000000", 0.6)
+    return ink, chart_kit.overprint(ink, accent, theme.bg)
 
 
 def draw_overprint(s: Sheet) -> None:
@@ -2825,9 +2837,149 @@ def draw_glyph_giant(s: Sheet) -> None:
         raise TextureError(str(exc)) from exc
 
 
+# ---------------------------------------------------------------- one thing, cut open (geometry in slice_shapes.py)
+
+
+def _flesh(s: Sheet, color: str = "") -> tuple[tuple[str, str, str], str, str]:
+    """Three tones of the body (dark, half, light), the ink for words on it and its shadow, taken from the style."""
+    from chart_kit import _mix, contrast  # noqa: PLC0415
+
+    t = s.theme
+    family = (t.context_line, t.context, t.context_ramp[0])  # a style may bring its own three tones, dark to light
+    own = not color and 3 <= contrast(family[0], t.bg) < contrast(family[1], t.bg) < contrast(family[2], t.bg)
+    light = color or (family[2] if own else t.context)
+    ink = max((t.text, t.bg, *t.context_ramp), key=lambda c: contrast(c, light))
+    return family if own else (_mix(light, ink, 0.26), _mix(light, ink, 0.12), light), ink, t.rule
+
+
+def _body(s: Sheet, box: tuple[float, float, float, float]) -> list[Point]:
+    name, (x, y, w, h) = str(s.raw.get("body") or "pebble"), box
+    if name not in slice_shapes.BODIES:
+        raise TextureError(f"body 要是 {'、'.join(slice_shapes.BODIES)} 之一；别的物件用 slice_shapes.py 里的函数自己画")
+    shape = slice_shapes.BODIES[name](x + w / 2, y + h / 2, w / 2, h / 2)
+    left, right, top, bottom = min(p[0] for p in shape), max(p[0] for p in shape), min(p[1] for p in shape), max(p[1] for p in shape)
+    return [(x + (a - left) / (right - left) * w, y + (b - top) / (bottom - top) * h) for a, b in shape]
+
+
+def _settle(s: Sheet, room: list[Point], label: str, name: str, big: float, small: float, ink: str, least: float) -> None:
+    """A number and its name, one above the other in the middle of a piece; the number shrinks until it fits."""
+    cx, cy = slice_shapes.centre(room)
+    size = big
+    while True:
+        tall = (size if label else 0) + (small * 1.45 if name else 0)
+        top = cy - tall / 2
+        spans = [slice_shapes.width_at(room, v, cx) for v in (top, cy, top + tall)]
+        left, right = max(a for a, _ in spans), min(b for _, b in spans)
+        if max(_wide(label, size), _wide(name, small)) + 28 <= right - left:
+            break
+        size -= 2
+        if size < least or not label:
+            raise TextureError(f"「{label or name}」放不进它那一块：缩短文字、加大 box，或把小的几块合并")
+    middle = (left + right) / 2
+    if label:
+        s.text(middle, top + size * 0.86, label, size, ink, 900, "middle")
+        s.parts[-1] = s.parts[-1].replace(quoteattr(s.theme.body_font), quoteattr(s.theme.number_font), 1)
+    if name:
+        s.text(middle, top + (size if label else 0) + small * 1.12, name, small, ink, 700, "middle")
+
+
+def draw_core(s: Sheet) -> None:
+    """One thing and what is inside it: the inside takes exactly ``share`` of the whole area."""
+    x, y, w, h = s.box
+    share, side = s.number("share", 0.5, 0.03, 0.8), str(s.raw.get("side") or "right")
+    inner, rest = s.raw.get("inner") or {}, s.raw.get("rest") or {}
+    if not isinstance(inner, dict) or not isinstance(rest, dict):
+        raise TextureError("inner 和 rest 要写成 {name, label}")
+    if side not in ("left", "right", "center"):
+        raise TextureError("side 要是 left、right 或 center：里面那块靠哪一边")
+    if side == "center" and rest:
+        raise TextureError("里面那块在正中时，周围放不下 rest 的字：改 side，或把其余写进注脚")
+    if w < 240 or h < 180:
+        raise TextureError("box 太小：至少 240×180")
+    drop = min(24.0, h * 0.04)
+    body = _body(s, (x, y, w - drop / 2, h - drop))
+    (dark, half, light), ink, shadow = _flesh(s)
+    cx, cy = slice_shapes.centre(body)
+    r = math.sqrt(share * area(body) / math.pi)
+    lean = {"left": -1, "center": 0, "right": 1}[side]
+    core: list[Point] = []
+    round_, spare = slice_shapes.egg(0, 0, 1, 1, 0, 0), w * 0.46 * (1 - math.sqrt(share))
+    for turn, shape in ((1, round_), (0.5, round_), (0, round_), (0.9, None), (0.5, None), (0, None)):  # a round one first, then the outline of the body itself
+        about = (cx + lean * turn * (min(max(0.0, w * 0.44 - r), w * 0.2) if shape else spare), cy)
+        try:
+            core = slice_shapes.inside(body, slice_shapes.shift(shape, *about) if shape else slice_shapes.shift(body, about[0] - cx, 0), share, about)
+            break
+        except ValueError:
+            continue
+    if not core:
+        raise TextureError(f"里面那块占 {share:.0%}，这个外形装不下：换 pebble 或 capsule，或改用 slices")
+    deep = min(1.0, h / 640) * 0.42
+    s.fill(polygon(slice_shapes.shift(body, drop / 2, drop)), shadow)
+    for shape, color in zip(slice_shapes.tones(body, deep), (dark, half, light)):
+        s.fill(polygon(shape), color)
+    about = slice_shapes.centre(core)
+    fall = min(1.0, r / 180)
+    under = slice_shapes.common(slice_shapes.shift(core, 14 * fall, 26 * fall), body, (about[0] + 7 * fall, about[1] + 13 * fall))
+    s.fill(polygon(under), dark)
+    s.fill(polygon(core), s.accent)
+    from chart_kit import _mix, contrast  # noqa: PLC0415
+
+    s.fill(polygon(slice_shapes.glint(core, inset=0.86, thick=0.05)), _mix(s.accent, "#FFFFFF", 0.45))
+    word = max((ink, s.theme.text, s.theme.bg), key=lambda c: contrast(c, s.accent))
+    big, small = s.number("size", 130, 40, 260), s.number("name_size", 26, 20, 40)
+    if inner:
+        _settle(s, core, str(inner.get("label") or ""), str(inner.get("name") or ""), big, small, word, 34)
+    if rest:
+        edge = min(p[0] for p in core) if side == "right" else max(p[0] for p in core)
+        left = slice_shapes.half(body, 0, edge - 24 if side == "right" else edge + 24, -1 if side == "right" else 1)
+        if not left:
+            raise TextureError("里面那块太大，旁边放不下 rest 的字：把其余写进注脚")
+        _settle(s, left, str(rest.get("label") or ""), str(rest.get("name") or ""), min(50.0, big * 0.6), small, ink, 30)
+
+
+def draw_slices(s: Sheet) -> None:
+    """One thing cut into upright pieces that slide apart; the area of a piece is its value."""
+    x, y, w, h = s.box
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 2 <= len(items) <= 6 or not all(isinstance(i, dict) for i in items):
+        raise TextureError("items 要有 2–6 段")
+    values = [i.get("value") for i in items]
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or v <= 0 for v in values):
+        raise TextureError("每段的 value 要是大于 0 的数字：这一段的面积就是它")
+    if min(values) < 0.05 * sum(values):
+        raise TextureError("有一段不到 5%，切出来放不下字：和相邻的合并，或改用条形图")
+    names, focus = [str(i.get("name") or "") for i in items], str(s.raw.get("focus") or "")
+    if focus and focus not in names:
+        raise TextureError(f"focus「{focus}」不在 items 里")
+    gap, lift = s.number("gap", 14, 4, 60), s.number("lift", 26, 0, 90)
+    big, small = s.number("size", 50, 28, 200), s.number("name_size", 26, 20, 40)
+    wide, tall, drop = w - gap * (len(items) - 1), h - 2 * lift, min(18.0, h * 0.04)
+    if wide < 300 or tall < 160:
+        raise TextureError("box 太小：去掉缝和错开之后，至少 300×160")
+    body = _body(s, (x, y + lift, wide - drop / 2, tall - drop))
+    at = slice_shapes.cuts(body, values)
+    layers = [slice_shapes.pieces(tone, at) for tone in slice_shapes.tones(body, min(1.0, h / 640) * 0.7)]
+    plain, shadow = _flesh(s), s.theme.rule
+    from chart_kit import _mix, contrast  # noqa: PLC0415
+
+    for i, (item, name) in enumerate(zip(items, names)):
+        dx, dy = i * gap, lift * (-1 if i % 2 == 0 else 1)
+        (colors, ink, _), hot = plain, bool(focus) and name == focus
+        if hot:
+            ink = max((ink, s.theme.text, s.theme.bg), key=lambda c: contrast(c, s.accent))
+            colors = (_mix(s.accent, ink, 0.24), _mix(s.accent, ink, 0.1), s.accent)
+        face = slice_shapes.shift(layers[0][i], dx, dy)
+        s.fill(polygon(slice_shapes.shift(face, drop / 2, drop)), shadow)
+        for layer, color in zip(layers, colors):
+            if layer[i]:
+                s.fill(polygon(slice_shapes.shift(layer[i], dx, dy)), color)
+        label = str(item["label"]) if item.get("label") is not None else f"{item['value']:g}"
+        _settle(s, face, label, name, big * (1.5 if hot else 1), small, ink, 28)
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
-    "scissor": draw_scissor, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
+    "scissor": draw_scissor, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
 }
 
 
@@ -2900,6 +3052,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
         {"name": "门市", "value": 46, "label": "46 万", "withered": True}, {"name": "网店", "value": 38, "label": "38 万", "fruit": 9}, {"name": "集市", "value": 21, "label": "21 万"}, {"name": "订阅", "value": 9, "label": "9 万"}]}),
     "glyph_count": ("第三年，六十四个人一起跑", {"char": "人", "value": 64, "shape": "64", "lit": 1, "unit": "个人", "box": [80, 150, 1120, 490]}),
     "glyph_giant": ("标题住在笔画的空处", {"char": "大", "scale": 1.7, "at": [0.5, 0.62], "title": ["先跑起来"], "box": [80, 150, 1120, 490]}),
+    "core": ("每天的收入，四分之一靠一颗蛋", {"body": "puddle", "share": 0.27, "box": [170, 140, 940, 500], "inner": {"name": "加蛋的收入", "label": "27%"}, "rest": {"name": "其余收入", "label": "73%"}}),
+    "slices": ("一颗蛋卖两块钱，留下六角", {"body": "egg", "focus": "留下", "box": [100, 150, 1080, 480], "items": [
+        {"name": "进货", "value": 100, "label": "1 元"}, {"name": "煤气和摊位", "value": 40, "label": "4 角"}, {"name": "留下", "value": 60, "label": "6 角"}]}),
     "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),
 }

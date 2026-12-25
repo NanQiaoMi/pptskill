@@ -130,7 +130,7 @@
     "set_direction": "Shared set: plain fluorescent yellow-green page, one heavy black Chinese character per picture cropped by the page edge, deep red on one part only, no calligraphy, no texture, no other objects",
     "recommend": {
       "people": 5,
-      "community": 1.5,
+      "community": -0.5,
       "keynote": 1,
       "exec-report": -2,
       "product-launch": 0.5,

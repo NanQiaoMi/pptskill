@@ -508,6 +508,9 @@
             "people": {
               "type": "number"
             },
+            "single": {
+              "type": "number"
+            },
             "young": {
               "type": "number"
             },
