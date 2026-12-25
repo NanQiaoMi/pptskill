@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="ending" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#9FE0C5"/>
+<g id="back-picture" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><rect x="0" y="0" width="1280" height="720" fill="#0C2A24"/><path d="M200 66L430 66L430 452L745.7 720L0 720L0 674.7L200 452Z" fill="#9FE0C5"/><path d="M311 470H323L328 504H312L311 470Z" fill="#0C2A24"/><path d="M313 530H335L344 584H314L313 530Z" fill="#0C2A24"/><path d="M316 612H352L367 696H317L316 612Z" fill="#0C2A24"/><path d="M393 268C393 261.9 397.9 257 404 257C410.1 257 415 261.9 415 268C415 274.1 410.1 279 404 279C397.9 279 393 274.1 393 268Z" fill="#0C2A24"/></g>
+<g id="headline" data-pptx-bounds="620 200 610 171"><text x="1216" y="330" font-size="138" font-weight="900" fill="#9FE0C5" text-anchor="end">今晚六点</text></g>
+<g id="cta" data-pptx-bounds="700 372 520 56"><text x="1214" y="414" font-size="32" font-weight="700" fill="#9FE0C5" text-anchor="end">推门进来，咖啡和酒都在</text></g>
+</svg>

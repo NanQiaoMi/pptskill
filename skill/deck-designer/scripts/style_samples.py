@@ -4579,6 +4579,88 @@ def _flagship_ribbon_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _ground_fill(style: dict[str, Any], shapes: Sequence[Any], side: str = "text") -> str:
+    import texture_kit  # noqa: PLC0415
+
+    return f'  <path d="{"".join(texture_kit.polygon(shape) for shape in shapes)}" fill="{_palette(style)[side]}"/>'
+
+
+def _ground_pair(title: str) -> tuple[str, str] | None:
+    """A title that falls into two short halves by itself: one for each palm. Words are never broken for it."""
+    halves = [part.strip() for part in re.split(r"[，,：:｜|·]\s*|\s+|(?=还是)", title.strip()) if part.strip()]
+    if len(halves) != 2 or any(len(_wrap_text(half, 330, 72, max_lines=2)) > 1 for half in halves):
+        return None
+    return halves[0], halves[1]
+
+
+def _flagship_figureground_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import figure_shapes  # noqa: PLC0415
+
+    p, display, body = _palette(style), _role_font_stack(style, "display"), _role_font_stack(style, "body")
+    pair = _ground_pair(sample.title)
+    shift = 0.0 if pair else 270.0
+    picture = "\n".join((_ground_fill(style, [figure_shapes.hands(shift)]), _ground_fill(style, figure_shapes.nails(shift), "bg"), _ground_fill(style, [n for n in figure_shapes.nails(shift, "light") if max(x for x, _ in n) <= 1280])))
+    parts = [_group("back-hands", (0, 0, 1280, 720), picture, extra_attrs='data-pptx-role="decoration"')]
+    if pair:
+        size = next((s for s in (124, 104, 90) if all(len(_wrap_text(half, 330, s, max_lines=2)) == 1 for half in pair)), 72)
+        note = _wrap_text(sample.subtitle, 330, 28, max_lines=3)
+        parts += [
+            _group("headline-left", (60, 270, 350, 130), _text(64, 380, size, p["bg"], pair[0], weight=900, font_family=display)),
+            _group("headline-right", (870, 270, 350, 130), _text(1216, 380, size, p["text"], pair[1], weight=900, anchor="end", font_family=display)),
+            _group("subtitle", (60, 416, 350, 30 + 42 * len(note)), _text_lines(66, 448, 28, p["bg"], note, line_step=42, weight=700, font_family=body)),
+        ]
+        return _svg_document(style, sample, "cover", "\n".join(parts))
+    for size, most in ((116, 2), (96, 3), (78, 4), (64, 5)):
+        title = _wrap_text(sample.title, 590, size, max_lines=9)
+        if len(title) <= most and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 590, size, max_lines=most)
+    step, note = round(size * 1.24), _wrap_text(sample.subtitle, 590, 28, max_lines=2)
+    top = 176 + max(0, (400 - step * len(title)) / 2)
+    below = top + step * len(title) + 14
+    parts += [
+        _group("headline", (60, top, 610, step * len(title) + 6), _text_lines(64, top + size * 0.92, size, p["bg"], title, line_step=step, weight=900, font_family=display)),
+        _group("subtitle", (60, below, 610, 16 + 42 * len(note)), _text_lines(66, below + 32, 28, p["bg"], note, line_step=42, weight=700, font_family=body)),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_figureground_data(style: dict[str, Any], sample: SampleContent) -> str:
+    import figure_shapes  # noqa: PLC0415
+
+    p, english = _palette(style), _is_english(sample.language)
+    cut = figure_shapes.divide("cup", (0, 0, 1280, 720), 0.62)
+    left = cut.light_room[0]
+    names = ("after dark", "by day") if english else ("晚上", "白天")
+    note = "The light side is 38% of the page. Sample figures only" if english else "浅色占整页 38%；示例数据，仅用于比较风格"
+    number, body = _role_font_stack(style, "numeric"), _role_font_stack(style, "body")
+    title = _wrap_text(sample.points[0] or sample.content_heading, 470, 44, max_lines=3)
+    parts = [
+        _group("back-cup", (0, 0, 1280, 720), _ground_fill(style, [cut.dark]) + "\n" + _ground_fill(style, cut.light, "bg"), extra_attrs='data-pptx-role="decoration"'),
+        _group("metric", (56, 56, 440, 240), "\n".join((_text(60, 206, 180, p["bg"], "62%", weight=900, font_family=number), _text(66, 258, 30, p["bg"], names[0], weight=700, font_family=body)))),
+        _group("day", (left + 130, 290, 340, 180), "\n".join((_text(left + 140, 400, 120, p["text"], "38%", weight=900, font_family=number), _text(left + 146, 450, 30, p["text"], names[1], weight=700, font_family=body)))),
+        _group("headline", (60, 632 - 58 * len(title), 490, 10 + 58 * len(title)), _text_lines(64, 676 - 58 * len(title), 44, p["bg"], title, line_step=58, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _group("footer", (60, 668, 520, 34), _text(64, 692, 20, p["bg"], note, weight=500, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_figureground_media(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    third, tops = 1280 / 3, (530, 380, 230)
+    stairs = [(0, 720), *((x, y) for i, y in enumerate(tops) for x in (i * third, (i + 1) * third)), (1280, 720)]
+    parts = [
+        _group("back-stairs", (0, 0, 1280, 720), _ground_fill(style, [stairs]), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (60, 60, 1160, 90), _text(64, 124, 56, p["text"], _one_line(sample.content_heading, 1140, 56), weight=900, font_family=_role_font_stack(style, "heading"))),
+    ]
+    for i, text in enumerate([text for text in sample.points if text][:3]):
+        left = i * third + (64 if not i else 40)
+        lines = _wrap_text(text, 326, 28, max_lines=4 if i else 3)
+        parts.append(_group(f"step-{i + 1}", (left - 4, tops[i] + 26, 340, 14 + 40 * len(lines)), _text_lines(left, tops[i] + 58, 28, p["bg"], lines, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -4601,6 +4683,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "hanzi": (_flagship_hanzi_cover, _flagship_hanzi_data, _flagship_hanzi_media),
     "colossus": (_flagship_colossus_cover, _flagship_colossus_data, _flagship_colossus_media),
     "ribbon": (_flagship_ribbon_cover, _flagship_ribbon_data, _flagship_ribbon_media),
+    "figureground": (_flagship_figureground_cover, _flagship_figureground_data, _flagship_figureground_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
