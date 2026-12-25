@@ -935,6 +935,461 @@
         "reasons": [],
         "failing_by_layer": {}
       }
+    },
+    {
+      "round": 3,
+      "timestamp": "2026-12-25T04:48:25Z",
+      "reviewer": "agent",
+      "notes": "M17 hanzi 第二轮；作者自评，偏宽松。首轮 4.43，第 5 页 3.75 未过线，重排对齐并放大说明后重打，其余页沿用首轮分数",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/wt/hanzi/work/m17/hanzi/essay/validation/round2.json",
+      "exemplars_used": {
+        "01_cover": "hanzi/cover-hero",
+        "02_speed": "hanzi/statement",
+        "03_craftsman": null,
+        "04_friction": null,
+        "05_lost": null,
+        "06_traits": null,
+        "07_recipients": "hanzi/big-kpi",
+        "08_question": "hanzi/statement",
+        "09_closing": "hanzi/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "断开的一竖里只有书名，最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "断口上下各留六七十像素，四周也空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "书名和“工”同一条中线，副题按下横的左端对齐，不在 56px 边距上"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "120 和 28px 两级，行距稳"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给“慢”"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "书名就住在断口里，字和画分不开"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "断开、红色两条规矩从这里定下"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "标题远看清楚，副题偏小"
+            }
+          },
+          "overall_note": "均分 4.75。优势：断开的一竖里只有书名，最先看到；短板：书名和“工”同一条中线，副题按下横的左端对齐，不在 56px 边距上。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "断开的一竖里只有书名，最先看到"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_speed": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "第一个“快”最大，一路挤到右边"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上面故意挤满，下方标题两行贴得略近"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "“快”字同高同底，标题在 56px 边距上"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "64、28px 两级，压窄的字是图形，规范里写明只此一页"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "整页只有墨色，没有重点色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "挤成线的“快”直接说出了没有停顿；这个画法别人也用过"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "压窄大字是例外用法"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "标题清楚，最右两个字已认不出，是故意的"
+            }
+          },
+          "overall_note": "均分 4.25。优势：第一个“快”最大，一路挤到右边；短板：上面故意挤满，下方标题两行贴得略近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "第一个“快”最大，一路挤到右边"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_craftsman": {
+          "archetype": "pull-quote",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "引语和红色的“心”分量接近，视线会来回一次"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "引语和“田”之间留出八十像素，左下留得开"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "引语左对齐，三行按意思断开"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "76、28px 两级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红只给掉下去的“心”"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "“思”掉了心，正好是“手就不思考了”"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "和封面一样是断开"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "引语远看清楚，署名偏小"
+            }
+          },
+          "overall_note": "均分 4.38。优势：76、28px 两级；短板：引语和红色的“心”分量接近，视线会来回一次。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "引语和红色的“心”分量接近，视线会来回一次"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_friction": {
+          "archetype": "callout-focus",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "红色“多想一秒”先看到，中间三个词离它不远"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "中间一道空白贯穿，左右两列字顶到边"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "左右两列对齐，三个词居中；顶上一行靠页边较近"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "88、70、26px 三级，前两级差得不多"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红只给“多想一秒”"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "词被拉到两边，停顿站在中间，要读一下才明白"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "延续断口"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "大字和三个词远看都清楚"
+            }
+          },
+          "overall_note": "均分 4.25。优势：延续断口；短板：红色“多想一秒”先看到，中间三个词离它不远。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红色“多想一秒”先看到，中间三个词离它不远"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_lost": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "标题压在底部最大；问号印子很大，会分一点神"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "三处说明各跟着自己的标点，排得偏满"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "无限滚动住在句号里，自动补全和省略号左对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "72、38、28px 三级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "暗黄绿只表示被拿走，没有红"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "标点丢了就是停顿没了；每句话挨着或住进自己丢的那个标点"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "暗色影子只在这一页出现"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "说明放大到 28px，看得清"
+            }
+          },
+          "overall_note": "均分 4.12。优势：暗黄绿只表示被拿走，没有红；短板：标题压在底部最大；问号印子很大，会分一点神。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题压在底部最大；问号印子很大，会分一点神"
+          },
+          "page_avg": 4.12,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_traits": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "红色门闩先看到，再是标题"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "三扇门顶到上边，标题左右留得匀"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三扇门等宽，说明各自对齐门的左边"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84、34、26px 三级，生僻字注了音"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红只给门闩"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "同一扇门换三样东西，三条特征一眼分得开；“闪”要读说明"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "全套唯一一页三栏"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "门和标题远看都清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：84、34、26px 三级，生僻字注了音；短板：红色门闩先看到，再是标题。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红色门闩先看到，再是标题"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_recipients": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1,200 单独最大，旁边是一大群人"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边文字四组之间留得开"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "左列对齐；“众”离右边 36px，不出血"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "160、50、28px，注脚 20px 两行"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "没有用红，数字靠大小"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "一千二百个人站成“众”，数量看得见；近看才认得出是人字"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "一个字是一个人"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "数字清楚，小人字远看成了灰面"
+            }
+          },
+          "overall_note": "均分 4.50。优势：1,200 单独最大，旁边是一大群人；短板：左列对齐；“众”离右边 36px，不出血。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1,200 单独最大，旁边是一大群人"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_question": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "问题先看到，问号占满右边"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "墨底大片空着，全套最静"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "文字在左下边距上，问号冲出右边和下边"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "68、28px 两级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有墨和黄绿"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "前面丢掉的问号亮着回来，和第 5 页要连着看才懂"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "反相页只此一页"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "问题远看清楚"
+            }
+          },
+          "overall_note": "均分 4.62。优势：问题先看到，问号占满右边；短板：68、28px 两级。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "问题先看到，问号占满右边"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_closing": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "红点和“慢是分寸”先后看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左上整片空着"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "文字左对齐，“寸”冲出三边"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "88、28px 两级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给一点"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "“分寸”的寸，一点就是该停的地方，和封面的断口呼应稍弱"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "红还是停下来的那一下"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "两句话远看清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：红点和“慢是分寸”先后看到；短板：“分寸”的寸，一点就是该停的地方，和封面的断口呼应稍弱。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红点和“慢是分寸”先后看到"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 9,
+        "passing_slides": 9,
+        "failing_slides": 0,
+        "deck_avg": 4.47,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
     }
   ]
 }

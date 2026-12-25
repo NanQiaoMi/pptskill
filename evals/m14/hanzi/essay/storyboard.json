@@ -260,7 +260,7 @@
         "u14",
         "u15"
       ],
-      "fit_reason": "标点就是文字里的停顿：问号、句号、省略号只剩淡淡的影子。",
+      "fit_reason": "标点就是文字里的停顿：问号、句号、省略号都被挖走，只剩印子。",
       "content": {
         "headline": "省下一步，少一次停顿",
         "support": [
@@ -274,8 +274,8 @@
       },
       "hierarchy": [
         "headline",
-        "forward",
         "scroll",
+        "forward",
         "complete"
       ],
       "density": "dense",
@@ -287,11 +287,11 @@
             "role": "hero"
           },
           {
-            "id": "forward",
+            "id": "scroll",
             "role": "secondary"
           },
           {
-            "id": "scroll",
+            "id": "forward",
             "role": "supporting"
           },
           {
@@ -324,7 +324,7 @@
       },
       "visual": {
         "carrier": "diagram",
-        "job": "标点就是文字里的停顿：问号、句号、省略号只剩淡淡的影子"
+        "job": "标点就是文字里的停顿：问号、句号、省略号都被挖走，只剩印子"
       }
     },
     {

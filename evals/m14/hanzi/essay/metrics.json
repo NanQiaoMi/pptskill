@@ -2,7 +2,7 @@
   "metrics_version": 1,
   "case": "essay",
   "deck": "essay",
-  "pipeline_sha": "72976e8",
+  "pipeline_sha": "7599b59",
   "style": "汉字造像",
   "structure": {
     "slide_count": 9,
@@ -76,7 +76,7 @@
     "passed": true,
     "deck_avg": 4.47,
     "first_round_deck_avg": 4.43,
-    "rounds": 2,
+    "rounds": 3,
     "min_dimension_score": 4
   }
 }
