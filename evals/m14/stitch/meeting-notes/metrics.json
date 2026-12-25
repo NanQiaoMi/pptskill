@@ -2,7 +2,7 @@
   "metrics_version": 1,
   "case": "meeting-notes",
   "deck": "notes",
-  "pipeline_sha": "4fefbd0",
+  "pipeline_sha": "6b4aa54",
   "style": "十字绣",
   "structure": {
     "slide_count": 7,
@@ -82,7 +82,7 @@
     "passed": true,
     "deck_avg": 4.45,
     "first_round_deck_avg": 4.45,
-    "rounds": 1,
+    "rounds": 2,
     "min_dimension_score": 4
   }
 }
