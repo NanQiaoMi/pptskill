@@ -279,7 +279,8 @@
       "hierarchy": [
         "phase-2",
         "headline",
-        "phase-1"
+        "phase-1",
+        "roof-note"
       ],
       "density": "breathing",
       "images": [],
@@ -295,6 +296,10 @@
           },
           {
             "id": "phase-1",
+            "role": "supporting"
+          },
+          {
+            "id": "roof-note",
             "role": "supporting"
           }
         ],
