@@ -543,6 +543,9 @@
             "origin": {
               "type": "number"
             },
+            "concentration": {
+              "type": "number"
+            },
             "young": {
               "type": "number"
             },

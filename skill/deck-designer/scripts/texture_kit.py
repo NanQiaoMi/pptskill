@@ -84,6 +84,8 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
      "items": [{"name": "改按钮", "value": 6}, {"name": "找人", "value": 22}]}
     {"material": "shaft", "box": [...], "unit": "小时", "each": 1, "focus": "没留话",   # wells from one ground line; the depth is the value, one rung for ``each``
      "items": [{"name": "留了话", "value": 4}, {"name": "没留话", "value": 22}]}
+    {"material": "mobile", "box": [...], "unit": "%", "focus": "音乐学校", "items": [{"name": "音乐学校", "value": 30}, …]}   # 2–5 circles on one level beam, the area is the value, the pivot is worked out
+    {"material": "counterweight", "box": [...], "unit": "%", "sides": [{"name": "一家大客户", "items": [{"name": "音乐学校", "value": 30}]}, {"name": …}]}   # which way the beam goes down, and how far
     {"material": "assemble", "box": [...], "count": 5, "rows": ["◜◝◤", "■■·"], "marks": ["aaf", "ab·"]}   # "loose": true takes the same blocks apart
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
@@ -3800,6 +3802,136 @@ def draw_shaft(s: Sheet) -> None:
         s.text(middle, ls.level(left, middle) + deep + size * 1.25, label, size, s.surface, 900, "middle")
 
 
+# ---------------------------------------------------------------- hung from a beam
+
+
+def _weights(items: Any, low: int, high: int, what: str) -> list[tuple[str, float]]:
+    if not isinstance(items, list) or not low <= len(items) <= high:
+        raise TextureError(f"{what} 要是 {low}–{high} 项，每项有 name 和大于 0 的 value")
+    out = []
+    for item in items:
+        value = item.get("value") if isinstance(item, dict) else None
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
+            raise TextureError(f"{what} 的每一项都要有大于 0 的 value；没有重量的东西挂不住")
+        out.append((str(item.get("name") or ""), value))
+    return out
+
+
+def _weight_words(value: float, unit: str) -> str:
+    words = f"{value:,}" if isinstance(value, int) else f"{value:,.2f}".rstrip("0").rstrip(".")
+    return f"{words}{unit}" if unit in ("%", "°", "") else f"{words} {unit}"
+
+
+def _hung(s: Sheet, x: float, y: float, r: float, name: str, words: str, size: float, hot: bool) -> bool:
+    """A circle, with its words inside when they fit; tells whether they did."""
+    from chart_kit import contrast  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    face = s.accent if hot else s.surface or s.theme.context
+    s.parts.append(f'<circle cx="{_n(x)}" cy="{_n(y)}" r="{_n(r)}" fill="{face}"/>')
+    fits = [z for z in range(56, round(size) - 1, -2) if max(text_width(name, z, bold=True), text_width(words, z * 1.2, bold=True)) <= (1.64 if z == round(size) else 1.2) * r and r >= z * 1.7]
+    if not fits:
+        return False
+    size = fits[0]
+    ink = max((s.theme.text, s.surface or s.theme.bg), key=lambda c: contrast(c, face))
+    s.text(x, y - size * 0.1, words, round(size * 1.2), ink, 900, "middle")
+    s.text(x, y + size * 1.2, name, size, ink, 700, "middle")
+    return True
+
+
+def draw_mobile(s: Sheet) -> None:
+    """Circles on one level beam: the area is the value and the beam is held at the centre of mass."""
+    import hang_shapes as hs  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items = _weights(s.raw.get("items"), 2, 5, "items")
+    unit, size = str(s.raw.get("unit") or ""), s.number("size", 28, 28, 48)
+    names = [name for name, _ in items]
+    focus = s.raw.get("focus", max(items, key=lambda i: i[1])[0])
+    if focus and focus not in names:
+        raise TextureError(f"focus 要是 items 里的一个 name，或写空字符串；现在有 {'、'.join(names)}")
+    x, y, w, h = s.box
+    beam, heavy = y + 46, max(v for _, v in items)
+    big = min(w / 2, (h - 46 - 34 - size * 1.7) / 2)
+    while big >= 24:
+        scale = big / math.sqrt(heavy)
+        radii = [hs.radius(v, scale) for _, v in items]
+        labels = [f"{name} {_weight_words(v, unit)}" for name, v in items]
+        inside = [max(text_width(n, size, bold=True), text_width(_weight_words(v, unit), size * 1.2, bold=True)) <= 1.64 * r and r >= size * 1.7 for (n, v), r in zip(items, radii)]
+        half = [r if fits else max(r, text_width(t, size, bold=True) * 0.56) for r, fits, t in zip(radii, inside, labels)]
+        if 2 * sum(half) + 28 * (len(items) - 1) <= w:
+            break
+        big -= 4
+    else:
+        raise TextureError("mobile 放不下这几样东西；放宽 box，或少挂一样")
+    air = (w - 2 * sum(half)) / (len(items) - 1)
+    centres, left = [], x
+    for k in half:
+        centres.append(left + k)
+        left += 2 * k + air
+    at = hs.pivot([(cx, v) for cx, (_, v) in zip(centres, items)])
+    line = [hs.rope(at, y + 4 if y > 4 else -8, beam, 7), hs.curve([(centres[0] - 22, beam), (centres[-1] + 22, beam)], 12)]
+    tops = []
+    for i, r in enumerate(radii):
+        spare = h - 46 - 34 - size * 1.7 - 2 * r
+        tops.append(beam + 34 + spare * (0 if r == max(radii) else 0.6 if i % 2 else 0.35))
+        line.append(hs.rope(centres[i], beam, tops[i] + 4, 5))
+    s.fill("".join(line), s.theme.text)
+    s.parts.append(f'<circle cx="{_n(at)}" cy="{_n(beam)}" r="12" fill="{s.theme.text}"/>')
+    for (name, value), cx, r, top, label in zip(items, centres, radii, tops, labels):
+        if not _hung(s, cx, top + r, r, name, _weight_words(value, unit), size, name == focus):
+            s.text(cx, top + 2 * r + size * 1.3, label, size, s.theme.text, 900 if name == focus else 700, "middle")
+
+
+def draw_counterweight(s: Sheet) -> None:
+    """Two sides of a beam held in the middle; it goes down on the heavier side, by the share of the difference."""
+    import hang_shapes as hs  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    sides = s.raw.get("sides")
+    if not isinstance(sides, list) or len(sides) != 2 or not all(isinstance(side, dict) for side in sides):
+        raise TextureError("sides 要是左右两边，每边有 name 和 items")
+    loads = [_weights(side.get("items"), 1, 4, "每一边的 items") for side in sides]
+    unit, size, focus = str(s.raw.get("unit") or ""), s.number("size", 28, 28, 48), s.raw.get("focus", "")
+    names = [name for side in loads for name, _ in side]
+    if focus and focus not in names:
+        raise TextureError(f"focus 要是 items 里的一个 name；现在有 {'、'.join(names)}")
+    totals = [sum(v for _, v in side) for side in loads]
+    x, y, w, h = s.box
+    at, arm = (x + w / 2, y + 90), w * 0.23
+    angle = hs.tilt([(-1, totals[0]), (1, totals[1])], 0)
+    ends = [hs.along(at, -arm, angle), hs.along(at, arm, angle)]
+    foot, gap = size * 2.6, 12
+    scale = min(
+        *((y + h - foot - end[1] - 30 - gap * (len(side) - 1)) / (2 * sum(math.sqrt(v) for _, v in side)) for end, side in zip(ends, loads)),
+        (arm - 16) / max(math.sqrt(v) for side in loads for _, v in side),
+    )
+    if scale * math.sqrt(min(v for side in loads for _, v in side)) < 8:
+        raise TextureError("counterweight 里最轻的一样小得看不清；加高 box，或把小的合并成一项")
+    line, balls = [hs.rope(at[0], y + 4 if y > 4 else -8, at[1], 7), hs.curve([hs.along(at, -arm - 20, angle), hs.along(at, arm + 20, angle)], 13)], []
+    for k, (end, side) in enumerate(zip(ends, loads)):
+        top = end[1] + 30
+        line.append(hs.rope(*end, top + 4, 5))
+        for i, (name, value) in enumerate(side):
+            r = hs.radius(value, scale)
+            if i:
+                line.append(hs.rope(end[0], top - gap - 2, top + 4, 5))
+            balls.append((k, end[0], top + r, r, name, value))
+            top += 2 * r + gap
+    s.fill("".join(line), s.theme.text)
+    s.parts.append(f'<circle cx="{_n(at[0])}" cy="{_n(at[1])}" r="13" fill="{s.theme.text}"/>')
+    for k, cx, cy, r, name, value in balls:
+        words = _weight_words(value, unit)
+        if not _hung(s, cx, cy, r, name, words, size, name == focus):
+            label = f"{name} {words}"
+            edge = cx + (r + 16) * (1 if k else -1)
+            if text_width(label, size, bold=True) * 1.1 > (x + w - edge if k else edge - x):
+                raise TextureError(f"“{label}”写不进圆，旁边也放不下；放宽 box，或把名字写短")
+            s.text(edge, cy + size * 0.36, label, size, s.theme.text, 700, "start" if k else "end")
+    for k, side in enumerate(sides):
+        s.text(ends[k][0], y + h - size * 0.5, f"{side.get('name') or ''} {_weight_words(totals[k], unit)}".strip(), round(size * 1.15), s.theme.text, 900, "middle")
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
     "scissor": draw_scissor, "ridges": draw_ridges, "calm": draw_calm, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
@@ -3809,6 +3941,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "size_words": draw_size_words, "word_wall": draw_word_wall,
     "tiles": draw_tiles, "assemble": draw_assemble,
     "layers": draw_layers, "shaft": draw_shaft,
+    "mobile": draw_mobile, "counterweight": draw_counterweight,
 }
 
 
@@ -3908,6 +4041,11 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "layers": ("两小时的活，底下压着三层", {"unit": "小时", "focus": "找到当年写它的人", "box": [64, 160, 1152, 440], "items": [
         {"name": "改按钮", "value": 2}, {"name": "读懂旧代码", "value": 6}, {"name": "补上测试", "value": 10}, {"name": "找到当年写它的人", "value": 22}]}),
     "shaft": ("一张字条，省下二十小时", {"unit": "小时", "focus": "没留话", "box": [64, 150, 1152, 480], "items": [{"name": "留了话", "value": 2}, {"name": "没留话", "value": 22}]}),
+    "mobile": ("四家客户挂在一根杆上，支点贴着最重的那家", {"unit": "%", "box": [56, 120, 1168, 560], "items": [
+        {"name": "音乐学校", "value": 48}, {"name": "剧院", "value": 20}, {"name": "酒店", "value": 12}, {"name": "合唱团", "value": 6}]}),
+    "counterweight": ("三家小的，还压不住一家大的", {"unit": "%", "focus": "音乐学校", "box": [56, 120, 1168, 570], "sides": [
+        {"name": "一家大客户", "items": [{"name": "音乐学校", "value": 30}]},
+        {"name": "三家小客户", "items": [{"name": "合唱团", "value": 9}, {"name": "咖啡馆", "value": 6}, {"name": "幼儿园", "value": 4}]}]}),
     "assemble": ("二十二块，拼成一只鸟", {"count": 22, "box": [140, 160, 1000, 450], "eye": [6, 1], "rows": ["·····◜◝·", "◣·◜◜·■■◤", "◥■■■■■··", "·◟■■■■◞·", "···◝·◝··"], "marks": ["·····bb·", "a·aa·bbf", "aaaaab··", "·aaaabb·", "···a·b··"]}),
     "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),

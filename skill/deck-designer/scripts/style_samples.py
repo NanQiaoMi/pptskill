@@ -5016,6 +5016,74 @@ def _flagship_strata_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_balance_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import hang_shapes as hs  # noqa: PLC0415 - only this style draws with it
+
+    p = _palette(style)
+    for size, rows in ((118, 2), (96, 3), (78, 3), (64, 4), (54, 6)):
+        title = _wrap_text(sample.title, 720, size, max_lines=9)
+        if len(title) <= rows and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 720, size, max_lines=rows)
+    step = size * 1.24
+    tall = max(300.0, step * len(title) + 110)
+    left, wide, beam, top, x, r = 56.0, 830.0, 46.0, 128.0, 1130.0, 84.0
+    middle = left + wide / 2
+    at = hs.pivot([(middle, wide * tall), (x, math.pi * r * r)])  # the board and the ball weigh what they cover
+    hang = 400.0
+    lines = "".join((hs.rope(at, -4, beam, 7), hs.curve([(left + 90, beam), (x + 26, beam)], 13), hs.rope(left + 116, beam, top + 6, 7), hs.rope(left + wide - 116, beam, top + 6, 7), hs.rope(x, beam, hang - r + 4, 5)))
+    first = top + tall / 2 - step * (len(title) - 1) / 2 + size * 0.36
+    subtitle = _wrap_text(sample.subtitle, 1100, 32, max_lines=1)
+    parts = [
+        _group("back-beam", (52, 0, 1176, 520), "\n".join((
+            f'  <path d="{lines}" fill="{p["text"]}"/>', f'  <circle cx="{at:.2f}" cy="{beam:g}" r="13" fill="{p["text"]}"/>',
+            f'  <path d="{hs.ring([(left, top), (left + wide, top), (left + wide, top + tall), (left, top + tall)])}" fill="{p["text"]}"/>',
+            f'  <circle cx="{x:g}" cy="{hang:g}" r="{r:g}" fill="{p["accent"]}"/>')), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (left + 40, first - size, wide - 80, step * (len(title) - 1) + size * 1.4), _text_lines(middle, first, size, p["surface"], title, line_step=step, weight=900, anchor="middle", font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, 632, 1176, 54), _text_lines(56, 670, 32, p["text"], subtitle, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_balance_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    names = ("Rent", "Food", "Travel", "Books") if english else ("房租", "吃饭", "出行", "买书")
+    note = "Sample figures; a circle's area is its share" if english else "示例数据，仅用于比较风格；圆的面积就是占比"
+    size = next((z for z in (52, 46, 40) if len(_wrap_text(sample.points[0] or sample.content_heading, 1140, z, max_lines=2)) == 1), 40)
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1140, size, max_lines=2)
+    parts = [
+        _ink_material(style, material="mobile", id="mobile-diagram", box=[56, 0, 1168, 460], unit="%", items=[{"name": n, "value": v} for n, v in zip(names, (46, 30, 16, 8))]),
+        _group("headline", (52, 616 - 66 * len(title), 1176, 66 * len(title) + 12), _text_lines(56, 600 - 66 * (len(title) - 1) + 6, size, p["text"], title, line_step=66, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _group("footer", (52, 660, 1176, 34), _text(56, 684, 22, p["text"], note, weight=500, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_balance_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import hang_shapes as hs  # noqa: PLC0415 - only this style draws with it
+
+    p, body = _palette(style), _role_font_stack(style, "body")
+    points = [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1140, 72, max_lines=2)
+    size = 72 if len(title) == 1 else 52
+    wide, beam, tall = 368.0, 44.0, 270.0
+    centres = {1: (640.0,), 2: (300.0, 980.0), 3: (240.0, 640.0, 1040.0)}[len(points)]
+    lines, boards, words = [hs.rope(640, -4, beam, 7), hs.curve([(centres[0] - 60, beam), (centres[-1] + 60, beam)] if len(points) > 1 else [(580, beam), (700, beam)], 13)], [], []
+    for i, (x, text) in enumerate(zip(centres, points)):
+        top = 112.0 if i % 2 else 172.0  # equal boards: the beam stays level whatever the length of the rope
+        lines.append(hs.rope(x, beam, top + 6, 7))
+        boards.append(hs.ring([(x - wide / 2, top), (x + wide / 2, top), (x + wide / 2, top + tall), (x - wide / 2, top + tall)]))
+        letter = next((z for z in (36, 34, 32, 30) if len(_wrap_text(text, wide - 60, z, max_lines=5)[-1]) > 2), 30)
+        rows = _wrap_text(text, wide - 60, letter, max_lines=5)
+        words.append(_text_lines(x, top + tall / 2 - 23 * (len(rows) - 1) + 12, letter, p["surface"], rows, line_step=46, weight=900, anchor="middle", font_family=body))
+    parts = [
+        _group("boards-diagram", (52, 0, 1176, 446), "\n".join((f'  <path d="{"".join(lines)}" fill="{p["text"]}"/>', f'  <circle cx="640" cy="{beam:g}" r="13" fill="{p["text"]}"/>', f'  <path d="{"".join(boards)}" fill="{p["text"]}"/>', *words))),
+        _group("headline", (52, 520, 1176, 156), _text_lines(56, 640 if len(title) == 1 else 590, size, p["text"], title, line_step=66, weight=900, font_family=_role_font_stack(style, "heading"))),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -5044,6 +5112,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "typescale": (_flagship_typescale_cover, _flagship_typescale_data, _flagship_typescale_media),
     "modular": (_flagship_modular_cover, _flagship_modular_data, _flagship_modular_media),
     "strata": (_flagship_strata_cover, _flagship_strata_data, _flagship_strata_media),
+    "balance": (_flagship_balance_cover, _flagship_balance_data, _flagship_balance_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

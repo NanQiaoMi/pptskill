@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="section" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#8FC9EA"/>
+<g id="back-sign" data-pptx-role="decoration" data-pptx-bounds="416 0 808 524"><path d="M543.5 -4L543.5 260L543.23 261.34L542.47 262.47L541.34 263.23L540 263.5L538.66 263.23L537.53 262.47L536.77 261.34L536.5 260L536.5 -4L536.77 -5.34L537.53 -6.47L538.66 -7.23L540 -7.5L541.34 -7.23L542.47 -6.47L543.23 -5.34ZM1103.5 -4L1103.5 260L1103.23 261.34L1102.47 262.47L1101.34 263.23L1100 263.5L1098.66 263.23L1097.53 262.47L1096.77 261.34L1096.5 260L1096.5 -4L1096.77 -5.34L1097.53 -6.47L1098.66 -7.23L1100 -7.5L1101.34 -7.23L1102.47 -6.47L1103.23 -5.34Z" fill="#13233F"/><rect x="420" y="250" width="800" height="270" fill="#13233F"/></g>
+<g id="headline" data-pptx-bounds="528 311.92 584 164.16"><text x="820" y="426" font-size="128" font-weight="900" fill="#FFF6E4" text-anchor="middle">先称一称</text></g>
+<g id="support" data-pptx-bounds="682.12 556.76 275.75 49.48"><text x="820" y="590" font-size="34" font-weight="700" fill="#13233F" text-anchor="middle">哪一家客户最重</text></g>
+</svg>
