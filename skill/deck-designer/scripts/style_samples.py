@@ -4176,6 +4176,71 @@ def _flagship_comic_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _stitch_headline(style: dict[str, Any], text: str) -> str:
+    return _group("headline", (60, 44, 1160, 84), _text(64, 102, 46, _palette(style)["text"], _one_line(text, 1140, 46), weight=900, font_family=_role_font_stack(style, "heading")))
+
+
+def _flagship_stitch_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import random  # noqa: PLC0415
+
+    from types import SimpleNamespace  # noqa: PLC0415
+
+    import texture_kit as kit  # noqa: PLC0415
+
+    p, rnd = _palette(style), random.Random(5)
+    ink, linen, hot = p["text"], p["bg"], p["accent"]
+    size, most = next(((z, n) for z, n in ((104, 2), (84, 3), (66, 4)) if len(_wrap_text(sample.title, 590, z, max_lines=9)) <= n), (50, 5))
+    title = _wrap_text(sample.title, 590, size, max_lines=most)
+    step = round(size * 1.26)
+    subtitle = _wrap_text(sample.subtitle, 560, 26, max_lines=2)
+    under = 60 + round(size * 1.05) + step * (len(title) - 1) + 78
+    sheet = SimpleNamespace(parts=[])
+    cloth = [(724, 0), (1280, 0), (1280, 720), (716, 720), (722, 360)]
+    kit.sew(sheet, kit.knit(cloth, 30, lambda x, y: 780 < x < 1246 and 134 < y < 590), kit._blend(ink, linen, 0.13), 5)
+    knitted = sheet.parts[:]
+    sheet.parts.clear()
+    kit.sew(sheet, kit.whip(820, 172, 388, 380, 12), linen, 4)
+    kit.sew(sheet, kit.crosses([(834 + (i + 0.5) * 36, 183 + (r + 0.5) * 36) for r in range(10) for i in range(10)], 36, rnd), hot, 9)
+    walk = kit.running(kit.spline((818, 520), (700, 600), (540, 640), (390, 606), (250, 640)), 30, 16)
+    kit.sew(sheet, walk, linen, 13)
+    kit.sew(sheet, walk, hot, 7)
+    kit.sew(sheet, kit._trace(kit.spline((250, 640), (222, 648), (196, 640), steps=8)), hot, 5)
+    draw = [
+        f'<path d="{kit.polygon(cloth)}" fill="{ink}"/>', *knitted,
+        f'<path d="{kit.polygon([(822, 170), (1208, 174), (1206, 553), (819, 550)])}" fill="{linen}"/>', *sheet.parts,
+        f'<path d="{kit.needle(192, 640, 172, 110)}" fill="{ink}"/>',
+    ]
+    parts = [
+        _group("scene", (0, 0, 1280, 720), "\n".join("  " + d for d in draw), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, 40, 650, under - 80), _text_lines(64, 60 + round(size * 1.05), size, ink, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (56, under - 34, 620, 92), _text_lines(66, under, 26, ink, subtitle, line_step=40, weight=400, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_stitch_data(style: dict[str, Any], sample: SampleContent) -> str:
+    english = _is_english(sample.language)
+    names = ("Spring", "Summer", "Autumn", "Winter") if english else ("春天", "夏天", "秋天", "冬天")
+    note = "One cross is one repair. Sample figures for style comparison only" if english else "一个叉是修一次；示例数据，仅用于比较风格"
+    parts = [
+        _stitch_headline(style, sample.points[0] or sample.content_heading),
+        _ink_material(style, material="patches", id="patches-diagram", box=[64, 146, 1152, 510], unit="" if english else "次", focus=names[3], name_size=26, items=[
+            {"name": name, "value": value} for name, value in zip(names, (12, 18, 27, 63))]),
+        _group("footer", (60, 668, 1160, 34), _text(64, 692, 20, _palette(style)["text"], note, weight=400, font_family=_role_font_stack(style, "body")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_stitch_media(style: dict[str, Any], sample: SampleContent) -> str:
+    points = [_one_line(text, 1140, 26) for text in sample.points if text][:3]
+    parts = [
+        _stitch_headline(style, sample.content_heading),
+        _ink_material(style, material="darn", id="darn-diagram", box=[0, 144, 1280, 340], share=0.34, strung=0.62),
+        _group("points", (60, 508, 1160, 172), _text_lines(64, 550, 26, _palette(style)["text"], points, line_step=50, weight=400, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -4193,6 +4258,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "pixel": (_flagship_pixel_cover, _flagship_pixel_data, _flagship_pixel_media),
     "glass": (_flagship_glass_cover, _flagship_glass_data, _flagship_glass_media),
     "comic": (_flagship_comic_cover, _flagship_comic_data, _flagship_comic_media),
+    "stitch": (_flagship_stitch_cover, _flagship_stitch_data, _flagship_stitch_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

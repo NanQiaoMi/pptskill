@@ -1,0 +1,167 @@
+{
+  "name": "十字绣",
+  "description": "把问题画成衣服上的洞，把改进画成补上去的补丁：一针就是一次或一个，能数出来。藏蓝毛线、亚麻底，砖红只给补上去的部分。",
+  "preset": "stitch",
+  "tier": "flagship",
+  "dna_doc": "references/styles/stitch.md",
+  "engine": {
+    "visual_style": "sketch-notes",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#EADFC8",
+    "text": "#1E2E55",
+    "muted": "#4A5B7C",
+    "accent": "#B23A1C",
+    "surface": "#F7F0E0",
+    "border": "#1E2E55"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Noto Serif SC",
+    "cjk": "LXGW WenKai Lite",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 26,
+    "roles": {
+      "display": {
+        "family": "Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 900,
+        "size_px": 104,
+        "line_height": 1.2,
+        "tracking": 0
+      },
+      "heading": {
+        "family": "Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 900,
+        "size_px": 50,
+        "line_height": 1.25,
+        "tracking": 0
+      },
+      "body": {
+        "family": "LXGW WenKai Lite Medium, LXGW WenKai Lite",
+        "fallback": "KaiTi, STKaiti, serif",
+        "weight": 400,
+        "size_px": 26,
+        "line_height": 1.5,
+        "tracking": 0
+      },
+      "numeric": {
+        "family": "Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 900,
+        "size_px": 170,
+        "line_height": 1.0,
+        "tracking": 0
+      },
+      "caption": {
+        "family": "LXGW WenKai Lite Medium, LXGW WenKai Lite",
+        "fallback": "KaiTi, STKaiti, serif",
+        "weight": 400,
+        "size_px": 20,
+        "line_height": 1.4,
+        "tracking": 0
+      }
+    }
+  },
+  "shape_language": "藏蓝的针织布和奶白的补丁布平铺在亚麻底上，布边略歪、四周有短针脚；叉形针一针算一次，走线是一段一段的；洞的边缘不圆，挂着线头。织纹只在藏蓝布上出现，颜色和布接近。平涂，不画布的褶皱和阴影",
+  "image_direction": "Flat needlework illustration of one real worn garment or household cloth from the material, dark navy knit (#1E2E55) on plain linen (#EADFC8), one cream patch (#F7F0E0) with brick red cross stitches (#B23A1C) only where it has been mended, uneven cloth edges, short visible whip stitches, one sewing needle with its thread, more than half of the picture left as plain linen, no folk costume patterns, no ethnic motifs, no flowers, no hearts, no text or watermarks.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "一针就是一次或一个，针数和数字对得上",
+    "问题是洞，改进是补上去的补丁，全套不换意思",
+    "一条走线把几步缝在一起，线走到哪，事情就到哪",
+    "还没做完的地方，针还挂在线上",
+    "砖红只给补上去的和这一页的重点"
+  ],
+  "forbidden": [
+    "禁止使用任何民族、地区的具体纹样，也不把它们当装饰",
+    "禁止花朵、爱心、蝴蝶结和笑脸",
+    "禁止针数和数字对不上；一针代表几个要写出来",
+    "禁止砖红给没补的、没做的事",
+    "禁止把织纹铺满亚麻底，缩小后会像砖墙",
+    "禁止把针脚画得太小：每针不小于 14px",
+    "禁止砖红直接压在藏蓝上，先垫一层亚麻或奶白",
+    "禁止渐变、投影、布料褶皱和真实布纹照片",
+    "禁止正文小于 24px 或图注小于 20px"
+  ],
+  "motion_language": "material",
+  "reference_images": [],
+  "kit": {
+    "order": 17,
+    "summary": "问题是洞，改进是补丁，一针就是一次，适合长期改进、维修售后、社区互助和传承",
+    "chart": {
+      "context": "#4A5B7C",
+      "context_line": "#1E2E55",
+      "context_ramp": [
+        "#1E2E55",
+        "#4A5B7C",
+        "#5C6C8B",
+        "#D3C6AB"
+      ],
+      "bar_max": 64.0,
+      "rx": 0.0,
+      "focus_size": 32.0,
+      "line_width": 6.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 4.0,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "square",
+      "link_width": 5
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 0,
+    "set_direction": "Shared set: plain linen ground, dark navy knit, cream patches with uneven edges, brick red only on what has been mended, one needle and thread, no folk patterns",
+    "recommend": {
+      "mend": 5,
+      "exec-report": -2,
+      "product-launch": -1.5,
+      "keynote": 0.5,
+      "training": 0,
+      "case-study": 1.5,
+      "tech-talk": -1.5,
+      "pitch": -1.5,
+      "culture": 0.5,
+      "community": 0.5,
+      "history": 1,
+      "young": -0.5,
+      "school": -0.5,
+      "method": 0,
+      "howto": 0,
+      "process": -0.5,
+      "nature": -1,
+      "game": -2.5,
+      "gala": -2,
+      "service": 0.5,
+      "shares": -1,
+      "formal": -5,
+      "dense-data": -2.5,
+      "some-data": 0,
+      "few-numbers": 0.5,
+      "quotes": 0.5,
+      "tone-reflective": 0.5,
+      "tone-warm": 1,
+      "tone-dramatic": -1.5,
+      "tone-instructional": 0,
+      "tone-rigorous": -1.5,
+      "no-images": 1
+    }
+  }
+}

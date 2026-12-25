@@ -101,6 +101,7 @@ RULES: tuple[Rule, ...] = (
     Rule("game", "题材：游戏 / 用户增长 / 新手引导 / 闯关", _topic_has("游戏", "玩家", "闯关", "通关", "用户增长", "拉新", "留存", "用户流失", "玩家流失", "互联网产品", "新手引导", "新手村", "gamification", "gaming", "player", "onboarding", "retention", "user growth")),
     Rule("shares", "题材：预算构成 / 募资 / 共建 / 完成度", _topic_has("预算", "资金来源", "资金构成", "经费", "收入构成", "成本构成", "占比构成", "份额", "募资", "筹款", "众筹", "募捐", "捐款", "拼款", "共建", "共创计划", "项目进度", "工程进度", "完成度", "完成进度", "里程碑进度", "crowdfunding", "fundraising", "budget", "funding mix")),
     Rule("service", "题材：服务改进 / 用户体验 / 时间与效率 / 流程复盘", _topic_has("用户体验", "客户体验", "顾客体验", "服务体验", "服务改进", "服务流程", "服务设计", "排队", "等候时间", "等待时间", "时间都去哪", "时间管理", "提效", "效率提升", "流程复盘", "分镜", "故事开场", "service design", "customer experience", "user experience", "waiting time", "time management", "storyboard")),
+    Rule("mend", "题材：长期改进 / 维修售后 / 互助 / 传承", _topic_has("长期改进", "持续改进", "长期维护", "缝补", "修补", "修旧", "旧物", "翻新", "维修", "报修", "售后", "以旧换新", "互助", "帮扶", "传承", "接班", "老字号", "after-sales", "repair", "mending", "mutual aid", "handing down")),
     Rule("history", "题材：人物 / 历史 / 行业故事", lambda f: _tells_history(f) or _topic_has("人物", "历史", "口述", "往事", "纪念", "周年", "传记", "老一辈", "老工人", "守灯", "渔民", "矿工", "biography", "anniversary")(f)),
     Rule("howto", "题材：操作指南 / 说明书 / 安装维修", _topic_has("操作指南", "使用指南", "使用手册", "操作手册", "说明书", "安装", "维修", "拆装", "组装", "保养", "how to", "user guide", "assembly", "installation")),
     Rule("formal", "对象是董事会、财务或合规", _topic_has("董事会", "财务", "合规", "审计", "监管", "board of directors", "compliance", "audit")),
