@@ -9,9 +9,9 @@
   "rounds": [
     {
       "round": 1,
-      "timestamp": "2026-12-25T06:49:16Z",
+      "timestamp": "2026-12-25T06:54:50Z",
       "reviewer": "agent",
-      "notes": "M18 longshadow 首轮；作者自评，打分前按自动检查和截图改过几处",
+      "notes": "M18 longshadow 第二稿；作者自评，第 4、5、8 页按主会话意见重画后重新打分，其余六页沿用首稿分数",
       "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/wt/longshadow/work/m18/longshadow/ops-review/validation/round1.json",
       "exemplars_used": {
         "01_cover": "longshadow/cover-hero",
@@ -176,11 +176,11 @@
             },
             "whitespace_breathing": {
               "score": 5,
-              "observation": "人影和数字之间留空充足"
+              "observation": "人影和数字之间留空，手离减号约 25px，稍近"
             },
             "grid_alignment": {
               "score": 4,
-              "observation": "三行都靠右边距，人影靠左"
+              "observation": "三行都靠右边距，人影和椅子在左"
             },
             "typography_craft": {
               "score": 4,
@@ -192,7 +192,7 @@
             },
             "image_integration": {
               "score": 5,
-              "observation": "椅子空着、影子走开；走路的人脚部略显拼接"
+              "observation": "椅子留在原地，影子里的人迈开步子往外走，一眼认得出；人影是连续的一笔，后脚的鞋偏大"
             },
             "style_consistency": {
               "score": 4,
@@ -203,11 +203,11 @@
               "observation": "数字和人影后排都看得清"
             }
           },
-          "overall_note": "均分 4.50。优势：−6.8% 占满右半页，没有别的数；短板：三行都靠右边距，人影靠左。",
+          "overall_note": "均分 4.50。优势：−6.8% 占满右半页，没有别的数；短板：三行都靠右边距，人影和椅子在左。",
           "rework": [],
           "intent": {
             "met": true,
-            "observation": "椅子空着、影子走开；走路的人脚部略显拼接"
+            "observation": "椅子留在原地，影子里的人迈开步子往外走，一眼认得出；人影是连续的一笔，后脚的鞋偏大"
           },
           "page_avg": 4.5,
           "min_score": 4,
@@ -218,45 +218,45 @@
           "archetype": "data-spotlight",
           "scores": {
             "focal_hierarchy": {
-              "score": 4,
-              "observation": "1,240 与 312 杯的长影分量接近，先看哪个不唯一"
+              "score": 5,
+              "observation": "1,240 明显最大，再看到两摞杯子"
             },
             "whitespace_breathing": {
               "score": 4,
-              "observation": "右上空着，左侧两影间距均匀"
+              "observation": "两摞杯子之间和右侧文字之间都有空，左下店名与注脚略挤"
             },
             "grid_alignment": {
               "score": 4,
-              "observation": "右侧四行靠右，左侧标签跟着店"
+              "observation": "右侧四行靠右，左侧数字和店名对着各自那一摞"
             },
             "typography_craft": {
               "score": 4,
-              "observation": "138、56、44、28px 四级，略多"
+              "observation": "180、36、28px 三级，万元偏小"
             },
             "color_restraint": {
-              "score": 4,
+              "score": 5,
               "observation": "没有用薄荷绿，克制"
             },
             "image_integration": {
-              "score": 4,
-              "observation": "两间一样的店，影子不到一半；形状就是普通平行四边形"
+              "score": 5,
+              "observation": "店的影子是一摞咖啡杯，高矮就是一天卖多少杯，画面来自材料"
             },
             "style_consistency": {
-              "score": 5,
-              "observation": "画材和下一页的楼影同族"
+              "score": 4,
+              "observation": "和第 7 页同一间店，一格一格数得出来"
             },
             "distance_legibility": {
               "score": 4,
-              "observation": "杯数和亏损额都清楚"
+              "observation": "1,240 和两摞高矮清楚，杯数标签 36px 要细看"
             }
           },
-          "overall_note": "均分 4.12。优势：画材和下一页的楼影同族；短板：1,240 与 312 杯的长影分量接近，先看哪个不唯一。",
+          "overall_note": "均分 4.38。优势：1,240 明显最大，再看到两摞杯子；短板：两摞杯子之间和右侧文字之间都有空，左下店名与注脚略挤。",
           "rework": [],
           "intent": {
             "met": true,
-            "observation": "两间一样的店，影子不到一半；形状就是普通平行四边形"
+            "observation": "店的影子是一摞咖啡杯，高矮就是一天卖多少杯，画面来自材料"
           },
-          "page_avg": 4.12,
+          "page_avg": 4.38,
           "min_score": 4,
           "passed": true,
           "fail_reasons": []
@@ -360,7 +360,7 @@
           "scores": {
             "focal_hierarchy": {
               "score": 4,
-              "observation": "33% 和 15% 并列，没有唯一主角"
+              "observation": "33% 用薄荷绿且略大，先读到；15% 紧随其后"
             },
             "whitespace_breathing": {
               "score": 4,
@@ -372,7 +372,7 @@
             },
             "typography_craft": {
               "score": 4,
-              "observation": "116、80、44、24px，33% 被杯身限制得偏小"
+              "observation": "118、108、44、24px，级差合适，最小一级偏小"
             },
             "color_restraint": {
               "score": 4,
@@ -391,7 +391,7 @@
               "observation": "大数清楚，24px 的变化说明要细看"
             }
           },
-          "overall_note": "均分 4.12。优势：外带杯变新饮品、硬币变价签，都来自材料；价签的绳子像吸管；短板：33% 和 15% 并列，没有唯一主角。",
+          "overall_note": "均分 4.12。优势：外带杯变新饮品、硬币变价签，都来自材料；价签的绳子像吸管；短板：33% 用薄荷绿且略大，先读到；15% 紧随其后。",
           "rework": [],
           "intent": {
             "met": true,
@@ -456,7 +456,7 @@
         "slide_count": 9,
         "passing_slides": 9,
         "failing_slides": 0,
-        "deck_avg": 4.36,
+        "deck_avg": 4.39,
         "min_dimension_score": 3,
         "reasons": [],
         "failing_by_layer": {}

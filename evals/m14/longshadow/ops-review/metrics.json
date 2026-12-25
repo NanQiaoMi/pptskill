@@ -2,7 +2,7 @@
   "metrics_version": 1,
   "case": "ops-review",
   "deck": "ops-review",
-  "pipeline_sha": "f204bc3",
+  "pipeline_sha": "872e15d",
   "style": "长影",
   "structure": {
     "slide_count": 9,
@@ -72,8 +72,8 @@
       ]
     },
     "number_trace": {
-      "total": 39,
-      "traced": 39,
+      "total": 40,
+      "traced": 40,
       "rate": 1.0,
       "untraced": []
     },
@@ -86,8 +86,8 @@
   },
   "visual_review": {
     "passed": true,
-    "deck_avg": 4.36,
-    "first_round_deck_avg": 4.36,
+    "deck_avg": 4.39,
+    "first_round_deck_avg": 4.39,
     "rounds": 1,
     "min_dimension_score": 3
   }
