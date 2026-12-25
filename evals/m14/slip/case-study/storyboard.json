@@ -1,0 +1,504 @@
+{
+  "deck": "m19-slip-case-study",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "material",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "双十一期间，禾川每 1,000 单就有 12 单发错货。",
+      "content_units": [
+        "u03"
+      ],
+      "fit_reason": "一只快递箱横着切开，中间一条被推出去十二格，正好是错的 12 单。",
+      "content": {
+        "headline": "每 1,000 单，错发 12 单",
+        "support": [
+          "双十一那一季，禾川物流的仓库"
+        ]
+      },
+      "hierarchy": [
+        "parcel-diagram"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "parcel-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "先讲一个很多仓库都遇到过的数。箱子被推开的那一条，每一格是一单。",
+      "copy": {
+        "headline": "每 1,000 单，错发 12 单",
+        "hero": "12",
+        "support": [
+          "双十一那一季，禾川物流的仓库"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "12",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一只快递箱横着切开，中间一条被推出去十二格，正好是错的 12 单"
+      }
+    },
+    {
+      "id": "02_who",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "禾川运营 6 座仓库、18 万平方米，日均出库 9 万单。",
+      "content_units": [
+        "u02"
+      ],
+      "fit_reason": "一座完整的仓库，六扇门就是六座仓。",
+      "content": {
+        "headline": "一天出库 9 万单",
+        "support": [
+          "6 座仓库，18 万平方米",
+          "服务 120 余家电商品牌"
+        ]
+      },
+      "hierarchy": [
+        "warehouse-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "warehouse-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "先对照一下规模，看和你们像不像。",
+      "copy": {
+        "headline": "一天出库 9 万单",
+        "hero": "9 万单",
+        "support": [
+          "6 座仓库，18 万平方米",
+          "服务 120 余家电商品牌"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "9 万单",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一座完整的仓库，六扇门就是六座仓"
+      }
+    },
+    {
+      "id": "03_trouble",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "错发的退换货成本当季超过 340 万元，3 家品牌客户提出终止合作。",
+      "content_units": [
+        "u04",
+        "u03"
+      ],
+      "fit_reason": "一份合作合同被切开，中间那条推出去三格，是要走的三家。",
+      "content": {
+        "headline": "3 家要终止合作",
+        "support": [
+          "万元，双十一那季的退换货成本",
+          "3 家要终止合作",
+          "拣货错误率 1.2%"
+        ]
+      },
+      "hierarchy": [
+        "contract-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "contract-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "钱是一方面，更疼的是三家品牌要走。",
+      "copy": {
+        "headline": "3 家要终止合作",
+        "hero": "340",
+        "support": [
+          "万元，双十一那季的退换货成本",
+          "3 家要终止合作",
+          "拣货错误率 1.2%"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "340",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一份合作合同被切开，中间那条推出去三格，是要走的三家"
+      }
+    },
+    {
+      "id": "04_causes",
+      "role": "content",
+      "archetype": "three-pillar",
+      "message": "三个根源：纸质拣货单、临时工占比超 60%、相似 SKU 相邻。",
+      "content_units": [
+        "u07",
+        "u06"
+      ],
+      "fit_reason": "一件衬衫切成三段，三段对不上，中间颜色都不一样，就像同款不同色被拿错。",
+      "content": {
+        "headline": "三处对不上",
+        "support": [
+          "纸质拣货单：靠记忆找库位",
+          "临时工占比超过 60%：培训只有半天",
+          "相似 SKU 摆放相邻：同款不同色，极易拿错"
+        ]
+      },
+      "hierarchy": [
+        "shirt-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "shirt-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "三处问题叠在一起，旺季就爆了。最后一条，服装客户最有感。",
+      "copy": {
+        "headline": "三处对不上",
+        "hero": "三处对不上",
+        "support": [
+          "纸质拣货单：靠记忆找库位",
+          "临时工占比超过 60%：培训只有半天",
+          "相似 SKU 摆放相邻：同款不同色，极易拿错"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "三处对不上",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一件衬衫切成三段，三段对不上，中间颜色都不一样，就像同款不同色被拿错"
+      }
+    },
+    {
+      "id": "05_fixes",
+      "role": "content",
+      "archetype": "three-pillar",
+      "message": "灯光拣选、扫码复核、相似 SKU 分区；一期 2 座仓库 6 周，二期全部 6 座 10 周。",
+      "content_units": [
+        "u09",
+        "u10",
+        "u08"
+      ],
+      "fit_reason": "还是上一页那件衬衫，三段重新合上，颜色也对了。",
+      "content": {
+        "headline": "三处都对上",
+        "support": [
+          "灯光拣选：库位亮灯，按灯取货",
+          "扫码复核：SKU 不符，立即报警",
+          "相似 SKU 分区：至少隔两个货位",
+          "一期 2 座仓库用 6 周，二期全部 6 座用 10 周"
+        ]
+      },
+      "hierarchy": [
+        "shirt-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "shirt-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "一处对一处。先在两座仓试了六周，再推到全部。",
+      "copy": {
+        "headline": "三处都对上",
+        "hero": "三处都对上",
+        "support": [
+          "灯光拣选：库位亮灯，按灯取货",
+          "扫码复核：SKU 不符，立即报警",
+          "相似 SKU 分区：至少隔两个货位",
+          "一期 2 座仓库用 6 周，二期全部 6 座用 10 周"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "三处都对上",
+        "feeling": "释然",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "还是上一页那件衬衫，三段重新合上，颜色也对了"
+      }
+    },
+    {
+      "id": "06_result",
+      "role": "content",
+      "archetype": "before-after",
+      "message": "拣货错误率 1.2% → 0.1%。",
+      "content_units": [
+        "u11"
+      ],
+      "fit_reason": "两只一样的箱子，左边推出去十二格，右边只差一格。",
+      "content": {
+        "headline": "1.2% → 0.1%",
+        "support": [
+          "改造前错 12 单",
+          "改造后错 1 单",
+          "2026 年 6–9 月对比上年同期"
+        ]
+      },
+      "hierarchy": [
+        "parcels-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "parcels-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "回到封面那只箱子。每一千单，从错十二单到错一单。",
+      "copy": {
+        "headline": "1.2% → 0.1%",
+        "hero": "1.2% → 0.1%",
+        "support": [
+          "改造前错 12 单",
+          "改造后错 1 单",
+          "2026 年 6–9 月对比上年同期"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "1.2% → 0.1%",
+        "feeling": "释然",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "两只一样的箱子，左边推出去十二格，右边只差一格"
+      },
+      "derived": [
+        {
+          "value": "1",
+          "expr": "1000 * 0.1 / 100",
+          "from": [
+            "u11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "07_gains",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "人均每小时 85 → 132 件，培训 4 小时 → 40 分钟，退换货成本 340 万 → 46 万。",
+      "content_units": [
+        "u11"
+      ],
+      "fit_reason": "三行前后两条，长短按比例：一条变长，两条变短。",
+      "content": {
+        "headline": "一小时，多拣 47 件",
+        "support": [
+          "人均每小时拣货 85 件到 132 件",
+          "新人上岗培训 4 小时到 40 分钟",
+          "季度退换货成本 340 万元到 46 万元"
+        ]
+      },
+      "hierarchy": [
+        "gains-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "gains-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "快了，也省了。这三行可以直接套进你们自己的数去算。",
+      "copy": {
+        "headline": "一小时，多拣 47 件",
+        "hero": "一小时，多拣 47 件",
+        "support": [
+          "人均每小时拣货 85 件到 132 件",
+          "新人上岗培训 4 小时到 40 分钟",
+          "季度退换货成本 340 万元到 46 万元"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "一小时，多拣 47 件",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "三行前后两条，长短按比例：一条变长，两条变短"
+      },
+      "derived": [
+        {
+          "value": "47",
+          "expr": "132 - 85",
+          "from": [
+            "u11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "08_quote",
+      "role": "content",
+      "archetype": "pull-quote",
+      "message": "周岚：现在新人第一天下午就能上岗。",
+      "content_units": [
+        "u12"
+      ],
+      "fit_reason": "一张完整的笑脸，切口都合上了。",
+      "content": {
+        "headline": "新人第一天下午，就能上岗",
+        "support": [
+          "周岚，禾川物流运营总监",
+          "错误率反而比老员工以前还低"
+        ]
+      },
+      "hierarchy": [
+        "person-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "person-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "这句话请慢一点讲。旺季招临时工，最怕的就是教不会。",
+      "copy": {
+        "headline": "新人第一天下午，就能上岗",
+        "hero": "新人第一天下午，就能上岗",
+        "support": [
+          "周岚，禾川物流运营总监",
+          "错误率反而比老员工以前还低"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "新人第一天下午，就能上岗",
+        "feeling": "温暖",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一张完整的笑脸，切口都合上了"
+      }
+    },
+    {
+      "id": "09_close",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "3 家欲终止合作的品牌中 2 家已续约；2027 年接入退货入库。",
+      "content_units": [
+        "u13",
+        "u14"
+      ],
+      "fit_reason": "还是那份合同，两条推回来合上了，只剩一条差一格。",
+      "content": {
+        "headline": "三家要走，两家留下",
+        "support": [
+          "已续约",
+          "已续约",
+          "未续约",
+          "2027 年，把同一套系统接入退货入库流程"
+        ]
+      },
+      "hierarchy": [
+        "contract-diagram"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "contract-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "三家里两家留下来了。下一步是退货入库，也欢迎带着你们的数来聊。",
+      "copy": {
+        "headline": "三家要走，两家留下",
+        "hero": "三家要走，两家留下",
+        "support": [
+          "已续约",
+          "已续约",
+          "未续约",
+          "2027 年，把同一套系统接入退货入库流程"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "三家要走，两家留下",
+        "feeling": "释然",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "还是那份合同，两条推回来合上了，只剩一条差一格"
+      }
+    }
+  ]
+}

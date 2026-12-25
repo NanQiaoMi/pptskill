@@ -5084,6 +5084,81 @@ def _flagship_balance_media(style: dict[str, Any], sample: SampleContent) -> str
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_slip_figure(style: dict[str, Any], shapes: list, cuts: list[float], push: list[float], hot: int | None) -> str:
+    import slip_shapes as ss  # noqa: PLC0415 - only this style draws with it
+
+    p = _palette(style)
+    out = []
+    for role, points in shapes:
+        for strip, _, part in ss.cut([(role, points)], cuts, push):
+            color = p["surface"] if role == "light" else p["bg"] if role == "gap" else p["accent"] if strip == hot else p["text"]
+            d = ss.outline([(strip, role, part)], role)
+            if out and out[-1][0] == color:
+                out[-1] = (color, out[-1][1] + d)
+            else:
+                out.append((color, d))
+    return "\n".join(f'  <path d="{d}" fill="{color}"/>' for color, d in out)
+
+
+def _flagship_slip_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import slip_shapes as ss  # noqa: PLC0415 - only this style draws with it
+
+    p = _palette(style)
+    for size, rows in ((132, 2), (104, 3), (84, 3), (68, 4), (56, 6)):
+        title = _wrap_text(sample.title, 610, size, max_lines=9)
+        if len(title) <= rows and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 610, size, max_lines=rows)
+    step = size * 1.24
+    first = 330 - step * (len(title) - 1) / 2 + size * 0.36
+    subtitle = _wrap_text(sample.subtitle, 560, 32, max_lines=2)
+    figure = _flagship_slip_figure(style, ss.move(ss.person(), 700, 0), [0, 118, 232, 364, 500, 720], [0, 0, 132, 0, 0], 2)
+    parts = [
+        _group("back-person", (696, 0, 584, 720), figure, extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 640, step * (len(title) - 1) + size * 1.4), _text_lines(56, first, size, p["text"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, 676 - 44 * len(subtitle), 600, 44 * len(subtitle) + 10), _text_lines(56, 664 - 44 * (len(subtitle) - 1), 32, p["text"], subtitle, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_slip_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    names = ("Plan", "Order", "Build", "Ship") if english else ("第一步", "第二步", "第三步", "第四步")
+    note = "Sample figures" if english else "示例数据，仅用于比较风格"
+    title = _wrap_text(sample.points[0] or sample.content_heading, 300, 44, max_lines=6)
+    parts = [
+        _ink_material(style, material="slip", id="slip-diagram", box=[56, 40, 860, 650], object="paper", unit="d" if english else "天", key="{} d" if english else "", items=[{"name": n, "value": v} for n, v in zip(names, (1, 0, 5, 2))]),
+        _group("headline", (936, 70, 300, 60 * len(title) + 10), _text_lines(940, 116, 44, p["text"], title, line_step=60, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _group("footer", (936, 664, 300, 34), _text(940, 688, 22, p["text"], note, weight=500, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_slip_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import slip_shapes as ss  # noqa: PLC0415 - only this style draws with it
+
+    p, body = _palette(style), _role_font_stack(style, "body")
+    points = [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1140, 72, max_lines=2)
+    size = 72 if len(title) == 1 else 52
+    top, tall, last = 210, 510, len(points) - 1
+    push = [0.0] * len(points)
+    push[last] = 72.0 if last else 0.0  # where the thing is not yet in line
+    cuts = [top + tall * i / len(points) for i in range(len(points) + 1)]
+    figure = _flagship_slip_figure(style, [("body", ss.rounded(56, top, 1090, 700, 14)), ("light", ss.rounded(132, top, 52, 700))], cuts, push, last if last else None)
+    words = []
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 860, 34, max_lines=2)
+        color = p["text"] if last and i == last else p["surface"]
+        words.append(_text_lines(224 + push[i], (cuts[i] + cuts[i + 1]) / 2 + (12 if len(lines) == 1 else -10), 34, color, lines, line_step=44, weight=900, font_family=body))
+    parts = [
+        _group("headline", (52, 36, 1176, 156), _text_lines(56, 132 if len(title) == 1 else 92, size, p["text"], title, line_step=66, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _group("parcel-diagram", (52, 206, 1176, 514), "\n".join((figure, *words))),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -5113,6 +5188,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "modular": (_flagship_modular_cover, _flagship_modular_data, _flagship_modular_media),
     "strata": (_flagship_strata_cover, _flagship_strata_data, _flagship_strata_media),
     "balance": (_flagship_balance_cover, _flagship_balance_data, _flagship_balance_media),
+    "slip": (_flagship_slip_cover, _flagship_slip_data, _flagship_slip_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

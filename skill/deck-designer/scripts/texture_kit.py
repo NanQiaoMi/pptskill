@@ -86,6 +86,8 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
      "items": [{"name": "留了话", "value": 4}, {"name": "没留话", "value": 22}]}
     {"material": "mobile", "box": [...], "unit": "%", "focus": "音乐学校", "items": [{"name": "音乐学校", "value": 30}, …]}   # 2–5 circles on one level beam, the area is the value, the pivot is worked out
     {"material": "counterweight", "box": [...], "unit": "%", "sides": [{"name": "一家大客户", "items": [{"name": "音乐学校", "value": 30}]}, {"name": …}]}   # which way the beam goes down, and how far
+    {"material": "slip", "box": [...], "object": "clock", "unit": "天", "items": [{"name": "排产", "value": 11}, …]}   # one thing cut into 2–6 strips; a strip is pushed as far as its value, 0 stays in place
+    {"material": "realign", "box": [...], "object": "parcel", "unit": "单", "titles": ["改造前", "改造后"], "items": [{"name": "拣货", "before": 12, "after": 1}, …]}
     {"material": "assemble", "box": [...], "count": 5, "rows": ["◜◝◤", "■■·"], "marks": ["aaf", "ab·"]}   # "loose": true takes the same blocks apart
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
@@ -3932,6 +3934,141 @@ def draw_counterweight(s: Sheet) -> None:
         s.text(ends[k][0], y + h - size * 0.5, f"{side.get('name') or ''} {_weight_words(totals[k], unit)}".strip(), round(size * 1.15), s.theme.text, 900, "middle")
 
 
+# ---------------------------------------------------------------- cut across and pushed apart
+
+
+SLIP_OBJECTS = ("clock", "parcel", "person", "truck", "shirt", "paper", "chair")
+
+
+def _strip_label(item: Any, keys: tuple[str, ...], what: str) -> tuple[str, list[float]]:
+    if not isinstance(item, dict) or any(isinstance(item.get(k), bool) or not isinstance(item.get(k), (int, float)) for k in keys):
+        raise TextureError(f"{what} 的每一项要有 name 和数字 {'、'.join(keys)}")
+    return str(item.get("name") or ""), [item[k] for k in keys]
+
+
+def _slipped(s: Sheet, shapes: list, cuts: list[float], push: list[float], hot: int | None) -> None:
+    """Paint in order, joining neighbours of one colour that do not cover each other."""
+    import slip_shapes as ss  # noqa: PLC0415
+
+    page = (s.box[0] + s.box[2], s.box[1] + s.box[3])
+    runs: list[tuple[str, list]] = []
+    light = s.surface or s.theme.bg
+    for shape in shapes:
+        for piece in ss.cut([shape], cuts, push, page=page):
+            strip, role, points = piece
+            color = light if role == "light" else s.theme.bg if role == "gap" else s.accent if strip == hot else s.theme.text
+            left, top, right, bottom = ss.bounds([piece])
+            home = None
+            for run in reversed(runs):
+                if run[0] == color:
+                    home = run
+                    break
+                if any(b[0] < right and left < b[2] and b[1] < bottom and top < b[3] for b in (ss.bounds([p]) for p in run[1])):
+                    break
+            if home:
+                home[1].append(piece)
+            else:
+                runs.append((color, [piece]))
+    for color, pieces in runs:
+        s.fill("".join(ss.outline([p], p[1]) for p in pieces), color)
+
+
+def _slip_object(s: Sheet, tall: float, wide: float) -> tuple[list, float, float]:
+    """The object as large as it fits, its width and its height."""
+    import slip_shapes as ss  # noqa: PLC0415
+
+    name = str(s.raw.get("object") or "parcel")
+    if name not in SLIP_OBJECTS:
+        raise TextureError(f"object 要是 {'、'.join(SLIP_OBJECTS)} 之一")
+    shapes = ss.OBJECTS[name]()
+    x0, y0, x1, y1 = ss.bounds(shapes)
+    scale = min(tall / (min(y1, 720) - y0), max(wide, 1) / (x1 - x0))
+    return ss.move(shapes, -x0 * scale, -y0 * scale, scale), (x1 - x0) * scale, scale * (min(y1, 720) - y0)
+
+
+def _amount(value: float) -> str:
+    return f"{value:,}" if isinstance(value, int) else f"{value:,.2f}".rstrip("0").rstrip(".")
+
+
+def _slip_key(s: Sheet, step: float, unit: str) -> None:
+    """How far one is, drawn at its true length."""
+    from page_visuals import text_width  # noqa: PLC0415
+
+    x, y, _, h = s.box
+    one = next((k for k in (1, 2, 5, 10, 20, 50, 100, 200, 500, 1000) if k * step >= 12), 1000)
+    words = str(s.raw.get("key") or "").replace("{}", f"{one:,}") or f"{one:,} {unit}推开".replace("  ", " ")
+    s.text(x, y + h - 8, words, 22, s.theme.text, 500)
+    left = x + text_width(words, 22) + 12
+    s.fill(f"M{_n(left)} {_n(y + h - 20)}h{_n(one * step)}v8h{_n(-one * step)}Z", s.theme.text)
+
+
+def draw_slip(s: Sheet) -> None:
+    """One known thing, cut level; every strip is pushed as far as its value, the furthest one in the accent."""
+    import slip_shapes as ss  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 条，从上到下，每条有 name 和 value")
+    pairs = [_strip_label(item, ("value",), "items") for item in items]
+    values, unit, size = [v[0] for _, v in pairs], str(s.raw.get("unit") or ""), s.number("size", 32, 28, 56)
+    x, y, w, h = s.box
+    labels = [f"{name} {_amount(v)} {unit}".strip() for (name, _), v in zip(pairs, values)]
+    column = max(text_width(t, size, bold=True) for t in labels) + 36
+    shapes, wide, tall = _slip_object(s, h - 44, (w - column) * 0.64)
+    early, late = max(0.0, -min(values)), max(0.0, max(values))
+    room = w - column - wide
+    if room < 24 or tall / len(items) < size * 1.3:
+        raise TextureError("画面放不下这件东西和推开的距离；放宽 box，或换一件窄一点的")
+    try:
+        step = ss.unit([early + late], room) if early + late else 0.0
+        cuts = [y + tall * i / len(items) for i in range(len(items) + 1)]
+        hot = max(range(len(values)), key=lambda i: abs(values[i])) if any(values) else None
+        _slipped(s, ss.move(shapes, x + column + early * step, y), cuts, [v * step for v in values], hot)
+    except ss.SlipError as error:
+        raise TextureError(str(error)) from None
+    for i, words in enumerate(labels):
+        s.text(x, (cuts[i] + cuts[i + 1]) / 2 + size * 0.36, words, size, s.theme.text, 900 if i == hot else 700)
+    if step:
+        _slip_key(s, step, unit)
+
+
+def draw_realign(s: Sheet) -> None:
+    """The same thing twice, before and after, at one scale: what was pushed apart has come together."""
+    import slip_shapes as ss  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, titles = s.raw.get("items"), s.raw.get("titles") or ["", ""]
+    if not isinstance(items, list) or not 2 <= len(items) <= 6 or not isinstance(titles, list) or len(titles) != 2:
+        raise TextureError("items 要是 2–6 条，每条有 name、before、after；titles 要是两个词")
+    pairs = [_strip_label(item, ("before", "after"), "items") for item in items]
+    if min(v for _, both in pairs for v in both) < 0:
+        raise TextureError("realign 只画偏差多少，before 和 after 不能是负数")
+    unit, size = str(s.raw.get("unit") or ""), s.number("size", 32, 28, 56)
+    x, y, w, h = s.box
+    column = max(text_width(f"{name} {_amount(v)} {unit}", size, bold=True) for name, both in pairs for v in both) + 28
+    top = y + size * 1.7
+    shapes, wide, tall = _slip_object(s, h - 44 - size * 1.7, (w - 2 * column) * 0.36)
+    furthest = [max(both[k] for _, both in pairs) for k in (0, 1)]
+    room = w - 2 * column - 2 * wide - 40
+    if room < 24 or tall / len(items) < size * 1.3:
+        raise TextureError("画面放不下两件东西；放宽 box，或换一件窄一点的")
+    try:
+        step = ss.unit([sum(furthest)], room) if sum(furthest) else 0.0
+        cuts = [top + tall * i / len(items) for i in range(len(items) + 1)]
+        for k, left in enumerate((x + column, x + w - wide - furthest[1] * step)):
+            values = [both[k] for _, both in pairs]
+            hot = max(range(len(values)), key=lambda i: values[i]) if k == 0 and any(values) else None
+            _slipped(s, ss.move(shapes, left, top), cuts, [v * step for v in values], hot)
+            s.text(left, y + size, str(titles[k]), size, s.theme.text, 900)
+            for i, (name, _) in enumerate(pairs):
+                s.text(left - 20, (cuts[i] + cuts[i + 1]) / 2 + size * 0.36, f"{name} {_amount(values[i])} {unit}".strip(), size, s.theme.text, 700, "end")
+    except ss.SlipError as error:
+        raise TextureError(str(error)) from None
+    if step:
+        _slip_key(s, step, unit)
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
     "scissor": draw_scissor, "ridges": draw_ridges, "calm": draw_calm, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
@@ -3942,6 +4079,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "tiles": draw_tiles, "assemble": draw_assemble,
     "layers": draw_layers, "shaft": draw_shaft,
     "mobile": draw_mobile, "counterweight": draw_counterweight,
+    "slip": draw_slip, "realign": draw_realign,
 }
 
 
@@ -4046,6 +4184,10 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "counterweight": ("三家小的，还压不住一家大的", {"unit": "%", "focus": "音乐学校", "box": [56, 120, 1168, 570], "sides": [
         {"name": "一家大客户", "items": [{"name": "音乐学校", "value": 30}]},
         {"name": "三家小客户", "items": [{"name": "合唱团", "value": 9}, {"name": "咖啡馆", "value": 6}, {"name": "幼儿园", "value": 4}]}]}),
+    "slip": ("一口钟，差了十一天", {"object": "clock", "unit": "天", "box": [56, 130, 1168, 560], "items": [
+        {"name": "量尺", "value": 2}, {"name": "选料", "value": 4}, {"name": "排产", "value": 11}, {"name": "安装", "value": 5}]}),
+    "realign": ("同一只箱子，推开和合上", {"object": "parcel", "unit": "单", "titles": ["改造前", "改造后"], "box": [56, 200, 1168, 420], "items": [
+        {"name": "拣货", "before": 12, "after": 1}, {"name": "复核", "before": 5, "after": 0}, {"name": "装箱", "before": 3, "after": 0}]}),
     "assemble": ("二十二块，拼成一只鸟", {"count": 22, "box": [140, 160, 1000, 450], "eye": [6, 1], "rows": ["·····◜◝·", "◣·◜◜·■■◤", "◥■■■■■··", "·◟■■■■◞·", "···◝·◝··"], "marks": ["·····bb·", "a·aa·bbf", "aaaaab··", "·aaaabb·", "···a·b··"]}),
     "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),
