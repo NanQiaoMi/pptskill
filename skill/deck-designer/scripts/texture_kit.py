@@ -59,6 +59,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
      "inner": {"name": "加蛋的收入", "label": "27%"}, "rest": {"name": "其余收入", "label": "73%"}}
     {"material": "slices", "box": [...], "body": "egg", "focus": "留下",          # one thing cut into pieces; the area of a piece is its value
      "items": [{"name": "进货", "value": 100, "label": "1 元"}, {"name": "留下", "value": 60, "label": "6 角"}]}
+    {"material": "ribbon_length", "box": [...], "unit": "小时", "focus": "自己",   # one folded ribbon; every stretch is as long as its value
+     "items": [{"name": "睡觉", "value": 7}, {"name": "通勤", "value": 1}, {"name": "自己", "value": 2}], "way": "fold"}  # or "steps"
+    {"material": "ribbon_digits", "box": [...], "text": "24", "focus": 2}      # a number folded out of ribbon; the focus digit's own strip is the accent
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
     {"material": "overprint", "box": [...], "share": 0.4}                    # two circles; the overlap is 40% of each
@@ -2977,9 +2980,95 @@ def draw_slices(s: Sheet) -> None:
         _settle(s, face, label, name, big * (1.5 if hot else 1), small, ink, 28)
 
 
+# ---------------------------------------------------------------- one folded ribbon
+
+
+def _ribbon_colors(s: Sheet) -> dict[str, tuple[str, str]]:
+    """Front and back of the ribbon, and of the stretch in the accent. Every fold shows the other side."""
+    from chart_kit import contrast  # noqa: PLC0415
+
+    def turned(color: str, share: float) -> str:
+        back = _blend(color, s.theme.text, share)
+        return back if contrast(color, back) >= 1.2 else _blend(color, s.theme.bg, 0.4)
+
+    return {"plain": (s.theme.context, turned(s.theme.context, 0.57)), "focus": (s.accent, turned(s.accent, 0.22))}
+
+
+def _on_ribbon(s: Sheet, color: str) -> str:
+    from chart_kit import contrast  # noqa: PLC0415
+
+    return "#FFFFFF" if contrast("#FFFFFF", color) >= 4.5 else max((s.theme.text, s.theme.bg, "#FFFFFF"), key=lambda c: contrast(c, color))
+
+
+def draw_ribbon_length(s: Sheet) -> None:
+    """One ribbon from the first value to the last: the centre line of each stretch is as long as its value."""
+    import ribbon_shapes  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 1 <= len(items) <= 8 or not all(isinstance(i, dict) for i in items):
+        raise TextureError("items 要有 1–8 段")
+    values = [i.get("value") for i in items]
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or v <= 0 for v in values):
+        raise TextureError("每段的 value 要是大于 0 的数字")
+    names, focus = [str(i.get("name") or "") for i in items], str(s.raw.get("focus") or "")
+    if focus and focus not in names:
+        raise TextureError(f"focus「{focus}」不在 items 里")
+    way = str(s.raw.get("way") or "fold")
+    if way not in ("fold", "steps"):
+        raise TextureError("way 要是 fold（来回折）或 steps（一级一级往前）")
+    unit = str(s.raw.get("unit") or "")
+    texts = [str(i["label"]) if "label" in i else f"{n} {v:g} {unit}".strip() if n else "" for i, n, v in zip(items, names, values)]
+    size = s.number("size", 30, 20, 60)
+    thick = s.number("thick", 0, 30, 400) if "thick" in s.raw else None
+    scale = s.number("scale", 0, 1e-6, 1e6) if "scale" in s.raw else None
+    try:
+        _unit, _thick, laid = ribbon_shapes.lay(values, texts, s.box, size, lambda text, px: text_width(text, px, bold=True), thick, way == "steps", scale)
+    except ribbon_shapes.RibbonError as error:
+        raise TextureError(str(error)) from None
+    colors = _ribbon_colors(s)
+    for stretch in laid:
+        marked = bool(focus) and names[stretch.item] == focus
+        for piece in stretch.shapes:  # a marked stretch of one piece keeps the accent itself
+            s.fill(polygon(piece.shape), colors["focus" if marked else "plain"][piece.side == "back" and not (marked and len(stretch.shapes) == 1)])
+    for stretch in laid:
+        if stretch.label:
+            word = stretch.label
+            color = _on_ribbon(s, colors["focus" if focus and names[stretch.item] == focus else "plain"][0]) if word.inside else s.theme.text
+            s.text(word.x, word.y, word.text, size, color, 900, word.anchor)
+
+
+def draw_ribbon_digits(s: Sheet) -> None:
+    """A number of one to four digits, each folded out of ribbon. It is a picture: the number also has to stand on the page as words."""
+    import ribbon_shapes  # noqa: PLC0415
+
+    text = str(s.raw.get("text") or "")
+    if not re.fullmatch(r"[0-9]{1,4}", text):
+        raise TextureError("text 要是 1–4 位数字，单位和百分号用普通文字写在旁边")
+    focus = s.raw.get("focus", 0)
+    if isinstance(focus, bool) or not isinstance(focus, int) or not 0 <= focus <= len(text):
+        raise TextureError(f"focus 是第几位数字用重点色，要是 0–{len(text)} 的整数，0 是都不用")
+    x, y, w, h = s.box
+    share = s.number("gap", 0.16, 0.05, 0.6)
+    wide = min(w / (len(text) + share * (len(text) - 1)), h * 0.78)
+    thick = s.number("thick", min(wide * 0.3, h * 0.2), 16, 260)
+    left = x + (w - wide * (len(text) + share * (len(text) - 1))) / 2
+    colors = _ribbon_colors(s)
+    for i, char in enumerate(text):
+        try:
+            pieces = ribbon_shapes.digit(char, (left + i * wide * (1 + share), y, wide, h), thick)
+        except ribbon_shapes.RibbonError as error:
+            raise TextureError(str(error)) from None
+        whole = i + 1 == focus and not any(p.side == "second" for p in pieces)  # without a strip of its own the whole digit takes the accent
+        for piece in pieces:
+            pair = colors["focus" if whole or (i + 1 == focus and piece.side == "second") else "plain"]
+            s.fill(polygon(piece.shape), pair[piece.side == "back"])
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
     "scissor": draw_scissor, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
+    "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
 }
 
 
@@ -3055,6 +3144,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "core": ("每天的收入，四分之一靠一颗蛋", {"body": "puddle", "share": 0.27, "box": [170, 140, 940, 500], "inner": {"name": "加蛋的收入", "label": "27%"}, "rest": {"name": "其余收入", "label": "73%"}}),
     "slices": ("一颗蛋卖两块钱，留下六角", {"body": "egg", "focus": "留下", "box": [100, 150, 1080, 480], "items": [
         {"name": "进货", "value": 100, "label": "1 元"}, {"name": "煤气和摊位", "value": 40, "label": "4 角"}, {"name": "留下", "value": 60, "label": "6 角"}]}),
+    "ribbon_length": ("一天折到最后，自己只剩两小时", {"unit": "小时", "focus": "自己", "box": [64, 150, 1152, 490], "items": [
+        {"name": "睡觉", "value": 7}, {"name": "通勤", "value": 1}, {"name": "上班", "value": 9}, {"name": "通勤", "value": 1}, {"name": "看手机", "value": 4}, {"name": "自己", "value": 2}]}),
+    "ribbon_digits": ("一天只有二十四小时", {"text": "24", "focus": 2, "box": [240, 160, 800, 460]}),
     "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),
 }

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="ending" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F8C6D2"/>
+<g id="back-turn" data-pptx-role="decoration" data-pptx-bounds="0 0 550 680"><path d="M0 680L290 680L550 420L0 420Z" fill="#083F2C"/><path d="M550 420L550 0L290 0L290 680Z" fill="#0B5A3E"/></g>
+<g id="time" data-pptx-bounds="36 510 256 86"><text x="48" y="572" font-size="60" font-weight="900" fill="#FFFFFF">10 分钟</text></g>
+<g id="headline" data-pptx-bounds="606 150 630 296"><text x="610" y="256" font-size="116" font-weight="900" fill="#062A1E">现在，<tspan x="610" dy="144">自己走一遍</tspan></text></g>
+<g id="cta" data-pptx-bounds="606 520 620 110"><text x="610" y="562" font-size="30" font-weight="700" fill="#062A1E">在沙箱里完成一次完整发布，<tspan x="610" dy="46">再故意触发一次回滚</tspan></text></g>
+</svg>

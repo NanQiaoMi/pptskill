@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="section" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F8C6D2"/>
+<g id="back-tape" data-pptx-role="decoration" data-pptx-bounds="0 321 440 118"><path d="M0 439L440 439L440 321L0 321Z" fill="#083F2C"/><path d="M52.5 321L57.5 321L57.5 351L52.5 351ZM107.5 321L112.5 321L112.5 371L107.5 371ZM162.5 321L167.5 321L167.5 351L162.5 351ZM217.5 321L222.5 321L222.5 371L217.5 371ZM272.5 321L277.5 321L277.5 351L272.5 351ZM327.5 321L332.5 321L332.5 371L327.5 371ZM382.5 321L387.5 321L387.5 351L382.5 351Z" fill="#F8C6D2"/></g>
+<g id="headline" data-pptx-bounds="482 290 690 206"><text x="486" y="436" font-size="156" font-weight="900" fill="#062A1E">先量一量</text></g>
+<g id="support" data-pptx-bounds="490 500 640 56"><text x="494" y="540" font-size="28" font-weight="700" fill="#062A1E">从起床到睡下，每件事到底占多长</text></g>
+</svg>
