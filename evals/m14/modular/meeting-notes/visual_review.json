@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m18-modular-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-25T07:31:34Z",
+      "reviewer": "agent",
+      "notes": "M18 modular 首轮；作者自评，打分前按自动检查和截图改过几处",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/wt/modular/work/m18/modular/notes/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "modular/cover-hero",
+        "02_dau": "modular/big-kpi",
+        "03_cause": null,
+        "04_paid": "modular/data-spotlight",
+        "05_test": "modular/two-column-compare",
+        "06_sync": "modular/data-spotlight",
+        "07_todo": null
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "房子最大，标题两行其次，门洞和橙色门把视线引到右边"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右上空着，标题右端离屋顶斜边约 30px，偏近"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "房子和门在同一套 144px 格子上，标题与说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "80、64、28px 三级，屋里的字和标题接近"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "橙色只给被挪走的那扇门"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "门洞的大小正好是外面那两格，画面就是标题"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "大格、底色缝和一字一格定下整套画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题和打卡两字远看清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：80、64、28px 三级，屋里的字和标题接近；短板：房子最大，标题两行其次，门洞和橙色门把视线引到右边。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "房子最大，标题两行其次，门洞和橙色门把视线引到右边"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_dau": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "缺口里的 9% 最先看到，标题其次"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "格子墙占左半页，右侧文字上下留空，右缘离页边约 50px"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "十乘十整齐，文字同一条左边线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "80、60、28px 三级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有粉和深莓红"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一百格缺九格，九格的空位正好放下 9%"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "同样的方格和缝，换成粉底"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "9% 和标题清楚，说明 28px"
+            }
+          },
+          "overall_note": "均分 4.62。优势：十乘十整齐，文字同一条左边线；短板：缺口里的 9% 最先看到，标题其次。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "缺口里的 9% 最先看到，标题其次"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "两堆格子和标题分量接近，没有唯一主角"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左右两堆同一条底线，右侧到页边留空，上半部分字偏多"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两堆同宽七列，底边对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "标题和两个数字同为 64px，层级靠位置分"
+            },
+            "color_restraint": {
+              "score": 3,
+              "observation": "粉和奶白两堆都亮，颜色没有指出重点"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一格二百人，五十五格对二十七格，少了一半看得见"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "方格和图例写法与别页一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "数字和标题清楚，不同意见 28px，后排要细看"
+            }
+          },
+          "overall_note": "均分 4.12。优势：一格二百人，五十五格对二十七格，少了一半看得见；短板：粉和奶白两堆都亮，颜色没有指出重点。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "两堆格子和标题分量接近，没有唯一主角"
+          },
+          "page_avg": 4.12,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_paid": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1.8% 单独最大，标题在下面接住"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左栏上下留空均匀，数字与格子间距足"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "格子顶底与左栏大致对齐，底边和标题同高"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "150、64、28px 三级差得开"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "奶白底上只用粉和深莓红"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "三十格里填到第十八格，差的两排看得见，但要读图例才知道一格多少"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "同样的方格，换成奶白底"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "1.8% 远看清楚，图例 20px"
+            }
+          },
+          "overall_note": "均分 4.62。优势：1.8% 单独最大，标题在下面接住；短板：左栏上下留空均匀，数字与格子间距足。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.8% 单独最大，标题在下面接住"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_test": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "标题最大，橙色价格块紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "两列之间和右侧都有空，左下标签离页底约 40px"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两列四屏同高，右侧文字同一条左边线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "80、64、28px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "橙色只给被搬到第一屏的价格"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "一屏一块，价格从最下搬到最上；其余三屏没有内容，略抽象"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面的橙色同一个意思"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题、负责人和日期都清楚"
+            }
+          },
+          "overall_note": "均分 4.38。优势：80、64、28px 三级；短板：标题最大，橙色价格块紧跟着。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题最大，橙色价格块紧跟着"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_sync": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 和大气泡一起最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "气泡铺得满，左下标题离大气泡尾巴约 40px，偏挤"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两个气泡同样大小的格，标题与小气泡左对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "150、64、56、28px，级数偏多"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "粉和奶白分别是平时和上周"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "格子数就是投诉数，气泡就是投诉"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "圆角格第一次成了气泡，仍是同一套形状"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "46、10 和标题都清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：46 和大气泡一起最先看到；短板：气泡铺得满，左下标题离大气泡尾巴约 40px，偏挤。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 和大气泡一起最先看到"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_todo": {
+          "archetype": "summary-takeaways",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "日期墙最重，标题和姓名其次"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "四行行距均匀，底部两行说明离格子约 30px"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "日期、姓名、事项三列对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "84、64、60、40、28px 五级，偏多但各管一列"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有粉、深莓红和奶白"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "日期一字一格，是清单不是画，立意较弱"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "一字一格与封面呼应"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "姓名和日期远看清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：日期、姓名、事项三列对齐；短板：日期墙最重，标题和姓名其次。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "日期墙最重，标题和姓名其次"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.46,
+        "min_dimension_score": 3,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}
