@@ -540,6 +540,9 @@
             "modules": {
               "type": "number"
             },
+            "funnel": {
+              "type": "number"
+            },
             "young": {
               "type": "number"
             },

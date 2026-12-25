@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0B5A62"/>
+<g id="back-river" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M0 40L965 40A315,315,0,0,1,1280 355L1280 355.8L1090 355.8L1090 355A125,125,0,0,0,965 230L0 230Z" fill="#F6EBD2"/><path d="M1280 355A315,315,0,0,1,965 670L0 670L0 480L965 480A125,125,0,0,0,1090 355Z" fill="#FF7D5C"/></g>
+<g id="headline" data-pptx-bounds="48 295.68 1016 144.64"><text x="52" y="396" font-size="112" font-weight="900" fill="#F6EBD2">没人等，就回头了</text></g>
+<g id="day-one" data-pptx-bounds="56 109.6 368 56.8"><text x="60" y="148" font-size="40" font-weight="700" fill="#0B5A62">第一天出门的时候</text></g>
+<g id="day-seven" data-pptx-bounds="56 561.6 602.45 56.8"><text x="60" y="600" font-size="40" font-weight="700" fill="#06343A">第七天，380 人走的是这条路</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="52 679.08 289.41 34.84"><text x="56" y="702" font-size="22" font-weight="500" fill="#F6EBD2">河宽 = 380 人；虚构示例</text></g>
+</svg>

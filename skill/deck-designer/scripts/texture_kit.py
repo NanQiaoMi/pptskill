@@ -80,6 +80,8 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "shade", "box": [...], "thing": "seedling", "shadow": "tree"}  # what a small thing will become; it carries no value
     {"material": "tiles", "box": [...], "per": 200, "unit": "人", "focus": "挪走以后",   # one cell is one share, the legend says how much
      "items": [{"name": "挪走以前", "value": 11000}, {"name": "挪走以后", "value": 5400}]}   # "of": 30 also draws the cells that are missing
+    {"material": "stream", "box": [...], "total": 100, "name": "报名费", "lost": [{"name": "平台抽成", "value": 30}], "rest": {"name": "花在跑步上", "value": 70}}      # one wide river, as wide as the value; what is lost turns off, in = out + lost
+    {"material": "confluence", "box": [...], "unit": "万元", "items": [{"name": "外卖", "value": 6350}, {"name": "堂食", "value": 8120}]}   # 2–6 streams that lie down side by side into one river
     {"material": "assemble", "box": [...], "count": 5, "rows": ["◜◝◤", "■■·"], "marks": ["aaf", "ab·"]}   # "loose": true takes the same blocks apart
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
@@ -3688,6 +3690,113 @@ def draw_assemble(s: Sheet) -> None:
         raise TextureError(str(error)) from None
 
 
+# ---------------------------------------------------------------- one wide river
+
+
+def _amount(value: Any) -> str:
+    return f"{value:,}" if isinstance(value, int) else f"{value:,.2f}".rstrip("0").rstrip(".")
+
+
+def _river_words(s: Sheet, fill: str) -> str:
+    from chart_kit import contrast  # noqa: PLC0415
+
+    return max((s.theme.bg, s.surface or s.theme.text, s.theme.text), key=lambda c: contrast(c, fill))
+
+
+def _named(raw: Any, what: str) -> tuple[str, Any]:
+    if not isinstance(raw, dict) or isinstance(raw.get("value"), bool) or not isinstance(raw.get("value"), (int, float)):
+        raise TextureError(f"{what} 要写成 {{\"name\": …, \"value\": 数字}}")
+    return str(raw.get("name") or ""), raw["value"]
+
+
+def draw_stream(s: Sheet) -> None:
+    """One river that winds through the box. Its width is the value; at every bend one item of ``lost`` runs straight out."""
+    import stream_shapes as ss  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    lost = s.raw.get("lost")
+    if not isinstance(lost, list):
+        raise TextureError("lost 要是 1–5 项，每项有 name 和 value")
+    leave = [_named(item, "lost 的每一项") for item in lost]
+    rest_name, rest = _named(s.raw.get("rest"), "rest")
+    _, total = _named({"value": s.raw.get("total")}, "total")
+    unit, size = str(s.raw.get("unit") or ""), s.number("size", 32, 28, 72)
+    x, y, w, h = s.box
+    try:
+        ss.check(total, [v for _, v in leave], rest)
+        plan = lambda strip: ss.snake(total, [v for _, v in leave], s.box, s.number("bend", 24, 8, 120), strip)  # noqa: E731
+        scale, parts, end = plan(0.0)
+        words = lambda i: max(text_width(_amount(leave[i][1]) + unit, size, bold=True), text_width(leave[i][0], size, bold=True)) + 16  # noqa: E731
+        if any(p.room[2] < words(p.item) or p.room[3] < size * 2.8 for p in parts if p.kind == "gone"):
+            scale, parts, end = plan(size * 2.6)  # the shore needs room for words
+    except ss.StreamError as error:
+        raise TextureError(str(error)) from None
+    s.fill("".join(p.d for p in parts if p.kind == "river"), s.theme.text, f' data-scale="{scale:.6g}"')
+    s.fill("".join(p.d for p in parts if p.kind == "gone"), s.accent)
+    on_river, on_gone = _river_words(s, s.theme.text), _river_words(s, s.accent)
+    first = next(p for p in parts if p.kind == "river" and p.item == 0)
+    head = [str(s.raw.get("name") or ""), f"{_amount(total)} {unit}".strip()]
+    if max(text_width(t, size, bold=True) for t in head) > first.room[2] - 40:
+        raise TextureError("源头的名字比河还宽；写短一点，或把 size 调小")
+    for i, line in enumerate(t for t in head if t):
+        s.text(first.room[0] + 24, first.room[1] + size * (1.6 + 1.3 * i), line, size, on_river, 900)
+    for part in parts:
+        if part.kind != "gone":
+            continue
+        name, value = leave[part.item]
+        left, top, wide, tall = part.room
+        low = top > y + h / 2
+        inside = wide >= words(part.item) and tall >= size * 2.8
+        base = y + h - size * 1.7 if low else y + size * 1.15
+        for i, line in enumerate((f"{_amount(value)} {unit}".strip(), name)):
+            if inside:
+                s.text(left + wide / 2, base + i * size * 1.25, line, size, on_gone, 900, "middle")
+            else:
+                s.text(left + wide + 14, base + i * size * 1.25, line, size, s.theme.text, 900)
+    left_bank, thick = end[1], rest * scale
+    down = len(leave) % 2 == 1  # an odd number of bends leaves along the bottom, the words stand above it
+    first_line = left_bank - size * 1.75 if down else left_bank + thick + size * 1.2
+    for i, line in enumerate((f"{_amount(rest)} {unit}".strip(), rest_name)):
+        s.text(x + w - 12, first_line + i * size * 1.25, line, size, s.theme.text, 900, "end")
+
+
+def draw_confluence(s: Sheet) -> None:
+    """Streams from the left turn down one after another and lie side by side; a ``focus`` stream takes the accent."""
+    import stream_shapes as ss  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items = s.raw.get("items")
+    if not isinstance(items, list):
+        raise TextureError("items 要是 2–6 项，每项有 name 和 value")
+    pairs = [_named(item, "items 的每一项") for item in items]
+    unit, size, focus = str(s.raw.get("unit") or ""), s.number("size", 32, 28, 72), str(s.raw.get("focus") or "")
+    if focus and focus not in [name for name, _ in pairs]:
+        raise TextureError(f"focus「{focus}」不在 items 里")
+    bend = s.number("bend", 24, 8, 120)
+    shore = [2 * bend] * max(0, len(pairs) - 1)
+    try:
+        for _ in range(4):  # a narrow stream has its words on the shore below, which makes all of them a little narrower
+            scale, parts = ss.join([v for _, v in pairs], s.box, bend, shore)
+            wanted = [max(2 * bend, size * 1.5) if p.room[3] < size * 1.25 else 2 * bend for p in parts[:-1]]
+            if wanted == shore:
+                break
+            shore = wanted
+    except ss.StreamError as error:
+        raise TextureError(str(error)) from None
+    for kind in (False, True):
+        shapes = "".join(p.d for p, (name, _) in zip(parts, pairs) if (bool(focus) and name == focus) == kind)
+        if shapes:
+            s.fill(shapes, s.accent if kind else s.theme.text, f' data-scale="{scale:.6g}"')
+    for part, (name, value) in zip(parts, pairs):
+        left, top, reach, wide = part.room
+        words = f"{name} {_amount(value)} {unit}".strip()
+        if text_width(words, size, bold=True) > reach - 64:
+            raise TextureError(f"「{words}」比这股水还长；写短一点，或把 size 调小")
+        inside = wide >= size * 1.25
+        fill = s.accent if focus and name == focus else s.theme.text
+        s.text(left + 56, top + wide / 2 + size * 0.36 if inside else top + wide + size * 1.1, words, size, _river_words(s, fill) if inside else s.theme.text, 900)
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
     "scissor": draw_scissor, "ridges": draw_ridges, "calm": draw_calm, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
@@ -3696,6 +3805,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
     "size_words": draw_size_words, "word_wall": draw_word_wall,
     "tiles": draw_tiles, "assemble": draw_assemble,
+    "stream": draw_stream, "confluence": draw_confluence,
 }
 
 
@@ -3792,6 +3902,10 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "word_wall": ("几行字排成一面墙", {"lead": "你", "focus": "你", "box": [64, 160, 1152, 470], "rows": ["先说", "下次周会", "从最安静的人开始"]}),
     "tiles": ("入口挪走以后，来的人少了一半", {"unit": "人", "per": 200, "focus": "挪走以后", "box": [64, 160, 1152, 440], "items": [
         {"name": "挪走以前", "value": 11000}, {"name": "挪走以后", "value": 5400}]}),
+    "stream": ("一百元报名费，十五元花在跑步上", {"total": 100, "name": "报名费", "unit": "元", "box": [40, 150, 1200, 550], "rest": {"name": "花在跑步上", "value": 15}, "lost": [
+        {"name": "拉新广告", "value": 34}, {"name": "平台抽成", "value": 30}, {"name": "衣服奖牌", "value": 21}]}),
+    "confluence": ("四股水，汇成一条河", {"unit": "万元", "focus": "堂食", "box": [0, 150, 1220, 560], "items": [
+        {"name": "堂食", "value": 8120}, {"name": "外卖", "value": 6350}, {"name": "小程序自提", "value": 3410}, {"name": "企业团购", "value": 720}]}),
     "assemble": ("二十二块，拼成一只鸟", {"count": 22, "box": [140, 160, 1000, 450], "eye": [6, 1], "rows": ["·····◜◝·", "◣·◜◜·■■◤", "◥■■■■■··", "·◟■■■■◞·", "···◝·◝··"], "marks": ["·····bb·", "a·aa·bbf", "aaaaab··", "·aaaabb·", "···a·b··"]}),
     "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),
