@@ -37,6 +37,8 @@ FLAGSHIP_NAMES = (
     "pixel",
     "glass",
     "comic",
+    "stitch",
+    "botanic",
 )
 
 LEGACY_NAMES = (
@@ -206,6 +208,34 @@ EXPECTED_FLAGSHIP = {
         "cjk": "Noto Sans SC",
         "motion": "material",
         "dna_doc": "references/styles/comic.md",
+    },
+    "stitch": {
+        "visual_style": "sketch-notes",
+        "mode": "narrative",
+        "bg": "#EADFC8",
+        "text": "#1E2E55",
+        "muted": "#4A5B7C",
+        "accent": "#B23A1C",
+        "surface": "#F7F0E0",
+        "border": "#1E2E55",
+        "latin": "Noto Serif SC",
+        "cjk": "LXGW WenKai Lite",
+        "motion": "material",
+        "dna_doc": "references/styles/stitch.md",
+    },
+    "botanic": {
+        "visual_style": "editorial",
+        "mode": "narrative",
+        "bg": "#EEF1E6",
+        "text": "#1F2F28",
+        "muted": "#1F2F28",
+        "accent": "#C92B17",
+        "surface": "#FBFBF4",
+        "border": "#8FA38F",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "material",
+        "dna_doc": "references/styles/botanic.md",
     },
     "ink-space": {
         "visual_style": "ink-notes",
@@ -876,14 +906,17 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "pixel": False,
         "glass": False,
         "comic": False,
+        "stitch": False,
+        "botanic": False,
     }
     for name in FLAGSHIP_NAMES:
         data = json.loads((PRESET_DIR / f"{name}.json").read_text(encoding="utf-8"))
         assert data.get("image_edge_fade") is expected_edge_fade[name], name
         for role_name, role_spec in data["type"]["roles"].items():
             first_face = role_spec["family"].split(",")[0].strip().casefold()
-            # papercut sets words and digits in one black Chinese face, as the user approved in its sample
-            assert name == "papercut" or not any(tok in first_face for tok in cjk_first_names), (
+            # papercut and stitch set words and digits in one black Chinese face, as in the samples the
+            # user saw; Source Serif 4 ships no black weight here, so Latin-first digits would turn thinner
+            assert name in ("papercut", "stitch") or not any(tok in first_face for tok in cjk_first_names), (
                 f"{name}.type.roles.{role_name}.family must be Latin-first, got {role_spec['family']!r}"
             )
 

@@ -1,0 +1,602 @@
+{
+  "deck": "m16-botanic-ops-review",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "material",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "第三季度营收同比增长 14.2%，但堂食同店销售额下降 6.8%。",
+      "content_units": [
+        "u01",
+        "u02",
+        "u03"
+      ],
+      "fit_reason": "一根结满红果的咖啡枝压过半页，下面那根老枝叶子已经黄了。",
+      "content": {
+        "headline": "新枝在长，老枝在枯",
+        "support": [
+          "青岚咖啡 2026 年第三季度经营复盘",
+          "营收 +14.2%，堂食同店 −6.8%"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "tag"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "tag",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "先说结论：公司整体在长，但撑着公司的那根老枝在枯。今天要请大家定两件事，最后一页说。",
+      "copy": {
+        "headline": "新枝在长，老枝在枯",
+        "hero": "新枝在长，老枝在枯",
+        "support": [
+          "青岚咖啡 2026 年第三季度经营复盘",
+          "营收 +14.2%，堂食同店 −6.8%"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "新枝在长，老枝在枯",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一根结满红果的咖啡枝压过半页，下面那根老枝叶子已经黄了"
+      }
+    },
+    {
+      "id": "02_revenue",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "第三季度总营收 1.86 亿元，同比增长 14.2%，目标完成率 90.7%。",
+      "content_units": [
+        "u02"
+      ],
+      "fit_reason": "咖啡树绑在一根支杆上，支杆高是目标，树长到支杆的 90.7%。",
+      "content": {
+        "headline": "营收 1.86 亿元，长到目标的九成",
+        "support": [
+          "亿元，第三季度总营收，同比增长 14.2%",
+          "完成目标的 90.7%",
+          "年初定的目标是 2.05 亿元"
+        ]
+      },
+      "hierarchy": [
+        "metric",
+        "headline",
+        "target",
+        "tree-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "target",
+            "role": "supporting"
+          },
+          {
+            "id": "tree-diagram",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "树在长，但没长到年初立的那根杆子。差的这一截，后面几页讲原因。",
+      "copy": {
+        "headline": "营收 1.86 亿元，长到目标的九成",
+        "hero": "1.86",
+        "support": [
+          "亿元，第三季度总营收，同比增长 14.2%",
+          "完成目标的 90.7%",
+          "年初定的目标是 2.05 亿元"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "1.86",
+        "feeling": "权威",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "咖啡树绑在一根支杆上，支杆高是目标，树长到支杆的 90.7%"
+      }
+    },
+    {
+      "id": "03_channels",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "外卖占比 34.1%，同比 +31.5%；小程序自提同比 +48.2%；堂食在降。",
+      "content_units": [
+        "u05",
+        "u06",
+        "u03"
+      ],
+      "fit_reason": "一株四条枝，枝长就是营收；最长的一条只剩黄叶，结果的是另外两条。",
+      "content": {
+        "headline": "外卖第一次过三分之一，最长的堂食枝在枯",
+        "support": [
+          "外卖占营收的比例",
+          "堂食 8,120 万元，−6.8%",
+          "外卖 6,350 万元，+31.5%",
+          "小程序自提 3,410 万元，+48.2%",
+          "企业团购 720 万元，+3.1%"
+        ]
+      },
+      "hierarchy": [
+        "branch-diagram",
+        "headline"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "branch-diagram",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "增长几乎都来自右边两条枝。但外卖单均价比堂食低 9.4 元，毛利率也低 7 个百分点，所以不能只靠它。",
+      "copy": {
+        "headline": "外卖第一次过三分之一，最长的堂食枝在枯",
+        "hero": "34.1%",
+        "support": [
+          "外卖占营收的比例",
+          "堂食 8,120 万元，−6.8%",
+          "外卖 6,350 万元，+31.5%",
+          "小程序自提 3,410 万元，+48.2%",
+          "企业团购 720 万元，+3.1%"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "34.1%",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一株四条枝，枝长就是营收；最长的一条只剩黄叶，结果的是另外两条"
+      }
+    },
+    {
+      "id": "04_stores",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "末位 38 家直营门店日均 146 杯，合计亏损 1,240 万元。",
+      "content_units": [
+        "u10",
+        "u11"
+      ],
+      "fit_reason": "三十八根枯枝长在一根老枝上，每根都不到旁边那根绿枝的一半长。",
+      "content": {
+        "headline": "末位 38 家店，一天只卖 146 杯",
+        "support": [
+          "万元，这 38 家合计亏损，全部是直营店",
+          "全网平均 312 杯",
+          "其中 29 家开在写字楼底商，工作日午后客流断档"
+        ]
+      },
+      "hierarchy": [
+        "metric",
+        "headline",
+        "twig-diagram",
+        "note"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "twig-diagram",
+            "role": "supporting"
+          },
+          {
+            "id": "note",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "这些店亏掉的钱，抵消了三成多的直营利润。问题不是不努力，是位置：写字楼午后没人。",
+      "copy": {
+        "headline": "末位 38 家店，一天只卖 146 杯",
+        "hero": "1,240",
+        "support": [
+          "万元，这 38 家合计亏损，全部是直营店",
+          "全网平均 312 杯",
+          "其中 29 家开在写字楼底商，工作日午后客流断档"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "1,240",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "三十八根枯枝长在一根老枝上，每根都不到旁边那根绿枝的一半长"
+      }
+    },
+    {
+      "id": "05_repeat",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "30 天复购率从 34% 降到 29%，是近两年最低点。",
+      "content_units": [
+        "u13"
+      ],
+      "fit_reason": "一根枝上三十四片叶，二十九片还绿着，五片黄了。",
+      "content": {
+        "headline": "每一百位会员，这一季少回来五位",
+        "support": [
+          "30 天复购率，上季度是 34%",
+          "这是近两年的最低点"
+        ]
+      },
+      "hierarchy": [
+        "branch-diagram",
+        "headline",
+        "note"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "branch-diagram",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "note",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "会员总数还在涨，但来过一次就不再来的人多了。",
+      "copy": {
+        "headline": "每一百位会员，这一季少回来五位",
+        "hero": "29%",
+        "support": [
+          "30 天复购率，上季度是 34%",
+          "这是近两年的最低点"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "29%",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一根枝上三十四片叶，二十九片还绿着，五片黄了"
+      }
+    },
+    {
+      "id": "06_reasons",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "复购下降的首要原因是新品太少。",
+      "content_units": [
+        "u14"
+      ],
+      "fit_reason": "把土挖开看根：三条根，最深的一条是新品太少。",
+      "content": {
+        "headline": "复购往下掉，根子在新品太少",
+        "support": [
+          "41% 说新品太少",
+          "27% 说排队时间长",
+          "19% 说优惠变少"
+        ]
+      },
+      "hierarchy": [
+        "root-diagram",
+        "headline"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "root-diagram",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "优惠变少排在最后，所以办法不是多发券，是多上新。",
+      "copy": {
+        "headline": "复购往下掉，根子在新品太少",
+        "hero": "41%",
+        "support": [
+          "41% 说新品太少",
+          "27% 说排队时间长",
+          "19% 说优惠变少"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "41%",
+        "feeling": "好奇",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "把土挖开看根：三条根，最深的一条是新品太少"
+      }
+    },
+    {
+      "id": "07_action",
+      "role": "content",
+      "archetype": "process-flow",
+      "message": "改造 38 家低效门店，预计第四季度减亏 600 万元。",
+      "content_units": [
+        "u17"
+      ],
+      "fit_reason": "还是那根老枝：十七根接上新芽，十二根移到新土里，九根平口剪掉。",
+      "content": {
+        "headline": "第一刀先动这 38 家：接 17、移 12、剪 9",
+        "support": [
+          "万元，第四季度预计减亏",
+          "接 17 家，改成“自提 + 外卖”小店",
+          "移 12 家，换个地方重开",
+          "剪 9 家，关闭"
+        ]
+      },
+      "hierarchy": [
+        "twig-diagram",
+        "headline",
+        "metric",
+        "step1",
+        "step2",
+        "step3"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "twig-diagram",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "metric",
+            "role": "supporting"
+          },
+          {
+            "id": "step1",
+            "role": "supporting"
+          },
+          {
+            "id": "step2",
+            "role": "supporting"
+          },
+          {
+            "id": "step3",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "就是前面那 38 家，一家不多一家不少。能救的接，位置不对的移，救不了的剪。",
+      "copy": {
+        "headline": "第一刀先动这 38 家：接 17、移 12、剪 9",
+        "hero": "600",
+        "support": [
+          "万元，第四季度预计减亏",
+          "接 17 家，改成“自提 + 外卖”小店",
+          "移 12 家，换个地方重开",
+          "剪 9 家，关闭"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "600",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "还是那根老枝：十七根接上新芽，十二根移到新土里，九根平口剪掉"
+      }
+    },
+    {
+      "id": "08_other",
+      "role": "content",
+      "archetype": "two-column-compare",
+      "message": "两周上新拉复购，重谈外卖佣金。",
+      "content_units": [
+        "u17",
+        "u07"
+      ],
+      "fit_reason": "左边枝上的叶子又长回来，右边一堆交给平台的果子里有三颗重新变红。",
+      "content": {
+        "headline": "另外两件：上新留住人，重谈佣金留住钱",
+        "support": [
+          "复购率目标 29 → 33%，每两周上新一款",
+          "佣金率目标 18 → 15%，与两家平台重谈",
+          "红的三颗，是要谈回来的"
+        ]
+      },
+      "hierarchy": [
+        "left",
+        "headline",
+        "leaf-diagram",
+        "right",
+        "fruit-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "left",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "leaf-diagram",
+            "role": "supporting"
+          },
+          {
+            "id": "right",
+            "role": "supporting"
+          },
+          {
+            "id": "fruit-diagram",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "两件事都有数。同时把小程序自提的满减加大，把外卖用户往自提引。成本这边，咖啡豆贵了 22%，人力靠排班系统省回来一点。",
+      "copy": {
+        "headline": "另外两件：上新留住人，重谈佣金留住钱",
+        "hero": "29 → 33%",
+        "support": [
+          "复购率目标 29 → 33%，每两周上新一款",
+          "佣金率目标 18 → 15%，与两家平台重谈",
+          "红的三颗，是要谈回来的"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "29 → 33%",
+        "feeling": "释然",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "左边枝上的叶子又长回来，右边一堆交给平台的果子里有三颗重新变红"
+      }
+    },
+    {
+      "id": "09_decision",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "请董事会决策：暂停新开直营门店，批准 2,800 万元改造预算。",
+      "content_units": [
+        "u18"
+      ],
+      "fit_reason": "一簇还青着的咖啡果里，只有一颗红了，伸手就能摘。",
+      "content": {
+        "headline": "最后这颗果，等董事会定",
+        "support": [
+          "暂停新开直营门店，从第四季度开始",
+          "批准 2,800 万元，用于门店改造"
+        ],
+        "cta": "批准 2,800 万元改造预算"
+      },
+      "hierarchy": [
+        "headline",
+        "ask1",
+        "ask2"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "ask1",
+            "role": "secondary"
+          },
+          {
+            "id": "ask2",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "两件事请今天定。停新开，是为了把钱和人都放到那 38 家店上。",
+      "copy": {
+        "headline": "最后这颗果，等董事会定",
+        "hero": "最后这颗果，等董事会定",
+        "support": [
+          "暂停新开直营门店，从第四季度开始",
+          "批准 2,800 万元，用于门店改造"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "最后这颗果，等董事会定",
+        "feeling": "权威",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一簇还青着的咖啡果里，只有一颗红了，伸手就能摘"
+      }
+    }
+  ]
+}

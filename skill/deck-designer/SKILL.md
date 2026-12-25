@@ -1,6 +1,6 @@
 ---
 name: deck-designer
-description: 把文档、笔记、网页链接或一个主题，做成设计师级、可直接交付的原生 .pptx 演示文稿。当用户要求做 PPT、幻灯片、路演、汇报、提案、培训材料，或把现有内容整理成演示时使用；内置 16 套旗舰风格 DNA、开源 OFL 字体渲染与嵌入、4 道人工审核关、Apple/Material/Claude 三套动态语言与 8 维视觉评审闭环，由只读的 ppt-master 引擎负责导出。
+description: 把文档、笔记、网页链接或一个主题，做成设计师级、可直接交付的原生 .pptx 演示文稿。当用户要求做 PPT、幻灯片、路演、汇报、提案、培训材料，或把现有内容整理成演示时使用；内置 18 套旗舰风格 DNA、开源 OFL 字体渲染与嵌入、4 道人工审核关、Apple/Material/Claude 三套动态语言与 8 维视觉评审闭环，由只读的 ppt-master 引擎负责导出。
 ---
 
 # deck-designer
@@ -44,7 +44,7 @@ description: 把文档、笔记、网页链接或一个主题，做成设计师�
 ├── content_map.json                   # 阶段 ②b 内容地图（语义单元/形状/权重/情绪/数字/must_keep）
 ├── content_map.md                     # 内容地图摘要（随 G1 给用户看）
 ├── outline.md                         # 经 G1 确认的内容大纲
-├── style.json                         # 经 G2 确认的风格（默认旗舰 16 套之一）
+├── style.json                         # 经 G2 确认的风格（默认旗舰 18 套之一）
 ├── storyboard.json                    # 每页版式/层级/密度/配图/动画角色/Morph
 ├── authoring-prompt.md                # 画页权威规范（含风格 DNA + 范例 SVG + 字体栈 + 反模板清单）
 ├── images/                            # 可选：生图与透明抠图产物
@@ -125,7 +125,7 @@ $PY "$SKILL_DIR/scripts/engine.py" check-env
 | ② | 访谈 | `references/interview.md` + `validate.py brief` | `brief.json` | — |
 | ②b | 内容解析 | `content_analyze.py prepass` → 复核 → `validate` | `content_map.json`、`content_map.md` | — |
 | ③ | 大纲 | `references/narrative-patterns.md` + `references/archetypes.md` | `outline.md` | **⛔ G1** |
-| ④ | 风格选择 + 范例预读 | `style_samples.py`（默认旗舰 16 套选 3，每套 3 张样稿）→ **G2 定稿后立刻打开 `references/exemplars/<chosen>/*.png`** | `style_samples/index.html`、`style.json` | **⛔ G2** |
+| ④ | 风格选择 + 范例预读 | `style_samples.py`（默认旗舰 18 套选 3，每套 3 张样稿）→ **G2 定稿后立刻打开 `references/exemplars/<chosen>/*.png`** | `style_samples/index.html`、`style.json` | **⛔ G2** |
 | ⑤ | 分镜与画页规范 | `references/styles/<id>.md` + `archetypes.md` + `typography.md` + `motion/README.md` + `engine.py authoring-brief` | `storyboard.json`、`authoring-prompt.md` | — |
 | ⑤b | 配图与透明素材（默认执行，`brief.imagery=none` 时跳过） | `image_pipeline.py`（`doctor`/`suggest`/`generate`/`select`/`fallback`） | `images/<id>.jpg`（photo）、`images/<id>.png`（cutout） | 2 候选择优 |
 | ⑥ | 范例校准 + 画页 | 复核匹配范例 PNG → 写 `svg_output/*.svg` → 每 2–4 页 `check-pages` → `finalize` / `sync-notes` | `svg_output/*.svg`、`notes/*.md` | — |
@@ -223,7 +223,7 @@ $PY "$SKILL_DIR/scripts/content_analyze.py" validate "$DECK" --final
 
 ### 阶段 ④：风格选择（⛔ G2）
 
-读 `references/style-presets/README.md`。**G2 默认只从 16 套旗舰风格（`tier: "flagship"`）中选候选**：
+读 `references/style-presets/README.md`。**G2 默认只从 18 套旗舰风格（`tier: "flagship"`）中选候选**：
 
 | 旗舰 ID | 气质与定位 | 字体配对（OFL） | 默认动效 |
 |---|---|---|---|
@@ -242,21 +242,22 @@ $PY "$SKILL_DIR/scripts/content_analyze.py" validate "$DECK" --final
 | `pixel` | 像素游戏：夜空底上的横版闯关，坑是难点，一块砖就是一个人 | 思源黑体 900 | `material` |
 | `glass` | 彩窗：粗铅条切开的几何玻璃，面积就是份额，灰的还没做到 | 思源黑体 900 | `material` |
 | `comic` | 漫画分镜：纸白底粗黑框，格子面积就是时间，洋红只给重点 | 思源黑体 900 | `material` |
+| `stitch` | 十字绣：亚麻底、藏蓝针织布，一针就是一次，砖红只给补上去的部分 | 思源宋体 900 + 霞鹜文楷 | `material` |
+| `botanic` | 植物图谱：一片绿叶是一个，枯叶是流失，平口断枝是取舍，红果是结果 | 思源宋体 900 + 霞鹜文楷 | `material` |
 | `riso-duotone` | 孔版双色：两种油墨叠印、网点、大块几何形，重叠处就是重点 | 得意黑（标题、数字）+ Inter / 思源黑体 | `material` |
 
-运行 `style_samples.py` 生成 3 套差异明显的旗舰样稿（每套 3 张：封面 + 数据/KPI 页 + 图文页；可一次指定全部 16 套）。**默认候选按内容推荐**（M12）：读 `brief.json` 与 `content_map.json`（用途、题材、数据密度、引语占比、语气、交付方式）给 16 套旗舰打分，生成前 3 名，第 1 名在对比板上标「★ 按内容推荐」并写明理由；规则见 `references/style-presets/recommend.md`。向用户展示时先说推荐哪套、为什么，再让用户自己选：
+运行 `style_samples.py` 生成 3 套差异明显的旗舰样稿（每套 3 张：封面 + 数据/KPI 页 + 图文页；可一次指定全部 18 套）。**默认候选按内容推荐**（M12）：读 `brief.json` 与 `content_map.json`（用途、题材、数据密度、引语占比、语气、交付方式）给 18 套旗舰打分，生成前 3 名，第 1 名在对比板上标「★ 按内容推荐」并写明理由；规则见 `references/style-presets/recommend.md`。向用户展示时先说推荐哪套、为什么，再让用户自己选：
 
 ```bash
 $PY "$SKILL_DIR/scripts/style_samples.py" "$DECK" --recommend   # 只看排名与理由（不生成样稿）
 $PY "$SKILL_DIR/scripts/style_samples.py" "$DECK"   # 默认：按内容推荐的前 3 名（无 brief / content_map 时为 keynote-apple, editorial-magazine, swiss-data）
-$PY "$SKILL_DIR/scripts/style_samples.py" "$DECK" --presets keynote-apple,editorial-magazine,swiss-data,cn-launch-stage,ink-space,riso-duotone,woodcut,clear-manual,papercut,art-deco,bauhaus,qinglv,metro,pixel,glass,comic   # 全部 16 套
+$PY "$SKILL_DIR/scripts/style_samples.py" "$DECK" --presets keynote-apple,editorial-magazine,swiss-data,cn-launch-stage,ink-space,riso-duotone,woodcut,clear-manual,papercut,art-deco,bauhaus,qinglv,metro,pixel,glass,comic,stitch,botanic   # 全部 18 套
 ```
 
 在浏览器打开 `<deck>/style_samples/index.html` 让用户并排对比。用户选定后落盘并校验（仅传 `--select <chosen>`，**不会**覆盖已生成的 3 套并排对比 `style_samples/index.html`）：
 
 ```bash
-$PY "$SKILL_DIR/scripts/style_samples.py" "$DECK" --select <chosen>
-$PY "$SKILL_DIR/scripts/validate.py" style "$DECK/style.json"
+$PY "$SKILL_DIR/scripts/style_samples.py" "$DECK" --select <chosen> && $PY "$SKILL_DIR/scripts/validate.py" style "$DECK/style.json"
 ```
 
 `brief.json` 里有品牌色时，样稿已经换成品牌色；某套风格合不来会在对比板上写明原因，照实告诉用户。
@@ -277,8 +278,7 @@ $PY "$SKILL_DIR/scripts/validate.py" style "$DECK/style.json"
 写 `storyboard.json`，硬规则：
 
 - `archetype` 必须是 20 个精确 ID 之一，优先选风格 DNA §9 标注的「首选」原型，避开「避用」原型；
-- 每页严格 1 个 `hero`；整套只用 1 套 `motion_language`（与 `style.json` 一致）；
-- 连续 3 页不可同 `archetype`，≥ 6 页 deck 去重原型数 ≥ `ceil(n/2)`；
+- 每页严格 1 个 `hero`；整套只用 1 套 `motion_language`（与 `style.json` 一致）；连续 3 页不可同 `archetype`，≥ 6 页 deck 去重原型数 ≥ `ceil(n/2)`；
 - 密度预算：`anchor ≤ 50` / `breathing ≤ 100` / `dense ≤ 180`（CJK 等效字）；
 - `motion.units[].id` 即 SVG 直接根 `<g id>`；仅在相邻页有真实语义延续时写 `morph_to_next`，最后一页禁止 `morph_to_next`；
 - **切换按页面关系选**（M13）：`motion.transition` 写这页和上一页的关系——`default` 同一话题、`advance` 步骤或时间推进、`section` 换章、`continuity` 同一对象延续（Morph）。先跑 `$PY "$SKILL_DIR/scripts/motion_plan.py" suggest "$DECK" --write`，它只填还没决定的页并把理由写进 `motion.why`；不合适就改；
@@ -537,7 +537,7 @@ $PY "$SKILL_DIR/scripts/engine.py" g4-verify "$DECK" --md "$DECK/validation/visu
 | ② 访谈 | `references/interview.md` | 按场景提问，生成 `brief.json` |
 | ②④⑥ 用户有品牌 | `references/brand.md` | 从旧 PPT 提取、确认、套用、放标志和检查 |
 | ③ 大纲 | `references/narrative-patterns.md` + `references/archetypes.md` | 选叙事结构、页面节奏与 20 个精确 `archetype` ID |
-| ④ 风格 | `references/style-presets/README.md` | 16 套旗舰风格索引与 G2 选型 |
+| ④ 风格 | `references/style-presets/README.md` | 18 套旗舰风格索引与 G2 选型 |
 | ④ G2 选定后（分镜/生图前） | `references/styles/<chosen>.md` + **`references/exemplars/<chosen>/*.{png,md}`** | **所选风格 DNA + 先看范例 PNG 校准图文槽位、出血与报眉** |
 | ⑤ 分镜 | `references/archetypes.md` + `references/typography.md` + `references/design-rules.md` + `references/motion/README.md` | 20 原型 ID/Morph、中文排版细则、量化纪律、三套动态语言角色 |
 | ⑤ 写 JSON | `schemas/storyboard.schema.json`（按需） | 精确字段与枚举（含 `safe_zone` 与 `edge_fade`） |

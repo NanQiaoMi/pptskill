@@ -118,7 +118,7 @@ SVG 1.1 没有自动换行引擎，所有多行文本都依赖作者通过 `<tsp
 
 ---
 
-## 5. 十六套旗舰风格字体配对表与 SVG `font-family` 写法
+## 5. 十八套旗舰风格字体配对表与 SVG `font-family` 写法
 
 > **极其重要的 CSS/SVG 语法规则（Wave 0 实测踩坑结论）**：
 > 凡是字体家族名包含**空格或数字**（尤其是 **`'Source Serif 4'`**），在 SVG `font-family` 属性中**必须使用单引号包裹**！
@@ -144,6 +144,8 @@ SVG 1.1 没有自动换行引擎，所有多行文本都依赖作者通过 `<tsp
 | **`pixel`** | 像素游戏：夜空底上的横版闯关 | `Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif` | `Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif` | `Inter, 'Noto Sans SC', sans-serif` | 标题、数字 `900`；正文、图注 `500`；不用像素字体 |
 | **`glass`** | 彩窗：铅黑墙上的几何玻璃 | `'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif` | `'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif` | `'Inter', 'Noto Sans SC', sans-serif` | 标题、数字 `900`；正文 `700`；注脚 `500`；字不压铅条 |
 | **`comic`** | 漫画分镜：纸白底粗黑框的分镜格 | `Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif` | `Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif` | `Inter, 'Noto Sans SC', sans-serif` | 标题、数字 `900`；正文、图注 `500`；字永远横排，不用拟声字 |
+| **`stitch`** | 十字绣：亚麻底上的藏蓝针织布 | `'Noto Serif SC', SimSun, serif` | `'LXGW WenKai Lite Medium', 'LXGW WenKai Lite', KaiTi, STKaiti, serif` | `'Noto Serif SC', SimSun, serif` | 标题、数字 `900`；正文、注脚 `400`；字不绣成针脚，文字后面不放织纹 |
+| **`botanic`** | 植物图谱：标本页上的宋体标题和手写标签 | `'Source Serif 4', 'Noto Serif SC', SimSun, serif` | `'LXGW WenKai Lite', KaiTi, serif` | `'Source Serif 4', 'Noto Serif SC', SimSun, serif` | 标题、数字 `900`；正文和标签 `400`；注脚 `400`；字不压叶子 |
 | **`riso-duotone`** | 孔版双色：两墨叠印、网点、窄斜大标题 | `'Smiley Sans Oblique', 'Noto Sans SC', 'SimHei', sans-serif` | `'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif` | `'Smiley Sans Oblique', 'Noto Sans SC', sans-serif` | 得意黑一律 `400`；正文 `400`，标签可 `500`–`700` |
 
 > **光学尺寸提示**：若在自定义实验中使用 `Source Serif 4 Display`，仅限 ≥ 36px 的大标题；`< 28px` 的正文与图注一律使用正文版 `'Source Serif 4'` 或无衬线 `'Inter', 'Noto Sans SC'`，避免小号高对比衬线笔画过细发虚。

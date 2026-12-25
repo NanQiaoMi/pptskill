@@ -502,6 +502,9 @@
             "mend": {
               "type": "number"
             },
+            "growth": {
+              "type": "number"
+            },
             "young": {
               "type": "number"
             },

@@ -35,17 +35,26 @@ $PY "$SKILL_DIR/scripts/texture_kit.py" render "$DECK/diagrams/01_x.json" --styl
 | `window` | 同一扇窗分几段，一块玻璃就是一个：散的、灰的、亮的 | `box`、`items` 1–5 段（`panes` 整数，合计 ≤ 120；`lit` 亮了几块，或 `[{color, count}]`；`loose` 还散着） | `fill` 先亮哪一边（`scatter`、`left`、`right`）；`lead` 段与段的铅条，`thin` 段内的铅条；`light` 要不要斜光带；`seed` 换一种切法 |
 | `panels` | 一排分镜格，每格面积严格等于数值 | `box`、`items` 2–8 格（`value` 大于 0；可写 `name`、`label`、`dark`、`cut`、`scene`、`count`） | `unit` 单位；`focus` 哪一格变重点色；`gap` 格缝；`rows` 每行几格（不写就自动排成 1–3 行）；`min_width` 最窄多少；`cut` 让这一格左边的格线斜切；`scene` 可选 `cup`、`grip`、`point`、`button`、`envelope`、`person`、`clock` |
 | `burst` | 一件主体冲出格子上沿，速度线围着它 | `box`、`subject`（同上面的 `scene`） | `out` 冲出主体高度的几成（0.05–0.5）；`slant` 左边线斜多少；`at` 主体的左右位置；`lines` 速度线几条；`fill` 格子底色 `accent`、`bg`、`ink` |
+| `patches` | 几块补丁，一个叉就是一次；没做到的只剩针眼 | `box`、`items` 1–6 块（`value` 正整数；可写 `name`、`label`、`done` 已经缝好的） | `each` 一针代表几个（必须除得尽）；`unit` 单位；`focus` 重点那块用重点色；`columns` 每排几针；`size`、`name_size` 字号；`seed` 换一种手抖 |
+| `darn` | 布上一个横贯的洞，从一边补到另一边，织满的面积就是完成度 | `box`（至少 360×180）、`share` 0–1 织满的比例 | `strung` 搭好线的比例（不小于 `share`）；`from` 从 `left` 或 `right` 开始补；`cloth: false` 不画周围的布；`needle: false` 不画针；`seed` 换一个洞形 |
+| `leaves` | 一根枝上的叶子，一片就是一个：绿的留下，枯的流失 | `box`、`items` 1–6 段（`green`、`withered` 整数，合计 ≤ 90；可写 `name`、`label`） | `species` 辣椒 `chilli` 或咖啡 `coffee`；`fruit` 枝头要不要果；`clear` 给文字让开的一块；`size` 字号；`seed` 换一种长法 |
+| `plant` | 一株标本，每条枝的长度就是数值 | `box`、`items`（`name`、`value`；可写 `label`、`withered` 枯枝、`fruit` 几颗果） | `focus` 重点那条枝；`species` 同上；`root`、`leaf` 要不要画根和叶；`size` 重点数字字号，`name_size` 名称字号 |
 
 - `color` 可选 `ink`、`accent`、`muted`、`context`、`border`，不接受色值。
 - `id` 默认 `texture-diagram`，自定义须以 `-diagram` 结尾；分镜里 `visual.carrier` 写 `diagram`。
 - 换 `seed` 就换一只手：形状大小不变，只有手工痕迹不同。
 - 画材是画法，不是装饰。先按 `references/visual-ideas.md` 想清楚这页要说什么，再选画材。
-- `ink-space` 用 `brush`、`wash`、`drops`、`seal`；`riso-duotone` 用 `halftone`、`overprint`；`woodcut` 用 `carve`；`clear-manual` 用 `isometric`、`dimension`；`papercut` 用 `scissor`；`art-deco` 用 `seats`、`rays`；`bauhaus` 用 `heap`、`gauge`；`qinglv` 用 `peaks`、`river`；`metro` 用 `track`、`merge`；`pixel` 用 `bricks`、`level`；`glass` 用 `panes`、`window`；`comic` 用 `panels`、`burst`；其余 4 套旗舰风格不用画材铺底，它们的禁用清单仍然有效。
+- `ink-space` 用 `brush`、`wash`、`drops`、`seal`；`riso-duotone` 用 `halftone`、`overprint`；`woodcut` 用 `carve`；`clear-manual` 用 `isometric`、`dimension`；`papercut` 用 `scissor`；`art-deco` 用 `seats`、`rays`；`bauhaus` 用 `heap`、`gauge`；`qinglv` 用 `peaks`、`river`；`metro` 用 `track`、`merge`；`pixel` 用 `bricks`、`level`；`glass` 用 `panes`、`window`；`comic` 用 `panels`、`burst`；`stitch` 用 `patches`、`darn`；`botanic` 用 `leaves`、`plant`；其余 4 套旗舰风格不用画材铺底，它们的禁用清单仍然有效。
 - 自己画叠印时，用 `texture_kit.overlap(形状, 另一个凸多边形)` 求真正重叠的部分，颜色用 `chart_kit.overprint(蓝, 红, 纸)`。
 - `seal` 只给 `ink-space` 用，全套一枚。
 - 立体积木：x 朝右下，y 朝左下，z 朝上；两块不能占同一处地方。同一件东西要画几页时，直接用 `iso_kit.py` 的 `picture()` 和 `merge()`，每页共用一份零件表。
 - `panes` 的铅条不算面积，露出来的玻璃误差小于 0.5%；灰玻璃在所有风格里都只表示“还没做到”。
 - `panels` 的格子窄得放不下主体时会自动换行，还放不下就报错并说明最窄多宽；别为了好看改格子大小。
+- `patches` 除不尽或超过 600 针会直接报错，并说出一针至少要代表几个，不会偷偷取整。
+- `darn` 按面积算，不按宽度算：洞的两头窄，补到一半时分界线不一定在正中间。
+- 叶子的大小、角度和位置有变化，但数量严格等于数据，叶子互不相碰。
+- 叶、果、根只作示意时，注脚要写明；一套只画一种植物。
+- 在 `cn-launch-stage` 上枯叶和绿叶的差别较小，那套不建议用 `leaves` 讲流失。
 - 自己剪形状：光滑轮廓用 `texture_kit.snip()` 剪成短直线，叶子形的洞用 `leaf()`，和主体放进同一个 `<path fill-rule="evenodd">`；要按份量剪时用 `area()` 核对面积。
 
 ## 图表
