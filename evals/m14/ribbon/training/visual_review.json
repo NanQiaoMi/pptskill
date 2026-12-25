@@ -1012,6 +1012,509 @@
         "reasons": [],
         "failing_by_layer": {}
       }
+    },
+    {
+      "round": 3,
+      "timestamp": "2026-12-25T04:51:24Z",
+      "reviewer": "agent",
+      "notes": "M17 ribbon 首轮；作者自评，打分前按自动检查和截图改过几处",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/wt/ribbon/work/m17/ribbon/training/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "ribbon/cover-hero",
+        "02_incidents": "ribbon/data-spotlight",
+        "03_why": "ribbon/statement",
+        "04_five": "ribbon/process-flow",
+        "05_canary": "ribbon/data-spotlight",
+        "06_thresholds": null,
+        "07_redlines": null,
+        "08_small": "ribbon/big-kpi",
+        "09_order": null,
+        "10_practice": "ribbon/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "先想好怎么退最大，先读到，再顺着斜带看到再往前发"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左下和右上都空着，斜带与说明之间略近"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题和左下小字同一条左边线，第二行标题随带子走"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "104、82、30px 三级，压在带子上清楚"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只用两种绿和粉底"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "先折回来再往前走，画面就是标题那句话"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "带子、折角和正反两面定下整套画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "两行大字远看清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：先想好怎么退最大，先读到，再顺着斜带看到再往前发；短板：左下和右上都空着，斜带与说明之间略近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "先想好怎么退最大，先读到，再顺着斜带看到再往前发"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_incidents": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "62% 单独最大，橙带紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "62% 与上下两条带子之间偏紧"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "62% 与注脚左对齐，比橙带左边缩进约10px；右侧标签离页边约64px"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "180、34、32px，三级差得开"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "橙色只给跳过流程的那一截，但面积不小"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四十七次连成一条，跳过的一截最长"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "量长度的页两头剪断，符合规则"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "62% 和三段名字都看得清"
+            }
+          },
+          "overall_note": "均分 4.38。优势：62% 单独最大，橙带紧跟着；短板：62% 与上下两条带子之间偏紧。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "62% 单独最大，橙带紧跟着"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_why": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "两行大字居中偏左，最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "全页只有两条带子，很安静"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题与左下说明左对齐，右上说明跟着带子"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "96 和 28px 两级，说明略小"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "橙色只给一路掉到底的那条"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "一条掉出页面，一条被折住；左边那条单看像一根柱子"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "右边那条接到下一页"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题和两条带子远看清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：两行大字居中偏左，最先看到；短板：标题与左下说明左对齐，右上说明跟着带子。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "两行大字居中偏左，最先看到"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_five": {
+          "archetype": "process-flow",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "标题和五级台阶分量接近"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右上和左下留空均衡，第一段字离折线偏近"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "台阶等高，段宽首尾不同"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "76、34、28px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有两种绿"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "五段五折，正好五步"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "左右两头都和邻页接上"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "步骤名 34px，后排要细看"
+            }
+          },
+          "overall_note": "均分 4.38。优势：76、34、28px 三级；短板：标题和五级台阶分量接近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题和五级台阶分量接近"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_canary": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "5% 和 50% 一样大，没有唯一主角"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左上整片空着，右下标题与注脚略近"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "数字、标题、注脚左对齐在折角右侧"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "130、56、28px 三级，带子里的30和标题同大"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有两种绿"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "横着量就是流量，往上折就是停三十分钟"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "两头都接上"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "百分数和带子里的30远看清楚，分钟两字28px后排仍要细看"
+            }
+          },
+          "overall_note": "均分 4.38。优势：130、56、28px 三级，带子里的30和标题同大；短板：5% 和 50% 一样大，没有唯一主角。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "5% 和 50% 一样大，没有唯一主角"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_thresholds": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "+0.5、+20%、−1% 同样大，标题在带子上"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "三行数字上下贴近带子，右侧空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "名称和数字各成一列"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "90、50、40px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "橙色只给越线的那一折"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "碰到橙色就掉头往回走，不看字也懂"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "从上一页接进来，折回后停在页内"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：名称和数字各成一列；短板：+0.5、+20%、−1% 同样大，标题在带子上。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "+0.5、+20%、−1% 同样大，标题在带子上"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_redlines": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "三条红线四个字最大，三段规则紧跟"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "三段带子铺满左侧，右上字离折角偏近"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三段等距，字的起点随带子错开"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "116 和 48px 两级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "两条不能做的用橙，能做的用绿"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "橙色两段走不通，绿色一段走出页面"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "绿色接到下一页"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "48px 压在带子上清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：116 和 48px 两级；短板：三条红线四个字最大，三段规则紧跟。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三条红线四个字最大，三段规则紧跟"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_small": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "折出来的 8 和标题同时抢眼"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右侧偏重，左侧说明上下留白够"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题和说明左对齐，8 离右边 80px"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "88、64、28px 三级，说明偏小"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "橙色只给中间那一横"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "去掉那一行配置 8 就成了 0；左边带尾让 8 稍难认"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "带子从上一页走进来折成数字"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "8 和标题远看清楚"
+            }
+          },
+          "overall_note": "均分 4.38。优势：88、64、28px 三级，说明偏小；短板：折出来的 8 和标题同时抢眼。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "折出来的 8 和标题同时抢眼"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_order": {
+          "archetype": "callout-focus",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "先回滚最大，再复盘其次，次序就是大小"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "带子占满大半页，两段之间留出一行说明"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两行大字左边线差 2px，说明基本对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "176、140、34px 三级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有两种绿"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "带子折回来，先退再查"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "和下一页同高同色接上"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "整页最清楚的一张"
+            }
+          },
+          "overall_note": "均分 4.88。优势：先回滚最大，再复盘其次，次序就是大小；短板：两行大字左边线差 2px，说明基本对齐。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "先回滚最大，再复盘其次，次序就是大小"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "10_practice": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题最大，10 分钟其次"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右侧上下留白充足"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题与行动说明左对齐，10 分钟在带子上"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "116、60、30px 三级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有两种绿"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "上一页的深色带子在这里翻回正面往上走；没画出故意回滚"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "接住上一页的带子"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题和 10 分钟都清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：标题最大，10 分钟其次；短板：标题与行动说明左对齐，10 分钟在带子上。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题最大，10 分钟其次"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 10,
+        "passing_slides": 10,
+        "failing_slides": 0,
+        "deck_avg": 4.56,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
     }
   ]
 }

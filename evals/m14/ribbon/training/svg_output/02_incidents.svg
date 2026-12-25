@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
 <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F8C6D2"/>
-<g id="incidents-diagram" data-pptx-bounds="12 24 1256 630">
-    <path d="M162.3 230L1065.3 230L915.3 80L162.3 80Z" fill="#0B5A3E"/>
-    <path d="M915.3 80L915.3 598L1065.3 448L1065.3 230Z" fill="#083F2C"/>
-    <path d="M1065.3 448L24.3 448L24.3 598L915.3 598Z" fill="#F2592C"/>
-    <text x="538.8" y="167.2" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="34" font-weight="900" fill="#FFFFFF" text-anchor="middle">其他原因 18 次</text>
-    <text x="1081.3" y="351.2" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="34" font-weight="900" fill="#062A1E" text-anchor="start">没跳过 8 次</text>
-    <text x="469.8" y="535.2" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="34" font-weight="900" fill="#062A1E" text-anchor="middle">29 次里，21 次跳过了流程</text>
-  <text x="36" y="402" font-size="180" font-weight="900" fill="#062A1E">62%</text><text x="560" y="322" font-size="32" font-weight="900" fill="#062A1E">去年 47 次线上事故，<tspan x="560" dy="50">29 次由变更引起</tspan></text></g>
+<g id="incidents-diagram" data-pptx-bounds="48 24 1172 630">
+    <path d="M178.8 242L1027.8 242L877.8 92L178.8 92Z" fill="#0B5A3E"/>
+    <path d="M877.8 92L877.8 586L1027.8 436L1027.8 242Z" fill="#083F2C"/>
+    <path d="M1027.8 436L49.8 436L49.8 586L877.8 586Z" fill="#F2592C"/>
+    <text x="528.3" y="179.2" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="34" font-weight="900" fill="#FFFFFF" text-anchor="middle">其他原因 18 次</text>
+    <text x="1043.8" y="351.2" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="34" font-weight="900" fill="#062A1E" text-anchor="start">没跳过 8 次</text>
+    <text x="463.8" y="523.2" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="34" font-weight="900" fill="#062A1E" text-anchor="middle">29 次里，21 次跳过了流程</text>
+  <text x="60" y="404" font-size="180" font-weight="900" fill="#062A1E">62%</text><text x="556" y="325" font-size="32" font-weight="900" fill="#062A1E">去年 47 次线上事故，<tspan x="556" dy="50">29 次由变更引起</tspan></text></g>
 <g id="footer" data-pptx-role="footer" data-pptx-bounds="60 670 1160 34"><text x="64" y="694" font-size="20" font-weight="500" fill="#062A1E">一次事故一样长，47 次连成一条</text></g>
 </svg>

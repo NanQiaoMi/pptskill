@@ -2,7 +2,7 @@
   "metrics_version": 1,
   "case": "training",
   "deck": "training",
-  "pipeline_sha": "72976e8",
+  "pipeline_sha": "ae9180c",
   "style": "折带",
   "structure": {
     "slide_count": 10,
@@ -82,7 +82,7 @@
     "passed": true,
     "deck_avg": 4.56,
     "first_round_deck_avg": 4.58,
-    "rounds": 2,
+    "rounds": 3,
     "min_dimension_score": 4
   }
 }
