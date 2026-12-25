@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="cover" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#9FE0C5"/>
+<g id="back-picture" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M0 236L640 22L1280 236L1280 720L0 720Z" fill="#0C2A24"/><rect x="190" y="292" width="900" height="428" fill="#9FE0C5"/><rect x="580" y="292" width="120" height="132" fill="#0C2A24"/></g>
+<g id="facts" data-pptx-bounds="330 176 620 62"><text x="640" y="218" font-size="30" font-weight="700" fill="#9FE0C5" text-anchor="middle">6 座仓库 · 18 万平方米 · 日均出库 9 万单</text></g>
+<g id="headline" data-pptx-bounds="330 440 620 184"><text x="640" y="576" font-size="136" font-weight="900" fill="#0C2A24" text-anchor="middle">禾川物流</text></g>
+<g id="sub" data-pptx-bounds="340 626 600 60"><text x="640" y="664" font-size="30" font-weight="700" fill="#0C2A24" text-anchor="middle">拣货错误率，降到千分之一</text></g>
+</svg>

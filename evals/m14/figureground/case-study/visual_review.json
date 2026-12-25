@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "deck": "m18-figureground-case-study",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-25T06:10:51Z",
+      "reviewer": "agent",
+      "notes": "M18 图底首轮；作者自评，打分前按自动检查和截图改过几处",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/wt/figureground/work/m18/figureground/deck/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "figureground/cover-hero",
+        "02_problem": "figureground/big-kpi",
+        "03_cause": null,
+        "04_solution": null,
+        "05_rollout": "figureground/data-spotlight",
+        "06_result": "figureground/big-kpi",
+        "07_speed": null,
+        "08_quote": null,
+        "09_next": "figureground/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "四个大字写在纸箱上，一眼读到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "纸箱里只有名字和一句话，屋顶下一行"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "全部以 640 为中线，屋檐、门和胶带都对得上"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "136px 名字配 30px 说明，没有第三档"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有两种颜色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "大门就是一只纸箱，胶带那一条是关键；第一眼可能只看到仓库"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "立住了两色一线的画法"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "仓库轮廓远看清楚，屋顶下那行规模数字偏小"
+            }
+          },
+          "overall_note": "均分 4.62。优势：四个大字写在纸箱上，一眼读到；短板：136px 名字配 30px 说明，没有第三档。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "大门就是一只纸箱，胶带那一条是关键；第一眼可能只看到仓库"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_problem": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "深红的 1.2% 在满页墨绿里最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "三组字各占叉的一个角，右边那角字多，略满"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "四组字围着叉的中心放，但左右两边的基线不同"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "150、56、28px 三级；百分号比数字小很多"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "深红全份只用这一次"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "胶带叉很有力，但两边是一样的浅色，没有第二样东西，属于图形页而不是双关页"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "形状和颜色都延续封面的胶带"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "叉和 1.2% 后排也能读"
+            }
+          },
+          "overall_note": "均分 4.38。优势：深红的 1.2% 在满页墨绿里最先看到；短板：三组字各占叉的一个角，右边那角字多，略满。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "胶带叉很有力，但两边是一样的浅色，没有第二样东西，属于图形页而不是双关页"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "callout-focus",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "标题先到，衣服同样抢眼，两者分量接近"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左边文字和右边衣服分开，左下三条原因略散"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题和原因同一条左边线，衣服上的两个字绕着交界线对称"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "76、60、28px，标题和衣服上的字差距不大"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "两种颜色，深浅对调就是内容"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "同一件衣服换了颜色，恰好就是“同款不同色”"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "翻转颜色是这套的标准画法"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "衣服远看清楚，三条原因 28px 后排吃力"
+            }
+          },
+          "overall_note": "均分 4.25。优势：同一件衣服换了颜色，恰好就是“同款不同色”；短板：标题先到，衣服同样抢眼，两者分量接近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "同一件衣服换了颜色，恰好就是“同款不同色”"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_solution": {
+          "archetype": "split-media",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先到，再顺着灯泡看"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左文右图，两边都有空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题和三条措施同一左边线，说明另起一列"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "88、30、28px，后两档靠粗细区分"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "两种颜色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "灯泡和定位针都认得出，灯座收成针尖有一点勉强"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "深底和封面、第 8 页呼应"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "标题清楚，三条措施偏小"
+            }
+          },
+          "overall_note": "均分 4.50。优势：标题先到，再顺着灯泡看；短板：左文右图，两边都有空。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "灯泡和定位针都认得出，灯座收成针尖有一点勉强"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_rollout": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "10 周最大，但标题也很大，要看一眼才定"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上面空、下面满，屋顶以下偏重"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两组字的左边都落在自己那段屋顶下面，基线相同"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "130、72、28px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "两种颜色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "屋顶的宽窄是按周数画的，可差别不大，不看注脚看不出来；是一页平静的交界线，没有第二样东西"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "锯齿和大门延续封面的仓库"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "周数远看清楚，期次说明偏小"
+            }
+          },
+          "overall_note": "均分 4.25。优势：130、72、28px 三级；短板：10 周最大，但标题也很大，要看一眼才定。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "屋顶的宽窄是按周数画的，可差别不大，不看注脚看不出来；是一页平静的交界线，没有第二样东西"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_result": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "0.1% 压住整页"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "大片薄荷，只有一个勾和一条色带"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三行字同一左边线，勾没有和它们对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "320、88、30px，跨度大"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "这页没有深红，正好说明错的那处没了"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "勾的面积是叉的十二分之一，色带是退换货成本，两处都能对上；要翻回去比才有感觉"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "同一卷胶带换了形状，和第 2 页成对"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字和勾后排都清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：0.1% 压住整页；短板：三行字同一左边线，勾没有和它们对齐。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "勾的面积是叉的十二分之一，色带是退换货成本，两处都能对上；要翻回去比才有感觉"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_speed": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "132 先到，47 和 85 随后"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "中间一大块留空，四角的深色有重量"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "左右数字同一条基线，标题和培训一行居中"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "150、80、28px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "两种颜色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "沙漏一眼认得出，货架靠透视线，要想一下"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "透视的细条比其他页零碎一些"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "三个数字清楚，培训那行离得远、偏小"
+            }
+          },
+          "overall_note": "均分 4.38。优势：132 先到，47 和 85 随后；短板：左右数字同一条基线，标题和培训一行居中。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "沙漏一眼认得出，货架靠透视线，要想一下"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_quote": {
+          "archetype": "pull-quote",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "标题和小人分量相近，先看到小人"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "条码占满上半页，字挤在左下"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题和引语同一左边线，小人站在条码正中的空档里"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "64、24px 两级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "两种颜色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "条码缝里站着一个人，正反都认得出，也正好是“上岗”"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "条码和货架是一类竖条，延续得住"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "小人和标题后排能读，引语 24px 偏小"
+            }
+          },
+          "overall_note": "均分 4.50。优势：64、24px 两级；短板：标题和小人分量相近，先看到小人。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "条码缝里站着一个人，正反都认得出，也正好是“上岗”"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_next": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "两个续约最大，但标题和中间的字也在争"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "三只袋子把页面分满，中间那只的字最多"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三只袋子等宽，全部居中"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "96、60、28px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "两种颜色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "中间那只袋子没有画，是让出来的，正好是还没做的事"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "结尾回到封面的画法，也用了同一条中线"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "三只袋子和续约远看清楚"
+            }
+          },
+          "overall_note": "均分 4.62。优势：三只袋子等宽，全部居中；短板：两个续约最大，但标题和中间的字也在争。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "中间那只袋子没有画，是让出来的，正好是还没做的事"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 9,
+        "passing_slides": 9,
+        "failing_slides": 0,
+        "deck_avg": 4.47,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}
