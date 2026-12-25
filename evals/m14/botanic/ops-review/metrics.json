@@ -2,7 +2,7 @@
   "metrics_version": 1,
   "case": "ops-review",
   "deck": "deck",
-  "pipeline_sha": "4fefbd0",
+  "pipeline_sha": "dcae92a",
   "style": "植物图谱",
   "structure": {
     "slide_count": 9,
@@ -88,7 +88,7 @@
     "passed": true,
     "deck_avg": 4.4,
     "first_round_deck_avg": 4.4,
-    "rounds": 1,
+    "rounds": 2,
     "min_dimension_score": 4
   }
 }
