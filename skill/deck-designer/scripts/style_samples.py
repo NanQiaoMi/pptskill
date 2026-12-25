@@ -4336,6 +4336,114 @@ def _flagship_botanic_media(style: dict[str, Any], sample: SampleContent) -> str
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _hanzi_marks(shape: Any, color: str) -> str:
+    import glyph_shapes as g  # noqa: PLC0415 - only this style draws with it
+
+    return "\n".join(f'  <path d="{d}" fill="{color}"/>' for d in g.paths(g.crop(shape, (0, 0, 1280, 720))))
+
+
+def _hanzi_seen(stroke: Any) -> float:
+    """How much of the box of a stroke is on the page."""
+    import glyph_shapes as g  # noqa: PLC0415
+
+    x, y, w, h = g.extent([stroke])
+    return max(0.0, min(x + w, 1280) - max(x, 0)) * max(0.0, min(y + h, 720) - max(y, 0)) / (w * h)
+
+
+def _hanzi_giant(text: str, blocks: Iterable[tuple[Any, float, float]]) -> Iterable[tuple[str, Any, Any, tuple[float, float]]]:
+    """The character of a text, from large to small, and a seat in its empty room for every block that fits."""
+    import glyph_shapes as g  # noqa: PLC0415
+
+    char = g.choose(text) or "。"
+    wide = g.ratio(char)
+    window = (56.0, 48.0, 1168.0, 624.0)
+    places = [(1290.0, 635.0, 145.0), (1100.0, 860.0, 380.0), (960.0, 960.0, 400.0)]
+    shapes = [g.place(g.strokes(char, 14), cx - high * wide / 2, cy - high / 2, high) for high, cx, cy in places if high * wide <= 1500]
+    side = min(860.0, 760 / wide)
+    shapes.append(g.place(g.strokes(char, 14), 690.0, 400 - side / 2, side))  # everything left of 690 is free
+    shapes = [shape for shape in shapes if all(_hanzi_seen(stroke) >= 0.45 for stroke in shape)]
+    shapes.append(g.place(g.strokes(char, 14), 690.0, 14.0, min(692.0, 760 / wide)))  # top and bottom stay whole, or it is another character
+    rooms = [(shape, g.Room(g.crop(shape, (0, 0, 1280, 720)), window)) for shape in shapes]
+    for block, across, down in blocks:
+        for shape, room in rooms:
+            if seat := room.seat(across, down):
+                yield char, shape, block, seat
+
+
+def _flagship_hanzi_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import glyph_shapes as g  # noqa: PLC0415
+
+    p = _palette(style)
+
+    def blocks() -> Iterable[tuple[Any, float, float]]:
+        """Title sizes from large to small; each one as few lines as its width allows."""
+        for size, most in ((120, 2), (104, 2), (84, 3), (68, 4), (56, 5), (48, 8)):
+            for width in (560, 460, 380, 300):
+                lines = _wrap_text(sample.title, width, size, max_lines=9)
+                if len(lines) <= most and (len(lines) == 1 or len(lines[-1]) > 1):
+                    across = max(_text_width(line, size) for line in lines) + 8
+                    yield (size, lines), across, size * 0.1 + size * 1.22 * len(lines)
+
+    window, best = (56.0, 48.0, 1168.0, 624.0), None
+    for char, shape, (size, lines), (x, y) in _hanzi_giant(sample.title, blocks()):
+        across, down = max(_text_width(line, size) for line in lines) + 8, size * 0.1 + size * 1.22 * len(lines)
+        taken = (((x - 24, y - 24), (x + across + 24, y - 24), (x + across + 24, y + down + 24), (x - 24, y + down + 24)),)
+        room = g.Room([*g.crop(shape, (0, 0, 1280, 720)), taken], window)
+        for width, most in ((400, 2), (640, 1), (300, 3)):
+            subtitle = _wrap_text(sample.subtitle, width, 28, max_lines=9)
+            wide, tall = max(_text_width(line, 28) for line in subtitle) + 8, 42 * len(subtitle) + 8
+            under = (x, y + down + 24)  # below the title and in line with it, if the strokes leave that free
+            clear = under[1] + tall <= 680 and not g.Room(g.crop(shape, (0, 0, 1280, 720)), (x, under[1], wide + 24, tall)).sum[-1][-1]
+            if len(subtitle) <= most and (seat := under if clear else room.seat(wide, tall, near=(56, 672))):
+                best = (char, shape, size, lines, (x, y), (across, down), subtitle, seat, (wide, tall))
+                break
+        if best:
+            break
+    if best is None:
+        raise StyleSampleError("封面放不下标题和副题：请缩短标题")
+    char, shape, size, lines, (x, y), (across, down), subtitle, seat, (wide, tall) = best
+    words = _text_lines(x, y + size, size, p["text"], lines, line_step=round(size * 1.22), weight=900, font_family=_role_font_stack(style, "display"))
+    letter = char if char in sample.title else char.lower()
+    words = re.sub(rf"(>[^<]*?){re.escape(letter)}", rf'\g<1><tspan fill="{p["accent"]}">{letter}</tspan>', words, count=1)  # which one has been enlarged
+    parts = [
+        _group("back-glyph", (0, 0, 1280, 720), _hanzi_marks(shape, p["text"]), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (x - 4, y - 4, across + 8, down + 12), words),
+        _group("subtitle", (seat[0] - 4, seat[1], wide + 8, tall), _text_lines(seat[0], seat[1] + 32, 28, p["text"], subtitle, line_step=42, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_hanzi_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    note = "One character is one person; sample figures" if _is_english(sample.language) else "一个“人”字是一个人；示例数据，仅用于比较风格"
+    parts = [
+        _ink_material(style, material="glyph_count", id="people-diagram", box=[40, 20, 1200, 560], char="人", value=64, shape="64", lit=1, legend=False),
+        _group("headline", (52, 590, 1176, 74), _text(56, 646, 50, p["text"], _one_line(sample.points[0] or sample.content_heading, 1140, 50), weight=900, font_family=_role_font_stack(style, "heading"))),
+        _group("footer", (52, 668, 1176, 34), _text(56, 692, 20, p["text"], note, weight=500, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_hanzi_media(style: dict[str, Any], sample: SampleContent) -> str:
+    """The quiet page: colours turned round, one character on the right, words at the bottom left."""
+    import glyph_shapes as g  # noqa: PLC0415
+
+    p = _palette(style)
+    shape = g.strokes(g.choose(sample.content_heading) or g.choose(sample.title) or "。", 14)
+    _left, _top, wide, high = g.extent(shape)
+    tall = min(860.0, 760 * high / wide)
+    points = [_one_line(text, 600, 26) for text in sample.points if text][:3]
+    heading = _wrap_text(sample.content_heading, 600, 50, max_lines=2)
+    top = 664 - 46 * len(points) - 24 - 64 * len(heading)
+    ground = f'  <rect x="0" y="0" width="1280" height="720" fill="{p["text"]}"/>\n'
+    parts = [
+        _group("back-glyph", (0, 0, 1280, 720), ground + _hanzi_marks(g.place(shape, 720, 400 - tall / 2, tall), p["bg"]), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, top - 4, 624, 64 * len(heading) + 16), _text_lines(56, top + 50, 50, p["bg"], heading, line_step=64, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _group("points", (52, 664 - 46 * len(points) + 4, 624, 46 * len(points) + 4), _text_lines(56, 664 - 46 * len(points) + 34, 26, p["bg"], points, line_step=46, weight=500, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -4355,6 +4463,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "comic": (_flagship_comic_cover, _flagship_comic_data, _flagship_comic_media),
     "stitch": (_flagship_stitch_cover, _flagship_stitch_data, _flagship_stitch_media),
     "botanic": (_flagship_botanic_cover, _flagship_botanic_data, _flagship_botanic_media),
+    "hanzi": (_flagship_hanzi_cover, _flagship_hanzi_data, _flagship_hanzi_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

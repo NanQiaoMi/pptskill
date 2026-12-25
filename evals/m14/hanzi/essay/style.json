@@ -1,0 +1,169 @@
+{
+  "name": "汉字造像",
+  "description": "汉字本身就是画面：一个字代表一个人或一件事，个数等于数值；笔画撑满一页、冲出页边，标题住在笔画的空处；字拆开、合上用来讲关系。",
+  "preset": "hanzi",
+  "tier": "flagship",
+  "dna_doc": "references/styles/hanzi.md",
+  "engine": {
+    "visual_style": "brutalist",
+    "mode": "showcase"
+  },
+  "palette": {
+    "bg": "#D8EE3C",
+    "text": "#12130F",
+    "muted": "#12130F",
+    "accent": "#C3001F",
+    "surface": "#BDD32C",
+    "border": "#12130F"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 56,
+    "margin_y": 48,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Sans SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 26,
+    "roles": {
+      "display": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "size_px": 108,
+        "line_height": 1.2,
+        "tracking": 0
+      },
+      "heading": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "size_px": 50,
+        "line_height": 1.25,
+        "tracking": 0
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 500,
+        "size_px": 26,
+        "line_height": 1.5,
+        "tracking": 0
+      },
+      "numeric": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "size_px": 200,
+        "line_height": 1.0,
+        "tracking": 0
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 500,
+        "size_px": 20,
+        "line_height": 1.4,
+        "tracking": 0
+      }
+    }
+  },
+  "shape_language": "图形只用汉字和标点的字形：思源黑体最粗一档的轮廓，平涂，不描边、不变形、不倾斜；大字裁到页边，小字按个数排。整页反相（墨底黄绿字）只用在安静的一页",
+  "image_direction": "Flat poster of one single Chinese character from the material in the heaviest sans-serif weight, solid ink black (#12130F) on plain fluorescent yellow-green (#D8EE3C), cropped by the edges of the page, one single small part of it in deep red (#C3001F), at least a third of the picture left empty for the title, no texture, no outline, no perspective, no brush calligraphy, no seals, no existing posters or logos, no extra words or watermarks.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "一个字大到装不下，笔画冲出页边，标题住在笔画的空处",
+    "一个字代表一个人或一件事，个数严格等于数值，数得出来",
+    "字拆开、合上讲关系：人、从、众，门里换一个字",
+    "红色只给“第一个”或“那一个”，整套同一个意思",
+    "一两页反相的安静页，只留一句话和一个字"
+  ],
+  "forbidden": [
+    "禁止画汉字以外的图标、插画、箭头和照片",
+    "禁止把字拉歪、描边、加投影、套书法纹理或做成立体字",
+    "禁止编造字源；拆字只讲看得见的结构，拿不准就写“拆开看”",
+    "禁止个数和数值对不上；一个字代表几个必须写进图例",
+    "禁止红色同时表示两件事，一页只用在一处",
+    "禁止用与主题无关的大字当背景纹样",
+    "禁止连续三页都用占满整页的黑字",
+    "禁止正文小于 24px 或图注小于 20px"
+  ],
+  "motion_language": "apple",
+  "reference_images": [],
+  "kit": {
+    "order": 19,
+    "summary": "汉字本身就是画面，一个字代表一个人，个数等于数值，适合社群、招募、团队文化、观点演讲和汉字题材",
+    "chart": {
+      "context": "#12130F",
+      "context_line": "#12130F",
+      "context_ramp": [
+        "#12130F",
+        "#3F4512",
+        "#9CAF1F",
+        "#EDF7A6"
+      ],
+      "bar_max": 72.0,
+      "rx": 0.0,
+      "focus_size": 32.0,
+      "line_width": 8.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 4.0,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "square",
+      "link_width": 8
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 0,
+    "set_direction": "Shared set: plain fluorescent yellow-green page, one heavy black Chinese character per picture cropped by the page edge, deep red on one part only, no calligraphy, no texture, no other objects",
+    "recommend": {
+      "people": 5,
+      "community": 1.5,
+      "keynote": 1,
+      "exec-report": -2,
+      "product-launch": 0.5,
+      "training": 0,
+      "case-study": 0.5,
+      "tech-talk": 0,
+      "pitch": -1,
+      "culture": 0.5,
+      "history": 0,
+      "young": 1.5,
+      "school": 0,
+      "method": 0.5,
+      "howto": -2,
+      "process": -1,
+      "nature": -1.5,
+      "game": 0,
+      "gala": -0.5,
+      "formal": -5,
+      "shares": -1,
+      "service": -0.5,
+      "mend": 0,
+      "growth": 0,
+      "dense-data": -3,
+      "some-data": 0,
+      "few-numbers": 1,
+      "quotes": 0.5,
+      "reading": -1,
+      "tone-reflective": -1,
+      "tone-warm": 0,
+      "tone-dramatic": 1.5,
+      "tone-instructional": -0.5,
+      "tone-rigorous": -1.5,
+      "no-images": 1
+    }
+  }
+}

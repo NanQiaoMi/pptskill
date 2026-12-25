@@ -52,6 +52,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
      "items": [{"name": "第一年", "green": 3, "withered": 3}, {"name": "第二年", "green": 12, "withered": 1}]}
     {"material": "plant", "box": [...], "species": "coffee", "focus": "外卖",   # a specimen; every branch is as long as its value
      "items": [{"name": "堂食", "value": 8120, "withered": true}, {"name": "外卖", "value": 6350, "fruit": 6}]}
+    {"material": "glyph_count", "box": [...], "char": "人", "value": 64, "shape": "64", "lit": 1, "unit": "个人"}  # one character for one (or `each`)
+    {"material": "glyph_count", "box": [...], "char": "人", "arrange": "pile", "items": [{"name": "第一年", "value": 3}, {"name": "第二年", "value": 21}]}
+    {"material": "glyph_giant", "box": [...], "char": "工", "scale": 1.6, "at": [0.5, 0.5], "title": ["慢一点的", "工具"]}  # cut by the page; the words live in its empty room
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
     {"material": "overprint", "box": [...], "share": 0.4}                    # two circles; the overlap is 40% of each
@@ -2685,9 +2688,146 @@ def _blend(a: str, b: str, share: float) -> str:
     return "#" + "".join(f"{round(int(a[i:i + 2], 16) * (1 - share) + int(b[i:i + 2], 16) * share):02X}" for i in (1, 3, 5))
 
 
+def _one_char(s: Sheet, default: str = "人") -> str:
+    char = s.raw.get("char", default)
+    if not isinstance(char, str) or len(char) != 1 or char.isspace():
+        raise TextureError("char 要正好是一个字")
+    return char
+
+
+def _count_of(s: Sheet, value: Any, each: int, what: str) -> int:
+    if not _whole(value, 1, 10_000_000):
+        raise TextureError(f"{what} 的 value 要是正整数")
+    if value % each:
+        raise TextureError(f"{what} 的 {value} 除不尽 {each}：一个字代表几个（each）必须除得尽，不能取整")
+    return value // each
+
+
+def _each(s: Sheet) -> int:
+    each = s.raw.get("each", 1)
+    if not _whole(each, 1, 1_000_000):
+        raise TextureError("each 是一个字代表几个，要是正整数")
+    return each
+
+
+def draw_glyph_count(s: Sheet) -> None:
+    """Characters that are counted: one for one, or one for ``each``. They write a number, fill a shape or stand in piles."""
+    import glyph_shapes as g  # noqa: PLC0415
+
+    x, y, w, h = s.box
+    char, each, unit = _one_char(s), _each(s), str(s.raw.get("unit") or "")
+    plain, hot, small = s.color("ink"), s.accent, s.number("size", 24, 20, 40)
+    if each > 1 and not unit:
+        raise TextureError(f"一个字代表 {each} 个时要写 unit（例如“人”），图例里要说明")
+    items = s.raw.get("items")
+    if items is None:
+        items = [{"value": s.raw.get("value"), "lit": s.raw.get("lit", 0)}]
+    if not isinstance(items, list) or not 1 <= len(items) <= 6 or not all(isinstance(i, dict) for i in items):
+        raise TextureError("items 要有 1–6 堆")
+    counts = [_count_of(s, i.get("value"), each, str(i.get("name") or "画面")) for i in items]
+    if sum(counts) > 2000:
+        raise TextureError(f"一共要画 {sum(counts)} 个字，数不清也看不清：把 each 调大到至少 {math.ceil(sum(counts) * each / 2000)}，让一个字代表更多")
+    lit = [i.get("lit", 0) for i in items]
+    if any(not _whole(k, 0, n) for k, n in zip(lit, counts)):
+        raise TextureError("lit 是其中变成重点色的字数，要是 0 到总字数之间的整数")
+    legend = s.raw.get("legend", True)
+    if legend:
+        words = legend if isinstance(legend, str) else f"一个“{char}”＝{each} {unit}" if unit else f"一个“{char}”代表一个"
+        s.text(x, y + h - 6, words, small, s.theme.text, 500)
+        h -= small + 24
+    shape = str(s.raw.get("shape") or "")
+    arrange = str(s.raw.get("arrange") or "pile")
+    try:
+        if shape:
+            if len(items) != 1 or s.raw.get("items") is not None:
+                raise TextureError("shape 只排一个数：写 value，不写 items")
+            along = shape.isdigit() and counts[0] <= 45 * len(shape)
+            spots, size = (g.written if along else g.filled)(shape, counts[0], char, (x, y, w, h))
+            if size < 7:
+                raise TextureError(f"每个字只有 {size:.0f}px，看不出是字：把 each 调大，或把画面放大")
+            piles = [spots]
+        else:
+            if arrange not in {"pile", "rows"}:
+                raise TextureError("arrange 要是 pile（像“众”一样往上堆）或 rows（一排一排）")
+            columns = s.raw.get("columns", 10)
+            if arrange == "rows" and not _whole(columns, 1, 100):
+                raise TextureError("columns 要是 1–100 的整数")
+            rows = [g.pile_rows(n) if arrange == "pile" else g.block_rows(n, columns) for n in counts]
+            named = small + 20 if any(i.get("name") for i in items) else 0
+            told = small * 1.6 + 16 if any(i.get("label") for i in items) else 0
+            wide, gap = g.ratio(char), s.number("gap", 40, 8, 200)
+            cells = sum(max(r) for r in rows)
+            size = min((w - gap * (len(items) - 1)) / cells / wide / 1.08, (h - named - told) / max(map(len, rows)) / 1.1)
+            if size < 7:
+                raise TextureError(f"每个字只有 {size:.0f}px，看不出是字：把 each 调大，或把画面放大")
+            dx, dy, base = size * wide * 1.08, size * 1.1, y + h - named
+            piles, at = [], x + (w - dx * cells - gap * (len(items) - 1)) / 2
+            for item, r in zip(items, rows):
+                piles.append(g.stacked(r, at, base, dx, dy, arrange == "pile"))
+                middle = at + max(r) * dx / 2
+                if item.get("name"):
+                    s.text(middle, base + small + 10, str(item["name"]), small, s.theme.text, 500, "middle")
+                if item.get("label"):
+                    s.text(middle, base - len(r) * dy - 16, str(item["label"]), round(small * 1.6), s.theme.text, 900, "middle")
+                at += max(r) * dx + gap
+        for d in g.crowd(char, [p for spots, k in zip(piles, lit) for p in spots[k:]], size):
+            s.fill(d, plain)
+        for d in g.crowd(char, [p for spots, k in zip(piles, lit) for p in spots[:k]], size):
+            s.fill(d, hot)
+    except g.GlyphError as exc:
+        raise TextureError(str(exc)) from exc
+
+
+def draw_glyph_giant(s: Sheet) -> None:
+    """One character larger than its box and cut by it; the title sits in the room its strokes leave free."""
+    import glyph_shapes as g  # noqa: PLC0415
+
+    x, y, w, h = s.box
+    char, plain = _one_char(s), s.color("ink")
+    at = s.raw.get("at", [0.5, 0.5])
+    if not _numbers(at, 2) or not all(-1 <= v <= 2 for v in at):
+        raise TextureError("at 是字的中心在画面里的位置，要是两个 -1 到 2 之间的数字")
+    where = str(s.raw.get("room") or "blank")
+    if where not in {"blank", "stroke"}:
+        raise TextureError("room 要是 blank（标题放在笔画的空处）或 stroke（标题反白写在笔画上）")
+    try:
+        parts = g.strokes(char, 16)
+        lit = s.raw.get("lit", [])
+        if not isinstance(lit, list) or any(not _whole(i, 0, len(parts) - 1) for i in lit):
+            raise TextureError(f"lit 是要变成重点色的笔画编号，“{char}”有 {len(parts)} 块，编号从 0 到 {len(parts) - 1}")
+        high = s.number("scale", 1.5, 0.3, 4) * h
+        wide = high * g.ratio(char)
+        placed = g.place(parts, x + at[0] * w - wide / 2, y + at[1] * h - high / 2, high)
+        for color, chosen in ((plain, [p for i, p in enumerate(placed) if i not in lit]), (s.accent, [placed[i] for i in lit])):
+            for d in g.paths(g.crop(chosen, s.box)):
+                s.fill(d, color)
+        lines = s.raw.get("title") or []
+        lines = [lines] if isinstance(lines, str) else lines
+        if not isinstance(lines, list) or len(lines) > 4 or not all(isinstance(line, str) and line for line in lines):
+            raise TextureError("title 要是一句话，或 1–4 行字")
+        if not lines:
+            return
+        largest, smallest = s.number("size", 108, 40, 240), s.number("smallest", 56, 28, 240)
+        room = g.Room(g.crop(placed, s.box), s.box, ink=where == "stroke")
+        size = largest
+        while size >= smallest:
+            across, down = max(_wide(line, size) for line in lines) + size * 0.3, size * 1.2 * len(lines) + size * 0.1
+            if across <= w and down <= h and (corner := room.seat(across, down)):
+                break
+            size -= 4
+        else:
+            most = room.largest()
+            raise TextureError(f"“{char}”{'的空处' if where == 'blank' else '的笔画上'}放不下标题：最大一块是 {most[0]:.0f}×{most[1]:.0f}，标题在 {smallest:.0f}px 时要 {max(_wide(line, smallest) for line in lines) * 1.0 + smallest * 0.3:.0f}×{smallest * (1.2 * len(lines) + 0.1):.0f}。换一个笔画少的字、改 scale 或 at、多分一行，或缩短标题")
+        ink = s.theme.text if where == "blank" else s.theme.bg
+        for i, line in enumerate(lines):
+            s.text(corner[0] + across / 2, corner[1] + size * (0.98 + 1.2 * i), line, size, ink, 900, "middle")
+    except g.GlyphError as exc:
+        raise TextureError(str(exc)) from exc
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
-    "scissor": draw_scissor, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
+    "scissor": draw_scissor, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
 }
 
 
@@ -2758,6 +2898,8 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
         {"name": "1–3 年", "green": 3, "withered": 3}, {"name": "4–6 年", "green": 7, "withered": 2}, {"name": "7–9 年", "green": 12, "withered": 2}, {"name": "10–12 年", "green": 20, "withered": 1}]}),
     "plant": ("最长的那条枝，今年开始枯了", {"species": "coffee", "focus": "网店", "box": [64, 150, 1152, 490], "items": [
         {"name": "门市", "value": 46, "label": "46 万", "withered": True}, {"name": "网店", "value": 38, "label": "38 万", "fruit": 9}, {"name": "集市", "value": 21, "label": "21 万"}, {"name": "订阅", "value": 9, "label": "9 万"}]}),
+    "glyph_count": ("第三年，六十四个人一起跑", {"char": "人", "value": 64, "shape": "64", "lit": 1, "unit": "个人", "box": [80, 150, 1120, 490]}),
+    "glyph_giant": ("标题住在笔画的空处", {"char": "大", "scale": 1.7, "at": [0.5, 0.62], "title": ["先跑起来"], "box": [80, 150, 1120, 490]}),
     "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),
 }
