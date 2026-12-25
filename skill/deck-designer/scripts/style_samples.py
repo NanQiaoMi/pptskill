@@ -4579,6 +4579,74 @@ def _flagship_ribbon_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _sunlit(style: dict[str, Any], thing: str, shadow: str, foot: tuple[float, float], tall: float, size: float) -> str:
+    """A small thing and the shadow of something else, on the one sun of the page."""
+    import shadow_shapes  # noqa: PLC0415 - only this style draws with it
+    import texture_kit  # noqa: PLC0415
+
+    p = _palette(style)
+    line = texture_kit._blend(p["bg"], p["text"], 0.35)
+    tones = {"light": p["surface"], "side": texture_kit._blend(p["surface"], line, 0.3), "line": line}
+    shape = shadow_shapes.outline(shadow)
+    reach = shadow_shapes.box_of(shape)[3] * tall
+    drawn = [(p["text"], shadow_shapes.cast(shape, foot, tall), f' data-sun="{shadow_shapes.ray(foot, reach)}"')]
+    drawn += [(tones[tone], part, "") for tone, part in shadow_shapes.stand(thing, (foot[0], foot[1] + 4), size)]
+    return "\n".join(f'<path d="{shadow_shapes.path(part)}" fill="{color}" fill-rule="evenodd"{mark}/>' for color, part, mark in drawn)
+
+
+def _flagship_longshadow_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    for size, most in ((128, 1), (106, 2), (78, 3), (58, 4), (48, 5)):
+        title = _wrap_text(sample.title, 900, size, max_lines=9)
+        if len(title) <= most and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 900, size, max_lines=most)
+    step = round(size * 1.16)
+    subtitle = _wrap_text(sample.subtitle, 600, 28, max_lines=2)
+    top = 60 + (252 - step * len(title)) / 2  # the widest part of the crown
+    parts = [
+        _group("back-shadow", (0, 0, 1250, 700), _sunlit(style, "seedling", "tree", (330, 690), 6.7, 1.3), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (236, 40, 930, 300), _text_lines(700, top + size * 0.9, size, p["surface"], title, line_step=step, weight=400, anchor="middle", font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (600, 540, 640, 130), _text_lines(1216, 640 - 42 * (len(subtitle) - 1), 28, p["text"], subtitle, line_step=42, weight=700, anchor="end", font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_longshadow_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    names = ("Year 1", "Year 3", "Year 8") if english else ("第 1 年", "第 3 年", "第 8 年")
+    note = "One floor of shadow is one unit. Sample figures for style comparison only" if english else "影子一层是 1 份；示例数据，仅用于比较风格"
+    title = _wrap_text(sample.points[0] or sample.content_heading, 440, 52, max_lines=3)
+    parts = [
+        _ink_material(style, material="shadows", id="growth-diagram", box=[64, 60, 770, 590], thing="coins", form="tower", focus=names[2], size=44, wide=150, items=[{"name": name, "value": v, "label": str(v)} for name, v in zip(names, (1, 3, 8))]),
+        _group("headline", (838, 330, 440, 250), _text_lines(846, 560 - 68 * (len(title) - 1), 52, p["text"], title, line_step=68, weight=400, font_family=_role_font_stack(style, "heading"))),
+        _group("footer", (60, 668, 1160, 34), _text(64, 692, 20, p["text"], note, weight=500, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_longshadow_media(style: dict[str, Any], sample: SampleContent) -> str:
+    p, body = _palette(style), _role_font_stack(style, "body")
+    english = _is_english(sample.language)
+    points = [text for text in sample.points if text][:3] or [sample.content_heading]
+    note = "Stretches are equal here; in use they follow the values" if english else "这里三段一样长；正式使用时按数值画"
+    last = len(points) - 1
+    stretches = [{"name": str(i + 1), "value": 1, "label": str(i + 1)} for i in range(len(points))]
+    pencil = _ink_material(style, material="gnomon", id="steps-diagram", box=[64, 170, 1152, 330], thing="pencil", focus=str(last + 1), size=64, thick=150, items=stretches)
+    starts = [146 + (1216 - 146) * i / len(points) for i in range(len(points))]
+    wide = (1216 - 146) / len(points) - 28
+    words = "\n".join(_text_lines(x + 6, 500, 28, p["text"], _wrap_text(text, wide, 28, max_lines=3), line_step=40, weight=700, font_family=body) for x, text in zip(starts, points))
+    parts = [
+        _group("headline", (400, 60, 830, 100), _text(1216, 128, 60, p["text"], _one_line(sample.content_heading, 800, 60), weight=400, anchor="end", font_family=_role_font_stack(style, "heading"))),
+        pencil,
+        _group("words", (140, 502, 1090, 130), words.replace('y="500"', 'y="536"')),
+        _group("footer", (60, 668, 1160, 34), _text(64, 692, 20, p["text"], note, weight=500, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -4601,6 +4669,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "hanzi": (_flagship_hanzi_cover, _flagship_hanzi_data, _flagship_hanzi_media),
     "colossus": (_flagship_colossus_cover, _flagship_colossus_data, _flagship_colossus_media),
     "ribbon": (_flagship_ribbon_cover, _flagship_ribbon_data, _flagship_ribbon_media),
+    "longshadow": (_flagship_longshadow_cover, _flagship_longshadow_data, _flagship_longshadow_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

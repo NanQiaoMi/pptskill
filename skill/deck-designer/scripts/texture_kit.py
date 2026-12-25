@@ -62,6 +62,11 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "ribbon_length", "box": [...], "unit": "小时", "focus": "自己",   # one folded ribbon; every stretch is as long as its value
      "items": [{"name": "睡觉", "value": 7}, {"name": "通勤", "value": 1}, {"name": "自己", "value": 2}], "way": "fold"}  # or "steps"
     {"material": "ribbon_digits", "box": [...], "text": "24", "focus": 2}      # a number folded out of ribbon; the focus digit's own strip is the accent
+    {"material": "shadows", "box": [...], "thing": "coins", "form": "tower", "each": 1, "focus": "8 年",   # the same thing, a shadow as long as each value
+     "items": [{"name": "2 年", "value": 2, "label": "1.46 万"}, {"name": "8 年", "value": 8, "label": "5.84 万"}]}
+    {"material": "gnomon", "box": [...], "thing": "pencil", "unit": "周", "focus": "成书",   # one thing, one long shadow as a ruler for time or shares
+     "items": [{"name": "提纲", "value": 2}, {"name": "成书", "value": 6}], "total": 12, "goal": "目标 12 周"}
+    {"material": "shade", "box": [...], "thing": "seedling", "shadow": "tree"}  # what a small thing will become; it carries no value
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
     {"material": "overprint", "box": [...], "share": 0.4}                    # two circles; the overlap is 40% of each
@@ -3065,10 +3070,190 @@ def draw_ribbon_digits(s: Sheet) -> None:
             s.fill(polygon(piece.shape), pair[piece.side == "back"])
 
 
+# ---------------------------------------------------------------- small things, long shadows
+
+
+def _sun_text(s: Sheet, x: float, y: float, text: str, size: float, color: str, anchor: str = "start") -> None:
+    """Big words take the display face of the style, which leans with the shadows; small ones stay upright and heavier."""
+    big = size > 28
+    s.parts.append(
+        f'<text x="{_n(x)}" y="{_n(y)}" font-family={quoteattr(s.theme.number_font if big else s.theme.body_font)} font-size="{_n(size)}" '
+        f'font-weight="{400 if big else 700}" fill="{color}" text-anchor="{anchor}">{escape(text)}</text>'
+    )
+
+
+def _sun_tones(s: Sheet) -> dict[str, str]:
+    """The three flat tones of a small thing: its lit side, its far side and the lines on it."""
+    light = s.surface or "#FFFFFF"
+    line = _blend(s.theme.bg, s.theme.text, 0.35)
+    return {"light": light, "side": _blend(light, line, 0.3), "line": line}
+
+
+def _thing(s: Sheet, name: str, foot: Point, size: float) -> None:
+    import shadow_shapes as sh  # noqa: PLC0415
+
+    tones = _sun_tones(s)
+    for tone, shape in sh.stand(name, foot, size):
+        s.fill(sh.path(shape), tones[tone], ' fill-rule="evenodd"')
+
+
+def _shade(s: Sheet, shape: list[list[Point]], color: str, mark: str = "") -> None:
+    import shadow_shapes as sh  # noqa: PLC0415
+
+    s.fill(sh.path(shape), color, ' fill-rule="evenodd"' + (f' data-sun="{mark}"' if mark else ""))
+
+
+def _sun_items(s: Sheet, most: int) -> tuple[list[dict[str, Any]], list[float], str]:
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 1 <= len(items) <= most or not all(isinstance(i, dict) for i in items):
+        raise TextureError(f"items 要有 1–{most} 项")
+    values = [i.get("value") for i in items]
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or v <= 0 for v in values):
+        raise TextureError("每项的 value 要是大于 0 的数字")
+    focus = str(s.raw.get("focus") or "")
+    if focus and focus not in [str(i.get("name") or "") for i in items]:
+        raise TextureError(f"focus「{focus}」不在 items 里")
+    return items, values, focus
+
+
+def draw_shadows(s: Sheet) -> None:
+    """The same small thing several times; every shadow is as long as its value. A tower has one floor for ``each``."""
+    import shadow_shapes as sh  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, values, focus = _sun_items(s, 6)
+    form = str(s.raw.get("form") or "tower")
+    if form not in ("tower", "post"):
+        raise TextureError("form 要是 tower（一层是一个 each）或 post（一整条）")
+    unit, size, each = str(s.raw.get("unit") or ""), s.number("size", 32, 20, 72), s.number("each", 1, 1e-6, 1e9)
+    lean = s.number("lean", sh.LEAN, 0.2, 0.8)
+    x, y, w, h = s.box
+    name_size = min(size, 34)
+    things = [str(i.get("thing") or s.raw.get("thing") or "coins") for i in items]
+    for thing in things:
+        if thing not in sh.THINGS:
+            raise TextureError(f"没有叫「{thing}」的物件；可用：{'、'.join(sh.THINGS)}")
+    # flat things, and all things under a tower, stand in front of the foot so that they never cover a floor
+    front = [form == "tower" or sh.height_of(thing) < 0.45 * sh.width_of(thing) for thing in things]
+    deep = form == "tower" and any(sh.height_of(thing) >= 0.45 * sh.width_of(thing) for thing in things)
+    floor_y = y + h - name_size * 2.05 - (48 if deep else 28)
+    top = y + size * 1.5
+    longest, count = max(values), len(items)
+    if form == "tower" and longest / each > 24:
+        raise TextureError("楼层超过 24 层就数不清了；把 each 调大")
+    scale = s.number("scale", (floor_y - top) / longest, 1e-6, 1e6)
+    if longest * scale > floor_y - top + 0.5:
+        raise TextureError("最长的影子放不进 box；把 scale 调小")
+    if min(values) * scale < 14:
+        raise TextureError("最短的影子不到 14px，会被物件挡住；去掉它，或换普通条形图")
+    push = max(v * scale * lean for v in values)
+    column = min((w - push) / (count - 0.38), 340.0) if count > 1 else min(w - push, 340.0)
+    wide = s.number("wide", min(column * 0.62, 170), 24, 320)
+    if column < wide + 12:
+        raise TextureError("影子会挤在一起；减少几项，或把 box 放宽")
+    inks = {True: s.accent, False: s.theme.bg}
+    feet = [(x + wide / 2 + n * column, floor_y) for n in range(count)]
+    for item, value, foot in zip(items, values, feet):
+        length = value * scale
+        lit = bool(focus) and item.get("name") == focus
+        if form == "tower":
+            body, *panes = sh.tower(value / each, wide, each * scale)
+            if lit:  # the light in the windows is the one accent
+                _shade(s, sh.cast([sh.post(length - 8, wide - 8)[0]], (foot[0] + 4 * lean, foot[1] - 4), 1, lean), inks[True])
+            _shade(s, sh.cast([body, *panes], foot, 1, lean), s.theme.text, sh.ray(foot, length, lean))
+        else:
+            _shade(s, sh.cast(sh.post(length, wide), foot, 1, lean), inks[True] if lit else s.theme.text, sh.ray(foot, length, lean))
+    for foot, thing, before in zip(feet, things, front):
+        scale_thing = min(wide * 0.86 / sh.width_of(thing), 62 / sh.height_of(thing))
+        _thing(s, thing, (foot[0], foot[1] + (sh.height_of(thing) * scale_thing - 5 if before else 4)), scale_thing)
+    for item, value, foot in zip(items, values, feet):
+        label = str(item["label"]) if "label" in item else f"{value:g} {unit}".strip()
+        middle = foot[0] + value * scale * lean + 5
+        if label:
+            half = text_width(label, size) / 2
+            _sun_text(s, min(max(middle, x + half), x + w - half), foot[1] - value * scale - size * 0.42, label, size, s.theme.text, anchor="middle")
+        if item.get("name"):
+            _sun_text(s, foot[0], y + h - 14, str(item["name"]), name_size, s.theme.text, anchor="middle")
+
+
+def draw_gnomon(s: Sheet) -> None:
+    """One small thing and one shadow right across the page: a ruler for time or for shares, cut into its stretches."""
+    import shadow_shapes as sh  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, values, focus = _sun_items(s, 6)
+    x, y, w, h = s.box
+    thing = str(s.raw.get("thing") or "pencil")
+    if thing not in sh.THINGS:
+        raise TextureError(f"没有叫「{thing}」的物件；可用：{'、'.join(sh.THINGS)}")
+    end = str(s.raw.get("end") or (thing if thing in sh.ENDS else "flat"))
+    size, unit = s.number("size", 32, 20, 72), str(s.raw.get("unit") or "")
+    thick = s.number("thick", min(150.0, h * 0.42), 40, 320)
+    notes = any(str(i.get("note") or "") for i in items)
+    low = size * 1.5 if notes else 0.0
+    foot_y = y + h - low - thick / 2 - (size * 1.5)
+    big = s.number("thing_size", min((foot_y + thick * 0.43 - y) / sh.height_of(thing), 230 / sh.height_of(thing), 1.5 * thick / sh.width_of(thing)), 0.2, 8)
+    if foot_y + thick * 0.43 - big * sh.height_of(thing) < y - 0.5:
+        raise TextureError("物件比 box 还高；把 thing_size 调小")
+    left = x + sh.width_of(thing) * big
+    total = s.number("total", sum(values), sum(values) * 0.999999, 1e12)
+    scale = (x + w - left) / total
+    try:
+        shapes = sh.band((left, foot_y), values, scale, thick, end)
+    except sh.ShadowError as error:
+        raise TextureError(str(error)) from None
+    # what lies behind the thing itself is not part of any value
+    _shade(s, [[(left - big * sh.width_of(thing) * 0.5, foot_y - thick * 0.43), (left + 1, foot_y - thick * 0.43), (left + 1, foot_y + thick * 0.43), (left - big * sh.width_of(thing) * 0.5, foot_y + thick * 0.43)]], s.theme.text)
+    at = left
+    from chart_kit import contrast  # noqa: PLC0415
+
+    paper = _sun_tones(s)["light"]
+    for n, (item, value, shape) in enumerate(zip(items, values, shapes)):
+        lit = bool(focus) and item.get("name") == focus
+        ink = s.accent if lit else s.theme.text
+        stop = at + value * scale
+        _shade(s, shape, ink, sh.ray((left, foot_y), sum(values) * scale, sh.FLAT) if n + 1 == len(items) else "")
+        name = str(item["label"]) if "label" in item else " ".join(t for t in (str(item.get("name") or ""), f"{value:g} {unit}".strip()) if t)
+        room = value * scale - (1.0 * thick if n + 1 == len(items) and end == "pencil" else 0) - 24
+        start = at + 18
+        if name and text_width(name, size) <= room and size <= thick * 0.6:
+            _sun_text(s, start, foot_y + size * 0.36, name, size, max((s.theme.text, paper), key=lambda c: contrast(c, ink)))
+        elif name:
+            _sun_text(s, min(at + 4, x + w - text_width(name, size) - 2), foot_y + thick / 2 + size * 1.2, name, size, s.theme.text)
+        if item.get("note"):
+            _sun_text(s, at + 4, foot_y + thick / 2 + size * (2.5 if not (name and text_width(name, size) <= room) else 1.2), str(item["note"]), max(24, size * 0.8), s.theme.text)
+        at = stop
+    if total > sum(values) * 1.000001:
+        s.fill(f"M{_n(x + w - 5)} {_n(foot_y - thick / 2)}h5v{_n(thick)}h-5Z", s.theme.text)
+        goal = str(s.raw.get("goal") or "")
+        if goal:
+            _sun_text(s, x + w, foot_y - thick / 2 - size * 0.5, goal, size, s.theme.text, anchor="end")
+    _thing(s, thing, (x + sh.width_of(thing) * big / 2, foot_y + thick * 0.43), big)
+
+
+def draw_shade(s: Sheet) -> None:
+    """A small thing whose shadow is something else: what it will become, or what stands behind it. No value."""
+    import shadow_shapes as sh  # noqa: PLC0415
+
+    thing, other = str(s.raw.get("thing") or "seedling"), str(s.raw.get("shadow") or "tree")
+    if thing not in sh.THINGS or other not in sh.SHADOWS:
+        raise TextureError(f"thing 要是 {'、'.join(sh.THINGS)} 之一；shadow 要是 {'、'.join(sh.SHADOWS)} 之一")
+    lean = s.number("lean", sh.LEAN, 0.2, 0.8)
+    x, y, w, h = s.box
+    shape = sh.outline(other)
+    x0, y0, x1, y1 = sh.box_of(sh.cast(shape, (0, 0), 1, lean))
+    small = s.number("small", 0.2, 0.08, 0.6)  # the thing's height as a part of the box
+    size = min(w / (x1 - x0), (h - 8) / (y1 - y0))
+    foot = (x + (w - (x1 - x0) * size) / 2 - x0 * size, y + h - 8 - y1 * size)
+    _shade(s, sh.cast(shape, foot, size, lean), s.theme.text, sh.ray(foot, sh.box_of(shape)[3] * size, lean))
+    _thing(s, thing, (foot[0], foot[1] + 4), small * h / max(sh.height_of(thing), 0.6 * sh.width_of(thing)))
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
     "scissor": draw_scissor, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
+    "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
 }
 
 
@@ -3147,6 +3332,11 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "ribbon_length": ("一天折到最后，自己只剩两小时", {"unit": "小时", "focus": "自己", "box": [64, 150, 1152, 490], "items": [
         {"name": "睡觉", "value": 7}, {"name": "通勤", "value": 1}, {"name": "上班", "value": 9}, {"name": "通勤", "value": 1}, {"name": "看手机", "value": 4}, {"name": "自己", "value": 2}]}),
     "ribbon_digits": ("一天只有二十四小时", {"text": "24", "focus": 2, "box": [240, 160, 800, 460]}),
+    "shadows": ("一样的硬币，放得越久影子越长", {"form": "tower", "each": 1, "thing": "coins", "focus": "8 年", "box": [100, 150, 1080, 490], "items": [
+        {"name": "2 年", "value": 2, "label": "1.46 万"}, {"name": "4 年", "value": 4, "label": "2.92 万"}, {"name": "8 年", "value": 8, "label": "5.84 万"}]}),
+    "gnomon": ("一支铅笔写到头，要十二周", {"thing": "pencil", "unit": "周", "focus": "成书", "box": [64, 170, 1152, 430], "items": [
+        {"name": "提纲", "value": 2}, {"name": "初稿", "value": 4}, {"name": "成书", "value": 6}]}),
+    "shade": ("今天一棵苗，十年一片荫", {"thing": "seedling", "shadow": "tree", "box": [64, 140, 1152, 500]}),
     "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),
 }
