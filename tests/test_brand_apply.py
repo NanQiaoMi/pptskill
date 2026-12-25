@@ -311,3 +311,12 @@ def test_command_line(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> Non
     assert "同一色相" in out and "没有换上" in out
     assert brand_apply.main(["check", str(deck)]) == 0
     assert brand_apply.main(["apply", str(deck), "--color", "#222222"]) == 1
+
+
+def test_arrow_heads_follow_a_line_that_is_darkened() -> None:
+    style = {"palette": {"bg": "#FFFFFF", "accent": "#FFD400", "accent_text": "#7A5C00"}}
+    head = '<marker id="a"><path d="M 0 0" fill="#FFD400"/></marker>'
+    thin = chart_kit.legible(f'{head}<line stroke="#FFD400" stroke-width="3" marker-end="url(#a)"/><rect fill="#FFD400"/>', style)
+    assert thin == '<marker id="a"><path d="M 0 0" fill="#7A5C00"/></marker><line stroke="#7A5C00" stroke-width="3" marker-end="url(#a)"/><rect fill="#FFD400"/>'
+    thick = f'{head}<line stroke="#FFD400" stroke-width="12" marker-end="url(#a)"/>'
+    assert chart_kit.legible(thick, style) == thick

@@ -136,9 +136,16 @@ def legible(svg: str, style: dict[str, Any]) -> str:
 
     def thin(tag: re.Match[str]) -> str:
         width = re.search(r'stroke-width="([\d.]+)"', tag[0])
-        return re.sub(rf'stroke="{accent}"', f'stroke="{words}"', tag[0], flags=re.I) if not width or float(width[1]) <= 8 else tag[0]
+        if width and float(width[1]) > 8:
+            return tag[0]
+        heads.update(re.findall(r'marker-(?:start|end)="url\(#([^)]+)\)"', tag[0]))
+        return re.sub(rf'stroke="{accent}"', f'stroke="{words}"', tag[0], flags=re.I)
 
-    return re.sub(rf'<[a-z]+\b[^>]*\bstroke="{accent}"[^>]*>', thin, svg, flags=re.I)
+    heads: set[str] = set()  # arrow heads follow the line they end
+    svg = re.sub(rf'<[a-z]+\b[^>]*\bstroke="{accent}"[^>]*>', thin, svg, flags=re.I)
+    for head in heads:
+        svg = re.sub(rf'(<marker id="{re.escape(head)}".*?</marker>)', lambda m: re.sub(rf'fill="{accent}"', f'fill="{words}"', m[0], flags=re.I), svg, flags=re.S)
+    return svg
 
 
 def build_theme(style: dict[str, Any]) -> Theme:
