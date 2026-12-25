@@ -97,6 +97,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "galaxy", "box": [...], "unit": "位", "per": 1, "first": "第一位", "show": [0, 5, 11], "items": [{"name": "1 月", "value": 1}, …]}   # one star is one (or ``per``); 2–24 periods side by side, 400 stars at most
     {"material": "constellation", "box": [...], "focus": "老周", "links": [["老周", "小林"], …], "items": [{"name": "老周", "at": [0.5, 0.4]}, …]}   # 3–16 named stars, "at" is 0–1 inside the box; only real relations are linked
     {"material": "moons", "box": [...], "focus": "九月", "items": [{"name": "三月", "value": 23}, …]}   # 1–6 moons; the lit area is exactly that percentage
+    {"material": "vase", "box": [...], "unit": "年", "focus": "我", "items": [{"name": "太奶奶", "value": 31}, …]}   # 1–5 bands from the foot up; a band is as high as its value, the bare neck is what is still to come
+    {"material": "sea", "box": [...], "count": 110, "last": 12}   # one wave is one, 1–400 of them, bottom row first; the last ones in the accent
+    {"material": "bowl", "box": [...], "staples": [4, 3, 4]}   # 1–3 cracks, 1–6 staples each: what broke and was mended
     {"material": "assemble", "box": [...], "count": 5, "rows": ["◜◝◤", "■■·"], "marks": ["aaf", "ab·"]}   # "loose": true takes the same blocks apart
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
@@ -4483,6 +4486,107 @@ def draw_moons(s: Sheet) -> None:
         s.text(cx, cy + r + 8 + size * 2.35, name, size * 0.8, s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- porcelain
+
+_VASE = ((66, 58), (74, 56), (88, 48), (102, 46), (116, 58), (136, 92), (166, 140), (202, 167), (240, 177), (290, 173), (380, 148), (470, 119), (560, 99), (620, 95), (645, 99), (660, 105))
+
+
+def _tones(s: Sheet) -> tuple[tuple[str, str, str], tuple[str, str, str]]:
+    """The page's ink and its accent, each in three strengths."""
+    import glaze_shapes as gz  # noqa: PLC0415
+
+    def mix(color: str, share: float) -> str:
+        pairs = ((int(color[i:i + 2], 16), int(gz.GLAZE[i:i + 2], 16)) for i in (1, 3, 5))
+        return "#" + "".join(f"{round(a + (b - a) * share):02X}" for a, b in pairs)
+
+    strong = lambda color: (color, mix(color, 0.34), mix(color, 0.70))  # noqa: E731
+    return strong(s.theme.text), strong(s.accent)
+
+
+def draw_vase(s: Sheet) -> None:
+    """Parts that pile up on one thing: every band of pattern is as high as its value."""
+    import glaze_shapes as gz  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 1 <= len(items) <= 5:
+        raise TextureError("items 要是 1–5 项，从瓶底往上排，每项有 name 和 value")
+    pairs, focus, size, unit = [_strip_label(item, ("value",), "items") for item in items], s.raw.get("focus"), s.number("size", 30, 24, 40), str(s.raw.get("unit") or "")
+    if focus is not None and focus not in [name for name, _ in pairs]:
+        raise TextureError("focus 要是 items 里的一个名字")
+    x, y, w, h = s.box
+    k = (h - 24) / 612
+    labels = [f"{name}  {_amount(v[0])}{unit}" for name, v in pairs]
+    side = max(text_width(text, size, bold=True) for text in labels) + 50
+    if h < 300 or 360 * k + side > w:
+        raise TextureError("box 放不下瓶子和名字：至少 300 高，宽度要留出名字")
+    total = sum(v[0] for _, v in pairs)
+    if min(v[0] for _, v in pairs) / total * 440 * k < 20:
+        raise TextureError("最小的一圈太薄，画不出花纹；合并几项或放大 box")
+    cx, top = x + 180 * k, y + 14 * k + 4 - 66 * k
+    half = gz.profile([(top + a * k, b * k) for a, b in _VASE])
+    ink, blue, red, length, base = gz.Ink(), *_tones(s), 471 * k, top + 620 * k
+    gz.vessel(ink, cx, top + 66 * k, top + 660 * k, half)
+    edges = [base]
+    for i, (name, (value,)) in enumerate(pairs):
+        high, tones = value / total * 440 * k, red if name == focus else blue
+        at, room = gz.wrap(cx, half, edges[-1] - high / 2, length), high - 10 * k
+        if i % 3 == 0 and high > 60 * k:
+            gz.lotus(ink, at, length, room, 7, tones)
+        elif i % 3 == 2:
+            gz.waves(ink, at, length, room, max(12.0, 24 * k), tones)
+        else:
+            turns = 2 if room > 90 * k else 4 if room > 45 * k else 7
+            gz.scroll(ink, at, length, max(20.0, room), turns, tones, start=length / turns / 4, line=max(1.2, 2.1 * k) if turns < 7 else 1.3)
+        edges.append(edges[-1] - high)
+    for i, edge in enumerate(edges):
+        near = {name for name, _ in pairs[max(0, i - 1):i + 1]}
+        ink.line(gz.wrap(cx, half, edge, length), [(length * j / 30, 0) for j in range(31)], max(1.2, 2.2 * k), (red if focus in near else blue)[0])
+    gz.contour(ink, cx, top + 66 * k, top + 660 * k, half, blue, max(1.2, 2.2 * k))
+    s.parts += ink.paths()
+    right = cx + 180 * k + 30
+    for i, text in enumerate(labels):
+        middle, color = (edges[i] + edges[i + 1]) / 2, s.accent if pairs[i][0] == focus else s.theme.text
+        if i and (edges[i - 1] + edges[i]) / 2 - middle < size * 1.15:
+            raise TextureError(f"“{pairs[i][0]}”和下面那个名字挤在一起；放大 box 或合并几项")
+        _stroke(s, f"M{cx + half(middle) + 10:.1f} {middle:.1f}L{right:.1f} {middle:.1f}", color, 1.4)
+        s.text(right + 12, middle + size * 0.35, text, size, color, 700)
+
+
+def draw_sea(s: Sheet) -> None:
+    """How many there are: one wave is one, and the last ones may be marked."""
+    import glaze_shapes as gz  # noqa: PLC0415
+
+    count, last = s.raw.get("count"), s.raw.get("last", 0)
+    if isinstance(count, bool) or not isinstance(count, int) or isinstance(last, bool) or not isinstance(last, int) or not 0 <= last <= count:
+        raise TextureError("count 是一共几片（整数），last 是最后几片用重点色，不能比 count 多")
+    try:
+        points, r = gz.sea(count, s.box)
+    except gz.GlazeError as error:
+        raise TextureError(str(error)) from None
+    if r < 11:
+        raise TextureError("一片太小，看不清水纹；放大 box，或一片代表几个")
+    ink, blue, red = gz.Ink(), *_tones(s)
+    gz.draw_sea(ink, points, r, last, blue, red)
+    s.parts += ink.paths()
+
+
+def draw_bowl(s: Sheet) -> None:
+    """Broken and mended: every staple is one repair."""
+    import glaze_shapes as gz  # noqa: PLC0415
+
+    staples = s.raw.get("staples", [])
+    if not isinstance(staples, list) or len(staples) > 3 or any(isinstance(n, bool) or not isinstance(n, int) or not 1 <= n <= 6 for n in staples):
+        raise TextureError("staples 是每道裂缝上几枚钉，最多 3 道，每道 1–6 枚；没碎过就写 []")
+    x, y, w, h = s.box
+    k = min(w / 680, h / 432)
+    if k < 0.4:
+        raise TextureError("box 太小，碗至少要 272 宽、173 高")
+    ink, blue, red = gz.Ink(), *_tones(s)
+    gz.bowl(ink, x + w / 2, y + (h - 432 * k) / 2 + 52 * k, k, staples, blue, red[0], s.rnd)
+    s.parts += ink.paths()
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
     "scissor": draw_scissor, "ridges": draw_ridges, "calm": draw_calm, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
@@ -4495,6 +4599,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "mobile": draw_mobile, "counterweight": draw_counterweight,
     "offset": draw_slip, "realign": draw_realign, "doors": draw_doors, "litwindows": draw_litwindows, "weave": draw_weave, "stamps": draw_stamps,
     "galaxy": draw_galaxy, "constellation": draw_constellation, "moons": draw_moons,
+    "vase": draw_vase, "sea": draw_sea, "bowl": draw_bowl,
     "stream": draw_stream, "confluence": draw_confluence,
 }
 
@@ -4614,6 +4719,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "weave": ("老客，是一根一根织进来的", {"unit": "位", "per": 10, "focus": 3, "show": [0, 3, 7, 11], "box": [96, 190, 1088, 430], "items": [
         {"name": f"第 {i} 年", "value": v} for i, v in enumerate((30, 50, 80, 120, 150, 190, 220, 260, 300, 340, 380, 410), 1)]}),
     "stamps": ("赊出去一百笔，还回来九十七笔", {"count": 100, "missing": 3, "which": [27, 58, 84], "columns": 20, "box": [90, 220, 1100, 320]}),
+    "vase": ("一圈花纹是一代人", {"unit": " 年", "focus": "我", "box": [330, 60, 640, 600], "items": [{"name": "太奶奶", "value": 31}, {"name": "奶奶", "value": 38}, {"name": "妈妈", "value": 29}, {"name": "我", "value": 12}]}),
+    "sea": ("一片水纹是一年", {"count": 110, "last": 12, "box": [290, 120, 700, 500]}),
+    "bowl": ("碎过三次，还在用", {"staples": [4, 3, 4], "box": [290, 130, 700, 460]}),
     "galaxy": ("一颗星是一位经人介绍来的客人", {"unit": "位", "first": "第一位", "show": [0, 3, 7, 11], "box": [92, 170, 1096, 470], "items": [{"name": f"{i} 月", "value": v} for i, v in enumerate((1, 1, 2, 3, 4, 6, 7, 9, 12, 14, 17, 20), 1)]}),
     "constellation": ("谁介绍了谁，连起来看", {"focus": "老周", "box": [120, 160, 1040, 480], "links": [["老周", "小林"], ["老周", "阿青"], ["小林", "陈姐"], ["小林", "大刘"], ["阿青", "豆子"], ["阿青", "许老师"], ["许老师", "小满"]], "items": [
         {"name": "老周", "at": [0.46, 0.5]}, {"name": "小林", "at": [0.24, 0.28]}, {"name": "陈姐", "at": [0.02, 0.1]}, {"name": "大刘", "at": [0.06, 0.72]}, {"name": "阿青", "at": [0.7, 0.3]}, {"name": "豆子", "at": [0.86, 0.02]}, {"name": "许老师", "at": [0.8, 0.76]}, {"name": "小满", "at": [1, 0.52]}]}),

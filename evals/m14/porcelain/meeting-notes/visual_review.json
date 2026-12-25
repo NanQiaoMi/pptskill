@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m19-porcelain-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-25T17:22:33Z",
+      "reviewer": "agent",
+      "notes": "M20 porcelain 首轮；作者自评，打分前按截图重画过第 6 页",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m20/pcw/meeting-notes/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "porcelain/cover-hero",
+        "02_drop": "porcelain/big-kpi",
+        "03_cause": null,
+        "04_price": "porcelain/two-column-compare",
+        "05_sync": "porcelain/big-kpi",
+        "06_todo": null,
+        "07_close": "porcelain/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题与碗一左一右，先读标题"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "碗四周留空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题左对齐，碗在右栏居中"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "76px 两行，副标题 28px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有蓝，口子是深蓝细线"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "三道口子就是三个问题"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "碗与范例同一画法"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "裂缝在远处偏细"
+            }
+          },
+          "overall_note": "均分 4.75。优势：标题与碗一左一右，先读标题；短板：只有蓝，口子是深蓝细线。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题与碗一左一右，先读标题"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "3.2 万最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左下留空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "海水纹与数字上下不完全齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "200、52、28、22px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有九片是红的"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一百片少九片，数得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "水纹与范例一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "注脚 22px，后排略小"
+            }
+          },
+          "overall_note": "均分 4.62。优势：3.2 万最先看到；短板：海水纹与数字上下不完全齐。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "3.2 万最先看到"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "两只瓶等大，标题先读到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右侧两瓶靠得较近"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "两瓶同底线，标签居中"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "60、34、28、22px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红只在现在那只瓶上"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "花纹高低就是人数"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "瓶与范例一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "说明 28px，后排略小"
+            }
+          },
+          "overall_note": "均分 4.50。优势：两瓶同底线，标签居中；短板：两只瓶等大，标题先读到。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "两只瓶等大，标题先读到"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "红花与红字两处都抢眼"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "文字分两段，段间留空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两列瓷片与左栏上下不完全齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "60、34、30、22px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红花是价格，红字是决定"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一块是一屏，不用解释"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "瓷片与范例一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "注脚偏小"
+            }
+          },
+          "overall_note": "均分 4.50。优势：60、34、30、22px；短板：红花与红字两处都抢眼。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红花与红字两处都抢眼"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "数字与瓷片之间有空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "瓷片两半故意错开"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "200、52、30px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有数字是红的"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "花纹错开就是不同步"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "瓷片与上一页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：46 最先看到；短板：瓷片两半故意错开。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 最先看到"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四个名字并列，没有主次"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右下留空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四行与四枚钉同高"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "60、38、30px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红只有四枚钉"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一枚钉对一个人"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "瓷片与上一页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "30px 远处能读"
+            }
+          },
+          "overall_note": "均分 4.75。优势：右下留空；短板：四个名字并列，没有主次。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四个名字并列，没有主次"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先读到，再看到四枚红钉"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "碗四周留空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "与封面同一位置，前后呼应"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "76px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有四枚钉是红的"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "封面的口子都补上了"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面同一只碗"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "钉子在远处偏小"
+            }
+          },
+          "overall_note": "均分 4.75。优势：标题先读到，再看到四枚红钉；短板：只有四枚钉是红的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先读到，再看到四枚红钉"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.68,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

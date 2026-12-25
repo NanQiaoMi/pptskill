@@ -54,6 +54,7 @@ FLAGSHIP_NAMES = (
     "paperlight",
     "guilloche",
     "starchart",
+    "porcelain",
 )
 
 LEGACY_NAMES = (
@@ -461,6 +462,20 @@ EXPECTED_FLAGSHIP = {
         "cjk": "Noto Serif SC",
         "motion": "claude",
         "dna_doc": "references/styles/starchart.md",
+    },
+    "porcelain": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#F1F4F3",
+        "text": "#1B3987",
+        "muted": "#46649F",
+        "accent": "#C2402C",
+        "surface": "#DFE8F4",
+        "border": "#B4C8E8",
+        "latin": "Inter",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/porcelain.md",
     },
     "ink-space": {
         "visual_style": "ink-notes",
@@ -1144,6 +1159,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "paperlight": False,
         "guilloche": False,
         "starchart": False,
+        "porcelain": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

@@ -5453,6 +5453,90 @@ def _flagship_starchart_media(style: dict[str, Any], sample: SampleContent) -> s
 
 
 
+def _flagship_porcelain_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import glaze_shapes as gz  # noqa: PLC0415 - only this style draws with it
+
+    p = _palette(style)
+    for size, rows in ((92, 2), (76, 3), (64, 4), (52, 6)):
+        title = _wrap_text(sample.title, 430, size, max_lines=9)
+        if len(title) <= rows and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 430, size, max_lines=rows)
+    step, subtitle, ink, cx, cy, r = size * 1.32, _wrap_text(sample.subtitle, 430, 28, max_lines=2), gz.Ink(), 968, 372, 440
+    top = 320 - step * (len(title) - 1) / 2
+    below = top + step * (len(title) - 1) + 72
+    ink.disc(cx, cy, r, gz.GLAZE)
+    for q, width in ((r - 4, 2.6), (r - 15, 0.9), (r - 140, 2.2), (r - 148, 0.9), (r - 190, 1.8)):
+        ink.hoop(cx, cy, q, width, p["text"])
+    gz.scroll(ink, gz.polar(cx, cy, r - 78), 2 * math.pi * (r - 78), 114, 10, closed=True)
+    gz.lotus(ink, gz.polar(cx, cy, r - 168), 2 * math.pi * (r - 168), 34, 38)
+    gz.flower(ink, gz.flat, cx, cy, 128, gz.RED)
+    for i in range(8):  # leaves between the petals and the ring
+        a = i * math.pi / 4 + 0.6
+        gz.leaf(ink, gz.flat, cx + 150 * math.cos(a), cy + 150 * math.sin(a), a - 0.4, 62, 1.0)
+    parts = [
+        _group("back-plate", (cx - r - 4, 0, 1280 - cx + r + 4, 720), "\n".join(ink.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, top - size, 462, step * (len(title) - 1) + size * 1.4), _text_lines(60, top, size, p["text"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (56, below - 30, 456, 40 * len(subtitle) + 4), _text_lines(60, below, 28, p["text"], subtitle, line_step=40, weight=500, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_porcelain_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "The height of a band is its number. Sample figures" if english else "花纹的高度就是数；示例数据，仅用于比较风格"
+    names, unit = (("First year", "Second", "Third", "This year"), "") if english else (("第一年", "第二年", "第三年", "今年"), " 件")
+    items = [{"name": name, "value": v} for name, v in zip(names, (31, 38, 29, 12))]
+    for size, rows in ((60, 3), (50, 4), (44, 6)):
+        title = _wrap_text(sample.points[0] or sample.content_heading, 480, size, max_lines=9)
+        if len(title) <= rows:
+            break
+    top = 320 - size * 1.35 * (len(title) - 1) / 2
+    parts = [
+        _group("headline", (56, top - size, 516, size * 1.35 * (len(title) - 1) + size * 1.4), _text_lines(60, top, size, p["text"], title, line_step=size * 1.35, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="vase", id="vase-diagram", box=[600, 44, 624, 620], unit=unit, focus=names[-1], items=items),
+        _group("footer", (56, 664, 1168, 36), _text(60, 690, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_porcelain_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import glaze_shapes as gz  # noqa: PLC0415 - only this style draws with it
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 60, max_lines=2)
+    top, side, last, ink = 200 if len(title) == 1 else 258, 132, len(points) - 1, gz.Ink()
+    step = (696 - top) / 3
+    ys = [top + step * i for i in range(len(points))]
+    for i, y in enumerate(ys):  # three tiles: a flower, waves, lotus petals
+        tones, x = gz.RED if i == last else gz.BLUE, 64
+        ink.fill(gz.flat, [(x, y), (x + side, y), (x + side, y + side), (x, y + side)], gz.GLAZE)
+        if i % 3 == 0:
+            for a in range(4):
+                turn = math.pi / 4 + a * math.pi / 2
+                for e in (-1, 1):
+                    gz.leaf(ink, gz.flat, x + side / 2 + 80 * math.cos(turn), y + side / 2 + 80 * math.sin(turn), turn + math.pi + e * 0.6, 28, e * 0.7, tones)
+            gz.flower(ink, gz.flat, x + side / 2, y + side / 2, 42, tones)
+        elif i % 3 == 1:
+            sea = lambda s, t, y=y: (min(x + side, max(x, x + s)), y + side / 2 + t)  # noqa: E731
+            gz.waves(ink, sea, side, side - 8, 22, tones)
+        else:
+            gz.lotus(ink, gz.shift(x + 8, y + side / 2), side - 16, side - 18, 3, tones)
+        for inset, width in ((2, 2), (7, 0.8)):
+            ink.line(gz.flat, [(x + a, y + b) for a, b in ((inset, inset), (side - inset, inset), (side - inset, side - inset), (inset, side - inset), (inset, inset))], width, tones[0])
+    parts = [
+        _group("back-tiles", (60, top - 4, 144, ys[-1] - top + side + 8), "\n".join(ink.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, 50, 1168, 78 * len(title) + 16), _text_lines(60, 110, 60, p["text"], title, line_step=78, weight=900, font_family=_role_font_stack(style, "heading"))),
+    ]
+    for i, (text, y) in enumerate(zip(points, ys)):
+        lines = _wrap_text(text, 940, 34, max_lines=2)
+        first = y + side / 2 + 12 - 23 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (236, first - 36, 988, 46 * len(lines) + 6), _text_lines(240, first, 34, p["accent"] if i == last else p["text"], lines, line_step=46, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -5487,6 +5571,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "paperlight": (_flagship_paperlight_cover, _flagship_paperlight_data, _flagship_paperlight_media),
     "guilloche": (_flagship_guilloche_cover, _flagship_guilloche_data, _flagship_guilloche_media),
     "starchart": (_flagship_starchart_cover, _flagship_starchart_data, _flagship_starchart_media),
+    "porcelain": (_flagship_porcelain_cover, _flagship_porcelain_data, _flagship_porcelain_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
