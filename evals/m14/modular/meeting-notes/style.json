@@ -1,0 +1,172 @@
+{
+  "name": "拼格",
+  "description": "整页铺在一张大方格上，只用方块、四分之一圆和三角拼出一切：一格就是一份，字也占格子，全套只有眼和嘴是画出来的。",
+  "preset": "modular",
+  "tier": "flagship",
+  "dna_doc": "references/styles/modular.md",
+  "engine": {
+    "visual_style": "swiss-minimal",
+    "mode": "showcase"
+  },
+  "palette": {
+    "bg": "#4A0F2E",
+    "text": "#FFF1DC",
+    "muted": "#FFF1DC",
+    "accent": "#FF6B1A",
+    "surface": "#742C50",
+    "border": "#742C50",
+    "accent_text": "#FF8A47"
+  },
+  "grid": {
+    "columns": 9,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 6,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Sans SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 28,
+    "roles": {
+      "display": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 116,
+        "line_height": 1.2
+      },
+      "heading": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 64,
+        "line_height": 1.2
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 700,
+        "tracking": 0,
+        "size_px": 28,
+        "line_height": 1.5
+      },
+      "numeric": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 96,
+        "line_height": 1.0
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 500,
+        "tracking": 0,
+        "size_px": 20,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "144px 的大方格，9 列 5 行；只有方块、四分之一圆、直角三角三种积木，每块占一格，块与块之间留 6px 底色，数得清；平涂，不描边",
+  "image_direction": "A figure built from flat blocks on one large square grid: only full squares, quarter discs and right triangles, one block to a cell, a thin even gap between blocks, dusty pink (#F58FB0) and cream (#FFF1DC) on deep plum (#4A0F2E), at most one orange (#FF6B1A) block, a single drawn eye, no outlines, no shading, no perspective, no toy brick studs, no text or watermarks.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "标题一字一块，长在画里：字距 = 格宽 − 字号",
+    "同一批积木换个摆法，就是下一页的画面",
+    "一格一份，数格子就是数数值",
+    "留一个空格：少的那一块就是要说的事",
+    "镜头推近，只剩三格大的一个局部"
+  ],
+  "forbidden": [
+    "禁止渐变、阴影、描边和透明度",
+    "禁止方块、四分之一圆、三角以外的积木，也禁止斜着放",
+    "禁止格子数和数值对不上，禁止悄悄四舍五入",
+    "禁止橙色直接贴着粉色或奶白，也禁止用橙色写小字",
+    "禁止小格子铺满全页，像花纹墙纸",
+    "禁止多行小字跨过格缝",
+    "禁止正文和说明小于 28px，注脚小于 20px"
+  ],
+  "motion_language": "material",
+  "reference_images": [],
+  "kit": {
+    "order": 26,
+    "summary": "大方格上只用方块、四分之一圆和三角拼出一切，一格就是一份，适合团队、品牌、组件化与平台、共建和会议决定",
+    "chart": {
+      "context": "#F58FB0",
+      "context_line": "#F58FB0",
+      "context_ramp": [
+        "#F58FB0",
+        "#FFF1DC",
+        "#742C50",
+        "#C98AA6"
+      ],
+      "bar_max": 72.0,
+      "rx": 0.0,
+      "focus_size": 36.0,
+      "line_width": 12.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 2.0,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "square",
+      "link_width": 10
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: plain deep plum ground, figures built from flat squares, quarter discs and right triangles on one large grid, pink and cream, one orange block, thin even gaps, no text",
+    "recommend": {
+      "modules": 5,
+      "people": 1,
+      "community": 1,
+      "method": 1.5,
+      "shares": 0.5,
+      "process": 0,
+      "service": 0,
+      "case-study": 0.5,
+      "keynote": 1,
+      "training": 0.5,
+      "product-launch": 0.5,
+      "exec-report": -1,
+      "pitch": 0,
+      "tech-talk": 1,
+      "young": 1,
+      "school": 1,
+      "culture": -1.5,
+      "history": -1.5,
+      "nature": -1.5,
+      "gala": -1,
+      "game": -1,
+      "howto": -1,
+      "growth": -1,
+      "change": -0.5,
+      "mend": -1,
+      "single": -1,
+      "formal": -5,
+      "dense-data": -2,
+      "some-data": 0,
+      "few-numbers": 0.5,
+      "quotes": -1,
+      "tone-reflective": -1.5,
+      "tone-warm": 0.5,
+      "tone-dramatic": 0.5,
+      "tone-instructional": 0.5,
+      "tone-rigorous": -0.5,
+      "reading": -0.5,
+      "no-images": 1
+    }
+  }
+}

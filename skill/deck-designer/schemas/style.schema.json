@@ -537,6 +537,9 @@
             "ranking": {
               "type": "number"
             },
+            "modules": {
+              "type": "number"
+            },
             "young": {
               "type": "number"
             },

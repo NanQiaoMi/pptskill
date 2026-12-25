@@ -78,6 +78,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "gnomon", "box": [...], "thing": "pencil", "unit": "周", "focus": "成书",   # one thing, one long shadow as a ruler for time or shares
      "items": [{"name": "提纲", "value": 2}, {"name": "成书", "value": 6}], "total": 12, "goal": "目标 12 周"}
     {"material": "shade", "box": [...], "thing": "seedling", "shadow": "tree"}  # what a small thing will become; it carries no value
+    {"material": "tiles", "box": [...], "per": 200, "unit": "人", "focus": "挪走以后",   # one cell is one share, the legend says how much
+     "items": [{"name": "挪走以前", "value": 11000}, {"name": "挪走以后", "value": 5400}]}   # "of": 30 also draws the cells that are missing
+    {"material": "assemble", "box": [...], "count": 5, "rows": ["◜◝◤", "■■·"], "marks": ["aaf", "ab·"]}   # "loose": true takes the same blocks apart
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
     {"material": "overprint", "box": [...], "share": 0.4}                    # two circles; the overlap is 40% of each
@@ -3574,6 +3577,117 @@ def draw_word_wall(s: Sheet) -> None:
         s.text(word.x, word.y, word.text, word.size, s.accent if focus and word.text == focus else s.theme.text, 900)
 
 
+# ---------------------------------------------------------------- blocks on one large grid
+
+
+def _grid_paper(s: Sheet) -> tuple[str, dict[str, str]]:
+    """The page under the blocks (``on``) and the colours of the blocks: on a light page they are all in the dark ground colour."""
+    from chart_kit import contrast  # noqa: PLC0415
+
+    on = str(s.raw.get("on") or "dark")
+    if on == "dark":
+        missing = s.theme.rule if contrast(s.theme.rule, s.theme.context) >= 1.4 else _blend(s.theme.context, s.theme.bg, 0.6)
+        return s.theme.bg, {"a": s.theme.context, "b": s.theme.text, "f": s.accent, "text": s.theme.text, "missing": missing}
+    if on not in ("pink", "cream"):
+        raise TextureError("on 是这一页的底色，要是 dark、pink 或 cream")
+    paper = s.theme.context if on == "pink" else s.theme.text
+    return paper, {"a": s.theme.bg, "b": s.theme.bg, "f": "", "text": s.theme.bg, "missing": s.theme.text if on == "pink" else s.theme.context}
+
+
+def draw_tiles(s: Sheet) -> None:
+    """Piles of cells, one cell for one share. The number of cells is the value: anything else is an error or stands in the legend."""
+    import grid_shapes  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 1 <= len(items) <= 6 or not all(isinstance(i, dict) for i in items):
+        raise TextureError("items 要有 1–6 堆")
+    names, focus = [str(i.get("name") or "") for i in items], str(s.raw.get("focus") or "")
+    if focus and focus not in names:
+        raise TextureError(f"focus「{focus}」不在 items 里")
+    per, about, unit = s.raw.get("per", 1), s.raw.get("about") is True, str(s.raw.get("unit") or "")
+    _paper, colors = _grid_paper(s)
+    if focus and not colors["f"]:
+        raise TextureError("重点色不能直接放在粉底或奶白底上；这一页改用深底，或者去掉 focus")
+    try:
+        counts = [grid_shapes.cells_for(i.get("value"), per, about) for i in items]  # type: ignore[arg-type]
+        wholes = [grid_shapes.cells_for(i["of"], per, about) if "of" in i else n for i, n in zip(items, counts)]
+    except grid_shapes.GridError as error:
+        raise TextureError(str(error)) from None
+    if min(counts) < 1 or any(w < n for w, n in zip(wholes, counts)):
+        raise TextureError("每堆至少一格，`of`（总数）不能比 value 小")
+    size = s.number("size", 28, 20, 48)
+    legend = f"一格 = {per:,g} {unit}".rstrip() + ("（四舍五入到整格）" if about else "") if s.raw.get("legend") is not False else ""
+    if about and not legend:
+        raise TextureError("用了 about 就要保留图例，写明四舍五入")
+    x, y, w, h = s.box
+    big = round(size * 1.8)
+    head, below = big * 1.5, size * 1.8 + (size if legend else 0)
+    room = h - head - below
+    best = (0.0, 1)
+    for wide in range(1, 21):  # the same width for every pile, so that the piles also compare by height
+        rows = math.ceil(max(wholes) / wide)
+        best = max(best, (min(room / rows, w / (wide * len(items) + 0.6 * (len(items) - 1)), 144.0), -wide))
+    cell, wide = best[0], -best[1]
+    if cell < 28:
+        raise TextureError(f"格子只有 {max(cell, 0):.0f}px，太碎了；把 per 调大（现在一格 {per:g}），或者放大 box")
+    labels = [str(i.get("label", f"{i['value']:,g}")) for i in items]
+    pitch = cell * (wide + 0.6)
+    if any(max(text_width(n, size, bold=True), text_width(v, big, bold=True)) > max(pitch if len(items) > 1 else w, cell * wide) - 12 for n, v in zip(names, labels)):
+        raise TextureError("名字比一堆积木还宽；写短一点，或者把 size 调小")
+    left = x + (w - pitch * len(items) + 0.6 * cell) / 2
+    floor = y + h - below
+    fills: dict[str, str] = {}
+    for k, (name, value, count, whole) in enumerate(zip(names, labels, counts, wholes)):
+        pile = grid_shapes.stack(whole, wide)
+        top = floor - cell * math.ceil(whole / wide)
+        for index, block in enumerate(pile):
+            color = colors["missing"] if index >= count else colors["f" if focus and name == focus else "a"]
+            fills[color] = fills.get(color, "") + grid_shapes.outline(block, left + k * pitch, top, cell, min(3.0, cell / 24))
+        s.text(left + k * pitch, top - big * 0.4, value, big, colors["text"], 900)
+        if name:
+            s.text(left + k * pitch, floor + size * 1.4, name, size, colors["text"], 700)
+    for color, d in fills.items():
+        s.parts.insert(0, f'<path d="{d}" fill="{color}"/>')
+    if legend:
+        s.text(left, y + h - 4, legend, 20, colors["text"], 500)
+
+
+def draw_assemble(s: Sheet) -> None:
+    """A picture written cell by cell, or the same blocks taken apart. ``count`` has to be what is really there."""
+    import grid_shapes  # noqa: PLC0415
+
+    _paper, colors = _grid_paper(s)
+    try:
+        blocks = grid_shapes.read(s.raw.get("rows") or [], s.raw.get("marks"))
+        if "count" in s.raw and s.raw["count"] != len(blocks):
+            raise TextureError(f"画面里有 {len(blocks)} 块，count 写的是 {s.raw['count']}；画和数字要一致")
+        if not colors["f"] and any(b.mark == "f" for b in blocks):
+            raise TextureError("重点色不能直接放在粉底或奶白底上；这一页改用深底，或者把那一块改成 a")
+        x, y, w, h = s.box
+        cols, rows = grid_shapes.size(blocks)
+        if s.raw.get("loose") is True:
+            cols, rows = next(((c, r) for r in range(2, 40) for c in [max(2, round(r * w / h))] if (c * r + 1) // 2 >= len(blocks)), (cols, rows))
+            blocks = grid_shapes.loosen(blocks, cols, rows)
+        cell = min(w / cols, h / rows, 240.0)
+        if cell < 28:
+            raise TextureError(f"格子只有 {cell:.0f}px，太碎了；画面少用几格，或者放大 box")
+        left, top = x + (w - cell * cols) / 2, y + (h - cell * rows) / 2
+        for mark, d in grid_shapes.paths(blocks, left, top, cell, min(3.0, cell / 24)).items():
+            s.fill(d, colors[mark])
+        if s.raw.get("eye") is not None and s.raw.get("loose") is not True:
+            spot = s.raw["eye"]
+            home = next((b for b in blocks if isinstance(spot, list) and [b.col, b.row] == spot), None)
+            if home is None:
+                raise TextureError("eye 是眼睛所在的 [列, 行]，从 0 数起，那一格要有积木")
+            dark, light = grid_shapes.eye(left + (home.col + 0.5) * cell, top + (home.row + 0.5) * cell, cell)
+            block = colors[home.mark]
+            s.fill(dark, s.theme.bg if block != s.theme.bg else s.theme.text)
+            s.fill(light, block)
+    except grid_shapes.GridError as error:
+        raise TextureError(str(error)) from None
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
     "scissor": draw_scissor, "ridges": draw_ridges, "calm": draw_calm, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
@@ -3581,6 +3695,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
     "size_words": draw_size_words, "word_wall": draw_word_wall,
+    "tiles": draw_tiles, "assemble": draw_assemble,
 }
 
 
@@ -3675,6 +3790,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "size_words": ("一半时间，被一个人用掉", {"unit": "分钟", "focus": "实习生", "way": "lead", "box": [64, 150, 1152, 500], "items": [
         {"name": "组长", "value": 30}, {"name": "产品", "value": 14, "label": "14"}, {"name": "设计", "value": 8, "label": "8"}, {"name": "实习生", "value": 4, "label": "4"}]}),
     "word_wall": ("几行字排成一面墙", {"lead": "你", "focus": "你", "box": [64, 160, 1152, 470], "rows": ["先说", "下次周会", "从最安静的人开始"]}),
+    "tiles": ("入口挪走以后，来的人少了一半", {"unit": "人", "per": 200, "focus": "挪走以后", "box": [64, 160, 1152, 440], "items": [
+        {"name": "挪走以前", "value": 11000}, {"name": "挪走以后", "value": 5400}]}),
+    "assemble": ("二十二块，拼成一只鸟", {"count": 22, "box": [140, 160, 1000, 450], "eye": [6, 1], "rows": ["·····◜◝·", "◣·◜◜·■■◤", "◥■■■■■··", "·◟■■■■◞·", "···◝·◝··"], "marks": ["·····bb·", "a·aa·bbf", "aaaaab··", "·aaaabb·", "···a·b··"]}),
     "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),
 }
