@@ -78,11 +78,16 @@ def test_exemplar_cuts_match_their_numbers() -> None:
     parts = _areas(page, "egg-diagram")
     whole = next(a for color, a in parts if color == DARK)
     assert next(a for color, a in parts if color == YOLK) / whole == pytest.approx(0.27, abs=0.004)
+
+
+def test_the_sliced_egg_is_seen_whole_and_its_visible_areas_are_five_two_three() -> None:
     page = _page("big-kpi")
-    cost = [a for color, a in _areas(page, "cost-diagram") if color == DARK]
+    for path in page.iter(f"{SVG}path"):
+        assert all(0 < x < 1280 and 0 < y < 720 for x, y in _points(path.get("d")))  # nothing is hidden behind the page edge
     kept = [a for color, a in _areas(page, "keep-diagram") if color != SHADOW][0]
-    assert len(cost) == 2
-    assert [v / (sum(cost) + kept) for v in (*cost, kept)] == pytest.approx([0.5, 0.2, 0.3], abs=0.004)
+    rent, egg = (a for color, a in _areas(page, "cost-diagram") if color == DARK)
+    whole = kept + rent + egg
+    assert [egg / whole, rent / whole, kept / whole] == pytest.approx([0.5, 0.2, 0.3], abs=0.002)
 
 
 def test_exemplar_deck_has_no_findings(tmp_path: Path) -> None:
@@ -181,7 +186,11 @@ def test_impossible_drawings_are_explained(raw: dict) -> None:
 def test_launch_pages_draw_their_numbers() -> None:
     read = lambda page: ET.parse(LAUNCH / f"{page}.svg").getroot()  # noqa: E731
     holes = [p for p in read("02_commute").iter() if p.get("fill") == INK and p.tag.removeprefix(SVG) in {"path", "circle"}]
-    assert sum(len(p.get("d").split("M")) - 1 if p.get("d") else 1 for p in holes) == 72
+    # a hole is written as "M left centre, then two arcs of one radius"
+    dots = [tuple(map(float, m)) for p in holes for m in re.findall(r"M(-?[\d.]+) (-?[\d.]+)a([\d.]+)", p.get("d"))]
+    assert len(dots) == 72
+    assert all(0 < x and x + 2 * r < 1280 and r < y < 720 - r for x, y, r in dots)
+    assert len([p for p in holes if "a" not in p.get("d")]) == 1  # the microphone on the stem: this is an earbud
     case = read("06_battery")
     single, rest = (max(a for _, a in _areas(case, f"{part}-diagram")) for part in ("buds", "case"))
     assert single / (single + rest) == pytest.approx(11 / 40, abs=0.003)

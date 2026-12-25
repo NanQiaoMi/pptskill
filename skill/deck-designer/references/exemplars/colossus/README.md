@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | 01 | `cover-hero` | [SVG](cover-hero.svg) · [PNG](cover-hero.png) · [说明](cover-hero.md) | 整颗蛋冲出四边，标题写在壳上 | 满 |
 | 02 | `section-break` | [SVG](section-break.svg) · [PNG](section-break.png) · [说明](section-break.md) | 贴到壳上，一道裂缝 | 满 |
-| 03 | `big-kpi` | [SVG](big-kpi.svg) · [PNG](big-kpi.png) · [说明](big-kpi.md) | 切三段，留下的那段拿开 | 满 |
+| 03 | `big-kpi` | [SVG](big-kpi.svg) · [PNG](big-kpi.png) · [说明](big-kpi.md) | 横切三层，揭开留下的那层 | 满 |
 | 04 | `data-spotlight` | [SVG](data-spotlight.svg) · [PNG](data-spotlight.png) · [说明](data-spotlight.md) | 蛋黄面积就是占比 | 满 |
 | 05 | `statement` | [SVG](statement.svg) · [PNG](statement.png) · [说明](statement.md) | 满屏蛋黄，一句话 | 满 |
 | 06 | `two-column-compare` | [SVG](two-column-compare.svg) · [PNG](two-column-compare.png) · [说明](two-column-compare.md) | 左煮右煎，合成一个轮廓 | 满 |

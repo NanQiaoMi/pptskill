@@ -461,6 +461,461 @@
         "reasons": [],
         "failing_by_layer": {}
       }
+    },
+    {
+      "round": 2,
+      "timestamp": "2026-12-25T04:49:29Z",
+      "reviewer": "agent",
+      "notes": "M17 一物巨像首轮；作者自评，打分前按自动检查和截图改过几处",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/wt/colossus/work/m17/colossus/deck/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "colossus/cover-hero",
+        "02_commute": "colossus/big-kpi",
+        "03_volume": "colossus/data-spotlight",
+        "04_claim": "colossus/statement",
+        "05_reveal": null,
+        "06_battery": "colossus/big-kpi",
+        "07_light": "colossus/data-spotlight",
+        "08_result": "colossus/data-spotlight",
+        "09_price": "colossus/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "名字写在耳机上，一眼就读到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "红底只剩三块，但物件本身很空，不挤"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "名字和副题在耳机的平面里居中，两行左右没有对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "124px 名字配 28px 副题，层次清楚"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红、奶白和深字，没有多余颜色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "耳机大到装不下，耳塞在画面里，一眼认得出"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "立住了整套的画法：一件东西、三层平涂"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "缩小后仍是一只耳机"
+            }
+          },
+          "overall_note": "均分 4.75。优势：名字写在耳机上，一眼就读到；短板：红底只剩三块，但物件本身很空，不挤。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "耳机大到装不下，耳塞在画面里，一眼认得出"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_commute": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "72 最大，出音孔负责压迫感"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左上红底留白够，说明离耳塞 75px"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "数字和说明左对齐，标题在另一条线上"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "190、50、28px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红、奶白、深褐，没有重点色也成立"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "七十二个孔真能数；露出机身、柄和收音孔，能认出是耳机，但不如第 5 页那一对明显"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "还是封面那只耳机，只是耳塞转过来正对着人"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字远看清楚，孔远看成纹理"
+            }
+          },
+          "overall_note": "均分 4.38。优势：72 最大，出音孔负责压迫感；短板：左上红底留白够，说明离耳塞 75px。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "七十二个孔真能数；露出机身、柄和收音孔，能认出是耳机，但不如第 5 页那一对明显"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_volume": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "58% 压住整页"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上方红底整片留空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "数字与两行说明同在柄里，标题在右下角对边距"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "176、50、28px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "黄只给被量的那一段"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "按面积切，正好 58%；耳塞只露一点，靠柄认出耳机"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "切开的做法是这套的标准页"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "右边两行小字离得远，会场后排偏小"
+            }
+          },
+          "overall_note": "均分 4.62。优势：58% 压住整页；短板：数字与两行说明同在柄里，标题在右下角对边距。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "按面积切，正好 58%；耳塞只露一点，靠柄认出耳机"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_claim": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "整页只有一句话"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "留白最足"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "文字在奶白区里居中，不是在整页居中"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "146px 主张配 28px 小字"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红只剩左边一条"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "贴得太近，单看认不出是耳机柄，靠前后页才明白"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "颜色和明暗延续前页"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远看只剩一句话"
+            }
+          },
+          "overall_note": "均分 4.50。优势：整页只有一句话；短板：贴得太近，单看认不出是耳机柄，靠前后页才明白。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "贴得太近，单看认不出是耳机柄，靠前后页才明白"
+          },
+          "page_avg": 4.5,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_reveal": {
+          "archetype": "diagram-topology",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "52 与右边三行说明分量不同，但两只耳机同样重"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "信息是全场最多的一页，稍满"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两只耳机左右对称，文字分守两边"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "170、50、28px 三级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "深红声波不抢"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "完整的一对，全场最好认；声波到耳塞口停住"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "和封面同一只"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "右边提醒是三行 28px，后排偏吃力"
+            }
+          },
+          "overall_note": "均分 4.38。优势：170、50、28px 三级；短板：52 与右边三行说明分量不同，但两只耳机同样重。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "完整的一对，全场最好认；声波到耳塞口停住"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_battery": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "黄块里的 11 先看到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "盒子占满页面，四边只留一点红"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两块的数字没有共用一条基线"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "170、50、28px 清楚"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "黄只有一块"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "十一比四十按面积切，能对上；盒盖画得比较平，像个面包盖"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "盒子和耳机同一套明暗"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字和两块大小远看清楚"
+            }
+          },
+          "overall_note": "均分 4.38。优势：黄块里的 11 先看到；短板：盒子占满页面，四边只留一点红。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "十一比四十按面积切，能对上；盒盖画得比较平，像个面包盖"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_light": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "4.6 在耳机中央"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右下和左上都留了红底"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三组文字各占一角，左右边距守住"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "170、50、28px 三级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红、奶白、深红，没有黄"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "切掉的 18% 一眼看见，但重量用长短表示，要看注脚"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "和第 3 页是同一种切法，换了方向"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "左下轻 18% 远看还能读"
+            }
+          },
+          "overall_note": "均分 4.62。优势：4.6 在耳机中央；短板：三组文字各占一角，左右边距守住。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "切掉的 18% 一眼看见，但重量用长短表示，要看注脚"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_result": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "23% 在深红里，标题紧跟其后"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "满屏黄色，文字集中在中间，上半略密"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "全部居中"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "170、116、28px，数字和标题差距不大"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "满屏黄色只有这一次"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "像水位降下去一截，面积正好 23%；是耳塞的出音口，但不说未必认得出"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "从红底换成黄，节奏变了，画法没变"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远看就是一格降下去的水"
+            }
+          },
+          "overall_note": "均分 4.62。优势：23% 在深红里，标题紧跟其后；短板：满屏黄色，文字集中在中间，上半略密。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "像水位降下去一截，面积正好 23%；是耳塞的出音口，但不说未必认得出"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_price": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "799 最大，日期第二"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上半和下半都有红底"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "价格居中，日期靠右边距，三条颜色另成一组"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "190、84、28px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "三种产品色是新加的颜色，靠名字说明"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "封面那只耳机转了过来，三条颜色像三根柄，要看字才懂"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "收在封面同一种画法上"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "价格和日期远看清楚，颜色名偏小"
+            }
+          },
+          "overall_note": "均分 4.38。优势：799 最大，日期第二；短板：价格居中，日期靠右边距，三条颜色另成一组。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "封面那只耳机转了过来，三条颜色像三根柄，要看字才懂"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 9,
+        "passing_slides": 9,
+        "failing_slides": 0,
+        "deck_avg": 4.51,
+        "min_dimension_score": 3,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
     }
   ]
 }

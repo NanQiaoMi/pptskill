@@ -2,7 +2,7 @@
   "metrics_version": 1,
   "case": "launch",
   "deck": "deck",
-  "pipeline_sha": "72976e8",
+  "pipeline_sha": "041be1c",
   "style": "一物巨像",
   "structure": {
     "slide_count": 9,
@@ -88,7 +88,7 @@
     "passed": true,
     "deck_avg": 4.51,
     "first_round_deck_avg": 4.51,
-    "rounds": 1,
+    "rounds": 2,
     "min_dimension_score": 3
   }
 }
