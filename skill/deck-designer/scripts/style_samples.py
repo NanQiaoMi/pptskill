@@ -5373,6 +5373,86 @@ def _flagship_guilloche_media(style: dict[str, Any], sample: SampleContent) -> s
     return _svg_document(style, sample, "content", "\n".join(parts), defs=_GUILLOCHE_DEFS)
 
 
+def _sky_line(d: str, color: str, width: float = 1, extra: str = "") -> str:
+    return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}"{extra}/>'
+
+
+def _flagship_starchart_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import sky_shapes as sk  # noqa: PLC0415 - only this style draws with it
+
+    p = _palette(style)
+    for size, rows in ((92, 2), (76, 3), (64, 4), (52, 6)):
+        title = _wrap_text(sample.title, 440, size, max_lines=9)
+        if len(title) <= rows and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 440, size, max_lines=rows)
+    step, subtitle, cx, cy = size * 1.28, _wrap_text(sample.subtitle, 430, 28, max_lines=2), 960, 366
+    top = 330 - step * (len(title) - 1) / 2
+    below = top + step * (len(title) - 1) + 70
+    dim, bright = sk.dust(300, 11, clear=lambda x, y: x < 560 and top - size < y < below + 60)
+    # one star for each thing the deck has to say, joined in order; the first one is the accent
+    points, sizes = [(958, 176), (764, 300), (836, 536), (1096, 566), (1150, 318)], [32, 18, 15, 20, 16]
+    links = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 0)]
+    art = [
+        _sky_line(sk.wheel(cx, cy, [100, 200, 300, 390]), p["border"], 0.9, ' stroke-opacity="0.32"'), _sky_line(sk.dial(cx, cy, 404, size=18), p["border"]),
+        _sky_line(sk.circle(cx, cy, 390) + sk.circle(cx, cy, 399), p["border"], 1.3),
+    ]
+    stars = [
+        _sky_line(sk.joined(points, links, [r * (1.44 if not i else 1) + 6 for i, r in enumerate(sizes)]), p["text"], 2),
+        f'<path d="{"".join(sk.burst(*at, r) for at, r in zip(points[1:], sizes[1:]))}" fill="{p["text"]}"/>', f'<path d="{sk.burst(*points[0], sizes[0])}" fill="{p["accent"]}"/>',
+        _sky_line(sk.circle(*points[0], 41) + sk.circle(*points[0], 46), p["accent"], 1.2),
+    ]
+    parts = [
+        _group("back-sky", (0, 0, 1280, 720), f'<path d="{dim}" fill="#6E7FA8"/>\n<path d="{bright}" fill="{p["text"]}" fill-opacity="0.8"/>', extra_attrs='data-pptx-role="decoration"'),
+        _group("back-chart", (538, 0, 742, 720), "\n".join(art), extra_attrs='data-pptx-role="decoration"'),
+        _group("back-stars", (740, 120, 440, 480), "\n".join(stars), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, top - size, 476, step * (len(title) - 1) + size * 1.4), _text_lines(60, top, size, p["text"], title, line_step=step, weight=700, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (56, below - 30, 470, 40 * len(subtitle) + 4), _text_lines(60, below, 28, p["text"], subtitle, line_step=40, weight=500, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_starchart_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "One star is one person. Sample figures" if english else "一颗星是一个人；示例数据，仅用于比较风格"
+    months = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec") if english else tuple(f"{i} 月" for i in range(1, 13))
+    items = [{"name": name, "value": v} for name, v in zip(months, (1, 1, 2, 3, 4, 6, 7, 9, 12, 14, 17, 20))]
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 56, max_lines=2)
+    top = 160 if len(title) == 1 else 226
+    parts = [
+        _group("headline", (56, 56, 1168, 74 * len(title) + 16), _text_lines(60, 112, 56, p["text"], title, line_step=74, weight=700, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="galaxy", id="galaxy-diagram", box=[72, top, 1136, 650 - top], first="First" if english else "第一位", show=[0, 3, 7, 11], items=items),
+        _group("footer", (56, 664, 1168, 36), _text(60, 690, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_starchart_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import sky_shapes as sk  # noqa: PLC0415 - only this style draws with it
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 60, max_lines=2)
+    top = 280 if len(title) == 1 else 320
+    ys = [top + (596 - top) * i / max(1, len(points) - 1) for i in range(len(points))]
+    xs, r, last = [(150, 236, 170)[i] for i in range(len(points))], 44, len(points) - 1
+    art = [_sky_line("".join(f"M{x:.1f} {y:.1f}L{u:.1f} {v:.1f}" for x, y, u, v in zip(xs, ys, xs[1:], ys[1:])), p["border"], 1.4, ' stroke-dasharray="2 8" stroke-linecap="round"')] if last else []
+    for i, (x, y) in enumerate(zip(xs, ys)):  # from a crescent to the full moon
+        color = p["accent"] if i == last else p["text"]
+        art += [f'<circle cx="{x}" cy="{y:.1f}" r="{r + 14}" fill="{p["bg"]}"/>', f'<circle cx="{x}" cy="{y:.1f}" r="{r}" fill="{p["surface"]}"/>',
+                f'<path d="{sk.moon(x, y, r, 1 if i == last else (0.18, 0.55)[i])}" fill="{color}"/>', _sky_line(sk.circle(x, y, r + 8), color if i == last else p["border"], 1.2)]
+    parts = [
+        _group("back-moons", (90, top - 60, 210, 716 - top), "\n".join(art), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, 56, 1168, 78 * len(title) + 16), _text_lines(60, 116, 60, p["text"], title, line_step=78, weight=700, font_family=_role_font_stack(style, "heading"))),
+    ]
+    for i, (text, y) in enumerate(zip(points, ys)):
+        lines = _wrap_text(text, 850, 34, max_lines=2)
+        first = y + 12 - 23 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (336, first - 36, 880, 46 * len(lines) + 6), _text_lines(340, first, 34, p["accent"] if i == last else p["text"], lines, line_step=46, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -5406,6 +5486,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "taper": (_flagship_taper_cover, _flagship_taper_data, _flagship_taper_media),
     "paperlight": (_flagship_paperlight_cover, _flagship_paperlight_data, _flagship_paperlight_media),
     "guilloche": (_flagship_guilloche_cover, _flagship_guilloche_data, _flagship_guilloche_media),
+    "starchart": (_flagship_starchart_cover, _flagship_starchart_data, _flagship_starchart_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

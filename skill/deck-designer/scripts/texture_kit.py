@@ -94,6 +94,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "litwindows", "box": [...], "count": 52, "dark": 3, "columns": 13, "shadow": "paper"}   # one window is one; "shadow" names a filter of the page (`paper_shapes.shadow_defs()`), leave it out for flat paper
     {"material": "weave", "box": [...], "per": 10, "unit": "位", "focus": 3, "show": [0, 3, 7, 11], "items": [{"name": "第 1 年", "value": 30}, …]}   # numbers that only grow: a thread joins for every ``per``; the width is the number too; the first ``focus`` threads stay in the accent
     {"material": "stamps", "box": [...], "count": 100, "missing": 3, "columns": 10}   # one laced stamp is one; the ones that never came are open dashed rings, "which" says where
+    {"material": "galaxy", "box": [...], "unit": "位", "per": 1, "first": "第一位", "show": [0, 5, 11], "items": [{"name": "1 月", "value": 1}, …]}   # one star is one (or ``per``); 2–24 periods side by side, 400 stars at most
+    {"material": "constellation", "box": [...], "focus": "老周", "links": [["老周", "小林"], …], "items": [{"name": "老周", "at": [0.5, 0.4]}, …]}   # 3–16 named stars, "at" is 0–1 inside the box; only real relations are linked
+    {"material": "moons", "box": [...], "focus": "九月", "items": [{"name": "三月", "value": 23}, …]}   # 1–6 moons; the lit area is exactly that percentage
     {"material": "assemble", "box": [...], "count": 5, "rows": ["◜◝◤", "■■·"], "marks": ["aaf", "ab·"]}   # "loose": true takes the same blocks apart
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
@@ -4344,6 +4347,142 @@ def draw_stamps(s: Sheet) -> None:
         _stroke(s, gone, s.accent, 2.4, ' stroke-dasharray="5 5"')
 
 
+# ---------------------------------------------------------------- a star chart
+
+
+def draw_galaxy(s: Sheet) -> None:
+    """Things that arrive one after another: every star is one, every period owns the same width."""
+    import sky_shapes as sk  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 2 <= len(items) <= 24:
+        raise TextureError("items 要是 2–24 项，按时间排，每项有 name 和 value")
+    pairs = [_strip_label(item, ("value",), "items") for item in items]
+    per, size, last = s.number("per", 1, 0.001, 1e9), s.number("size", 26, 24, 40), len(pairs) - 1
+    counts = [round(v[0] / per) for _, v in pairs]
+    show = s.raw.get("show", sorted({0, last // 2, last}))
+    if not isinstance(show, list) or not show or any(isinstance(i, bool) or not isinstance(i, int) or not 0 <= i <= last for i in show):
+        raise TextureError("show 是要写出名字的第几项，从 0 数起")
+    x, y, w, h = s.box
+    sky = (x, y, w, h - size * 2.4)
+    if sky[3] < 180 or w < 400:
+        raise TextureError("box 太小，星河至少要 400 宽、另留一行字后还有 180 高")
+    total = sum(counts)
+    try:
+        points = sk.galaxy(counts, sky, int(s.number("seed", 4, 0, 9999)), 30 if total <= 120 else 22 if total <= 240 else 17)
+    except sk.SkyError as error:
+        raise TextureError(str(error)) from None
+    dim, _ = sk.haze(sky, 500)
+    s.fill(dim, s.theme.context, ' fill-opacity="0.6"')
+    base, wide = y + h - size * 1.9, w / len(pairs)
+    ticks = "".join(f"M{x + wide * i:.1f} {base:.1f}L{x + wide * i:.1f} {base + 10:.1f}" for i in range(len(pairs) + 1))
+    _stroke(s, f"M{x:.1f} {base:.1f}L{x + w:.1f} {base:.1f}{ticks}", s.theme.rule, 1.2)
+    sizes, first = (8.5, 10, 11, 13) if total <= 120 else (6, 7, 8.5) if total <= 240 else (5, 6, 7), str(s.raw.get("first") or "")
+    s.fill("".join(sk.burst(a, b, s.rnd.choice(sizes)) for a, b in points[1 if first else 0:]), s.theme.text) if len(points) > bool(first) else None
+    if first:
+        a, b = points[0]
+        s.fill(sk.burst(a, b, 18), s.accent)
+        _stroke(s, sk.circle(a, b, 25), s.accent, 1.2)
+        half = text_width(first, size, bold=True) / 2
+        s.text(min(max(a, x + half), x + w - half), b - 25 - size * 0.55, first, size, s.accent, 700, "middle")
+    ends = -1e9
+    for i in sorted(set(show)):
+        name, center = pairs[i][0], x + wide * (i + 0.5)
+        half = text_width(name, size, bold=True) / 2
+        center = min(max(center, x + half), x + w - half)
+        if center - half < ends + 12:
+            raise TextureError(f"“{name}”和前一个名字挤在一起；show 少写几个")
+        ends = center + half
+        s.text(center, y + h - size * 0.35, name, size, s.theme.text, 700, "middle")
+
+
+def draw_constellation(s: Sheet) -> None:
+    """Who is tied to whom: named stars where the author puts them, and only the lines that are true."""
+    import sky_shapes as sk  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, links = s.raw.get("items"), s.raw.get("links")
+    if not isinstance(items, list) or not 3 <= len(items) <= 16 or not all(isinstance(i, dict) and str(i.get("name") or "").strip() for i in items):
+        raise TextureError("items 要是 3–16 项，每项有 name 和位置 at")
+    names = [str(i["name"]).strip() for i in items]
+    if len(set(names)) != len(names):
+        raise TextureError("items 里有重名的星")
+    if not isinstance(links, list) or not links or any(not isinstance(k, list) or len(k) != 2 or k[0] == k[1] or k[0] not in names or k[1] not in names for k in links):
+        raise TextureError('links 是真有关系的两个名字，例如 [["老周", "小林"]]，名字要在 items 里')
+    focus, size = s.raw.get("focus"), s.number("size", 26, 24, 40)
+    if focus is not None and focus not in names:
+        raise TextureError("focus 要是 items 里的一个名字")
+    x, y, w, h = s.box
+    degree = [sum(name in k for k in links) for name in names]
+    if 0 in degree:
+        raise TextureError(f"“{names[degree.index(0)]}”没有连着任何一颗星；去掉它，或写出它和谁有关系")
+    points, reach = [], [30.0 if name == focus else 11.0 + 3 * min(d, 4) for name, d in zip(names, degree)]
+    for item, name in zip(items, names):
+        at = item.get("at")
+        if not isinstance(at, list) or len(at) != 2 or any(isinstance(v, bool) or not isinstance(v, (int, float)) or not 0 <= v <= 1 for v in at):
+            raise TextureError(f"“{name}”的 at 要是 [左右, 上下]，都在 0–1 之间")
+        points.append((x + 46 + at[0] * (w - 92), y + 46 + at[1] * (h - 92 - size)))
+    pairs = [(names.index(a), names.index(b)) for a, b in links]
+    try:
+        lines = sk.joined(points, pairs, [r * (1.3 if name == focus else 1) + 6 for r, name in zip(reach, names)])
+    except sk.SkyError as error:
+        raise TextureError(str(error)) from None
+    boxes = []
+    for (a, b), r, name in zip(points, reach, names):
+        wide = text_width(name, size, bold=True)
+        r *= 1.3 if name == focus else 1
+        for left, top in ((a - wide / 2, b + r + 6), (a - wide / 2, b - r - 6 - size), (a + r + 8, b - size / 2), (a - r - 8 - wide, b - size / 2)):
+            room = (left - 4, top - 2, left + wide + 4, top + size + 2)
+            inside = x <= room[0] and room[2] <= x + w and y <= room[1] and room[3] <= y + h
+            hit = any(room[0] < q[2] and q[0] < room[2] and room[1] < q[3] and q[1] < room[3] for q in boxes)
+            star = any(room[0] < p[0] + t and p[0] - t < room[2] and room[1] < p[1] + t and p[1] - t < room[3] for p, t, n in zip(points, reach, names) if n != name)
+            crossed = any(room[0] < u < room[2] and room[1] < v < room[3] for i, j in pairs for k in range(1, 40) for u, v in [(points[i][0] + (points[j][0] - points[i][0]) * k / 40, points[i][1] + (points[j][1] - points[i][1]) * k / 40)])
+            if inside and not (hit or star or crossed):
+                boxes.append(room)
+                break
+        else:
+            raise TextureError(f"“{name}”旁边放不下名字；把它挪远一点，或放大 box")
+    _stroke(s, lines, s.theme.text, 2)
+    s.fill("".join(sk.burst(a, b, r) for (a, b), r, name in zip(points, reach, names) if name != focus), s.theme.text)
+    for (a, b), r, name, room in zip(points, reach, names, boxes):
+        if name == focus:
+            s.fill(sk.burst(a, b, r), s.accent)
+            _stroke(s, sk.circle(a, b, r * 1.3), s.accent, 1.2)
+        s.text((room[0] + room[2]) / 2, room[1] + 2 + size * 0.88, name, size, s.accent if name == focus else s.theme.text, 700, "middle")
+
+
+def draw_moons(s: Sheet) -> None:
+    """A share, or a share that changes: the lit part of each moon covers exactly that percentage of it."""
+    import sky_shapes as sk  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 1 <= len(items) <= 6:
+        raise TextureError("items 要是 1–6 项，每项有 name 和 value（百分之几）")
+    pairs, focus, size = [_strip_label(item, ("value",), "items") for item in items], s.raw.get("focus"), s.number("size", 32, 24, 56)
+    if any(not 1 <= v[0] <= 100 for _, v in pairs):
+        raise TextureError("value 是亮着的百分之几，要在 1–100 之间")
+    if focus is not None and focus not in [name for name, _ in pairs]:
+        raise TextureError("focus 要是 items 里的一个名字")
+    x, y, w, h = s.box
+    wide, r = w / len(pairs), min(w / len(pairs) * 0.42, (h - size * 3.1) / 2) - 8
+    if r < 34:
+        raise TextureError("月亮太小，看不出亮了多少；放大 box 或减少项数")
+    for i, (name, (value,)) in enumerate(pairs):
+        cx, cy, color = x + wide * (i + 0.5), y + r + 8, s.accent if name == focus else s.theme.text
+        words = f"{_amount(value)}%"
+        if max(text_width(name, size * 0.8, bold=True), text_width(words, size, bold=True)) > wide - 12:
+            raise TextureError(f"“{name}”太长，一格放不下")
+        s.fill(sk.circle(cx, cy, r), s.surface or s.theme.context)
+        s.fill(sk.moon(cx, cy, r, value / 100), color)
+        if r >= 110:
+            s.fill(sk.moon_marks(cx, cy, r, value / 100), s.theme.bg)
+        _stroke(s, sk.circle(cx, cy, r + 7), color if name == focus else s.theme.rule, 1.2)
+        s.text(cx, cy + r + 8 + size * 1.2, words, size, color, 900, "middle")
+        s.text(cx, cy + r + 8 + size * 2.35, name, size * 0.8, s.theme.text, 700, "middle")
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
     "scissor": draw_scissor, "ridges": draw_ridges, "calm": draw_calm, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
@@ -4355,6 +4494,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "layers": draw_layers, "shaft": draw_shaft,
     "mobile": draw_mobile, "counterweight": draw_counterweight,
     "offset": draw_slip, "realign": draw_realign, "doors": draw_doors, "litwindows": draw_litwindows, "weave": draw_weave, "stamps": draw_stamps,
+    "galaxy": draw_galaxy, "constellation": draw_constellation, "moons": draw_moons,
     "stream": draw_stream, "confluence": draw_confluence,
 }
 
@@ -4474,6 +4614,10 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "weave": ("老客，是一根一根织进来的", {"unit": "位", "per": 10, "focus": 3, "show": [0, 3, 7, 11], "box": [96, 190, 1088, 430], "items": [
         {"name": f"第 {i} 年", "value": v} for i, v in enumerate((30, 50, 80, 120, 150, 190, 220, 260, 300, 340, 380, 410), 1)]}),
     "stamps": ("赊出去一百笔，还回来九十七笔", {"count": 100, "missing": 3, "which": [27, 58, 84], "columns": 20, "box": [90, 220, 1100, 320]}),
+    "galaxy": ("一颗星是一位经人介绍来的客人", {"unit": "位", "first": "第一位", "show": [0, 3, 7, 11], "box": [92, 170, 1096, 470], "items": [{"name": f"{i} 月", "value": v} for i, v in enumerate((1, 1, 2, 3, 4, 6, 7, 9, 12, 14, 17, 20), 1)]}),
+    "constellation": ("谁介绍了谁，连起来看", {"focus": "老周", "box": [120, 160, 1040, 480], "links": [["老周", "小林"], ["老周", "阿青"], ["小林", "陈姐"], ["小林", "大刘"], ["阿青", "豆子"], ["阿青", "许老师"], ["许老师", "小满"]], "items": [
+        {"name": "老周", "at": [0.46, 0.5]}, {"name": "小林", "at": [0.24, 0.28]}, {"name": "陈姐", "at": [0.02, 0.1]}, {"name": "大刘", "at": [0.06, 0.72]}, {"name": "阿青", "at": [0.7, 0.3]}, {"name": "豆子", "at": [0.86, 0.02]}, {"name": "许老师", "at": [0.8, 0.76]}, {"name": "小满", "at": [1, 0.52]}]}),
+    "moons": ("住满的晚上越来越多", {"focus": "十月", "box": [120, 180, 1040, 420], "items": [{"name": "一月", "value": 12}, {"name": "四月", "value": 38}, {"name": "七月", "value": 71}, {"name": "十月", "value": 93}]}),
     "assemble": ("二十二块，拼成一只鸟", {"count": 22, "box": [140, 160, 1000, 450], "eye": [6, 1], "rows": ["·····◜◝·", "◣·◜◜·■■◤", "◥■■■■■··", "·◟■■■■◞·", "···◝·◝··"], "marks": ["·····bb·", "a·aa·bbf", "aaaaab··", "·aaaabb·", "···a·b··"]}),
     "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),

@@ -546,6 +546,9 @@
             "concentration": {
               "type": "number"
             },
+            "links": {
+              "type": "number"
+            },
             "credit": {
               "type": "number"
             },
