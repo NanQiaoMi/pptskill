@@ -4336,6 +4336,80 @@ def _flagship_botanic_media(style: dict[str, Any], sample: SampleContent) -> str
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _colossus_solid(style: dict[str, Any], tones: Sequence[Any], dx: float = 0.0, dy: float = 0.0) -> str:
+    """One big body in its three flat tones, cut at the page edge."""
+    import chart_kit  # noqa: PLC0415
+    import slice_shapes as solid  # noqa: PLC0415
+    import texture_kit  # noqa: PLC0415 - only this style draws with it
+
+    theme = chart_kit.build_theme(style)
+    seen = [solid.on_page(solid.shift(tone, dx, dy)) for tone in tones]
+    return "\n".join(f'  <path d="{texture_kit.polygon(shape)}" fill="{color}"/>' for shape, color in zip(seen, (theme.context_line, theme.context, theme.context_ramp[0])) if shape)
+
+
+def _colossus_ink(style: dict[str, Any]) -> str:
+    import chart_kit  # noqa: PLC0415
+
+    return chart_kit.build_theme(style).context_ramp[3]
+
+
+def _colossus_headline(style: dict[str, Any], text: str) -> str:
+    return _group("headline", (60, 600, 1160, 64), _text(64, 650, 46, _palette(style)["text"], _one_line(text, 1150, 46), weight=900, font_family=_role_font_stack(style, "heading")))
+
+
+def _flagship_colossus_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import slice_shapes as solid  # noqa: PLC0415
+
+    for size, most in ((168, 1), (128, 2), (100, 3), (80, 4), (64, 6)):
+        title = _wrap_text(sample.title, 850, size, max_lines=9)
+        if len(title) <= most and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 850, size, max_lines=most)
+    ink, step = _colossus_ink(style), round(size * 1.18)
+    subtitle = _wrap_text(sample.subtitle, 800, 28, max_lines=2)
+    top = 330 - (step * (len(title) - 1) + size) / 2
+    below = top + size * 1.12 + step * (len(title) - 1)
+    body = solid.rotate(solid.pebble(760, 390, 720, 440, 2.5), -9, (760, 390))
+    shine = solid.on_page(solid.egg(420, 92, 96, 17, -20, 0))
+    parts = [
+        _group("back-body", (0, 0, 1280, 720), _colossus_solid(style, solid.tones(body, 1.5)) + f'\n  <path d="M{"L".join(f"{x:.1f} {y:.1f}" for x, y in shine)}Z" fill="#FFFFFF"/>', extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (296, top - size * 0.12, 900, below - top + size * 0.12), _text_lines(300, top + size * 0.88, size, ink, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (296, below + 8, 860, 34 + 44 * len(subtitle)), _text_lines(304, below + 46, 28, ink, subtitle, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_colossus_data(style: dict[str, Any], sample: SampleContent) -> str:
+    english = _is_english(sample.language)
+    note = "The inside takes 27% of the area. Sample figures for style comparison only" if english else "里面那块占整个面积的 27%；示例数据，仅用于比较风格"
+    parts = [
+        _ink_material(style, material="core", id="inside-diagram", box=[40, 20, 1200, 560], body="pebble", share=0.27, size=150,
+                      inner={"label": "27%", "name": "this one" if english else "这一块"}, rest={"label": "73%", "name": "the rest" if english else "其余"}),
+        _colossus_headline(style, sample.points[0] or sample.content_heading),
+        _group("footer", (60, 668, 1160, 34), _text(64, 692, 20, _palette(style)["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_colossus_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import slice_shapes as solid  # noqa: PLC0415
+
+    ink = _colossus_ink(style)
+    body = solid.pebble(626, 306, 640, 266, 2.7)
+    at = [424.0, 828.0]
+    layers = [solid.pieces(tone, at) for tone in solid.tones(body, 0.8)]
+    parts = []
+    for i, (left, room, text) in enumerate(zip((72, 474, 880), (330, 330, 300), (*[t for t in sample.points if t][:3], "", "", ""))):
+        dx, dy = i * 14.0, (-24.0, 24.0, -24.0)[i]
+        lines = _wrap_text(text, room, 30, max_lines=4)
+        words = _text_lines(left, 306 + dy - 21 * (len(lines) - 1), 30, ink, lines, line_step=42, weight=700, font_family=_role_font_stack(style, "body"))
+        box = [(0, 0, 424, 590), (438, 0, 404, 596), (856, 0, 424, 590)][i]
+        parts.append(_group(f"slice-{i + 1}", box, _colossus_solid(style, [layer[i] for layer in layers], dx, dy) + "\n" + words))
+    parts.append(_colossus_headline(style, sample.content_heading))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -4355,6 +4429,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "comic": (_flagship_comic_cover, _flagship_comic_data, _flagship_comic_media),
     "stitch": (_flagship_stitch_cover, _flagship_stitch_data, _flagship_stitch_media),
     "botanic": (_flagship_botanic_cover, _flagship_botanic_data, _flagship_botanic_media),
+    "colossus": (_flagship_colossus_cover, _flagship_colossus_data, _flagship_colossus_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

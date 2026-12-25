@@ -1,0 +1,170 @@
+{
+  "name": "一物巨像",
+  "description": "一份演示只讲一件东西，它大到一页装不下，字和数住在它里面；从头到尾是同一件东西的不同切法：完整、剖开、切片、剩下一角。",
+  "preset": "colossus",
+  "tier": "flagship",
+  "dna_doc": "references/styles/colossus.md",
+  "engine": {
+    "visual_style": "vintage-poster",
+    "mode": "showcase"
+  },
+  "palette": {
+    "bg": "#BE1E10",
+    "text": "#FFF6E6",
+    "muted": "#FFF6E6",
+    "accent": "#FFDB57",
+    "surface": "#8C1208",
+    "border": "#8C1208"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Source Serif 4",
+    "cjk": "Noto Serif SC",
+    "title_weight": 900,
+    "scale": 1.5,
+    "body_px": 28,
+    "roles": {
+      "display": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 120,
+        "line_height": 1.18
+      },
+      "heading": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 50,
+        "line_height": 1.3
+      },
+      "body": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 700,
+        "tracking": 0,
+        "size_px": 28,
+        "line_height": 1.45
+      },
+      "numeric": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 190,
+        "line_height": 1.0
+      },
+      "caption": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 400,
+        "tracking": 0,
+        "size_px": 20,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "一件圆润的东西占去大半页并冲出页边：没有描边，体积只靠三档平涂的明暗加一处高光；要切就切得干脆，断面平直或带齿，几块错开；其余地方只留红底",
+  "image_direction": "One single everyday object that fits the material, drawn far larger than the frame and cropped by its edges, flat vector shapes without outlines, volume from exactly three flat cream tones (#FFF6E6, #F0DBBF, #DCBE99) and one small highlight, lit from the upper left, plain strong red ground (#BE1E10), warm yellow (#FFDB57) only for what is inside or what matters, optionally cut cleanly into pieces that slide apart, large calm area on the object for words, no gradients, no soft shadows, no texture, no second object, no brand, no logo, no text or watermarks.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "整份只讲一件东西，封面到结尾是它的不同切法和状态",
+    "物件冲出页边，字和数写在它的身上",
+    "里面那块占多大面积，数字就是多少",
+    "一刀切开、几块错开，每块的面积就是它的数值",
+    "用一两页满屏的物件内部换气，奶白或黄色铺满整页"
+  ],
+  "forbidden": [
+    "禁止一页里出现第二件不相干的东西",
+    "禁止把物件完整地缩在页面中间，四周留一圈空",
+    "禁止渐变、柔和投影、纹理和描边",
+    "禁止黄色用在里面那块和重点以外的地方",
+    "禁止黄色小字直接压在奶白上",
+    "禁止连续四页以上都是红底",
+    "禁止认不出是什么的剪影；遮住文字要叫得出名字",
+    "禁止照着现成品牌或产品的外形画",
+    "禁止正文小于 24px 或图注小于 20px"
+  ],
+  "motion_language": "apple",
+  "reference_images": [],
+  "kit": {
+    "order": 20,
+    "summary": "一件东西大到装不下，字住在它里面，面积就是占比，适合单品、餐饮、消费品和只讲一件事的发布",
+    "chart": {
+      "context": "#F0DBBF",
+      "context_line": "#DCBE99",
+      "context_ramp": [
+        "#FFF6E6",
+        "#F0DBBF",
+        "#8C1208",
+        "#3A0B06"
+      ],
+      "bar_max": 72.0,
+      "rx": 0.0,
+      "focus_size": 34.0,
+      "line_width": 6.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 2.0,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "circle",
+      "link_width": 5
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: the same single object on every page, seen whole, cut open, sliced or down to its last corner; three flat cream tones, one highlight, plain red ground, yellow only for the inside",
+    "recommend": {
+      "single": 5,
+      "product-launch": 1.5,
+      "keynote": 1,
+      "case-study": 0,
+      "pitch": 0.5,
+      "exec-report": -3,
+      "tech-talk": -1.5,
+      "training": -1.5,
+      "culture": -1,
+      "community": -0.5,
+      "history": -2,
+      "nature": -1.5,
+      "process": -2,
+      "game": -1.5,
+      "shares": 0,
+      "service": -1,
+      "mend": -1.5,
+      "growth": -0.5,
+      "gala": 0,
+      "method": -0.5,
+      "school": -0.5,
+      "howto": -2.5,
+      "young": 0.5,
+      "formal": -4,
+      "dense-data": -3,
+      "some-data": -0.5,
+      "few-numbers": 0.5,
+      "quotes": -1,
+      "reading": -1.5,
+      "tone-rigorous": -1.5,
+      "tone-reflective": -1,
+      "tone-warm": 0.5,
+      "tone-dramatic": 1,
+      "tone-instructional": -1,
+      "no-images": 1
+    }
+  }
+}
