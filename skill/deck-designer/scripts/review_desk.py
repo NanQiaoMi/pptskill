@@ -28,7 +28,7 @@ LABELS = {
     "ASSET_AGAINST_CHOICE": "用了你不要的配图", "ASSET_LOW_CONTRAST": "素材和底色太接近", "ASSET_NOT_PLACED": "素材没有放上页面",
     "ASSET_PLAN_MISSING": "还没有配图计划", "ASSET_SET_MIXED": "配图不像同一套", "ASSET_TOO_SMALL": "素材太小", "BLEED_PAGE_BUDGET": "满幅图片页的数量不合适",
     "BOUNDS_OVERLAP": "内容块重叠", "BRAND_COLOR_MISSING": "品牌色没有用上", "BRAND_LOGO_CHANGED": "标志被改动", "BRAND_OLD_ACCENT": "还留着原来的重点色",
-    "CARD_COUNT": "卡片太多", "CHART_FORM_REPEAT": "图表样式重复", "COLUMN_CROWDING": "栏与栏太挤", "CONSECUTIVE_ARCHETYPE": "连续几页版式相同",
+    "CARD_COUNT": "卡片太多", "CHART_FORM_REPEAT": "图表样式重复", "COLUMN_CROWDING": "栏与栏太挤", "CONSECUTIVE_ARCHETYPE": "连续几页版式相同", "COLOUR_ONLY_KEY": "只靠颜色区分", "LINE_BREAK": "换行断得不好", "VENUE_FONT_SIZE": "这个场合字偏小",
     "CONTENT_VERTICAL_BALANCE": "上下不平衡", "CUTOUT_ASPECT_MISMATCH": "抠图比例不对", "CUTOUT_BUDGET": "抠图太多", "CUTOUT_NOT_DECORATION": "抠图标记不对",
     "CUTOUT_NOT_TRANSPARENT": "抠图不是透明底", "CUTOUT_OVER_TEXT": "抠图压住文字", "DECK_MISSING": "找不到文件夹", "ELEMENT_CROWDING": "元素太挤",
     "EMPHASIS_OVERUSE": "重点色用得太多", "FACT_TRACE": "数字找不到出处", "FONT_HIERARCHY_TOO_MANY_SIZES": "字号种类太多", "FONT_ROLE_MISMATCH": "字体不在风格里",

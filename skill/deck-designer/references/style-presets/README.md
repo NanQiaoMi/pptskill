@@ -2,7 +2,7 @@
 
 这里保存 `deck-designer` 的全部风格预设，分为两层：
 
-1. **旗舰风格（`tier: "flagship"`，26 套）**：具备完整设计系统（风格 DNA 文档 `references/styles/<id>.md`、1280×720 网格、`type.roles` 角色字号阶梯、标志性构图母题与明确禁用清单）。**G2 默认从旗舰 26 套中选择候选**，每套在对比页展示 **封面 + 数据/KPI 页 + 图文页** 3 张样稿。
+1. **旗舰风格（`tier: "flagship"`，30 套）**：具备完整设计系统（风格 DNA 文档 `references/styles/<id>.md`、1280×720 网格、`type.roles` 角色字号阶梯、标志性构图母题与明确禁用清单）。**G2 默认从旗舰 30 套中选择候选**，每套在对比页展示 **封面 + 数据/KPI 页 + 图文页** 3 张样稿。
 2. **经典兼容预设（`tier: "legacy"`，8 套）**：保留用于向后兼容与历史样例回归；如显式指定仍可生成 2 张样稿并落盘为 `style.json`。
 
 风格不是简单换色板，而是一套有明确设计立场的网格、字排、图像与禁用规则系统。选择前先完成 `outline.md`，否则样稿会漂亮但没有内容。
@@ -38,6 +38,10 @@
 | `figureground.json` | 图底 | `references/styles/figureground.md` | `vintage-poster` / `showcase` | `material` | Inter + 思源黑体 900 | 取舍两难、合作共赢、前后对比、客户案例；不主动推荐给董事会、合规与操作指南 |
 | `longshadow.json` | 长影 | `references/styles/longshadow.md` | `vintage-poster` / `showcase` | `apple` | 得意黑 + 思源黑体 | 预测展望、风险提示、长期投入、小事的大影响；不主动推荐给董事会、合规与抒情文化题材 |
 | `modular.json` | 拼格 | `references/styles/modular.md` | `swiss-minimal` / `showcase` | `material` | Inter + 思源黑体 900 | 组件化与平台、团队协作、品牌识别、共同搭建；不主动推荐给董事会、合规与抒情文化题材 |
+| `strata.json` | 地层 | `references/styles/strata.md` | `vintage-poster` / `showcase` | `material` | 思源宋体 900 | 来历、根因、复盘、技术债、观点长文；不主动推荐给董事会、合规与欢快的发布 |
+| `balance.json` | 悬挂 | `references/styles/balance.md` | `swiss-minimal` / `showcase` | `material` | Inter + 思源黑体 900 | 客户集中度、取舍、预算、风险与依赖、分工；不主动推荐给操作步骤与文化题材 |
+| `slip.json` | 错位 | `references/styles/slip.md` | `swiss-minimal` / `showcase` | `material` | Inter + 思源黑体 900 | 延误、偏差、错误率、返工、前后对比与客户案例；不主动推荐给文化、培训与构成占比 |
+| `taper.json` | 宽流 | `references/styles/taper.md` | `swiss-minimal` / `showcase` | `material` | Inter + 思源黑体 900 | 漏斗、留存、去向、损耗、经营复盘；不主动推荐给文化、培训与操作指南 |
 | `riso-duotone.json` | 孔版双色 | `references/styles/riso-duotone.md` | `zine` / `narrative` | `material` | 得意黑 + Inter / 思源黑体 | 社区活动、市集、公益、校园、年轻品牌；不主动推荐给董事会、财务、合规与数据密集的汇报 |
 
 ### 气质速查（给用户介绍候选时用）
@@ -69,6 +73,10 @@
 | `figureground` | 图底：两块颜色一条线，正着看是一样、反着看是另一样，深浅面积就是占比 | 思源黑体 900 | `material` |
 | `longshadow` | 长影：东西很小、影子很大，影长就是数值，影形是它将来或背后的样子 | 得意黑 + 思源黑体 | `apple` |
 | `modular` | 拼格：大方格上的积木拼成物件、数字和脸，格子数就是数值，字也占格子 | 思源黑体 900 | `material` |
+| `strata` | 地层：一口井往下挖，层厚就是数值，旧东西埋在它那一年 | 思源宋体 900 | `material` |
+| `balance` | 悬挂：大块天蓝里悬着几样东西，圆多大就多重，支点按重量算，断一根绳就歪 | Inter + 思源黑体 900 | `material` |
+| `slip` | 错位：一件实物被横着切开推开，推多远就是差多少，合上就是改好了 | Inter + 思源黑体 900 | `material` |
+| `taper` | 宽流：一条宽河越流越窄，宽度就是还剩多少，珊瑚色是流走的 | Inter + 思源黑体 900 | `material` |
 | `riso-duotone` | 孔版双色：两种油墨叠印、网点、大块几何形，重叠处就是重点 | 得意黑（标题、数字）+ Inter / 思源黑体 | `material` |
 
 ---
@@ -88,7 +96,7 @@
 
 ---
 
-## 3. 怎么选 G2 候选（默认从旗舰 26 套选 3 套）
+## 3. 怎么选 G2 候选（默认从旗舰 30 套选 3 套）
 
 G2 默认只给 3 个差异显著的候选，避免把选择变成逛画廊。`style_samples.py` 不传 `--presets` 时默认生成：
 
@@ -96,7 +104,7 @@ G2 默认只给 3 个差异显著的候选，避免把选择变成逛画廊。`s
 keynote-apple, editorial-magazine, swiss-data
 ```
 
-（发布会 / 硬件 / 强舞台场景可把其中一个替换为 `cn-launch-stage`，或一次展示全部 26 套旗舰）。推荐选型逻辑：
+（发布会 / 硬件 / 强舞台场景可把其中一个替换为 `cn-launch-stage`，或一次展示全部 30 套旗舰）。推荐选型逻辑：
 
 1. **稳妥主选**：最贴合 `brief.purpose` 与内容密度的一套——例如数据复盘选 `swiss-data`，深度观点/品牌故事选 `editorial-magazine`，旗舰发布选 `cn-launch-stage` 或 `keynote-apple`。
 2. **表达型备选**：拉开叙事气质的第二套——例如从 `editorial-magazine` 与 `keynote-apple` 之间对比「温润纸媒」与「画廊极简」。
@@ -175,11 +183,11 @@ python skill/deck-designer/scripts/validate.py style my-style.json
 python skill/deck-designer/scripts/style_samples.py work/my-deck
 ```
 
-或显式指定全部 26 套旗舰 / 自定义组合：
+或显式指定全部 30 套旗舰 / 自定义组合：
 
 ```bash
 python skill/deck-designer/scripts/style_samples.py work/my-deck \
-  --presets keynote-apple,editorial-magazine,swiss-data,cn-launch-stage,ink-space,riso-duotone,woodcut,clear-manual,papercut,art-deco,bauhaus,qinglv,metro,pixel,glass,comic,stitch,botanic,hanzi,colossus,ribbon,linefield,typescale,figureground,longshadow,modular
+  --presets keynote-apple,editorial-magazine,swiss-data,cn-launch-stage,ink-space,riso-duotone,woodcut,clear-manual,papercut,art-deco,bauhaus,qinglv,metro,pixel,glass,comic,stitch,botanic,hanzi,colossus,ribbon,linefield,typescale,figureground,longshadow,modular,strata,balance,slip,taper
 ```
 
 浏览器打开 `work/my-deck/style_samples/index.html`（或用 `snapshot.py` 渲染 PNG 联系表查看）。确认后落盘：

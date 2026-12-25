@@ -86,7 +86,7 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
      "items": [{"name": "留了话", "value": 4}, {"name": "没留话", "value": 22}]}
     {"material": "mobile", "box": [...], "unit": "%", "focus": "音乐学校", "items": [{"name": "音乐学校", "value": 30}, …]}   # 2–5 circles on one level beam, the area is the value, the pivot is worked out
     {"material": "counterweight", "box": [...], "unit": "%", "sides": [{"name": "一家大客户", "items": [{"name": "音乐学校", "value": 30}]}, {"name": …}]}   # which way the beam goes down, and how far
-    {"material": "slip", "box": [...], "object": "clock", "unit": "天", "items": [{"name": "排产", "value": 11}, …]}   # one thing cut into 2–6 strips; a strip is pushed as far as its value, 0 stays in place
+    {"material": "offset", "box": [...], "object": "clock", "unit": "天", "items": [{"name": "排产", "value": 11}, …]}   # one thing cut into 2–6 strips; a strip is pushed as far as its value, 0 stays in place
     {"material": "realign", "box": [...], "object": "parcel", "unit": "单", "titles": ["改造前", "改造后"], "items": [{"name": "拣货", "before": 12, "after": 1}, …]}
     {"material": "stream", "box": [...], "total": 100, "name": "报名费", "lost": [{"name": "平台抽成", "value": 30}], "rest": {"name": "花在跑步上", "value": 70}}      # one wide river, as wide as the value; what is lost turns off, in = out + lost
     {"material": "confluence", "box": [...], "unit": "万元", "items": [{"name": "外卖", "value": 6350}, {"name": "堂食", "value": 8120}]}   # 2–6 streams that lie down side by side into one river
@@ -3822,7 +3822,7 @@ def _weights(items: Any, low: int, high: int, what: str) -> list[tuple[str, floa
 
 
 def _weight_words(value: float, unit: str) -> str:
-    words = f"{value:,}" if isinstance(value, int) else f"{value:,.2f}".rstrip("0").rstrip(".")
+    words = _amount(value)
     return f"{words}{unit}" if unit in ("%", "°", "") else f"{words} {unit}"
 
 
@@ -4074,10 +4074,6 @@ def draw_realign(s: Sheet) -> None:
 # ---------------------------------------------------------------- one wide river
 
 
-def _amount(value: Any) -> str:
-    return f"{value:,}" if isinstance(value, int) else f"{value:,.2f}".rstrip("0").rstrip(".")
-
-
 def _river_words(s: Sheet, fill: str) -> str:
     from chart_kit import contrast  # noqa: PLC0415
 
@@ -4188,7 +4184,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "tiles": draw_tiles, "assemble": draw_assemble,
     "layers": draw_layers, "shaft": draw_shaft,
     "mobile": draw_mobile, "counterweight": draw_counterweight,
-    "slip": draw_slip, "realign": draw_realign,
+    "offset": draw_slip, "realign": draw_realign,
     "stream": draw_stream, "confluence": draw_confluence,
 }
 
@@ -4294,7 +4290,7 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "counterweight": ("三家小的，还压不住一家大的", {"unit": "%", "focus": "音乐学校", "box": [56, 120, 1168, 570], "sides": [
         {"name": "一家大客户", "items": [{"name": "音乐学校", "value": 30}]},
         {"name": "三家小客户", "items": [{"name": "合唱团", "value": 9}, {"name": "咖啡馆", "value": 6}, {"name": "幼儿园", "value": 4}]}]}),
-    "slip": ("一口钟，差了十一天", {"object": "clock", "unit": "天", "box": [56, 130, 1168, 560], "items": [
+    "offset": ("一口钟，差了十一天", {"object": "clock", "unit": "天", "box": [56, 130, 1168, 560], "items": [
         {"name": "量尺", "value": 2}, {"name": "选料", "value": 4}, {"name": "排产", "value": 11}, {"name": "安装", "value": 5}]}),
     "realign": ("同一只箱子，推开和合上", {"object": "parcel", "unit": "单", "titles": ["改造前", "改造后"], "box": [56, 200, 1168, 420], "items": [
         {"name": "拣货", "before": 12, "after": 1}, {"name": "复核", "before": 5, "after": 0}, {"name": "装箱", "before": 3, "after": 0}]}),

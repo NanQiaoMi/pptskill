@@ -55,7 +55,7 @@
 | 角色 | 主字体（`family`） | 回退（`fallback`） | 字重 | 基准字号 | 允许区间 | 行高 | 用途 |
 |---|---|---|---:|---:|---|---:|---|
 | `display` | `Inter, Noto Sans SC` | `PingFang SC, Microsoft YaHei, sans-serif` | `900` | `108px` | `96–168px` | `1.20` | 封面、观点、结尾 |
-| `heading` | `Inter, Noto Sans SC` | `PingFang SC, Microsoft YaHei, sans-serif` | `900` | `96px` | `52–104px` | `1.20` | 页标题 |
+| `heading` | `Inter, Noto Sans SC` | `PingFang SC, Microsoft YaHei, sans-serif` | `900` | `60px` | `52–104px` | `1.20` | 页标题 |
 | `body` | `Inter, Noto Sans SC` | `PingFang SC, Microsoft YaHei, sans-serif` | `700` | `34px` | `28–52px` | `1.50` | 说明、水道里的名字 |
 | `numeric` | `Inter, Noto Sans SC` | `PingFang SC, Microsoft YaHei, sans-serif` | `900` | `240px` | `84–400px` | `1.00` | 主数字 |
 | `caption` | `Inter, Noto Sans SC` | `PingFang SC, Microsoft YaHei, sans-serif` | `500` | `22px` | `22–24px` | `1.40` | 注脚和读图说明 |
@@ -200,4 +200,4 @@
 |---|---|---|
 | **首选（Signature）** | `cover-hero`, `section-break`, `data-spotlight`, `big-kpi`, `two-column-compare`, `statement`, `process-flow`, `closing-cta` | 有总数、有去向、能说还剩多少 |
 | **可用（需简化）** | `before-after`, `three-pillar`, `callout-focus`, `summary-takeaways`, `timeline` | 三点用三股汇流；时间轴从左往右，宽度必须有数 |
-| **尽量避开** | `comparison-matrix`, `feature-grid`, `team-grid`, `gallery`, `full-bleed-image`, `agenda` | 没有数量关系，画成河会误导 |
+| **避用** | `comparison-matrix`, `feature-grid`, `team-grid`, `gallery`, `full-bleed-image`, `agenda` | 没有数量关系，画成河会误导 |

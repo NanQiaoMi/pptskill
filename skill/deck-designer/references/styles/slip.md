@@ -55,7 +55,7 @@
 | 角色 | 主字体（`family`） | 回退（`fallback`） | 字重 | 基准字号 | 允许区间 | 行高 | 用途 |
 |---|---|---|---:|---:|---|---:|---|
 | `display` | `Inter, Noto Sans SC` | `PingFang SC, Microsoft YaHei, sans-serif` | `900` | `120px` | `62–132px` | `1.20` | 封面、章节、结尾 |
-| `heading` | `Inter, Noto Sans SC` | `PingFang SC, Microsoft YaHei, sans-serif` | `900` | `72px` | `56–96px` | `1.20` | 页标题 |
+| `heading` | `Inter, Noto Sans SC` | `PingFang SC, Microsoft YaHei, sans-serif` | `900` | `60px` | `56–96px` | `1.20` | 页标题 |
 | `body` | `Inter, Noto Sans SC` | `PingFang SC, Microsoft YaHei, sans-serif` | `700` | `32px` | `28–48px` | `1.50` | 说明、条里的字 |
 | `numeric` | `Inter, Noto Sans SC` | `PingFang SC, Microsoft YaHei, sans-serif` | `900` | `220px` | `96–240px` | `1.00` | 主数字 |
 | `caption` | `Inter, Noto Sans SC` | `PingFang SC, Microsoft YaHei, sans-serif` | `500` | `22px` | `22–24px` | `1.40` | 注脚和读图说明 |
@@ -104,7 +104,7 @@
 ```
 
 ### 母题 2：离竖线多远（数据）
-画材 `slip`：几条各推各的，最远的一条橙红。
+画材 `offset`：几条各推各的，最远的一条橙红。
 ```text
 +------------------------------------------------------------------+
 |        | 说好的日子                                  标题 64px       |
@@ -182,7 +182,7 @@
 
 ## 7. 图表样式规范
 
-- 2–6 项的延误、偏差、差错：画材 `slip`。
+- 2–6 项的延误、偏差、差错：画材 `offset`。
 - 同样几项的前后两次：画材 `realign`，两边同一个比例。
 - 几个单位不同的指标前后对比：普通成对条形，近白是之前，近黑是之后，同一行按比例。
 - 随时间变化、多系列、占比用 `chart_kit.py`，不要硬切。
@@ -204,4 +204,4 @@
 |---|---|---|
 | **首选（Signature）** | `cover-hero`, `section-break`, `data-spotlight`, `big-kpi`, `two-column-compare`, `statement`, `process-flow`, `closing-cta` | 有基准、有偏差 |
 | **可用（需简化）** | `before-after`, `three-pillar`, `pull-quote`, `timeline`, `callout-focus` | 三点写进同一件东西的三段；引语配合上的人 |
-| **尽量避开** | `comparison-matrix`, `feature-grid`, `team-grid`, `gallery`, `full-bleed-image`, `agenda` | 没有“差多少”，切开没有意思 |
+| **避用** | `comparison-matrix`, `feature-grid`, `team-grid`, `gallery`, `full-bleed-image`, `agenda` | 没有“差多少”，切开没有意思 |

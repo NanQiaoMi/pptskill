@@ -12,9 +12,9 @@
     "bg": "#8FC9EA",
     "text": "#13233F",
     "muted": "#2B4469",
-    "accent": "#CF2618",
+    "accent": "#C92012",
     "surface": "#FFF6E4",
-    "border": "#5E9CC2",
+    "border": "#7299B0",
     "accent_text": "#9E1408"
   },
   "grid": {
@@ -44,7 +44,7 @@
         "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
         "weight": 900,
         "tracking": 0,
-        "size_px": 64,
+        "size_px": 60,
         "line_height": 1.2
       },
       "body": {

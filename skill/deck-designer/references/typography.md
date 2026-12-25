@@ -121,7 +121,7 @@ SVG 1.1 没有自动换行引擎，所有多行文本都依赖作者通过 `<tsp
 
 ---
 
-## 5. 二十六套旗舰风格字体配对表与 SVG `font-family` 写法
+## 5. 三十套旗舰风格字体配对表与 SVG `font-family` 写法
 
 > **极其重要的 CSS/SVG 语法规则（Wave 0 实测踩坑结论）**：
 > 凡是字体家族名包含**空格或数字**（尤其是 **`'Source Serif 4'`**），在 SVG `font-family` 属性中**必须使用单引号包裹**！
@@ -157,6 +157,10 @@ SVG 1.1 没有自动换行引擎，所有多行文本都依赖作者通过 `<tsp
 | **`figureground`** | 图底：两块颜色，字反过来写 | `'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif` | `'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif` | `'Inter', 'Noto Sans SC', sans-serif` | 标题、数字 `900`；正文 `700`；注脚 `500`；一个字不跨交界线，薄荷上的重点小字用深红 |
 | **`longshadow`** | 长影：橙黄地面上的梅紫长影 | `'Smiley Sans Oblique', 'Inter', 'Noto Sans SC', SimHei, sans-serif` | `'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif` | `'Smiley Sans Oblique', 'Inter', 'Noto Sans SC', sans-serif` | 标题、数字 `400`（得意黑只有一个字重，不加粗）；正文 `700`；注脚 `500`；28px 以下用思源黑体，奶白和薄荷绿的字只写在影子里 |
 | **`modular`** | 拼格：深莓红底上的大方格 | `'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif` | `'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif` | `'Inter', 'Noto Sans SC', sans-serif` | 标题、数字 `900`；正文 `700`；注脚 `500`；短标题一字一格，一个文本框，字距 = 格宽 − 字号 |
+| **`strata`** | 地层：沙色到深褐的土层剖面 | `'Noto Serif SC', 'Songti SC', SimSun, serif` | `'Noto Serif SC', 'Songti SC', SimSun, serif` | `'Noto Serif SC', 'Songti SC', serif` | 标题、数字 `900`；说明、注脚 `700`；大标题一行占一层 |
+| **`balance`** | 悬挂：天蓝底、深蓝与奶白重物 | `Inter, 'Noto Sans SC', 'PingFang SC', sans-serif` | `Inter, 'Noto Sans SC', 'PingFang SC', sans-serif` | `Inter, 'Noto Sans SC', sans-serif` | 标题、数字 `900`；说明 `700`；注脚 `500`；字写在大圆和牌子里 |
+| **`slip`** | 错位：冷灰底、近黑实物 | `Inter, 'Noto Sans SC', 'PingFang SC', sans-serif` | `Inter, 'Noto Sans SC', 'PingFang SC', sans-serif` | `Inter, 'Noto Sans SC', sans-serif` | 标题、数字 `900`；说明 `700`；注脚 `500`；标题写在没推开的那一条里 |
+| **`taper`** | 宽流：深青岸、奶白宽河 | `Inter, 'Noto Sans SC', 'PingFang SC', sans-serif` | `Inter, 'Noto Sans SC', 'PingFang SC', sans-serif` | `Inter, 'Noto Sans SC', sans-serif` | 标题、数字 `900`；说明 `700`；注脚 `500`；河多宽字就能多大 |
 | **`riso-duotone`** | 孔版双色：两墨叠印、网点、窄斜大标题 | `'Smiley Sans Oblique', 'Noto Sans SC', 'SimHei', sans-serif` | `'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif` | `'Smiley Sans Oblique', 'Noto Sans SC', sans-serif` | 得意黑一律 `400`；正文 `400`，标签可 `500`–`700` |
 
 > **光学尺寸提示**：若在自定义实验中使用 `Source Serif 4 Display`，仅限 ≥ 36px 的大标题；`< 28px` 的正文与图注一律使用正文版 `'Source Serif 4'` 或无衬线 `'Inter', 'Noto Sans SC'`，避免小号高对比衬线笔画过细发虚。

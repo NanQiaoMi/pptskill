@@ -55,7 +55,7 @@
 | 角色 | 主字体（`family`） | 回退（`fallback`） | 字重 | 基准字号 | 允许区间 | 行高 | 用途 |
 |---|---|---|---:|---:|---|---:|---|
 | `display` | `Inter, Noto Sans SC` | `PingFang SC, Microsoft YaHei, sans-serif` | `900` | `100px` | `62–128px` | `1.20` | 封面、章节、结尾 |
-| `heading` | `Inter, Noto Sans SC` | `PingFang SC, Microsoft YaHei, sans-serif` | `900` | `64px` | `56–96px` | `1.20` | 页标题 |
+| `heading` | `Inter, Noto Sans SC` | `PingFang SC, Microsoft YaHei, sans-serif` | `900` | `60px` | `56–96px` | `1.20` | 页标题 |
 | `body` | `Inter, Noto Sans SC` | `PingFang SC, Microsoft YaHei, sans-serif` | `700` | `32px` | `28–48px` | `1.50` | 说明、圆和牌子里的字 |
 | `numeric` | `Inter, Noto Sans SC` | `PingFang SC, Microsoft YaHei, sans-serif` | `900` | `240px` | `72–290px` | `1.00` | 主数字 |
 | `caption` | `Inter, Noto Sans SC` | `PingFang SC, Microsoft YaHei, sans-serif` | `500` | `22px` | `22–24px` | `1.40` | 注脚和读图说明 |
@@ -72,9 +72,9 @@
 |---|---|---|---:|---|
 | `bg` 天蓝 | `#8FC9EA` | 深蓝字 | `45%–70%` | 底 |
 | `text` 深蓝 | `#13233F` | 奶白字 | `15%–45%` | 绳、杆、主要的重物和文字 |
-| `accent` 正红 | `#CF2618` | 奶白字 | `0%–25%` | **只给决定平不平的那一样** |
+| `accent` 正红 | `#C92012` | 奶白字 | `0%–25%` | **只给决定平不平的那一样** |
 | `surface` 奶白 | `#FFF6E4` | 深蓝字 | `0%–15%` | 其他重物，和深蓝、正红上的字 |
-| `border` 灰蓝 | `#5E9CC2` | 深蓝字 | `0%–5%` | 图表里的次要项 |
+| `border` 灰蓝 | `#7299B0` | 深蓝字 | `0%–5%` | 图表里的次要项 |
 | `accent_text` | `#9E1408` | — | `0%–1%` | 图表里必须写重点色小字时用 |
 
 - 正红的那一样，总是同时有位置、大小或断绳来说明，不靠颜色一个线索。
@@ -208,4 +208,4 @@
 |---|---|---|
 | **首选（Signature）** | `cover-hero`, `section-break`, `data-spotlight`, `big-kpi`, `two-column-compare`, `statement`, `process-flow`, `closing-cta` | 有轻重、有依靠；流程只用于每步都在加减重量 |
 | **可用（需简化）** | `before-after`, `three-pillar`, `pull-quote`, `team-grid`, `callout-focus` | 三点写在三块等重的牌子上；分工是一人一根绳 |
-| **尽量避开** | `timeline`, `comparison-matrix`, `feature-grid`, `gallery`, `full-bleed-image`, `agenda` | 没有轻重，挂起来没有意思 |
+| **避用** | `timeline`, `comparison-matrix`, `feature-grid`, `gallery`, `full-bleed-image`, `agenda` | 没有轻重，挂起来没有意思 |

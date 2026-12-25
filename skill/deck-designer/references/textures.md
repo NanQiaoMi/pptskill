@@ -39,6 +39,14 @@ $PY "$SKILL_DIR/scripts/texture_kit.py" render "$DECK/diagrams/01_x.json" --styl
 | `darn` | 布上一个横贯的洞，从一边补到另一边，织满的面积就是完成度 | `box`（至少 360×180）、`share` 0–1 织满的比例 | `strung` 搭好线的比例（不小于 `share`）；`from` 从 `left` 或 `right` 开始补；`cloth: false` 不画周围的布；`needle: false` 不画针；`seed` 换一个洞形 |
 | `leaves` | 一根枝上的叶子，一片就是一个：绿的留下，枯的流失 | `box`、`items` 1–6 段（`green`、`withered` 整数，合计 ≤ 90；可写 `name`、`label`） | `species` 辣椒 `chilli` 或咖啡 `coffee`；`fruit` 枝头要不要果；`clear` 给文字让开的一块；`size` 字号；`seed` 换一种长法 |
 | `plant` | 一株标本，每条枝的长度就是数值 | `box`、`items`（`name`、`value`；可写 `label`、`withered` 枯枝、`fruit` 几颗果） | `focus` 重点那条枝；`species` 同上；`root`、`leaf` 要不要画根和叶；`size` 重点数字字号，`name_size` 名称字号 |
+| `layers` | 地面以下的土层，上面的最近 | `box`、`items` 1–5 层（`value`；可写 `name`、`label`） | `unit` 单位；`focus` 重点那层的名字；`size` 字号；`scale` 一份多少像素 |
+| `shaft` | 同一条地面线往下挖的几口井 | `box`、`items` 1–4 口（`value`；可写 `name`、`label`） | `each` 梯子一级代表多少；`unit` 单位；`focus` 桶停在哪口井；`size` 字号；`scale` 一份多少像素 |
+| `mobile` | 一根平着的杆挂几个圆，支点按重量算好 | `box`、`items` 2–5 项（`name`、大于 0 的 `value`） | `unit` 单位；`focus` 重点色那一项，空字符串为不标；`size` 字号 |
+| `counterweight` | 两边各挂几样，杆往重的一边倒 | `box`、`sides` 两边（`name`、`items` 1–4 项） | `unit` 单位；`focus` 重点色那一项；`size` 字号 |
+| `offset` | 一件东西切成几条，按数值推开 | `box`、`object`（`clock`、`parcel`、`person`、`truck`、`shirt`、`paper`、`chair`）、`items` 2–6 条（`name`、`value`，负数往左） | `unit` 单位；`size` 字号；`key` 图例文字 |
+| `realign` | 同一件东西，推开和合上 | `box`、`object`、`items` 2–6 条（`name`、`before`、`after`）、`titles` 两个词 | `unit` 单位；`size` 字号；`key` 图例文字 |
+| `stream` | 一条越流越窄的宽河 | `box`、`total` 总数、`lost` 1–5 项（`name`、`value`）、`rest`（`name`、`value`） | `name` 源头写什么；`unit` 单位；`size` 字号；`bend` 内圈半径 |
+| `confluence` | 几股水并排汇成一条河 | `box`、`items` 2–6 项（`name`、`value`） | `focus` 重点那股；`unit` 单位；`size` 字号；`bend` 内圈半径 |
 | `size_words` | 几个词，字号就是数值 | `box`、`items` 2–6 项（`name`、`value`；可写 `label`） | `focus` 重点那个词；`unit` 单位；`way` 一行 `row`、一大带几小 `lead`、下楼梯 `stairs`；`size` 标签字号；`gap` 间距；`scale` 一个单位多少像素（两页要比就写成一样） |
 | `word_wall` | 几行字各自撑满同一个宽度，拼成一面墙 | `box`、`rows` 几行文字 | `lead` 和整面墙一样高的一个词；`focus` 用重点色的那一行；`gap` 行距 |
 | `split` | 一块面积分成深浅两边，深色正好占这么多 | `box`、`share` 0–1 | `edge` 交界线：`cup` 杯子和月亮（50%–78%）、`fingers` 咬合的圆齿（20%–80%）、`sun` 太阳和月亮（25%–75%）、`swell` 海面（8%–92%）、`roofs` 屋顶（12%–88%）、`plain` 直线（3%–97%）；`dark`、`light` 两边的字（`name`、`label`）；`size`、`name_size` 字号 |
@@ -61,7 +69,7 @@ $PY "$SKILL_DIR/scripts/texture_kit.py" render "$DECK/diagrams/01_x.json" --styl
 - `id` 默认 `texture-diagram`，自定义须以 `-diagram` 结尾；分镜里 `visual.carrier` 写 `diagram`。
 - 换 `seed` 就换一只手：形状大小不变，只有手工痕迹不同。
 - 画材是画法，不是装饰。先按 `references/visual-ideas.md` 想清楚这页要说什么，再选画材。
-- `ink-space` 用 `brush`、`wash`、`drops`、`seal`；`riso-duotone` 用 `halftone`、`overprint`；`woodcut` 用 `carve`；`clear-manual` 用 `isometric`、`dimension`；`papercut` 用 `scissor`；`art-deco` 用 `seats`、`rays`；`bauhaus` 用 `heap`、`gauge`；`qinglv` 用 `peaks`、`river`；`metro` 用 `track`、`merge`；`pixel` 用 `bricks`、`level`；`glass` 用 `panes`、`window`；`comic` 用 `panels`、`burst`；`stitch` 用 `patches`、`darn`；`botanic` 用 `leaves`、`plant`；`hanzi` 用 `glyph_count`、`glyph_giant`；`colossus` 用 `core`、`slices`；`ribbon` 用 `ribbon_length`、`ribbon_digits`；`linefield` 用 `ridges`、`calm`；`typescale` 用 `size_words`、`word_wall`；`figureground` 用 `split`、`tide`；`longshadow` 用 `shadows`、`gnomon`、`shade`；`modular` 用 `tiles`、`assemble`；其余 4 套旗舰风格不用画材铺底，它们的禁用清单仍然有效。
+- `ink-space` 用 `brush`、`wash`、`drops`、`seal`；`riso-duotone` 用 `halftone`、`overprint`；`woodcut` 用 `carve`；`clear-manual` 用 `isometric`、`dimension`；`papercut` 用 `scissor`；`art-deco` 用 `seats`、`rays`；`bauhaus` 用 `heap`、`gauge`；`qinglv` 用 `peaks`、`river`；`metro` 用 `track`、`merge`；`pixel` 用 `bricks`、`level`；`glass` 用 `panes`、`window`；`comic` 用 `panels`、`burst`；`stitch` 用 `patches`、`darn`；`botanic` 用 `leaves`、`plant`；`hanzi` 用 `glyph_count`、`glyph_giant`；`colossus` 用 `core`、`slices`；`ribbon` 用 `ribbon_length`、`ribbon_digits`；`linefield` 用 `ridges`、`calm`；`strata` 用 `layers`、`shaft`；`balance` 用 `mobile`、`counterweight`；`slip` 用 `offset`、`realign`；`taper` 用 `stream`、`confluence`；`typescale` 用 `size_words`、`word_wall`；`figureground` 用 `split`、`tide`；`longshadow` 用 `shadows`、`gnomon`、`shade`；`modular` 用 `tiles`、`assemble`；其余 4 套旗舰风格不用画材铺底，它们的禁用清单仍然有效。
 - 自己画叠印时，用 `texture_kit.overlap(形状, 另一个凸多边形)` 求真正重叠的部分，颜色用 `chart_kit.overprint(蓝, 红, 纸)`。
 - `seal` 只给 `ink-space` 用，全套一枚。
 - 立体积木：x 朝右下，y 朝左下，z 朝上；两块不能占同一处地方。同一件东西要画几页时，直接用 `iso_kit.py` 的 `picture()` 和 `merge()`，每页共用一份零件表。
@@ -81,6 +89,7 @@ $PY "$SKILL_DIR/scripts/texture_kit.py" render "$DECK/diagrams/01_x.json" --styl
 - 封面挑字的次序写在 `styles/hanzi.md` 的“选哪个字”。
 - 两种都按真实轮廓的面积算，不按宽度。里面那块装不下、字放不下或某段不到 5% 时直接报错，并说出该换什么。
 - 手画别的物件时用 `scripts/slice_shapes.py`：明暗、切口、断口和裁到页内都有现成函数。
+- 画完量一遍：`layer_shapes.py depth <deck>`：层厚、井深和标的数值是否一致；`hang_shapes.py moments <page.svg> 支点X`：量平着的杆两边力矩是否相等；`slip_shapes.py measure <page.svg> Y [Y …]`：量每一条从哪里开始；`stream_shapes.py measure <page.svg> X0 Y0 X1 Y1`：量河在一条线上有多宽。
 - 中心线长度严格按数值；放不下时报错，不会悄悄缩短。短的一段把字放在折角外侧。
 - 折出来的数字是图形，不可直接改字，标题里要用真文字再写一遍。
 - 线自动绕开 `clear` 和各段的字，框内一条线也没有；放不下时报错，不会让线穿过字。

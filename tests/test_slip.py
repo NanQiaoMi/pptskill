@@ -87,7 +87,7 @@ LATE = [{"name": "量尺", "value": -2}, {"name": "选料", "value": 0}, {"name"
 
 @pytest.mark.parametrize("thing", texture_kit.SLIP_OBJECTS)
 def test_slip_pushes_every_object(thing: str) -> None:
-    group = _render(material="slip", object=thing, unit="天", items=LATE)
+    group = _render(material="offset", object=thing, unit="天", items=LATE)
     texts = ["".join(t.itertext()) for t in group.iter("text")]
     assert "排产 11 天" in texts and "量尺 -2 天" in texts and "1 天推开" in texts
     assert sum(p.get("fill") == HOT for p in group.iter("path")) >= 1
@@ -95,9 +95,9 @@ def test_slip_pushes_every_object(thing: str) -> None:
 
 
 def test_slip_and_its_key_agree() -> None:
-    page = '<svg xmlns="http://www.w3.org/2000/svg">' + texture_kit.render({"material": "slip", "box": [56, 100, 1168, 560], "object": "paper", "unit": "天", "items": LATE}, STYLE) + "</svg>"
+    page = '<svg xmlns="http://www.w3.org/2000/svg">' + texture_kit.render({"material": "offset", "box": [56, 100, 1168, 560], "object": "paper", "unit": "天", "items": LATE}, STYLE) + "</svg>"
     key = float(re.search(r"M[\d.]+ [\d.]+h([\d.]+)v8h", page)[1])
-    group = _render(material="slip", object="paper", unit="天", items=LATE)
+    group = _render(material="offset", object="paper", unit="天", items=LATE)
     rows = [float(t.get("y")) - 32 * 0.36 for t in group.iter("text") if t.get("font-size") == "32"]
     left = [min(v for c, v in ss.starts(page, y - 20).items() if c in (INK, HOT)) for y in rows]
     assert [round((x - left[1]) / key, 2) for x in left] == [-2, 0, 11, 5]
@@ -112,8 +112,8 @@ def test_realign_keeps_one_scale() -> None:
 
 
 @pytest.mark.parametrize("raw", [
-    {"material": "slip", "items": []}, {"material": "slip", "items": LATE[:1]}, {"material": "slip", "items": LATE, "object": "蛋糕"},
-    {"material": "slip", "items": [{"name": "甲"}, {"name": "乙", "value": 1}]}, {"material": "slip", "items": LATE, "box": [0, 0, 200, 90]},
+    {"material": "offset", "items": []}, {"material": "offset", "items": LATE[:1]}, {"material": "offset", "items": LATE, "object": "蛋糕"},
+    {"material": "offset", "items": [{"name": "甲"}, {"name": "乙", "value": 1}]}, {"material": "offset", "items": LATE, "box": [0, 0, 200, 90]},
     {"material": "realign", "items": [{"name": "甲", "before": 1, "after": -1}, {"name": "乙", "before": 1, "after": 1}]},
     {"material": "realign", "items": [{"name": "甲", "before": 1}, {"name": "乙", "before": 1, "after": 1}]},
     {"material": "realign", "titles": ["只有一个"], "items": [{"name": "甲", "before": 1, "after": 0}, {"name": "乙", "before": 1, "after": 1}]},

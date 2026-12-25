@@ -4987,7 +4987,7 @@ def _flagship_strata_data(style: dict[str, Any], sample: SampleContent) -> str:
     parts = [
         _ink_material(style, material="shaft", id="wells-diagram", box=[500, 60, 716, 630], focus=names[2], size=40, items=[{"name": n, "value": v} for n, v in zip(names, (4, 9, 18))]),
         _group("headline", (52, 70, 430, 68 * len(title) + 20), _text_lines(56, 122, 52, p["text"], title, line_step=68, weight=900, font_family=_role_font_stack(style, "heading"))),
-        _group("footer", (52, 664, 440, 40), _text(56, 690, 22, p["text"], note, weight=700, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+        _group("footer", (52, 664, 520, 40), _text(56, 690, 22, p["text"], note, weight=700, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
     ]
     return _svg_document(style, sample, "content", "\n".join(parts))
 
@@ -5128,7 +5128,7 @@ def _flagship_slip_data(style: dict[str, Any], sample: SampleContent) -> str:
     note = "Sample figures" if english else "示例数据，仅用于比较风格"
     title = _wrap_text(sample.points[0] or sample.content_heading, 300, 44, max_lines=6)
     parts = [
-        _ink_material(style, material="slip", id="slip-diagram", box=[56, 40, 860, 650], object="paper", unit="d" if english else "天", key="{} d" if english else "", items=[{"name": n, "value": v} for n, v in zip(names, (1, 0, 5, 2))]),
+        _ink_material(style, material="offset", id="slip-diagram", box=[56, 40, 860, 650], object="paper", unit="d" if english else "天", key="{} d" if english else "", items=[{"name": n, "value": v} for n, v in zip(names, (1, 0, 5, 2))]),
         _group("headline", (936, 70, 300, 60 * len(title) + 10), _text_lines(940, 116, 44, p["text"], title, line_step=60, weight=900, font_family=_role_font_stack(style, "heading"))),
         _group("footer", (936, 664, 300, 34), _text(940, 688, 22, p["text"], note, weight=500, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
     ]

@@ -44,7 +44,7 @@
         "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
         "weight": 900,
         "tracking": 0,
-        "size_px": 96,
+        "size_px": 60,
         "line_height": 1.2
       },
       "body": {

@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = ROOT / "skill/deck-designer/references/exemplars/balance"
 CASE = ROOT / "evals/m14/balance/meeting-notes/svg_output"
 STYLE = style_registry.read_preset("balance")
-INK, HOT = "#13233F", "#CF2618"
+INK, HOT = "#13233F", "#C92012"
 ORDER = {
     "cover-hero": "cover", "section-break": "section", "data-spotlight": "content", "big-kpi": "content",
     "two-column-compare": "content", "statement": "content", "process-flow": "content", "closing-cta": "ending",

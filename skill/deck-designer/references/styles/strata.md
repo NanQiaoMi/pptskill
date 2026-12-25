@@ -59,7 +59,7 @@
 | 角色 | 主字体（`family`） | 回退（`fallback`） | 字重 | 基准字号 | 允许区间 | 行高 | 用途 |
 |---|---|---|---:|---:|---|---:|---|
 | `display` | `Noto Serif SC` | `Songti SC, SimSun, serif` | `900` | `152px` | `84–176px` | `1.20` | 封面、观点、结尾 |
-| `heading` | `Noto Serif SC` | `Songti SC, SimSun, serif` | `900` | `64px` | `44–96px` | `1.20` | 页标题、步骤名 |
+| `heading` | `Noto Serif SC` | `Songti SC, SimSun, serif` | `900` | `60px` | `44–96px` | `1.20` | 页标题、步骤名 |
 | `body` | `Noto Serif SC` | `Songti SC, SimSun, serif` | `700` | `34px` | `28–48px` | `1.50` | 说明、标签 |
 | `numeric` | `Noto Serif SC` | `Songti SC, SimSun, serif` | `900` | `226px` | `130–440px` | `1.00` | 主数字 |
 | `caption` | `Noto Serif SC` | `Songti SC, SimSun, serif` | `700` | `22px` | `22–24px` | `1.40` | 注脚和读图说明 |
@@ -212,4 +212,4 @@
 |---|---|---|
 | **首选（Signature）** | `cover-hero`, `section-break`, `statement`, `pull-quote`, `big-kpi`, `data-spotlight`, `two-column-compare`, `process-flow`, `closing-cta` | 有深浅、有先后、有底下的东西 |
 | **可用（需简化）** | `timeline`, `three-pillar`, `before-after`, `callout-focus`, `summary-takeaways` | 一条一层，最多四层；时间从上往下是从今往前 |
-| **尽量避开** | `comparison-matrix`, `feature-grid`, `team-grid`, `gallery`, `full-bleed-image`, `agenda` | 没有深浅关系，硬画会变成色带配字 |
+| **避用** | `comparison-matrix`, `feature-grid`, `team-grid`, `gallery`, `full-bleed-image`, `agenda` | 没有深浅关系，硬画会变成色带配字 |

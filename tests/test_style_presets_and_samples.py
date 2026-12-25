@@ -47,6 +47,10 @@ FLAGSHIP_NAMES = (
     "figureground",
     "longshadow",
     "modular",
+    "strata",
+    "balance",
+    "slip",
+    "taper",
 )
 
 LEGACY_NAMES = (
@@ -356,6 +360,62 @@ EXPECTED_FLAGSHIP = {
         "cjk": "Noto Sans SC",
         "motion": "material",
         "dna_doc": "references/styles/modular.md",
+    },
+    "strata": {
+        "visual_style": "vintage-poster",
+        "mode": "showcase",
+        "bg": "#F0B489",
+        "text": "#170503",
+        "muted": "#532010",
+        "accent": "#35D9C0",
+        "surface": "#FFEBD6",
+        "border": "#AC4D27",
+        "latin": "Inter",
+        "cjk": "Noto Serif SC",
+        "motion": "material",
+        "dna_doc": "references/styles/strata.md",
+    },
+    "balance": {
+        "visual_style": "swiss-minimal",
+        "mode": "showcase",
+        "bg": "#8FC9EA",
+        "text": "#13233F",
+        "muted": "#2B4469",
+        "accent": "#C92012",
+        "surface": "#FFF6E4",
+        "border": "#7299B0",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "material",
+        "dna_doc": "references/styles/balance.md",
+    },
+    "slip": {
+        "visual_style": "swiss-minimal",
+        "mode": "showcase",
+        "bg": "#C9D1D4",
+        "text": "#11171C",
+        "muted": "#3E484E",
+        "accent": "#FF4B1F",
+        "surface": "#F5F7F6",
+        "border": "#97A3A8",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "material",
+        "dna_doc": "references/styles/slip.md",
+    },
+    "taper": {
+        "visual_style": "swiss-minimal",
+        "mode": "showcase",
+        "bg": "#0B5A62",
+        "text": "#F6EBD2",
+        "muted": "#CFE3DC",
+        "accent": "#FF7D5C",
+        "surface": "#06343A",
+        "border": "#29757B",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "material",
+        "dna_doc": "references/styles/taper.md",
     },
     "ink-space": {
         "visual_style": "ink-notes",
@@ -1030,6 +1090,10 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "botanic": False,
         "linefield": False,
         "modular": False,
+        "strata": False,
+        "balance": False,
+        "slip": False,
+        "taper": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,
@@ -1042,9 +1106,9 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         assert data.get("image_edge_fade") is expected_edge_fade[name], name
         for role_name, role_spec in data["type"]["roles"].items():
             first_face = role_spec["family"].split(",")[0].strip().casefold()
-            # papercut and stitch set words and digits in one black Chinese face, as in the samples the
+            # papercut, stitch and strata set words and digits in one black Chinese face, as in the samples the
             # user saw; Source Serif 4 ships no black weight here, so Latin-first digits would turn thinner
-            assert name in ("papercut", "stitch") or not any(tok in first_face for tok in cjk_first_names), (
+            assert name in ("papercut", "stitch", "strata") or not any(tok in first_face for tok in cjk_first_names), (
                 f"{name}.type.roles.{role_name}.family must be Latin-first, got {role_spec['family']!r}"
             )
 
