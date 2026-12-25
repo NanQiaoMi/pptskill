@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#1F35E0"/>
+<g id="share-diagram" data-pptx-bounds="0 0 1280 720"><text x="2" y="-986" font-size="336" font-weight="900" fill="#FFFFFF" transform="rotate(90)">大家</text><text x="-672" y="95" font-size="112" font-weight="900" fill="#FFFFFF" transform="rotate(-90)">我</text><text x="60" y="304" font-size="88" font-weight="900" fill="#FFFFFF">第八周<tspan x="60" dy="146">反过来了</tspan></text><text x="122" y="592" font-size="36" font-weight="700" fill="#FFFFFF">15 分钟</text><text x="930" y="664" font-size="36" font-weight="700" fill="#FFFFFF" text-anchor="end">45 分钟</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="118 668 804 34"><text x="122" y="692" font-size="20" font-weight="500" fill="#FFFFFF">字号按发言分钟画；虚构示例</text></g>
+</svg>

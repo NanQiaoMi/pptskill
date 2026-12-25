@@ -61,6 +61,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
      "items": [{"name": "进货", "value": 100, "label": "1 元"}, {"name": "留下", "value": 60, "label": "6 角"}]}
     {"material": "ribbon_length", "box": [...], "unit": "小时", "focus": "自己",   # one folded ribbon; every stretch is as long as its value
      "items": [{"name": "睡觉", "value": 7}, {"name": "通勤", "value": 1}, {"name": "自己", "value": 2}], "way": "fold"}  # or "steps"
+    {"material": "size_words", "box": [...], "unit": "分钟", "focus": "实习生",        # words only; two font sizes compare as their two values
+     "items": [{"name": "组长", "value": 30}, {"name": "实习生", "value": 2, "label": "2"}], "way": "row"}  # or "lead", "stairs"
+    {"material": "word_wall", "box": [...], "lead": "你", "rows": ["先说", "下次周会"], "focus": "你"}      # rows of words filling one block
     {"material": "ribbon_digits", "box": [...], "text": "24", "focus": 2}      # a number folded out of ribbon; the focus digit's own strip is the accent
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
@@ -3065,10 +3068,65 @@ def draw_ribbon_digits(s: Sheet) -> None:
             s.fill(polygon(piece.shape), pair[piece.side == "back"])
 
 
+# ---------------------------------------------------------------- words as big as their numbers
+
+
+def _heavy_width(text: str) -> float:
+    """Width at size 1 in the heaviest weight; its Latin letters run about a tenth wider than bold."""
+    from page_visuals import text_width  # noqa: PLC0415
+
+    return sum(text_width(c, 1, bold=True) * (1.1 if ord(c) < 0x2E80 else 1) for c in text)
+
+
+def draw_size_words(s: Sheet) -> None:
+    """2–6 words; the font size is the value. Live text only, nothing is drawn."""
+    import size_shapes  # noqa: PLC0415
+
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not all(isinstance(i, dict) and str(i.get("name") or "").strip() for i in items):
+        raise TextureError("items 每项要有 name（要放大的词）和 value")
+    names, values, focus = [str(i["name"]) for i in items], [i.get("value") for i in items], str(s.raw.get("focus") or "")
+    if focus and focus not in names:
+        raise TextureError(f"focus「{focus}」不在 items 里")
+    unit, size = str(s.raw.get("unit") or ""), s.number("size", 36, 28, 72)
+    try:
+        size_shapes.check(values)
+        notes = [str(i["label"]) if "label" in i else f"{v:g} {unit}".strip() for i, v in zip(items, values)]
+        _scale, words = size_shapes.lay(
+            values, names, notes, s.box, _heavy_width, way=str(s.raw.get("way") or "row"), note=size, gap=s.number("gap", 28, 0, 200),
+            scale=s.number("scale", 0, 1e-6, 1e6) if "scale" in s.raw else None,
+        )
+    except size_shapes.SizeError as error:
+        raise TextureError(str(error)) from None
+    for placed in words:
+        word = placed.word
+        s.text(word.x, word.y, word.text, word.size, s.accent if focus and word.text == focus else s.theme.text, 900)
+        if placed.note:
+            s.text(placed.note.x, placed.note.y, placed.note.text, size, s.theme.text, 700)
+
+
+def draw_word_wall(s: Sheet) -> None:
+    """Rows of live text, each filling the same width, with an optional first word as tall as all of them."""
+    import size_shapes  # noqa: PLC0415
+
+    rows, lead, focus = s.raw.get("rows"), str(s.raw.get("lead") or ""), str(s.raw.get("focus") or "")
+    if not isinstance(rows, list) or not all(isinstance(r, str) for r in rows):
+        raise TextureError("rows 要是几行文字")
+    if focus and focus not in (lead, *rows):
+        raise TextureError(f"focus「{focus}」要正好是 lead 或某一行")
+    try:
+        words = size_shapes.wall(rows, s.box, _heavy_width, lead=lead, gap=s.number("gap", 16, 0, 80))
+    except size_shapes.SizeError as error:
+        raise TextureError(str(error)) from None
+    for word in words:
+        s.text(word.x, word.y, word.text, word.size, s.accent if focus and word.text == focus else s.theme.text, 900)
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
     "scissor": draw_scissor, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
+    "size_words": draw_size_words, "word_wall": draw_word_wall,
 }
 
 
@@ -3147,6 +3205,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "ribbon_length": ("一天折到最后，自己只剩两小时", {"unit": "小时", "focus": "自己", "box": [64, 150, 1152, 490], "items": [
         {"name": "睡觉", "value": 7}, {"name": "通勤", "value": 1}, {"name": "上班", "value": 9}, {"name": "通勤", "value": 1}, {"name": "看手机", "value": 4}, {"name": "自己", "value": 2}]}),
     "ribbon_digits": ("一天只有二十四小时", {"text": "24", "focus": 2, "box": [240, 160, 800, 460]}),
+    "size_words": ("一半时间，被一个人用掉", {"unit": "分钟", "focus": "实习生", "way": "lead", "box": [64, 150, 1152, 500], "items": [
+        {"name": "组长", "value": 30}, {"name": "产品", "value": 14, "label": "14"}, {"name": "设计", "value": 8, "label": "8"}, {"name": "实习生", "value": 4, "label": "4"}]}),
+    "word_wall": ("几行字排成一面墙", {"lead": "你", "focus": "你", "box": [64, 160, 1152, 470], "rows": ["先说", "下次周会", "从最安静的人开始"]}),
     "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),
 }

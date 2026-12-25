@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#1F35E0"/>
+<g id="count-diagram" data-pptx-bounds="0 0 1280 720"><text x="44" y="357" font-size="420" font-weight="900" fill="#FFFFFF">3</text><text x="400" y="510" font-size="280" font-weight="900" fill="#FFFFFF">2</text><text x="690" y="628" font-size="140" font-weight="900" fill="#FFFFFF">1</text><text x="820" y="628" font-size="140" font-weight="900" fill="#FFE11A">你说</text><text x="350" y="160" font-size="36" font-weight="700" fill="#FFFFFF">问完，先别接话</text><text x="610" y="360" font-size="36" font-weight="700" fill="#FFFFFF">看看谁还没开口</text><text x="60" y="528" font-size="72" font-weight="900" fill="#FFFFFF">问一句<tspan x="60" dy="100">数三下</tspan></text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="424 668 804 34"><text x="1224" y="692" font-size="20" font-weight="500" fill="#FFFFFF" text-anchor="end">字号按还剩几秒画；你说和最后一秒一样大</text></g>
+</svg>

@@ -89,6 +89,17 @@
         }
       }
     },
+    "lint_overrides": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Limits of deck_lint.py that the style itself sets; only for a style whose words are its pictures",
+      "properties": {
+        "max_type_only_run": { "type": "integer", "minimum": 1, "maximum": 20 },
+        "max_content_coverage": { "type": "number", "minimum": 0.4, "maximum": 0.95 },
+        "crowding_label_ratio": { "type": "number", "minimum": 0.05, "maximum": 1 },
+        "crowding_display_ratio": { "type": "number", "minimum": 0.02, "maximum": 1 }
+      }
+    },
     "signature_moves": {
       "type": "array",
       "items": {
@@ -512,6 +523,9 @@
               "type": "number"
             },
             "change": {
+              "type": "number"
+            },
+            "ranking": {
               "type": "number"
             },
             "young": {
