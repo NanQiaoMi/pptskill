@@ -45,6 +45,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "panels", "box": [...], "unit": "秒", "focus": "找杯子",       # comic panels; the area is the value, the order is the time
      "items": [{"name": "点单", "value": 6, "scene": "person"}, {"name": "找杯子", "value": 18, "scene": "cup", "count": 18}, {"name": "拿走", "value": 4, "cut": true}]}
     {"material": "burst", "box": [...], "subject": "grip", "out": 0.12, "lines": 64, "slant": 90}  # one thing that breaks out of its panel
+    {"material": "patches", "box": [...], "unit": "次", "focus": "手肘",       # cross-stitched patches; one cross is one (or `each`)
+     "items": [{"name": "领口", "value": 8}, {"name": "手肘", "value": 64, "done": 40}]}   # done: the rest is still only needle holes
+    {"material": "darn", "box": [...], "share": 0.46, "strung": 0.75, "from": "left"}  # a hole mended so far; the woven area is the share
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
     {"material": "overprint", "box": [...], "share": 0.4}                    # two circles; the overlap is 40% of each
@@ -1939,9 +1942,299 @@ def draw_burst(s: Sheet) -> None:
     put(s, prop(subject, cx, base, tall, ink, paper, s.accent if fill != "accent" and subject in ("envelope", "button", "person") else "", b - 3 if subject == "grip" else None, 0.0))
 
 
+# ---------------------------------------------------------------- needlework: one cross is one, a hole is mended by its area
+
+
+def spline(*points: Point, steps: int = 24) -> list[Point]:
+    """A smooth line through the points, as short straight pieces."""
+    around = [points[0], *points, points[-1]]
+    out: list[Point] = []
+    for a, b, c, d in zip(around, around[1:], around[2:], around[3:]):
+        for i in range(steps):
+            t = i / steps
+            out.append(tuple(0.5 * (2 * b[m] + (c[m] - a[m]) * t + (2 * a[m] - 5 * b[m] + 4 * c[m] - d[m]) * t * t + (3 * b[m] - a[m] - 3 * c[m] + d[m]) * t**3) for m in (0, 1)))
+    return [*out, points[-1]]
+
+
+def crosses(points: Iterable[Point], cell: float, rnd: random.Random, reach: float = 0.33) -> str:
+    """One cross for each point: two strokes that never lie quite the same."""
+    out, k = "", cell * reach
+
+    def end(x: float, y: float) -> str:
+        return f"{_n(x + rnd.uniform(-0.04, 0.04) * cell)} {_n(y + rnd.uniform(-0.04, 0.04) * cell)}"
+
+    for x, y in points:
+        out += f"M{end(x - k, y + k)}L{end(x + k, y - k)}M{end(x - k, y - k)}L{end(x + k, y + k)}"
+    return out
+
+
+def running(points: list[Point], on: float = 24.0, off: float = 13.0) -> str:
+    """Running stitch: the line comes up and goes down, one dash for one stitch."""
+    out, gone, last = "", 0.0, None
+    for a, b in zip(points, points[1:]):
+        length = math.dist(a, b)
+        while length > 1e-9:
+            phase = gone % (on + off)
+            step = min(length, (on if phase < on - 1e-6 else on + off) - phase)
+            end = (a[0] + (b[0] - a[0]) * step / length, a[1] + (b[1] - a[1]) * step / length)
+            if phase < on - 1e-6:
+                out += f"L{_n(end[0])} {_n(end[1])}" if last == a else f"M{_n(a[0])} {_n(a[1])}L{_n(end[0])} {_n(end[1])}"
+                last = end
+            a, length, gone = end, length - step, gone + step
+    return out
+
+
+def needle(x: float, y: float, angle: float, length: float) -> str:
+    """A sewing needle: the eye is at (x, y), the point lies ``length`` away in the direction of ``angle``."""
+    a, k = math.radians(angle), min(1.6, max(0.6, length / 96))
+
+    def at(points: Iterable[Point]) -> list[Point]:
+        return [(x + u * math.cos(a) - v * math.sin(a), y + u * math.sin(a) + v * math.cos(a)) for u, v in points]
+
+    body = [(-11 * k, 0), (-8 * k, -5 * k), (0, -7 * k), (22 * k, -6.5 * k), (length * 0.6, -4 * k), (length, 0), (length * 0.6, 4 * k), (22 * k, 6.5 * k), (0, 7 * k), (-8 * k, 5 * k)]
+    return polygon(at(body)) + polygon(at([(-4 * k, 0), (0, 3.4 * k), (18 * k, 3.2 * k), (22 * k, 0), (18 * k, -3.2 * k), (0, -3.4 * k)]))
+
+
+def _within(shape: list[Point], x: float, y: float) -> bool:
+    odd = False
+    for (a, b), (c, d) in zip(shape, shape[1:] + shape[:1]):
+        if (b > y) != (d > y) and x < (c - a) * (y - b) / (d - b) + a:
+            odd = not odd
+    return odd
+
+
+def knit(shape: list[Point], cell: float = 22.0, clear: Callable[[float, float], bool] = lambda x, y: False) -> str:
+    """The V of plain knitting, wherever a whole stitch fits into the shape and ``clear`` does not keep it free."""
+    left, right = min(p[0] for p in shape), max(p[0] for p in shape)
+    y, bottom, out = min(p[1] for p in shape) + cell * 0.7, max(p[1] for p in shape), ""
+    k, tall = cell * 0.36, cell * 0.42
+    while y < bottom:
+        x = left + cell * 0.7
+        while x < right:
+            if all(_within(shape, x + a, y + b) for a in (-k * 1.3, 0, k * 1.3) for b in (-tall * 1.3, 0, tall * 1.3)) and not clear(x, y):
+                out += f"M{_n(x - k)} {_n(y - tall)}L{_n(x)} {_n(y + tall)}L{_n(x + k)} {_n(y - tall)}"
+            x += cell
+        y += cell * 1.05
+    return out
+
+
+def whip(x: float, y: float, w: float, h: float, reach: float = 9.0) -> str:
+    """The short slanted stitches that hold the edge of a patch."""
+    out, across, down = "", max(2, round(w / 19)), max(2, round(h / 19))
+    for i in range(across):
+        u = x + (i + 0.35) * w / across
+        out += f"M{_n(u)} {_n(y + reach * 0.7)}L{_n(u + 5)} {_n(y - reach)}M{_n(u + 5)} {_n(y + h - reach * 0.7)}L{_n(u)} {_n(y + h + reach)}"
+    for i in range(down):
+        v = y + (i + 0.35) * h / down
+        out += f"M{_n(x + reach * 0.7)} {_n(v + 5)}L{_n(x - reach)} {_n(v)}M{_n(x + w - reach * 0.7)} {_n(v)}L{_n(x + w + reach)} {_n(v + 5)}"
+    return out
+
+
+def sew(s: Any, d: str, color: str, width: float, cap: str = "round") -> None:
+    if d:
+        s.parts.append(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{_n(width)}" stroke-linecap="{cap}" stroke-linejoin="round"/>')
+
+
+def draw_patches(s: Sheet) -> None:
+    """One patch per item, all with the same cross, so the taller patch is the larger number."""
+    x, y, w, h = s.box
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 1 <= len(items) <= 6 or not all(isinstance(i, dict) for i in items):
+        raise TextureError("items 要有 1–6 块补丁")
+    each, unit = s.raw.get("each", 1), str(s.raw.get("unit") or "")
+    if not _whole(each, 1, 1_000_000):
+        raise TextureError("each 是一针代表几个，要是正整数")
+    names, focus = [str(i.get("name") or "") for i in items], str(s.raw.get("focus") or "")
+    if focus and focus not in names:
+        raise TextureError(f"focus「{focus}」不在 items 里")
+    counts: list[tuple[int, int]] = []
+    for item in items:
+        value, done = item.get("value"), item.get("done", item.get("value"))
+        if not _whole(value, 1, 1_000_000_000) or not _whole(done, 0, value):
+            raise TextureError("value 要是正整数；done 是已经缝好的，不能比 value 大")
+        if value % each or done % each:
+            raise TextureError(f"{value if value % each else done} 不能按每针 {each} 个分完；换一个能整除的 each，或先把数写成约数")
+        counts.append((value // each, done // each))
+    if (total := sum(c for c, _ in counts)) > 600:
+        raise TextureError(f"一共 {total} 针，看不清也拖慢 PPT；让一针代表更多，each 至少写 {each * math.ceil(total / 600)}")
+    big, small, note = s.number("size", 40, 26, 90), s.number("name_size", 26, 20, 40), 34.0 if each > 1 else 0.0
+    labels = [str(i["label"]) if i.get("label") is not None else f"{i['value']:,}{' ' + unit if unit else ''}" for i in items]
+    head, foot, gap = (big * 1.25 if any(labels) else 0) + 14, (small * 1.5 if any(names) else 0) + 14, 44.0
+    fixed = s.raw.get("columns")
+    if fixed is not None and not _whole(fixed, 1, 60):
+        raise TextureError("columns 是每排几针，要是 1–60 的整数")
+
+    def fit(columns: int) -> float:
+        wide = sum(min(columns, c) + 1.1 for c, _ in counts)
+        return min(46.0, (w - 24 - gap * (len(items) - 1)) / wide, (h - head - foot - note - 20) / (math.ceil(max(c for c, _ in counts) / columns) + 1.1))
+
+    columns = fixed or max(range(1, 41), key=lambda n: (round(fit(n), 3), -abs(n - 8)))
+    cell = fit(columns)
+    slots = [max((min(columns, c) + 1.1) * cell, _wide(label, big), _wide(name, small)) for (c, _), label, name in zip(counts, labels, names)]
+    if cell < 14 or sum(slots) + gap * (len(items) - 1) > w:
+        raise TextureError(f"补丁放不下：每针只剩 {max(cell, 0):.0f}px（至少 14px）；加大 box，减少补丁，或让一针代表更多（each）")
+    spare = (w - 24 - sum(slots)) / len(items)
+    base, left = y + h - foot - note - 10, x + 12 + spare / 2
+    sewn: dict[str, list[Point]] = {s.theme.text: [], s.accent: []}
+    holes: list[tuple[float, float, float]] = []
+    edges, cloth, words, threads = "", "", [], []
+    for (count, done), slot, label, name in zip(counts, slots, labels, names):
+        across, rows = min(columns, count), math.ceil(count / columns)
+        wide, tall = (across + 1.1) * cell, (rows + 1.1) * cell
+        px, top = left + (slot - wide) / 2, base - tall
+        cloth += polygon([(px + s.rnd.uniform(-2, 2), top + s.rnd.uniform(-2, 2)), (px + wide + s.rnd.uniform(-2, 2), top), (px + wide, base + s.rnd.uniform(-2, 2)), (px, base)])
+        edges += whip(px, top, wide, tall)
+        spots = [(px + (0.55 + i % columns + 0.5) * cell, base - (0.55 + i // columns + 0.5) * cell) for i in range(count)]
+        color = s.accent if focus and name == focus else s.theme.text
+        sewn[color] += spots[:done]
+        holes += [(a, b, max(1.8, cell * 0.09)) for a, b in spots[done:]]
+        if 0 < done < count and cell * across > 70:
+            a, b = spots[done - 1]
+            room = px + wide - a > a - px
+            tip = min(110.0, cell * across * 0.55)
+            ex, ey = a + (cell if room else -cell) * 0.9, b - cell * 0.5
+            threads.append((_trace([(a, b), (ex, ey)]), needle(ex, ey, -14 if room else 194, min(tip, (px + wide - ex if room else ex - px) - 6)), color))
+        mid = left + slot / 2
+        if label:
+            words.append((mid, top - 14 - big * 0.18, label, big, s.accent if color == s.accent else s.theme.text, 900))
+        if name:
+            words.append((mid, base + 16 + small, name, small, s.theme.text, 400))
+        left += slot + spare
+    s.fill(cloth, s.surface or s.theme.bg)
+    sew(s, edges, s.theme.text, 3)
+    if holes:
+        s.fill(dots(holes), s.theme.context)
+    for color, points in sewn.items():
+        sew(s, crosses(points, cell, s.rnd), color, cell * 0.2)
+    for thread, steel, color in threads:
+        sew(s, thread, color, 4)
+        s.fill(steel, s.theme.text)
+    for a, b, text, size, color, weight in words:
+        s.text(a, b, text, size, color, weight, "middle")
+    if each > 1:
+        s.text(x, y + h - 8, f"一针代表 {each:,} {unit or '个'}", 20, s.theme.text)
+
+
+def torn(box: tuple[float, float, float, float], rnd: random.Random, wobble: float = 0.035) -> list[Point]:
+    """The outline of a worn hole: long, uneven, and never a circle."""
+    x, y, w, h = box
+    waves = [(n, rnd.uniform(0, 6.3), wobble * rnd.uniform(0.6, 1.0) / (n / 3)) for n in (3, 5, 8)]
+    out = []
+    for i in range(120):
+        t = 2 * math.pi * i / 120
+        k = 1 - 2 * wobble + sum(a * math.sin(n * t + p) for n, p, a in waves)
+        c, q = math.cos(t), math.sin(t)
+        out.append((x + w / 2 + w / 2 * k * math.copysign(abs(c) ** 0.72, c), y + h / 2 + h / 2 * k * math.copysign(abs(q) ** 0.72, q)))
+    return out
+
+
+def _side(shape: list[Point], at: float, left: bool) -> list[Point]:
+    """What of the shape lies left (or right) of a vertical line."""
+    out: list[Point] = []
+    keep = (lambda p: p[0] <= at) if left else (lambda p: p[0] >= at)
+    for a, b in zip(shape, shape[1:] + shape[:1]):
+        if keep(a):
+            out.append(a)
+        if keep(a) != keep(b):
+            out.append((at, a[1] + (b[1] - a[1]) * (at - a[0]) / (b[0] - a[0])))
+    return out
+
+
+def reached(shape: list[Point], share: float, left: bool) -> float:
+    """Where the mending stands when exactly that share of the hole's area is done."""
+    low, high = min(p[0] for p in shape), max(p[0] for p in shape)
+    whole = abs(area(shape))
+    for _ in range(50):
+        at = (low + high) / 2
+        part = _side(shape, at, left)
+        more = (abs(area(part)) if len(part) > 2 else 0.0) < share * whole
+        low, high = (at, high) if more is left else (low, at)
+    return (low + high) / 2
+
+
+def _span(shape: list[Point], x: float) -> Point | None:
+    """Top and bottom of the shape on a vertical line."""
+    ys = [a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]) for a, b in zip(shape, shape[1:] + shape[:1]) if (a[0] > x) != (b[0] > x)]
+    return (min(ys), max(ys)) if ys else None
+
+
+def draw_darn(s: Sheet) -> None:
+    """A hole in knitted cloth, mended from one side: circled, strung, woven. The woven area is the share."""
+    x, y, w, h = s.box
+    share, side = s.number("share", 0.5, 0, 1), str(s.raw.get("from") or "left")
+    strung = s.number("strung", share, 0, 1)
+    if strung < share:
+        raise TextureError("strung 是搭好线的比例，不能比已经织满的 share 小：先搭线，才织得上去")
+    if side not in ("left", "right"):
+        raise TextureError("from 要是 left 或 right，是从哪一边开始补")
+    if w < 360 or h < 180:
+        raise TextureError("darn 要至少 360×180，再小就看不清经线和纬线了")
+    left, ink, bg = side == "left", s.theme.text, s.theme.bg
+    hole = torn((x + w * 0.07, y + h * 0.17, w * 0.86, h * 0.66), s.rnd)
+    if s.raw.get("cloth") is not False:
+        cloth = [(x, y), (x + w, y), (x + w, y + h), (x, y + h)]
+        s.fill(polygon(cloth), ink)
+        near = [(x + w / 2 + (a - x - w / 2) * (1 + 66 / w / 0.86), y + h / 2 + (b - y - h / 2) * (1 + 92 / h / 0.66)) for a, b in hole]
+        sew(s, knit(cloth, 24, lambda a, b: _within(near, a, b)), _blend(ink, bg, 0.13), 4)
+    s.fill(polygon(hole), bg)
+    ring = [(x + w / 2 + (a - x - w / 2) * (1 + 36 / w / 0.86), y + h / 2 + (b - y - h / 2) * (1 + 48 / h / 0.66)) for a, b in hole]
+    path = running([*ring, ring[0]], 22, 12)
+    sew(s, path, bg, 11)
+    sew(s, path, s.accent, 6)
+    done, ready = reached(hole, share, left), reached(hole, strung, left)
+    way = 1 if left else -1
+    warp, frays = "", ""
+    low, high = min(p[0] for p in hole), max(p[0] for p in hole)
+    if strung > share:
+        at = done + way * 16
+        while (at < ready) if left else (at > ready):
+            if (ends := _span(hole, at)) and ends[1] - ends[0] > 30:
+                warp += f"M{_n(at)} {_n(ends[0] + 2)}L{_n(at)} {_n(ends[1] - 2)}"
+            at += way * 18
+    if 0 < share:
+        patch = hole if share == 1 else _side(hole, done, left)
+        s.fill(polygon(patch), s.accent)
+        weft, row, turn = "", y + h * 0.17, 0
+        while row < y + h * 0.83:
+            at, line = low + 9.0, []
+            while at < high:
+                ends = _span(patch, at)
+                if ends and ends[0] + 7 < row < ends[1] - 7:
+                    line.append((at, row + (3.4 if (round((at - low) / 9) // 2 + turn) % 2 else -3.4)))
+                elif len(line) > 1:
+                    weft, line = weft + _trace(line), []
+                at += 9
+            weft += _trace(line) if len(line) > 1 else ""
+            row, turn = row + 13, turn + 1
+        sew(s, weft, _blend(s.accent, bg, 0.45), 3.4)
+    sew(s, warp, s.accent, 5)
+    for i in range(0, 120, 6):
+        a, b = hole[i]
+        if (a > ready + 14 if left else a < ready - 14) or share == strung == 0:
+            pull, lean = s.rnd.uniform(0.1, 0.26), s.rnd.uniform(-0.5, 0.5)
+            c, d = x + w / 2, y + h / 2
+            size = min(h * 0.5, w * 0.5)
+            r = math.hypot(c - a, d - b) or 1
+            u, v = (c - a) / r, (d - b) / r
+            tip = (a + size * pull * (u - v * lean), b + size * pull * (v + u * lean))
+            bend = (a + size * pull * 0.55 * (u + v * lean * 0.6), b + size * pull * 0.55 * (v - u * lean * 0.6))
+            frays += _trace(spline((a, b), bend, tip, steps=6))
+    sew(s, frays, ink, 4)
+    room = (high - ready if left else ready - low) - 60
+    if s.raw.get("needle") is not False and 0 < share < 1 and room > 70:
+        ex, ey, mid = ready + way * 44, y + h * 0.5, _span(hole, done - way * 4)
+        start = (done, (mid[0] + mid[1]) / 2 + 26 if mid else ey)
+        sew(s, _trace(spline(start, ((start[0] + ex) / 2, ey + 34), (ex, ey), steps=10)), s.accent, 4.5)
+        s.fill(needle(ex, ey, -16 if left else 196, min(130.0, room)), ink)
+
+
+def _blend(a: str, b: str, share: float) -> str:
+    return "#" + "".join(f"{round(int(a[i:i + 2], 16) * (1 - share) + int(b[i:i + 2], 16) * share):02X}" for i in (1, 3, 5))
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
-    "scissor": draw_scissor, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
+    "scissor": draw_scissor, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
 }
 
 
@@ -2005,6 +2298,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "panels": ("四十秒里，十八秒在找是哪一杯", {"unit": "秒", "focus": "找是哪一杯", "box": [80, 150, 1120, 490], "items": [
         {"name": "点单", "value": 6, "scene": "person"}, {"name": "做咖啡", "value": 12, "scene": "clock", "dark": True}, {"name": "找是哪一杯", "value": 18, "scene": "cup", "count": 18}, {"name": "拿走", "value": 4, "scene": "grip", "cut": True}]}),
     "burst": ("伸手就是自己那杯", {"subject": "grip", "out": 0.14, "slant": 90, "box": [360, 150, 700, 490]}),
+    "patches": ("一半的针脚，都在手肘", {"unit": "次", "focus": "手肘", "box": [80, 150, 1120, 490], "items": [
+        {"name": "领口", "value": 8}, {"name": "下摆", "value": 20}, {"name": "袖口", "value": 28}, {"name": "手肘", "value": 64, "done": 52}]}),
+    "darn": ("一个洞，补到了一半", {"share": 0.5, "strung": 0.7, "box": [80, 170, 1120, 430]}),
     "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),
 }
