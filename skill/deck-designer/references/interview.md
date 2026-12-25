@@ -43,6 +43,7 @@
 | `slide_count` | 默认 `min = ceil(duration / 1.6)`，`max = ceil(duration / 1.1)`；正式汇报和发布会取少端；45 分钟以上不超过 40 页 |
 | `tone` | 从 `purpose` 推导：经营汇报「克制、有结论」；发布会「有张力、少解释」；培训「耐心、步骤清楚」 |
 | `delivery.mode` | 默认 `presenter`；用户提到「发 PDF/阅读」时改 `reading`；提到「循环播放/视频」时改 `self-running` / `video` |
+| `delivery.venue` | 可选：会议室投影写 `room`（正文至少 24px、图例至少 22px），大会场写 `hall`（32px、28px），各自在电脑上看写 `screen` 或不写。用户提到「投影、大屏、会场」时填；这决定一页能放多少字，所以在写大纲前定 |
 | `language` | 默认跟随材料主语言；中英混排时以观众母语为准 |
 | `imagery` | 默认 `auto`；用户说「不要 AI 图」写 `none`；说「不要装饰」写 `photo-only` |
 | `must_keep` | 材料里出现「必须」「核心」「对外口径」「不能改」的条目优先 |

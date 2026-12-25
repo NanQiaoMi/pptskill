@@ -29,6 +29,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import reading_checks  # noqa: E402
 import style_registry  # noqa: E402
 from slide_selector import resolve_slide_ids  # noqa: E402
 from validate import wcag_contrast_ratio  # noqa: E402
@@ -2377,6 +2378,99 @@ def _check_min_font_size(
         )
 
 
+def _check_line_breaks(root: ET.Element, slide_id: str, findings: list[LintFinding]) -> None:
+    broken: dict[str, list[str]] = {}
+    for box in _walk(root):
+        if box.hidden or _local_name(box.element.tag) != "text":
+            continue
+        rows = reading_checks.text_rows(box.element, _effective_font_size(box))
+        for kind, sample in reading_checks.line_break_issues(rows):
+            broken.setdefault("lonely_character" if kind == "lonely_character" else "bad_break", []).append(sample)
+    advice = {
+        "bad_break": "Punctuation must not start (or an opening quote end) a line, and a number stays with its digits and %",
+        "lonely_character": "The last line is a single character; break the line earlier",
+    }
+    for kind, samples in broken.items():
+        findings.append(
+            LintFinding(
+                code="LINE_BREAK",
+                severity="error" if kind == "bad_break" else "warning",
+                owning_layer="svg",
+                slide_id=slide_id,
+                message=f"Slide {slide_id}: {advice[kind]} (e.g. {samples[0]!r}).",
+                details={"kind": kind, "samples": samples[:5]},
+            )
+        )
+
+
+def _check_colour_key(root: ET.Element, slide_id: str, findings: list[LintFinding]) -> None:
+    texts = [
+        _element_text(box.element)
+        for box in _walk(root)
+        if not box.hidden and _local_name(box.element.tag) == "text"
+    ]
+    if not reading_checks.named_colours("；".join(texts))[0]:
+        return
+    import page_visuals
+
+    issues = reading_checks.colour_key_issues(texts, page_visuals.painted_areas(root))
+    if issues:
+        name, colour, neighbour, kind = issues[0]
+        findings.append(
+            LintFinding(
+                code="COLOUR_ONLY_KEY",
+                severity="warning",
+                owning_layer="svg",
+                slide_id=slide_id,
+                message=(
+                    f"Slide {slide_id} explains the picture by colour alone ({name}: {colour}), and a "
+                    f"colour-blind viewer ({kind}) sees it almost like {neighbour}. Add hatching, cracks, an "
+                    "outline, a gap or a direct label, and say so in the key (e.g. 带斜纹的红格是…)."
+                ),
+                details={"issues": [list(issue) for issue in issues]},
+            )
+        )
+
+
+def _check_venue_size(
+    root: ET.Element, slide_id: str, venue: str | None, findings: list[LintFinding]
+) -> None:
+    """A meeting room or a hall (brief.delivery.venue) needs larger type than a laptop."""
+
+    floors = reading_checks.VENUE_FLOORS_PX.get(venue or "")
+    if floors is None:
+        return
+    body_floor, key_floor = floors
+    small: list[tuple[float, float, str]] = []
+    for box in _walk(root):
+        if box.hidden or _local_name(box.element.tag) != "text":
+            continue
+        text, size = _element_text(box.element), _rendered_font_size(box)
+        if reading_checks.explains_picture(text):
+            floor = key_floor
+        elif _is_footer_or_page_box(box, _canvas_size(root)[1], _text_anchor(box)[1], text) or _is_caption_or_chrome_box(box):
+            continue
+        else:
+            floor = body_floor if cjk_equivalent_units(text) >= 8 else key_floor
+        if text and size + 1e-6 < floor:
+            small.append((size, floor, text[:40]))
+    if small:
+        size, floor, sample = min(small)
+        findings.append(
+            LintFinding(
+                code="VENUE_FONT_SIZE",
+                severity="warning",
+                owning_layer="svg",
+                slide_id=slide_id,
+                message=(
+                    f"Slide {slide_id} has {len(small)} text(s) too small for a {venue} "
+                    f"(e.g. {sample!r} at {size:g}px, needs {floor:g}px). Say less, then enlarge it."
+                ),
+                details={"venue": venue, "count": len(small), "samples": [list(item) for item in small[:5]]},
+            )
+        )
+
+
 def _cluster_text_blocks(
     text_layouts: list[_TextLayout],
     pill_text_indices: set[int],
@@ -4152,6 +4246,7 @@ def lint_deck(
         else None
     )
     svg_dir = deck / "svg_output"
+    venue = ((_load_json(deck / "brief.json") or {}).get("delivery") or {}).get("venue")
     fact_numbers = _load_fact_numbers(deck)
     parsed_count = 0
     kicker_slides: list[tuple[str, str]] = []
@@ -4190,6 +4285,9 @@ def lint_deck(
         clusters = _cluster_text_blocks(text_layouts, pill_text_indices, config, cards=cards)
 
         _check_min_font_size(root, slide_id, config, findings)
+        _check_line_breaks(root, slide_id, findings)
+        _check_colour_key(root, slide_id, findings)
+        _check_venue_size(root, slide_id, venue, findings)
         _check_text_block_count(slide_id, clusters, config, findings)
         top_cards = _check_cards_and_nesting(slide_id, cards, config, findings)
         _check_pill_tags(slide_id, pills, text_layouts, config, findings)
