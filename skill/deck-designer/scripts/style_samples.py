@@ -4940,6 +4940,82 @@ def _flagship_modular_media(style: dict[str, Any], sample: SampleContent) -> str
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _strata_ground(style: dict[str, Any], tops: Sequence[tuple[float, float, str]]) -> str:
+    import layer_shapes  # noqa: PLC0415 - only this style draws with it
+
+    return "\n".join(f'  <path d="{layer_shapes.path(layer_shapes.band(top, thick))}" fill="{color}"/>' for top, thick, color in tops)
+
+
+def _flagship_strata_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import layer_shapes as ls  # noqa: PLC0415
+
+    p = _palette(style)
+    for size, rows, per in ((158, 1, 1), (136, 2, 1), (92, 4, 2), (72, 6, 2), (58, 7, 2)):  # a row stands on its own layer, small rows share one
+        title = _wrap_text(sample.title, 800, size, max_lines=9)
+        if len(title) <= rows and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 800, size, max_lines=rows)
+    top, step = 190, (190 if per == 1 else round(size * 1.24))
+    subtitle = _wrap_text(sample.subtitle, 780, 34, max_lines=2)
+    ground = _strata_ground(style, [(top, 180, p["border"]), (top + 180, 190, _strata_dark(style, 0)), (top + 370, 400, _strata_dark(style, 2))])
+    x0, x1, middle = 960, 1080, 1020
+    well = f'  <path d="{ls.path(ls.band(top - 1.5, 900, x0, x1))}" fill="{p["text"]}"/>'
+    ladder = f'  <path d="{ls.rungs(middle - 24, ls.level(top, middle), 28, 13, wide=48, over=44, rail=6, bar=5)}" fill="{p["surface"]}"/>'
+    lamp = ls.level(top, middle) + 28 * 13 + 46  # what the page wants found: one light at the bottom
+    light = f'  <circle cx="{middle}" cy="{lamp:.1f}" r="26" fill="{p["accent"]}"/>'
+    first = top + 132 if len(title) == 1 else top + (134 if per == 1 else size * 1.02 + 10)
+    parts = [
+        _group("back-ground", (0, 0, 1280, 720), "\n".join((ground, well, ladder, light)), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 880, step * (len(title) - 1) + size * 1.4), _text_lines(56, first, size, p["surface"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, 50, 860, 52 * len(subtitle) + 6), _text_lines(56, 88, 34, p["text"], subtitle, line_step=48, weight=900, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _strata_dark(style: dict[str, Any], step: int) -> str:
+    import chart_kit  # noqa: PLC0415
+
+    return chart_kit.build_theme(style).context_ramp[step]
+
+
+def _flagship_strata_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    names = ("Now", "Before", "First") if english else ("现在", "从前", "最早")
+    note = "One rung is one; sample figures" if english else "梯子一级是 1；示例数据，仅用于比较风格"
+    title = _wrap_text(sample.points[0] or sample.content_heading, 400, 52, max_lines=5)
+    parts = [
+        _ink_material(style, material="shaft", id="wells-diagram", box=[500, 60, 716, 630], focus=names[2], size=40, items=[{"name": n, "value": v} for n, v in zip(names, (4, 9, 18))]),
+        _group("headline", (52, 70, 430, 68 * len(title) + 20), _text_lines(56, 122, 52, p["text"], title, line_step=68, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _group("footer", (52, 664, 440, 40), _text(56, 690, 22, p["text"], note, weight=700, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_strata_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import layer_shapes as ls  # noqa: PLC0415
+
+    p, body = _palette(style), _role_font_stack(style, "body")
+    points = [text for text in sample.points if text][:3] or [sample.content_heading]
+    colors = [p["border"], _strata_dark(style, 0), _strata_dark(style, 2)]
+    ends = (700, 900, 1100)
+    steps, words = [], []
+    for i, text in enumerate(points):  # a pit with one step for one point
+        top = 220 + 160 * i
+        thick = 160 if i + 1 < len(points) else 700
+        steps.append(f'  <path d="{ls.path(ls.band(top, thick, 0, ends[i]))}" fill="{colors[i]}"/>')
+        steps.append(f'  <path d="{ls.rungs(ends[i] + 8, ls.level(top, ends[i]), 20, 8 if i + 1 < len(points) else 2, over=16)}" fill="{p["text"]}"/>')
+        lines = _wrap_text(text, ends[i] - 130, 34, max_lines=2)
+        words.append(_text_lines(56, top + (100 if len(lines) == 1 else 76), 34, p["surface"], lines, line_step=46, weight=900, font_family=body))
+    title = _wrap_text(sample.content_heading, 1100, 64, max_lines=2)
+    size = 64 if len(title) == 1 else 50
+    parts = [
+        _group("headline", (52, 40, 1176, 160), _text_lines(56, 130 if len(title) == 1 else 96, size, p["text"], title, line_step=64, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _group("steps-diagram", (0, 204, 1180, 516), "\n".join((*steps, *words))),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -4967,6 +5043,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "longshadow": (_flagship_longshadow_cover, _flagship_longshadow_data, _flagship_longshadow_media),
     "typescale": (_flagship_typescale_cover, _flagship_typescale_data, _flagship_typescale_media),
     "modular": (_flagship_modular_cover, _flagship_modular_data, _flagship_modular_media),
+    "strata": (_flagship_strata_cover, _flagship_strata_data, _flagship_strata_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

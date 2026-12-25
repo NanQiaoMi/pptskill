@@ -1,0 +1,418 @@
+{
+  "schema_version": 1,
+  "deck": "m19-strata-essay",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-25T08:21:50Z",
+      "reviewer": "agent",
+      "notes": "M19 strata 首轮；作者自评，打分前按自动检查和截图改过几处",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/wt/strata/work/m19/strata/essay/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "strata/cover-hero",
+        "02_fast": "strata/statement",
+        "03_quote": null,
+        "04_cliff": null,
+        "05_steps": "strata/process-flow",
+        "06_people": "strata/big-kpi",
+        "07_ask": "strata/statement",
+        "08_measure": "strata/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "黑锹和两行大标题一左一右，视线从锹尖落到青绿管子"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "天空和坑都空着，页面不挤"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题两行各占一层，管子顺着层面走"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "158、44、28px 三级分明"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有管子是青绿"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "停在管子上面一点点，画面就是观点"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "定下整套的层、坡度和青绿的意思"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题和锹远看清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：黑锹和两行大标题一左一右，视线从锹尖落到青绿管子；短板：天空和坑都空着，页面不挤。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "黑锹和两行大标题一左一右，视线从锹尖落到青绿管子"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_fast": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "“快”占左边大半页，其次是井"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右侧井壁外空，说明离大字约 85px"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "十年十刻，层厚两年一层"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "440、48、40px，字号差得开"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "没有青绿，只有土色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "井和吊桶说的是一路往下，和“快”的联系要靠标题"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "同一坡度的层，吊桶里的人和范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "大字极清楚，图例 22px 只能近看"
+            }
+          },
+          "overall_note": "均分 4.50。优势：“快”占左边大半页，其次是井；短板：右侧井壁外空，说明离大字约 85px。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "“快”占左边大半页，其次是井"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_quote": {
+          "archetype": "pull-quote",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "刨子和引语分量接近，先看到刨子"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "引语下面留白足，上方左侧略空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "引语左对齐，刨子靠中右"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84、40、34px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "刨子深色，刨花奶白"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "土层变成木纹，说得通但和别页的地面不是一回事"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "沿用土层和坡度"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "引语清楚，末行 34px 可读"
+            }
+          },
+          "overall_note": "均分 4.25。优势：84、40、34px 三级；短板：刨子和引语分量接近，先看到刨子。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "刨子和引语分量接近，先看到刨子"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_cliff": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "标题在右侧空处，三项在左，主次稍平均"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右侧大片空着，正是悬崖"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三项同一左边线，一项一层"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "72、52、34px，层级清楚"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "三档土色分三项，没有重点色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "断口和碎块说明台阶没了，断口偏小"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与下一页同一处悬崖"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "三项大字清楚"
+            }
+          },
+          "overall_note": "均分 4.38。优势：三项同一左边线，一项一层；短板：标题在右侧空处，三项在左，主次稍平均。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题在右侧空处，三项在左，主次稍平均"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_steps": {
+          "archetype": "process-flow",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "标题和栏杆边的人先后看到，三句话并列"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "最下一层左下空了一大块"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三级台阶左对齐，宽度递增"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "64、48、22px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "青绿只给栏杆"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "栏杆立在悬崖边，只拦该拦的地方"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "和上一页成对"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "三句话 48px 清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：64、48、22px 三级；短板：标题和栏杆边的人先后看到，三句话并列。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题和栏杆边的人先后看到，三句话并列"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_people": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1,200 单独最大"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "小人铺满下半页，偏密但边界整齐"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "小人排成格，绕开数字"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "226、64、44px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "青绿只给发送按钮"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "正好一千二百个小人，按钮和后果一眼对上"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "地面与坡度一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "数字清楚，小人远看成一片纹理"
+            }
+          },
+          "overall_note": "均分 4.50。优势：1,200 单独最大；短板：小人铺满下半页，偏密但边界整齐。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1,200 单独最大"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_ask": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "问句最大，坑里的人在右下回应"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "深色大片留空，是全套最静的一页"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "问句三行同一左边线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84 与 34px 两级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "没有重点色，安静"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "梯子缺了下半截，手够不着，就是没有机会改主意"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "同一个人，同一把梯子的画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "问句远看清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：问句最大，坑里的人在右下回应；短板：问句三行同一左边线。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "问句最大，坑里的人在右下回应"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_measure": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "两行引语最大，视线再到坑底的刻度"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "坑和天空留白充足"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "引语一行占一层，刻度对准坑底和管子"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "136、44、34、28px，级数略多"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有管子是青绿"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "留下的那层土标成分寸，和封面首尾呼应"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "坑和管子的位置与封面完全相同"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "引语清楚，“分寸”小标 34px"
+            }
+          },
+          "overall_note": "均分 4.88。优势：两行引语最大，视线再到坑底的刻度；短板：只有管子是青绿。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "两行引语最大，视线再到坑底的刻度"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 8,
+        "passing_slides": 8,
+        "failing_slides": 0,
+        "deck_avg": 4.56,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}
