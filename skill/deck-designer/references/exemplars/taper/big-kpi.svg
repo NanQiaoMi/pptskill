@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0B5A62"/>
+<g id="back-river" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M1280 0L1280 164L1280 164.8L0 164.8L0 164L0 0Z" fill="#F6EBD2"/><path d="M1280 163.2L1280 720L1240.32 720L1240.32 163.2Z" fill="#F6EBD2"/><path d="M1240.32 164L1240.32 720L0 720L0 164Z" fill="#FF7D5C"/></g>
+<g id="headline" data-pptx-bounds="52 63.28 684.26 71.44"><text x="56" y="112" font-size="52" font-weight="900" fill="#0B5A62">报名的一千人，留下 31 人</text></g>
+<g id="number" data-pptx-bounds="32 172 885.5 496"><text x="36" y="520" font-size="400" font-weight="900" fill="#06343A">969</text><text x="56" y="634" font-size="52" font-weight="900" fill="#06343A">人半路走了</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="800 671.08 404 34.84"><text x="1200" y="694" font-size="22" font-weight="500" fill="#06343A" text-anchor="end">页面有多宽，就是一千人；虚构示例</text></g>
+</svg>

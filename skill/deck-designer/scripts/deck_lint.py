@@ -652,12 +652,17 @@ def _page_background(root: ET.Element, fallback: str | None) -> str | None:
 
 
 _STRAIGHT_PATH_RE = re.compile(r"[MLZ\d\s.,+-]+")
+_ROUND_PATH_RE = re.compile(r"[MLAZ\d\s.,+-]+")
 
 
 def _straight_outlines(d: str) -> list[list[tuple[float, float]]]:
-    """The closed polygons of a path made of straight lines (cut paper); [] when it has curves."""
+    """The closed polygons of a path made of straight lines and circle arcs (cut paper, rivers); [] when it has other curves."""
     if not _STRAIGHT_PATH_RE.fullmatch(d):
-        return []
+        if not _ROUND_PATH_RE.fullmatch(d) or any(rx != ry for rx, ry in re.findall(r"A\s*([\d.]+)[\s,]+([\d.]+)", d)):
+            return []
+        from stream_shapes import outline  # noqa: PLC0415 - only pages with arcs need it
+
+        return [ring for ring in outline(d, 6) if len(ring) >= 3]
     rings = []
     for part in d.split("M"):
         numbers = [float(value) for value in re.findall(r"-?\d*\.?\d+", part)]

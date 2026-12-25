@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="ending" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0B5A62"/>
+<g id="back-river" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M0 409.5L1280 409.5L1280 425L0 425ZM228.7 300L1280 300L1280 409.5L228.7 409.5ZM574.2 425L1280 425L1280 610L574.2 610ZM719.2 110L1280 110L1280 300L719.2 300Z" fill="#F6EBD2"/><path d="M169.5 0L169.5 240A60,60,0,0,0,229.5 300L229.5 409.5A169.5,169.5,0,0,1,60 240L60 0ZM330 720L330 670A245,245,0,0,1,575 425L575 610A60,60,0,0,0,515 670L515 720ZM660 0L660 50A60,60,0,0,0,720 110L720 300A250,250,0,0,1,470 50L470 0Z" fill="#FF7D5C"/></g>
+<g id="headline" data-pptx-bounds="680 203.44 548 249.12"><text x="1224" y="290" font-size="96" font-weight="900" fill="#0B5A62" text-anchor="end">这周六，<tspan x="1224" dy="124">叫上一个人</tspan></text></g>
+<g id="support" data-pptx-bounds="722.75 476.76 505.25 99.48"><text x="1224" y="510" font-size="34" font-weight="700" fill="#0B5A62" text-anchor="end">早上六点半，东门集合<tspan x="1224" dy="50">把走掉的人，一股一股接回来</tspan></text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="1121 675.08 107 34.84"><text x="1224" y="698" font-size="22" font-weight="500" fill="#F6EBD2" text-anchor="end">虚构示例</text></g>
+</svg>

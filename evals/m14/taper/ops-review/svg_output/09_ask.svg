@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="ending" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0B5A62"/>
+<g id="back-river" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M390 250L390 720L90 720L90 250Z" fill="#06343A"/><path d="M390 0L390 250A70,70,0,0,0,460 320L460.8 320L460.8 620L460 620A370,370,0,0,1,90 250L90 0ZM459.2 320L460 320L1280 320L1280 620L460 620L459.2 620Z" fill="#F6EBD2"/></g>
+<g id="money" data-pptx-bounds="114 67.84 260 152.32"><text x="118" y="120" font-size="56" font-weight="900" fill="#0B5A62">第四季度<tspan x="118" dy="76">钱改道</tspan></text></g>
+<g id="headline" data-pptx-bounds="752 352.56 476 134.88"><text x="1224" y="446" font-size="104" font-weight="900" fill="#0B5A62" text-anchor="end">先救老店</text></g>
+<g id="ask" data-pptx-bounds="770 81.6 458 56.8"><text x="1224" y="120" font-size="40" font-weight="900" fill="#F6EBD2" text-anchor="end">请董事会今天定两件事</text></g>
+<g id="support" data-pptx-bounds="615.65 496.6 612.35 56.8"><text x="1224" y="535" font-size="40" font-weight="700" fill="#0B5A62" text-anchor="end">批准 2,800 万元门店改造预算</text></g>
+<g id="dry" data-pptx-bounds="114 595.04 170 101.92"><text x="118" y="630" font-size="36" font-weight="900" fill="#F6EBD2">暂停新开<tspan x="118" dy="50">直营门店</tspan></text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="1046.75 675.08 181.25 34.84"><text x="1224" y="698" font-size="22" font-weight="500" fill="#F6EBD2" text-anchor="end">从第四季度开始</text></g>
+</svg>

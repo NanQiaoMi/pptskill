@@ -1,0 +1,572 @@
+{
+  "deck": "m19-taper-ops-review",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "material",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "第三季度营收同比增长 14.2%，但最宽的堂食同店销售额下降 6.8%。",
+      "content_units": [
+        "u01",
+        "u02",
+        "u03"
+      ],
+      "fit_reason": "一条河横穿整页，上沿有一股珊瑚色拐走，正好是河宽的 6.8%。",
+      "content": {
+        "headline": "最宽的一股，在变窄",
+        "support": [
+          "−6.8%",
+          "堂食同店销售额，比去年同期",
+          "公司总营收同比 +14.2%"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "lost",
+        "support",
+        "note"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "lost",
+            "role": "secondary"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          },
+          {
+            "id": "note",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "先说结论：公司整体在长，但最宽的堂食在变窄。今天要请大家定两件事，最后一页说。",
+      "copy": {
+        "headline": "最宽的一股，在变窄",
+        "hero": "最宽的一股，在变窄",
+        "support": [
+          "−6.8%",
+          "堂食同店销售额，比去年同期",
+          "公司总营收同比 +14.2%"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "最宽的一股，在变窄",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一条河横穿整页，上沿有一股珊瑚色拐走，正好是河宽的 6.8%"
+      }
+    },
+    {
+      "id": "02_revenue",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "第三季度总营收 1.86 亿元，同比增长 14.2%，目标完成率 90.7%。",
+      "content_units": [
+        "u02"
+      ],
+      "fit_reason": "整页是河床，宽度是目标；水面铺到 90.7%，右边露出一条干河床。",
+      "content": {
+        "headline": "第三季度，河面离对岸还差一成",
+        "support": [
+          "总营收，同比增长 14.2%，完成目标的 90.7%",
+          "目标 2.05 亿元"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "number",
+        "support",
+        "target"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "number",
+            "role": "secondary"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          },
+          {
+            "id": "target",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "涨了 14.2%，但离年初的目标还差不到一成。差在哪里，下一页看。",
+      "copy": {
+        "headline": "第三季度，河面离对岸还差一成",
+        "hero": "1.86",
+        "support": [
+          "总营收，同比增长 14.2%，完成目标的 90.7%",
+          "目标 2.05 亿元"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "1.86",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "type-art",
+        "job": "整页是河床，宽度是目标；水面铺到 90.7%，右边露出一条干河床"
+      }
+    },
+    {
+      "id": "03_channels",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "外卖占比 34.1%，同比 +31.5%；小程序自提同比 +48.2%；堂食在降。",
+      "content_units": [
+        "u05",
+        "u06",
+        "u03"
+      ],
+      "fit_reason": "四股水汇成一条河，每股有多宽就是多少营收；只有堂食这股有一截拐走。",
+      "content": {
+        "headline": "新来的水，都不在店里",
+        "support": [
+          "堂食 43.7%，−6.8%",
+          "外卖 34.1%，+31.5%",
+          "小程序自提 18.3%，+48.2%",
+          "企业团购 3.9%，+3.1%"
+        ]
+      },
+      "hierarchy": [
+        "channels-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "channels-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "增长几乎都来自外卖和自提。外卖第一次过三分之一，但单均价和毛利都比堂食低，不能只靠它。",
+      "copy": {
+        "headline": "新来的水，都不在店里",
+        "hero": "新来的水，都不在店里",
+        "support": [
+          "堂食 43.7%，−6.8%",
+          "外卖 34.1%，+31.5%",
+          "小程序自提 18.3%，+48.2%",
+          "企业团购 3.9%，+3.1%"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "新来的水，都不在店里",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "type-art",
+        "job": "四股水汇成一条河，每股有多宽就是多少营收；只有堂食这股有一截拐走"
+      }
+    },
+    {
+      "id": "04_stores",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "末位 38 家直营门店日均 146 杯，合计亏损 1,240 万元。",
+      "content_units": [
+        "u10"
+      ],
+      "fit_reason": "直营利润从上往下流，走到一半被拐走三成，剩下的变窄。",
+      "content": {
+        "headline": "38 家店，冲走三成直营利润",
+        "support": [
+          "万元，合计亏损",
+          "末位 38 家直营店，日均只卖 146 杯",
+          "全网平均是 312 杯，不到一半"
+        ]
+      },
+      "hierarchy": [
+        "river-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "river-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "这 38 家里有 29 家开在写字楼底商，工作日午后没人。问题不是不努力，是位置。",
+      "copy": {
+        "headline": "38 家店，冲走三成直营利润",
+        "hero": "1,240",
+        "support": [
+          "万元，合计亏损",
+          "末位 38 家直营店，日均只卖 146 杯",
+          "全网平均是 312 杯，不到一半"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "1,240",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "直营利润从上往下流，走到一半被拐走三成，剩下的变窄"
+      }
+    },
+    {
+      "id": "05_members",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "30 天复购率从 34% 降到 29%，是近两年最低点。",
+      "content_units": [
+        "u13"
+      ],
+      "fit_reason": "一百位会员流过来，会掉头流回来的只有 29 位；上季度还会回来的 5 位，这次拐走了。",
+      "content": {
+        "headline": "一百位会员，三十天后",
+        "support": [
+          "位又回来了，上季度是 34 位",
+          "少回来 5 位",
+          "近两年最低点"
+        ]
+      },
+      "hierarchy": [
+        "river-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "river-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "会员总数还在涨，但来过一次就不再来的人多了。",
+      "copy": {
+        "headline": "一百位会员，三十天后",
+        "hero": "29",
+        "support": [
+          "位又回来了，上季度是 34 位",
+          "少回来 5 位",
+          "近两年最低点"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "29",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一百位会员流过来，会掉头流回来的只有 29 位；上季度还会回来的 5 位，这次拐走了"
+      },
+      "derived": [
+        {
+          "value": "66",
+          "expr": "100 - 34",
+          "from": [
+            "u13"
+          ]
+        },
+        {
+          "value": "5",
+          "expr": "34 - 29",
+          "from": [
+            "u13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06_reasons",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "复购下降的首要原因是新品太少。",
+      "content_units": [
+        "u14"
+      ],
+      "fit_reason": "三道往下漏的水，最宽最长的一道是新品太少。",
+      "content": {
+        "headline": "会员不回来，先怪新品",
+        "support": [
+          "41% 新品太少",
+          "27% 排队时间长",
+          "19% 优惠变少",
+          "所以靠上新，不靠多发券"
+        ]
+      },
+      "hierarchy": [
+        "reasons-diagram",
+        "headline",
+        "support"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "reasons-diagram",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "优惠变少排在最后，所以办法不是多发券，是多上新。",
+      "copy": {
+        "headline": "会员不回来，先怪新品",
+        "hero": "41",
+        "support": [
+          "41% 新品太少",
+          "27% 排队时间长",
+          "19% 优惠变少",
+          "所以靠上新，不靠多发券"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "41",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "type-art",
+        "job": "三道往下漏的水，最宽最长的一道是新品太少"
+      }
+    },
+    {
+      "id": "07_action",
+      "role": "content",
+      "archetype": "process-flow",
+      "message": "改造 38 家低效门店，预计第四季度减亏 600 万元。",
+      "content_units": [
+        "u17"
+      ],
+      "fit_reason": "三十八家店的河分三路：最宽的直走，一路转向新地方，最窄的一路流走。",
+      "content": {
+        "headline": "38 家店，分三路走",
+        "support": [
+          "17 家改成“自提 + 外卖”小店",
+          "12 家迁址",
+          "9 家关闭",
+          "预计第四季度减亏 600 万元"
+        ]
+      },
+      "hierarchy": [
+        "river-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "river-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "就是前面那 38 家，一家不多一家不少。能改的改，位置不对的迁，救不了的关。",
+      "copy": {
+        "headline": "38 家店，分三路走",
+        "hero": "38 家店，分三路走",
+        "support": [
+          "17 家改成“自提 + 外卖”小店",
+          "12 家迁址",
+          "9 家关闭",
+          "预计第四季度减亏 600 万元"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "38 家店，分三路走",
+        "feeling": "权威",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "三十八家店的河分三路：最宽的直走，一路转向新地方，最窄的一路流走"
+      }
+    },
+    {
+      "id": "08_two",
+      "role": "content",
+      "archetype": "two-column-compare",
+      "message": "两周上新拉复购，重谈外卖佣金。",
+      "content_units": [
+        "u17",
+        "u07"
+      ],
+      "fit_reason": "左边的河有一股新水汇进来变宽；右边流走的那股分回三个点。",
+      "content": {
+        "headline": "一条加水，一条堵漏",
+        "support": [
+          "30 天复购率 29%，第四季度目标 33%",
+          "平台佣金率 18%，谈到 15%",
+          "每两周上新一款季节饮品，把会员接回来",
+          "与两家平台重谈佣金，少流走三个点"
+        ]
+      },
+      "hierarchy": [
+        "river-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "river-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "两件事都有数。同时把小程序自提的满减加大，把外卖用户往自提引。",
+      "copy": {
+        "headline": "一条加水，一条堵漏",
+        "hero": "一条加水，一条堵漏",
+        "support": [
+          "30 天复购率 29%，第四季度目标 33%",
+          "平台佣金率 18%，谈到 15%",
+          "每两周上新一款季节饮品，把会员接回来",
+          "与两家平台重谈佣金，少流走三个点"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "一条加水，一条堵漏",
+        "feeling": "权威",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "左边的河有一股新水汇进来变宽；右边流走的那股分回三个点"
+      }
+    },
+    {
+      "id": "09_ask",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "请董事会决策：暂停新开直营门店，批准 2,800 万元改造预算。",
+      "content_units": [
+        "u18"
+      ],
+      "fit_reason": "河拐弯流向老店，原来通往新店的河床干了。",
+      "content": {
+        "headline": "先救老店",
+        "support": [
+          "请董事会今天定两件事",
+          "批准 2,800 万元门店改造预算",
+          "暂停新开直营门店"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "money",
+        "ask",
+        "support",
+        "dry"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "money",
+            "role": "secondary"
+          },
+          {
+            "id": "ask",
+            "role": "supporting"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          },
+          {
+            "id": "dry",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "两件事请今天定。停新开，是为了把钱和人都放到那 38 家店上。",
+      "copy": {
+        "headline": "先救老店",
+        "hero": "先救老店",
+        "support": [
+          "请董事会今天定两件事",
+          "批准 2,800 万元门店改造预算",
+          "暂停新开直营门店"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "先救老店",
+        "feeling": "权威",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "type-art",
+        "job": "河拐弯流向老店，原来通往新店的河床干了"
+      }
+    }
+  ]
+}

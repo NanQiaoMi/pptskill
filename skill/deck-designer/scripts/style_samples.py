@@ -5159,6 +5159,70 @@ def _flagship_slip_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_taper_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    from stream_shapes import back, flow, split  # noqa: PLC0415 - only this style draws with it
+
+    p = _palette(style)
+    for size, rows in ((168, 2), (136, 2), (104, 3), (80, 4), (64, 5)):  # as big as the river is wide
+        title = _wrap_text(sample.title, 850, size, max_lines=9)
+        if len(title) <= rows and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 850, size, max_lines=rows)
+    top, wide, off = 150, 480, 170
+    river, gate = flow((0, top, 0), wide, [("go", 940)], 0.8)
+    on, out = split(gate, (wide - off, off))
+    rest = flow(back(on, 0.8), wide - off, [("edge", "x", 1280)])[0]
+    lost = flow(out, off, [("right", 36, 90), ("edge", "y", 720)])[0]
+    step = size * 1.22
+    first = top + wide / 2 - step * (len(title) - 1) / 2 + size * 0.36
+    subtitle = _wrap_text(sample.subtitle, 1140, 34, max_lines=2)
+    parts = [
+        _group("back-river", (0, 0, 1280, 720), f'  <path d="{river}{rest}" fill="{p["text"]}"/>\n  <path d="{lost}" fill="{p["accent"]}"/>', extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 890, step * (len(title) - 1) + size * 1.4), _text_lines(56, first, size, p["bg"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, 40, 1172, 46 * len(subtitle) + 4), _text_lines(56, 76, 34, p["text"], subtitle, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_taper_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    names = ("Start", "First", "Second", "Third", "Left") if english else ("开始", "第一关", "第二关", "第三关", "剩下")
+    note = "Width is the value; sample figures" if english else "河宽就是数值；示例数据，仅用于比较风格"
+    title = _wrap_text(sample.points[0] or sample.content_heading, 345, 48, max_lines=6)
+    parts = [
+        _ink_material(style, material="stream", id="river-diagram", box=[40, 0, 850, 720], size=36, total=100, name=names[0], lost=[{"name": n, "value": v} for n, v in zip(names[1:4], (34, 30, 21))], rest={"name": names[4], "value": 15}),
+        _group("headline", (896, 60, 370, 62 * len(title) + 20), _text_lines(900, 110, 48, p["text"], title, line_step=62, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _group("footer", (896, 640, 370, 70), _text_lines(900, 666, 22, p["text"], _wrap_text(note, 330, 22, max_lines=2), line_step=30, weight=500, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_taper_media(style: dict[str, Any], sample: SampleContent) -> str:
+    from stream_shapes import join  # noqa: PLC0415
+
+    p, body = _palette(style), _role_font_stack(style, "body")
+    points = [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1140, 72, max_lines=2)
+    size = 72 if len(title) == 1 else 52
+    if len(points) < 2:
+        streams = f'  <path d="M0 260L1280 260L1280 480L0 480Z" fill="{p["text"]}"/>'
+        rooms = [(0.0, 260.0, 1180.0, 220.0)]
+    else:
+        parts_ = join([1] * len(points), (0, 200, 1224, 520))[1]
+        streams = f'  <path d="{"".join(part.d for part in parts_)}" fill="{p["text"]}"/>'
+        rooms = [part.room for part in parts_]
+    words = []
+    for text, (_, top, reach, wide) in zip(points, rooms):
+        lines = _wrap_text(text, reach - 72, 32, max_lines=2)
+        words.append(_text_lines(56, top + wide / 2 + (12 if len(lines) == 1 else -10), 32, p["bg"], lines, line_step=42, weight=900, font_family=body))
+    parts = [
+        _group("headline", (52, 30, 1176, 150), _text_lines(56, 130 if len(title) == 1 else 88, size, p["text"], title, line_step=66, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _group("streams-diagram", (0, 196, 1280, 524), "\n".join((streams, *words))),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -5189,6 +5253,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "strata": (_flagship_strata_cover, _flagship_strata_data, _flagship_strata_media),
     "balance": (_flagship_balance_cover, _flagship_balance_data, _flagship_balance_media),
     "slip": (_flagship_slip_cover, _flagship_slip_data, _flagship_slip_media),
+    "taper": (_flagship_taper_cover, _flagship_taper_data, _flagship_taper_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
