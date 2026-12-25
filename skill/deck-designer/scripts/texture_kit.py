@@ -90,6 +90,8 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "realign", "box": [...], "object": "parcel", "unit": "单", "titles": ["改造前", "改造后"], "items": [{"name": "拣货", "before": 12, "after": 1}, …]}
     {"material": "stream", "box": [...], "total": 100, "name": "报名费", "lost": [{"name": "平台抽成", "value": 30}], "rest": {"name": "花在跑步上", "value": 70}}      # one wide river, as wide as the value; what is lost turns off, in = out + lost
     {"material": "confluence", "box": [...], "unit": "万元", "items": [{"name": "外卖", "value": 6350}, {"name": "堂食", "value": 8120}]}   # 2–6 streams that lie down side by side into one river
+    {"material": "doors", "box": [...], "unit": "人", "shadow": "paper", "items": [{"name": "路过", "value": 240}, …]}   # 2–5 openings, one inside the other; the area of each is its value, the last one is lit
+    {"material": "litwindows", "box": [...], "count": 52, "dark": 3, "columns": 13, "shadow": "paper"}   # one window is one; "shadow" names a filter of the page (`paper_shapes.shadow_defs()`), leave it out for flat paper
     {"material": "assemble", "box": [...], "count": 5, "rows": ["◜◝◤", "■■·"], "marks": ["aaf", "ab·"]}   # "loose": true takes the same blocks apart
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
@@ -4174,6 +4176,93 @@ def draw_confluence(s: Sheet) -> None:
         s.text(left + 56, top + wide / 2 + size * 0.36 if inside else top + wide + size * 1.1, words, size, _river_words(s, fill) if inside else s.theme.text, 900)
 
 
+# ---------------------------------------------------------------- sheets of paper with light behind
+
+
+def _paper_shadow(s: Sheet) -> str:
+    name = str(s.raw.get("shadow") or "")
+    if name and not re.fullmatch(r"[a-z][a-z0-9-]*", name):
+        raise TextureError("shadow 要是页面里纸影的名字，例如 paper")
+    return f' filter="url(#{name})"' if name else ""
+
+
+def _mix(a: str, b: str, t: float) -> str:
+    return "#" + "".join(f"{round(int(a[i:i + 2], 16) * (1 - t) + int(b[i:i + 2], 16) * t):02X}" for i in (1, 3, 5))
+
+
+def draw_doors(s: Sheet) -> None:
+    """How many get further in: openings one inside the other, each as large as its number, light in the last."""
+    import chart_kit  # noqa: PLC0415 - chart_kit draws bars with this module
+    import paper_shapes as ps  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items = s.raw.get("items")
+    if not isinstance(items, list):
+        raise TextureError("items 要是 2–5 项，从外到里，每项有 name 和 value")
+    pairs = [_strip_label(item, ("value",), "items") for item in items]
+    names, values, unit = [n for n, _ in pairs], [v[0] for _, v in pairs], str(s.raw.get("unit") or "")
+    x, y, w, h = s.box
+    size, wide = s.number("size", 30, 24, 40), min(w, h * 1.1)
+    try:
+        doors = ps.nested(values, (x + (w - wide) / 2, y, wide, h))
+        shapes = [ps.arch(*d) for d in doors]
+    except ps.PaperError as error:
+        raise TextureError(str(error)) from None
+    surface, last, shadow = s.surface or s.theme.context, len(doors) - 1, _paper_shadow(s)
+    cx, ground = doors[0][0], doors[0][1]
+    steps = (surface, s.theme.rule, s.accent, _mix(s.accent, s.theme.text, 0.7))  # paper gets deeper with every door
+    colors = [*({1: steps[2:3], 2: steps[1:3]}.get(last) or steps[:last]), ps.LIGHT]
+    s.fill(shapes[-1], colors[-1])
+    for i in range(last - 1, -1, -1):  # a ring of paper: its own opening outside, the next one cut out of it
+        s.fill(shapes[i] + shapes[i + 1], colors[i], f' fill-rule="evenodd"{shadow}')
+    for i in range(last):
+        words, top, gap = f"{names[i]} {_amount(values[i])} {unit}".strip(), ground - doors[i][3], doors[i][3] - doors[i + 1][3]
+        r, line = doors[i][2] / 2, top + gap * 0.56 + size * 0.36
+        reach = r - (line - size * 0.86 - top)
+        chord = 2 * math.sqrt(max(0.0, r * r - max(0.0, reach) ** 2))
+        if gap < size * 1.35 or text_width(words, size, bold=True) > chord * 0.92:
+            raise TextureError(f"“{names[i]}”这一道太窄，写不下字；放大 box、缩短名字，或改用条形图")
+        s.text(cx, line, words, size, max((s.theme.text, s.theme.bg), key=lambda c: chart_kit.contrast(c, colors[i])), 700, "middle")
+    big, inner = str(_amount(values[-1])), doors[-1]
+    number = min(120.0, inner[2] * 0.62 / max(0.1, text_width(big, 1, bold=True)), inner[3] * 0.34)
+    under = f"{names[-1]}"
+    if number < 34 or text_width(under, size, bold=True) > inner[2] * 0.94:
+        raise TextureError("最里面那道门太小，写不下数字；放大 box，或改用条形图")
+    s.text(cx, ground - size * 2.25, big, number, s.theme.text, 900, "middle")
+    s.text(cx, ground - size * 0.85, under, size, s.theme.text, 700, "middle")
+
+
+def draw_litwindows(s: Sheet) -> None:
+    """How many of the whole were kept: a house front with one window for each; the missed ones are dark and shut."""
+    import paper_shapes as ps  # noqa: PLC0415
+
+    count, dark = s.raw.get("count"), s.raw.get("dark", 0)
+    where = s.raw.get("which")  # which windows are dark, counted from 1
+    if isinstance(count, bool) or not isinstance(count, int) or isinstance(dark, bool) or not isinstance(dark, int) or not 0 <= dark <= count:
+        raise TextureError("count 是一共几扇窗，dark 是暗着的几扇，都要是整数")
+    if where is None:
+        where = [int((i + 0.5) * count / dark) + 1 for i in range(dark)]
+    if not isinstance(where, list) or len(set(where)) != dark or any(isinstance(i, bool) or not isinstance(i, int) or not 1 <= i <= count for i in where):
+        raise TextureError("which 要写清暗着的是第几扇，个数和 dark 一样")
+    x, y, w, h = s.box
+    columns, roof, eave = int(s.number("columns", max(1, min(count, round(math.sqrt(count * 2.4)))), 1, 40)), h * 0.26, w * 0.07
+    wall = (x + eave, y + roof - 8, w - 2 * eave, h - roof + 8)
+    try:
+        panes = ps.windows(count, columns, (wall[0] + 14, wall[1] + 22, wall[2] - 28, wall[3] - 40))
+    except ps.PaperError as error:
+        raise TextureError(str(error)) from None
+    box = lambda a, b, c, d: ps.ring([(a, b), (a + c, b), (a + c, b + d), (a, b + d)])  # noqa: E731
+    shut = set(where)
+    lit = [p for i, p in enumerate(panes, 1) if i not in shut]
+    s.fill(box(wall[0] + 6, wall[1] + 6, wall[2] - 12, wall[3] - 12), s.theme.text)
+    if lit:
+        s.fill("".join(box(a - 3, b - 3, c + 6, d + 6) for a, b, c, d in lit), ps.LIGHT)
+    s.fill(ps.sheet(box(*wall), *(box(*p) for p in panes)), s.accent, f' fill-rule="evenodd"{_paper_shadow(s)}')
+    if shut:  # a closed shutter: a bar across, so dark is not the only sign
+        s.fill("".join(box(a, b + d * 0.44, c, d * 0.12) for i, (a, b, c, d) in enumerate(panes, 1) if i in shut), s.accent)
+    s.fill(ps.ring([(x, y + roof), (x + w / 2, y), (x + w, y + roof)]), _mix(s.accent, s.theme.text, 0.6), _paper_shadow(s))
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
     "scissor": draw_scissor, "ridges": draw_ridges, "calm": draw_calm, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
@@ -4184,7 +4273,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "tiles": draw_tiles, "assemble": draw_assemble,
     "layers": draw_layers, "shaft": draw_shaft,
     "mobile": draw_mobile, "counterweight": draw_counterweight,
-    "offset": draw_slip, "realign": draw_realign,
+    "offset": draw_slip, "realign": draw_realign, "doors": draw_doors, "litwindows": draw_litwindows,
     "stream": draw_stream, "confluence": draw_confluence,
 }
 
@@ -4298,6 +4387,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
         {"name": "拉新广告", "value": 34}, {"name": "平台抽成", "value": 30}, {"name": "衣服奖牌", "value": 21}]}),
     "confluence": ("四股水，汇成一条河", {"unit": "万元", "focus": "堂食", "box": [0, 150, 1220, 560], "items": [
         {"name": "堂食", "value": 8120}, {"name": "外卖", "value": 6350}, {"name": "小程序自提", "value": 3410}, {"name": "企业团购", "value": 720}]}),
+    "doors": ("每六个路过的人，一个留到熄灯", {"unit": "人", "box": [320, 130, 640, 560], "items": [
+        {"name": "路过", "value": 240}, {"name": "推门进来", "value": 150}, {"name": "坐下翻书", "value": 96}, {"name": "读到熄灯", "value": 42}]}),
+    "litwindows": ("五十二周，亮了四十九周", {"count": 52, "dark": 3, "which": [9, 22, 38], "columns": 13, "box": [330, 140, 620, 540]}),
     "assemble": ("二十二块，拼成一只鸟", {"count": 22, "box": [140, 160, 1000, 450], "eye": [6, 1], "rows": ["·····◜◝·", "◣·◜◜·■■◤", "◥■■■■■··", "·◟■■■■◞·", "···◝·◝··"], "marks": ["·····bb·", "a·aa·bbf", "aaaaab··", "·aaaabb·", "···a·b··"]}),
     "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),

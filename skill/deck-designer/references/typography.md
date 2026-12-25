@@ -121,7 +121,7 @@ SVG 1.1 没有自动换行引擎，所有多行文本都依赖作者通过 `<tsp
 
 ---
 
-## 5. 三十套旗舰风格字体配对表与 SVG `font-family` 写法
+## 5. 三十一套旗舰风格字体配对表与 SVG `font-family` 写法
 
 > **极其重要的 CSS/SVG 语法规则（Wave 0 实测踩坑结论）**：
 > 凡是字体家族名包含**空格或数字**（尤其是 **`'Source Serif 4'`**），在 SVG `font-family` 属性中**必须使用单引号包裹**！
@@ -161,6 +161,7 @@ SVG 1.1 没有自动换行引擎，所有多行文本都依赖作者通过 `<tsp
 | **`balance`** | 悬挂：天蓝底、深蓝与奶白重物 | `Inter, 'Noto Sans SC', 'PingFang SC', sans-serif` | `Inter, 'Noto Sans SC', 'PingFang SC', sans-serif` | `Inter, 'Noto Sans SC', sans-serif` | 标题、数字 `900`；说明 `700`；注脚 `500`；字写在大圆和牌子里 |
 | **`slip`** | 错位：冷灰底、近黑实物 | `Inter, 'Noto Sans SC', 'PingFang SC', sans-serif` | `Inter, 'Noto Sans SC', 'PingFang SC', sans-serif` | `Inter, 'Noto Sans SC', sans-serif` | 标题、数字 `900`；说明 `700`；注脚 `500`；标题写在没推开的那一条里 |
 | **`taper`** | 宽流：深青岸、奶白宽河 | `Inter, 'Noto Sans SC', 'PingFang SC', sans-serif` | `Inter, 'Noto Sans SC', 'PingFang SC', sans-serif` | `Inter, 'Noto Sans SC', sans-serif` | 标题、数字 `900`；说明 `700`；注脚 `500`；河多宽字就能多大 |
+| **`paperlight`** | 纸雕光影：奶油到深酒红的层叠纸 | `'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif` | `'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif` | `Inter, 'Noto Sans SC', sans-serif` | 标题、数字 `900`；说明 `500–700`；注脚 `400`；一行字落在同一张纸上 |
 | **`riso-duotone`** | 孔版双色：两墨叠印、网点、窄斜大标题 | `'Smiley Sans Oblique', 'Noto Sans SC', 'SimHei', sans-serif` | `'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif` | `'Smiley Sans Oblique', 'Noto Sans SC', sans-serif` | 得意黑一律 `400`；正文 `400`，标签可 `500`–`700` |
 
 > **光学尺寸提示**：若在自定义实验中使用 `Source Serif 4 Display`，仅限 ≥ 36px 的大标题；`< 28px` 的正文与图注一律使用正文版 `'Source Serif 4'` 或无衬线 `'Inter', 'Noto Sans SC'`，避免小号高对比衬线笔画过细发虚。

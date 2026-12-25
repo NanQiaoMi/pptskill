@@ -5223,6 +5223,88 @@ def _flagship_taper_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _paperlight_defs() -> str:
+    import paper_shapes as ps  # noqa: PLC0415 - only this style draws with it
+
+    lamp = "".join(f'<stop offset="{at}" stop-color="{color}" stop-opacity="{alpha}"/>' for at, color, alpha in ((0, ps.GLOW, 1), (0.4, ps.LIGHT, 0.8), (1, "#FF8A4A", 0)))
+    return f'{ps.shadow_defs()}<radialGradient id="lamp" cx="0.5" cy="0.5" r="0.5">{lamp}</radialGradient>'
+
+
+def _paperlight_house(x: float, y: float, k: float) -> str:
+    import paper_shapes as ps  # noqa: PLC0415 - only this style draws with it
+
+    paint = {"chimney": "#FFF3DC", "wall": "#FFF3DC", "roof": ps.LAYERS[4], "light": "#FFB648", "bars": "#FFF3DC"}
+    small = ' filter="url(#paper-small)"'
+    return "".join(f'<path d="{d}" fill="{paint[name]}"{small if name in ("wall", "roof") else ""}/>' for name, d in ps.house(x, y, k).items())
+
+
+def _flagship_paperlight_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import paper_shapes as ps  # noqa: PLC0415 - only this style draws with it
+
+    p = _palette(style)
+    for size, rows in ((112, 2), (88, 3), (72, 4), (56, 6)):
+        title = _wrap_text(sample.title, 520, size, max_lines=9)
+        if len(title) <= rows and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 520, size, max_lines=rows)
+    step, subtitle = size * 1.25, _wrap_text(sample.subtitle, 500, 30, max_lines=2)
+    holes, (cx, cy) = ps.cavern(970, 360, 330, 300, 6), (980, 400)
+    art = [f'<path d="{ps.ring([(640, 40), (1280, 40), (1280, 690), (640, 690)])}" fill="{ps.LAYERS[7]}"/>', f'<circle cx="{cx}" cy="{cy}" r="170" fill="url(#lamp)"/>', _paperlight_house(cx, cy + 62, 0.86)]
+    for k in range(5, -1, -1):
+        low = max(holes[k], key=lambda q: q[1])
+        trees = "".join(ps.pine(low[0] + dx, low[1] + 22, h) for dx, h in ((-60 - 26 * (5 - k), 52 + 9 * (5 - k)), (62 + 22 * (5 - k), 44 + 11 * (5 - k))))
+        art.append(f'<path d="{trees}" fill="{ps.LAYERS[k]}" filter="url(#paper-small)"/>')
+        art.append(f'<path d="{ps.sheet(ps.page(1340), ps.smooth(holes[k]))}" fill="{ps.LAYERS[k]}" fill-rule="evenodd" filter="url(#paper)"/>')
+    parts = [
+        _group("back-paper", (0, 0, 1280, 720), "\n".join(art), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, 76, 560, step * (len(title) - 1) + size * 1.4), _text_lines(60, 76 + size, size, p["text"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (56, 676 - 42 * len(subtitle), 540, 42 * len(subtitle) + 10), _text_lines(60, 664 - 42 * (len(subtitle) - 1), 30, p["text"], subtitle, line_step=42, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts), defs=_paperlight_defs())
+
+
+def _flagship_paperlight_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    names = ("Passed by", "Came in", "Sat down", "Stayed") if english else ("路过", "进来", "坐下", "留下")
+    note = "Each opening is as large as its number. Sample figures" if english else "门洞面积就是人数；示例数据，仅用于比较风格"
+    title = _wrap_text(sample.points[0] or sample.content_heading, 430, 52, max_lines=6)
+    parts = [
+        _ink_material(style, material="doors", id="doors-diagram", box=[570, 56, 650, 604], shadow="paper", items=[{"name": n, "value": v} for n, v in zip(names, (240, 150, 96, 42))]),
+        _group("back-ground", (0, 660, 1280, 60), f'<path d="{"M0 660L1280 660L1280 720L0 720Z"}" fill="{p["surface"]}" filter="url(#paper-small)"/>', extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, 70, 470, 70 * len(title) + 14), _text_lines(60, 122, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _group("footer", (56, 676, 700, 36), _text(60, 700, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts), defs=_paperlight_defs())
+
+
+def _flagship_paperlight_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import paper_shapes as ps  # noqa: PLC0415 - only this style draws with it
+
+    p, body = _palette(style), _role_font_stack(style, "body")
+    points = [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 760, 64, max_lines=2)
+    size = 64 if len(title) == 1 else 50
+    if size == 50:
+        title = _wrap_text(sample.content_heading, 800, size, max_lines=2)
+    slopes = [([(0, 330), (260, 340), (560, 318), (820, 262), (1040, 236), (1280, 226)], ps.LAYERS[2], p["text"]),
+              ([(0, 452), (300, 436), (620, 452), (960, 424), (1280, 440)], ps.LAYERS[5], "#FFF3DC"),
+              ([(0, 578), (320, 590), (700, 570), (1280, 584)], ps.LAYERS[7], "#FFF3DC")]
+    art = ['<circle cx="1050" cy="190" r="220" fill="url(#lamp)"/>', _paperlight_house(1060, 242, 1.05)]
+    for (line, color, _), trees in zip(slopes, (((1170, 238, 110), (1218, 236, 78)), ((1130, 436, 84), (1180, 438, 112), (1232, 440, 70)), ((1090, 580, 74), (1144, 582, 104)))):
+        art.append(f'<path d="{"".join(ps.pine(x, y + h * 0.12, h) for x, y, h in trees)}" fill="{color}" filter="url(#paper-small)"/>')
+        art.append(f'<path d="{ps.slope(line)}" fill="{color}" filter="url(#paper)"/>')
+    parts = [
+        _group("back-hills", (0, 0, 1280, 720), "\n".join(art), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, 56, 800, 150), _text_lines(60, 126 if len(title) == 1 else 108, size, p["text"], title, line_step=66, weight=900, font_family=_role_font_stack(style, "heading"))),
+    ]
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 940, 30, max_lines=2)
+        y = (392, 516, 646)[i]
+        parts.append(_group(f"point-{i + 1}", (56, y - 32, 990, 40 * len(lines) + 6), _text_lines(60, y, 30, slopes[i][2], lines, line_step=40, weight=700, font_family=body)))
+    return _svg_document(style, sample, "content", "\n".join(parts), defs=_paperlight_defs())
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -5254,6 +5336,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "balance": (_flagship_balance_cover, _flagship_balance_data, _flagship_balance_media),
     "slip": (_flagship_slip_cover, _flagship_slip_data, _flagship_slip_media),
     "taper": (_flagship_taper_cover, _flagship_taper_data, _flagship_taper_media),
+    "paperlight": (_flagship_paperlight_cover, _flagship_paperlight_data, _flagship_paperlight_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

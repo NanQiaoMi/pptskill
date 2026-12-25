@@ -51,6 +51,7 @@ FLAGSHIP_NAMES = (
     "balance",
     "slip",
     "taper",
+    "paperlight",
 )
 
 LEGACY_NAMES = (
@@ -416,6 +417,20 @@ EXPECTED_FLAGSHIP = {
         "cjk": "Noto Sans SC",
         "motion": "material",
         "dna_doc": "references/styles/taper.md",
+    },
+    "paperlight": {
+        "visual_style": "paper-cut",
+        "mode": "narrative",
+        "bg": "#FBEFE0",
+        "text": "#5A1F33",
+        "muted": "#7A2B40",
+        "accent": "#B14447",
+        "surface": "#F9DCC0",
+        "border": "#EC9670",
+        "latin": "Inter",
+        "cjk": "Noto Serif SC",
+        "motion": "material",
+        "dna_doc": "references/styles/paperlight.md",
     },
     "ink-space": {
         "visual_style": "ink-notes",
@@ -899,8 +914,10 @@ def test_all_flagship_samples_pass_quality_and_forbidden_smoke_checks(tmp_path):
         for slide in candidate["slides"]:
             svg_text = Path(slide["path"]).read_text(encoding="utf-8")
             # No SVG blur/drop-shadow filter hacks
-            assert "<filter" not in svg_text
-            assert "feDropShadow" not in svg_text
+            # paperlight alone may use its two paper shadows, which export as native ones
+            made = set(re.findall(r'<filter id="([^"]+)"', svg_text))
+            assert made <= ({"paper", "paper-small"} if slug == "paperlight" else set())
+            assert svg_text.count("feDropShadow") == len(made)
             assert "feGaussianBlur" not in svg_text
 
             root = ET.fromstring(svg_text)
@@ -1094,6 +1111,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "balance": False,
         "slip": False,
         "taper": False,
+        "paperlight": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

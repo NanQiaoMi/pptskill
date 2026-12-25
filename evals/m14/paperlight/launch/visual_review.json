@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "deck": "m19-paperlight-launch",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-25T14:18:40Z",
+      "reviewer": "agent",
+      "notes": "M20 paperlight 首轮；作者自评，打分前按自动检查和截图改过几轮",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m20/plw/launch/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "paperlight/cover-hero",
+        "02_commute": "paperlight/big-kpi",
+        "03_volume": "paperlight/data-spotlight",
+        "04_claim": "paperlight/statement",
+        "05_quiet": "paperlight/process-flow",
+        "06_battery": "paperlight/big-kpi",
+        "07_result": "paperlight/data-spotlight",
+        "08_price": null,
+        "09_close": "paperlight/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "闭眼的人是全页唯一亮处"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边大片深色，字站得很稳"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "楼群压在洞的下沿，中心对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "112px 两行，副标题 32px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有深红到橙，加一盏灯"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "人和城讲的就是“外面吵、里面静”"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "纸影方向一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "十米外能认出标题和人"
+            }
+          },
+          "overall_note": "均分 4.75。优势：闭眼的人是全页唯一亮处；短板：楼群压在洞的下沿，中心对齐。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "闭眼的人是全页唯一亮处"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_commute": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "72 最大，车头第二"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右两栏分明"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "字左对齐，隧道同心"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "280、52、30px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "深红底只用一种亮色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "车从隧道开来，压迫感是对的"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "隧道就是一层层纸"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "说明 30px，后排略吃力"
+            }
+          },
+          "overall_note": "均分 4.62。优势：72 最大，车头第二；短板：字左对齐，隧道同心。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "72 最大，车头第二"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_volume": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "58% 与三栋楼面积相当，略抢"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左栏留白够"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "窗格整齐，楼底同一条线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "200、52px 两级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有亮窗是黄色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一百扇窗正好亮 58 扇，可以数"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "剪纸楼和封面的城呼应"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "读图说明 22px，后排要用点力"
+            }
+          },
+          "overall_note": "均分 4.62。优势：左栏留白够；短板：58% 与三栋楼面积相当，略抢。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "58% 与三栋楼面积相当，略抢"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_claim": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "耳机在光里，一眼看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "字和耳机各占一半，四周空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三行左对齐，洞心在右栏正中"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "88px 三行，没有多余字"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "深红加奶白"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "全场第一次出现产品"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "三层纸，和前后页同一种影子"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：耳机在光里，一眼看到；短板：耳机在光里，一眼看到。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "耳机在光里，一眼看到"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_quiet": {
+          "archetype": "process-flow",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "三层并列，主角不如别页强"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右半边略空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三行字左对齐，层高相近"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "64 与 34px 两级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "由深到浅对应由吵到静"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "锯齿、缓坡、直线就是降噪"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "层叠纸坡"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "34px 够读"
+            }
+          },
+          "overall_note": "均分 4.38。优势：64 与 34px 两级；短板：三层并列，主角不如别页强。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三层并列，主角不如别页强"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_battery": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "40 最大，但充电盒也很重"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左栏四层字，比别页挤"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "盒子与字栏间距略紧"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "260、52、30、28px，级数偏多"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "最亮的 11 扇要细看才分得出"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四十扇窗可以数"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "窗和第 3 页同一种画法"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "窗的明暗差在远处偏小"
+            }
+          },
+          "overall_note": "均分 4.12。优势：四十扇窗可以数；短板：40 最大，但充电盒也很重。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "40 最大，但充电盒也很重"
+          },
+          "page_avg": 4.12,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_result": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "人和 −23% 分量接近"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "四周空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "门同心，字左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "168、52、30px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "一圈砖红就是降下来的量"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "门洞面积是真比例，人是封面那个人"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "门洞与纸影"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "说明 30px"
+            }
+          },
+          "overall_note": "均分 4.62。优势：四周空；短板：人和 −23% 分量接近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "人和 −23% 分量接近"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_price": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "799 与三扇门分量接近"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上下留白够"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三门等距；左栏单位与数字有一点错落"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "176、64、30px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "灰和蓝是产品自己的颜色，面积很小"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "三种颜色一眼分清"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "门洞延续前页"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "价格和日期远处清楚"
+            }
+          },
+          "overall_note": "均分 4.62。优势：上下留白够；短板：799 与三扇门分量接近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "799 与三扇门分量接近"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "人在正中发亮处"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边字，右边画"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题三行左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "64px 三行"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "全页最亮的一张"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "和封面同一个人，周围从深变浅"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "同一套纸和影子"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：人在正中发亮处；短板：标题三行左对齐。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "人在正中发亮处"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 9,
+        "passing_slides": 9,
+        "failing_slides": 0,
+        "deck_avg": 4.62,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

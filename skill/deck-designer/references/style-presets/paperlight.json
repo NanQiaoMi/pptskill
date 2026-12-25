@@ -1,0 +1,176 @@
+{
+  "name": "纸雕光影",
+  "description": "一层层彩纸往里挖，每层有真实的纸影，最深处亮着一盏灯；挖掉多大就是有多少。",
+  "preset": "paperlight",
+  "tier": "flagship",
+  "dna_doc": "references/styles/paperlight.md",
+  "engine": {
+    "visual_style": "paper-cut",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#FBEFE0",
+    "text": "#5A1F33",
+    "muted": "#7A2B40",
+    "accent": "#B14447",
+    "surface": "#F9DCC0",
+    "border": "#EC9670"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Serif SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 28,
+    "roles": {
+      "display": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.25,
+        "size_px": 112
+      },
+      "heading": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.25,
+        "size_px": 60
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 500,
+        "size_px": 28,
+        "line_height": 1.5
+      },
+      "numeric": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.0,
+        "size_px": 240
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 400,
+        "size_px": 22,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "一整张纸一个图形，中间挖洞或顶边剪成坡；同一方向的柔和纸影，由浅到深六到八层；不描边、不加纸纹、不用圆角卡片",
+  "image_direction": "Layered paper-cut light box of one single real place or thing from the material: six to eight stacked sheets of plain coloured paper with openings cut into them, from cream (#FBEFE0) outside through peach and terracotta to deep plum (#4A1D36) inside, one warm lamp light (#FFC46A) behind the deepest sheet, soft shadows all falling to the lower right, no outlines, no paper texture, no people's faces, no lettering or watermarks, not in the manner of any named artist.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "一层纸一个洞，越往里颜色越深，最里面亮着一盏灯",
+    "挖掉多大就是有多少：洞的面积、亮着的窗数按数值来",
+    "坡和树林一层压一层，字写在露出来的那层纸上",
+    "灯光一页只有一处，亮的地方就是这页要说的",
+    "立体书、门、窗、山坡轮着用，不要页页都是同心的洞"
+  ],
+  "forbidden": [
+    "禁止没有光源方向的阴影：所有纸影一律落向右下",
+    "禁止给文字加阴影、描边或发光",
+    "禁止一页有两处灯光（前后对比、分步亮起除外）",
+    "禁止洞的大小和标的数对不上",
+    "禁止纸纹、噪点、撕边和高光",
+    "禁止页页都是一圈套一圈",
+    "禁止正文小于 22px、注脚和读图说明小于 22px"
+  ],
+  "motion_language": "material",
+  "reference_images": [],
+  "kit": {
+    "order": 31,
+    "summary": "一层层彩纸往里挖，深处亮着一盏灯，适合品牌故事、阅读与公益、夜间与居住、逐层深入的内容",
+    "chart": {
+      "context": "#EC9670",
+      "context_line": "#EC9670",
+      "context_ramp": [
+        "#7A2B40",
+        "#D96A52",
+        "#F5BE98",
+        "#F9DCC0"
+      ],
+      "bar_max": 64.0,
+      "rx": 0.0,
+      "focus_size": 36.0,
+      "line_width": 6.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 2.0,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "circle",
+      "link_width": 3
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: layered paper-cut light boxes in the same eight sheet colours from cream to deep plum, one warm lamp in the deepest layer, shadows falling to the lower right, no outlines, no texture, no text",
+    "recommend": {
+      "inward": 5,
+      "case-study": 0.5,
+      "some-data": 0,
+      "few-numbers": 0.5,
+      "exec-report": -2,
+      "keynote": 1,
+      "tone-reflective": 1,
+      "product-launch": 0.5,
+      "training": -1,
+      "pitch": -1,
+      "tech-talk": -2,
+      "history": 0.5,
+      "outlook": -1,
+      "change": -0.5,
+      "shares": -0.5,
+      "process": -1,
+      "service": -0.5,
+      "culture": 1,
+      "nature": 1,
+      "gala": 0,
+      "game": -1,
+      "howto": -2.5,
+      "method": -1,
+      "community": 1,
+      "people": 0,
+      "single": 0,
+      "school": 1,
+      "young": 0.5,
+      "growth": 0,
+      "mend": 0,
+      "modules": -1,
+      "origin": -0.5,
+      "funnel": 0,
+      "deviation": -1.5,
+      "formal": -4.5,
+      "dense-data": -2.5,
+      "quotes": 0.5,
+      "tone-warm": 1.5,
+      "tone-dramatic": 0.5,
+      "tone-instructional": -1,
+      "tone-rigorous": -1,
+      "no-images": 1,
+      "concentration": -1
+    }
+  }
+}

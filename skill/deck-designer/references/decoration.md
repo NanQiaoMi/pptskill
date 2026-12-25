@@ -10,6 +10,7 @@
 > - **`editorial-magazine`、`swiss-data`**：**严禁**使用 `<radialGradient>` 环境光晕、线性卡片渐变与 `feDropShadow` 阴影。
 > - **`keynote-apple`**：**严禁**卡片容器、硬边框、阴影与装饰性光晕（坚持扁平浅银灰画廊舞台）。
 > - **`cn-launch-stage`**：允许在主数字或 3D 主视觉正后方放 1 枚受控径向冷光与地平线光带（见风格 DNA §3）；禁止给抠图或卡片加矩形投影。
+> - **`paperlight`**：允许一处灯光用径向渐变，允许纸影（`paper`、`paper-small` 两种，方向一致）；不允许卡片渐变和文字阴影。
 > - 以下卡片渐变与投影配方**仅限明确允许渐变/阴影/卡片的经典预设（`tier: "legacy"`）**。
 
 严禁使用 CSS `<style>` 或 `class`；所有允许使用的渐变与柔影全部写在根 `<svg>` 的 `<defs>` 内并用 `url(#id)` 引用。
@@ -124,7 +125,7 @@ $PY "$SKILL_DIR/scripts/asset_kit.py" place "$DECK" --recipe 02=hero-object  # �
 
 主角物件可以动：`motion_plan.py suggest --write` 会给它加上 `visual` 角色（淡入，再很慢地推近）；相邻页用 `carry` 复用同一素材时，会配成 Morph。柔光是单独的 `<组 id>-glow`，始终静止。
 
-接触阴影不提供：30 套旗舰风格都不允许。
+抠图素材的接触阴影不提供：31 套旗舰风格都不允许。`paperlight` 的纸影是另一回事：它由 `paper_shapes.shadow_defs()` 写进 `<defs>`，只加在整张纸和剪出来的小物件上，不加在图片和文字上。
 
 ### 5.3 脚本写出的 SVG
 

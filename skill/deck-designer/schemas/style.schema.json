@@ -546,6 +546,9 @@
             "concentration": {
               "type": "number"
             },
+            "inward": {
+              "type": "number"
+            },
             "deviation": {
               "type": "number"
             },
