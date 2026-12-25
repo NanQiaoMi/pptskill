@@ -52,6 +52,7 @@ FLAGSHIP_NAMES = (
     "slip",
     "taper",
     "paperlight",
+    "guilloche",
 )
 
 LEGACY_NAMES = (
@@ -431,6 +432,20 @@ EXPECTED_FLAGSHIP = {
         "cjk": "Noto Serif SC",
         "motion": "material",
         "dna_doc": "references/styles/paperlight.md",
+    },
+    "guilloche": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#F1F2E8",
+        "text": "#17463B",
+        "muted": "#356D5C",
+        "accent": "#A63A2A",
+        "surface": "#E3E8DA",
+        "border": "#9DB8AB",
+        "latin": "Inter",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/guilloche.md",
     },
     "ink-space": {
         "visual_style": "ink-notes",
@@ -1112,6 +1127,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "slip": False,
         "taper": False,
         "paperlight": False,
+        "guilloche": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

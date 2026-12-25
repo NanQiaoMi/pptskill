@@ -5305,6 +5305,74 @@ def _flagship_paperlight_media(style: dict[str, Any], sample: SampleContent) -> 
     return _svg_document(style, sample, "content", "\n".join(parts), defs=_paperlight_defs())
 
 
+_GUILLOCHE_DEFS = '<linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7FB3A2"/><stop offset="0.45" stop-color="#D9B26A"/><stop offset="0.75" stop-color="#D98B78"/><stop offset="1" stop-color="#7FB3A2"/></linearGradient>'
+
+
+def _guilloche_line(d: str, color: str, width: float = 0.9, extra: str = "") -> str:
+    return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}"{extra}/>'
+
+
+def _flagship_guilloche_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import engrave_shapes as es  # noqa: PLC0415 - only this style draws with it
+
+    p = _palette(style)
+    for size, rows in ((104, 2), (88, 3), (72, 4), (56, 6)):
+        title = _wrap_text(sample.title, 510, size, max_lines=9)
+        if len(title) <= rows and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 510, size, max_lines=rows)
+    step, subtitle, cx, cy = size * 1.28, _wrap_text(sample.subtitle, 500, 30, max_lines=2), 950, 360
+    top = 330 - step * (len(title) - 1) / 2
+    below = top + step * (len(title) - 1) + 74
+    art = [
+        f'<circle cx="{cx}" cy="{cy}" r="316" fill="{p["bg"]}"/>', _guilloche_line(es.rosette(cx, cy, 250, 58, 12, 18), p["text"]),
+        _guilloche_line(es.rosette(cx, cy, 176, 42, 10, 16, 0.12), p["muted"]), _guilloche_line(es.rosette(cx, cy, 112, 32, 8, 14), p["accent"], 1),
+    ]
+    parts = [
+        _group("back-underprint", (0, 0, 1280, 720), _guilloche_line(es.underprint(30, 8, 430), "url(#rainbow)", 1, ' stroke-opacity="0.5"'), extra_attrs='data-pptx-role="decoration"'),
+        _group("back-rosette", (634, 44, 632, 632), "\n".join(art), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, top - size, 566, step * (len(title) - 1) + size * 1.4), _text_lines(60, top, size, p["text"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (56, below - 30, 540, 42 * len(subtitle) + 4), _text_lines(60, below, 30, p["text"], subtitle, line_step=42, weight=500, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts), defs=_GUILLOCHE_DEFS)
+
+
+def _flagship_guilloche_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "One thread is ten people. Red: those who came in the first year. Sample figures" if english else "一根线是十个人，红线是第一年就来的；示例数据，仅用于比较风格"
+    items = [{"name": f"Year {i}" if english else f"第 {i} 年", "value": v} for i, v in enumerate((30, 80, 120, 190, 260, 340, 410), 1)]
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 56, max_lines=2)
+    parts = [
+        _group("headline", (56, 56, 1168, 74 * len(title) + 16), _text_lines(60, 112, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="weave", id="weave-diagram", box=[72, 220, 1136, 420], per=10, focus=3, show=[0, 2, 4, 6], unit="" if english else "人", items=items),
+        _group("footer", (56, 664, 1168, 36), _text(60, 690, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts), defs=_GUILLOCHE_DEFS)
+
+
+def _flagship_guilloche_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import engrave_shapes as es  # noqa: PLC0415 - only this style draws with it
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 60, max_lines=2)
+    top, art = 270 if len(title) == 1 else 310, []
+    ys = [top + (600 - top) * i / max(1, len(points) - 1) for i in range(len(points))]
+    art.append(_guilloche_line(es.upright(190, top, 720, 4, 1, 150), p["text"], 1.2))
+    for i, y in enumerate(ys):  # one more pass, one denser flower
+        r, last = (44, 54, 66)[i], i == len(ys) - 1
+        art += [f'<circle cx="190" cy="{y:.1f}" r="{r + 5}" fill="{p["bg"]}"/>', _guilloche_line(es.rosette(190, y, r * 0.68, r * 0.32, 8, (2, 7, 16)[i]), p["accent"] if last else p["text"], 1)]
+    parts = [
+        _group("back-thread", (100, top - 72, 180, 792 - top), "\n".join(art), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, 56, 1168, 78 * len(title) + 16), _text_lines(60, 116, 60, p["text"], title, line_step=78, weight=900, font_family=_role_font_stack(style, "heading"))),
+    ]
+    for i, (text, y) in enumerate(zip(points, ys)):
+        lines = _wrap_text(text, 880, 34, max_lines=2)
+        first = y + 12 - 23 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (306, first - 36, 910, 46 * len(lines) + 6), _text_lines(310, first, 34, p["accent"] if i == len(ys) - 1 else p["text"], lines, line_step=46, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts), defs=_GUILLOCHE_DEFS)
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -5337,6 +5405,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "slip": (_flagship_slip_cover, _flagship_slip_data, _flagship_slip_media),
     "taper": (_flagship_taper_cover, _flagship_taper_data, _flagship_taper_media),
     "paperlight": (_flagship_paperlight_cover, _flagship_paperlight_data, _flagship_paperlight_media),
+    "guilloche": (_flagship_guilloche_cover, _flagship_guilloche_data, _flagship_guilloche_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

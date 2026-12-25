@@ -92,6 +92,8 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "confluence", "box": [...], "unit": "万元", "items": [{"name": "外卖", "value": 6350}, {"name": "堂食", "value": 8120}]}   # 2–6 streams that lie down side by side into one river
     {"material": "doors", "box": [...], "unit": "人", "shadow": "paper", "items": [{"name": "路过", "value": 240}, …]}   # 2–5 openings, one inside the other; the area of each is its value, the last one is lit
     {"material": "litwindows", "box": [...], "count": 52, "dark": 3, "columns": 13, "shadow": "paper"}   # one window is one; "shadow" names a filter of the page (`paper_shapes.shadow_defs()`), leave it out for flat paper
+    {"material": "weave", "box": [...], "per": 10, "unit": "位", "focus": 3, "show": [0, 3, 7, 11], "items": [{"name": "第 1 年", "value": 30}, …]}   # numbers that only grow: a thread joins for every ``per``; the width is the number too; the first ``focus`` threads stay in the accent
+    {"material": "stamps", "box": [...], "count": 100, "missing": 3, "columns": 10}   # one laced stamp is one; the ones that never came are open dashed rings, "which" says where
     {"material": "assemble", "box": [...], "count": 5, "rows": ["◜◝◤", "■■·"], "marks": ["aaf", "ab·"]}   # "loose": true takes the same blocks apart
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
@@ -4263,6 +4265,85 @@ def draw_litwindows(s: Sheet) -> None:
     s.fill(ps.ring([(x, y + roof), (x + w / 2, y), (x + w, y + roof)]), _mix(s.accent, s.theme.text, 0.6), _paper_shadow(s))
 
 
+# ---------------------------------------------------------------- fine engraved lines
+
+
+def _stroke(s: Sheet, d: str, color: str, width: float, extra: str = "") -> None:
+    s.parts.append(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width:g}"{extra}/>')
+
+
+def draw_weave(s: Sheet) -> None:
+    """A number that only grows: threads keep joining a band, so both its width and its density are the number."""
+    import engrave_shapes as es  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 3 <= len(items) <= 24:
+        raise TextureError("items 要是 3–24 项，按时间排，每项有 name 和 value")
+    pairs = [_strip_label(item, ("value",), "items") for item in items]
+    per, size, unit, last = s.number("per", 1, 0.001, 1e9), s.number("size", 32, 24, 48), str(s.raw.get("unit") or ""), len(pairs) - 1
+    values, focus = [round(v[0] / per) for _, v in pairs], int(s.number("focus", 0, 0, 80))
+    show = s.raw.get("show", sorted({0, last // 2, last}))
+    if not isinstance(show, list) or not show or any(isinstance(i, bool) or not isinstance(i, int) or not 0 <= i <= last for i in show):
+        raise TextureError("show 是要标出来的第几项，从 0 数起")
+    x, y, w, h = s.box
+    box = (x, y + size * 1.7, w, h - size * 3.6)
+    if box[3] < 80:
+        raise TextureError("box 太矮，织带至少要 80px 高，另外留出上下两行字")
+    try:
+        late, first = es.weave(values, box, focus)
+    except es.EngraveError as error:
+        raise TextureError(str(error)) from None
+    _stroke(s, late, s.theme.text, 1.1)
+    if first:
+        _stroke(s, first, s.accent, 2.4)
+    ends = -1e9
+    for i in sorted(set(show)):
+        left, top, bottom = es.weave_edge(values, box, i)
+        words, name = f"{_amount(pairs[i][1][0])} {unit}".strip(), pairs[i][0]
+        anchor = "start" if i == 0 else "end" if i == last else "middle"
+        wide = max(text_width(words, size, bold=True), text_width(name, size * 0.8, bold=True))
+        start = left - {"start": 0, "middle": wide / 2, "end": wide}[anchor]
+        if start < ends + 12:
+            raise TextureError(f"“{name}”和前一个标注挤在一起；show 少标几个")
+        ends = start + wide
+        if i:
+            s.fill(es.ring([(left - 0.6, top - 8), (left + 0.6, top - 8), (left + 0.6, bottom + 8), (left - 0.6, bottom + 8)]), s.theme.text)
+        s.text(left, top - size * 0.55, words, size, s.accent if i == 0 and focus else s.theme.text, 900, anchor)
+        s.text(left, y + h - size * 0.3, name, size * 0.8, s.theme.text, 700, anchor)
+
+
+def draw_stamps(s: Sheet) -> None:
+    """How many of the whole came: one laced stamp for each, an open dashed ring for each that did not."""
+    import engrave_shapes as es  # noqa: PLC0415
+
+    count, missing, where = s.raw.get("count"), s.raw.get("missing", 0), s.raw.get("which")
+    if isinstance(count, bool) or not isinstance(count, int) or not 2 <= count <= 120 or isinstance(missing, bool) or not isinstance(missing, int) or not 0 <= missing <= count:
+        raise TextureError("count 是一共几个（2–120），missing 是缺了几个，都要是整数")
+    if where is None:
+        where = [int((i + 0.5) * count / missing) + 1 for i in range(missing)]
+    if not isinstance(where, list) or len(set(where)) != missing or any(isinstance(i, bool) or not isinstance(i, int) or not 1 <= i <= count for i in where):
+        raise TextureError("which 要写清缺的是第几个，个数和 missing 一样")
+    x, y, w, h = s.box
+    columns = int(s.number("columns", max(1, min(count, round(math.sqrt(count * w / h)))), 1, 40))
+    rows = -(-count // columns)
+    cell = min(w / columns, h / rows)
+    r, left, top = cell * 0.38, x + (w - cell * columns) / 2, y + (h - cell * rows) / 2
+    if r < 14:
+        raise TextureError("每一枚太小，看不清花纹；放大 box，或改成一枚代表几个")
+    lobes, strands, came, gone = 6 if r < 40 else 10, 4 if r < 40 else 8, "", ""
+    for i in range(count):
+        cx, cy = left + cell * (i % columns + 0.5), top + cell * (i // columns + 0.5)
+        if i + 1 in where:
+            gone += es.curve(lambda t, a=cx, b=cy: (a + r * 0.94 * math.cos(t), b + r * 0.94 * math.sin(t)), 0, 2 * math.pi, 8) + "Z"
+        else:
+            came += es.rosette(cx, cy, r * 0.62, r * 0.38, lobes, strands)
+    if came:
+        _stroke(s, came, s.theme.text, 1)
+    if gone:
+        _stroke(s, gone, s.accent, 2.4, ' stroke-dasharray="5 5"')
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
     "scissor": draw_scissor, "ridges": draw_ridges, "calm": draw_calm, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
@@ -4273,7 +4354,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "tiles": draw_tiles, "assemble": draw_assemble,
     "layers": draw_layers, "shaft": draw_shaft,
     "mobile": draw_mobile, "counterweight": draw_counterweight,
-    "offset": draw_slip, "realign": draw_realign, "doors": draw_doors, "litwindows": draw_litwindows,
+    "offset": draw_slip, "realign": draw_realign, "doors": draw_doors, "litwindows": draw_litwindows, "weave": draw_weave, "stamps": draw_stamps,
     "stream": draw_stream, "confluence": draw_confluence,
 }
 
@@ -4390,6 +4471,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "doors": ("每六个路过的人，一个留到熄灯", {"unit": "人", "box": [320, 130, 640, 560], "items": [
         {"name": "路过", "value": 240}, {"name": "推门进来", "value": 150}, {"name": "坐下翻书", "value": 96}, {"name": "读到熄灯", "value": 42}]}),
     "litwindows": ("五十二周，亮了四十九周", {"count": 52, "dark": 3, "which": [9, 22, 38], "columns": 13, "box": [330, 140, 620, 540]}),
+    "weave": ("老客，是一根一根织进来的", {"unit": "位", "per": 10, "focus": 3, "show": [0, 3, 7, 11], "box": [96, 190, 1088, 430], "items": [
+        {"name": f"第 {i} 年", "value": v} for i, v in enumerate((30, 50, 80, 120, 150, 190, 220, 260, 300, 340, 380, 410), 1)]}),
+    "stamps": ("赊出去一百笔，还回来九十七笔", {"count": 100, "missing": 3, "which": [27, 58, 84], "columns": 20, "box": [90, 220, 1100, 320]}),
     "assemble": ("二十二块，拼成一只鸟", {"count": 22, "box": [140, 160, 1000, 450], "eye": [6, 1], "rows": ["·····◜◝·", "◣·◜◜·■■◤", "◥■■■■■··", "·◟■■■■◞·", "···◝·◝··"], "marks": ["·····bb·", "a·aa·bbf", "aaaaab··", "·aaaabb·", "···a·b··"]}),
     "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),

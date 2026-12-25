@@ -546,6 +546,9 @@
             "concentration": {
               "type": "number"
             },
+            "credit": {
+              "type": "number"
+            },
             "inward": {
               "type": "number"
             },
