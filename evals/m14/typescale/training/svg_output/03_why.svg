@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#1F35E0"/>
+<g id="loss-diagram" data-pptx-bounds="0 0 1280 720"><text x="2" y="-986" font-size="336" font-weight="900" fill="#FFFFFF" transform="rotate(90)">损失</text><text x="8" y="-910" font-size="36" font-weight="700" fill="#FFFFFF" transform="rotate(90)">没有流程</text><text x="552" y="-640" font-size="56" font-weight="900" fill="#FFFFFF" transform="rotate(90)">损失</text><text x="616" y="664" font-size="36" font-weight="700" fill="#FFFFFF" text-anchor="end">有流程</text><text x="60" y="240" font-size="84" font-weight="900" fill="#FFFFFF">流程不是为了慢<tspan x="60" dy="124">是让损失可控</tspan></text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="56 668 804 34"><text x="60" y="692" font-size="20" font-weight="500" fill="#FFFFFF">损失的大小只是示意</text></g>
+</svg>

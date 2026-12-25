@@ -48,13 +48,17 @@ def _craft(deck: Path, **kwargs) -> dict[str, list[deck_lint.LintFinding]]:
 # ---------------------------------------------------------------- calibration
 
 
+def _limits(style: str) -> dict:
+    preset = json.loads((EXEMPLARS.parent / "style-presets" / f"{style}.json").read_text(encoding="utf-8"))
+    return {**deck_lint.DEFAULT_LINT_CONFIG, **preset.get("lint_overrides", {})}
+
+
 def test_exemplars_trip_no_spacing_or_repeat_rule() -> None:
-    config = deck_lint.DEFAULT_LINT_CONFIG
     files = sorted(EXEMPLARS.glob("*/*.svg"))
-    assert len(files) == 192
+    assert len(files) == 216
     signatures: dict[str, list] = {}
     for path in files:
-        root = ET.parse(path).getroot()
+        root, config = ET.parse(path).getroot(), _limits(path.parent.name)
         assert not page_visuals.crowded_pairs(
             root,
             label_ratio=config["crowding_label_ratio"],
@@ -230,7 +234,7 @@ def test_exemplars_trip_no_whitespace_rule() -> None:
         findings: list[deck_lint.LintFinding] = []
         slide = {"id": path.stem, "role": "content", "archetype": path.stem.split("--")[0]}
         deck_lint._check_visual_craft(
-            [(slide, ET.parse(path).getroot())], dict(deck_lint.DEFAULT_LINT_CONFIG), findings, paper
+            [(slide, ET.parse(path).getroot())], _limits(path.parent.name), findings, paper
         )
         assert findings == [], path
 
@@ -337,3 +341,13 @@ def test_many_marks_merged_into_one_path_are_a_diagram_only_when_named_so():
             '<g id="{}"><path d="' + dots + '" fill="#111111"/></g></svg>')
     assert "diagram" in page_visuals.detect_visuals(ET.fromstring(page.format("people-diagram")))
     assert "diagram" not in page_visuals.detect_visuals(ET.fromstring(page.format("media")))
+
+
+@pytest.mark.parametrize("group,gap,found", [("wall-words", 16, 0), ("wall-words", 4, 1), ("words", 16, 1)])
+def test_rows_of_a_word_wall_may_stand_close(group: str, gap: int, found: int) -> None:
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg"><g id="{group}"><text x="60" y="200" font-size="200" font-weight="900">先说</text>'
+        f'<text x="60" y="{200 + 0.12 * 200 + gap + 0.88 * 100:.0f}" font-size="100" font-weight="900">下次周会</text></g></svg>'
+    )
+    pairs = page_visuals.crowded_pairs(ET.fromstring(svg), label_ratio=0.4, display_ratio=0.2, display_px=72)
+    assert len(pairs) == found

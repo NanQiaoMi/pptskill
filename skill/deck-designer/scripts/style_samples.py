@@ -4789,6 +4789,78 @@ def _flagship_longshadow_media(style: dict[str, Any], sample: SampleContent) -> 
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _shrinking_rows(title: str, width: float, height: float) -> list[tuple[str, float]]:
+    """The title in one to four rows that all fill the width: the fewer words, the larger the row, largest first."""
+    from itertools import combinations  # noqa: PLC0415
+
+    import texture_kit  # noqa: PLC0415 - measures the heavy weight
+
+    tokens = _WORD_TOKEN_RE.findall(re.sub(r"\s+", " ", title).strip())
+    spots = [i for i in range(1, len(tokens)) if not tokens[i].isspace() and tokens[i] not in _NO_LINE_START_PUNCT]
+    best: tuple[float, list[tuple[str, float]]] | None = None
+    for count in range(4):
+        for cut in combinations(spots[:40], count):
+            rows = ["".join(tokens[a:b]).strip() for a, b in zip((0, *cut), (*cut, len(tokens)))]
+            sizes = [min(320.0, width / texture_kit._heavy_width(row)) for row in rows]
+            tall = sum(sizes) * 0.98 + 14 * count
+            if tall > height or any(b > a / 1.12 for a, b in zip(sizes, sizes[1:])):
+                continue
+            smooth = sum(tokens[i - 1] in "，：、。的了是和与" or tokens[i - 1].isspace() for i in cut)
+            score = tall + 40 * smooth - 60 * (count - smooth) - (400 if sizes[-1] < 52 else 0)
+            if best is None or score > best[0]:
+                best = score, list(zip(rows, sizes))
+    return best[1] if best else [(title, min(320.0, width / texture_kit._heavy_width(title)))]
+
+
+def _flagship_typescale_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    p, y = _palette(style), 0.0
+    rows, words = _shrinking_rows(sample.title, 1160, 520), []
+    for i, (text, size) in enumerate(rows):
+        y += size * 0.85 if not i else size * 0.88 + 14
+        color = p["accent"] if i == len(rows) - 1 else p["text"]
+        words.append(_text(56, y, int(size), color, text, weight=900, font_family=_role_font_stack(style, "display")))
+        y += size * 0.1
+    subtitle = _wrap_text(sample.subtitle, 1100, 30, max_lines=2)
+    parts = [
+        _group("headline", (0, 0, 1280, 580), "\n".join(words)),
+        _group("subtitle", (56, 590, 1168, 100), _text_lines(60, 656 - 42 * (len(subtitle) - 1), 30, p["text"], subtitle, line_step=42, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_typescale_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    names = ("Lead", "Product", "Design", "Test", "Intern") if english else ("组长", "产品", "设计", "测试", "实习生")
+    note = "Font size is minutes spoken. Sample figures for style comparison only" if english else "字号就是发言的分钟数；示例数据，仅用于比较风格"
+    items: list[dict[str, Any]] = [{"name": n, "value": v, "label": str(v)} for n, v in zip(names, (28, 12, 8, 6, 4))]
+    items[0]["label"] = "28 min" if english else "28 分钟"
+    parts = [
+        _ink_material(style, material="size_words", id="share-diagram", box=[46, 110, 1184, 464] if english else [46, 24, 1184, 550], way="lead", focus=names[4], size=32, gap=20, items=items),
+        _group("headline", (56, 580, 1168, 78), _text(60, 636, 46, p["text"], _one_line(sample.points[0] or sample.content_heading, 1140, 46), weight=900, font_family=_role_font_stack(style, "heading"))),
+        _group("footer", (56, 668, 1168, 34), _text(60, 692, 20, p["text"], note, weight=500, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_typescale_media(style: dict[str, Any], sample: SampleContent) -> str:
+    """Three figures step down the page; what matters first is largest."""
+    p, body = _palette(style), _role_font_stack(style, "body")
+    points = [text for text in sample.points if text][:3]
+    words = []
+    for i, (text, x, y, size) in enumerate(zip(points, (52, 330, 540), (306, 480, 590), (360, 240, 150)), 1):
+        words.append(_text(x, y, size, p["text"], str(i), weight=900, font_family=_role_font_stack(style, "numeric")))
+        left = x + size * 0.72
+        lines = _wrap_text(text, 1190 - left, 30, max_lines=2)
+        words.append(_text_lines(left, y - size * 0.36 - 20 * (len(lines) - 1) + 10, 30, p["text"], lines, line_step=42, weight=700, font_family=body))
+    heading = _one_line(sample.content_heading, 1140, 46)
+    parts = [
+        _group("steps-diagram", (0, 0, 1280, 612), "\n".join(words)),
+        _group("headline", (56, 616, 1168, 78), _text(60, 672, 46, p["accent"], heading, weight=900, font_family=_role_font_stack(style, "heading"))),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -4814,6 +4886,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "linefield": (_flagship_linefield_cover, _flagship_linefield_data, _flagship_linefield_media),
     "figureground": (_flagship_figureground_cover, _flagship_figureground_data, _flagship_figureground_media),
     "longshadow": (_flagship_longshadow_cover, _flagship_longshadow_data, _flagship_longshadow_media),
+    "typescale": (_flagship_typescale_cover, _flagship_typescale_data, _flagship_typescale_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

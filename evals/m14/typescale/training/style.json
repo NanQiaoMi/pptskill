@@ -1,0 +1,177 @@
+{
+  "name": "字号",
+  "description": "整页只有字：字号就是数值，两个数相比，字号之比严格等于数值之比；最大的压住页顶，最小的要凑近看，全部是可以直接改的真文字。",
+  "preset": "typescale",
+  "tier": "flagship",
+  "dna_doc": "references/styles/typescale.md",
+  "engine": {
+    "visual_style": "brutalist",
+    "mode": "showcase"
+  },
+  "palette": {
+    "bg": "#1F35E0",
+    "text": "#FFFFFF",
+    "muted": "#E3E7FF",
+    "accent": "#FFE11A",
+    "surface": "#1626A8",
+    "border": "#A9B5FF"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 56,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Sans SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 36,
+    "roles": {
+      "display": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "size_px": 240,
+        "line_height": 1.0,
+        "tracking": 0
+      },
+      "heading": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "size_px": 64,
+        "line_height": 1.4,
+        "tracking": 0
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 700,
+        "size_px": 36,
+        "line_height": 1.45,
+        "tracking": 0
+      },
+      "numeric": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "size_px": 240,
+        "line_height": 1.0,
+        "tracking": 0
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 500,
+        "size_px": 20,
+        "line_height": 1.4,
+        "tracking": 0
+      }
+    }
+  },
+  "shape_language": "没有图形，只有思源黑体和 Inter 最粗一档的真文字；字横排、竖排、转 90 度或排成严丝合缝的字墙，不描边、不拉伸、不转成轮廓；最大一行 600px，字顶可以压实页顶，任何字不出界",
+  "image_direction": "Flat typographic poster on a plain cobalt blue ground (#1F35E0): one single object from the material cut out in solid white (#FFFFFF), one small part in clear yellow (#FFE11A), nothing else, no letters, no texture, no gradient, no shading, no text or watermarks.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "字号就是数值：两个词的字号之比严格等于数值之比",
+    "最大的字压住页顶，最小的字要凑近看，一页里至少差一倍",
+    "大字的空处住着小字，连起来读是一句话",
+    "几行字各自撑满同一个宽度，拼成一面严丝合缝的字墙",
+    "一两页只剩一行小字，其余全空"
+  ],
+  "forbidden": [
+    "禁止把字转成图形、描边、拉伸或加投影",
+    "禁止字号和数值对不上；字号不表示数值时，注脚写明",
+    "禁止任何字伸出页面；最大一行 600px",
+    "禁止用字号比较差不到一成的数",
+    "禁止做成词云：排布要对齐，先后要分明",
+    "禁止黄色在一份里有两个意思，一页只用在一处",
+    "禁止每页都是左对齐大字加小字",
+    "禁止正文小于 28px 或图注小于 20px"
+  ],
+  "motion_language": "apple",
+  "reference_images": [],
+  "kit": {
+    "order": 23,
+    "summary": "整页只有字，字号严格等于数值，适合调研结果、投票、排名、观点和培训金句",
+    "chart": {
+      "context": "#FFFFFF",
+      "context_line": "#FFFFFF",
+      "context_ramp": [
+        "#FFFFFF",
+        "#C9D1FF",
+        "#A9B5FF",
+        "#0F1C85"
+      ],
+      "bar_max": 72.0,
+      "rx": 0.0,
+      "focus_size": 48.0,
+      "line_width": 10.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 3.0,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "square",
+      "link_width": 6
+    },
+    "centered": false,
+    "vertical_titles": true,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 0,
+    "set_direction": "Shared set: plain cobalt blue page, one solid white object per picture, clear yellow on one small part only, no letters, no texture",
+    "recommend": {
+      "ranking": 5,
+      "keynote": 1,
+      "training": 0.5,
+      "method": 0.5,
+      "case-study": 0,
+      "exec-report": -1,
+      "product-launch": 0,
+      "tech-talk": 0,
+      "pitch": -0.5,
+      "people": 0,
+      "community": -0.5,
+      "culture": -1,
+      "history": -1.5,
+      "young": 0.5,
+      "school": 0,
+      "howto": -2,
+      "process": -1.5,
+      "nature": -2,
+      "game": -1.5,
+      "gala": -1,
+      "formal": -5,
+      "shares": 0.5,
+      "service": -0.5,
+      "mend": -2,
+      "growth": -1,
+      "change": -0.5,
+      "dense-data": -2.5,
+      "some-data": 0.5,
+      "few-numbers": 1,
+      "quotes": 1,
+      "reading": -1,
+      "tone-reflective": -1,
+      "tone-warm": -0.5,
+      "tone-dramatic": 1,
+      "tone-instructional": 0,
+      "tone-rigorous": -0.5,
+      "no-images": 1
+    }
+  },
+  "lint_overrides": {
+    "max_type_only_run": 20,
+    "max_content_coverage": 0.95,
+    "crowding_label_ratio": 0.3,
+    "crowding_display_ratio": 0.05
+  }
+}

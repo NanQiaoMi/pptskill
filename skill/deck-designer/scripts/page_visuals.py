@@ -662,6 +662,9 @@ def _same_baseline(a: TextLine, b: TextLine) -> bool:
     return abs(a.baseline - b.baseline) <= 0.12 * max(a.size, b.size)
 
 
+WALL_GAP_PX = 12.0
+
+
 def crowded_pairs(
     root: ET.Element, *, label_ratio: float, display_ratio: float, display_px: float
 ) -> list[dict[str, Any]]:
@@ -670,8 +673,14 @@ def crowded_pairs(
     * stacked texts of different sizes: gap below ``label_ratio`` x the smaller size;
     * a display-size text (>= ``display_px``) beside another text or a drawn shape: gap below
       ``display_ratio`` x the display size. A unit on the same baseline is meant to be close.
+
+    The rows of a wall of words (``<g id="wall-…">``) stand close by design; only ``WALL_GAP_PX`` is asked of them.
     """
     lines = text_lines(root)
+    walls = [
+        {"".join(t.itertext()).strip() for t in group.iter() if dl._local_name(t.tag) == "text"}
+        for group in root.iter() if (group.get("id") or "").startswith("wall-")
+    ]
     out: list[dict[str, Any]] = []
 
     def report(a: str, b: str, gap: float, needed: float) -> None:
@@ -683,6 +692,8 @@ def crowded_pairs(
                 continue
             small, large = sorted((first, second), key=lambda t: t.size)
             gap_x, gap_y = _gap(first, second)
+            if max(gap_x, gap_y) >= WALL_GAP_PX and any({first.text.strip(), second.text.strip()} <= wall for wall in walls):
+                continue
             if gap_x < 0 and small.size < 0.9 * large.size:
                 upper = min(first, second, key=lambda t: t.baseline)
                 if re.search(r"[gjpqy]", upper.text) and not dl._CJK_RE.search(upper.text):
