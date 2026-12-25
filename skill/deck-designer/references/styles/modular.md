@@ -68,9 +68,10 @@
 
 | 角色 | 主字体（`family`） | 回退（`fallback`） | 字重 | 基准字号 | 允许区间 | 行高 | 用途 |
 |---|---|---|---:|---:|---|---:|---|
-| `display` | `Inter, Noto Sans SC` | `Microsoft YaHei, sans-serif` | `900` | `116px` | `80–150px` | `1.20` | 封面、观点、结尾、大数字 |
+| `display` | `Inter, Noto Sans SC` | `Microsoft YaHei, sans-serif` | `900` | `116px` | `80–150px` | `1.20` | 封面、观点、结尾 |
 | `heading` | `Inter, Noto Sans SC` | `Microsoft YaHei, sans-serif` | `900` | `64px` | `50–96px` | `1.20` | 页标题、数据页的数字 |
 | `body` | `Inter, Noto Sans SC` | `Microsoft YaHei, sans-serif` | `700` | `28px` | `28–40px` | `1.50` | 正文、标签 |
+| `numeric` | `Inter, Noto Sans SC` | `Microsoft YaHei, sans-serif` | `900` | `96px` | `64–150px` | `1.00` | 主数字 |
 | `caption` | `Inter, Noto Sans SC` | `Microsoft YaHei, sans-serif` | `500` | `20px` | `20–22px` | `1.40` | 只给注脚和图例 |
 
 ### 一字一格

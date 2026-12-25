@@ -43,6 +43,10 @@ FLAGSHIP_NAMES = (
     "colossus",
     "ribbon",
     "linefield",
+    "typescale",
+    "figureground",
+    "longshadow",
+    "modular",
 )
 
 LEGACY_NAMES = (
@@ -296,6 +300,62 @@ EXPECTED_FLAGSHIP = {
         "cjk": "Noto Serif SC",
         "motion": "apple",
         "dna_doc": "references/styles/linefield.md",
+    },
+    "typescale": {
+        "visual_style": "brutalist",
+        "mode": "showcase",
+        "bg": "#1F35E0",
+        "text": "#FFFFFF",
+        "muted": "#E3E7FF",
+        "accent": "#FFE11A",
+        "surface": "#1626A8",
+        "border": "#A9B5FF",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "apple",
+        "dna_doc": "references/styles/typescale.md",
+    },
+    "figureground": {
+        "visual_style": "vintage-poster",
+        "mode": "showcase",
+        "bg": "#9FE0C5",
+        "text": "#0C2A24",
+        "muted": "#1F5A4B",
+        "accent": "#FF5636",
+        "surface": "#D3F3E5",
+        "border": "#0C2A24",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "material",
+        "dna_doc": "references/styles/figureground.md",
+    },
+    "longshadow": {
+        "visual_style": "vintage-poster",
+        "mode": "showcase",
+        "bg": "#F6A21A",
+        "text": "#3A1240",
+        "muted": "#3A1240",
+        "accent": "#8CF0D0",
+        "surface": "#FFF3DC",
+        "border": "#3A1240",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "apple",
+        "dna_doc": "references/styles/longshadow.md",
+    },
+    "modular": {
+        "visual_style": "swiss-minimal",
+        "mode": "showcase",
+        "bg": "#4A0F2E",
+        "text": "#FFF1DC",
+        "muted": "#FFF1DC",
+        "accent": "#FF6B1A",
+        "surface": "#742C50",
+        "border": "#742C50",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "material",
+        "dna_doc": "references/styles/modular.md",
     },
     "ink-space": {
         "visual_style": "ink-notes",
@@ -608,7 +668,7 @@ def test_flagship_preset_contract_and_dna_fields(name: str):
 
     # Grid & role hierarchy
     grid = data["grid"]
-    assert grid["columns"] == 12
+    assert grid["columns"] == {"modular": 9}.get(name, 12)  # its page is 9 square cells wide
     assert grid["margin_x"] > 0 and grid["margin_y"] > 0 and grid["gutter"] > 0
     roles = data["type"]["roles"]
     assert set(roles.keys()) == {"display", "heading", "body", "numeric", "caption"}
@@ -969,6 +1029,10 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "stitch": False,
         "botanic": False,
         "linefield": False,
+        "modular": False,
+        "longshadow": False,
+        "figureground": False,
+        "typescale": False,
         "ribbon": False,
         "colossus": False,
         "hanzi": False,

@@ -39,6 +39,15 @@ $PY "$SKILL_DIR/scripts/texture_kit.py" render "$DECK/diagrams/01_x.json" --styl
 | `darn` | 布上一个横贯的洞，从一边补到另一边，织满的面积就是完成度 | `box`（至少 360×180）、`share` 0–1 织满的比例 | `strung` 搭好线的比例（不小于 `share`）；`from` 从 `left` 或 `right` 开始补；`cloth: false` 不画周围的布；`needle: false` 不画针；`seed` 换一个洞形 |
 | `leaves` | 一根枝上的叶子，一片就是一个：绿的留下，枯的流失 | `box`、`items` 1–6 段（`green`、`withered` 整数，合计 ≤ 90；可写 `name`、`label`） | `species` 辣椒 `chilli` 或咖啡 `coffee`；`fruit` 枝头要不要果；`clear` 给文字让开的一块；`size` 字号；`seed` 换一种长法 |
 | `plant` | 一株标本，每条枝的长度就是数值 | `box`、`items`（`name`、`value`；可写 `label`、`withered` 枯枝、`fruit` 几颗果） | `focus` 重点那条枝；`species` 同上；`root`、`leaf` 要不要画根和叶；`size` 重点数字字号，`name_size` 名称字号 |
+| `size_words` | 几个词，字号就是数值 | `box`、`items` 2–6 项（`name`、`value`；可写 `label`） | `focus` 重点那个词；`unit` 单位；`way` 一行 `row`、一大带几小 `lead`、下楼梯 `stairs`；`size` 标签字号；`gap` 间距；`scale` 一个单位多少像素（两页要比就写成一样） |
+| `word_wall` | 几行字各自撑满同一个宽度，拼成一面墙 | `box`、`rows` 几行文字 | `lead` 和整面墙一样高的一个词；`focus` 用重点色的那一行；`gap` 行距 |
+| `split` | 一块面积分成深浅两边，深色正好占这么多 | `box`、`share` 0–1 | `edge` 交界线：`cup` 杯子和月亮（50%–78%）、`fingers` 咬合的圆齿（20%–80%）、`sun` 太阳和月亮（25%–75%）、`swell` 海面（8%–92%）、`roofs` 屋顶（12%–88%）、`plain` 直线（3%–97%）；`dark`、`light` 两边的字（`name`、`label`）；`size`、`name_size` 字号 |
+| `tide` | 一期一行，深色从左往右推 | `box`、`items` 2–6 期（`value`；可写 `name`、`label`） | `total` 整体（默认 100）；`unit` 单位；`rest` 亮的那边叫什么；`size` 字号 |
+| `shadows` | 同一件小东西的几条影子，影长就是数值 | `box`、`items` 1–6 项（`name`、`value`；可写 `label`、`thing`） | `thing` 物件；`form` 楼 `tower` 或一整条 `post`；`each` 一层是多少；`focus` 重点那项的名字；`unit` 单位；`size` 字号；`scale` 一个单位多少像素；`wide` 影宽；`lean` 斜度 |
+| `gnomon` | 一条横过全页的长影，切成几段当时间轴或占比 | `box`、`items` 1–6 段（`value`；可写 `name`、`label`、`note`） | `thing` 物件；`end` 影子的头 `pencil`／`cup`／`flat`；`thick` 影厚；`size` 字号；`thing_size` 物件大小；`focus` 重点那段的名字；`unit` 单位；`total` 目标总数；`goal` 目标处的字 |
+| `shade` | 一件小东西，影子是另一件东西（不表示数值） | `box`、`thing`、`shadow` | `small` 物件高占 `box` 的几成；`lean` 斜度 |
+| `tiles` | 一堆一堆的方格，几格就是几份 | `box`、`items` 1–6 堆（`value`；可写 `name`、`label`、总数 `of`） | `per` 一格代表多少；`unit` 单位；`focus` 重点那堆的名字；`about` 允许取整并在图例注明；`legend` 图例开关；`size` 字号；`on` 底色 `dark`、`pink`、`cream` |
+| `assemble` | 用方块、四分之一圆和三角拼出的物件 | `box`、`rows` 几行字，一字一格 | `marks` 每格颜色 `a`、`b`、`f`；`count` 应有的块数，对不上报错；`loose` 把同一批积木拆散；`eye` 眼睛在哪一格；`on` 底色 |
 | `glyph_count` | 一个字代表一个人或一件事，个数严格等于数值；排成数字、填满一个字，或像“众”一样往上堆 | `box`、`char`（一个字）；单个数写 `value`，几个数写 `items` 1–6 堆（`value` 正整数；可写 `name`、`label`、`lit`） | `shape` 排成的字或数字；`lit` 重点色的字数；`each` 一个字代表几个（必须除得尽，同时写 `unit`）；`arrange` `pile` 或 `rows`（配 `columns`）；`legend` 图例文字或 `false`；`gap`、`size` |
 | `glyph_giant` | 一个大到冲出画面的字，标题自动住进笔画的空处 | `box`、`char`（一个字） | `scale` 字高是画面高的几倍（默认 1.5）；`at` 字的中心位置；`title` 1–4 行；`room` `blank` 空处或 `stroke` 反白写在笔画上；`lit` 用重点色的笔画编号；`size`、`smallest` 标题最大、最小字号 |
 | `core` | 一件东西和它里面那块，里面的面积等于占比 | `box`（至少 240×180）、`share` 0.03–0.8 | `body` 外形：`egg`、`pebble`、`capsule`、`puddle`；`side` 里面那块靠 `left`、`right` 或 `center`；`inner`、`rest` 两块的字 `{name, label}`；`size`、`name_size` 字号 |
@@ -52,12 +61,21 @@ $PY "$SKILL_DIR/scripts/texture_kit.py" render "$DECK/diagrams/01_x.json" --styl
 - `id` 默认 `texture-diagram`，自定义须以 `-diagram` 结尾；分镜里 `visual.carrier` 写 `diagram`。
 - 换 `seed` 就换一只手：形状大小不变，只有手工痕迹不同。
 - 画材是画法，不是装饰。先按 `references/visual-ideas.md` 想清楚这页要说什么，再选画材。
-- `ink-space` 用 `brush`、`wash`、`drops`、`seal`；`riso-duotone` 用 `halftone`、`overprint`；`woodcut` 用 `carve`；`clear-manual` 用 `isometric`、`dimension`；`papercut` 用 `scissor`；`art-deco` 用 `seats`、`rays`；`bauhaus` 用 `heap`、`gauge`；`qinglv` 用 `peaks`、`river`；`metro` 用 `track`、`merge`；`pixel` 用 `bricks`、`level`；`glass` 用 `panes`、`window`；`comic` 用 `panels`、`burst`；`stitch` 用 `patches`、`darn`；`botanic` 用 `leaves`、`plant`；`hanzi` 用 `glyph_count`、`glyph_giant`；`colossus` 用 `core`、`slices`；`ribbon` 用 `ribbon_length`、`ribbon_digits`；`linefield` 用 `ridges`、`calm`；其余 4 套旗舰风格不用画材铺底，它们的禁用清单仍然有效。
+- `ink-space` 用 `brush`、`wash`、`drops`、`seal`；`riso-duotone` 用 `halftone`、`overprint`；`woodcut` 用 `carve`；`clear-manual` 用 `isometric`、`dimension`；`papercut` 用 `scissor`；`art-deco` 用 `seats`、`rays`；`bauhaus` 用 `heap`、`gauge`；`qinglv` 用 `peaks`、`river`；`metro` 用 `track`、`merge`；`pixel` 用 `bricks`、`level`；`glass` 用 `panes`、`window`；`comic` 用 `panels`、`burst`；`stitch` 用 `patches`、`darn`；`botanic` 用 `leaves`、`plant`；`hanzi` 用 `glyph_count`、`glyph_giant`；`colossus` 用 `core`、`slices`；`ribbon` 用 `ribbon_length`、`ribbon_digits`；`linefield` 用 `ridges`、`calm`；`typescale` 用 `size_words`、`word_wall`；`figureground` 用 `split`、`tide`；`longshadow` 用 `shadows`、`gnomon`、`shade`；`modular` 用 `tiles`、`assemble`；其余 4 套旗舰风格不用画材铺底，它们的禁用清单仍然有效。
 - 自己画叠印时，用 `texture_kit.overlap(形状, 另一个凸多边形)` 求真正重叠的部分，颜色用 `chart_kit.overprint(蓝, 红, 纸)`。
 - `seal` 只给 `ink-space` 用，全套一枚。
 - 立体积木：x 朝右下，y 朝左下，z 朝上；两块不能占同一处地方。同一件东西要画几页时，直接用 `iso_kit.py` 的 `picture()` 和 `merge()`，每页共用一份零件表。
 - `panes` 的铅条不算面积，露出来的玻璃误差小于 0.5%；灰玻璃在所有风格里都只表示“还没做到”。
 - `panels` 的格子窄得放不下主体时会自动换行，还放不下就报错并说明最窄多宽；别为了好看改格子大小。
+- 两种都是真文字，没有图形，导出后直接改字；改了数要重新生成，字号不会自己变。
+- 比的是字号，不是墨迹高度；放不下、差距太小、最小的字低于 28px 时报错，不会悄悄改比例。
+- 面积严格按数值，超出一条交界线能画的范围时报错并建议换一条，不会悄悄改比例。
+- `box` 铺满全页时亮面就是页面底色，占比按整页算，注脚写“深色占整页 …”；没有铺满时亮面换成 `surface`。
+- 影子只按垂直高度（斜影）或水平长度（贴地影）读数，严格按数值；放不下时报错，不会悄悄缩短。
+- 一页只有一个光向：`gnomon` 是低太阳，不和 `shadows`、`shade` 放在同一页。
+- 除不尽默认报错；写 `about: true` 才取整，图例会自动注明“四舍五入到整格”。
+- 重点色不能放在粉底或奶白底上，写了会报错。
+- 拼出来的数字和物件是图形，不可直接改字，同一个数要用真文字再写一遍。
 - 字形从 `.fonts/NotoSansSC-Black.ttf` 里取，画出来是图形，**不可直接改字**；没装字体或缺这个字会用中文报错，不换别的字体。
 - `glyph_giant` 放不下标题时会报错，并写出最大的空处有多大；换笔画少的字，或改 `scale`、`at`。
 - 封面挑字的次序写在 `styles/hanzi.md` 的“选哪个字”。
