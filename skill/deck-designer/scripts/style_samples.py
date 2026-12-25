@@ -4176,6 +4176,101 @@ def _flagship_comic_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _botanic_plant(style: dict[str, Any]) -> Any:
+    """Colours of a plate plus a way to turn ``texture_kit`` shapes into markup."""
+    from types import SimpleNamespace  # noqa: PLC0415
+
+    import chart_kit  # noqa: PLC0415
+    import texture_kit as kit  # noqa: PLC0415 - only this style draws with it
+
+    p, greens = _palette(style), kit.Greens.of(chart_kit.build_theme(style))
+
+    def mark(shapes: Sequence[tuple[str, str, str, float]]) -> str:
+        sheet = SimpleNamespace(parts=[])
+        kit.put(sheet, shapes)
+        return "\n".join("  " + part for part in sheet.parts)
+
+    def sprig(points: list[tuple[float, float]], thick: float, thin: float, leaves: list[tuple[float, int, float, float]], fruit: Sequence[tuple[float, float, float]] = (), pale: Sequence[int] = ()) -> str:
+        """One branch. Leaves are (place, side, length, angle to the branch); the ones listed in ``pale`` sit behind it."""
+        stem, back, front, ripe = kit.Stem(points), kit.Foliage(), kit.Foliage(), kit.Fruit()
+        for i, (t, side, long, lean) in enumerate(leaves):
+            x, y, turn = stem.at(t)
+            (back if i in pale else front).add(x, y, turn + side * lean, long, side * -0.3, 1.0, 0.12, side * 0.18)
+        for t, long, lean in fruit:
+            x, y, _turn = stem.at(t)
+            ripe.add(x, y, long, lean)
+        wood = stem.shape(thick, thin, [t for t, *_rest in leaves])
+        g = greens
+        return mark([*back.shapes(g.back, g.back_dark, g.back_vein, g.stem, p["text"], 1.4), (wood, g.stem, p["text"], 3.2), (wood, g.stem, "", 0.0),
+                     *front.shapes(g.light, g.dark, g.vein, g.stem, p["text"], 1.7), *ripe.shapes(p["accent"], g.stem, p["text"], p["bg"], 2.0)])
+
+    def roots(x: float, y: float, reach: float, depth: float, thick: float) -> str:
+        import random  # noqa: PLC0415
+
+        bodies, hairs = kit.roots(x, y, reach, depth, thick, random.Random(8))
+        return mark([(hairs, "", greens.root, 1.6), (bodies, greens.root, p["text"], 2.6), (bodies, greens.root, "", 0.0)])
+
+    return SimpleNamespace(sprig=sprig, roots=roots)
+
+
+def _botanic_headline(style: dict[str, Any], text: str) -> str:
+    return _group("headline", (60, 42, 1160, 80), _text(64, 100, 46, _palette(style)["text"], _one_line(text, 1140, 46), weight=900, font_family=_role_font_stack(style, "heading")))
+
+
+def _flagship_botanic_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    for size, most in ((106, 2), (84, 3), (66, 4), (54, 6)):
+        title = _wrap_text(sample.title, 580, size, max_lines=9)
+        if len(title) <= most and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 580, size, max_lines=most)
+    step = round(size * 1.26)
+    subtitle = _wrap_text(sample.subtitle, 520, 28, max_lines=3)
+    plant = _botanic_plant(style).sprig(
+        [(1000, 760), (978, 600), (1000, 440), (962, 286), (970, 150)], 30, 9,
+        [(0.24, 1, 260, 1.05), (0.31, -1, 290, 1.1), (0.47, 1, 240, 1.0), (0.6, -1, 270, 1.02), (0.76, 1, 216, 0.95), (0.86, -1, 190, 0.9), (1.0, 1, 128, 0.12), (0.4, -1, 220, 0.8), (0.68, 1, 210, 0.75)],
+        [(0.58, 236, 0.5)], pale=(7, 8))
+    parts = [
+        _group("back-plant", (660, 0, 610, 720), plant, extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, 60, 610, 440), _text_lines(60, 84 + round(size * 0.92), size, p["text"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (56, 520, 560, 150), _text_lines(64, 566, 28, p["text"], subtitle, line_step=44, weight=400, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_botanic_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    names = ("Year 1", "Year 2", "Year 3", "Year 4") if english else ("第一年", "第二年", "第三年", "第四年")
+    note = "One leaf is one customer; withered leaves did not come back. Sample figures for style comparison only" if english else "一片叶是一位客人，枯叶是没再来的；示例数据，仅用于比较风格"
+    parts = [
+        _botanic_headline(style, sample.points[0] or sample.content_heading),
+        _ink_material(style, material="leaves", id="branch-diagram", box=[44, 140, 1192, 512], fruit=True, seed=3, items=[
+            {"name": name, "label": f"{green} in, {dry} out" if english else f"留 {green} 走 {dry}", "green": green, "withered": dry} for name, green, dry in zip(names, (4, 7, 11, 16), (3, 2, 2, 1))]),
+        _group("footer", (60, 668, 1160, 34), _text(64, 692, 20, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_botanic_media(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    points = [_one_line(text, 1140, 28) for text in sample.points if text][:3]
+    plant = _botanic_plant(style)
+    ground = f'  <path d="M64 266L212 266M232 266L380 266" fill="none" stroke="{p["text"]}" stroke-width="2.2"/>'
+    scene = [
+        plant.roots(222, 266, 150, 226, 18), plant.sprig([(222, 270), (219, 240), (223, 214)], 13, 9, [(1.0, 1, 82, 0.85), (1.0, -1, 80, 0.85)]), ground,
+        plant.sprig([(640, 490), (632, 400), (646, 310), (638, 226)], 20, 8, [(0.22, 1, 168, 1.05), (0.36, -1, 176, 1.08), (0.62, 1, 144, 0.95), (0.74, -1, 138, 0.92), (1.0, 1, 90, 0.1)]),
+        plant.sprig([(952, 490), (960, 390), (996, 296), (1066, 226), (1130, 206)], 20, 7, [(0.2, -1, 128, 1.05), (0.44, -1, 140, 1.0), (0.68, -1, 100, 1.0), (1.0, 1, 100, 0.1)], [(0.5, 164, 0.2), (0.74, 152, 0.12), (0.95, 132, 0.06)]),
+    ]
+    parts = [
+        _botanic_headline(style, sample.content_heading),
+        _group("growth-diagram", (60, 126, 1180, 376), "\n".join(scene)),
+        _group("points", (60, 516, 1160, 172), _text_lines(64, 560, 28, p["text"], points, line_step=50, weight=400, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -4193,6 +4288,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "pixel": (_flagship_pixel_cover, _flagship_pixel_data, _flagship_pixel_media),
     "glass": (_flagship_glass_cover, _flagship_glass_data, _flagship_glass_media),
     "comic": (_flagship_comic_cover, _flagship_comic_data, _flagship_comic_media),
+    "botanic": (_flagship_botanic_cover, _flagship_botanic_data, _flagship_botanic_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

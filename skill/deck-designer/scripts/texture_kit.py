@@ -45,6 +45,10 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "panels", "box": [...], "unit": "秒", "focus": "找杯子",       # comic panels; the area is the value, the order is the time
      "items": [{"name": "点单", "value": 6, "scene": "person"}, {"name": "找杯子", "value": 18, "scene": "cup", "count": 18}, {"name": "拿走", "value": 4, "cut": true}]}
     {"material": "burst", "box": [...], "subject": "grip", "out": 0.12, "lines": 64, "slant": 90}  # one thing that breaks out of its panel
+    {"material": "leaves", "box": [...], "species": "chilli", "fruit": true,  # one branch, one leaf for one; withered leaves are gone
+     "items": [{"name": "第一年", "green": 3, "withered": 3}, {"name": "第二年", "green": 12, "withered": 1}]}
+    {"material": "plant", "box": [...], "species": "coffee", "focus": "外卖",   # a specimen; every branch is as long as its value
+     "items": [{"name": "堂食", "value": 8120, "withered": true}, {"name": "外卖", "value": 6350, "fruit": 6}]}
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
     {"material": "overprint", "box": [...], "share": 0.4}                    # two circles; the overlap is 40% of each
@@ -65,6 +69,7 @@ import random
 import re
 import sys
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Callable, Iterable
 from xml.sax.saxutils import escape, quoteattr
@@ -1519,6 +1524,454 @@ def _loose(glass: list[Point], hole: list[Point], rnd: random.Random) -> list[Po
     return piece
 
 
+# ---------------------------------------------------------------- botanical plates
+# half width of a leaf along its midrib, as a share of its widest point
+LEAVES: dict[str, tuple[float, float, float, tuple[Point, ...]]] = {  # width ÷ length, wave, waves along one edge, outline
+    "chilli": (0.46, 0.0, 0.0, ((0, 0), (0.035, 0.34), (0.1, 0.68), (0.2, 0.93), (0.32, 1), (0.46, 0.92), (0.6, 0.72), (0.73, 0.46), (0.85, 0.22), (0.94, 0.07), (1, 0))),
+    "coffee": (0.42, 0.045, 4.5, ((0, 0), (0.05, 0.2), (0.14, 0.52), (0.26, 0.83), (0.4, 0.99), (0.54, 0.98), (0.68, 0.8), (0.8, 0.5), (0.88, 0.22), (0.94, 0.09), (1, 0))),
+}
+
+
+def _between(table: tuple[Point, ...], u: float) -> float:
+    for (a, p), (b, q) in zip(table, table[1:]):
+        if u <= b:
+            k = (u - a) / (b - a)
+            return p + (q - p) * k * (1 if p < q else k ** 0.12)
+    return 0.0
+
+
+def _round(points: list[Point], first: bool = True) -> str:
+    """A smooth path through the points."""
+    ends = [points[0], *points, points[-1]]
+    out = f"M{_n(points[0][0])} {_n(points[0][1])}" if first else ""
+    for a, b, c, d in zip(ends, ends[1:], ends[2:], ends[3:]):
+        spots = (b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6), (c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6), c
+        out += "C" + " ".join(f"{_n(p)} {_n(q)}" for p, q in spots)
+    return out
+
+
+class Stem:
+    """A smooth line through a few points, measured along its own length."""
+
+    def __init__(self, points: list[Point]) -> None:
+        ends = [points[0], *points, points[-1]]
+        self.points: list[Point] = []
+        for a, b, c, d in zip(ends, ends[1:], ends[2:], ends[3:]):
+            for i in range(20):
+                t = i / 20
+                self.points.append(tuple(0.5 * (2 * q + (r - p) * t + (2 * p - 5 * q + 4 * r - s) * t * t + (3 * q - p - 3 * r + s) * t ** 3) for p, q, r, s in zip(a, b, c, d)))  # type: ignore[arg-type]
+        self.points.append(points[-1])
+        self.marks = [0.0]
+        for a, b in zip(self.points, self.points[1:]):
+            self.marks.append(self.marks[-1] + math.dist(a, b))
+        self.length = self.marks[-1]
+
+    def at(self, t: float) -> tuple[float, float, float]:
+        """x, y and direction at a share ``t`` of the length."""
+        reach = max(0.0, min(1.0, t)) * self.length
+        i = next((i for i, mark in enumerate(self.marks[1:]) if mark >= reach), len(self.marks) - 2)
+        k = (reach - self.marks[i]) / ((self.marks[i + 1] - self.marks[i]) or 1)
+        a, b, before, after = self.points[i], self.points[i + 1], self.points[max(0, i - 2)], self.points[min(len(self.points) - 1, i + 3)]
+        return a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, math.atan2(after[1] - before[1], after[0] - before[0])
+
+    def shape(self, thick: float, thin: float, knots: Iterable[float] = (), start: float = 0.0, end: float = 1.0) -> str:
+        """The stem as an outline that gets thinner; ``knots`` are the swollen places where leaves sit."""
+        steps, left, right = max(6, round(self.length * (end - start) / 9)), [], []
+        for i in range(steps + 1):
+            t = start + (end - start) * i / steps
+            x, y, turn = self.at(t)
+            half = (thick + (thin - thick) * t) / 2 * (1 + 0.34 * sum(math.exp(-(((t - k) * self.length / 6) ** 2)) for k in knots))
+            left.append((x - math.sin(turn) * half, y + math.cos(turn) * half))
+            right.append((x + math.sin(turn) * half, y - math.cos(turn) * half))
+        return polygon(left + right[::-1])
+
+
+class Foliage:
+    """Leaves of one layer, merged by colour. Every leaf is one closed outline, so they can be counted."""
+
+    def __init__(self, species: str = "chilli") -> None:
+        self.ratio, self.wave, self.waves, self.table = LEAVES[species]
+        self.whole = self.dark = self.veins = self.ribs = self.stalks = ""
+        self.count = 0
+
+    def spot(self, x: float, y: float, angle: float, length: float, bend: float, u: float, v: float) -> Point:
+        """Inside the leaf: ``u`` along the bent midrib, ``v`` pixels to its right."""
+        b = bend if abs(bend) > 1e-3 else 1e-3
+        lx, ly, turn = math.sin(b * u) / b * length, (1 - math.cos(b * u)) / b * length, b * u
+        lx, ly = lx - math.sin(turn) * v, ly + math.cos(turn) * v
+        return x + math.cos(angle) * lx - math.sin(angle) * ly, y + math.sin(angle) * lx + math.cos(angle) * ly
+
+    def discs(self, x: float, y: float, angle: float, length: float, bend: float = 0.0, width: float = 1.0, stalk: float = 0.12, tilt: float = 0.0) -> list[tuple[float, float, float]]:
+        """Circles that cover the leaf: a quick test for two leaves that touch."""
+        half, x0, y0 = length * self.ratio * width / 2, x + math.cos(angle) * length * stalk, y + math.sin(angle) * length * stalk
+        return [(*self.spot(x0, y0, angle, length, bend, u, half * tilt * _between(self.table, u) * 0.5), half * _between(self.table, u) * (1 + self.wave)) for u in (0.08, 0.2, 0.32, 0.45, 0.58, 0.7, 0.82, 0.92, 1)]
+
+    def add(self, x: float, y: float, angle: float, length: float, bend: float = 0.0, width: float = 1.0, stalk: float = 0.12, tilt: float = 0.0, veins: int = 6) -> None:
+        """A leaf on a stalk from (x, y). ``tilt`` turns it: one half looks wider than the other."""
+        self.count += 1
+        half = length * self.ratio * width / 2
+        x0, y0 = x + math.cos(angle) * length * stalk, y + math.sin(angle) * length * stalk
+        spot = lambda u, v: self.spot(x0, y0, angle, length, bend, u, v)  # noqa: E731
+        sizes = {1: half * (1 + tilt), -1: half * (1 - tilt)}
+        lit = -1 if math.cos(angle + bend / 2) >= 0 else 1  # light falls from above
+
+        def edge(u: float, side: int) -> float:
+            ripple = 1 + self.wave * math.sin(2 * math.pi * self.waves * u + (0.6 if side > 0 else 2.3)) * min(1, u * 5, (1 - u) * 5) if self.wave else 1
+            return side * sizes[side] * _between(self.table, u) * ripple
+
+        steps = [i / 26 for i in range(27)] if self.wave else [u for u, _v in self.table]
+        a, b = [spot(u, edge(u, lit)) for u in steps], [spot(u, edge(u, -lit)) for u in steps]
+        self.whole += _round(a) + _round(b[::-1], False) + "Z"
+        self.dark += _round(b) + _round([spot(u, 0) for u in (1, 0.75, 0.5, 0.25, 0)], False) + "Z"
+        for i in range(veins):
+            u = 0.09 + 0.7 * (i / max(1, veins - 1)) ** 0.95
+            for side in (1, -1):
+                root, end = u + (0.02 if side > 0 else 0), min(0.95, u + 0.2 - 0.06 * i / veins)
+                p, q, r = spot(root, 0), spot(root + (end - root) * 0.62, edge(root + (end - root) * 0.62, side) * 0.52), spot(end, edge(end, side) * 0.86)
+                self.veins += f"M{_n(p[0])} {_n(p[1])}Q{_n(q[0])} {_n(q[1])} {_n(r[0])} {_n(r[1])}"
+        rib = [(u, half * 0.075 * (1 - u) + 0.35) for u in (0, 0.25, 0.5, 0.75, 0.96)]
+        self.ribs += polygon([spot(u, v) for u, v in rib] + [spot(u, -v) for u, v in rib[::-1]])
+        self.stalks += f"M{_n(x)} {_n(y)}L{_n(x0)} {_n(y0)}"
+
+    def shapes(self, light: str, dark: str, vein: str, stalk: str, ink: str, line: float = 1.6) -> list[Shape]:
+        if not self.count:
+            return []
+        return [(self.stalks, "", ink, line * 3.9), (self.stalks, "", stalk, line * 2), (self.whole, light, "", 0.0), (self.dark, dark, "", 0.0), (self.veins, "", vein, line * 0.8), (self.ribs, vein, "", 0.0), (self.whole, "", ink, line)]
+
+
+def roots(x: float, y: float, reach: float, depth: float, thick: float, rnd: random.Random, count: int = 9) -> tuple[str, str]:
+    """A tap root that wanders down, side roots of uneven length that dive, and hairs. Outlines of the roots, lines of the hairs."""
+    def walk(x: float, y: float, turn: float, length: float, dive: float, shake: float) -> list[Point]:
+        points = [(x, y)]
+        while length > 0:
+            turn += rnd.gauss(0, shake) + (math.pi / 2 - turn) * dive
+            turn = max(-0.12, min(math.pi + 0.12, turn))  # roots do not climb
+            x, y, length = x + math.cos(turn) * 14, y + math.sin(turn) * 14, length - 14
+            if not (left <= x <= right and y <= bottom):
+                break
+            points.append((x, y))
+        return points if len(points) > 1 else [*points, (points[0][0] + 1, points[0][1])]
+
+    left, right, bottom = x - reach, x + reach, y + depth
+    trunk = walk(x, y, math.pi / 2, depth * 0.95, 0.3, 0.13)
+    main = Stem([(a, y + (b - y) * depth / (trunk[-1][1] - y)) for a, b in trunk])  # its tip is exactly ``depth`` down
+    bodies, hairs = main.shape(thick, 1.6), ""
+    for i in range(count):
+        t = 0.03 + 0.72 * (i / count) ** 1.15 + rnd.uniform(0, 0.03)
+        px, py, _turn = main.at(t)
+        side = 1 if (i + (rnd.random() < 0.18)) % 2 else -1
+        long = reach * (1.12 - 0.72 * t) * rnd.uniform(0.62, 1.1)
+        branch = Stem(walk(px, py, math.pi / 2 - side * rnd.uniform(0.95, 1.45), long, rnd.uniform(0.01, 0.06), 0.15))
+        own = thick * (0.5 - 0.3 * t) * rnd.uniform(0.75, 1.15)
+        bodies += branch.shape(own, 1.2)
+        for j in range(3):
+            q = 0.3 + 0.25 * j + rnd.uniform(-0.08, 0.08)
+            a, b, turn = branch.at(q)
+            hair = Stem(walk(a, b, turn + rnd.choice((-1, 1)) * rnd.uniform(0.4, 0.8), long * rnd.uniform(0.2, 0.42), 0.06, 0.17))
+            if j == 0:
+                bodies += hair.shape(own * 0.45, 1)
+            else:
+                hairs += _round([hair.at(k / 5)[:2] for k in range(6)])
+    return bodies, hairs
+
+
+class Fruit:
+    """Ripe fruit of one layer, merged by colour: hanging pods or cherries in a cluster."""
+
+    def __init__(self, species: str = "chilli") -> None:
+        self.species, self.count = species, 0
+        self.body = self.shine = self.cap = self.stalks = ""
+
+    def add(self, x: float, y: float, size: float, lean: float = 0.0, angle: float = 0.0) -> None:
+        """``size`` is the length of a pod that hangs from (x, y), or the width of a cherry whose middle is there."""
+        self.count += 1
+        if self.species == "coffee":  # an oval cherry with the small ring at its free end
+            c, k = math.cos(angle), math.sin(angle)
+            at = lambda u, v: (x + (u * c - v * k) * size, y + (u * k + v * c) * size)  # noqa: E731
+            oval = lambda cu, cv, ru, rv: polygon([at(cu + ru * math.cos(math.pi * i / 14), cv + rv * math.sin(math.pi * i / 14)) for i in range(28)])  # noqa: E731
+            self.body += oval(0, 0, 0.56, 0.48)
+            self.cap += oval(0.43, 0, 0.055, 0.11)
+            lit = -1 if c >= 0 else 1
+            self.shine += _round([at(-0.26, 0.24 * lit), at(-0.06, 0.32 * lit), at(0.14, 0.29 * lit)])
+            return
+        wide, drop = size * 0.31, size * 0.2
+        x0, y0 = x + lean * drop, y + drop
+        spot = lambda u, v: (x0 + v * wide + lean * size * (0.3 * u + 0.16 * u * u), y0 + u * size)  # noqa: E731
+        path = lambda *spots: " ".join(f"{_n(a)} {_n(b)}" for a, b in (spot(u, v) for u, v in spots))  # noqa: E731
+        self.stalks += f"M{_n(x)} {_n(y)}C{_n(x + lean * 3)} {_n(y + drop * 0.1)} {_n(x0)} {_n(y0 - drop * 0.6)} {_n(x0)} {_n(y0)}"
+        self.body += f"M{path((0.03, -0.36))}C{path((0.02, -0.64), (0.25, -0.6), (0.46, -0.43))}C{path((0.7, -0.26), (0.9, -0.12), (1, 0.03))}C{path((0.95, 0.15), (0.72, 0.31), (0.48, 0.45))}C{path((0.25, 0.6), (0.02, 0.64), (0.03, 0.36))}Z"
+        self.shine += f"M{path((0.16, -0.32))}C{path((0.3, -0.36), (0.46, -0.24), (0.62, -0.12))}"
+        self.cap += f"M{path((-0.06, -0.12))}C{path((-0.05, -0.36), (0.02, -0.5), (0.1, -0.52))}L{path((0.065, -0.3))}L{path((0.125, -0.16))}L{path((0.075, 0))}L{path((0.125, 0.18))}L{path((0.065, 0.3))}L{path((0.1, 0.52))}C{path((0.02, 0.5), (-0.05, 0.36), (-0.06, 0.12))}Z"
+
+    def shapes(self, fill: str, stem: str, ink: str, paper: str, line: float = 1.8) -> list[Shape]:
+        from chart_kit import _mix  # noqa: PLC0415
+
+        if not self.count:
+            return []
+        shine = _mix(fill, paper, 0.45)
+        if self.species == "coffee":
+            return [(self.body, fill, ink, line), (self.shine, "", shine, line * 1.5), (self.cap, _mix(fill, ink, 0.55), "", 0.0)]
+        return [(self.stalks, "", ink, line * 4.6), (self.stalks, "", stem, line * 3), (self.body, fill, ink, line), (self.shine, "", shine, line * 2.2), (self.cap, stem, ink, line)]
+
+
+@dataclass(frozen=True)
+class Greens:
+    """The colours of a plate, taken from the style."""
+
+    light: str
+    dark: str
+    vein: str
+    stem: str
+    dry: str
+    dry_dark: str
+    dry_vein: str
+    back: str
+    back_dark: str
+    back_vein: str
+    root: str
+
+    @classmethod
+    def of(cls, theme: Any) -> "Greens":
+        from chart_kit import _mix, contrast  # noqa: PLC0415
+
+        dark, light, back, dry = (theme.context_ramp * 4)[:4]
+        if contrast(dry, light) < 1.7:
+            dry = theme.bg  # a style with one family of colours: a withered leaf is an empty one
+        return cls(light, dark, _mix(light, theme.bg, 0.72), theme.context_line, dry, _mix(dry, theme.text, 0.18), _mix(dry, theme.text, 0.5) if dry == theme.bg else _mix(dry, theme.bg, 0.6),
+                   back, _mix(back, light, 0.3), _mix(back, theme.bg, 0.6), _mix(dry, theme.text, 0.42))
+
+
+Sprig = tuple[float, float, float, float, float, float, float]  # x, y, angle, length, bend, width, tilt
+STALK = 0.14
+
+
+@lru_cache(maxsize=64)
+def _sprigs(box: tuple[float, float, float, float], counts: tuple[tuple[int, int], ...], species: str, seed: str, clear: tuple[float, ...] = ()) -> tuple[Stem, list[Stem], list[Sprig], list[Sprig], list[tuple[float, float]]]:
+    """The branch, its twigs, green leaves, withered leaves and the stretch of each part. No two leaves touch."""
+    x, y, w, h = box
+    totals = [a + b for a, b in counts]
+    every, probe = sum(totals), Foliage(species)
+    stem = Stem([(x + 4 + (w - 8) * a, y + h * b) for a, b in ((0.0, 0.66), (0.16, 0.54), (0.36, 0.46), (0.56, 0.55), (0.76, 0.52), (0.93, 0.38), (1.0, 0.35))])
+    share, at, spans = 0.95 / (every + 3 * len(totals)), 0.01, []
+    for total in totals:
+        spans.append((at, at + (total + 3) * share))
+        at = spans[-1][1]
+    base = min(150.0, h * 0.46, 0.86 * math.sqrt(w * h / every))
+    for attempt in range(120):
+        rnd, size = random.Random(f"{seed}:{attempt}"), base * 0.97 ** (attempt // 2)
+        twigs: list[Stem] = []
+        taken = [(p, q, 2.0) for p, q in stem.points[::2]]
+        placed: list[list[Sprig]] = []
+
+        def free(p: float, q: float, r: float) -> bool:
+            return not clear or not (clear[0] - r < p < clear[0] + clear[2] + r and clear[1] - r < q < clear[1] + clear[3] + r)
+
+        def fits(sprig: Sprig, low: float, high: float) -> bool:
+            discs = probe.discs(*sprig[:6], STALK, sprig[6])
+            if any(p - r < low or p + r > high or q - r < y + 3 or q + r > y + h - 3 or not free(p, q, r) for p, q, r in discs):
+                return False
+            if any(math.hypot(p - s, q - t) < r + k + 3 for s, t, k in taken for p, q, r in discs[1:]):
+                return False
+            taken.extend(discs)
+            return True
+
+        for part, ((a, b), total) in enumerate(zip(spans, totals)):
+            low, high = max(x + 2, stem.at(a)[0] - 10), min(x + w - 2, stem.at(b)[0] + 10)
+            nodes: list[tuple[float, float, float, int]] = []
+            bundles = max(1, round(total / 4.5))
+            for i in range(bundles):
+                px, py, turn = stem.at(a + (b - a) * (i + 0.4 + rnd.uniform(-0.1, 0.1)) / bundles)
+                side = -1 if (i + part) % 2 else 1
+                nodes.append((px, py, turn, -side))
+                long, lead = min((y + h - py if side > 0 else py - y) * 0.6, size * rnd.uniform(0.8, 1.3)), turn + side * rnd.uniform(0.85, 1.2)
+                twig = Stem([(px, py), (px + math.cos(lead) * long * 0.5, py + math.sin(lead) * long * 0.5), (px + math.cos(lead - side * 0.25) * long, py + math.sin(lead - side * 0.25) * long)])
+                if total < 4 or long < 30 or not all(low < p < high and free(p, q, 8) for p, q in twig.points[4:]):
+                    continue  # too short for a twig: the leaves sit on the branch itself
+                twigs.append(twig)
+                taken += [(p, q, 1.0) for p, q in twig.points[::3]]
+                nodes += [(*twig.at(1), 0), (*twig.at(0.97), 1), (*twig.at(0.97), -1), (*twig.at(0.5), side), (*twig.at(0.42), -side)]
+            nodes += [(*stem.at(a + (b - a) * (i + 0.6) / (total + 0.6)), 1 if i % 2 else -1) for i in range(total)]
+            got: list[Sprig] = []
+            for tries in range(14):
+                for px, py, turn, side in nodes:
+                    lean = side * rnd.uniform(0.8, 1.4) if side else rnd.uniform(-0.3, 0.3)
+                    sprig = (px, py, turn + lean, size * rnd.uniform(0.7, 1.2) * 0.965 ** tries, rnd.uniform(-0.6, 0.6), rnd.uniform(0.86, 1.08), rnd.uniform(-0.25, 0.25))
+                    if len(got) < total and fits(sprig, low, high):
+                        got.append(sprig)
+            if len(got) < total:
+                break
+            placed.append(got)
+        if len(placed) == len(totals):
+            green: list[Sprig] = []
+            dry: list[Sprig] = []
+            for got, (fresh, _lost) in zip(placed, counts):
+                order = sorted(got, key=lambda leaf_: (leaf_[0] * 0.0618 + leaf_[1] * 0.031) % 1)
+                green += order[:fresh]
+                dry += order[fresh:]
+            return stem, twigs, green, dry, [(stem.at(a)[0], stem.at(b)[0]) for a, b in spans]
+    raise TextureError(f"{every} 片叶子排不下：加大 box，或让一片叶代表更多")
+
+
+def _species(s: Sheet) -> str:
+    species = str(s.raw.get("species") or "chilli")
+    if species not in LEAVES:
+        raise TextureError(f"species 要是 {'、'.join(LEAVES)} 之一")
+    return species
+
+
+def draw_leaves(s: Sheet) -> None:
+    """One branch, one leaf for one: green leaves stay, withered leaves are gone. The leaves find their own places."""
+    x, y, w, h = s.box
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 1 <= len(items) <= 6 or not all(isinstance(i, dict) for i in items):
+        raise TextureError("items 要有 1–6 段")
+    counts = [(i.get("green", 0), i.get("withered", 0)) for i in items]
+    if not all(_whole(n, 0, 90) for pair in counts for n in pair) or any(sum(pair) < 1 for pair in counts):
+        raise TextureError("每段的 green（绿叶）和 withered（枯叶）要是整数，合计至少 1：一片叶就是一个")
+    if (every := sum(map(sum, counts))) > 90:
+        raise TextureError(f"叶子最多 90 片，现在是 {every} 片；让一片叶代表更多，或改用条形图")
+    species, size = _species(s), s.number("size", 28, 20, 40)
+    lines = max(int(bool(i.get("name"))) + int(bool(i.get("label"))) for i in items)
+    words = 22 + lines * size * 1.3 if lines else 0.0
+    fruit = 0.0 if not s.raw.get("fruit") else min(130.0, (h - words) * 0.36)
+    if h - words < 150 or w < 300:
+        raise TextureError("box 太小：叶子那部分至少 300×150")
+    clear = s.raw.get("clear") or []
+    if not isinstance(clear, list) or len(clear) not in (0, 4) or any(isinstance(v, bool) or not isinstance(v, (int, float)) for v in clear):
+        raise TextureError("clear 要是 [x, y, 宽, 高]：留给字的地方，叶子会绕开")
+    stem, twigs, green, dry, spans = _sprigs((x, y, w - fruit * 0.5, h - words), tuple(counts), species, f"{s.raw.get('seed', 1)}", tuple(clear))
+    c, ink = Greens.of(s.theme), s.theme.text
+    thick = min(15.0, h * 0.034)
+    body = stem.shape(thick, thick * 0.4) + "".join(t.shape(thick * 0.42, thick * 0.26) for t in twigs)
+    put(s, [(body, c.stem, ink, 3.2)])
+    for group, colors in ((dry, (c.dry, c.dry_dark, c.dry_vein, c.root)), (green, (c.light, c.dark, c.vein, c.stem))):
+        layer = Foliage(species)
+        for px, py, angle, long, bend, width, tilt in group:
+            layer.add(px, py, angle, long, bend, width, STALK, tilt, 5)
+        put(s, layer.shapes(*colors, ink, 1.4))
+    put(s, [(body, c.stem, "", 0.0)])
+    if fruit:
+        ripe, (px, py, _turn) = Fruit(species), stem.at(1)
+        if species == "coffee":
+            for dx, dy in ((0, 0), (0.1, 0.23), (-0.14, 0.2), (0.0, 0.42)):
+                ripe.add(px + dx * fruit, py + dy * fruit, fruit * 0.24, angle=0.6 + dx * 5)
+        else:
+            ripe.add(px - 3, py, fruit, 0.1)
+        put(s, ripe.shapes(s.accent, c.stem, ink, s.theme.bg))
+    if not lines:
+        return
+    rule, top = "", y + h - words + 8
+    for (a, b), item in zip(spans, items):
+        rule += _trace([(a + 6, top - 8), (a + 6, top), (b - 6, top), (b - 6, top - 8)])
+        for row, text in enumerate(str(item[key]) for key in ("name", "label") if item.get(key)):
+            if _wide(text, size) > b - a + 6:
+                raise TextureError(f"「{text}」比它那一段宽：缩短文字、减小 size，或把几段合并")
+            s.text((a + b) / 2, top + 10 + size * (0.95 + 1.3 * row), text, size, ink, 700 if row else 400, "middle")
+    put(s, [(rule, "", ink, 1.8)])
+
+
+def draw_plant(s: Sheet) -> None:
+    """A whole specimen: every branch is as long as its value, measured along the wood from the stem to the bud."""
+    x, y, w, h = s.box
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 2 <= len(items) <= 6 or not all(isinstance(i, dict) for i in items):
+        raise TextureError("items 要有 2–6 条枝")
+    values = [i.get("value") for i in items]
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or v <= 0 for v in values):
+        raise TextureError("每条枝的 value 要是大于 0 的数字：枝长就是它")
+    if any(not _whole(i.get("fruit", 0), 0, 40) for i in items):
+        raise TextureError("fruit 是这条枝上结几颗果，要是 0–40 的整数")
+    names, focus = [str(i.get("name") or "") for i in items], str(s.raw.get("focus") or "")
+    if focus and focus not in names:
+        raise TextureError(f"focus「{focus}」不在 items 里")
+    species, big, small = _species(s), s.number("size", 36, 28, 64), s.number("name_size", 26, 20, 36)
+    root, leafy = bool(s.raw.get("root", True)), bool(s.raw.get("leaf", True))
+    c, ink = Greens.of(s.theme), s.theme.text
+    labels = [str(i["label"]) if i.get("label") is not None else f"{v:g}" for i, v in zip(items, values)]
+    words = [max(_wide(label, big * (1.25 if name == focus and focus else 1)), _wide(name, small)) + 34 for label, name in zip(labels, names)]
+    sides = [-1 if i % 2 == 0 else 1 for i in range(len(items))]
+    scale = None
+    for i, a in enumerate(values):  # the longest pair of branches and words that has to share the width
+        for j, b in enumerate(values):
+            if sides[i] < 0 < sides[j]:
+                scale = min(scale or 1e9, (w - words[i] - words[j] - 8) / (a + b) / 0.985)
+    assert scale is not None
+    if scale <= 0 or max(values) * scale < 160:
+        raise TextureError("box 太窄，枝和字放不下：加宽，或缩短名字")
+    middle = x + 4 + max(words[i] + v * scale * 0.985 for i, v in enumerate(values) if sides[i] < 0)
+    deep = min(h * 0.27, 170.0) if root else 6.0
+    rows, ground, crown = math.ceil(len(items) / 2), y + h - deep, y + min(96.0, h * 0.2)
+    step = (ground - crown) / (rows + 0.35)
+    if step < 96:
+        raise TextureError("box 太矮，上下两层枝会挤在一起：加高，或减少枝")
+    stem = Stem([(middle + 3, ground + 4), (middle - 4, ground - (ground - crown) * 0.4), (middle + 2, crown)])
+    levels = [ground - step * (0.72 + i // 2) for i in range(len(items))]
+    knots = sorted({(ground - level) / (ground - crown) for level in levels})
+    if root:
+        bodies, hairs = roots(middle + 3, ground, min(w * 0.3, 300.0), deep - 4, 17, s.rnd, 11)
+        put(s, [(hairs, "", c.root, 1.5), (bodies, c.root, ink, 2.4), (bodies, c.root, "", 0.0)])
+    back, front, dead = Foliage(species), Foliage(species), Foliage(species)
+    wood, bare, ripe = stem.shape(17, 9, knots), "", Fruit(species)
+    texts, branches, frames = [], [], []
+    for name, label, value, side, level in zip(names, labels, values, sides, levels):
+        long, large = value * scale, big * (1.25 if focus and name == focus else 1)
+        px = min(stem.points, key=lambda p: abs(p[1] - level))[0]
+        rise = 0.14 if species == "coffee" else 0.2
+        shape = [(px + side * long * u, level - long * v) for u, v in ((0, 0), (0.3, rise * 0.55), (0.65, rise * 0.92), (0.97, rise))]
+        k = long / Stem(shape).length  # the curve is a little longer than its chord: scale it to the exact length
+        branches.append(Stem([(px + (a - px) * k, level + (b - level) * k) for a, b in shape]))
+        tx, ty, anchor = branches[-1].points[-1][0] + side * 16, branches[-1].points[-1][1] + large * 0.36 - (small * 0.5 if name else 0), "end" if side < 0 else "start"
+        texts += [(tx, ty, label, large, 900, anchor)] + ([(tx, ty + small * 1.32, name, small, 400, anchor)] if name else [])
+        wide = max(_wide(label, large), _wide(name, small)) + 6
+        frames.append((tx - (wide if side < 0 else 6), ty - large - 4, tx + (wide if side > 0 else 6), ty + small * 1.67))
+    for index, (item, value, side, level) in enumerate(zip(items, values, sides, levels)):
+        long, branch = value * scale, branches[index]
+        withered = bool(item.get("withered"))
+        pairs = max(1, min(6, round(long / 84)))
+        spots = [(i + 0.62) / (pairs + 0.12) for i in range(pairs)] if long > 90 else [0.86]
+        outline = branch.shape(10.5 if long > 90 else 8, 4, spots)
+        wood, bare = wood + ("" if withered else outline), bare + (outline if withered else "")
+        if leafy:
+            room = min(step * 1.0, 170.0)
+            for i, t in enumerate(spots):
+                a, b, turn = branch.at(t)
+                near = 1 - 0.22 * i / max(1, pairs - 1) if pairs > 1 else 0.8
+                for up in (-1, 1):
+                    if withered and (i + (up > 0)) % 2:
+                        continue
+                    lean = side * up * s.rnd.uniform(0.86, 1.12)
+                    own = room * near * s.rnd.uniform(0.86, 1.0) * (0.72 if withered else 1) * (0.62 if long < 90 else 1)
+                    layer = dead if withered else front if (i + (up > 0)) % 2 else back
+                    while own > 30 and any(p + d > l and p - d < r_ and q + d > t_ and q - d < b_ for p, q, d in layer.discs(a, b, turn + lean, own) for l, t_, r_, b_ in frames):
+                        own *= 0.9  # keep off the words
+                    if own <= 30:
+                        continue
+                    layer.add(a, b, turn + lean, own, side * up * s.rnd.uniform(-0.45, 0.1), s.rnd.uniform(0.9, 1.05), 0.1, s.rnd.uniform(-0.3, 0.3))
+        for i in range(item.get("fruit", 0)):
+            t = spots[i % len(spots)]
+            a, b, turn = branch.at(t)
+            if species == "coffee":
+                ring = ((i // len(spots)) * 2 + 1) * math.pi / 4 * (1 if i % 2 else -1)
+                near = i // len(spots) // 4 * 34 * side  # the next four sit a little further along
+                ripe.add(a + near + math.cos(ring) * 17, b + math.sin(ring) * 16, 22, angle=ring)
+            else:
+                ripe.add(a, b, min(92.0, step * 0.5), side * 0.2)
+    if leafy:
+        a, b, turn = stem.at(1)
+        for lean, own in ((-0.95, 0.8), (0.95, 0.86), (0.05, 1.0)):
+            front.add(a, b + 4, turn + lean, min(crown - y - 6, 104.0) * own * 0.86, 0.1, 0.95, 0.08)
+    put(s, back.shapes(c.back, c.back_dark, c.back_vein, c.stem, ink, 1.3))
+    put(s, ([(bare, c.root, ink, 3.0)] if bare else []) + [(wood, c.stem, ink, 3.0)])
+    put(s, dead.shapes(c.dry, c.dry_dark, c.dry_vein, c.root, ink, 1.4))
+    put(s, ([(bare, c.root, "", 0.0)] if bare else []) + [(wood, c.stem, "", 0.0)])
+    put(s, front.shapes(c.light, c.dark, c.vein, c.stem, ink, 1.5))
+    put(s, ripe.shapes(s.accent, c.stem, ink, s.theme.bg, 1.5))
+    for tx, ty, text, size, weight, anchor in texts:
+        s.text(tx, ty, text, size, ink, weight, anchor)
+        if weight == 900:
+            s.parts[-1] = s.parts[-1].replace(quoteattr(s.theme.body_font), quoteattr(s.theme.number_font), 1)
+
+
 def draw_seats(s: Sheet) -> None:
     """A fan of seats, one cell for one: the dark ones are the ends of the back rows, the same number left and right."""
     x, y, w, h = s.box
@@ -1941,7 +2394,7 @@ def draw_burst(s: Sheet) -> None:
 
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
-    "scissor": draw_scissor, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
+    "scissor": draw_scissor, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "leaves": draw_leaves, "plant": draw_plant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
 }
 
 
@@ -2005,6 +2458,10 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "panels": ("四十秒里，十八秒在找是哪一杯", {"unit": "秒", "focus": "找是哪一杯", "box": [80, 150, 1120, 490], "items": [
         {"name": "点单", "value": 6, "scene": "person"}, {"name": "做咖啡", "value": 12, "scene": "clock", "dark": True}, {"name": "找是哪一杯", "value": 18, "scene": "cup", "count": 18}, {"name": "拿走", "value": 4, "scene": "grip", "cut": True}]}),
     "burst": ("伸手就是自己那杯", {"subject": "grip", "out": 0.14, "slant": 90, "box": [360, 150, 700, 490]}),
+    "leaves": ("五十位新客人，四十二位还在", {"fruit": True, "box": [64, 160, 1152, 460], "items": [
+        {"name": "1–3 年", "green": 3, "withered": 3}, {"name": "4–6 年", "green": 7, "withered": 2}, {"name": "7–9 年", "green": 12, "withered": 2}, {"name": "10–12 年", "green": 20, "withered": 1}]}),
+    "plant": ("最长的那条枝，今年开始枯了", {"species": "coffee", "focus": "网店", "box": [64, 150, 1152, 490], "items": [
+        {"name": "门市", "value": 46, "label": "46 万", "withered": True}, {"name": "网店", "value": 38, "label": "38 万", "fruit": 9}, {"name": "集市", "value": 21, "label": "21 万"}, {"name": "订阅", "value": 9, "label": "9 万"}]}),
     "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),
 }
