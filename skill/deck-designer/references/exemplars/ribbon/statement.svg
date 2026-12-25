@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F8C6D2"/>
+<g id="back-fold" data-pptx-role="decoration" data-pptx-bounds="60 0 1150 640"><path d="M70 0L70 230L470 630L470 0Z" fill="#083F2C"/><path d="M470 630L1210 630L1210 230L70 230Z" fill="#0B5A3E"/></g>
+<g id="headline" data-pptx-bounds="496 320 680 290"><text x="500" y="424" font-size="106" font-weight="900" fill="#FFFFFF">时间不会变长<tspan x="500" dy="134">只能折一折</tspan></text></g>
+<g id="support" data-pptx-bounds="516 90 660 110"><text x="520" y="130" font-size="28" font-weight="700" fill="#062A1E">每折一道，<tspan x="520" dy="42">就有一件事让出了位置</tspan></text></g>
+</svg>

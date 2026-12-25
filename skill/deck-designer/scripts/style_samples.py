@@ -4336,6 +4336,67 @@ def _flagship_botanic_media(style: dict[str, Any], sample: SampleContent) -> str
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _ribbon_run(style: dict[str, Any], points: Sequence[tuple[float, float]], width: float, sides: str) -> str:
+    """A folded ribbon cut off at the edges of the page; ``sides`` is f(ront), b(ack), o(range) or d(ark orange) for each stretch."""
+    from types import SimpleNamespace  # noqa: PLC0415
+
+    import chart_kit  # noqa: PLC0415
+    import ribbon_shapes  # noqa: PLC0415 - only this style draws with it
+    import texture_kit  # noqa: PLC0415
+
+    pairs = texture_kit._ribbon_colors(SimpleNamespace(theme=chart_kit.build_theme(style), accent=_palette(style)["accent"]))
+    colors = dict(zip("fbod", (*pairs["plain"], *pairs["focus"])))
+    shapes = [(ribbon_shapes.clip(shape), colors[side]) for shape, side in zip(ribbon_shapes.fold(points, width), sides)]
+    return "\n".join(f'  <path d="{texture_kit.polygon(shape)}" fill="{color}"/>' for shape, color in shapes if len(shape) > 2)
+
+
+def _flagship_ribbon_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    for size, most in ((120, 2), (100, 3), (78, 4), (62, 5)):
+        title = _wrap_text(sample.title, 660, size, max_lines=9)
+        if len(title) <= most and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 660, size, max_lines=most)
+    step = round(size * 1.24)
+    subtitle = _wrap_text(sample.subtitle, 690, 28, max_lines=2)
+    top = 64 + (400 - step * len(title)) / 2
+    parts = [
+        _group("back-ribbon", (0, 0, 1240, 690), _ribbon_run(style, [(1160, -100), (1160, 230), (890, 230), (890, 600), (-100, 600)], 170, "bfbo"), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, 56, 700, 420), _text_lines(60, top + size * 0.9, size, p["text"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (56, 540, 720, 120), _text_lines(60, 610 - 20 * (len(subtitle) - 1), 28, p["text"], subtitle, line_step=40, weight=900, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_ribbon_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    english = _is_english(sample.language)
+    names = ("Asleep", "Travel", "Work", "Phone", "Mine") if english else ("睡觉", "路上", "上班", "看手机", "自己")
+    unit = "h" if english else "小时"
+    note = "The ribbon is as long as the hours. Sample figures for style comparison only" if english else "带子多长就是多少小时；示例数据，仅用于比较风格"
+    parts = [
+        _ink_material(style, material="ribbon_length", id="day-diagram", box=[24, 36, 1232, 510], unit=unit, focus=names[4], size=32, items=[{"name": n, "value": v} for n, v in zip(names, (7, 2, 9, 4, 2))]),
+        _group("headline", (60, 574, 1160, 78), _text(64, 630, 46, p["text"], _one_line(sample.points[0] or sample.content_heading, 1140, 46), weight=900, font_family=_role_font_stack(style, "heading"))),
+        _group("footer", (60, 668, 1160, 34), _text(64, 694, 20, p["text"], note, weight=500, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_ribbon_media(style: dict[str, Any], sample: SampleContent) -> str:
+    p, body = _palette(style), _role_font_stack(style, "body")
+    rows, turns = (230, 400, 570), (300, 520, 740)
+    ribbon = _ribbon_run(style, [(-100, 230), (300, 230), (300, 400), (520, 400), (520, 570), (740, 570)], 120, "fbfbo")
+    numbers = "\n".join(_text(x, y + 20, 56, color, str(i), weight=900, anchor="middle", font_family=_role_font_stack(style, "numeric")) for i, (x, y, color) in enumerate(((150, 230, "#FFFFFF"), (410, 400, "#FFFFFF"), (660, 570, p["text"])), 1))
+    points = [text for text in sample.points if text][:3]
+    words = "\n".join(_text_lines(x + 92, y + 2, 28, p["text"], _wrap_text(text, 1120 - x, 28, max_lines=2), line_step=40, weight=700, font_family=body) for x, y, text in zip(turns, rows, points))
+    parts = [
+        _group("headline", (60, 48, 1160, 80), _text(64, 106, 46, p["text"], _one_line(sample.content_heading, 1140, 46), weight=900, font_family=_role_font_stack(style, "heading"))),
+        _group("steps-diagram", (0, 160, 1230, 480), "\n".join((ribbon, numbers, words))),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -4355,6 +4416,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "comic": (_flagship_comic_cover, _flagship_comic_data, _flagship_comic_media),
     "stitch": (_flagship_stitch_cover, _flagship_stitch_data, _flagship_stitch_media),
     "botanic": (_flagship_botanic_cover, _flagship_botanic_data, _flagship_botanic_media),
+    "ribbon": (_flagship_ribbon_cover, _flagship_ribbon_data, _flagship_ribbon_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

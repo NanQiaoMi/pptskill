@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F8C6D2"/>
+<g id="before-diagram" data-pptx-bounds="615 0 150 640"><path d="M615 0L615 640L765 640L765 0Z" fill="#0B5A3E"/><text x="690" y="340" font-size="130" font-weight="900" fill="#FFFFFF" text-anchor="middle">4</text><text x="690" y="396" font-size="34" font-weight="900" fill="#FFFFFF" text-anchor="middle">小时</text></g>
+<g id="after-diagram" data-pptx-bounds="875 0 370 555"><path d="M875 0L875 405L1025 555L1025 0Z" fill="#0B5A3E"/><path d="M1025 555L1110 555L1110 405L875 405Z" fill="#F2592C"/><text x="950" y="250" font-size="130" font-weight="900" fill="#FFFFFF" text-anchor="middle">3</text><text x="950" y="306" font-size="34" font-weight="900" fill="#FFFFFF" text-anchor="middle">小时</text><text x="1136" y="492" font-size="34" font-weight="900" fill="#062A1E">1 小时</text></g>
+<g id="before" data-pptx-bounds="615 658 150 50"><text x="690" y="698" font-size="34" font-weight="900" fill="#062A1E" text-anchor="middle">以前</text></g>
+<g id="after" data-pptx-bounds="875 566 150 50"><text x="950" y="604" font-size="34" font-weight="900" fill="#062A1E" text-anchor="middle">现在</text></g>
+<g id="headline" data-pptx-bounds="56 376 540 250"><text x="60" y="440" font-size="56" font-weight="900" fill="#062A1E">看手机的那条，<tspan x="60" dy="76">折起一小时</tspan><tspan x="60" dy="76">给自己</tspan></text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="60 670 500 34"><text x="64" y="694" font-size="20" font-weight="500" fill="#062A1E">从页顶量起，长度按小时画；虚构示例</text></g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F8C6D2"/>
+<g id="back-61" data-pptx-role="decoration" data-pptx-bounds="0 0 770 720"><path d="M160 0L40 120L480 120L480 0Z" fill="#0B5A3E"/><path d="M40 120L40 600L160 720L190 720L190 0L160 0Z" fill="#083F2C"/><path d="M360 720L480 600L40 600L160 720Z" fill="#0B5A3E"/><path d="M480 600L480 435L330 285L330 720L360 720Z" fill="#083F2C"/><path d="M330 285L190 285L190 435L480 435Z" fill="#0B5A3E"/><path d="M520 120L765 120L645 0L520 0Z" fill="#083F2C"/><path d="M615 0L615 720L765 720L765 120L645 0Z" fill="#0B5A3E"/></g>
+<g id="headline" data-pptx-bounds="826 230 420 290"><text x="830" y="300" font-size="72" font-weight="900" fill="#062A1E">一年里有<tspan x="830" dy="92">61 天，</tspan><tspan x="830" dy="92">都在看手机</tspan></text></g>
+<g id="support" data-pptx-bounds="826 540 420 100"><text x="830" y="580" font-size="28" font-weight="700" fill="#062A1E">每天 4 小时，<tspan x="830" dy="42">攒一年就是这么多</tspan></text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="826 670 400 34"><text x="830" y="694" font-size="20" font-weight="500" fill="#062A1E">4 × 365 ÷ 24 ≈ 61；虚构示例</text></g>
+</svg>

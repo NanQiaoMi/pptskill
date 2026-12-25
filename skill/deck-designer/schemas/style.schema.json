@@ -505,6 +505,9 @@
             "growth": {
               "type": "number"
             },
+            "change": {
+              "type": "number"
+            },
             "young": {
               "type": "number"
             },
