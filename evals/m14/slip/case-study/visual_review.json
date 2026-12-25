@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "deck": "m19-slip-case-study",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-25T08:55:22Z",
+      "reviewer": "agent",
+      "notes": "M19 slip 首轮；作者自评，打分前按自动检查和截图改过几轮",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/wt/slip/work/m19/slip/case-study/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "slip/cover-hero",
+        "02_who": "slip/big-kpi",
+        "03_trouble": "slip/data-spotlight",
+        "04_causes": null,
+        "05_fixes": null,
+        "06_result": null,
+        "07_gains": "slip/data-spotlight",
+        "08_quote": null,
+        "09_close": "slip/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "橙红那条被推出去，第一眼就看到，接着是“错发 12 单”"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上下黑块大，右侧留白够，左上略闷"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题和箱子同一左边线，推出去的字右对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92、56、34px 三级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "橙红只有这一条"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一只箱子错出一条，错发一看就懂，格数就是单数"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "定下切开、推开、合上的规矩"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处能读"
+            }
+          },
+          "overall_note": "均分 4.75。优势：橙红那条被推出去，第一眼就看到，接着是“错发 12 单”；短板：上下黑块大，右侧留白够，左上略闷。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "橙红那条被推出去，第一眼就看到，接着是“错发 12 单”"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_who": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "“9 万单”最大，但六扇门面积也大，有点抢"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "安静的一页"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "字居中在屋檐下，六门等距"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "88、36、32px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "没有橙红"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "六扇门就是六座仓，不推开也不多说"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "和别页同一种黑白实物；没有切口"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "副标题 36px，够读"
+            }
+          },
+          "overall_note": "均分 4.62。优势：安静的一页；短板：“9 万单”最大，但六扇门面积也大，有点抢。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "“9 万单”最大，但六扇门面积也大，有点抢"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_trouble": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "340 和“3 家要终止”两处都大，先看谁不够确定"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右下大块留白"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "合同左对齐，数字右对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "150、72、32px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "橙红一处"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "合同被推开三格，要走的三家"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "切法和封面一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字、结论都清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：右下大块留白；短板：340 和“3 家要终止”两处都大，先看谁不够确定。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "340 和“3 家要终止”两处都大，先看谁不够确定"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_causes": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "橙红那段先看到，再回左边读三条"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左栏三组字偏密"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三组字等距，标题同一左边线；衬衫三段和三条没有连起来"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "72、34、28px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "橙红面积偏大"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "同一件衬衫三段对不上，正是同款不同色拿错的样子"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与下一页成对"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "28px 说明后排略小"
+            }
+          },
+          "overall_note": "均分 4.25。优势：同一件衬衫三段对不上，正是同款不同色拿错的样子；短板：橙红那段先看到，再回左边读三条。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "橙红那段先看到，再回左边读三条"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_fixes": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "合上的衬衫占满整页，三条办法写在三段里"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "衬衫两侧还有余地"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三条都在衬衫正中，两角的字对称"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "72、52、28px 三级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "一处橙红也没有，正是“对上了”"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "同一件衬衫重新合上，翻页就能看到"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与上一页成对"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "右侧工期 28px 偏小"
+            }
+          },
+          "overall_note": "均分 4.75。优势：合上的衬衫占满整页，三条办法写在三段里；短板：衬衫两侧还有余地。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "合上的衬衫占满整页，三条办法写在三段里"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_result": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1.2% → 0.1% 最大，两只箱子直接对照"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上字下图，箱子之间只有 56px"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两箱同高同切口"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "104、56、32px 三级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "橙红只给改造前"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "左边差十二格，右边差一格，量得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "回到封面的箱子"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "都够大"
+            }
+          },
+          "overall_note": "均分 4.75。优势：1.2% → 0.1% 最大，两只箱子直接对照；短板：上字下图，箱子之间只有 56px。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.2% → 0.1% 最大，两只箱子直接对照"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_gains": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "标题最大，三行长短各自成对"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "三行铺满，偏满"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三行同一起点"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "80、48、36、32px，级数略多"
+            },
+            "color_restraint": {
+              "score": 3,
+              "observation": "只有黑白"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "长短按比例；是普通条形图，和切开的画法关系弱"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "整套里画法最弱的一页，只靠颜色统一"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 4.25。优势：三行同一起点；短板：只有黑白。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题最大，三行长短各自成对"
+          },
+          "page_avg": 4.25,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_quote": {
+          "archetype": "pull-quote",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "引语最大，笑脸紧随其后"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左侧字、右侧人，四周都有余地"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "引语、署名同一左边线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92、34、28px 三级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "没有橙红"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一张合上的笑脸，说明人也跟上了"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "五道切口全部对齐"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "引语远处能读"
+            }
+          },
+          "overall_note": "均分 5.00。优势：引语最大，笑脸紧随其后；短板：引语最大，笑脸紧随其后。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "引语最大，笑脸紧随其后"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "结论最大，合同两条合上、一条还差一格"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左下空，右边合同满"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "合同三条等高"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92、64、34px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "没有橙红"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "第三页那份合同回来了，两条已经合上"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "首尾呼应"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：结论最大，合同两条合上、一条还差一格；短板：左下空，右边合同满。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "结论最大，合同两条合上、一条还差一格"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 9,
+        "passing_slides": 9,
+        "failing_slides": 0,
+        "deck_avg": 4.67,
+        "min_dimension_score": 3,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}
