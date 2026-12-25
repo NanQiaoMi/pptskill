@@ -4579,6 +4579,85 @@ def _flagship_ribbon_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _modular_blocks(style: dict[str, Any], rows: Sequence[str], marks: Sequence[str], x: float, y: float, cell: float) -> str:
+    """Blocks on the page's grid as one path for each colour; ``b`` is the paper-white, ``f`` the accent."""
+    import chart_kit  # noqa: PLC0415
+    import grid_shapes  # noqa: PLC0415 - only this style draws with it
+
+    p = _palette(style)
+    colors = {"a": chart_kit.build_theme(style).context, "b": p["text"], "f": p["accent"]}
+    return "\n".join(f'  <path d="{d}" fill="{colors[mark]}"/>' for mark, d in grid_shapes.paths(grid_shapes.read(rows, marks), x, y, cell).items())
+
+
+def _flagship_modular_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import chart_kit  # noqa: PLC0415
+    import grid_shapes  # noqa: PLC0415
+
+    p, cell = _palette(style), 144
+    display = _role_font_stack(style, "display")
+    # a figure that fits any subject: one gap in a finished wall, and the block that is about to fill it
+    figure = _modular_blocks(style, ["······◜■◝", "······■■■", "······■■·", "······■◞·", "······■··"], ["······aaa", "······aba", "······aa·", "······bb·", "······b··"], -8, 0, cell)
+    figure += "\n" + _modular_blocks(style, ["◤"], ["f"], -8 + 8 * cell, 2 * cell, cell)
+    dark, light = grid_shapes.eye(-8 + 7.5 * cell, 1.5 * cell, cell)
+    figure += f'\n  <path d="{dark}" fill="{p["bg"]}"/>\n  <path d="{light}" fill="{p["text"]}"/>'
+    if 2 <= len(sample.title) <= 5 and all(_is_cjk(c) for c in sample.title):  # a short title: one character, one block
+        size, count = 116, len(sample.title)
+        ground = "\n".join("  " + grid_shapes.tile(6 - count + i, 2, -8, 0, cell, chart_kit.build_theme(style).context) for i in range(count))
+        left = -8 + (6 - count) * cell
+        words = ground + "\n" + _text(left + 14, 2 * cell + 114, size, p["bg"], sample.title, weight=900, letter_spacing=cell - size, font_family=display)
+        head, under, start = (left, 2 * cell, count * cell, cell), 3 * cell + 62, left + 4
+    else:
+        for size, most in ((112, 2), (88, 3), (72, 4), (58, 5)):
+            title = _wrap_text(sample.title, 740, size, max_lines=9)
+            if len(title) <= most and (len(title) == 1 or len(title[-1]) > 1):
+                break
+        else:
+            title = _wrap_text(sample.title, 740, size, max_lines=most)
+        step = round(size * 1.24)
+        top = (720 - step * len(title) - 90) / 2
+        words = _text_lines(64, top + size * 0.92, size, p["text"], title, line_step=step, weight=900, font_family=display)
+        head, under, start = (60, top - 8, 760, step * len(title) + 12), top + step * len(title) + 56, 64
+    subtitle = _wrap_text(sample.subtitle, 840 - start, 28, max_lines=2)
+    parts = [
+        _group("back-figure", (848, 0, 432, 720), figure, extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", head, words),
+        _group("subtitle", (start - 4, under - 30, 844 - start, 40 * len(subtitle) + 4), _text_lines(start, under, 28, p["text"], subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_modular_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    names = ("Spring", "Summer", "Autumn") if english else ("春天", "夏天", "秋天")
+    note = "One cell is one; sample figures" if english else "一格就是 1；示例数据，仅用于比较风格"
+    title = _wrap_text(sample.points[0] or sample.content_heading, 390, 48, max_lines=5)
+    parts = [
+        _ink_material(style, material="tiles", id="tiles-diagram", box=[480, 40, 736, 640], focus=names[2], legend=False, items=[{"name": n, "value": v} for n, v in zip(names, (4, 7, 12))]),
+        _group("headline", (60, 70, 400, 62 * len(title) + 10), _text_lines(64, 118, 48, p["text"], title, line_step=62, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _group("footer", (60, 668, 400, 34), _text(64, 692, 20, p["text"], note, weight=500, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_modular_media(style: dict[str, Any], sample: SampleContent) -> str:
+    p, cell = _palette(style), 144
+    points = [text for text in sample.points if text][:3]
+    stairs = _modular_blocks(style, ["■··", "■■·", "■■◤"][: len(points)], ["a··", "aa·", "aaf"][: len(points)], -8 + cell * 0, 288, cell)
+    body = _role_font_stack(style, "body")
+    words = "\n".join(
+        _text_lines(cell * (i + 1) + 24, 288 + cell * i + (82 if len(lines) == 1 else 62), 28, p["text"], lines, line_step=40, weight=700, font_family=body)
+        for i, lines in enumerate(_wrap_text(text, 1180 - cell * (i + 1), 28, max_lines=2) for i, text in enumerate(points)))
+    title = _wrap_text(sample.content_heading, 1140, 72, max_lines=2)
+    if len(title) > 1:
+        title = _wrap_text(sample.content_heading, 1140, 56, max_lines=2)
+    size = 72 if len(title) == 1 else 56
+    parts = [
+        _group("headline", (60, 80, 1160, 170), _text_lines(64, 176 if len(title) == 1 else 134, size, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _group("steps-diagram", (0, 288, 1230, 144 * len(points)), "\n".join((stairs, words))),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -4601,6 +4680,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "hanzi": (_flagship_hanzi_cover, _flagship_hanzi_data, _flagship_hanzi_media),
     "colossus": (_flagship_colossus_cover, _flagship_colossus_data, _flagship_colossus_media),
     "ribbon": (_flagship_ribbon_cover, _flagship_ribbon_data, _flagship_ribbon_media),
+    "modular": (_flagship_modular_cover, _flagship_modular_data, _flagship_modular_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

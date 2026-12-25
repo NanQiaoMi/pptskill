@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F58FB0"/>
+<g id="back-head" data-pptx-role="decoration" data-pptx-bounds="0 0 720 720"><path d="M235 235L5 235C5 107.97 107.97 5 235 5ZM245 5H475V235H245ZM485 235L485 5C612.03 5 715 107.97 715 235ZM5 245H235V475H5ZM245 245H475V475H245ZM485 245H715V475H485ZM5 485H235V715H5ZM245 485H475V715H245Z" fill="#4A0F2E"/><path d="M516.67 366.67Q600 270 683.33 366.67Q600 430 516.67 366.67Z" fill="#F58FB0"/><path d="M605 351.67a18.33 18.33 0 1 0 36.67 0a18.33 18.33 0 1 0 -36.67 0Z" fill="#4A0F2E"/></g>
+<g id="headline" data-pptx-bounds="756 190 490 310"><text x="764" y="306" font-size="112" font-weight="900" fill="#4A0F2E">少一块，<tspan x="764" dy="146">就不会叫</tspan></text></g>
+<g id="support" data-pptx-bounds="756 520 460 60"><text x="768" y="560" font-size="28" font-weight="700" fill="#4A0F2E">缺的就是嘴那一块</text></g>
+</svg>
