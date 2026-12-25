@@ -517,6 +517,9 @@
             "rhythm": {
               "type": "number"
             },
+            "tradeoff": {
+              "type": "number"
+            },
             "young": {
               "type": "number"
             },

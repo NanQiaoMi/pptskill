@@ -61,6 +61,10 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
      "items": [{"name": "进货", "value": 100, "label": "1 元"}, {"name": "留下", "value": 60, "label": "6 角"}]}
     {"material": "ribbon_length", "box": [...], "unit": "小时", "focus": "自己",   # one folded ribbon; every stretch is as long as its value
      "items": [{"name": "睡觉", "value": 7}, {"name": "通勤", "value": 1}, {"name": "自己", "value": 2}], "way": "fold"}  # or "steps"
+    {"material": "split", "box": [...], "edge": "cup", "share": 0.62,          # one area, two colours: the dark side covers exactly share
+     "dark": {"name": "晚上的酒", "label": "62%"}, "light": {"name": "白天的咖啡", "label": "38%"}}   # edge: cup, fingers, sun, swell, roofs, plain
+    {"material": "tide", "box": [...], "total": 100, "unit": "%", "rest": "纸单", # the line moves on, one row for each period
+     "items": [{"name": "三月", "value": 20}, {"name": "六月", "value": 55}, {"name": "九月", "value": 90}]}
     {"material": "ribbon_digits", "box": [...], "text": "24", "focus": 2}      # a number folded out of ribbon; the focus digit's own strip is the accent
     {"material": "ridges", "box": [0, 0, 1280, 720], "focus": "周四", "clear": [[800, 300, 400, 190]],  # a field of lines; the hump is as high as the value
      "items": [{"name": "周一", "value": 48, "at": 0.3}, {"name": "周四", "value": 60, "at": 0.31}]}
@@ -3236,10 +3240,104 @@ def draw_ribbon_digits(s: Sheet) -> None:
             s.fill(polygon(piece.shape), pair[piece.side == "back"])
 
 
+# ---------------------------------------------------------------- one line, two sides
+
+
+def _two_sides(s: Sheet) -> tuple[str, str]:
+    """The dark side and the light side. A light side inside the page is paler than the page, or nobody sees where the whole ends."""
+    x, y, w, h = s.box
+    whole = x <= 0 and y <= 0 and w >= 1280 and h >= 720
+    return s.theme.text, s.theme.bg if whole else s.surface or s.theme.bg
+
+
+def _side_words(s: Sheet, room: tuple[float, float, float, float], raw: Any, color: str, which: str, big: float, small: float) -> None:
+    from page_visuals import text_width  # noqa: PLC0415
+
+    if raw is None:
+        return
+    if not isinstance(raw, dict):
+        raise TextureError(f"{which} 要写成 {{name, label}}")
+    label, name = str(raw.get("label") or ""), str(raw.get("name") or "")
+    x, y, w, h = room
+    tall = (big * 0.74 if label else 0) + (small * 1.5 if name else 0)
+    wide = max(text_width(label, big, bold=True), text_width(name, small, bold=True))
+    if wide > w - 48 or tall > h - 48:
+        raise TextureError(f"{which} 那一侧放不下「{label or name}」：调小 size、把字写进注脚，或换一条交界线")
+    cx, top = x + w / 2, y + (h - tall) / 2
+    if label:
+        s.text(cx, top + big * 0.74, label, big, color, 900, "middle")
+    if name:
+        s.text(cx, top + tall - small * 0.2, name, small, color, 700, "middle")
+
+
+def draw_split(s: Sheet) -> None:
+    """One area in two colours. The line between them is a picture, and the dark side covers exactly ``share``."""
+    import figure_shapes  # noqa: PLC0415
+
+    x, y, w, h = s.box
+    if w < 320 or h < 200:
+        raise TextureError("box 太小：至少 320×200")
+    share, edge = s.number("share", 0.5, 0.0, 1.0), str(s.raw.get("edge") or "plain")
+    try:
+        cut_ = figure_shapes.divide(edge, s.box, share)
+    except figure_shapes.FigureError as error:
+        raise TextureError(str(error)) from None
+    dark, light = _two_sides(s)
+    s.fill(polygon([(x, y), (x + w, y), (x + w, y + h), (x, y + h)]), light)
+    s.fill(polygon(cut_.dark), dark)
+    if cut_.light:
+        s.fill("".join(polygon(shape) for shape in cut_.light), light)
+    big, small = s.number("size", 110, 28, 260), s.number("name_size", 28, 20, 48)
+    _side_words(s, cut_.dark_room, s.raw.get("dark"), light, "dark", big, small)
+    _side_words(s, cut_.light_room, s.raw.get("light"), dark, "light", big, small)
+
+
+def draw_tide(s: Sheet) -> None:
+    """How far the line has moved, period by period: every row is one whole, the dark part is its value."""
+    import figure_shapes  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 2 <= len(items) <= 6 or not all(isinstance(i, dict) for i in items):
+        raise TextureError("items 要有 2–6 期")
+    total = s.number("total", 100, 1e-9, 1e12)
+    values = [i.get("value") for i in items]
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not 0 < v <= total for v in values):
+        raise TextureError("每期的 value 要大于 0，且不超过 total")
+    x, y, w, h = s.box
+    tall, size = h / len(items), s.number("size", 44, 24, 96)
+    if w < 480 or tall < size * 1.5:
+        raise TextureError("box 太小：每期至少留出字号一倍半的高度，宽至少 480")
+    try:
+        rows = figure_shapes.tide([float(v) for v in values], total, s.box)
+    except figure_shapes.FigureError as error:
+        raise TextureError(str(error)) from None
+    dark, light = _two_sides(s)
+    s.fill(polygon([(x, y), (x + w, y), (x + w, y + h), (x, y + h)]), light)
+    s.fill("".join(polygon(row) for row in rows), dark)
+    unit, rest = str(s.raw.get("unit") or ""), str(s.raw.get("rest") or "")
+    for i, (item, value, row) in enumerate(zip(items, values, rows)):
+        tip, base = max(p[0] for p in row), y + (i + 0.5) * tall + size * 0.36
+        label = str(item["label"]) if item.get("label") is not None else f"{value:g}{unit}"
+        words = f"{item.get('name') or ''}  {label}".strip()
+        wide = text_width(words, size, bold=True)
+        if wide <= tip - x - 64:
+            s.text(x + 32, base, words, size, light, 900)
+            free = tip + 28
+        elif wide <= x + w - tip - 56:
+            s.text(tip + 28, base, words, size, dark, 900)
+            free = tip + 28 + wide + 40
+        else:
+            raise TextureError(f"第 {i + 1} 期的「{words}」两边都放不下：调小 size 或缩短名字")
+        if i == 0 and rest and free + text_width(rest, 28, bold=True) <= x + w - 28:
+            s.text(x + w - 28, base - size * 0.36 + 10, rest, 28, dark, 700, "end")
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
     "scissor": draw_scissor, "ridges": draw_ridges, "calm": draw_calm, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
+    "split": draw_split, "tide": draw_tide,
 }
 
 
@@ -3323,6 +3421,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
         {"name": name, "value": value, "at": at / 10} for name, value, at in zip(("周一", "周二", "周三", "周四", "周五", "周六", "周日"), (48, 52, 45, 60, 55, 20, 50), (3.0, 3.2, 2.9, 3.1, 3.0, 4.6, 3.1))]}),
     "calm": ("六周，一夜慢慢放平", {"unit": "分钟", "box": [0, 150, 1280, 470], "size": 72, "items": [
         {"name": "第 1 周", "value": 52}, {"name": "第 3 周", "value": 27}, {"name": "第 6 周", "value": 8}]}),
+    "split": ("六成二的收入，天黑以后才来", {"edge": "cup", "share": 0.62, "box": [64, 150, 1152, 490], "dark": {"name": "晚上的酒", "label": "62%"}, "light": {"name": "白天的咖啡", "label": "38%"}}),
+    "tide": ("线往右推了三次，纸单快没了", {"total": 100, "unit": "%", "rest": "还在用纸单", "box": [64, 150, 1152, 490], "items": [
+        {"name": "三月", "value": 20}, {"name": "六月", "value": 55}, {"name": "九月", "value": 90}]}),
     "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),
 }

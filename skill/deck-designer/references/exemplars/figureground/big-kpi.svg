@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#9FE0C5"/>
+<g id="back-picture" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M282 40H574V122H548V160H560V276C560 346 494 360 494 446V628H786V446C786 360 720 346 720 276V160H732V122L886 40H1038V628H1140V720H160V628H262V300L142 364V226Z" fill="#0C2A24"/></g>
+<g id="metric" data-pptx-bounds="506 440 268 200"><text x="640" y="474" font-size="30" font-weight="700" fill="#0C2A24" text-anchor="middle">一晚只开</text><text x="640" y="594" font-size="130" font-weight="900" fill="#0C2A24" text-anchor="middle">11<tspan font-size="40" dx="6">瓶</tspan></text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="60 668 90 34"><text x="64" y="692" font-size="20" font-weight="500" fill="#0C2A24">虚构示例</text></g>
+</svg>
