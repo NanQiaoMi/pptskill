@@ -1,0 +1,167 @@
+{
+  "name": "植物图谱",
+  "description": "像一页植物标本图：根是原因，茎是主线，一片绿叶代表一个，枯叶是流失，红果是结果，平口断枝是取舍，嫁接是合作；叶子可以数，枝长可以量。",
+  "preset": "botanic",
+  "tier": "flagship",
+  "dna_doc": "references/styles/botanic.md",
+  "engine": {
+    "visual_style": "editorial",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#EEF1E6",
+    "text": "#1F2F28",
+    "muted": "#1F2F28",
+    "accent": "#C92B17",
+    "surface": "#FBFBF4",
+    "border": "#8FA38F"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Source Serif 4",
+    "cjk": "Noto Serif SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 28,
+    "roles": {
+      "display": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 106,
+        "line_height": 1.25
+      },
+      "heading": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 50,
+        "line_height": 1.2
+      },
+      "body": {
+        "family": "LXGW WenKai Lite",
+        "fallback": "KaiTi, serif",
+        "weight": 400,
+        "tracking": 0,
+        "size_px": 28,
+        "line_height": 1.5
+      },
+      "numeric": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 132,
+        "line_height": 1.0
+      },
+      "caption": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 400,
+        "tracking": 0,
+        "size_px": 20,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "一株真实的植物占去半页以上：深色细线勾边，叶子分亮暗两半，浅色主脉和弧形侧脉；叶子有大有小、角度不一、成簇生长；茎往上越来越细，根自然弯曲；平涂，不加影子",
+  "image_direction": "Flat botanical specimen plate of one single real plant that fits the material, drawn whole or as one clean detail, fine dark green outline (#1F2F28), every leaf split into a lighter half (#3B7A47) and a darker half (#29603C) with pale midrib and curved side veins, uneven leaf sizes and angles in natural clusters, brown wandering roots, withered leaves in ochre (#C79A5B), ripe fruit as the only red (#C92B17), plain pale green-grey paper (#EEF1E6), no symmetry, no repeating pattern, no decorative border, no gradients, no shadows, no aged paper stains, no text or watermarks, not copied from any existing plate or named artist.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "一株植物讲完整套，每个部位的意思不变",
+    "一片绿叶就是一个，枯叶是走掉的，读者可以数",
+    "枝长从茎量到枝梢的芽，和数字成正比",
+    "平口断枝表示主动放弃，断面朝向读者",
+    "红色只给果实，也就是结果"
+  ],
+  "forbidden": [
+    "禁止没有意思的花草边框、散落叶片和角落点缀",
+    "禁止同一个部位在一套里换意思",
+    "禁止叶子一样大、一样斜、排成羽毛状",
+    "禁止根画成伞骨一样的等距射线",
+    "禁止红色用在果实和重点以外的地方",
+    "禁止把做旧污渍、撕纸边、邮戳当装饰",
+    "禁止照抄现成的植物图谱；植物要画得认得出是哪一种",
+    "禁止渐变、投影和半透明",
+    "禁止正文小于 24px 或图注小于 20px"
+  ],
+  "motion_language": "material",
+  "reference_images": [],
+  "kit": {
+    "order": 18,
+    "summary": "一株植物标本，叶子可以数、枝长可以量，适合客户留存、品牌和团队成长、农业食品、教育培养",
+    "chart": {
+      "context": "#7FA277",
+      "context_line": "#5F8A4A",
+      "context_ramp": [
+        "#29603C",
+        "#3B7A47",
+        "#A3BF92",
+        "#C79A5B"
+      ],
+      "bar_max": 56.0,
+      "rx": 0.0,
+      "focus_size": 34.0,
+      "line_width": 5.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 2.0,
+      "max_items": 8
+    },
+    "diagram": {
+      "marker": "circle",
+      "link_width": 4
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: one plant species for the whole deck, fine dark green outlines, two-tone leaves with pale veins, wandering brown roots, ochre only for withered leaves, red only for ripe fruit, plain pale green-grey paper",
+    "recommend": {
+      "growth": 5,
+      "community": 0.5,
+      "case-study": 1,
+      "culture": 0.5,
+      "history": 1,
+      "nature": 0.5,
+      "keynote": 0.5,
+      "product-launch": 0,
+      "exec-report": -2,
+      "pitch": -1,
+      "tech-talk": -2,
+      "training": -0.5,
+      "formal": -4,
+      "game": -2,
+      "shares": -1,
+      "service": -0.5,
+      "process": -1.5,
+      "howto": -2,
+      "gala": -0.5,
+      "method": -1,
+      "school": 0.5,
+      "young": -0.5,
+      "dense-data": -2,
+      "some-data": 0.5,
+      "few-numbers": 0,
+      "quotes": -0.5,
+      "tone-reflective": 0,
+      "tone-warm": 1,
+      "tone-dramatic": -0.5,
+      "tone-instructional": -0.5,
+      "tone-rigorous": -0.5,
+      "no-images": 0.5
+    }
+  }
+}

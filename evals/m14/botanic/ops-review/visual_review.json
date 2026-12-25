@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "deck": "m16-botanic-ops-review",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-25T02:10:03Z",
+      "reviewer": "agent",
+      "notes": "M16 植物图谱首轮；作者自评，打分前按自动检查和截图改过几处",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/wt/botanic/work/m16/botanic/deck/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "botanic/cover-hero",
+        "02_revenue": "botanic/big-kpi",
+        "03_channels": "botanic/data-spotlight",
+        "04_stores": "botanic/big-kpi",
+        "05_repeat": "botanic/data-spotlight",
+        "06_reasons": "botanic/data-spotlight",
+        "07_action": "botanic/process-flow",
+        "08_other": "botanic/two-column-compare",
+        "09_decision": "botanic/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先读到，结果的枝把视线带到右边"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "标题和标签之间留得开，植物出血到边"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题、标签共用左边距；枝条自由伸展"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "106px 标题配 28px 标签，三行标签对齐"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "绿、赭、红三种颜色各有意思"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "青枝压着枯枝，一眼读出新老对比"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "标签、折叶、出血枝就是这套的标准封面"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "缩小后仍看得出红果和枯叶"
+            }
+          },
+          "overall_note": "均分 4.88。优势：标题先读到，结果的枝把视线带到右边；短板：标题、标签共用左边距；枝条自由伸展。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "青枝压着枯枝，一眼读出新老对比"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_revenue": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "1.86 最大，树和支杆是第二眼"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左栏两组数字间距宽松，树下方略空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两条高度线对齐到右边距"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "主数字、小标题、正文三级清楚"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "绿树红果，支杆用赭色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "树高严格等于目标的 90.7%，但树形左右太对称，像示意树"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "枝叶果和封面同种"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "差的那一截远看能看出来"
+            }
+          },
+          "overall_note": "均分 4.25。优势：枝叶果和封面同种；短板：1.86 最大，树和支杆是第二眼。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "树高严格等于目标的 90.7%，但树形左右太对称，像示意树"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_channels": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "34.1% 最大，和下方四个营收数字有些争"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左上文字贴近堂食枝，右侧较松"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "数字贴着各自枝头，没有共用基线"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "132、50、28px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "枯枝赭色、结果枝红绿，分工清楚"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "枝长等于营收，枯与结果说清了增减"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "根、茎、枝齐全，是整套的核心标本"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "枝头小字在后排偏小"
+            }
+          },
+          "overall_note": "均分 4.12。优势：根、茎、枝齐全，是整套的核心标本；短板：34.1% 最大，和下方四个营收数字有些争。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "枝长等于营收，枯与结果说清了增减"
+          },
+          "page_avg": 4.12,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_stores": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1,240 先读到，枯枝横贯全页"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "枝条上下都有空，右上绿枝不挤"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "枝条是曲线，文字守左边距"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "主数字与说明层次清楚"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有一根绿枝，其余全枯"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "三十八根都能数，长度按 146 比 312；枝条节奏偏匀，有点像鱼骨"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "和行动页是同一根枝"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "单根枯枝远看变成纹理，整体的枯能看到"
+            }
+          },
+          "overall_note": "均分 4.25。优势：1,240 先读到，枯枝横贯全页；短板：枝条上下都有空，右上绿枝不挤。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三十八根都能数，长度按 146 比 312；枝条节奏偏匀，有点像鱼骨"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_repeat": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "29% 最大，五片枯叶是第二眼"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "枝条舒展，文字让出左上"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "文字左对齐，大数字和说明同一基线"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "三级清楚"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "五片赭叶在绿叶里很显眼"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "三十四片叶里枯了五片，不看注脚也懂"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "画材 leaves 的标准用法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "枯叶和绿叶远看分得清"
+            }
+          },
+          "overall_note": "均分 4.62。优势：29% 最大，五片枯叶是第二眼；短板：文字左对齐，大数字和说明同一基线。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三十四片叶里枯了五片，不看注脚也懂"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_reasons": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "41% 配最深的根，主次一致"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左侧根系大、右侧浅，左下和右下有空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三个数字各在自己根旁，基线不同是有意的"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "132、50、28px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "整页只有土色，安静但偏单"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "三条根深浅就是占比，根即原因"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "根的画法与渠道页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "深浅差别远看清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：41% 配最深的根，主次一致；短板：左侧根系大、右侧浅，左下和右下有空。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三条根深浅就是占比，根即原因"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_action": {
+          "archetype": "process-flow",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "600 最大，下方三个动作并列"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上半留白够，下半三组字离注脚偏近"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三组文字对齐到各自那段枝"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "主数字、动作、说明三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "绿芽、褐枝、白扎带，没有红"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "接、移、剪三种处理画得清，数目对；移走后的断口很小，要凑近看"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "延续枯枝页的同一根枝"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "新芽和扎带在后排偏小"
+            }
+          },
+          "overall_note": "均分 4.00。优势：600 最大，下方三个动作并列；短板：600 最大，下方三个动作并列。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "接、移、剪三种处理画得清，数目对；移走后的断口很小，要凑近看"
+          },
+          "page_avg": 4.0,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_other": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "29 → 33% 是主角，右边红果也抢眼"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "两半之间留得开"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两列起点对齐，图的高低不同"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "96px 与 50px 拉开主次"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红色只给谈回来的三颗，赭色在这页是归平台的"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "叶子回来、果子要回三颗，各讲各的，合在一页略散"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "叶和果都沿用前页画法"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "叶数远看数不清，果堆清楚"
+            }
+          },
+          "overall_note": "均分 4.12。优势：叶和果都沿用前页画法；短板：29 → 33% 是主角，右边红果也抢眼。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "叶子回来、果子要回三颗，各讲各的，合在一页略散"
+          },
+          "page_avg": 4.12,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_decision": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题和唯一的红果形成一来一回"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左文右图，下方留静"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题和两项决策共用左边距"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92、50、28px 三级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "一片绿里一颗红，重点只有一个"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "只差这一颗，拍板的意思直接"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "收在封面同一种枝上"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "红果和两项决策远看清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：标题和唯一的红果形成一来一回；短板：标题和两项决策共用左边距。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "只差这一颗，拍板的意思直接"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 9,
+        "passing_slides": 9,
+        "failing_slides": 0,
+        "deck_avg": 4.4,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}
