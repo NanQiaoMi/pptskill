@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F8C6D2"/>
+<g id="back-falls" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M120 0L120 720L220 720L220 0Z" fill="#F2592C"/><path d="M850 0L850 50L950 150L950 0Z" fill="#083F2C"/><path d="M950 150L1280 150L1280 50L850 50Z" fill="#0B5A3E"/></g>
+<g id="headline" data-pptx-bounds="280 300 760 260"><text x="284" y="390" font-size="96" font-weight="900" fill="#062A1E">流程不是为了慢<tspan x="284" dy="128">是让损失可控</tspan></text></g>
+<g id="with" data-pptx-bounds="980 176 260 50"><text x="984" y="212" font-size="28" font-weight="700" fill="#062A1E">有流程，接得住</text></g>
+<g id="without" data-pptx-bounds="244 632 420 50"><text x="284" y="668" font-size="28" font-weight="700" fill="#062A1E">没有流程，一路掉到底</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="976 670 250 34"><text x="980" y="694" font-size="20" font-weight="500" fill="#062A1E">掉多深只是示意</text></g>
+</svg>
