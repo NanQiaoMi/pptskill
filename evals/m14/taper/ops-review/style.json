@@ -1,0 +1,174 @@
+{
+  "name": "宽流",
+  "description": "一条很宽的河流过整页，每过一关少一截，河有多宽就是多少；少掉的拐弯流走，字漂在河面最宽的地方。",
+  "preset": "taper",
+  "tier": "flagship",
+  "dna_doc": "references/styles/taper.md",
+  "engine": {
+    "visual_style": "swiss-minimal",
+    "mode": "showcase"
+  },
+  "palette": {
+    "bg": "#0B5A62",
+    "text": "#F6EBD2",
+    "muted": "#CFE3DC",
+    "accent": "#FF7D5C",
+    "surface": "#06343A",
+    "border": "#29757B",
+    "accent_text": "#FFB49E"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Sans SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 34,
+    "roles": {
+      "display": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 108,
+        "line_height": 1.2
+      },
+      "heading": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 96,
+        "line_height": 1.2
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "weight": 700,
+        "tracking": 0,
+        "size_px": 34,
+        "line_height": 1.5
+      },
+      "numeric": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 240,
+        "line_height": 1.0
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "weight": 500,
+        "tracking": 0,
+        "size_px": 22,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "一条河从头到尾只由几条平行的水道拼成，水道一辈子不变宽；拐弯处两岸同一个圆心；水面平涂，没有波纹、箭头和描边",
+  "image_direction": "One single everyday object from the material, flat shapes in warm cream (#F6EBD2) with one coral part (#FF7D5C), seen straight from above, no outlines, no gradients, no shading, no texture, no lettering or logo, isolated on a fully transparent background.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "河有多宽就是多少，每一关进多少、走多少、剩多少都对得上",
+    "河多宽，字就能多大；到最窄处字被挤到岸上",
+    "流走的拐弯，剩下的直走",
+    "每页换一种走法：横穿、直下、蛇行、掉头、汇回来",
+    "结尾让流走的几股再汇进来"
+  ],
+  "forbidden": [
+    "禁止进出对不上，材料里没有的关口不许补",
+    "禁止一页两种比例",
+    "禁止画成一串节点方块或一堆细线的桑基图",
+    "禁止水波、鱼、船和箭头",
+    "禁止珊瑚色表示流走以外的意思",
+    "禁止渐变、阴影和描边",
+    "禁止全套都是台阶状的走法",
+    "禁止说明小于 28px、读图说明小于 22px"
+  ],
+  "motion_language": "material",
+  "reference_images": [],
+  "kit": {
+    "order": 30,
+    "summary": "一条宽河流过整页，宽度就是数值，流走的拐弯离开，适合漏斗、留存、去向和损耗",
+    "chart": {
+      "context": "#29757B",
+      "context_line": "#29757B",
+      "context_ramp": [
+        "#29757B",
+        "#06343A",
+        "#F6EBD2",
+        "#A3D1CC"
+      ],
+      "bar_max": 72.0,
+      "rx": 0.0,
+      "focus_size": 36.0,
+      "line_width": 12.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 3.0,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "circle",
+      "link_width": 10
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: flat top view, broad cream shapes with smooth round bends on deep teal, one coral branch, no shading, no outlines, no text",
+    "recommend": {
+      "funnel": 5,
+      "exec-report": 0.5,
+      "some-data": 1,
+      "few-numbers": 0.5,
+      "case-study": 0.5,
+      "keynote": 0,
+      "tone-reflective": -0.5,
+      "product-launch": -1,
+      "training": -1,
+      "pitch": 0,
+      "history": -2,
+      "outlook": -2,
+      "change": 0,
+      "shares": 0.5,
+      "process": 0,
+      "service": 0,
+      "culture": -2,
+      "nature": -0.5,
+      "gala": -3,
+      "game": -1.5,
+      "howto": -1.5,
+      "method": -1,
+      "community": -1,
+      "people": -0.5,
+      "single": -0.5,
+      "school": -0.5,
+      "young": -0.5,
+      "growth": 0,
+      "mend": -0.5,
+      "modules": -1,
+      "formal": -1,
+      "dense-data": -1.5,
+      "quotes": -0.5,
+      "reading": -0.5,
+      "tone-warm": -0.5,
+      "tone-dramatic": 0,
+      "tone-instructional": -0.5,
+      "tone-rigorous": 0.5,
+      "no-images": 1
+    }
+  }
+}

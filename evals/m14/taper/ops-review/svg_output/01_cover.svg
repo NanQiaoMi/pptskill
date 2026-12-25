@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="cover" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0B5A62"/>
+<g id="back-river" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M0 128L790 128L790.8 128L790.8 648L790 648L0 648ZM789.2 163.36L790 163.36L1280 163.36L1280 648L790 648L789.2 648Z" fill="#F6EBD2"/><path d="M789.2 128L790 128A60,60,0,0,0,850 68L850 0L885.36 0L885.36 68A95.36,95.36,0,0,1,790 163.36L789.2 163.36Z" fill="#FF7D5C"/></g>
+<g id="headline" data-pptx-bounds="48 202 1020.5 363"><text x="52" y="335" font-size="150" font-weight="900" fill="#0B5A62">最宽的一股，<tspan x="52" dy="172">在变窄</tspan></text></g>
+<g id="lost" data-pptx-bounds="942.12 18.64 285.88 100.72"><text x="1224" y="88" font-size="76" font-weight="900" fill="#FF7D5C" text-anchor="end">−6.8%</text></g>
+<g id="support" data-pptx-bounds="52 46.76 476.18 49.48"><text x="56" y="80" font-size="34" font-weight="700" fill="#F6EBD2">青岚咖啡 第三季度经营复盘</text></g>
+<g id="note" data-pptx-bounds="722.75 588.76 505.25 49.48"><text x="1224" y="622" font-size="34" font-weight="700" fill="#0B5A62" text-anchor="end">堂食同店销售额，比去年同期</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="52 673.08 602.25 34.84"><text x="56" y="696" font-size="22" font-weight="500" fill="#F6EBD2">河宽就是堂食同店的销售额；公司总营收同比 +14.2%</text></g>
+</svg>

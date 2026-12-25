@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "deck": "m19-taper-ops-review",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-25T08:43:25Z",
+      "reviewer": "agent",
+      "notes": "M19 taper 首轮；作者自评，打分前按自动检查和截图改过几轮",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/wt/taper/work/m19/taper/ops-review/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "taper/cover-hero",
+        "02_revenue": "taper/big-kpi",
+        "03_channels": "taper/data-spotlight",
+        "04_stores": "taper/big-kpi",
+        "05_members": "taper/data-spotlight",
+        "06_reasons": "taper/data-spotlight",
+        "07_action": "taper/process-flow",
+        "08_two": "taper/two-column-compare",
+        "09_ask": "taper/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "两行大字占满河面，视线先到字，再到上沿拐走的珊瑚色"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "河面右侧留白大，两岸安静"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题、眉题、注脚同一左边线，拐角在右上"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "150、76、34px 三级，注脚 22px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "珊瑚色只给流走的 6.8%，数字同色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "少掉的那一截按比例正好 35px，不大，但只有它拐弯"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "定下河、流走、河宽三件事的意思"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题极清楚；−6.8% 与拐角离得稍远"
+            }
+          },
+          "overall_note": "均分 4.75。优势：两行大字占满河面，视线先到字，再到上沿拐走的珊瑚色；短板：150、76、34px 三级，注脚 22px。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "两行大字占满河面，视线先到字，再到上沿拐走的珊瑚色"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_revenue": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1.86 单独最大"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "数字四周留白足"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题、数字、说明同一左边线"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "340、52、34px 三级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "整页没有珊瑚色，安静"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "河床宽是目标，水没铺满，差一成看得见"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "和封面同一套颜色与走向"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "目标写在 119px 的窄条里，远处略小"
+            }
+          },
+          "overall_note": "均分 4.75。优势：1.86 单独最大；短板：340、52、34px 三级。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.86 单独最大"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_channels": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "堂食最宽先看到，结论在左下，要读一下才到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右下河面整块留白，左下结论和小数字偏挤"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四股水三列对齐，像一张表"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "60、44、28px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "珊瑚色只有一小截，少得几乎看不见"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "四股汇成一条，宽度就是营收；流走的一截偏细"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "汇流是第一次出现，走法不同"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "四行数字清楚"
+            }
+          },
+          "overall_note": "均分 4.38。优势：四股水三列对齐，像一张表；短板：堂食最宽先看到，结论在左下，要读一下才到。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "堂食最宽先看到，结论在左下，要读一下才到"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_stores": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1,240 在珊瑚色水里最醒目"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左下两行说明上下都有空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题、数字、说明同一左边线"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "84、60、40px，主数字只大四成"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "珊瑚色只给亏掉的三成"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "利润的河被拐走三成，剩下明显变窄"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "拐弯半径与别页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字 84px，后排能读"
+            }
+          },
+          "overall_note": "均分 4.38。优势：1,240 在珊瑚色水里最醒目；短板：左下两行说明上下都有空。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1,240 在珊瑚色水里最醒目"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_members": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "29 最大，但标题和 29 相差不多"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上半页河面有一块空，靠构图撑住"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题与 29 同一左边线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "88、64、34px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "珊瑚色只给少回来的 5 位"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一百位流过来，掉头回来的 29 位，走法就是意思"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "掉头和范例第 6 页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚，说明 34px"
+            }
+          },
+          "overall_note": "均分 4.50。优势：88、64、34px；短板：29 最大，但标题和 29 相差不多。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "29 最大，但标题和 29 相差不多"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_reasons": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "41 最大，最宽最长"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左上整块留白"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三道从右上往左下变长，标题在左下"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "150、72 与 40px 上下几级，略多"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "三道都是珊瑚色，只有一个意思：流走"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "漏下来的水，宽度和长度都随比例"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "直下的走法全套只用一次"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "三个原因都清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：41 最大，最宽最长；短板：三道从右上往左下变长，标题在左下。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "41 最大，最宽最长"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_action": {
+          "archetype": "process-flow",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题最大，视线再分三路"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右下 600 万元四周偏空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三路从同一处分开，17 直走"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "96、52、28px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "珊瑚色只给关掉的 9 家"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "三路的宽度就是店数，去向一眼看懂"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "分流画法与封面一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "17 家的说明 28px，后排略小"
+            }
+          },
+          "overall_note": "均分 4.50。优势：标题最大，视线再分三路；短板：右下 600 万元四周偏空。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题最大，视线再分三路"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_two": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "标题居中，左右两条河分量相当"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "中间两段说明下方略空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "左右对称，数字上下对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "72、52、28px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "珊瑚色只给佣金"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "一条汇进来变宽，一条分回来变窄，差别按比例只有 29px 和 38px"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "两条河是第一次并排"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "说明 28px，董事会现场偏小"
+            }
+          },
+          "overall_note": "均分 4.25。优势：左右对称，数字上下对齐；短板：标题居中，左右两条河分量相当。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题居中，左右两条河分量相当"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_ask": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "“先救老店”最大，在河的去处"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右上和左下都有留白"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "结论、预算右对齐，干河床在左"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "104、56、40、36px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "没有珊瑚色，因为没有流走的"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "河拐弯，旧河床干了，两件事一张图说完"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面首尾呼应"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "两件事都清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：“先救老店”最大，在河的去处；短板：没有珊瑚色，因为没有流走的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "“先救老店”最大，在河的去处"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 9,
+        "passing_slides": 9,
+        "failing_slides": 0,
+        "deck_avg": 4.57,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}
