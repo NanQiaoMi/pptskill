@@ -51,9 +51,12 @@ $PY "$DK" render "$DECK/diagrams/03_launch.json" --style "$DECK/style.json" \
 
 ## 4. 风格与动画
 
-- 节点样式跟随 `style.json`：keynote-apple 圆形、editorial-magazine 衬线数字、swiss-data 方块、cn-launch-stage 描边圆、ink-space 墨色圆点、riso-duotone 淡蓝圆（重点为叠印深色）、woodcut 方块（重点为朱红）、clear-manual 圆形编号（重点为橙）、papercut 墨蓝方块、art-deco 居中方块（重点为金）、bauhaus 黑色圆（重点为红）、qinglv 圆形（重点为石青）、metro 白心圆环配粗连线（重点为红）、pixel 方块（重点为红）、glass 方块配粗连线（重点为琥珀）、comic 方块（重点为洋红，粗连线）、stitch 藏蓝方块（重点为砖红）、botanic 圆点配细枝线。
+- 节点样式跟随 `style.json`：keynote-apple 圆形、editorial-magazine 衬线数字、swiss-data 方块、cn-launch-stage 描边圆、ink-space 墨色圆点、riso-duotone 淡蓝圆（重点为叠印深色）、woodcut 方块（重点为朱红）、clear-manual 圆形编号（重点为橙）、papercut 墨蓝方块、art-deco 居中方块（重点为金）、bauhaus 黑色圆（重点为红）、qinglv 圆形（重点为石青）、metro 白心圆环配粗连线（重点为红）、pixel 方块（重点为红）、glass 方块配粗连线（重点为琥珀）、comic 方块（重点为洋红，粗连线）、stitch 藏蓝方块（重点为砖红）、botanic 圆点配细枝线、hanzi 墨色方块（重点为深红）、colossus 圆形标记（重点为黄）、ribbon 方块（重点为橙）、linefield 方块（重点为砖红）。
 - 有名字的站和换乘用画材 `track`，几件事合成一件用 `merge`（见 `textures.md`）。
 - 同一件事从没做到做完，用画材 `window` 分段画，一块玻璃一个；一步一步讲、每步时长不同，用 `panels`（见 `textures.md`）。
+- 一件东西由什么组成、分几个阶段，用画材 `slices` 把它切开，不要另画流程框（见 `textures.md`）。
+- 先后几步、在哪里掉头，用 `ribbon_shapes.fold` 折一条带子，一段一步；长短不表示数值时注脚写明。
+- 先后几步可以用一片线场从左走到右：每一步线的样子变一次，字用 `field_shapes.Gap` 让线绕开；幅度不表示数值时注脚写“示意”。
 - 一件事从坏到补好的几步，用画材 `darn` 画一个横贯的洞，不要画成几个等大的圆（见 `textures.md`）。
 - 讲原因用根，主根深度可以按占比画；讲取舍用平口断枝，讲合作用嫁接。
 - 三种处理办法并列时，画在同一根枝上，比画三幅一样大的图更清楚。

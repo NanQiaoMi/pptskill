@@ -39,17 +39,34 @@ $PY "$SKILL_DIR/scripts/texture_kit.py" render "$DECK/diagrams/01_x.json" --styl
 | `darn` | 布上一个横贯的洞，从一边补到另一边，织满的面积就是完成度 | `box`（至少 360×180）、`share` 0–1 织满的比例 | `strung` 搭好线的比例（不小于 `share`）；`from` 从 `left` 或 `right` 开始补；`cloth: false` 不画周围的布；`needle: false` 不画针；`seed` 换一个洞形 |
 | `leaves` | 一根枝上的叶子，一片就是一个：绿的留下，枯的流失 | `box`、`items` 1–6 段（`green`、`withered` 整数，合计 ≤ 90；可写 `name`、`label`） | `species` 辣椒 `chilli` 或咖啡 `coffee`；`fruit` 枝头要不要果；`clear` 给文字让开的一块；`size` 字号；`seed` 换一种长法 |
 | `plant` | 一株标本，每条枝的长度就是数值 | `box`、`items`（`name`、`value`；可写 `label`、`withered` 枯枝、`fruit` 几颗果） | `focus` 重点那条枝；`species` 同上；`root`、`leaf` 要不要画根和叶；`size` 重点数字字号，`name_size` 名称字号 |
+| `glyph_count` | 一个字代表一个人或一件事，个数严格等于数值；排成数字、填满一个字，或像“众”一样往上堆 | `box`、`char`（一个字）；单个数写 `value`，几个数写 `items` 1–6 堆（`value` 正整数；可写 `name`、`label`、`lit`） | `shape` 排成的字或数字；`lit` 重点色的字数；`each` 一个字代表几个（必须除得尽，同时写 `unit`）；`arrange` `pile` 或 `rows`（配 `columns`）；`legend` 图例文字或 `false`；`gap`、`size` |
+| `glyph_giant` | 一个大到冲出画面的字，标题自动住进笔画的空处 | `box`、`char`（一个字） | `scale` 字高是画面高的几倍（默认 1.5）；`at` 字的中心位置；`title` 1–4 行；`room` `blank` 空处或 `stroke` 反白写在笔画上；`lit` 用重点色的笔画编号；`size`、`smallest` 标题最大、最小字号 |
+| `core` | 一件东西和它里面那块，里面的面积等于占比 | `box`（至少 240×180）、`share` 0.03–0.8 | `body` 外形：`egg`、`pebble`、`capsule`、`puddle`；`side` 里面那块靠 `left`、`right` 或 `center`；`inner`、`rest` 两块的字 `{name, label}`；`size`、`name_size` 字号 |
+| `slices` | 一件东西竖着切成几段、上下错开，每段面积等于数值 | `box`、`items` 2–6 段（`value` 大于 0；可写 `name`、`label`） | `body` 外形；`focus` 重点那段用重点色；`gap` 缝宽；`lift` 错开多少；`size`、`name_size` 字号 |
+| `ribbon_length` | 一条折纸带，每段多长就是多少 | `box`、`items` 1–8 段（`value`；可写 `name`、`label`） | `focus` 重点那段的名字；`unit` 单位；`way` 来回折 `fold` 或一级一级 `steps`；`size` 字号；`thick` 带宽；`scale` 一个单位多少像素（两条带子要比就写成一样） |
+| `ribbon_digits` | 用带子折出来的数字 | `box`、`text` 1–4 位数字 | `focus` 第几位用重点色；`thick` 带宽；`gap` 字距 |
+| `ridges` | 一组一组的平行线，拱多高就是多少，前面的遮住后面的 | `box`、`items` 2–14 组（`value`；可写 `at` 0–1 的位置、`name`、`label`） | `lines` 每组 3–12 条；`reach` 最高的拱多少像素；`wide` 拱宽；`ticks` 横轴刻度；`focus` 重点那组；`clear` 留给文字的框；`night` 深色反转；`size` 字号 |
+| `calm` | 同一片线从左走到右，每一段抖得多大就是多少 | `box`、`items` 2–5 段（`value`；可写 `name`、`label`、`y`） | `unit` 单位；`pitch` 线距；`swing` 最大的抖动多少像素；`focus` 重点那段；`clear` 留给文字的框；`night` 深色反转；`size`、`name_size` 字号 |
 
 - `color` 可选 `ink`、`accent`、`muted`、`context`、`border`，不接受色值。
 - `id` 默认 `texture-diagram`，自定义须以 `-diagram` 结尾；分镜里 `visual.carrier` 写 `diagram`。
 - 换 `seed` 就换一只手：形状大小不变，只有手工痕迹不同。
 - 画材是画法，不是装饰。先按 `references/visual-ideas.md` 想清楚这页要说什么，再选画材。
-- `ink-space` 用 `brush`、`wash`、`drops`、`seal`；`riso-duotone` 用 `halftone`、`overprint`；`woodcut` 用 `carve`；`clear-manual` 用 `isometric`、`dimension`；`papercut` 用 `scissor`；`art-deco` 用 `seats`、`rays`；`bauhaus` 用 `heap`、`gauge`；`qinglv` 用 `peaks`、`river`；`metro` 用 `track`、`merge`；`pixel` 用 `bricks`、`level`；`glass` 用 `panes`、`window`；`comic` 用 `panels`、`burst`；`stitch` 用 `patches`、`darn`；`botanic` 用 `leaves`、`plant`；其余 4 套旗舰风格不用画材铺底，它们的禁用清单仍然有效。
+- `ink-space` 用 `brush`、`wash`、`drops`、`seal`；`riso-duotone` 用 `halftone`、`overprint`；`woodcut` 用 `carve`；`clear-manual` 用 `isometric`、`dimension`；`papercut` 用 `scissor`；`art-deco` 用 `seats`、`rays`；`bauhaus` 用 `heap`、`gauge`；`qinglv` 用 `peaks`、`river`；`metro` 用 `track`、`merge`；`pixel` 用 `bricks`、`level`；`glass` 用 `panes`、`window`；`comic` 用 `panels`、`burst`；`stitch` 用 `patches`、`darn`；`botanic` 用 `leaves`、`plant`；`hanzi` 用 `glyph_count`、`glyph_giant`；`colossus` 用 `core`、`slices`；`ribbon` 用 `ribbon_length`、`ribbon_digits`；`linefield` 用 `ridges`、`calm`；其余 4 套旗舰风格不用画材铺底，它们的禁用清单仍然有效。
 - 自己画叠印时，用 `texture_kit.overlap(形状, 另一个凸多边形)` 求真正重叠的部分，颜色用 `chart_kit.overprint(蓝, 红, 纸)`。
 - `seal` 只给 `ink-space` 用，全套一枚。
 - 立体积木：x 朝右下，y 朝左下，z 朝上；两块不能占同一处地方。同一件东西要画几页时，直接用 `iso_kit.py` 的 `picture()` 和 `merge()`，每页共用一份零件表。
 - `panes` 的铅条不算面积，露出来的玻璃误差小于 0.5%；灰玻璃在所有风格里都只表示“还没做到”。
 - `panels` 的格子窄得放不下主体时会自动换行，还放不下就报错并说明最窄多宽；别为了好看改格子大小。
+- 字形从 `.fonts/NotoSansSC-Black.ttf` 里取，画出来是图形，**不可直接改字**；没装字体或缺这个字会用中文报错，不换别的字体。
+- `glyph_giant` 放不下标题时会报错，并写出最大的空处有多大；换笔画少的字，或改 `scale`、`at`。
+- 封面挑字的次序写在 `styles/hanzi.md` 的“选哪个字”。
+- 两种都按真实轮廓的面积算，不按宽度。里面那块装不下、字放不下或某段不到 5% 时直接报错，并说出该换什么。
+- 手画别的物件时用 `scripts/slice_shapes.py`：明暗、切口、断口和裁到页内都有现成函数。
+- 中心线长度严格按数值；放不下时报错，不会悄悄缩短。短的一段把字放在折角外侧。
+- 折出来的数字是图形，不可直接改字，标题里要用真文字再写一遍。
+- 线自动绕开 `clear` 和各段的字，框内一条线也没有；放不下时报错，不会让线穿过字。
+- 平放时线距太密会报错；最小的一段不到最大的二十分之一时看起来就是平线，数字要写出来。
 - `patches` 除不尽或超过 600 针会直接报错，并说出一针至少要代表几个，不会偷偷取整。
 - `darn` 按面积算，不按宽度算：洞的两头窄，补到一半时分界线不一定在正中间。
 - 叶子的大小、角度和位置有变化，但数量严格等于数据，叶子互不相碰。

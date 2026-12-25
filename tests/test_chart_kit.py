@@ -170,13 +170,13 @@ def test_svg_follows_the_authoring_rules(preset, kind):
 
 @pytest.mark.parametrize("preset,kind", CASES)
 def test_only_the_focus_uses_the_accent(preset, kind):
-    accent = chart_kit.build_theme(PRESETS[preset]).accent
+    theme = chart_kit.build_theme(PRESETS[preset])
     data = _data(kind)
     names = {data["focus"], *(f"{data['focus']}/{s['name']}" for s in data["series"]),
              *(f"{c}/{data['focus']}" for c in data["categories"])}
     chart = chart_kit.render(data, PRESETS[preset])
     drawn = [e for e in _root(chart.svg).iter() if e.tag.rsplit("}")[-1] in {"rect", "circle"}]
-    accented = {m.name for m, e in zip(chart.marks, drawn) if e.get("fill") in {accent, "url(#chart-accent)"}}
+    accented = {m.name for m, e in zip(chart.marks, drawn) if e.get("fill") in {theme.accent, theme.accent_line, "url(#chart-accent)"}}
     assert accented and accented <= names
 
 

@@ -151,6 +151,8 @@ def crop(p: Page) -> None:
           ink=(x + 0.04 * size, baseline - high * size, x + (count - 0.04) * size, ground))
     dark = chart_kit._luminance(t.bg) < 0.2
     fill = chart_kit._mix(t.bg, t.context, 0.5) if dark else t.text
+    if dark and chart_kit.contrast(t.text, fill) < 4.5:  # a coloured ground with a light context: the note would sink into it
+        dark, fill = False, t.text
     s.parts.append(f'<rect x="0" y="{_n(ground)}" width="{_n(W)}" height="{_n(H - ground)}" fill="{fill}"/>')
     p.frames.append((0.0, ground, W, H))
     note = str(p.raw.get("note") or "").strip()

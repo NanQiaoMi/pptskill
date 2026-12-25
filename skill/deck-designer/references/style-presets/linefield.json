@@ -1,0 +1,169 @@
+{
+  "name": "线场",
+  "description": "满页平行的细线：平的地方什么也没发生，弯起来的地方就是事情；拱多高、抖多大就是数值，字住在线让开的空处。",
+  "preset": "linefield",
+  "tier": "flagship",
+  "dna_doc": "references/styles/linefield.md",
+  "engine": {
+    "visual_style": "swiss-minimal",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#E6E2F0",
+    "text": "#2A1A5E",
+    "muted": "#2A1A5E",
+    "accent": "#B82B00",
+    "surface": "#F6F4FA",
+    "border": "#A79CCB"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Source Serif 4",
+    "cjk": "Noto Serif SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 28,
+    "roles": {
+      "display": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 112,
+        "line_height": 1.2
+      },
+      "heading": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 48,
+        "line_height": 1.2
+      },
+      "body": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 700,
+        "tracking": 0,
+        "size_px": 28,
+        "line_height": 1.5
+      },
+      "numeric": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 190,
+        "line_height": 1.0
+      },
+      "caption": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 400,
+        "tracking": 0,
+        "size_px": 20,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "一片铺满整页的平行细线，每条线是有粗细变化的填充形状；线拱起、抖动或被推开就是数据，遇到文字就绕开；没有色块、卡片和边框",
+  "image_direction": "One continuous field of evenly spaced thin parallel lines crossing the whole page and bleeding off every edge, the lines swell up into one single simple shape that fits the material (a sleeping profile, a mountain, a wave, a hand, one falling drop), line weight slowly changes from thin to thick, plain pale lavender paper (#E6E2F0), deep violet lines (#2A1A5E), at most one line or one dot in brick red (#B82B00), generous flat calm areas, spacing wide enough to stay clear when projected, no moire, no gradients, no shadows, no glow, no 3D render, no text or watermarks, not an imitation of any known poster or album cover.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "整份是同一片线场在变化：满页、平静、抖动、放平",
+    "拱起的高度或抖动的幅度就是数值，严格成比例",
+    "字住在线让开的空处，线像水绕过石头一样绕开字",
+    "形状由线拱出来，不勾轮廓，冲出页边",
+    "每三四页留一页只剩几条线，或反转成深紫底浅线"
+  ],
+  "forbidden": [
+    "禁止线从文字上穿过",
+    "禁止没有数据也没有意思的波浪底纹",
+    "禁止把线场缩成标题下面的一张插图",
+    "禁止线距小于 8px 或满页等宽密线，投影会闪、会糊成一片",
+    "禁止同一份里让“拱”和“抖”换意思",
+    "禁止重点色用在一条线或一个点以外的第二处",
+    "禁止描边渐变、透明度、发光和投影",
+    "禁止模仿现成的海报或唱片封面",
+    "禁止正文小于 24px 或图注小于 20px"
+  ],
+  "motion_language": "apple",
+  "reference_images": [],
+  "kit": {
+    "order": 22,
+    "summary": "满页细线，弯起来的地方就是事情，适合健康、睡眠、声音、监测和长期变化",
+    "chart": {
+      "context": "#A79CCB",
+      "context_line": "#6B5E9E",
+      "context_ramp": [
+        "#2A1A5E",
+        "#574A8C",
+        "#B9B0D6",
+        "#D3CCE6"
+      ],
+      "bar_max": 30.0,
+      "rx": 0.0,
+      "focus_size": 34.0,
+      "line_width": 4.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 2.0,
+      "max_items": 8
+    },
+    "diagram": {
+      "marker": "circle",
+      "link_width": 3
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 0,
+    "set_direction": "Shared set: one field of evenly spaced thin deep violet lines on plain pale lavender paper, only the swell changes from page to page, at most one brick red line or dot",
+    "recommend": {
+      "rhythm": 5,
+      "exec-report": -2,
+      "product-launch": 0.5,
+      "keynote": 1,
+      "training": -0.5,
+      "case-study": 1,
+      "tech-talk": 0,
+      "pitch": -1,
+      "culture": -0.5,
+      "community": -0.5,
+      "history": 0,
+      "young": 0,
+      "school": -1,
+      "gala": -1,
+      "method": 0,
+      "nature": 0,
+      "process": -0.5,
+      "game": -1.5,
+      "shares": -2,
+      "service": 0,
+      "mend": 0,
+      "growth": -0.5,
+      "howto": -2.5,
+      "formal": -4,
+      "dense-data": -2,
+      "some-data": 0.5,
+      "few-numbers": 0.5,
+      "quotes": 0,
+      "tone-rigorous": -0.5,
+      "tone-reflective": 1,
+      "tone-warm": 0,
+      "tone-dramatic": 0.5,
+      "tone-instructional": -1,
+      "no-images": 0.5
+    }
+  }
+}
