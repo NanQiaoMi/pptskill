@@ -109,6 +109,11 @@
             "WPS",
             "Other"
           ]
+        },
+        "venue": {
+          "type": "string",
+          "enum": ["screen", "room", "hall"],
+          "description": "Where the audience reads it: screen = own laptop (default), room = projected in a meeting room, hall = a large hall. room and hall raise the smallest type size that deck_lint accepts."
         }
       }
     },

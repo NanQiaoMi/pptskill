@@ -369,6 +369,53 @@ def shapes(root: ET.Element) -> list[Shape]:
     return out
 
 
+def painted_areas(root: ET.Element) -> dict[str, float]:
+    """How many square pixels each solid colour of the picture covers, roughly (furniture left out)."""
+    areas: dict[str, float] = {}
+    for box in dl._walk(root):
+        element = box.element
+        tag = dl._local_name(element.tag)
+        if box.hidden or tag not in {"rect", "circle", "ellipse", "path", "line", "polyline", "polygon"}:
+            continue
+        if dl._is_in_background(element, box.ancestors) or dl._effective_opacity(box) < 0.15:
+            continue
+
+        def num(name: str) -> float:
+            return dl._number(element.get(name), 0.0) or 0.0
+
+        rings: list[list[tuple[float, float]]] = []
+        if tag == "path":
+            rings = [path_points("M" + part) for part in re.split(r"M", element.get("d") or "") if part.strip()]
+        elif tag in {"polyline", "polygon"}:
+            values = [float(v) for v in dl._NUMBER_RE.findall(element.get("points") or "")]
+            rings = [list(zip(values[::2], values[1::2]))]
+        elif tag == "line":
+            rings = [[(num("x1"), num("y1")), (num("x2"), num("y2"))]]
+        _tx, _ty, sx, sy = dl._element_transform(box)
+        fill = dl._normalize_color(dl._effective_attribute(element, box.ancestors, "fill"))
+        if fill and tag != "line":
+            if tag == "rect":
+                area = num("width") * num("height")
+            elif tag in {"circle", "ellipse"}:
+                area = math.pi * (num("r") ** 2 if tag == "circle" else num("rx") * num("ry"))
+            else:
+                area = sum(
+                    abs(sum(ax * by - bx * ay for (ax, ay), (bx, by) in zip(ring, ring[1:] + ring[:1]))) / 2
+                    for ring in rings
+                )
+            areas[fill] = areas.get(fill, 0.0) + area * abs(sx * sy)
+        stroke = dl._normalize_color(dl._effective_attribute(element, box.ancestors, "stroke"))
+        width = dl._attribute_number(element, box.ancestors, "stroke-width", 1.0) or 0.0
+        if stroke and width >= 3:
+            length = sum(math.dist(a, b) for ring in rings for a, b in zip(ring, ring[1:]))
+            if tag == "rect":
+                length = 2 * (num("width") + num("height"))
+            elif tag in {"circle", "ellipse"}:
+                length = 2 * math.pi * max(num("r"), num("rx"), num("ry"))
+            areas[stroke] = areas.get(stroke, 0.0) + length * width * abs(sx)
+    return areas
+
+
 def _is_segment(shape: Shape, marks: list[Shape]) -> bool:
     """Part of a stacked bar: a chart rect that touches another one of the same row."""
     return shape.in_chart and any(
