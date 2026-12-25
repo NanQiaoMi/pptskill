@@ -80,6 +80,10 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "shade", "box": [...], "thing": "seedling", "shadow": "tree"}  # what a small thing will become; it carries no value
     {"material": "tiles", "box": [...], "per": 200, "unit": "人", "focus": "挪走以后",   # one cell is one share, the legend says how much
      "items": [{"name": "挪走以前", "value": 11000}, {"name": "挪走以后", "value": 5400}]}   # "of": 30 also draws the cells that are missing
+    {"material": "layers", "box": [...], "unit": "小时", "focus": "找人",      # ground seen from the side; every layer is as thick as its value, the first one on top
+     "items": [{"name": "改按钮", "value": 6}, {"name": "找人", "value": 22}]}
+    {"material": "shaft", "box": [...], "unit": "小时", "each": 1, "focus": "没留话",   # wells from one ground line; the depth is the value, one rung for ``each``
+     "items": [{"name": "留了话", "value": 4}, {"name": "没留话", "value": 22}]}
     {"material": "assemble", "box": [...], "count": 5, "rows": ["◜◝◤", "■■·"], "marks": ["aaf", "ab·"]}   # "loose": true takes the same blocks apart
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
@@ -3688,6 +3692,114 @@ def draw_assemble(s: Sheet) -> None:
         raise TextureError(str(error)) from None
 
 
+# ---------------------------------------------------------------- ground seen from the side
+
+
+def _soil(s: Sheet, count: int) -> list[str]:
+    """Colours from the light top layer to the dark bottom one."""
+    ramp = s.theme.context_ramp
+    steps = [ramp[1], s.theme.rule, ramp[0], ramp[2], _blend(ramp[2], s.theme.text, 0.5)]
+    return {1: [steps[2]], 2: [steps[1], steps[3]], 3: [steps[1], steps[2], steps[3]]}.get(count, steps[:count])
+
+
+def _soil_items(s: Sheet, most: int) -> tuple[list[dict[str, Any]], list[float], str]:
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 1 <= len(items) <= most or not all(isinstance(i, dict) for i in items):
+        raise TextureError(f"items 要有 1–{most} 项")
+    values = [i.get("value") for i in items]
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v <= 0 for v in values):
+        raise TextureError("每一项的 value 要是大于 0 的数字")
+    focus = str(s.raw.get("focus") or "")
+    if focus and focus not in [str(i.get("name") or "") for i in items]:
+        raise TextureError(f"focus「{focus}」不在 items 里")
+    return items, [float(v) for v in values], focus  # type: ignore[arg-type]
+
+
+def _soil_label(item: dict[str, Any], unit: str) -> str:
+    return str(item["label"]) if "label" in item else f"{item['value']:,g} {unit}".strip()
+
+
+def draw_layers(s: Sheet) -> None:
+    """Layers of ground, the newest on top. The thickness, measured straight down, is the value; thin layers are named outside."""
+    import layer_shapes as ls  # noqa: PLC0415
+    from chart_kit import contrast  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, values, focus = _soil_items(s, 5)
+    unit, size = str(s.raw.get("unit") or ""), s.number("size", 34, 24, 72)
+    x, y, w, h = s.box
+    drift = ls.SLOPE * w
+    scale = s.number("scale", (h - drift) / sum(values), 1e-6, 1e6)
+    if sum(values) * scale > h - drift + 0.5:
+        raise TextureError("所有层加起来比 box 高；把 scale 调小")
+    if min(values) * scale < 8:
+        raise TextureError("最薄的一层不到 8px，看不出是一层；把它并进旁边那层，或换 shaft")
+    names = [str(i.get("name") or "") for i in items]
+    labels = [_soil_label(i, unit) for i in items]
+    need = size * 1.35 + ls.SLOPE * w * 0.6
+    outside = [v * scale < need for v in values]
+    wide = w * 0.64 if any(outside) else w
+    free = w - wide - 20
+    last = -math.inf
+    for (top, thick), name, label, out, color in zip(ls.stack(values, scale, y - ls.SLOPE * x), names, labels, outside, _soil(s, len(items))):
+        value = thick / scale
+        fill = s.accent if focus and name == focus else color
+        s.fill(ls.path(ls.band(top, thick, x, x + wide)), fill, f' data-value="{value:g}" data-scale="{scale:g}"')
+        ink = max((s.theme.text, s.surface), key=lambda c: contrast(c, fill))
+        if out:
+            line = ls.level(top + thick / 2, x + wide) + size * 0.35
+            if line - last < size * 1.2:
+                raise TextureError("相邻两层都太薄，名字会叠在一起；合并它们，或把 box 加高")
+            if text_width(f"{label} {name}", size, bold=True) > free:
+                raise TextureError(f"「{name}」写在外面放不下；写短一点，或把 size 调小")
+            last = line
+            s.text(x + wide + 20, line, f"{label} {name}".strip(), size, s.theme.text, 900)
+        else:
+            if text_width(name, size, bold=True) + text_width(label, size, bold=True) > wide - 96:
+                raise TextureError(f"「{name}」比这一层还宽；写短一点，或把 size 调小")
+            s.text(x + 28, ls.level(top + thick / 2, x + 28) + size * 0.4, label, size, ink, 900)
+            s.text(x + wide - 28, ls.level(top + thick / 2, x + wide - 28) + size * 0.3, name, size, ink, 900, "end")
+
+
+def draw_shaft(s: Sheet) -> None:
+    """Wells dug from one ground line: the depth is the value, the ladder has one rung for ``each``, the bucket stands in the focus well."""
+    import layer_shapes as ls  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, values, focus = _soil_items(s, 4)
+    unit, size, each = str(s.raw.get("unit") or ""), s.number("size", 34, 24, 72), s.number("each", 1, 1e-6, 1e9)
+    x, y, w, h = s.box
+    ground = y + size * 1.5
+    drift = ls.SLOPE * w
+    room = h - size * 1.5 - drift - size * 1.9
+    scale = s.number("scale", room / max(values), 1e-6, 1e6)
+    if max(values) * scale > room + 0.5:
+        raise TextureError("最深的井会伸出 box；把 scale 调小")
+    if min(values) * scale < 12:
+        raise TextureError("最浅的井不到 12px，看不出是井；去掉它，或换普通条形图")
+    if any(abs(v / each - round(v / each)) > 1e-6 for v in values):
+        raise TextureError(f"梯子一级是 {each:g}，有的数除不尽；换一个能除尽的 each")
+    if each * scale < 9:
+        raise TextureError(f"梯子一级只有 {each * scale:.0f}px，数不清；把 each 调大")
+    column = w / len(items)
+    wide = min(120.0, column * 0.5)
+    left = ls.level(ground, 0) - ls.SLOPE * x
+    s.fill(ls.path(ls.band(left, y + h - ground, x, x + w)[:2] + [(x + w, y + h), (x, y + h)]), s.theme.context)
+    for n, (item, value) in enumerate(zip(items, values)):
+        middle = x + column * (n + 0.5)
+        a, b, deep = middle - wide / 2, middle + wide / 2, value * scale
+        name, label = str(item.get("name") or ""), _soil_label(item, unit)
+        if max(text_width(name, size, bold=True), text_width(label, size, bold=True)) > column - 16:
+            raise TextureError(f"「{name}」比两口井的间距还宽；写短一点，或把 size 调小")
+        s.fill(ls.path(ls.band(left, deep, a, b)), s.theme.text, f' data-value="{value:g}" data-scale="{scale:g}"')
+        s.fill(ls.rungs(b - 42, ls.level(left, middle), each * scale, round(value / each), wide=30, bar=min(4.0, each * scale / 3)), s.surface)
+        if focus and name == focus:
+            foot, tall = ls.level(left, middle) + deep - 6, min(64.0, deep * 0.6)
+            s.fill(ls.path([(a + 12, foot - tall), (b - 50, foot - tall), (b - 57, foot), (a + 19, foot)]), s.accent)
+        s.text(middle, ls.level(left, middle) - size * 0.42, name, size, s.theme.text, 900, "middle")
+        s.text(middle, ls.level(left, middle) + deep + size * 1.25, label, size, s.surface, 900, "middle")
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
     "scissor": draw_scissor, "ridges": draw_ridges, "calm": draw_calm, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
@@ -3696,6 +3808,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
     "size_words": draw_size_words, "word_wall": draw_word_wall,
     "tiles": draw_tiles, "assemble": draw_assemble,
+    "layers": draw_layers, "shaft": draw_shaft,
 }
 
 
@@ -3792,6 +3905,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "word_wall": ("几行字排成一面墙", {"lead": "你", "focus": "你", "box": [64, 160, 1152, 470], "rows": ["先说", "下次周会", "从最安静的人开始"]}),
     "tiles": ("入口挪走以后，来的人少了一半", {"unit": "人", "per": 200, "focus": "挪走以后", "box": [64, 160, 1152, 440], "items": [
         {"name": "挪走以前", "value": 11000}, {"name": "挪走以后", "value": 5400}]}),
+    "layers": ("两小时的活，底下压着三层", {"unit": "小时", "focus": "找到当年写它的人", "box": [64, 160, 1152, 440], "items": [
+        {"name": "改按钮", "value": 2}, {"name": "读懂旧代码", "value": 6}, {"name": "补上测试", "value": 10}, {"name": "找到当年写它的人", "value": 22}]}),
+    "shaft": ("一张字条，省下二十小时", {"unit": "小时", "focus": "没留话", "box": [64, 150, 1152, 480], "items": [{"name": "留了话", "value": 2}, {"name": "没留话", "value": 22}]}),
     "assemble": ("二十二块，拼成一只鸟", {"count": 22, "box": [140, 160, 1000, 450], "eye": [6, 1], "rows": ["·····◜◝·", "◣·◜◜·■■◤", "◥■■■■■··", "·◟■■■■◞·", "···◝·◝··"], "marks": ["·····bb·", "a·aa·bbf", "aaaaab··", "·aaaabb·", "···a·b··"]}),
     "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),
