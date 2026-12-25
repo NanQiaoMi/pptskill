@@ -20,6 +20,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ROOT / "skill/deck-designer/references/exemplars/colossus"
+LAUNCH = ROOT / "evals/m14/colossus/launch/svg_output"
 STYLE = style_registry.read_preset("colossus")
 RED, CREAM, HALF, DARK, YOLK, SHADOW, INK = "#BE1E10", "#FFF6E6", "#F0DBBF", "#DCBE99", "#FFDB57", "#8C1208", "#3A0B06"
 SVG = "{http://www.w3.org/2000/svg}"
@@ -172,6 +173,18 @@ def test_only_the_focus_slice_is_yellow() -> None:
 def test_impossible_drawings_are_explained(raw: dict) -> None:
     with pytest.raises(texture_kit.TextureError, match="[一-鿿]"):
         _render(**{"box": [60, 60, 1160, 600], **raw})
+
+
+# ---------------------------------------------------------------- the launch deck
+
+
+def test_launch_pages_draw_their_numbers() -> None:
+    read = lambda page: ET.parse(LAUNCH / f"{page}.svg").getroot()  # noqa: E731
+    holes = [p for p in read("02_commute").iter() if p.get("fill") == INK and p.tag.removeprefix(SVG) in {"path", "circle"}]
+    assert sum(len(p.get("d").split("M")) - 1 if p.get("d") else 1 for p in holes) == 72
+    case = read("06_battery")
+    single, rest = (max(a for _, a in _areas(case, f"{part}-diagram")) for part in ("buds", "case"))
+    assert single / (single + rest) == pytest.approx(11 / 40, abs=0.003)
 
 
 # ---------------------------------------------------------------- samples and recommendation
