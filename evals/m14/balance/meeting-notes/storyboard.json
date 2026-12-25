@@ -1,0 +1,390 @@
+{
+  "deck": "m19-balance-meeting-notes",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "material",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "每日打卡入口被挪走，日活掉了 9%。",
+      "content_units": [
+        "u03",
+        "u04"
+      ],
+      "fit_reason": "手机原来挂在两根绳上，右边那根断了，整台歪下来，被挪走的那个图标是红的。",
+      "content": {
+        "headline": "断了一根绳",
+        "support": [
+          "每日打卡的入口被挪走，日活掉了 9%",
+          "周三产品会纪要"
+        ]
+      },
+      "hierarchy": [
+        "phone-diagram"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "phone-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "先说结论：人少了，主要是因为打卡入口被挪走。",
+      "copy": {
+        "headline": "断了一根绳",
+        "hero": "断了一根绳",
+        "support": [
+          "每日打卡的入口被挪走，日活掉了 9%",
+          "周三产品会纪要"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "断了一根绳",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "手机原来挂在两根绳上，右边那根断了，整台歪下来，被挪走的那个图标是红的"
+      }
+    },
+    {
+      "id": "02_users",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "日活 3.2 万，比前一周掉 9%，主要在安卓。",
+      "content_units": [
+        "u03"
+      ],
+      "fit_reason": "大圆还挂着，红色小圆的绳断了掉下来，两个圆的面积是 91 比 9。",
+      "content": {
+        "headline": "近一成的人掉了下来",
+        "support": [
+          "日活还在的人 3.2 万",
+          "主要掉在安卓，iOS 基本持平"
+        ]
+      },
+      "hierarchy": [
+        "users-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "users-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "这是上周和上上周比。iOS 基本持平，问题集中在安卓。",
+      "copy": {
+        "headline": "近一成的人掉了下来",
+        "hero": "3.2 万",
+        "support": [
+          "日活还在的人 3.2 万",
+          "主要掉在安卓，iOS 基本持平"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "3.2 万",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "大圆还挂着，红色小圆的绳断了掉下来，两个圆的面积是 91 比 9"
+      },
+      "derived": [
+        {
+          "value": "91",
+          "expr": "100 - 9",
+          "from": [
+            "u03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03_cause",
+      "role": "content",
+      "archetype": "two-column-compare",
+      "message": "4.8 版把打卡入口挪到二级菜单，打卡人数从 1.1 万降到约 5,400。",
+      "content_units": [
+        "u04",
+        "u05"
+      ],
+      "fit_reason": "一根杆往左倒：以前重的那一头，现在轻了一半。",
+      "content": {
+        "headline": "打卡的人，少了一半",
+        "support": [
+          "入口在首页",
+          "挪到二级菜单 5,400",
+          "4.8 版本挪的；同期竞品也在搞活动"
+        ]
+      },
+      "hierarchy": [
+        "beam-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "beam-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "老周提醒竞品也在搞活动，但大家都同意入口的影响最大。5,400 是约数。",
+      "copy": {
+        "headline": "打卡的人，少了一半",
+        "hero": "1.1 万",
+        "support": [
+          "入口在首页",
+          "挪到二级菜单 5,400",
+          "4.8 版本挪的；同期竞品也在搞活动"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "1.1 万",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一根杆往左倒：以前重的那一头，现在轻了一半"
+      }
+    },
+    {
+      "id": "04_member",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "付费会员 2,870 人，转化率 1.8%，行业约 3%。",
+      "content_units": [
+        "u08"
+      ],
+      "fit_reason": "一杆秤，秤砣停在 1.8% 那颗星，行业平均还在更远处。",
+      "content": {
+        "headline": "付费转化率 1.8%",
+        "support": [
+          "2,870 付费会员",
+          "行业平均 3%",
+          "离行业平均，还差一截"
+        ]
+      },
+      "hierarchy": [
+        "steelyard-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "steelyard-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "行业平均是老周说的大概数。下一页是我们准备怎么试。",
+      "copy": {
+        "headline": "付费转化率 1.8%",
+        "hero": "1.8%",
+        "support": [
+          "2,870 付费会员",
+          "行业平均 3%",
+          "离行业平均，还差一截"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "1.8%",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一杆秤，秤砣停在 1.8% 那颗星，行业平均还在更远处"
+      }
+    },
+    {
+      "id": "05_test",
+      "role": "content",
+      "archetype": "two-column-compare",
+      "message": "付费页做 A/B：方案 B 价格放第一屏，跑两周，看转化。",
+      "content_units": [
+        "u09",
+        "u11"
+      ],
+      "fit_reason": "两张长页面挂在一根平着的杆上，一张价格在最底下，一张在最上面；谁更重还不知道。",
+      "content": {
+        "headline": "挂上去，试两周",
+        "support": [
+          "谁的转化更重",
+          "现在的页面，划 4 屏才到价格",
+          "方案 B，价格在第一屏"
+        ]
+      },
+      "hierarchy": [
+        "trial-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "trial-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "小雯担心价格太早会吓跑人，所以先测，不直接改。",
+      "copy": {
+        "headline": "挂上去，试两周",
+        "hero": "价格",
+        "support": [
+          "谁的转化更重",
+          "现在的页面，划 4 屏才到价格",
+          "方案 B，价格在第一屏"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "价格",
+        "feeling": "好奇",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "两张长页面挂在一根平着的杆上，一张价格在最底下，一张在最上面；谁更重还不知道"
+      }
+    },
+    {
+      "id": "06_sync",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "“无法同步”投诉上周 46 条，平时约 10 条，周五前修复。",
+      "content_units": [
+        "u12"
+      ],
+      "fit_reason": "四十六条挂成一个大红球，把杆压弯；平时的十条只是个小球。",
+      "content": {
+        "headline": "“无法同步”，把杆压弯了",
+        "support": [
+          "平时一周 10 条",
+          "上周的投诉",
+          "服务器迁移的后遗症，周五前修好"
+        ]
+      },
+      "hierarchy": [
+        "rod-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "rod-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "是服务器迁移的后遗症，老周这周五前修好。",
+      "copy": {
+        "headline": "“无法同步”，把杆压弯了",
+        "hero": "46 条",
+        "support": [
+          "平时一周 10 条",
+          "上周的投诉",
+          "服务器迁移的后遗症，周五前修好"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "46 条",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "四十六条挂成一个大红球，把杆压弯；平时的十条只是个小球"
+      }
+    },
+    {
+      "id": "07_close",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "四项待办及负责人：小雯、阿杰、老周、Mia。",
+      "content_units": [
+        "u14",
+        "u16"
+      ],
+      "fit_reason": "封面那台手机放平了，四个人的牌子就是四根绳上的结。",
+      "content": {
+        "headline": "四根绳，重新系上",
+        "support": [
+          "小雯，周五前：打卡回到首页，出两版方案",
+          "阿杰，下周一：付费页 A/B 上线",
+          "老周，周五前：修好同步，修完发公告",
+          "Mia，下周二：约设计开首页改版会"
+        ]
+      },
+      "hierarchy": [
+        "phone-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "phone-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "四个人四根绳。下次会是下周三同一时间；日活目标要不要调，下周再说。",
+      "copy": {
+        "headline": "四根绳，重新系上",
+        "hero": "四根绳，重新系上",
+        "support": [
+          "小雯，周五前：打卡回到首页，出两版方案",
+          "阿杰，下周一：付费页 A/B 上线",
+          "老周，周五前：修好同步，修完发公告",
+          "Mia，下周二：约设计开首页改版会"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "四根绳，重新系上",
+        "feeling": "释然",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "封面那台手机放平了，四个人的牌子就是四根绳上的结"
+      }
+    }
+  ]
+}
