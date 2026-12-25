@@ -52,6 +52,10 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
      "items": [{"name": "第一年", "green": 3, "withered": 3}, {"name": "第二年", "green": 12, "withered": 1}]}
     {"material": "plant", "box": [...], "species": "coffee", "focus": "外卖",   # a specimen; every branch is as long as its value
      "items": [{"name": "堂食", "value": 8120, "withered": true}, {"name": "外卖", "value": 6350, "fruit": 6}]}
+    {"material": "ridges", "box": [0, 0, 1280, 720], "focus": "周四", "clear": [[800, 300, 400, 190]],  # a field of lines; the hump is as high as the value
+     "items": [{"name": "周一", "value": 48, "at": 0.3}, {"name": "周四", "value": 60, "at": 0.31}]}
+    {"material": "calm", "box": [0, 0, 1280, 720], "unit": "分钟",           # the same lines settle down; the swing is the value
+     "items": [{"name": "第 1 周", "value": 52}, {"name": "第 3 周", "value": 27}, {"name": "第 6 周", "value": 8}]}
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
     {"material": "overprint", "box": [...], "share": 0.4}                    # two circles; the overlap is 40% of each
@@ -1975,6 +1979,173 @@ def draw_plant(s: Sheet) -> None:
             s.parts[-1] = s.parts[-1].replace(quoteattr(s.theme.body_font), quoteattr(s.theme.number_font), 1)
 
 
+# ---------------------------------------------------------------- a field of lines (geometry in field_shapes.py)
+
+
+def _blocks(s: Sheet, pad: float) -> list[Any]:
+    """``clear``: the blocks of words the lines have to go around."""
+    from field_shapes import Gap  # noqa: PLC0415
+
+    raw = s.raw.get("clear") or []
+    if raw and isinstance(raw, list) and not isinstance(raw[0], list):
+        raw = [raw]
+    x, y, w, h = s.box
+    for block in raw if isinstance(raw, list) else [None]:
+        if not isinstance(block, list) or len(block) != 4 or any(isinstance(v, bool) or not isinstance(v, (int, float)) for v in block):
+            raise TextureError("clear 要是 [x, y, 宽, 高]，或几个这样的框：留给字的地方，线会绕开")
+        if block[2] <= 0 or block[3] <= 0 or block[0] < x or block[1] < y or block[0] + block[2] > x + w or block[1] + block[3] > y + h:
+            raise TextureError("clear 的框要在 box 里面")
+    return [Gap(*map(float, block), pad=pad) for block in raw]
+
+
+def _night(s: Sheet) -> tuple[str, str]:
+    """Colours of the lines and of the focus; ``night`` turns the sheet dark, and there the focus is only thicker."""
+    if not s.raw.get("night"):
+        return s.theme.text, s.accent
+    x, y, w, h = s.box
+    s.fill(polygon([(x, y), (x + w, y), (x + w, y + h), (x, y + h)]), s.theme.text)
+    return s.theme.bg, s.theme.bg
+
+
+def _field_values(items: Any, low: int, high: int, what: str) -> list[float]:
+    if not isinstance(items, list) or not low <= len(items) <= high or not all(isinstance(i, dict) for i in items):
+        raise TextureError(f"items 要有 {low}–{high} {what}")
+    values = [i.get("value") for i in items]
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0 for v in values) or not max(values):
+        raise TextureError("每个 value 要是不小于 0 的数字，并且至少有一个大于 0")
+    return [float(v) for v in values]
+
+
+def draw_ridges(s: Sheet) -> None:
+    """One bundle of lines per number; its first line rises exactly as high as the value, bundles in front hide those behind."""
+    from field_shapes import Field, FieldError, swell  # noqa: PLC0415
+
+    x, y, w, h = s.box
+    items = s.raw.get("items")
+    values = _field_values(items, 2, 14, "组线")
+    names, focus = [str(i.get("name") or "") for i in items], str(s.raw.get("focus") or "")
+    if focus and focus not in names:
+        raise TextureError(f"focus「{focus}」不在 items 里")
+    places = [i.get("at", 0.5) for i in items]
+    if any(isinstance(a, bool) or not isinstance(a, (int, float)) or not 0 <= a <= 1 for a in places):
+        raise TextureError("at 是拱在哪里，0 是最左，1 是最右")
+    each, size = int(s.number("lines", 7, 3, 12)), s.number("size", 26, 20, 40)
+    reach, wide = s.number("reach", h * 0.24, 20, h), s.number("wide", w * 0.026, 8, w / 4)
+    tall = [v / max(values) * reach for v in values]
+    marks = s.raw.get("ticks") or []
+    if not isinstance(marks, list) or any(not isinstance(t, dict) or not isinstance(t.get("at"), (int, float)) or not 0 <= t["at"] <= 1 for t in marks):
+        raise TextureError('ticks 要是 [{"at": 0.3, "name": "3 点"}] 这样的刻度')
+    foot = y + h - 2 if y + h < H else y + h + 6  # a field that touches the page edge runs over it
+    group = 0.0
+    head = 0.0
+    for _ in range(20):  # the last bundles may rise into the ones above; only the page top is a limit
+        group = (foot - y - head) / len(items)
+        head = max(4.0, *(t + 4 - i * group for i, t in enumerate(tall)))
+    pitch = group / each
+    if pitch < 7:
+        raise TextureError(f"线太密（间距 {pitch:.1f}px，至少 7px），投影会糊成一片：减少 items 或 lines，或加高 box")
+    lines = [y + head + k * pitch for k in range(len(items) * each)]
+    top = lines[0]
+
+    def bend(px: float, rest: float) -> float:
+        i, j = divmod(round((rest - top) / pitch), each)
+        return -tall[i] * (1 - j / each) * swell(px, x + w * places[i], wide * (1 + 0.16 * j))
+
+    left = max(x + 8, 64.0 if x < 1 else 0.0)
+    words, cuts = [], []
+    for i, (item, name) in enumerate(zip(items, names)):
+        label = " ".join(t for t in (name, str(item.get("label") or "")) if t)
+        if not label:
+            continue
+        a, b, wd = left, top + i * group + max(3.0, (group - size) / 2 - pitch * 0.3), _wide(label, size)
+        if group < size + 8:
+            raise TextureError(f"每组线只有 {group:.0f}px 高，放不下 {size:g}px 的名字：减少 items，或只给几组写名字")
+        for place, height in zip(places[i:], tall[i:]):
+            if height > 2 and abs(x + w * place - min(max(x + w * place, a), a + wd)) < wide * 2.2:
+                raise TextureError(f"「{label}」压在拱上了：把 at 往右挪")
+        words.append((a, b + size * 0.88, label, i))
+        cuts.append((a - 14, b, wd + 28, size + 2))
+    for tick in marks:
+        text, at = str(tick.get("name") or ""), x + w * tick["at"]
+        wd = _wide(text, 20)
+        at = min(max(at, x + 14 + wd / 2), x + w - 14 - wd / 2)
+        words.append((at - wd / 2, y + h - 9, text, -1))
+        cuts.append((at - wd / 2 - 14, y + h - 30, wd + 28, 28))
+    color, hot = _night(s)
+    drawn = Field(lines, bend, lambda _x, rest: 2.6, _blocks(s, 30), cuts, (x, x + w), (y, y + h), hide=True)
+    lead = names.index(focus) * each if focus else -1
+    if lead >= 0:
+        drawn.weight = lambda _x, rest: 4.4 if round((rest - top) / pitch) == lead else 2.6
+    try:
+        drawn.check()
+    except FieldError as exc:
+        raise TextureError(str(exc)) from exc
+    s.fill(drawn.path(k for k in range(len(lines)) if k != lead), color)
+    if lead >= 0:
+        s.fill(drawn.path([lead]), hot)
+    for a, b, text, i in words:
+        s.text(a, b, text, size if i >= 0 else 20, color, 700 if i >= 0 else 400)
+
+
+def draw_calm(s: Sheet) -> None:
+    """The same lines from left to right; how far they swing in each stretch is exactly its value."""
+    from field_shapes import Field, FieldError, Gap, plateaus, rows, wave  # noqa: PLC0415
+
+    x, y, w, h = s.box
+    items = s.raw.get("items")
+    values = _field_values(items, 2, 5, "段")
+    names, focus, unit = [str(i.get("name") or "") for i in items], str(s.raw.get("focus") or ""), str(s.raw.get("unit") or "")
+    if focus and focus not in names:
+        raise TextureError(f"focus「{focus}」不在 items 里")
+    pitch, big, small = s.number("pitch", 16, 11, 30), s.number("size", 84, 40, 140), s.number("name_size", 28, 20, 40)
+    swing = s.number("swing", min(58.0, h * 0.13), 6, h / 4)
+    slot = w / len(items)
+    flat = [(x + slot * (i + 0.2), x + slot * (i + 0.8)) for i in range(len(items))]
+    flat[0], flat[-1] = (x, flat[0][1]), (flat[-1][0], x + w)
+    over = [8.0 if edge else swing + 3 for edge in (y <= 0, y + h >= H)]  # inside a page the field keeps to its box
+    first, last = (y - swing if y <= 0 else y + over[0]), (y + h + swing if y + h >= H else y + h - over[1])
+    count = round((last - first) / pitch) + 1
+    if count < 6:
+        raise TextureError("box 太矮，放不下几条线：加高，或减小 swing 和 pitch")
+    lines = rows(count, first, last)
+    step = (last - first) / (count - 1)
+    peaks = [max(abs(wave(a + (b - a) * i / 60, k)) for i in range(61) for k in range(count)) for a, b in flat]
+    size = plateaus([(a, b, v / max(values) * swing / peak) for (a, b), v, peak in zip(flat, values, peaks)])
+    gaps, words = _blocks(s, 26), []
+    color, hot = _night(s)
+    for i, (item, value, name) in enumerate(zip(items, values, names)):
+        label = str(item["label"]) if item.get("label") is not None else f"{value:g}"
+        if not (label or name):
+            continue
+        wide = max(_wide(label, big) + (_wide(unit, big * 0.43) + 10 if unit and label else 0), _wide(name, small))
+        tall = (big * 0.86 if label else 0) + (small * 1.5 if name else 0)
+        if wide + 40 > slot:
+            raise TextureError(f"「{label}{unit} {name}」比它那一段宽：缩短文字，减小 size，或减少段数")
+        share = item.get("y", (i + 0.6) / (len(items) + 0.2))
+        if isinstance(share, bool) or not isinstance(share, (int, float)) or not 0 <= share <= 1:
+            raise TextureError("y 是字在多高的地方，0 是最上，1 是最下")
+        left = max(x + slot * i + (slot - wide) / 2, 64.0 if x < 1 else x + 20)
+        top = min(max(y + h * share - tall / 2, y + 52), y + h - tall - 52)
+        room = max(40.0, (slot - wide) / 2 - 10)
+        gaps.append(Gap(left, top, wide, tall, 26, (room, room), (min(230.0, top - y + 60), min(230.0, y + h - top - tall + 60))))
+        shade = hot if focus and name == focus else color
+        if label:
+            more = f'<tspan font-size="{_n(big * 0.43)}" dx="8">{escape(unit)}</tspan>' if unit else ""
+            s.parts.append(f'<text x="{_n(left)}" y="{_n(top + big * 0.8)}" font-family={quoteattr(s.theme.number_font)} font-size="{_n(big)}" font-weight="900" fill="{shade}">{escape(label)}{more}</text>')
+        if name:
+            words.append((left + 2, top + tall - small * 0.18, name, small, color, 700))
+    letters, s.parts = s.parts[1 if s.raw.get("night") else 0:], s.parts[: 1 if s.raw.get("night") else 0]
+    drawn = Field(lines, lambda px, rest: size(px) * wave(px, (rest - first) / step), lambda px, _r: 2 + size(px) * 0.045, gaps, (), (x, x + w), (y, y + h))
+    try:
+        drawn.check()
+    except FieldError as exc:
+        raise TextureError(str(exc)) from exc
+    s.fill(drawn.path(), color)
+    s.parts += letters
+    for word in words:
+        s.text(*word)
+
+
 def draw_seats(s: Sheet) -> None:
     """A fan of seats, one cell for one: the dark ones are the ends of the back rows, the same number left and right."""
     x, y, w, h = s.box
@@ -2687,7 +2858,7 @@ def _blend(a: str, b: str, share: float) -> str:
 
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
-    "scissor": draw_scissor, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
+    "scissor": draw_scissor, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "ridges": draw_ridges, "calm": draw_calm, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
 }
 
 
@@ -2758,6 +2929,11 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
         {"name": "1–3 年", "green": 3, "withered": 3}, {"name": "4–6 年", "green": 7, "withered": 2}, {"name": "7–9 年", "green": 12, "withered": 2}, {"name": "10–12 年", "green": 20, "withered": 1}]}),
     "plant": ("最长的那条枝，今年开始枯了", {"species": "coffee", "focus": "网店", "box": [64, 150, 1152, 490], "items": [
         {"name": "门市", "value": 46, "label": "46 万", "withered": True}, {"name": "网店", "value": 38, "label": "38 万", "fruit": 9}, {"name": "集市", "value": 21, "label": "21 万"}, {"name": "订阅", "value": 9, "label": "9 万"}]}),
+    "ridges": ("七个晚上，六晚醒在三点", {"focus": "周四", "box": [0, 150, 1280, 470], "reach": 120, "lines": 6, "size": 24,
+        "ticks": [{"at": 0.3, "name": "3 点"}, {"at": 0.5, "name": "5 点"}, {"at": 0.7, "name": "7 点"}], "items": [
+        {"name": name, "value": value, "at": at / 10} for name, value, at in zip(("周一", "周二", "周三", "周四", "周五", "周六", "周日"), (48, 52, 45, 60, 55, 20, 50), (3.0, 3.2, 2.9, 3.1, 3.0, 4.6, 3.1))]}),
+    "calm": ("六周，一夜慢慢放平", {"unit": "分钟", "box": [0, 150, 1280, 470], "size": 72, "items": [
+        {"name": "第 1 周", "value": 52}, {"name": "第 3 周", "value": 27}, {"name": "第 6 周", "value": 8}]}),
     "seats": ("一千二百个座位，卖出一千零三十二张票", {"count": 1200, "lit": 1032, "box": [140, 170, 1000, 430]}),
     "rays": ("一百根线，亮起三十四根", {"count": 100, "lit": 34, "box": [240, 190, 800, 400]}),
 }

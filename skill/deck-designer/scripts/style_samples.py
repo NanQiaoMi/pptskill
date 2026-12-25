@@ -4336,6 +4336,66 @@ def _flagship_botanic_media(style: dict[str, Any], sample: SampleContent) -> str
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _linefield_page(style: dict[str, Any], sample: SampleContent, role: str, drawn: Any, words: str) -> str:
+    """A field of lines across the whole page with the words in the paper it leaves open."""
+    field = f'  <path d="{drawn.path()}" fill="{_palette(style)["text"]}"/>'
+    return _svg_document(style, sample, role, _group("back-field", (0, 0, 1280, 720), field, extra_attrs='data-pptx-role="decoration"') + "\n" + words)
+
+
+def _flagship_linefield_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    from field_shapes import Field, skyline, smooth  # noqa: PLC0415 - only this style draws with it
+
+    ink = _palette(style)["text"]
+    size, most = next(((z, n) for z, n in ((112, 2), (88, 3), (68, 4)) if len(_wrap_text(sample.title, 620, z, max_lines=9)) <= n), (54, 5))
+    title = _wrap_text(sample.title, 620, size, max_lines=most)
+    step = round(size * 1.24)
+    under = 56 + round(size * 0.92) + step * (len(title) - 1) + 66
+    count, foot, calm = 20, 712.0, 8.0  # calm: the distance of the lines where nothing happens
+    peak = skyline("wave", -470, 1400, 1.0)
+    crest = smooth(lambda x: max(0.0, peak(x) - 0.15) / 0.85 * (650 - count * calm), 0, 1280, 14)
+    whole = smooth(crest, 0, 1280, 60)
+
+    def bend(x: float, y: float) -> float:
+        t = (foot - y) / calm / count
+        return -t * (whole(x) * (1 - t) + crest(x) * t)
+
+    drawn = Field([foot - calm * k for k in range(count + 1)], bend, lambda x, y: 3.6)
+    words = [
+        _group("headline", (560, 40, 660, under - 80), _text_lines(564, 56 + round(size * 0.92), size, ink, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (560, under - 34, 660, 84), _text_lines(566, under, 28, ink, _wrap_text(sample.subtitle, 640, 28, max_lines=2), line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _linefield_page(style, sample, "cover", drawn, "\n".join(words))
+
+
+def _flagship_linefield_data(style: dict[str, Any], sample: SampleContent) -> str:
+    ink, english = _palette(style)["text"], _is_english(sample.language)
+    names = ("Spring", "Summer", "Autumn", "Winter") if english else ("春天", "夏天", "秋天", "冬天")
+    note = "Hump height is the value; sample figures" if english else "拱起的高度就是数值；示例数据，仅用于比较风格"
+    head = _wrap_text(sample.points[0] or sample.content_heading, 470, 48, max_lines=3)
+    tall = 60 * len(head) + 44
+    top = 330 - tall / 2
+    values = (12, 18, 27, 63)
+    drawn = _ink_material(style, material="ridges", id="ridges-diagram", box=[0, 0, 1280, 720], focus=names[3], lines=9, reach=300, wide=46, clear=[720, top, 480, tall], items=[
+        {"name": name, "label": str(value), "value": value, "at": at} for name, value, at in zip(names, values, (0.3, 0.36, 0.31, 0.34))])
+    words = _text_lines(724, top + 46, 48, ink, head, line_step=60, weight=900, font_family=_role_font_stack(style, "heading")) + "\n" + _text(726, top + tall - 6, 20, ink, note, weight=400, font_family=_role_font_stack(style, "caption"))
+    return _svg_document(style, sample, "content", drawn.replace("</g>", words + "\n  </g>"))
+
+
+def _flagship_linefield_media(style: dict[str, Any], sample: SampleContent) -> str:
+    from field_shapes import Field, Gap, plateaus, rows, wave  # noqa: PLC0415
+
+    ink = _palette(style)["text"]
+    head = _wrap_text(sample.content_heading, 600, 48, max_lines=2)
+    points = [_one_line(text, 600, 28) for text in sample.points if text][:3]
+    tall = 60 * len(head) + 50 * len(points) + 10
+    top = 360 - tall / 2
+    swing = plateaus([(0, 260, 62), (640, 1280, 5)])
+    drawn = Field(rows(46, -50, 770), lambda x, y: swing(x) * wave(x, (y + 50) / 18.2), lambda x, y: 2.2 + swing(x) * 0.045, [Gap(590, top, 626, tall, 34, (190, math.inf), (460, 460))])
+    words = _group("headline", (586, top, 634, 60 * len(head)), _text_lines(590, top + 46, 48, ink, head, line_step=60, weight=900, font_family=_role_font_stack(style, "heading"))) + "\n" + _group(
+        "points", (586, top + 60 * len(head) + 4, 634, 50 * len(points) + 6), _text_lines(592, top + 60 * len(head) + 44, 28, ink, points, line_step=50, weight=700, font_family=_role_font_stack(style, "body")))
+    return _linefield_page(style, sample, "content", drawn, words)
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -4355,6 +4415,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "comic": (_flagship_comic_cover, _flagship_comic_data, _flagship_comic_media),
     "stitch": (_flagship_stitch_cover, _flagship_stitch_data, _flagship_stitch_media),
     "botanic": (_flagship_botanic_cover, _flagship_botanic_data, _flagship_botanic_media),
+    "linefield": (_flagship_linefield_cover, _flagship_linefield_data, _flagship_linefield_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
