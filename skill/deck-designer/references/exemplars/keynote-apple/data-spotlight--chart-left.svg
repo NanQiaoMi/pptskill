@@ -22,7 +22,7 @@
     <text x="844" y="504" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">与正午日光光谱的<tspan x="844" dy="38">重合度，书页颜色</tspan><tspan x="844" dy="38">不再偏黄。</tspan></text>
   </g>
   <g id="footer" data-pptx-role="footer" data-pptx-bounds="100 624 1080 32">
-    <text x="100" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">示例实测口径：400–700 nm，5 nm 步进</text>
-    <text x="1180" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">10 / 12</text>
+    <text x="100" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5C5C61">示例实测口径：400–700 nm，5 nm 步进</text>
+    <text x="1180" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5C5C61">10 / 12</text>
   </g>
 </svg>

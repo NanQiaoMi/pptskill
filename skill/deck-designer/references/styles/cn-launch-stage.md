@@ -219,3 +219,14 @@ C07=650  C08=745  C09=840  C10=935  C11=1030 C12=1125
 | **首选（Signature）** | `cover-hero`, `section-break`, `big-kpi`, `statement`, `split-media`, `before-after`, `two-column-compare`, `closing-cta` | 原生契合发布会大屏叙事：中心大字报、震撼数字页、左右 3D 主视觉与强反差对比 |
 | **可用（需去卡片化改造）** | `data-spotlight`, `three-pillar`, `full-bleed-overlay`, `timeline`, `callout-focus`, `summary-takeaways` | `three-pillar` 去掉厚重卡片框，改用顶部发光短线 + 超大数字/短词；`data-spotlight` 仅保留 ≤4 条高对比数据 |
 | **避用（Avoid）** | `feature-grid`, `table-matrix`, `diagram-topology`, `process-flow`, `editorial-spread`, `pull-quote` | 密排表格、复杂拓扑与多格功能卡片墙在体育馆大屏上完全不可读；若必须展示多维参数，拆分为 2–3 张 `big-kpi` / `before-after` 强冲击页 |
+
+---
+
+## 大画面做法（M20）
+
+前面各节的字号是常规页的；每 3–4 页要有一页照下面这样做，让一个东西占住画面。一页里正文字号仍不超过三档。
+
+- 数字放到 250–340px，下面用同样多的点或等比的光柱把它撑起来。
+- 新旧对比画结构（几块板、几根线），不只写两个数。
+- 过程用等比长度的箭头接力，由深蓝走到亮青。
+- 数据页的长度、面积、数量必须和数值对得上，页脚写明怎么量。

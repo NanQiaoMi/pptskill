@@ -11,18 +11,19 @@
 
 | 原型（Archetype） | 文件 | 构图母题 / 教学要点 | 视觉评审均分（最低维） |
 |---|---|---|---:|
-| `cover-hero` | [cover-hero.svg](cover-hero.svg) · [PNG](cover-hero.png) · [说明](cover-hero.md) | 左 5 栏 88px 巨字 + 右 7 栏定向羽化产品摄影满幅出血 | **5.00** (min 5) |
-| `section-break` | [section-break.svg](section-break.svg) · [PNG](section-break.png) · [说明](section-break.md) | 72px 蓝章号 + 96px 章节名 + 右半屏 65%+ 建筑感留白 | **4.88** (min 4) |
-| `statement` | [statement.svg](statement.svg) · [PNG](statement.png) · [说明](statement.md) | 深黑舞台豁免（`#0B0B0D`）+ 92px 居中两行诗意宣言 | **4.88** (min 4) |
-| `big-kpi` | [big-kpi.svg](big-kpi.svg) · [PNG](big-kpi.png) · [说明](big-kpi.md) | 136px 强调蓝巨数 + 基线齐平单位 + 右侧光学微距出血 | **4.88** (min 4) |
+| `cover-hero` | [cover-hero.svg](cover-hero.svg) · [PNG](cover-hero.png) · [说明](cover-hero.md) | 产品站在右边，标题放到 136px：产品照占右侧并溶进底色，左侧只有两行标题、一句话和产品名。 | M20 重做，未重评 |
+| `section-break` | [section-break.svg](section-break.svg) · [PNG](section-break.png) · [说明](section-break.md) | 标题站在一束光里：黑底上一束从顶边落下的暖光，光斑托住 168px 的标题。 | M20 重做，未重评 |
+| `statement` | [statement.svg](statement.svg) · [PNG](statement.png) · [说明](statement.md) | 左对齐的两行大字：148px 两行，第二行换成暖光色，说明只有一行。 | M20 重做，未重评 |
+| `big-kpi` | [big-kpi.svg](big-kpi.svg) · [PNG](big-kpi.png) · [说明](big-kpi.md) | 280px 的数字配产品局部：产品照贴左边出血，数字在右边占一半多，下面一句话把数字翻译成看得见的感受。 | M20 重做，未重评 |
 | `split-media` | [split-media.svg](split-media.svg) · [PNG](split-media.png) · [说明](split-media.md) | 左图右文镜像反转：CNC 铝转轴满幅出血 + 右栏无框规格 | **5.00** (min 5) |
-| `data-spotlight` | [data-spotlight.svg](data-spotlight.svg) · [PNG](data-spotlight.png) · [说明](data-spotlight.md) | 128px 巨型倍数 + 3 条双色直接标注水平柱（无网格无图例） | **5.00** (min 5) |
-| `before-after` | [before-after.svg](before-after.svg) · [PNG](before-after.png) · [说明](before-after.md) | 去卡片化双栏对照：1px 发丝线 + 灰黑明度差 + 底部高亮结论 | **4.62** (min 4) |
-| `closing-cta` | [closing-cta.svg](closing-cta.svg) · [PNG](closing-cta.png) · [说明](closing-cta.md) | 居中画廊闭幕：84px 主标 + 苹果式蓝字链接（非胶囊按钮） | **4.88** (min 4) |
+| `data-spotlight` | [data-spotlight.svg](data-spotlight.svg) · [PNG](data-spotlight.png) · [说明](data-spotlight.md) | 从左边缘冲出来的色条：三条都从画布左边出血，长度从 x=100 起按数值等比，倍数 230px 压在右下。 | M20 重做，未重评 |
+| `before-after` | [before-after.svg](before-after.svg) · [PNG](before-after.png) · [说明](before-after.md) | 同一页书，两种光：左边只有中间看得清，右边每一行都清楚，两边的字行排法一样。 | M20 重做，未重评 |
+| `closing-cta` | [closing-cta.svg](closing-cta.svg) · [PNG](closing-cta.png) · [说明](closing-cta.md) | 居中的一句话：128px 两行居中，下面只有一个动作和联系方式。 | M20 重做，未重评 |
+| `process-flow` | [process-flow.svg](process-flow.svg) · [PNG](process-flow.png) · [说明](process-flow.md) | 一点光走三步：一个亮点射出十五根线，经过棱镜后变平行，落到桌面。 | M20 新增，未评 |
 
 - **整套视觉评审均分**：**4.89 / 5.00**（8/8 通过，任意维度 ≥ 4，详见 `work/keynote-apple-ex/validation/visual_review.md`）。
 - **自动化检查**：`deck_lint.py` 0 error / 0 warning；`engine.py quality-check --stage final` 0 blocking error。
-- **配图资产**（均位于 `images/`，定向羽化并压缩为 JPEG q=85，合计 63.3 KB）：`lumen-hero.jpg` (10.6 KB)、`lumen-optics.jpg` (25.6 KB)、`lumen-craft.jpg` (27.0 KB)。
+- **配图资产**（均位于 `images/`，定向羽化并压缩为 JPEG q=85，合计 63.3 KB）：`lumen-hero.jpg` (10.6 KB)、`lumen-optics-left.jpg` (25.6 KB)、`lumen-craft.jpg` (27.0 KB)。
 
 ## 构图变体（M13 PR K）
 
@@ -36,3 +37,7 @@
 | `data-spotlight` | `chart-left` | [SVG](data-spotlight--chart-left.svg) · [PNG](data-spotlight--chart-left.png) · [说明](data-spotlight--chart-left.md) | 左图右数：光谱曲线 + 右侧窄栏结论 |
 
 自动化检查：`deck_lint.py`（含 `--craft`）0 error / 0 warning；`engine.py quality-check --stage final` 0 error。上文的八维评分只覆盖最初的 8 页，不含这 4 页。
+
+## M20 重做
+
+`cover-hero`、`section-break`、`statement`、`big-kpi`、`data-spotlight`、`before-after`、`process-flow`、`closing-cta` 这几页在 M20 重画：主角放大、数据按比例画进画面、页脚小字从 16px 提到 18px。八维评分是重做前的，重做的页没有重新打分，所以已从表里去掉。

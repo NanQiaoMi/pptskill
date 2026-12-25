@@ -7,11 +7,11 @@
 
   <g id="photo-caption" data-pptx-role="decoration" data-pptx-bounds="84 570 540 36">
     <rect x="84" y="576" width="28" height="1" fill="#A63D2F"/>
-    <text x="124" y="584" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5F584F">图 03 · 溪南织坊</text>
+    <text x="124" y="584" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5F584F">图 03 · 溪南织坊</text>
   </g>
 
   <g id="masthead" data-pptx-role="header" data-pptx-bounds="688 64 508 32">
-    <text x="688" y="88" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="600" letter-spacing="1.2" fill="#A63D2F">卷三 · 风土织物</text>
+    <text x="688" y="88" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="600" letter-spacing="1.2" fill="#A63D2F">卷三 · 风土织物</text>
   </g>
 
   <g id="headline" data-pptx-bounds="688 108 508 136">
@@ -35,7 +35,7 @@
 
   <g id="folio" data-pptx-role="footer" data-pptx-bounds="84 628 1112 40">
     <rect x="84" y="628" width="1112" height="1" fill="#C9BFA9"/>
-    <text x="84" y="658" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5F584F">溪南植物染织坊与驻地设计合作档案（示例数据）</text>
-    <text x="1196" y="658" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5F584F">04 / 08</text>
+    <text x="84" y="658" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5F584F">溪南植物染织坊与驻地设计合作档案（示例数据）</text>
+    <text x="1196" y="658" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5F584F">04 / 08</text>
   </g>
 </svg>

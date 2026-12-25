@@ -23,7 +23,7 @@
     <text x="876" y="426" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#FFFFFF">跨圈出行不再绕行市中心</text>
   </g>
   <g id="source" data-pptx-role="header" data-pptx-bounds="848 48 368 56">
-    <text x="1216" y="72" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#52525B">2026–2028 目标测算，累计节省</text>
-    <text x="1216" y="98" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#52525B">柱高按分钟数等比 · 示例数据</text>
+    <text x="1216" y="72" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#52525B">2026–2028 目标测算，累计节省</text>
+    <text x="1216" y="98" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#52525B">柱高按分钟数等比 · 示例数据</text>
   </g>
 </svg>

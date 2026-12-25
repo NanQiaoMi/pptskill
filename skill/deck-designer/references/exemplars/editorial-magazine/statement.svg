@@ -1,26 +1,16 @@
 <svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
   <rect id="bg" x="0" y="0" width="1280" height="720" fill="#F5F0E6" data-pptx-role="background"/>
-
-  <g id="masthead" data-pptx-role="header" data-pptx-bounds="84 44 1112 48">
-    <text x="84" y="72" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="600" letter-spacing="1.2" fill="#A63D2F">卷四 · 编辑观察</text>
-    <text x="1196" y="72" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5F584F">青溪样本</text>
-    <rect x="84" y="88" width="1112" height="1" fill="#C9BFA9"/>
+  <g id="ghost" data-pptx-role="decoration" data-pptx-bounds="720 79 560 620">
+    <path d="M1014.96 181.3H1253.88V200.44H1014.96ZM1014.96 248.62H1253.88V267.1H1014.96ZM991.86 415.6H1289.52V434.08H991.86ZM1049.94 310H1111.98V426.16H1049.94ZM1153.56 310H1216.26V426.16H1153.56ZM931.14 478.3H1254.54V496.78H937.08ZM1212.3 478.3H1204.38L1245.96 441.34L1309.98 499.42Q1306.02 504.04 1300.08 505.69Q1294.14 507.34 1281.6 508.66Q1222.86 587.86 1122.87 634.72Q1022.88 681.58 890.88 698.08L887.58 688.84Q961.5 669.04 1025.19 639.01Q1088.88 608.98 1137.06 568.72Q1185.24 528.46 1212.3 478.3ZM1020.24 478.96Q1042.68 511.96 1079.31 537.04Q1115.94 562.12 1161.81 578.95Q1207.68 595.78 1258.17 606.34Q1308.66 616.9 1359.48 622.18V629.44Q1337.7 635.38 1323.84 652.54Q1309.98 669.7 1304.04 696.1Q1237.38 678.94 1180.95 652.21Q1124.52 625.48 1081.29 584.56Q1038.06 543.64 1011.66 484.9ZM1210.98 116.62H1204.38L1238.04 80.32L1308.66 133.12Q1306.02 136.42 1299.42 140.38Q1292.82 144.34 1283.58 146.32V264.46Q1283.58 267.1 1273.35 271.72Q1263.12 276.34 1249.26 280.3Q1235.4 284.26 1223.52 284.26H1210.98ZM981.96 116.62V86.26L1057.2 116.62H1255.86V135.1H1053.9V273.7Q1053.9 277 1044.66 282.28Q1035.42 287.56 1020.9 291.85Q1006.38 296.14 991.86 296.14H981.96ZM1257.84 310H1251.24L1282.92 276.34L1351.56 326.5Q1348.92 330.46 1342.32 334.09Q1335.72 337.72 1326.48 339.7V435.4Q1326.48 437.38 1316.58 441.01Q1306.68 444.64 1293.48 447.94Q1280.28 451.24 1269.06 451.24H1257.84ZM941.04 310V281.62L1013.64 310H1280.94V329.14H1009.68V443.32Q1009.68 445.96 1000.44 451.24Q991.2 456.52 978 460.48Q964.8 464.44 950.94 464.44H941.04ZM808.38 79.66 900.12 89.56Q898.8 96.16 893.85 101.11Q888.9 106.06 876.36 108.04V678.28Q876.36 681.58 868.11 686.53Q859.86 691.48 847.32 695.11Q834.78 698.74 821.58 698.74H808.38ZM766.8 205.06H776.7Q797.82 259.18 796.17 300.43Q794.52 341.68 780 362.14Q773.4 372.04 762.84 376.33Q752.28 380.62 741.72 378.64Q731.16 376.66 724.56 367.42Q717.3 354.88 721.59 342.01Q725.88 329.14 737.1 319.24Q745.02 309.34 752.61 290.86Q760.2 272.38 764.49 249.61Q768.78 226.84 766.8 205.06ZM882.96 188.56Q916.62 205.06 931.8 224.2Q946.98 243.34 948.63 259.84Q950.28 276.34 942.69 287.23Q935.1 298.12 922.56 299.44Q910.02 300.76 897.48 288.22Q898.8 263.8 891.21 237.07Q883.62 210.34 875.04 191.2Z" fill="#E9DECA"/>
   </g>
-
-  <g id="headline" data-pptx-bounds="84 168 1112 224">
-    <text x="84" y="256" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="72" font-weight="600" letter-spacing="-1.2" fill="#1B1917">小城真正的竞争力，<tspan x="84" dy="96">在于留住<tspan fill="#A63D2F">「慢」</tspan>的耐心。</tspan></text>
+  <g id="headline" data-pptx-bounds="80 169 896 292">
+    <text x="80" y="268" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="116" font-weight="600" fill="#1B1917">小城留得住人，</text>
+    <text x="80" y="420" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="116" font-weight="600" fill="#1B1917">靠的是</text>
+    <text x="436" y="420" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="116" font-weight="600" fill="#A63D2F">慢</text>
   </g>
-
-  <g id="commentary" data-pptx-bounds="84 424 1112 152">
-    <rect x="84" y="428" width="1112" height="2" fill="#1B1917"/>
-    <text x="84" y="486" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="600" fill="#A63D2F">编者评述</text>
-    <rect x="368" y="458" width="1" height="84" fill="#C9BFA9"/>
-    <text x="404" y="486" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#1B1917">当访客愿住三晚学做一只粗陶茶杯，<tspan x="404" dy="38">手艺便从展柜标本重回日常经济。</tspan></text>
-  </g>
-
-  <g id="folio" data-pptx-role="footer" data-pptx-bounds="84 628 1112 40">
-    <rect x="84" y="628" width="1112" height="1" fill="#C9BFA9"/>
-    <text x="84" y="658" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5F584F">青溪季刊 · 卷四：慢的经济学</text>
-    <text x="1196" y="658" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5F584F">06 / 08</text>
+  <g id="note" data-pptx-bounds="84 488 493 120">
+    <rect x="84" y="488" width="96" height="4" fill="#A63D2F"/>
+    <text x="84" y="552" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="28" font-weight="400" fill="#1B1917">访客愿意花三小时，等一只粗陶晾干，</text>
+    <text x="84" y="598" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="28" font-weight="400" fill="#1B1917">手艺就不必赶着变成纪念品。</text>
   </g>
 </svg>

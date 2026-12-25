@@ -23,6 +23,6 @@
     <text x="916" y="552" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">航空铝整机配重</text>
   </g>
   <g id="footer" data-pptx-role="footer" data-pptx-bounds="100 624 1080 32">
-    <text x="1180" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">05 / 08</text>
+    <text x="1180" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5C5C61">05 / 08</text>
   </g>
 </svg>

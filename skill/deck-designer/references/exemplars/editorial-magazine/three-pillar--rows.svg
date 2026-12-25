@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
   <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F0E6"/>
   <g id="masthead" data-pptx-role="header" data-pptx-bounds="84 48 336 32">
-    <text x="84" y="72" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="600" letter-spacing="1.2" fill="#A63D2F">卷六 · 经营之道</text>
+    <text x="84" y="72" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="600" letter-spacing="1.2" fill="#A63D2F">卷六 · 经营之道</text>
   </g>
   <g id="headline" data-pptx-bounds="84 104 340 268">
     <text x="84" y="164" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="56" font-weight="600" letter-spacing="-0.8" fill="#1B1917">一座小城，<tspan x="84" dy="78">靠三件事</tspan><tspan x="84" dy="78">活了过来</tspan></text>
@@ -27,7 +27,7 @@
   </g>
   <g id="folio" data-pptx-role="footer" data-pptx-bounds="84 628 1112 40">
     <rect x="84" y="628" width="1112" height="1" fill="#C9BFA9"/>
-    <text x="84" y="658" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5F584F">青溪手工艺合作社访谈整理（示例内容）</text>
-    <text x="1196" y="658" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5F584F">09 / 12</text>
+    <text x="84" y="658" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5F584F">青溪手工艺合作社访谈整理（示例内容）</text>
+    <text x="1196" y="658" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5F584F">09 / 12</text>
   </g>
 </svg>

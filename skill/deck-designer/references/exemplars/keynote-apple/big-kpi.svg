@@ -1,22 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
-  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F5F7"/>
-  <g id="media" data-pptx-role="decoration" data-pptx-bounds="740 0 540 720">
-    <image href="images/lumen-optics.jpg" x="740" y="0" width="540" height="720" preserveAspectRatio="xMidYMid slice"/>
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#F5F5F7" data-pptx-role="background"/>
+  <g id="media" data-pptx-role="decoration" data-pptx-bounds="0 0 541 720">
+    <image href="images/lumen-optics-left.jpg" x="0" y="0" width="540" height="720" preserveAspectRatio="xMidYMid slice"/>
   </g>
-  <g id="metric" data-pptx-bounds="100 176 580 192">
-    <text x="100" y="316" font-family="'Inter Display', 'Inter', sans-serif" font-size="136" font-weight="700" letter-spacing="-4" fill="#0066CC"><tspan>98.6</tspan><tspan dx="16" font-size="36" font-weight="700" letter-spacing="0" fill="#1D1D1F">Ra</tspan></text>
+  <g id="metric" data-pptx-bounds="604 153 676 342">
+    <text x="604" y="392" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="280" font-weight="700" letter-spacing="-14" fill="#0066CC">98.6</text>
+    <text x="620" y="478" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="48" font-weight="700" letter-spacing="-1.2" fill="#1D1D1F">显色指数接近日光</text>
   </g>
-  <g id="label" data-pptx-bounds="100 372 560 56">
-    <text x="100" y="408" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="36" font-weight="700" letter-spacing="-0.6" fill="#1D1D1F">太阳级全光谱显色指数</text>
+  <g id="context" data-pptx-bounds="620 509 351 33">
+    <text x="620" y="532" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="26" font-weight="400" fill="#5C5C61">纸是纸的白，苹果是苹果的红</text>
   </g>
-  <g id="context" data-pptx-bounds="100 444 540 104">
-    <text x="100" y="480" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">
-      <tspan x="100" dy="0">接近自然日光的连续光谱分布，</tspan>
-      <tspan x="100" dy="38">夜间连续阅读 4 小时不偏色、不疲惫。</tspan>
-    </text>
-  </g>
-  <g id="footer" data-pptx-role="footer" data-pptx-bounds="100 624 1080 32">
-    <text x="100" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">示例实测口径：CIE 1995 显色指数 R1–R15 均值</text>
-    <text x="1180" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">04 / 08</text>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="620 668 260 23">
+    <text x="620" y="684" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5C5C61">Ra，R1–R15 平均；示例数据</text>
   </g>
 </svg>

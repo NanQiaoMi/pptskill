@@ -1,21 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="ending" font-family="'Inter', 'Source Han Sans SC', sans-serif">
-  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F5F7"/>
-  <g id="closing-mark" data-pptx-role="decoration" data-pptx-bounds="520 132 240 64">
-    <text x="640" y="158" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="20" font-weight="500" letter-spacing="0.4" fill="#5C5C61">Lumen S1</text>
-    <rect x="616" y="180" width="48" height="3" fill="#0066CC"/>
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="ending" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#F5F5F7" data-pptx-role="background"/>
+  <g id="headline" data-pptx-bounds="177 190 926 308">
+    <text x="640" y="300" text-anchor="middle" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="128" font-weight="700" letter-spacing="-3.2" fill="#1D1D1F">让好光，</text>
+    <text x="640" y="452" text-anchor="middle" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="128" font-weight="700" letter-spacing="-3.2" fill="#1D1D1F">陪你读完这一页</text>
   </g>
-  <g id="headline" data-pptx-bounds="140 220 1000 220">
-    <text x="640" y="308" text-anchor="middle" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="84" font-weight="700" letter-spacing="-2.2" fill="#1D1D1F"><tspan x="640" dy="0">让好光，</tspan><tspan x="640" dy="104">陪你读完这一页。</tspan></text>
+  <g id="action" data-pptx-bounds="515 525 250 44">
+    <text x="640" y="556" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="36" font-weight="700" fill="#0066CC">预约线下体验 ›</text>
   </g>
-  <g id="cta" data-pptx-bounds="340 460 600 52">
-    <text x="640" y="496" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="28" font-weight="700" fill="#0066CC">预约线下光影体验 ›</text>
-  </g>
-  <g id="contact" data-pptx-bounds="260 520 760 44">
-    <text x="640" y="550" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#5C5C61">lumen-studio.example · 北京 / 上海 / 深圳体验馆</text>
-  </g>
-  <g id="footer" data-pptx-role="footer" data-pptx-bounds="100 608 1080 48">
-    <line x1="100" y1="608" x2="1180" y2="608" stroke="#D2D2D7" stroke-width="1"/>
-    <text x="100" y="642" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">Lumen Industrial Design · 示例数据仅作展示用途</text>
-    <text x="1180" y="642" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">08 / 08</text>
+  <g id="contact" data-pptx-bounds="374 591 532 30">
+    <text x="640" y="612" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">北京、上海、深圳　lumen-studio.example</text>
   </g>
 </svg>

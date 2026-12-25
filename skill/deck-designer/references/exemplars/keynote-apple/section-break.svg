@@ -1,19 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="section" font-family="'Inter', 'Source Han Sans SC', sans-serif">
-  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F5F7"/>
-  <g id="section-accent" data-pptx-role="decoration" data-pptx-bounds="100 288 1080 16">
-    <rect x="100" y="292" width="48" height="3" fill="#0066CC"/>
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="section" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <defs><linearGradient id="g-beam" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFE9B8" stop-opacity="0.75"/><stop offset="55%" stop-color="#FFE9B8" stop-opacity="0.22"/><stop offset="100%" stop-color="#FFE9B8" stop-opacity="0"/></linearGradient><radialGradient id="g-pool" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFE9B8" stop-opacity="0.85"/><stop offset="60%" stop-color="#FFE9B8" stop-opacity="0.35"/><stop offset="100%" stop-color="#FFE9B8" stop-opacity="0"/></radialGradient></defs>
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#0B0B0D" data-pptx-role="background"/>
+  <g id="beam" data-pptx-role="decoration" data-pptx-bounds="190 0 901 621">
+    <path d="M600 0L680 0L1090 560L190 560Z" fill="url(#g-beam)"/>
+    <path d="M190 560C190 524 390 500 640 500C890 500 1090 524 1090 560C1090 596 890 620 640 620C390 620 190 596 190 560Z" fill="url(#g-pool)"/>
   </g>
-  <g id="section-number" data-pptx-bounds="100 176 240 108">
-    <text x="100" y="252" font-family="'Inter Display', 'Inter', sans-serif" font-size="72" font-weight="700" letter-spacing="-2" fill="#0066CC">01</text>
+  <g id="headline" data-pptx-bounds="292 326 696 204">
+    <text x="640" y="470" text-anchor="middle" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="168" font-weight="700" letter-spacing="-4.2" fill="#FFFFFF">光学重构</text>
   </g>
-  <g id="headline" data-pptx-bounds="100 320 960 144">
-    <text x="100" y="424" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="96" font-weight="700" letter-spacing="-2.4" fill="#1D1D1F">光学重构</text>
-  </g>
-  <g id="hint" data-pptx-bounds="100 472 740 64">
-    <text x="100" y="508" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">当一盏灯不再刺眼，桌面才真正安静下来。</text>
-  </g>
-  <g id="footer" data-pptx-role="footer" data-pptx-bounds="100 624 1080 32">
-    <text x="100" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">Lumen S1</text>
-    <text x="1180" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">02 / 08</text>
+  <g id="hint" data-pptx-bounds="494 640 292 34">
+    <text x="640" y="664" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="28" font-weight="400" fill="#C9C9CE">灯不刺眼，桌面才安静</text>
   </g>
 </svg>

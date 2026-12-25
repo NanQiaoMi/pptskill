@@ -47,10 +47,10 @@ C07=652  C08=750  C09=848  C10=946  C11=1044 C12=1142
 
 | 角色 | 主字体（`family`） | 跨平台回退栈（`fallback`） | 字重 | 基准字号 | 允许区间 | 行高 | 字距（`tracking`） | 用途 |
 |---|---|---|---:|---:|---|---:|---:|---|
-| `display` | `Inter, Source Han Sans SC` | `Arial, Segoe UI, Microsoft YaHei, sans-serif` | `700` | `72px` | `64–88px`（整页只有一句主张时到 `112px`） | `1.08` | `-0.025em` | 封面标题、章节号与大字主张 |
+| `display` | `Inter, Source Han Sans SC` | `Arial, Segoe UI, Microsoft YaHei, sans-serif` | `700` | `72px` | `64–88px`（封面和章节页到 `152px`） | `1.08` | `-0.025em` | 封面标题、章节号与大字主张 |
 | `heading` | `Inter, Source Han Sans SC` | `Arial, Segoe UI, Microsoft YaHei, sans-serif` | `700` | `44px` | `40–48px` | `1.18` | `-0.015em` | 结论式页面标题（Action Title） |
 | `body` | `Inter, Source Han Sans SC` | `Arial, Segoe UI, Microsoft YaHei, sans-serif` | `400` | `22px` | `22–24px` | `1.55` | `0.0em` | 方法论说明、数据解读、表格正文 |
-| `numeric` | `Inter, Source Han Sans SC` | `Consolas, Segoe UI, Arial, sans-serif` | `700` | `96px` | `72–112px`（整页只有一个数字时到 `136px`） | `1.00` | `-0.02em` | KPI 主数字、图表大标注（强制等宽数字对齐） |
+| `numeric` | `Inter, Source Han Sans SC` | `Consolas, Segoe UI, Arial, sans-serif` | `700` | `96px` | `72–112px`（数字就是画面时到 `340px`） | `1.00` | `-0.02em` | KPI 主数字、图表大标注（强制等宽数字对齐） |
 | `caption` | `Inter, Source Han Sans SC` | `Consolas, Segoe UI, Microsoft YaHei, sans-serif` | `500` | `16px` | `16–18px` | `1.40` | `0.03em` | 坐标轴刻度、直接数据标签、口径与来源 |
 
 ### 排版细则
@@ -208,3 +208,14 @@ C07=652  C08=750  C09=848  C10=946  C11=1044 C12=1142
 | **首选（Signature）** | `data-spotlight`, `table-matrix`, `big-kpi`, `two-column-compare`, `before-after`, `diagram-topology`, `cover-hero`, `summary-takeaways` | 原生为结构化分析与数据新闻而生，全部直角左对齐，直接套用三线表与直接标注图表 |
 | **可用（需去卡片化改造）** | `section-break`, `statement`, `three-pillar`, `timeline`, `process-flow`, `callout-focus`, `closing-cta`, `split-media` | 去掉卡片圆角与阴影，用 `2px` 顶线和严格列宽对齐；`callout-focus` 用直角浅灰 `#F4F4F5` 左侧 `4px` 信号红竖条实现 |
 | **避用（Avoid）** | `full-bleed-overlay`, `editorial-spread`, `pull-quote`, `feature-grid` | 全幅氛围压字和杂志软文跨页偏离数据新闻的客观定位；若需要多点罗列，用 `table-matrix` 或 4 列 Small Multiples 替代 `feature-grid` |
+
+---
+
+## 大画面做法（M20）
+
+前面各节的字号是常规页的；每 3–4 页要有一页照下面这样做，让一个东西占住画面。一页里正文字号仍不超过三档。
+
+- 主数字放到 300px 以上时，直接站在刻度上，差值画成红条，不再另开右栏对照表。
+- 比例数据用整幅画布的宽度当 100%，色块贴满左右两边。
+- 时间轴的落差按数值等比，画成台阶。
+- 数据页的长度、面积、数量必须和数值对得上，页脚写明怎么量。

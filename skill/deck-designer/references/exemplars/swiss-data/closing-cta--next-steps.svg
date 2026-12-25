@@ -33,7 +33,7 @@
   </g>
   <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 624 1152 32">
     <line x1="64" y1="624" x2="1216" y2="624" stroke="#D4D4D8" stroke-width="1"/>
-    <text x="64" y="650" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#52525B">城市交通观测中心 · 2026 行动排期（示例数据）</text>
-    <text x="1216" y="650" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#52525B">12 / 12</text>
+    <text x="64" y="650" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#52525B">城市交通观测中心 · 2026 行动排期（示例数据）</text>
+    <text x="1216" y="650" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#52525B">12 / 12</text>
   </g>
 </svg>

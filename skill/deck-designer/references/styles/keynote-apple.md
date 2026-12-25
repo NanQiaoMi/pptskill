@@ -200,3 +200,15 @@ C07=652  C08=744  C09=836  C10=928  C11=1020 C12=1112
 | **首选（Signature）** | `cover-hero`, `section-break`, `statement`, `big-kpi`, `split-media`, `full-bleed-overlay`, `closing-cta` | 原生契合“一页一事”原则，直接套用第 4 节构图母题，去掉一切装饰卡片 |
 | **可用（需去卡片化改造）** | `two-column-compare`, `three-pillar`, `before-after`, `data-spotlight`, `pull-quote`, `timeline`, `summary-takeaways` | 去掉卡片底色与描边，改用留白和 `1px` 顶线分隔；`data-spotlight` 仅保留单组核心柱/线 |
 | **避用（Avoid）** | `feature-grid`, `table-matrix`, `diagram-topology`, `process-flow`, `editorial-spread`, `callout-focus` | 高密度网格/多卡阵列/重边框色块会破坏画廊留白感；若内容需要多点拆解，优先拆分为连续 2–3 页 `statement` / `split-media` / `three-pillar` |
+
+---
+
+## 大画面做法（M20）
+
+前面各节的字号是常规页的；每 3–4 页要有一页照下面这样做，让一个东西占住画面。一页里正文字号仍不超过三档。
+
+- 标题放到 128–168px，数字放到 230–280px，一页只留一个这么大的东西。
+- 光可以画出来：黑底上的光束、光斑和光线用渐变和细线，不叠模糊滤镜。
+- 暖光色 `#FFE9B8` 只用在深色页，表示灯光，不当第二个强调色。
+- 对比页左右两边排法完全一样，只改变要比较的那一件事。
+- 数据页的长度、面积、数量必须和数值对得上，页脚写明怎么量。

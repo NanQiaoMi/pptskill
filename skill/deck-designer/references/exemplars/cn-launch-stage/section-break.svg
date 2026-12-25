@@ -1,31 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="section" font-family="'Inter', 'Source Han Sans SC', sans-serif">
-  <defs>
-    <radialGradient id="chapterGlow" cx="30%" cy="46%" r="54%">
-      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.16"/>
-      <stop offset="48%" stop-color="#1D4ED8" stop-opacity="0.07"/>
-      <stop offset="100%" stop-color="#07090F" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="chapterRule" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22D3EE" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.35"/>
-    </linearGradient>
-  </defs>
-  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#07090F"/>
-  <g id="stage-glow" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">
-    <rect x="0" y="0" width="1280" height="720" fill="url(#chapterGlow)"/>
-    <rect x="175" y="256" width="96" height="4" rx="2" fill="url(#chapterRule)"/>
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="section" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <defs><linearGradient id="g-floor" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#22D3EE" stop-opacity="0.3"/><stop offset="60%" stop-color="#1D4ED8" stop-opacity="0.08"/><stop offset="100%" stop-color="#07090F" stop-opacity="0"/></linearGradient><linearGradient id="g-line" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/><stop offset="35%" stop-color="#A5F3FC" stop-opacity="1"/><stop offset="100%" stop-color="#22D3EE" stop-opacity="0.15"/></linearGradient></defs>
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#07090F" data-pptx-role="background"/>
+  <g id="horizon" data-pptx-role="decoration" data-pptx-bounds="0 518 1280 202">
+    <path d="M0 520L1280 520L1280 720L0 720Z" fill="url(#g-floor)"/>
+    <rect x="0" y="518" width="1280" height="3" fill="url(#g-line)"/>
   </g>
-  <g id="section-number" data-pptx-role="decoration" data-pptx-bounds="640 84 520 348">
-    <text x="1125" y="340" text-anchor="end" font-family="'Inter Display', 'Inter', sans-serif" font-size="240" font-weight="900" letter-spacing="-8" fill="#F8FAFC" fill-opacity="0.09">02</text>
+  <g id="section-number" data-pptx-role="decoration" data-pptx-bounds="370 40 867 676">
+    <text x="1236" y="518" text-anchor="end" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="560" font-weight="900" letter-spacing="-24" fill="#13233A">02</text>
   </g>
-  <g id="headline" data-pptx-bounds="175 288 930 136">
-    <text x="175" y="392" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="96" font-weight="900" letter-spacing="-2" fill="#F8FAFC">中央计算架构</text>
+  <g id="headline" data-pptx-bounds="72 342 621 181">
+    <text x="72" y="470" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="150" font-weight="900" letter-spacing="-4.5" fill="#F8FAFC">中央计算</text>
   </g>
-  <g id="hint" data-pptx-bounds="175 448 760 64">
-    <text x="175" y="484" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="26" font-weight="400" fill="#94A3B8">以一颗旗舰芯片，统一感知、规控与座舱三域算力。</text>
-  </g>
-  <g id="footer" data-pptx-role="footer" data-pptx-bounds="80 624 1120 32">
-    <text x="80" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" letter-spacing="1" fill="#94A3B8">星衡 X3 · 架构篇</text>
-    <text x="1200" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#94A3B8">02 / 08</text>
+  <g id="hint" data-pptx-bounds="80 574 466 37">
+    <text x="80" y="600" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="30" font-weight="400" fill="#F8FAFC">看路、想路、走路，交给同一颗芯</text>
   </g>
 </svg>

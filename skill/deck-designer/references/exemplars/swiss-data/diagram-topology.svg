@@ -14,7 +14,7 @@
     <!-- Panel 1: 华东湾 (42, 47, 53, 57, 60, 63; +21 pp) -->
     <rect x="64" y="180" width="270" height="3" fill="#D92B2B"/>
     <text x="64" y="216" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">华东湾　<tspan fill="#D92B2B">63%</tspan></text>
-    <text x="64" y="246" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="600" fill="#D92B2B">2021—2026 · +21 pp</text>
+    <text x="64" y="246" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="600" fill="#D92B2B">2021—2026 · +21 pp</text>
     <!-- Horizontal gridlines 80/60/40/20/0 -->
     <line x1="64" y1="284" x2="334" y2="284" stroke="#E4E4E7" stroke-width="1"/>
     <line x1="64" y1="344" x2="334" y2="344" stroke="#E4E4E7" stroke-width="1"/>
@@ -22,12 +22,12 @@
     <line x1="64" y1="464" x2="334" y2="464" stroke="#E4E4E7" stroke-width="1"/>
     <line x1="64" y1="524" x2="334" y2="524" stroke="#0F0F10" stroke-width="1.5"/>
     <!-- Leftmost shared Y-axis scale ticks (spaced 60px -> vert_gap=43px <= 56px, merges cleanly) -->
-    <text x="64" y="278" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#52525B">80%</text>
-    <text x="64" y="338" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#52525B">60%</text>
-    <text x="64" y="398" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#52525B">40%</text>
-    <text x="64" y="458" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#52525B">20%</text>
-    <text x="64" y="518" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#52525B">0%</text>
-    <text x="114" y="556" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#52525B">2021 ———————— 2026</text>
+    <text x="64" y="278" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#52525B">80%</text>
+    <text x="64" y="338" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#52525B">60%</text>
+    <text x="64" y="398" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#52525B">40%</text>
+    <text x="64" y="458" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#52525B">20%</text>
+    <text x="64" y="518" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#52525B">0%</text>
+    <text x="114" y="556" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#52525B">2021 ———————— 2026</text>
     <!-- Polyline x=114..324 (step 42px): y=524-3*v => 398,383,365,353,344,335 -->
     <polygon points="114,524 114,398 156,383 198,365 240,353 282,344 324,335 324,524" fill="#D92B2B" fill-opacity="0.08"/>
     <polyline points="114,398 156,383 198,365 240,353 282,344 324,335" fill="none" stroke="#D92B2B" stroke-width="3"/>
@@ -37,7 +37,7 @@
     <!-- Panel 2: 西川带 (36, 39, 42, 45, 48, 50; +14 pp) -->
     <rect x="358" y="180" width="270" height="2" fill="#0F0F10"/>
     <text x="358" y="216" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">西川带　<tspan>50%</tspan></text>
-    <text x="358" y="246" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#52525B">2021—2026 · +14 pp</text>
+    <text x="358" y="246" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#52525B">2021—2026 · +14 pp</text>
     <line x1="358" y1="284" x2="628" y2="284" stroke="#E4E4E7" stroke-width="1"/>
     <line x1="358" y1="344" x2="628" y2="344" stroke="#E4E4E7" stroke-width="1"/>
     <line x1="358" y1="404" x2="628" y2="404" stroke="#E4E4E7" stroke-width="1"/>
@@ -52,7 +52,7 @@
     <!-- Panel 3: 南岭城 (38, 40, 42, 44, 47, 49; +11 pp) -->
     <rect x="652" y="180" width="270" height="2" fill="#0F0F10"/>
     <text x="652" y="216" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">南岭城　<tspan>49%</tspan></text>
-    <text x="652" y="246" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#52525B">2021—2026 · +11 pp</text>
+    <text x="652" y="246" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#52525B">2021—2026 · +11 pp</text>
     <line x1="652" y1="284" x2="922" y2="284" stroke="#E4E4E7" stroke-width="1"/>
     <line x1="652" y1="344" x2="922" y2="344" stroke="#E4E4E7" stroke-width="1"/>
     <line x1="652" y1="404" x2="922" y2="404" stroke="#E4E4E7" stroke-width="1"/>
@@ -67,7 +67,7 @@
     <!-- Panel 4: 北原圈 (45, 46, 48, 49, 51, 53; +8 pp) -->
     <rect x="946" y="180" width="270" height="2" fill="#0F0F10"/>
     <text x="946" y="216" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">北原圈　<tspan>53%</tspan></text>
-    <text x="946" y="246" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#52525B">2021—2026 · +8 pp</text>
+    <text x="946" y="246" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#52525B">2021—2026 · +8 pp</text>
     <line x1="946" y1="284" x2="1216" y2="284" stroke="#E4E4E7" stroke-width="1"/>
     <line x1="946" y1="344" x2="1216" y2="344" stroke="#E4E4E7" stroke-width="1"/>
     <line x1="946" y1="404" x2="1216" y2="404" stroke="#E4E4E7" stroke-width="1"/>
@@ -82,7 +82,7 @@
 
   <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 608 1152 52">
     <rect x="64" y="608" width="1152" height="1" fill="#D4D4D8"/>
-    <text x="64" y="644" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#52525B">口径：年度早高峰轨道客运占机动化出行比例，四列共享 0—80% 纵轴与 2021—2026 横轴（示例数据）</text>
-    <text x="1216" y="644" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="600" fill="#52525B">06 / 08</text>
+    <text x="64" y="644" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#52525B">口径：年度早高峰轨道客运占机动化出行比例，四列共享 0—80% 纵轴与 2021—2026 横轴（示例数据）</text>
+    <text x="1216" y="644" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="600" fill="#52525B">06 / 08</text>
   </g>
 </svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="section" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
 <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F58FB0"/>
-<g id="one" data-pptx-bounds="136 288 144 144"><path d="M139 291H277V429H139Z" fill="#4A0F2E"/><path d="M158 364Q208 306 258 364Q208 402 158 364Z" fill="#F58FB0"/><path d="M211 355a11.00 11.00 0 1 0 22.00 0a11.00 11.00 0 1 0 -22.00 0Z" fill="#4A0F2E"/></g>
-<g id="headline" data-pptx-bounds="290 280 720 160"><text x="302" y="396" font-size="100" font-weight="900" fill="#4A0F2E" letter-spacing="44">先认一块</text></g>
-<g id="support" data-pptx-bounds="290 460 620 56"><text x="302" y="500" font-size="28" font-weight="700" fill="#4A0F2E">挑好自己要做的那一块，再说怎么拼</text></g>
+<g id="one" data-pptx-bounds="72 144 432 432"><path d="M72 144L503.9 144L503.9 575.9L72 575.9Z" fill="#4A0F2E"/><path d="M131.5 372.5Q288 190.9 444.5 372.5Q288 491.4 131.5 372.5Z" fill="#F58FB0"/><circle cx="331.8" cy="344.3" r="34" fill="#4A0F2E"/></g>
+<g id="headline" data-pptx-bounds="560 128 440 414"><text x="568" y="296" font-size="180" font-weight="900" fill="#4A0F2E" letter-spacing="8">先认</text><text x="568" y="478" font-size="180" font-weight="900" fill="#4A0F2E" letter-spacing="8">一块</text></g>
+<g id="support" data-pptx-bounds="568 544 520 42"><text x="576" y="574" font-size="28" font-weight="700" fill="#4A0F2E">挑好自己要做的那一块，再说怎么拼</text></g>
 </svg>

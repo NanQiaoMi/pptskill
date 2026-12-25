@@ -20,7 +20,7 @@
     <text x="764" y="524" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">一次铣削成型，<tspan x="764" dy="36">整机只有 680 g</tspan></text>
   </g>
   <g id="footer" data-pptx-role="footer" data-pptx-bounds="100 624 1080 32">
-    <text x="100" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">Lumen S1 · 示例数据</text>
-    <text x="1180" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">09 / 12</text>
+    <text x="100" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5C5C61">Lumen S1 · 示例数据</text>
+    <text x="1180" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5C5C61">09 / 12</text>
   </g>
 </svg>

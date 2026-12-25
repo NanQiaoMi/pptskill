@@ -205,3 +205,16 @@ C07=654  C08=749  C09=844  C10=939  C11=1034 C12=1129
 | **首选（Signature）** | `cover-hero`, `editorial-spread`, `pull-quote`, `split-media`, `statement`, `section-break`, `data-spotlight`, `closing-cta` | 原生杂志基因，充分利用不对称 8+4 / 5+7 分栏、报眉细线和衬线大字 |
 | **可用（需去卡片化改造）** | `big-kpi`, `two-column-compare`, `three-pillar`, `before-after`, `timeline`, `summary-takeaways`, `table-matrix` | 全部去掉卡片框，改用 `1px` 细横线/纵线与衬线序号分区；`table-matrix` 采用经典报刊三线表 |
 | **避用（Avoid）** | `feature-grid`, `diagram-topology`, `process-flow`, `callout-focus`, `full-bleed-overlay` | 4–6 格功能卡片墙和软件拓扑图会严重削弱杂志气质；若需展示流程或要点，改用「细线横排清单」或 `editorial-spread` 拆页叙述 |
+
+---
+
+## 大画面做法（M20）
+
+前面各节的字号是常规页的；每 3–4 页要有一页照下面这样做，让一个东西占住画面。一页里正文字号仍不超过三档。
+
+- 封面用刊名当主视觉（四字以内，约 236px），照片贴一个角出血。
+- 数字的字面面积按数量等比（字号随平方根变），四个以内，单位相同。
+- 数量在一百以内时，用同样多的细线把它排出来（`stroke-width` 2–2.5px）。
+- 一句话里最重的那个字可以放大到 660px 垫底，颜色只比纸深一点，并标成装饰。
+- 过程画成实物剪影，一步一个样子。
+- 数据页的长度、面积、数量必须和数值对得上，页脚写明怎么量。

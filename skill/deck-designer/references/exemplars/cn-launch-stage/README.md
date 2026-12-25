@@ -12,13 +12,14 @@
 | 原型（Archetype） | 文件 | 构图母题 / 教学要点 | 视觉评审均分（最低维） |
 |---|---|---|---:|
 | `cover-hero` | [cover-hero.svg](cover-hero.svg) · [PNG](cover-hero.png) · [说明](cover-hero.md) | 中心对称揭幕封面：96px 重黑主标 + 地平线青光带 + 暗场车头实拍 | **5.00** (min 5) |
-| `section-break` | [section-break.svg](section-break.svg) · [PNG](section-break.png) · [说明](section-break.md) | 章节大字报：240px 低透明底纹 `02` + 96px 超重黑章节名 + 短光束 | **4.88** (min 4) |
-| `statement` | [statement.svg](statement.svg) · [PNG](statement.png) · [说明](statement.md) | 中心轴宣言：88px 白青双行重黑大字 + 渐隐水平光带 | **4.88** (min 4) |
-| `big-kpi` | [big-kpi.svg](big-kpi.svg) · [PNG](big-kpi.png) · [说明](big-kpi.md) | 144px 震撼数字冲击：`1024 TOPS` + 径向聚光 + 无框双项硬核辅证 | **4.88** (min 4) |
+| `section-break` | [section-break.svg](section-break.svg) · [PNG](section-break.png) · [说明](section-break.md) | 地平线：标题站在一条亮线上，后面是 560px 的暗色章节号，光从线下漫开。 | M20 重做，未重评 |
+| `statement` | [statement.svg](statement.svg) · [PNG](statement.png) · [说明](statement.md) | 两行 152px：第二行用强调色，光晕压在画面下方。 | M20 重做，未重评 |
+| `big-kpi` | [big-kpi.svg](big-kpi.svg) · [PNG](big-kpi.png) · [说明](big-kpi.md) | 一千零二十四个点：340px 的数字下面铺满 64 × 16 个点，正好 1024 个。 | M20 重做，未重评 |
 | `split-media` | [split-media.svg](split-media.svg) · [PNG](split-media.png) · [说明](split-media.md) | 左文右 M8 3D 透明抠图：自研 SoC 芯片悬浮舞台 + 径向地光漫反射 | **5.00** (min 5) |
-| `data-spotlight` | [data-spotlight.svg](data-spotlight.svg) · [PNG](data-spotlight.png) · [说明](data-spotlight.md) | 136px 领先倍数先行 + 3 条 32px 厚重渐变对比柱（数学精确 4.2×） | **5.00** (min 5) |
-| `before-after` | [before-after.svg](before-after.svg) · [PNG](before-after.png) · [说明](before-after.md) | 暗场双柱强对比舞台：左低亮灰调 `68 ms` vs 右极光青 `11.8 ms` | **4.88** (min 4) |
+| `data-spotlight` | [data-spotlight.svg](data-spotlight.svg) · [PNG](data-spotlight.png) · [说明](data-spotlight.md) | 一根光柱盖过两块灰：柱高按数值等比，只有新品用渐变，数字站在柱顶，倍数 250px 放在左侧。 | M20 重做，未重评 |
+| `before-after` | [before-after.svg](before-after.svg) · [PNG](before-after.png) · [说明](before-after.md) | 四块板子和一颗芯：左边四块板用线来回连着，右边只有一颗发亮的芯片，数字在正下方对齐。 | M20 重做，未重评 |
 | `closing-cta` | [closing-cta.svg](closing-cta.svg) · [PNG](closing-cta.png) · [说明](closing-cta.md) | 旗舰闭幕：76px 重黑主张 + 青色行动链接 + 右侧 M8 3D 光学环抠图 | **5.00** (min 5) |
+| `process-flow` | [process-flow.svg](process-flow.svg) · [PNG](process-flow.png) · [说明](process-flow.md) | 四段接力：四个箭头的长度按毫秒等比，颜色从深蓝走到亮青，合计写在标题里。 | M20 新增，未评 |
 
 - **整套视觉评审均分**：**4.94 / 5.00**（8/8 通过，任意维度 ≥ 4，详见 `work/cn-launch-stage-ex/validation/visual_review.md`）。
 - **自动化检查**：`deck_lint.py` 0 error / 0 warning；`engine.py quality-check --stage final` 0 blocking error。
@@ -36,3 +37,7 @@
 | `closing-cta` | `action-band` | [SVG](closing-cta--action-band.svg) · [PNG](closing-cta--action-band.png) · [说明](closing-cta--action-band.md) | 底部行动带：青色出血色带承载行动 |
 
 自动化检查：`deck_lint.py`（含 `--craft`）0 error / 0 warning；`engine.py quality-check --stage final` 0 error。上文的八维评分只覆盖最初的 8 页，不含这 4 页。
+
+## M20 重做
+
+`big-kpi`、`data-spotlight`、`before-after`、`section-break`、`statement`、`process-flow` 这几页在 M20 重画：主角放大、数据按比例画进画面、页脚小字从 16px 提到 18px。八维评分是重做前的，重做的页没有重新打分，所以已从表里去掉。

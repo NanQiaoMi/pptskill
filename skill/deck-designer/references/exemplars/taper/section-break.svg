@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="section" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
 <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0B5A62"/>
 <g id="back-river" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M0 24L960 24L960.8 24L960.8 624L960 624L0 624ZM959.2 24L960 24L1280 24L1280 396L960 396L959.2 396Z" fill="#F6EBD2"/><path d="M959.2 396L960 396A276,276,0,0,1,1236 672L1236 720L1008 720L1008 672A48,48,0,0,0,960 624L959.2 624Z" fill="#FF7D5C"/></g>
-<g id="headline" data-pptx-bounds="52 202.16 818 183.68"><text x="56" y="330" font-size="144" font-weight="900" fill="#0B5A62">先看第一天</text></g>
-<g id="support" data-pptx-bounds="58 386.76 522.46 49.48"><text x="62" y="420" font-size="34" font-weight="700" fill="#0B5A62">一千人里，有 380 人没有出现</text></g>
+<g id="headline" data-pptx-bounds="46 146 1004 249"><text x="50" y="330" font-size="188" font-weight="900" fill="#0B5A62">先看第一天</text></g>
+<g id="support" data-pptx-bounds="58 396 523 50"><text x="62" y="430" font-size="34" font-weight="700" fill="#0B5A62">一千人里，有 380 人没有出现</text></g>
 <g id="footer" data-pptx-role="footer" data-pptx-bounds="52 677.08 284.21 34.84"><text x="56" y="700" font-size="22" font-weight="500" fill="#F6EBD2">河宽 = 一千人；虚构示例</text></g>
 </svg>

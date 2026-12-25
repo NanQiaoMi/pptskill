@@ -20,7 +20,7 @@
     <text x="1200" y="460" text-anchor="end" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="300" font-weight="900" letter-spacing="-12" fill="#22D3EE">58%</text>
   </g>
   <g id="footer" data-pptx-role="footer" data-pptx-bounds="80 624 1120 32">
-    <text x="80" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#94A3B8">整机平均功耗 · 城市领航工况 · 示例数据</text>
-    <text x="1200" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#94A3B8">11 / 12</text>
+    <text x="80" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#94A3B8">整机平均功耗 · 城市领航工况 · 示例数据</text>
+    <text x="1200" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#94A3B8">11 / 12</text>
   </g>
 </svg>

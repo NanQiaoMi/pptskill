@@ -1,32 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
-  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F5F7"/>
-  <g id="headline" data-pptx-bounds="100 80 1080 88">
-    <text x="100" y="136" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="48" font-weight="700" letter-spacing="-0.8" fill="#1D1D1F">桌面照度均匀度，提升至行业基准 3.4 倍。</text>
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#F5F5F7" data-pptx-role="background"/>
+  <g id="headline" data-pptx-bounds="100 82 706 68">
+    <text x="100" y="130" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="56" font-weight="700" letter-spacing="-1.4" fill="#1D1D1F">同一张书桌，亮了 3.4 倍</text>
   </g>
-  <g id="metric" data-pptx-bounds="100 216 480 184">
-    <text x="100" y="348" font-family="'Inter Display', 'Inter', sans-serif" font-size="128" font-weight="700" letter-spacing="-4" fill="#0066CC">3.4×</text>
+  <g id="bar-main" data-pptx-bounds="0 196 1067 105">
+    <rect x="0" y="196" width="1066" height="104" fill="#0066CC"/>
+    <text x="100" y="260" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">Lumen S1</text>
+    <text x="1042" y="266" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="56" font-weight="700" letter-spacing="-1.5" fill="#FFFFFF">920 lx</text>
   </g>
-  <g id="insight" data-pptx-bounds="100 404 460 120">
-    <text x="100" y="440" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">
-      <tspan x="100" dy="0">80 cm 阅读区照度落差低于 8%，</tspan>
-      <tspan x="100" dy="38">彻底告别中心过曝与书页边缘阴影。</tspan>
-    </text>
+  <g id="bars-rest" data-pptx-bounds="0 324 531 233">
+    <rect x="0" y="324" width="530.5" height="104" fill="#D2D2D7"/>
+    <text x="100" y="388" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="30" font-weight="700" fill="#1D1D1F">常规护眼灯 410</text>
+    <rect x="0" y="452" width="383.5" height="104" fill="#D2D2D7"/>
+    <text x="100" y="516" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="30" font-weight="700" fill="#1D1D1F">普通台灯 270</text>
   </g>
-  <g id="chart" data-pptx-bounds="652 216 528 312">
-    <line x1="652" y1="224" x2="652" y2="516" stroke="#D2D2D7" stroke-width="1"/>
-    <text x="668" y="256" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="700" fill="#1D1D1F">Lumen S1</text>
-    <rect x="668" y="274" width="380" height="22" rx="2" fill="#0066CC"/>
-    <text x="1064" y="291" font-family="'Inter Display', 'Inter', sans-serif" font-size="24" font-weight="700" fill="#0066CC">920 lx</text>
-    <text x="668" y="360" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">常规护眼台灯</text>
-    <rect x="668" y="378" width="169" height="22" rx="2" fill="#C7C7CC"/>
-    <text x="853" y="395" font-family="'Inter Display', 'Inter', sans-serif" font-size="24" font-weight="500" fill="#5C5C61">410 lx</text>
-    <text x="668" y="464" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">普通桌面灯具</text>
-    <rect x="668" y="482" width="112" height="22" rx="2" fill="#D2D2D7"/>
-    <text x="796" y="499" font-family="'Inter Display', 'Inter', sans-serif" font-size="24" font-weight="500" fill="#5C5C61">270 lx</text>
+  <g id="metric" data-pptx-bounds="628 459 563 256">
+    <text x="1190" y="640" text-anchor="end" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="212" font-weight="700" letter-spacing="-8" fill="#0066CC">3.4×</text>
   </g>
-  <g id="footer" data-pptx-role="footer" data-pptx-bounds="100 608 1080 48">
-    <line x1="100" y1="608" x2="1180" y2="608" stroke="#D2D2D7" stroke-width="1"/>
-    <text x="100" y="642" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">示例实测口径：80 × 50 cm 书桌 9 点网格平均照度（4000 K 标准模式）</text>
-    <text x="1180" y="642" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5C5C61">06 / 08</text>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="100 668 392 23">
+    <text x="100" y="684" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5C5C61">桌面九点平均照度，条长按数值等比；示例数据</text>
   </g>
 </svg>

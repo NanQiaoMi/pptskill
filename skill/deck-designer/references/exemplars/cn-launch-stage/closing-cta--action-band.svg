@@ -21,7 +21,7 @@
     <text x="1200" y="620" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="500" fill="#07090F">2026 Q4 正式量产交付</text>
   </g>
   <g id="footer" data-pptx-role="footer" data-pptx-bounds="80 652 1120 32">
-    <text x="80" y="674" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#07090F">星衡智能科技 · 示例发布会演示稿</text>
-    <text x="1200" y="674" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#07090F">12 / 12</text>
+    <text x="80" y="674" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#07090F">星衡智能科技 · 示例发布会演示稿</text>
+    <text x="1200" y="674" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#07090F">12 / 12</text>
   </g>
 </svg>

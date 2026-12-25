@@ -2,7 +2,7 @@
   <rect id="bg" x="0" y="0" width="1280" height="720" fill="#F5F0E6" data-pptx-role="background"/>
 
   <g id="masthead" data-pptx-role="header" data-pptx-bounds="84 48 448 36">
-    <text x="84" y="74" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="600" letter-spacing="1.2" fill="#A63D2F">卷一 · 器物之始</text>
+    <text x="84" y="74" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="600" letter-spacing="1.2" fill="#A63D2F">卷一 · 器物之始</text>
   </g>
 
   <g id="headline" data-pptx-bounds="84 104 456 148">
@@ -26,12 +26,12 @@
 
   <g id="photo-caption" data-pptx-role="decoration" data-pptx-bounds="576 536 620 44">
     <rect x="576" y="548" width="32" height="1" fill="#A63D2F"/>
-    <text x="620" y="556" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5F584F">图 02 · 龙窑拉坯</text>
+    <text x="620" y="556" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5F584F">图 02 · 龙窑拉坯</text>
   </g>
 
   <g id="folio" data-pptx-role="footer" data-pptx-bounds="84 628 1112 40">
     <rect x="84" y="628" width="1112" height="1" fill="#C9BFA9"/>
-    <text x="84" y="658" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5F584F">青溪季刊 · 东山龙窑清晨拉坯（泥料取自青溪上游）</text>
-    <text x="1196" y="658" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5F584F">02 / 08</text>
+    <text x="84" y="658" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5F584F">青溪季刊 · 东山龙窑清晨拉坯（泥料取自青溪上游）</text>
+    <text x="1196" y="658" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5F584F">02 / 08</text>
   </g>
 </svg>

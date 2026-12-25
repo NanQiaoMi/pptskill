@@ -53,7 +53,7 @@
 
   <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 608 1152 52">
     <rect x="64" y="608" width="1152" height="1" fill="#D4D4D8"/>
-    <text x="64" y="644" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#52525B">口径：2026 Q1 工作日 07:30—09:00 实测，准点率按到站延误 ≤ 3 分钟计（示例数据）</text>
-    <text x="1216" y="644" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="600" fill="#52525B">05 / 08</text>
+    <text x="64" y="644" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#52525B">口径：2026 Q1 工作日 07:30—09:00 实测，准点率按到站延误 ≤ 3 分钟计（示例数据）</text>
+    <text x="1216" y="644" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="600" fill="#52525B">05 / 08</text>
   </g>
 </svg>

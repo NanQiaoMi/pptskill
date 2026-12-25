@@ -2,7 +2,7 @@
   <rect id="bg" x="0" y="0" width="1280" height="720" fill="#F5F0E6" data-pptx-role="background"/>
 
   <g id="masthead" data-pptx-role="header" data-pptx-bounds="84 44 716 48">
-    <text x="84" y="72" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="600" letter-spacing="1.2" fill="#A63D2F">秋季驻地邀请</text>
+    <text x="84" y="72" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="600" letter-spacing="1.2" fill="#A63D2F">秋季驻地邀请</text>
     <rect x="84" y="88" width="716" height="2" fill="#1B1917"/>
   </g>
 
@@ -24,12 +24,12 @@
   <g id="media" data-pptx-role="decoration" data-pptx-bounds="844 64 352 536">
     <image href="images/closing-tea.jpg" x="844" y="64" width="352" height="469" preserveAspectRatio="xMidYMid slice"/>
     <rect x="844" y="552" width="28" height="1" fill="#A63D2F"/>
-    <text x="884" y="560" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5F584F">图 05 · 粮仓茶席</text>
+    <text x="884" y="560" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5F584F">图 05 · 粮仓茶席</text>
   </g>
 
   <g id="folio" data-pptx-role="footer" data-pptx-bounds="84 628 1112 40">
     <rect x="84" y="628" width="1112" height="1" fill="#C9BFA9"/>
-    <text x="84" y="658" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5F584F">青溪手工艺合作社 · 2026 秋季刊完</text>
-    <text x="1196" y="658" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5F584F">08 / 08</text>
+    <text x="84" y="658" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5F584F">青溪手工艺合作社 · 2026 秋季刊完</text>
+    <text x="1196" y="658" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5F584F">08 / 08</text>
   </g>
 </svg>

@@ -4,7 +4,7 @@
     <image href="images/spread-potter.jpg" x="0" y="0" width="532" height="720" preserveAspectRatio="xMaxYMid slice"/>
   </g>
   <g id="masthead" data-pptx-role="header" data-pptx-bounds="596 48 600 32">
-    <text x="596" y="72" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="600" letter-spacing="1.2" fill="#A63D2F">卷二 · 人物口述</text>
+    <text x="596" y="72" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="600" letter-spacing="1.2" fill="#A63D2F">卷二 · 人物口述</text>
   </g>
   <g id="quote" data-pptx-bounds="596 152 604 296">
     <text x="596" y="220" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="64" font-weight="600" letter-spacing="-1" fill="#1B1917">泥记得你<tspan x="596" dy="96">那天的手，</tspan><tspan x="596" dy="96">急不急它都知道。</tspan></text>
@@ -16,7 +16,7 @@
   </g>
   <g id="folio" data-pptx-role="footer" data-pptx-bounds="596 628 600 40">
     <rect x="596" y="628" width="600" height="1" fill="#C9BFA9"/>
-    <text x="596" y="658" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5F584F">口述整理（示例人物）</text>
-    <text x="1196" y="658" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#5F584F">11 / 12</text>
+    <text x="596" y="658" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5F584F">口述整理（示例人物）</text>
+    <text x="1196" y="658" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5F584F">11 / 12</text>
   </g>
 </svg>

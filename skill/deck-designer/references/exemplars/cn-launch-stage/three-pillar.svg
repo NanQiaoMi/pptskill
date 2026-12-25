@@ -66,7 +66,7 @@
     <text x="840" y="552" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#94A3B8">双核互为备份，单点失效不停</text>
   </g>
   <g id="footer" data-pptx-role="footer" data-pptx-bounds="80 624 1120 32">
-    <text x="80" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#94A3B8">星衡 X3 · 示例实验室测试数据</text>
-    <text x="1200" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="16" font-weight="500" fill="#94A3B8">09 / 12</text>
+    <text x="80" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#94A3B8">星衡 X3 · 示例实验室测试数据</text>
+    <text x="1200" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#94A3B8">09 / 12</text>
   </g>
 </svg>
