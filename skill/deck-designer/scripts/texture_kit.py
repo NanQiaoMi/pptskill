@@ -108,6 +108,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "waves", "box": [...], "unit": "米", "focus": "第三道", "items": [{"name": "第一道", "value": 3}, …]}   # 2–5 breaking waves, each as high as its value; the smallest at least a tenth of the largest
     {"material": "draught", "box": [...], "unit": "米", "items": [{"name": "空船", "value": 0.6, "load": 0}, {"name": "装满", "value": 1.8, "load": 15}]}   # 1–3 boats as deep in the water as their value; "load" is 0–15 crates on deck
     {"material": "adrift", "box": [...], "count": 12}   # one crate in the sea is one, up to 40
+    {"material": "beam", "box": [...], "unit": "天", "items": [{"name": "需求", "value": 4}, …]}   # 2–5 stages as one timber in pieces: a piece is as long as its number, red where it meets the next
+    {"material": "fit", "box": [...], "items": [{"name": "接口对齐", "value": 60}]}   # 1–3 joints; the tenon is that percentage of the way in, what is still out is red
+    {"material": "pegs", "box": [...], "count": 36, "done": 30}   # one peg is one, up to 60; those not done are open holes
     {"material": "bloom", "box": [...], "unit": "%", "items": [{"name": "修旧书", "value": 46}, …]}   # 2–5 shares as one flower of marbled colour: every colour covers exactly its share, the first outermost; "legend": "right" or "none"
     {"material": "combed", "box": [...], "items": [{"name": "排好序的", "value": 60}]}   # 1–3 papers; the comb has gone that percentage of the way, the rest is still loose drops
     {"material": "papers", "box": [...], "count": 12, "done": 9}   # one small paper is one, up to 40; those not done are blank
@@ -4984,6 +4987,94 @@ def draw_papers(s: Sheet) -> None:
     s.parts += [*mb.stack(*papers), *frames.paths(), *blanks.paths()]
 
 
+# ---------------------------------------------------------------- joinery
+
+
+def draw_beam(s: Sheet) -> None:
+    """Stages that hand over to one another: one timber in pieces, each as long as its number."""
+    import tenon_shapes as tn  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, unit = s.raw.get("items"), str(s.raw.get("unit") or "")
+    if not isinstance(items, list) or not 2 <= len(items) <= 5:
+        raise TextureError("items 要是 2–5 段，每段有 name 和 value")
+    pairs, size = [_strip_label(item, ("value",), "items") for item in items], s.number("size", 28, 24, 40)
+    values = [v[0] for _, v in pairs]
+    if min(values) <= 0:
+        raise TextureError("每一段都要大于 0")
+    if min(values) < sum(values) * 0.07:
+        raise TextureError("最短的一段不到百分之七，放不下接口；和旁边的合并")
+    x, y, w, h = s.box
+    big, m = size * 1.6, len(values)
+    words = [f"{_amount(v)}{' ' + unit if unit else ''}" for v in values]
+    below = big * 1.15 + size * 1.5
+    thick = min((h - below) * 0.34, w * 0.085)
+    (_, slope), (back, deep) = tn.FLAT
+    depth = thick * 0.9
+    gap = thick * 0.42
+    long = (w - depth * -back) / tn.FLAT[0][0] - gap * (m - 1)
+    k = long / sum(values)
+    drop = (long + gap * (m - 1)) * slope
+    if thick < 26 or drop + depth * deep + thick + below > h or long < 200:
+        raise TextureError("box 放不下这根梁；宽至少 300，高大约是宽的四成")
+    if any(max(text_width(word, big, bold=True), text_width(name, size, bold=True)) > v * k + gap * 0.5 for word, (name, _), v in zip(words, pairs, values)):
+        raise TextureError("有一段太短，写不下它的名字；缩短名字或者放宽 box")
+    wood = tn.Timber(x + depth * -back, y + (h - drop - depth * deep - thick - below) / 2 + thick, 1.0, tn.FLAT)
+    under = tn.chain(wood, [v * k for v in values], thick, depth, lap=min(min(values) * k * 0.6, thick * 0.6), gap=gap)
+    s.parts += wood.paths()
+    for (a, b), word, (name, _) in zip(under, words, pairs):
+        s.text(a, b + big * 1.15, word, big, s.accent if name == s.raw.get("focus") else s.theme.text, 900, "middle")
+        s.text(a, b + big * 1.15 + size * 1.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_fit(s: Sheet) -> None:
+    """How far two sides have come together: the tenon is in by that much."""
+    import tenon_shapes as tn  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 1 <= len(items) <= 3:
+        raise TextureError("items 要是 1–3 处接口，每处有 name 和 value（插进去百分之几）")
+    pairs, size = [_strip_label(item, ("value",), "items") for item in items], s.number("size", 28, 24, 40)
+    if any(not 0 <= v[0] <= 100 for _, v in pairs):
+        raise TextureError("value 是插进去百分之几，0 到 100")
+    x, y, w, h = s.box
+    room, big = w / len(pairs), size * 1.8
+    tall = h - big * 1.1 - size * 1.6
+    unit = min(tall / 9.6, room / 9.4)
+    if unit < 11 or any(text_width(name, size, bold=True) > room - 12 for name, _ in pairs):
+        raise TextureError("box 太小；一处接口至少 130 宽、220 高，名字也要放得下")
+    for i, (name, (value,)) in enumerate(pairs):
+        left = x + room * i
+        wood = tn.Timber(left + (room - 9.0 * unit) / 2 + 2.3 * unit, y + (tall - 9.4 * unit) / 2 + 6.4 * unit, unit)
+        tn.joint(wood, value / 100, seed=4 + i)
+        s.parts += wood.paths()
+        s.text(left + room / 2, y + tall + big * 0.95, f"{_amount(value)}%", big, s.accent if value == 100 else s.theme.text, 900, "middle")
+        s.text(left + room / 2, y + tall + big * 0.95 + size * 1.35, name, size, s.theme.text, 700, "middle")
+
+
+def draw_pegs(s: Sheet) -> None:
+    """Something to count one by one: a peg is one, an open hole is one still to do."""
+    import tenon_shapes as tn  # noqa: PLC0415
+
+    count = s.raw.get("count")
+    done = s.raw.get("done", count)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, done)) or not 1 <= count <= 60 or not 0 <= done <= count:
+        raise TextureError("count 是一共几处（1–60），done 是接好几处，都要是整数")
+    x, y, w, h = s.box
+    whole = [(c, count // c) for c in range(1, count + 1) if count % c == 0 and c >= count // c and c <= 3 * (count // c)]
+    columns, rows = min(whole, key=lambda q: q[0] - q[1]) if whole else (math.ceil(math.sqrt(count * 1.6)), 0)
+    rows = rows or math.ceil(count / columns)
+    step, thick = 1.5, 0.8
+    across, down = (columns + rows) * step * math.cos(math.pi / 6), (columns + rows) * step / 2 + thick + step * 0.42
+    unit = min(w / across, h / down, 60.0)
+    if unit * step < 24:
+        raise TextureError("box 放不下这么多根销子；放大一些，或者写明一根代表几个")
+    wood = tn.Timber(x + w / 2, y + (h - down * unit) / 2 + ((columns + rows) * step / 4 + step * 0.42) * unit, unit)
+    tn.pegs(wood, columns, rows, done, count, step=step, thick=thick)
+    s.parts += wood.paths()
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
     "scissor": draw_scissor, "ridges": draw_ridges, "calm": draw_calm, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
@@ -5000,6 +5091,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "rooms": draw_rooms, "households": draw_households,
     "lid": draw_lid, "polish": draw_polish, "tesserae": draw_tesserae,
     "waves": draw_waves, "draught": draw_draught, "adrift": draw_adrift,
+    "beam": draw_beam, "fit": draw_fit, "pegs": draw_pegs,
     "bloom": draw_bloom, "combed": draw_combed, "papers": draw_papers,
     "stream": draw_stream, "confluence": draw_confluence,
 }
@@ -5132,6 +5224,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "waves": ("一道比一道高，第三道最高", {"unit": "米", "focus": "第三道", "box": [0, 60, 1280, 660], "items": [{"name": "第一道", "value": 3}, {"name": "第二道", "value": 5}, {"name": "第三道", "value": 9}]}),
     "draught": ("货装得越满，船吃水越深", {"unit": "米", "box": [0, 60, 1280, 660], "items": [{"name": "空船", "value": 0.6, "load": 0}, {"name": "装满", "value": 1.8, "load": 15}]}),
     "adrift": ("掉进海里的十二箱", {"count": 12, "box": [0, 220, 1280, 500]}),
+    "beam": ("三十天的梁，四段接成", {"unit": "天", "focus": "开发", "box": [100, 130, 1080, 480], "items": [{"name": "需求", "value": 4}, {"name": "设计", "value": 6}, {"name": "开发", "value": 14}, {"name": "测试", "value": 6}]}),
+    "fit": ("三处接口，装到哪一步了", {"box": [80, 100, 1120, 520], "items": [{"name": "登录", "value": 100}, {"name": "支付", "value": 60}, {"name": "消息", "value": 0}]}),
+    "pegs": ("三十六处接口，接好三十处", {"count": 36, "done": 30, "box": [160, 60, 960, 600]}),
     "bloom": ("一年的活，快一半是修旧书", {"unit": "%", "box": [160, 50, 960, 620], "items": [{"name": "修旧书", "value": 46}, {"name": "订家谱", "value": 27}, {"name": "做本子", "value": 18}, {"name": "裱字画", "value": 9}]}),
     "combed": ("梳到哪里，齐到哪里", {"box": [120, 70, 1040, 600], "items": [{"name": "三月", "value": 35}, {"name": "六月", "value": 80}]}),
     "papers": ("十二张里，做好九张", {"count": 12, "done": 9, "box": [160, 50, 960, 620]}),

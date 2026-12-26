@@ -59,6 +59,7 @@ FLAGSHIP_NAMES = (
     "nacre",
     "surge",
     "marble",
+    "tenon",
 )
 
 LEGACY_NAMES = (
@@ -536,6 +537,20 @@ EXPECTED_FLAGSHIP = {
         "cjk": "Noto Serif SC",
         "motion": "claude",
         "dna_doc": "references/styles/marble.md",
+    },
+    "tenon": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#F2EADB",
+        "text": "#2B211B",
+        "muted": "#6B5B4B",
+        "accent": "#B23A24",
+        "surface": "#E6DAC3",
+        "border": "#D2C2A4",
+        "latin": "Inter",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/tenon.md",
     },
     "ink-space": {
         "visual_style": "ink-notes",
@@ -1224,6 +1239,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "nacre": False,
         "surge": False,
         "marble": False,
+        "tenon": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

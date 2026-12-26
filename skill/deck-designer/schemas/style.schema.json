@@ -561,6 +561,9 @@
             "bookcraft": {
               "type": "number"
             },
+            "joinery": {
+              "type": "number"
+            },
             "links": {
               "type": "number"
             },

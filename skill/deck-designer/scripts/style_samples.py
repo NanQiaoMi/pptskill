@@ -5841,6 +5841,65 @@ def _flagship_marble_media(style: dict[str, Any], sample: SampleContent) -> str:
 
 
 
+def _flagship_tenon_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import tenon_shapes as tn  # noqa: PLC0415 - only this style draws with it
+
+    p = _palette(style)
+    for size, rows in ((92, 2), (76, 3), (62, 4), (52, 5), (44, 6)):
+        title = _wrap_text(sample.title, 460, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 460, size, max_lines=rows)
+    step, subtitle = size * 1.28, _wrap_text(sample.subtitle, 460, 28, max_lines=2)
+    first = 360 - (step * (len(title) - 1) + 44 + 40 * len(subtitle)) / 2 + size * 0.40
+    below = first + step * (len(title) - 1) + size * 0.4 + 52
+    wood = tn.Timber(910, 664, 26.5)
+    tn.bracket(wood)
+    floor = [f'<rect x="560" y="0" width="720" height="720" fill="{p["surface"]}"/>', f'<rect x="0" y="0" width="24" height="720" fill="{p["accent"]}"/>']
+    parts = [
+        _group("back-floor", (0, 0, 1280, 720), "\n".join(floor), extra_attrs='data-pptx-role="decoration"'),
+        _group("back-bracket", (640, 20, 540, 700), "\n".join(wood.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (72, first - size, 480, step * (len(title) - 1) + size * 1.4), _text_lines(76, first, size, p["text"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (72, below - 32, 480, 40 * len(subtitle) + 4), _text_lines(78, below, 28, p["accent"], subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_tenon_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "A piece is as long as its days. Sample figures" if english else "木头多长，日子就多长；示例数据，仅用于比较风格"
+    names, unit = (("Plan", "Design", "Build", "Test"), "d") if english else (("需求", "设计", "开发", "测试"), "天")
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 16), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="beam", id="beam-diagram", box=[60, 216, 1160, 430], unit=unit, items=[{"name": n, "value": v} for n, v in zip(names, (4, 6, 14, 6))]),
+        _group("footer", (56, 664, 900, 36), _text(60, 690, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_tenon_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import tenon_shapes as tn  # noqa: PLC0415 - only this style draws with it
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title, last = _wrap_text(sample.content_heading, 1130, 56, max_lines=2), len(points) - 1
+    top = 176 if len(title) == 1 else 246
+    step = (690 - top) / 3
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 16), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    wood = tn.Timber(0, 0, 13)
+    for i in range(len(points)):  # the same joint, further in each time
+        wood.origin = (110, top + step * i + 78)
+        tn.joint(wood, i / max(1, last) if last else 1.0, tall=6.0, seed=4 + i)
+    parts.append(_group("back-joints", (56, top - 12, 210, step * last + 140), "\n".join(wood.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 900, 32, max_lines=2)
+        first = top + step * i + 70 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (286, first - 36, 938, 44 * len(lines) + 6), _text_lines(290, first, 32, p["accent"] if i == last else p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -5880,6 +5939,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "nacre": (_flagship_nacre_cover, _flagship_nacre_data, _flagship_nacre_media),
     "surge": (_flagship_surge_cover, _flagship_surge_data, _flagship_surge_media),
     "marble": (_flagship_marble_cover, _flagship_marble_data, _flagship_marble_media),
+    "tenon": (_flagship_tenon_cover, _flagship_tenon_data, _flagship_tenon_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
