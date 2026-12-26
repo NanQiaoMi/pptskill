@@ -558,6 +558,9 @@
             "swell": {
               "type": "number"
             },
+            "bookcraft": {
+              "type": "number"
+            },
             "links": {
               "type": "number"
             },

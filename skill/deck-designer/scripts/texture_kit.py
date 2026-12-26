@@ -108,6 +108,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "waves", "box": [...], "unit": "米", "focus": "第三道", "items": [{"name": "第一道", "value": 3}, …]}   # 2–5 breaking waves, each as high as its value; the smallest at least a tenth of the largest
     {"material": "draught", "box": [...], "unit": "米", "items": [{"name": "空船", "value": 0.6, "load": 0}, {"name": "装满", "value": 1.8, "load": 15}]}   # 1–3 boats as deep in the water as their value; "load" is 0–15 crates on deck
     {"material": "adrift", "box": [...], "count": 12}   # one crate in the sea is one, up to 40
+    {"material": "bloom", "box": [...], "unit": "%", "items": [{"name": "修旧书", "value": 46}, …]}   # 2–5 shares as one flower of marbled colour: every colour covers exactly its share, the first outermost; "legend": "right" or "none"
+    {"material": "combed", "box": [...], "items": [{"name": "排好序的", "value": 60}]}   # 1–3 papers; the comb has gone that percentage of the way, the rest is still loose drops
+    {"material": "papers", "box": [...], "count": 12, "done": 9}   # one small paper is one, up to 40; those not done are blank
     {"material": "assemble", "box": [...], "count": 5, "rows": ["◜◝◤", "■■·"], "marks": ["aaf", "ab·"]}   # "loose": true takes the same blocks apart
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
@@ -4887,6 +4890,100 @@ def draw_adrift(s: Sheet) -> None:
     s.parts += sea.paths()
 
 
+# ---------------------------------------------------------------- marbled paper
+
+
+def draw_bloom(s: Sheet) -> None:
+    """What a whole is made of: one flower, and every colour covers exactly its share of it."""
+    import marble_shapes as mb  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, legend = s.raw.get("items"), str(s.raw.get("legend") or "right")
+    if not isinstance(items, list) or not 2 <= len(items) <= 5:
+        raise TextureError("items 要是 2–5 份，每份有 name 和 value")
+    if legend not in ("right", "none"):
+        raise TextureError("legend 要是 right 或 none")
+    pairs, unit, size = [_strip_label(item, ("value",), "items") for item in items], str(s.raw.get("unit") or ""), s.number("size", 28, 24, 40)
+    if any(v[0] <= 0 for _, v in pairs):
+        raise TextureError("每一份都要大于 0")
+    if min(v[0] for _, v in pairs) < sum(v[0] for _, v in pairs) * 0.03:
+        raise TextureError("最小的一份不到百分之三，花里看不见；并到“其他”里")
+    x, y, w, h = s.box
+    words = [f"{name} {_amount(v[0])}{unit if unit == '%' else ' ' + unit if unit else ''}" for name, v in pairs]
+    side = max(text_width(text, size, bold=True) for text in words) + size * 1.5 + 36 if legend == "right" else 0
+    r = min((w - side) / 2, h / 2) / 1.17
+    if r < 90 or size * 1.6 * len(pairs) > h:
+        raise TextureError("box 放不下这朵花和旁边的字；至少 240 高，右边留出名字")
+    colors = (mb.INK, mb.TEAL, mb.OCHRE, mb.RED, mb.SKY)
+    s.parts += mb.stack(mb.flower(x + (w - side) / 2, y + h / 2, r, [(v[0], c) for (_, v), c in zip(pairs, colors)]))
+    if legend == "right":
+        top = y + h / 2 - size * 0.8 * (len(pairs) - 1)
+        for i, (text, color) in enumerate(zip(words, colors)):
+            base = top + size * 1.6 * i + size * 0.36
+            s.fill(f"M{_n(x + w - side + 24)} {_n(base - size * 0.84)}h{_n(size)}v{_n(size)}h{_n(-size)}Z", color)
+            s.text(x + w - side + 24 + size * 1.5, base, text, size, s.theme.text, 700)
+
+
+def draw_combed(s: Sheet) -> None:
+    """How far something has been put in order: the comb has gone that far across the same paper."""
+    import marble_shapes as mb  # noqa: PLC0415
+
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 1 <= len(items) <= 3:
+        raise TextureError("items 要是 1–3 张纸，每张有 name 和 value（梳到百分之几）")
+    pairs, size = [_strip_label(item, ("value",), "items") for item in items], s.number("size", 28, 24, 40)
+    if any(not 0 <= v[0] <= 100 for _, v in pairs):
+        raise TextureError("value 是梳到百分之几，0 到 100")
+    x, y, w, h = s.box
+    room = h / len(pairs)
+    tall = room - size * 1.9
+    if tall < 70 or w < 240:
+        raise TextureError("box 太小；一张纸至少 240 宽，连字一共 130 高")
+    if w > tall * 9:
+        raise TextureError("纸太长太扁，花纹会碎；把 box 加高")
+    papers, combs = [], mb.Scene()
+    scale = min(0.6, max(0.34, tall / 420, math.sqrt(w * tall) / 1100))
+    for i, (_, (value,)) in enumerate(pairs):
+        top, edge = y + room * i, x + w * value / 100
+        papers.append(mb.sheet((x, top, w, tall), "comb" if value else "stones", scale=scale, seed=9, rounds=3, until=None if value == 100 else edge))
+        if 0 < value < 100:
+            combs.rect(edge - 2, top, 4, tall, mb.LEATHER)
+    s.parts += [*mb.stack(*papers), *combs.paths()]
+    for i, (name, (value,)) in enumerate(pairs):
+        base = y + room * i + tall + size * 1.25
+        s.text(x, base, name, size, s.theme.text, 700)
+        s.text(x + w, base, f"{_amount(value)}%", size * 1.25, s.accent if value == 100 else s.theme.text, 900, "end")
+
+
+def draw_papers(s: Sheet) -> None:
+    """A small number of finished things: one little paper is one, and no two are alike."""
+    import marble_shapes as mb  # noqa: PLC0415
+
+    count = s.raw.get("count")
+    done = s.raw.get("done", count)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, done)) or not 1 <= count <= 40 or not 0 <= done <= count:
+        raise TextureError("count 是一共几张（1–40），done 是做好几张，都要是整数")
+    x, y, w, h = s.box
+    gap = 16.0
+    fits = [(min((w - gap * (c - 1)) / c, ((h - gap * (math.ceil(count / c) - 1)) / math.ceil(count / c)) / 1.24), c) for c in range(1, count + 1)]
+    whole = [fit for fit in fits if count % fit[1] == 0 and fit[0] >= max(fits)[0] * 0.8]  # full rows, if they are not much smaller
+    size, columns = max(whole or fits)
+    if size < 44:
+        raise TextureError("box 放不下这么多张；放大一些，或者写明一张代表几个")
+    size, rows = min(size, 260.0), math.ceil(count / columns)
+    tall = size * 1.24
+    left, top = x + (w - columns * size - gap * (columns - 1)) / 2, y + (h - rows * tall - gap * (rows - 1)) / 2
+    looks = (mb.COLORS, ((mb.INK, 3), (mb.CREAM, 3), (mb.SKY, 3), (mb.TEAL, 2)), ((mb.RED, 4), (mb.CREAM, 3), (mb.OCHRE, 3), (mb.INK, 1)), ((mb.TEAL, 4), (mb.CREAM, 3), (mb.OCHRE, 2), (mb.INK, 1)))
+    kinds, papers, frames, blanks = ("feather", "comb", "swirl", "wave"), [], mb.Scene(), mb.Scene()
+    for i in range(count):
+        a, b = left + (size + gap) * (i % columns), top + (tall + gap) * (i // columns)
+        if i < done:
+            papers.append(mb.sheet((a, b, size, tall), kinds[i % 4], scale=max(0.26, size / 340), seed=30 + i, rounds=3, colors=looks[(i + i // 4) % 4], error=0.4))
+        for q in ((a, b, size, 2), (a, b + tall - 2, size, 2), (a, b, 2, tall), (a + size - 2, b, 2, tall)):
+            (frames if i < done else blanks).rect(*q, mb.INK if i < done else s.theme.muted)
+    s.parts += [*mb.stack(*papers), *frames.paths(), *blanks.paths()]
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
     "scissor": draw_scissor, "ridges": draw_ridges, "calm": draw_calm, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
@@ -4903,6 +5000,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "rooms": draw_rooms, "households": draw_households,
     "lid": draw_lid, "polish": draw_polish, "tesserae": draw_tesserae,
     "waves": draw_waves, "draught": draw_draught, "adrift": draw_adrift,
+    "bloom": draw_bloom, "combed": draw_combed, "papers": draw_papers,
     "stream": draw_stream, "confluence": draw_confluence,
 }
 
@@ -5034,6 +5132,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "waves": ("一道比一道高，第三道最高", {"unit": "米", "focus": "第三道", "box": [0, 60, 1280, 660], "items": [{"name": "第一道", "value": 3}, {"name": "第二道", "value": 5}, {"name": "第三道", "value": 9}]}),
     "draught": ("货装得越满，船吃水越深", {"unit": "米", "box": [0, 60, 1280, 660], "items": [{"name": "空船", "value": 0.6, "load": 0}, {"name": "装满", "value": 1.8, "load": 15}]}),
     "adrift": ("掉进海里的十二箱", {"count": 12, "box": [0, 220, 1280, 500]}),
+    "bloom": ("一年的活，快一半是修旧书", {"unit": "%", "box": [160, 50, 960, 620], "items": [{"name": "修旧书", "value": 46}, {"name": "订家谱", "value": 27}, {"name": "做本子", "value": 18}, {"name": "裱字画", "value": 9}]}),
+    "combed": ("梳到哪里，齐到哪里", {"box": [120, 70, 1040, 600], "items": [{"name": "三月", "value": 35}, {"name": "六月", "value": 80}]}),
+    "papers": ("十二张里，做好九张", {"count": 12, "done": 9, "box": [160, 50, 960, 620]}),
     "galaxy": ("一颗星是一位经人介绍来的客人", {"unit": "位", "first": "第一位", "show": [0, 3, 7, 11], "box": [92, 170, 1096, 470], "items": [{"name": f"{i} 月", "value": v} for i, v in enumerate((1, 1, 2, 3, 4, 6, 7, 9, 12, 14, 17, 20), 1)]}),
     "constellation": ("谁介绍了谁，连起来看", {"focus": "老周", "box": [120, 160, 1040, 480], "links": [["老周", "小林"], ["老周", "阿青"], ["小林", "陈姐"], ["小林", "大刘"], ["阿青", "豆子"], ["阿青", "许老师"], ["许老师", "小满"]], "items": [
         {"name": "老周", "at": [0.46, 0.5]}, {"name": "小林", "at": [0.24, 0.28]}, {"name": "陈姐", "at": [0.02, 0.1]}, {"name": "大刘", "at": [0.06, 0.72]}, {"name": "阿青", "at": [0.7, 0.3]}, {"name": "豆子", "at": [0.86, 0.02]}, {"name": "许老师", "at": [0.8, 0.76]}, {"name": "小满", "at": [1, 0.52]}]}),

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import functools
 import html
 import json
 import math
@@ -5769,6 +5770,77 @@ def _flagship_surge_media(style: dict[str, Any], sample: SampleContent) -> str:
 
 
 
+@functools.lru_cache(maxsize=8)
+def _marbled(box: tuple[float, float, float, float], pattern: str, scale: float, seed: int) -> str:
+    """One paper, made once: tracing the colours takes a second or two."""
+    import marble_shapes as mb  # noqa: PLC0415 - only this style draws with it
+
+    return "\n".join(mb.stack(mb.sheet(box, pattern, scale=scale, seed=seed, rounds=4)))
+
+
+def _flagship_marble_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import marble_shapes as mb  # noqa: PLC0415 - only this style draws with it
+
+    p, leather = _palette(style), mb.Scene()
+    for size, rows in ((92, 1), (76, 2), (62, 3), (50, 4), (42, 5)):
+        title = _wrap_text(sample.title, 560, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 560, size, max_lines=rows)
+    step, subtitle = size * 1.28, _wrap_text(sample.subtitle, 560, 28, max_lines=2)
+    inside = size * 1.1 + step * (len(title) - 1) + 34 + 40 * len(subtitle)
+    tall = inside + 104
+    top = 360 - tall / 2
+    first = top + 52 + size * 0.92
+    below = first + step * (len(title) - 1) + size * 0.4 + 44
+    mb.spine(leather, 0, 0, 158, 720)
+    leather.rect(146, 0, 3, 720, mb.GOLD)
+    leather.rect(158, 0, 3, 720, mb.LEATHER_DARK)
+    mb.corners(leather, 0, 0, 1280, 720, 176)
+    mb.label(leather, 300, top, 700, tall)
+    parts = [
+        _group("back-paper", (150, 0, 1130, 720), _marbled((150, 0, 1130, 720), "feather", 1.1, 15), extra_attrs='data-pptx-role="decoration"'),
+        _group("back-leather", (0, 0, 1280, 720), "\n".join(leather.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (340, first - size, 620, step * (len(title) - 1) + size * 1.4), _text_lines(650, first, size, p["text"], title, line_step=step, weight=900, anchor="middle", font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (340, below - 32, 620, 40 * len(subtitle) + 4), _text_lines(650, below, 28, p["accent"], subtitle, line_step=40, weight=700, anchor="middle", font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_marble_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "Every colour covers its share. Sample figures" if english else "颜色的面积就是占比；示例数据，仅用于比较风格"
+    names = ("Repair", "Binding", "Notebooks", "Framing") if english else ("修旧书", "订家谱", "做本子", "裱字画")
+    for size, rows in ((52, 3), (46, 4), (40, 6)):
+        title = _wrap_text(sample.points[0] or sample.content_heading, 370, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title):
+            break
+    top = 340 - size * 1.35 * (len(title) - 1) / 2
+    parts = [
+        _group("headline", (56, top - size, 400, size * 1.35 * (len(title) - 1) + size * 1.4), _text_lines(60, top, size, p["text"], title, line_step=size * 1.35, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="bloom", id="bloom-diagram", box=[470, 60, 760, 560], unit="%", items=[{"name": n, "value": v} for n, v in zip(names, (46, 27, 18, 9))]),
+        _group("footer", (56, 664, 900, 36), _text(60, 690, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_marble_media(style: dict[str, Any], sample: SampleContent) -> str:
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title, last = _wrap_text(sample.content_heading, 1130, 56, max_lines=2), len(points) - 1
+    top = 176 if len(title) == 1 else 246
+    step = (690 - top) / 3
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 16), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    papers = "\n".join(_marbled((60, round(top + step * i), 190, 118), pattern, 0.4, 40 + i) for i, pattern in zip(range(len(points)), ("stones", "rake", "feather")))  # ever more order
+    parts.append(_group("back-papers", (56, top - 4, 198, step * last + 126), papers, extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 900, 32, max_lines=2)
+        first = top + step * i + 70 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (286, first - 36, 938, 44 * len(lines) + 6), _text_lines(290, first, 32, p["accent"] if i == last else p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -5807,6 +5879,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "cutaway": (_flagship_cutaway_cover, _flagship_cutaway_data, _flagship_cutaway_media),
     "nacre": (_flagship_nacre_cover, _flagship_nacre_data, _flagship_nacre_media),
     "surge": (_flagship_surge_cover, _flagship_surge_data, _flagship_surge_media),
+    "marble": (_flagship_marble_cover, _flagship_marble_data, _flagship_marble_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
