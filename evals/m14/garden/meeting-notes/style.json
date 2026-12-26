@@ -1,0 +1,189 @@
+{
+  "name": "园林",
+  "description": "白墙黛瓦，从门洞看进园子：门开多大，数就多大；门套着门，看着多小就是离得多远。",
+  "preset": "garden",
+  "tier": "flagship",
+  "dna_doc": "references/styles/garden.md",
+  "engine": {
+    "visual_style": "vintage-poster",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#F5F2EA",
+    "text": "#28302F",
+    "muted": "#5A6462",
+    "accent": "#B93622",
+    "surface": "#E2E8DE",
+    "border": "#A9B3AC"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Serif SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 28,
+    "roles": {
+      "display": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.28,
+        "size_px": 92
+      },
+      "heading": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.35,
+        "size_px": 52
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 500,
+        "size_px": 28,
+        "line_height": 1.45
+      },
+      "numeric": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.0,
+        "size_px": 216
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 400,
+        "size_px": 22,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "白墙、灰瓦、砖边的门洞和漏窗，圆门、八角门、海棠门；门里平涂的亭、桥、石、竹、芭蕉、荷；大片白墙写字；不用渐变、水墨、投影、圆角卡片",
+  "image_direction": "One single corner of a classical Chinese garden based on the material, seen straight on through one opening in a white wall, flat shapes only - white wall (#F5F2EA), dark grey tiles and brick edge (#414A4A, #66706E), quiet greens (#3E6E52, #8FAE8A, #A5BCA9), pale water (#B4CBC4) - vermilion (#B93622) only for one small umbrella, large empty white wall around it, no gradients, no shadows, no ink wash, no lettering, not a copy of any real garden, pavilion or painting.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "门开多大，数就多大",
+    "门套着门，看着多小就是多远",
+    "一扇漏窗是一个",
+    "景都住在门里，字写在白墙上",
+    "朱红只给一把伞和最要紧的一处"
+  ],
+  "forbidden": [
+    "禁止门洞的面积和标的数对不上",
+    "禁止往白墙上添东西",
+    "禁止朱红用在伞和重点文字以外",
+    "禁止渐变、水墨晕染、投影和做旧滤镜",
+    "禁止照抄真实的园林、亭子或古画",
+    "禁止门里塞满三样以上东西",
+    "禁止正文小于 26px、注脚小于 22px"
+  ],
+  "motion_language": "claude",
+  "reference_images": [],
+  "kit": {
+    "order": 43,
+    "summary": "白墙上的门洞：门开多大数就多大，门套着门就是一步步走进去，适合参观路线、展览文旅、服务入口与改版",
+    "chart": {
+      "context": "#43725E",
+      "context_line": "#5A6462",
+      "context_ramp": [
+        "#DDE4D9",
+        "#C6D5C6",
+        "#A5BCA9",
+        "#43725E"
+      ],
+      "bar_max": 48.0,
+      "rx": 0.0,
+      "focus_size": 36.0,
+      "line_width": 3.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 1.5,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "circle",
+      "link_width": 3
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: flat corners of a classical Chinese garden seen through openings in a white wall, dark grey tiles, quiet greens, pale water, vermilion only on one umbrella, large empty wall, no lettering",
+    "recommend": {
+      "polish": -2,
+      "credit": -0.5,
+      "case-study": 0.5,
+      "exec-report": -2,
+      "keynote": 0.5,
+      "few-numbers": 0.5,
+      "some-data": -0.5,
+      "dense-data": -2.5,
+      "formal": -3,
+      "history": -0.5,
+      "mend": -0.5,
+      "culture": 1,
+      "growth": -1,
+      "gala": -0.5,
+      "product-launch": -0.5,
+      "training": -0.5,
+      "tech-talk": -1.5,
+      "pitch": -0.5,
+      "game": -2,
+      "howto": -1.5,
+      "young": -1.5,
+      "school": -1,
+      "community": -1,
+      "people": -0.5,
+      "service": 0.5,
+      "process": 0.5,
+      "method": -0.5,
+      "change": 0.5,
+      "modules": -0.5,
+      "origin": -1,
+      "funnel": -0.5,
+      "deviation": -0.5,
+      "nature": 0.5,
+      "single": -0.5,
+      "rhythm": -0.5,
+      "inward": -0.5,
+      "ranking": -0.5,
+      "vessel": -2,
+      "household": -2,
+      "links": 0,
+      "tone-reflective": 0.5,
+      "tone-warm": 0.5,
+      "tone-dramatic": -0.5,
+      "tone-instructional": -0.5,
+      "tone-rigorous": -1,
+      "quotes": 0,
+      "no-images": 1,
+      "concentration": -0.5,
+      "shares": -1,
+      "swell": -2,
+      "bookcraft": -1.5,
+      "joinery": -1.5,
+      "storytelling": -1,
+      "imprint": -1,
+      "converge": -2,
+      "approach": 6
+    }
+  }
+}

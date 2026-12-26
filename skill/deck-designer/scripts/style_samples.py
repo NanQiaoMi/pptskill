@@ -6107,6 +6107,76 @@ def _flagship_caisson_media(style: dict[str, Any], sample: SampleContent) -> str
 
 
 
+def _flagship_garden_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import garden_shapes as gs  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p = _palette(style)
+    for size, rows in ((92, 2), (76, 3), (60, 4), (50, 5), (42, 6)):
+        title = _wrap_text(sample.title, 470, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 470, size, max_lines=rows)
+    step, subtitle = size * 1.28, _wrap_text(sample.subtitle, 470, 28, max_lines=2)
+    first = 372 - (step * (len(title) - 1) + 44 + 40 * len(subtitle)) / 2 + size * 0.40
+    below = first + step * (len(title) - 1) + size * 0.4 + 52
+    paper, foot = Print(), 640
+    paper.rect(0, 0, 1280, 72, gs.SKY)
+    gs.gate(paper, 902, foot, 248, "pavilion", wall=p["bg"])
+    gs.coping(paper, 0, 1280, 56)
+    ground = Print()
+    gs.floor(ground, foot, 902)
+    paper.layers = ground.layers + paper.layers  # the gate stands on the paving
+    gs.put(paper, "visitor", 1010, foot + 34, 1.0, (0, 0, 1280, 720))
+    gs.tidy(paper)
+    parts = [
+        _group("back-garden", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, first - size, 540, step * (len(title) - 1) + size * 1.4), _text_lines(60, first, size, p["text"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (56, below - 32, 540, 40 * len(subtitle) + 4), _text_lines(62, below, 28, p["muted"], subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_garden_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "A gate opens as wide as its number is large, by area. Sample figures" if english else "门洞的面积就是一个数；示例数据，仅用于比较风格"
+    names = ("North", "West", "South", "East") if english else ("北门", "西门", "南门", "东门")
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 64
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 16), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="gates", id="gates-diagram", box=[60, top, 1160, 644 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (180, 380, 640, 1200))]),
+        _group("footer", (56, 664, 900, 36), _text(60, 690, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_garden_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import garden_shapes as gs  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 176 if len(title) == 1 else 246
+    step = (690 - top) / 3
+    r = step / 2 - 18
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 16), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper = Print()
+    for i, (kind, view) in zip(range(len(points)), (("moon", "yard"), ("octagon", "grove"), ("begonia", "bridge"))):  # one window for each point
+        x, y = 60 + r + 8, top + step * (i + 0.5)
+        gs.scene(paper, view, x, y, r)
+        gs.pierced(paper, [(x - r - 4, y - r - 4), (x + r + 4, y - r - 4), (x + r + 4, y + r + 4), (x - r - 4, y + r + 4)], [gs.opening(kind, x, y, r)], p["bg"])
+        gs.frame(paper, kind, x, y, r, 8)
+    gs.tidy(paper)
+    parts.append(_group("back-windows", (56, top, 2 * r + 24, step * len(points)), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 930, 32, max_lines=2)
+        first = top + step * (i + 0.5) + 11 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (256, first - 36, 968, 44 * len(lines) + 6), _text_lines(260, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -6150,6 +6220,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "puppet": (_flagship_puppet_cover, _flagship_puppet_data, _flagship_puppet_media),
     "cyanotype": (_flagship_cyanotype_cover, _flagship_cyanotype_data, _flagship_cyanotype_media),
     "caisson": (_flagship_caisson_cover, _flagship_caisson_data, _flagship_caisson_media),
+    "garden": (_flagship_garden_cover, _flagship_garden_data, _flagship_garden_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

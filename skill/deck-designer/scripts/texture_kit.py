@@ -114,6 +114,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "nest", "box": [...], "unit": "件", "items": [{"name": "提出来", "value": 48}, {"name": "留下来", "value": 24}, …]}   # 2–6 numbers from large to small as squares in one painted well: a square covers as much as its number, the flower is the last
     {"material": "coffers", "box": [...], "count": 25, "done": 18}   # one ceiling panel is one, up to 100; those not done are bare; "fallen": true for lost ones (a dark hole)
     {"material": "petals", "box": [...], "count": 12, "done": 9}   # one great flower, one petal is one, 3–24; those not done have no colour yet
+    {"material": "gates", "box": [...], "focus": 4, "items": [{"name": "北门", "value": 180}, {"name": "东门", "value": 1200}, …]}   # 2–5 numbers as round gates in one white wall: an opening covers as much as its number
+    {"material": "passage", "box": [...], "unit": "分", "items": [{"name": "进园", "value": 0}, {"name": "见到水", "value": 7}, …]}   # 2–5 doors one behind another, value = how far from the start; a door looks as small as it is far
+    {"material": "windows", "box": [...], "count": 24, "done": 17}   # one lattice window is one, up to 60; those not open yet are blind niches
     {"material": "exposure", "box": [...], "unit": "分", "items": [{"name": "", "value": 2}, {"name": "", "value": 16}]}   # 2–5 strips of one sun print: a strip is as wide as its number and as blue, one fern lies across them all
     {"material": "fronds", "box": [...], "unit": "%", "focus": "四月", "items": [{"name": "一月", "value": 12}, …]}   # 2–5 ferns on one sun print, each as high as its number; "as" picks another thing (fern, umbel, sprig, feather, key, bottle, bulb …)
     {"material": "pressed", "box": [...], "count": 36, "done": 30}   # one white shadow is one, up to 60; those not done are only a faint trace; "as" picks one thing for all
@@ -5349,6 +5352,104 @@ def draw_petals(s: Sheet) -> None:
     s.parts += paper.paths()
 
 
+# ---------------------------------------------------------------- openings in a garden wall
+
+
+def draw_gates(s: Sheet) -> None:
+    """A few numbers side by side: round gates in one wall, each opening as large as its number."""
+    import garden_shapes as gs  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, unit = s.raw.get("items"), str(s.raw.get("unit") or "")
+    if not isinstance(items, list) or not 2 <= len(items) <= 5:
+        raise TextureError("items 要是 2–5 道门，每道有 name 和 value")
+    pairs, size = [_strip_label(item, ("value",), "items") for item in items], s.number("size", 28, 24, 40)
+    values, focus = [v[0] for _, v in pairs], s.raw.get("focus")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(pairs)):
+        raise TextureError("focus 是第几道门，从 1 数起")
+    x, y, w, h = s.box
+    big, foot = size * 1.6, y + h - size * 2.4
+    words = [f"{_amount(v)}{' ' + unit if unit else ''}" for v in values]
+    if foot - y - big * 1.5 < 90:
+        raise TextureError("box 太矮；门上面还要写数，下面还要写名字")
+    try:
+        sizes = gs.radii(values, w, foot - y - big * 1.4, 24)
+    except gs.GardenError as error:
+        raise TextureError(str(error)) from error
+    wide = [max(2 * r + 18 + 0.11 * r, text_width(word, big, bold=True), text_width(name, size, bold=True)) for r, word, (name, _) in zip(sizes, words, pairs)]
+    if sum(wide) + 20 * (len(wide) - 1) > w:
+        raise TextureError("名字或数太长，几道门挤在一起；写短一些，或者把 box 放宽")
+    gap, left, paper = min(90.0, (w - sum(wide)) / (len(wide) - 1)), x, Print()
+    left += (w - sum(wide) - gap * (len(wide) - 1)) / 2
+    paper.rect(x, foot, w, 5, gs.SLATE)
+    largest = max(range(len(sizes)), key=sizes.__getitem__)
+    middles = []
+    for i, (r, room) in enumerate(zip(sizes, wide)):
+        middles.append(left + room / 2)
+        gs.gate(paper, left + room / 2, foot, r, "pavilion" if i == largest else "grove", wall=s.theme.bg)
+        left += room + gap
+    gs.tidy(paper)
+    s.parts += paper.paths()
+    for i, (at, r, word, (name, _)) in enumerate(zip(middles, sizes, words, pairs), 1):
+        s.text(at, foot - 2 * r - 9 - r * 0.055 - size * 0.4, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(at, foot + size * 1.95, name, size, s.theme.text, 700, "middle")
+
+
+def draw_passage(s: Sheet) -> None:
+    """Step by step inwards: doors of one size, drawn as small as they are far away."""
+    import garden_shapes as gs  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, unit = s.raw.get("items"), str(s.raw.get("unit") or "")
+    if not isinstance(items, list) or not 2 <= len(items) <= 5:
+        raise TextureError("items 要是 2–5 道门，每道有 name 和 value（离起点多远），从近到远")
+    pairs, size = [_strip_label(item, ("value",), "items") for item in items], s.number("size", 28, 24, 40)
+    words = [f"{_amount(v[0])}{' ' + unit if unit else ''}" for _, v in pairs]
+    x, y, w, h = s.box
+    big, step = size * 1.5, min(h / len(pairs), size * 4.6)
+    wide = max(max(text_width(word, big, bold=True), text_width(name, size, bold=True)) for word, (name, _) in zip(words, pairs))
+    r = min(h, w - wide - 72) / 2.2
+    if r < 110 or step < size * 3.1:
+        raise TextureError("box 太小；门至少 240 见方，右边还要写得下每一步的名字")
+    paper = Print()
+    try:
+        doors = gs.passage(paper, [v[0] for _, v in pairs], x + r * 1.09, y + h / 2, r, visitor=False, plants=False, wall=s.theme.bg)
+    except gs.GardenError as error:
+        raise TextureError(str(error)) from error
+    gs.tidy(paper)
+    s.parts += paper.paths()
+    left, top = x + 2.2 * r + 72, y + (h - step * len(pairs)) / 2
+    for i, (word, (name, _), (_, a, b, door)) in enumerate(zip(words, pairs, doors)):
+        middle, color = top + step * (i + 0.5), s.accent if i == len(pairs) - 1 else s.theme.text
+        turn = max(-0.9, min(0.9, math.atan2(middle - b, left - a)))
+        spot = (a + (door + 5) * math.cos(turn), b + (door + 5) * math.sin(turn))
+        line = [spot, (left - 44, middle), (left - 12, middle)]
+        s.fill("".join(polygon([(p[0], p[1] - 1), (q[0], q[1] - 1), (q[0], q[1] + 1), (p[0], p[1] + 1)]) for p, q in zip(line, line[1:])) + polygon([(spot[0] + 5 * math.cos(k), spot[1] + 5 * math.sin(k)) for k in (math.pi * j / 8 for j in range(16))]), color)
+        s.text(left, middle + size * 0.10, word, big, color, 900)
+        s.text(left, middle + size * 1.35, name, size, s.theme.text, 700)
+
+
+def draw_windows(s: Sheet) -> None:
+    """Something to count one by one: an open lattice window is one, a blind niche is still to come."""
+    import garden_shapes as gs  # noqa: PLC0415
+    from cyanotype_shapes import Print, rows_for  # noqa: PLC0415
+
+    count = s.raw.get("count")
+    done = s.raw.get("done", count)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, done)) or not 1 <= count <= 60 or not 0 <= done <= count:
+        raise TextureError("count 是一共几扇（1–60），done 是开了几扇，都要是整数")
+    cell, columns = rows_for(count, s.box[2], s.box[3])
+    if cell < 44:
+        raise TextureError("box 放不下这么多窗；放大一些，或者写明一扇代表几个")
+    x, y, w, h = s.box
+    big = min(cell, 180.0) / cell
+    paper = Print()
+    gs.windows(paper, count, done, (x + w * (1 - big) / 2, y + h * (1 - big) / 2, w * big, h * big), columns)
+    s.parts += paper.paths()
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
     "scissor": draw_scissor, "ridges": draw_ridges, "calm": draw_calm, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
@@ -5367,6 +5468,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "waves": draw_waves, "draught": draw_draught, "adrift": draw_adrift,
     "beam": draw_beam, "fit": draw_fit, "pegs": draw_pegs,
     "nest": draw_nest, "coffers": draw_coffers, "petals": draw_petals,
+    "gates": draw_gates, "passage": draw_passage, "windows": draw_windows,
     "exposure": draw_exposure, "fronds": draw_fronds, "pressed": draw_pressed,
     "troupe": draw_troupe, "lanterns": draw_lanterns, "audience": draw_audience,
     "bloom": draw_bloom, "combed": draw_combed, "papers": draw_papers,
@@ -5507,6 +5609,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "nest": ("四十八件，收到三件", {"unit": "件", "box": [80, 40, 1120, 640], "items": [{"name": "提出来", "value": 48}, {"name": "有人做", "value": 24}, {"name": "做得完", "value": 12}, {"name": "真要紧", "value": 6}, {"name": "今年做", "value": 3}]}),
     "coffers": ("二十五周，做完十八周", {"count": 25, "done": 18, "box": [160, 40, 960, 640]}),
     "petals": ("十二个月，过了九个", {"count": 12, "done": 9, "box": [320, 40, 640, 640]}),
+    "gates": ("四道门，一半人走东门", {"focus": 4, "box": [60, 40, 1160, 640], "items": [{"name": "北门", "value": 180}, {"name": "西门", "value": 380}, {"name": "南门", "value": 640}, {"name": "东门", "value": 1200}]}),
+    "passage": ("过四道门，见到水", {"unit": "分", "box": [100, 40, 1080, 640], "items": [{"name": "进园", "value": 0}, {"name": "看石", "value": 2}, {"name": "听竹", "value": 4}, {"name": "见到水", "value": 7}]}),
+    "windows": ("二十四扇窗，开了十七扇", {"count": 24, "done": 17, "box": [160, 40, 960, 640]}),
     "exposure": ("晒得越久，影子越清楚", {"unit": "分", "box": [60, 120, 1160, 480], "items": [{"value": 2}, {"value": 4}, {"value": 8}, {"value": 16}]}),
     "fronds": ("四个月，一个月比一个月高", {"unit": "厘米", "focus": "六月", "box": [100, 50, 1080, 620], "items": [{"name": "三月", "value": 12}, {"name": "四月", "value": 26}, {"name": "五月", "value": 41}, {"name": "六月", "value": 58}]}),
     "pressed": ("三十六枚，晒好了三十枚", {"count": 36, "done": 30, "box": [160, 50, 960, 620]}),

@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m24-garden-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-26T16:37:25Z",
+      "reviewer": "agent",
+      "notes": "M24 garden 首轮；作者自评，画的时候按截图和自动检查改过",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m24/gc/meeting-notes/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "garden/cover-hero",
+        "02_drop": "garden/big-kpi",
+        "03_cause": null,
+        "04_price": "garden/two-column-compare",
+        "05_sync": "garden/big-kpi",
+        "06_todo": null,
+        "07_close": "garden/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "红伞和红字先看到，再顺着路看进门里"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边一大片白墙"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "88px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给伞和标题后半句"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "人站在最外面，要紧的事在最里面"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "墙、门与范例同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处一眼看出门套着门"
+            }
+          },
+          "overall_note": "均分 5.00。优势：红伞和红字先看到，再顺着路看进门里；短板：红伞和红字先看到，再顺着路看进门里。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红伞和红字先看到，再顺着路看进门里"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 与底下一排空窗同时看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右之间留得开"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "窗阵上下比文字高一截"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "绿只在开着的窗里"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一百扇关上九扇，数得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "漏窗与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "空着的九扇后排看得清"
+            }
+          },
+          "overall_note": "均分 4.88。优势：9% 与底下一排空窗同时看到；短板：窗阵上下比文字高一截。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 与底下一排空窗同时看到"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "大门先看到，5,400 其次"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "白墙和地面都空得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "两道门站在同一条线上"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "72、56、26px，数写在门上方"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红只给少掉的那个数"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "门洞面积就是人数，小门后面还有一道门"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "砖边与范例一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "26px 说明后排略小"
+            }
+          },
+          "overall_note": "均分 4.75。优势：大门先看到，5,400 其次；短板：红只给少掉的那个数。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "大门先看到，5,400 其次"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "1.8% 和方案 B 都是红的，分量接近"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左边四段字偏满"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "两条线各指一道门"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "88、56、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红给方案 B 和转化率"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四道门就是四屏，价格在最里面"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例流程页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处看得清指到哪道门"
+            }
+          },
+          "overall_note": "均分 4.75。优势：两条线各指一道门；短板：1.8% 和方案 B 都是红的，分量接近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.8% 和方案 B 都是红的，分量接近"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "断开的桥最抓眼，46 紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "图文之间留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三段左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给数和伞"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "桥断成两截，人停在断口；桥拱被切开，近看略怪"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "石桥与范例同一座"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：断开的桥最抓眼，46 紧跟着；短板：桥断成两截，人停在断口；桥拱被切开，近看略怪。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "断开的桥最抓眼，46 紧跟着"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四人并列，没有特别突出的"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "四格之间宽松"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "两行两列对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、44、26px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给最急的两个日期"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四道关着的门等人推开，讲得通"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "门形与砖边和范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "人名与日期清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：四格之间宽松；短板：四人并列，没有特别突出的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四人并列，没有特别突出的"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "暗底上的亮门最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "四周全暗"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "灯光色和一把红伞"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "人从封面的门外走到了门里"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "夜景与范例结尾一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：暗底上的亮门最先看到；短板：暗底上的亮门最先看到。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "暗底上的亮门最先看到"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.88,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}
