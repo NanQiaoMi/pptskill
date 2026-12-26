@@ -111,6 +111,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "beam", "box": [...], "unit": "天", "items": [{"name": "需求", "value": 4}, …]}   # 2–5 stages as one timber in pieces: a piece is as long as its number, red where it meets the next
     {"material": "fit", "box": [...], "items": [{"name": "接口对齐", "value": 60}]}   # 1–3 joints; the tenon is that percentage of the way in, what is still out is red
     {"material": "pegs", "box": [...], "count": 36, "done": 30}   # one peg is one, up to 60; those not done are open holes
+    {"material": "nest", "box": [...], "unit": "件", "items": [{"name": "提出来", "value": 48}, {"name": "留下来", "value": 24}, …]}   # 2–6 numbers from large to small as squares in one painted well: a square covers as much as its number, the flower is the last
+    {"material": "coffers", "box": [...], "count": 25, "done": 18}   # one ceiling panel is one, up to 100; those not done are bare; "fallen": true for lost ones (a dark hole)
+    {"material": "petals", "box": [...], "count": 12, "done": 9}   # one great flower, one petal is one, 3–24; those not done have no colour yet
     {"material": "exposure", "box": [...], "unit": "分", "items": [{"name": "", "value": 2}, {"name": "", "value": 16}]}   # 2–5 strips of one sun print: a strip is as wide as its number and as blue, one fern lies across them all
     {"material": "fronds", "box": [...], "unit": "%", "focus": "四月", "items": [{"name": "一月", "value": 12}, …]}   # 2–5 ferns on one sun print, each as high as its number; "as" picks another thing (fern, umbel, sprig, feather, key, bottle, bulb …)
     {"material": "pressed", "box": [...], "count": 36, "done": 30}   # one white shadow is one, up to 60; those not done are only a faint trace; "as" picks one thing for all
@@ -5249,8 +5252,7 @@ def draw_pressed(s: Sheet) -> None:
     if w < 160 or h < 120:
         raise TextureError("box 太小；宽至少 160，高至少 120")
     inside = (w - 64, h - 28)
-    fits = [(min(inside[0] / c, inside[1] / math.ceil(count / c) / 1.25), c) for c in range(1, count + 1)]
-    cell, columns = max((q for q in fits if q[0] >= max(fits)[0] * 0.8), key=lambda q: (-(-count % q[1]) / q[1], q[0]))
+    cell, columns = cy.rows_for(count, *inside, 1.25)
     if cell < 34:
         raise TextureError("box 放不下这么多枚；放大一些，或者写明一枚代表几个")
     cell, rows = min(cell, 260.0), math.ceil(count / columns)
@@ -5264,6 +5266,86 @@ def draw_pressed(s: Sheet) -> None:
             high = min(cell * 1.02, (cell - 8) / cy.width(kind, 1.0, fine=count <= 6))
             foot = y + h / 2 + (row - rows / 2 + 0.5) * cell * 1.25 + high / 2
             cy.lay(paper, kind, x + w / 2 + (column - columns / 2 + 0.5) * cell, foot, high, cy.WHITE if i < done else cy.MIDDLE, fine=count <= 6)
+    s.parts += paper.paths()
+
+
+# ---------------------------------------------------------------- painted ceilings
+
+
+def draw_nest(s: Sheet) -> None:
+    """From many to few: squares in one well, each covering as much as its number."""
+    import caisson_shapes as cs  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, unit = s.raw.get("items"), str(s.raw.get("unit") or "")
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 层，每层有 name 和 value，从大到小")
+    pairs, size = [_strip_label(item, ("value",), "items") for item in items], s.number("size", 28, 24, 40)
+    values = [v[0] for _, v in pairs]
+    x, y, w, h = s.box
+    big, step = size * 1.5, min(h / len(pairs), size * 4.6)
+    words = [f"{_amount(v)}{' ' + unit if unit else ''}" for v in values]
+    wide = 60 + max(max(text_width(word, big, bold=True), text_width(name, size, bold=True)) for word, (name, _) in zip(words, pairs))
+    side = min(h, w - wide - 36)
+    if side < 200 or step < size * 3.1:
+        raise TextureError("box 太小；藻井至少 200 见方，右边还要写得下每层的名字")
+    paper = Print()
+    try:
+        cs.nested(paper, values, x + side / 2, y + h / 2, side / 2, bare=False)
+    except cs.CaissonError as error:
+        raise TextureError(str(error)) from error
+    left, top = x + side + 36, y + (h - step * len(pairs)) / 2
+    with paper.apart():  # the same field beside each name
+        for i in range(len(pairs)):
+            a, b, last = left, top + step * (i + 0.5) - 20, i == len(pairs) - 1
+            paper.rect(a, b, 40, 40, cs.INK)
+            paper.fill([(a + 3, b + 3), (a + 37, b + 3), (a + 37, b + 37), (a + 3, b + 37)], cs.CREAM if last else cs.FIELDS[i], 1)
+            if last:
+                cs.Well(paper, a + 20, b + 20).add(cs.RED, [cs._petal(0, 0, math.pi / 2 * k, 15, 8) for k in range(4)], rank=2)
+    s.parts += paper.paths()
+    for i, (word, (name, _)) in enumerate(zip(words, pairs)):
+        middle = top + step * (i + 0.5)
+        s.text(left + 60, middle + size * 0.10, word, big, s.accent if i == len(pairs) - 1 else s.theme.text, 900)
+        s.text(left + 60, middle + size * 1.35, name, size, s.theme.text, 700)
+
+
+def draw_coffers(s: Sheet) -> None:
+    """Something to count one by one: a painted panel is one, a bare one is still to come, a dark one is lost."""
+    import caisson_shapes as cs  # noqa: PLC0415
+    from cyanotype_shapes import Print, rows_for  # noqa: PLC0415
+
+    count = s.raw.get("count")
+    done = s.raw.get("done", count)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, done)) or not 1 <= count <= 100 or not 0 <= done <= count:
+        raise TextureError("count 是一共几格（1–100），done 是画好几格，都要是整数")
+    cell, columns = rows_for(count, s.box[2], s.box[3])
+    if cell < 26:
+        raise TextureError("box 放不下这么多格；放大一些，或者写明一格代表几个")
+    x, y, w, h = s.box
+    big = min(cell, 200.0) / cell
+    paper = Print()
+    cs.coffers(paper, count, done, (x + w * (1 - big) / 2, y + h * (1 - big) / 2, w * big, h * big), columns, fallen=s.raw.get("fallen") is True)
+    s.parts += paper.paths()
+
+
+def draw_petals(s: Sheet) -> None:
+    """One thing made of a few parts: one petal is one, and only those done have colour."""
+    import caisson_shapes as cs  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count = s.raw.get("count")
+    done = s.raw.get("done", count)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, done)):
+        raise TextureError("count 是几片花瓣（3–24），done 是上了色的几片，都要是整数")
+    x, y, w, h = s.box
+    if min(w, h) < 180:
+        raise TextureError("box 太小；宽和高都至少 180")
+    paper = Print()
+    try:
+        cs.bloom(paper, count, done, x + w / 2, y + h / 2, min(w, h) / 2 - 2)
+    except cs.CaissonError as error:
+        raise TextureError(str(error)) from error
     s.parts += paper.paths()
 
 
@@ -5284,6 +5366,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "lid": draw_lid, "polish": draw_polish, "tesserae": draw_tesserae,
     "waves": draw_waves, "draught": draw_draught, "adrift": draw_adrift,
     "beam": draw_beam, "fit": draw_fit, "pegs": draw_pegs,
+    "nest": draw_nest, "coffers": draw_coffers, "petals": draw_petals,
     "exposure": draw_exposure, "fronds": draw_fronds, "pressed": draw_pressed,
     "troupe": draw_troupe, "lanterns": draw_lanterns, "audience": draw_audience,
     "bloom": draw_bloom, "combed": draw_combed, "papers": draw_papers,
@@ -5421,6 +5504,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "beam": ("三十天的梁，四段接成", {"unit": "天", "focus": "开发", "box": [100, 130, 1080, 480], "items": [{"name": "需求", "value": 4}, {"name": "设计", "value": 6}, {"name": "开发", "value": 14}, {"name": "测试", "value": 6}]}),
     "fit": ("三处接口，装到哪一步了", {"box": [80, 100, 1120, 520], "items": [{"name": "登录", "value": 100}, {"name": "支付", "value": 60}, {"name": "消息", "value": 0}]}),
     "pegs": ("三十六处接口，接好三十处", {"count": 36, "done": 30, "box": [160, 60, 960, 600]}),
+    "nest": ("四十八件，收到三件", {"unit": "件", "box": [80, 40, 1120, 640], "items": [{"name": "提出来", "value": 48}, {"name": "有人做", "value": 24}, {"name": "做得完", "value": 12}, {"name": "真要紧", "value": 6}, {"name": "今年做", "value": 3}]}),
+    "coffers": ("二十五周，做完十八周", {"count": 25, "done": 18, "box": [160, 40, 960, 640]}),
+    "petals": ("十二个月，过了九个", {"count": 12, "done": 9, "box": [320, 40, 640, 640]}),
     "exposure": ("晒得越久，影子越清楚", {"unit": "分", "box": [60, 120, 1160, 480], "items": [{"value": 2}, {"value": 4}, {"value": 8}, {"value": 16}]}),
     "fronds": ("四个月，一个月比一个月高", {"unit": "厘米", "focus": "六月", "box": [100, 50, 1080, 620], "items": [{"name": "三月", "value": 12}, {"name": "四月", "value": 26}, {"name": "五月", "value": 41}, {"name": "六月", "value": 58}]}),
     "pressed": ("三十六枚，晒好了三十枚", {"count": 36, "done": 30, "box": [160, 50, 960, 620]}),

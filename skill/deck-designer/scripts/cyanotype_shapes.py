@@ -314,6 +314,13 @@ def loose(paper: Print, kind: str, x: float, floor: float, high: float, *, base:
 # ---------------------------------------------------------------- measured prints
 
 
+def rows_for(count: int, w: float, h: float, high: float = 1.0) -> tuple[float, int]:
+    """Size and columns for ``count`` things in ``w`` by ``h``: near the largest that fits, with the fullest last row."""
+    fits = [(min(w / c, h / math.ceil(count / c) / high), c) for c in range(1, count + 1)]
+    most = max(fits)[0]
+    return max((q for q in fits if q[0] >= most * 0.8), key=lambda q: (-(-count % q[1]) / q[1], q[0]))
+
+
 def blue(share: float) -> str:
     """The blue after ``share`` (0–1) of the longest time in the sun; it deepens fast at first."""
     if not 0 <= share <= 1:
