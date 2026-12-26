@@ -5688,6 +5688,87 @@ def _flagship_nacre_media(style: dict[str, Any], sample: SampleContent) -> str:
 
 
 
+def _surge_layer(*draw: Any) -> str:
+    """Each layer of the sea is merged on its own, so near waves stay in front."""
+    import surge_shapes as su  # noqa: PLC0415 - only this style draws with it
+
+    out = []
+    for paint in draw:
+        scene = su.Scene()
+        paint(su, scene)
+        su.trim(scene, 0, 1280)
+        out += scene.paths()
+    return "\n".join(out)
+
+
+def _surge_sky() -> str:
+    return _group("back-sky", (0, 0, 1280, 64), _surge_layer(lambda su, s: su.sky(s, ((0, "#C9DAD5"), (60, su.PAPER)))), extra_attrs='data-pptx-role="decoration"')
+
+
+def _flagship_surge_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    p = _palette(style)
+    for size, rows in ((80, 2), (68, 3), (56, 4), (46, 5)):
+        title = _wrap_text(sample.title, 400, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 400, size, max_lines=rows)
+    step, subtitle, top = size * 1.28, _wrap_text(sample.subtitle, 400, 28, max_lines=2), 70 + size
+    below = top + step * (len(title) - 1) + size * 0.4 + 36
+    sea = _surge_layer(
+        lambda su, s: (su.swell(s, [(-20, 476), (130, 456), (300, 482), (470, 458), (640, 474), (800, 446), (960, 470), (1300, 450)], 740, (su.LIGHT, su.ICE, su.LIGHT, su.MID), 1.2, 6)),
+        lambda su, s: su.curl(s, 1040, 640, 560, flip=-1, floor=760),
+        lambda su, s: su.swell(s, [(-20, 566), (120, 540), (260, 556), (430, 580), (600, 596), (760, 604), (960, 566), (1300, 560)], 760, (su.MID, su.BLUE, su.LIGHT, su.BLUE, su.ICE), 2.2, 7),
+        lambda su, s: su.boat(s, 330, 588, 104, tilt=-0.12),
+        lambda su, s: (su.swell(s, [(-20, 632), (110, 612), (250, 636), (420, 676), (600, 692), (800, 670), (1000, 624), (1150, 602), (1300, 616)], 760, (su.DEEP, su.BLUE, su.MID, su.DEEP, su.LIGHT), 0.4, 6), su.froth(s, [(-20, 632), (110, 612), (250, 636), (420, 676), (600, 692), (800, 670), (1000, 624), (1150, 602), (1300, 616)], ((0, 0.22), (0.70, 0.97)), 30, 9)),
+    )
+    parts = [
+        _surge_sky(),
+        _group("back-sea", (0, 30, 1280, 690), sea, extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, top - size, 420, step * (len(title) - 1) + size * 1.4), _text_lines(60, top, size, p["text"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (56, below - 32, 420, 40 * len(subtitle) + 4), _text_lines(60, below, 28, p["accent"], subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_surge_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "Every wave is measured from the water. Sample figures" if english else "浪高都从水面量起；示例数据，仅用于比较风格"
+    names, unit = (("First", "Second", "Third"), "m") if english else (("第一道", "第二道", "第三道"), "米")
+    for size, rows in ((52, 2), (44, 3), (38, 4)):
+        title = _wrap_text(sample.points[0] or sample.content_heading, 520, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title):
+            break
+    parts = [
+        _surge_sky(),
+        _group("headline", (56, 44, 540, size * 1.35 * (len(title) - 1) + size * 1.4), _text_lines(60, 48 + size, size, p["text"], title, line_step=size * 1.35, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="waves", id="waves-diagram", box=[0, 130, 1280, 520], unit=unit, focus=names[2], items=[{"name": n, "value": v} for n, v in zip(names, (3, 5, 9))]).replace('id="waves-diagram"', 'id="back-waves" data-pptx-role="decoration"', 1),
+        _group("footer", (56, 664, 900, 36), _text(60, 690, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_surge_media(style: dict[str, Any], sample: SampleContent) -> str:
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title, last = _wrap_text(sample.content_heading, 1130, 56, max_lines=2), len(points) - 1
+    top = 160 if len(title) == 1 else 234
+    step = (580 - top) / 3
+    boats = _surge_layer(*[lambda su, s, i=i: su.boat(s, 150, top + step * i + 122, min(62, step * 0.47), load=(0, 6, 15)[i] if len(points) == 3 else 6) for i in range(len(points))])
+    sea = _surge_layer(lambda su, s: (su.swell(s, [(-20, 640), (240, 624), (520, 648), (800, 622), (1060, 646), (1300, 626)], 760, (su.BLUE, su.MID, su.DEEP, su.LIGHT), 1.4, 5), su.froth(s, [(-20, 640), (240, 624), (520, 648), (800, 622), (1060, 646), (1300, 626)], ((0.10, 0.28), (0.72, 0.92)), 18, 3)))
+    parts = [
+        _surge_sky(),
+        _group("back-sea", (0, 610, 1280, 110), sea, extra_attrs='data-pptx-role="decoration"'),
+        _group("back-boats", (70, top - 20, 166, step * last + 150), boats, extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, 44, 1168, 74 * len(title) + 16), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading"))),
+    ]
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 940, 32, max_lines=2)
+        first = top + step * i + 96 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (256, first - 36, 968, 44 * len(lines) + 6), _text_lines(260, first, 32, p["accent"] if i == last else p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -5725,6 +5806,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "porcelain": (_flagship_porcelain_cover, _flagship_porcelain_data, _flagship_porcelain_media),
     "cutaway": (_flagship_cutaway_cover, _flagship_cutaway_data, _flagship_cutaway_media),
     "nacre": (_flagship_nacre_cover, _flagship_nacre_data, _flagship_nacre_media),
+    "surge": (_flagship_surge_cover, _flagship_surge_data, _flagship_surge_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

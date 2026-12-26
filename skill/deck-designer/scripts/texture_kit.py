@@ -105,6 +105,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "lid", "box": [...], "unit": "天", "focus": "动手", "items": [{"name": "等漆干", "value": 31}, {"name": "动手", "value": 9}]}   # one petal is one, 6–60 in all, 1–6 groups; the focus is gold
     {"material": "polish", "box": [...], "items": [{"name": "三月", "value": 25}, {"name": "六月", "value": 100}]}   # 1–3 butterflies of 96 pieces; that percentage is polished free
     {"material": "tesserae", "box": [...], "count": 1200, "last": 12}   # one piece of shell is one, up to 1,500; the last ones in gold
+    {"material": "waves", "box": [...], "unit": "米", "focus": "第三道", "items": [{"name": "第一道", "value": 3}, …]}   # 2–5 breaking waves, each as high as its value; the smallest at least a tenth of the largest
+    {"material": "draught", "box": [...], "unit": "米", "items": [{"name": "空船", "value": 0.6, "load": 0}, {"name": "装满", "value": 1.8, "load": 15}]}   # 1–3 boats as deep in the water as their value; "load" is 0–15 crates on deck
+    {"material": "adrift", "box": [...], "count": 12}   # one crate in the sea is one, up to 40
     {"material": "assemble", "box": [...], "count": 5, "rows": ["◜◝◤", "■■·"], "marks": ["aaf", "ab·"]}   # "loose": true takes the same blocks apart
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
@@ -4772,6 +4775,118 @@ def draw_tesserae(s: Sheet) -> None:
     s.parts += ink.paths()
 
 
+# ---------------------------------------------------------------- the sea
+
+
+def draw_waves(s: Sheet) -> None:
+    """A few numbers that hit one after another: every wave is as high as its value, on one scale from the water."""
+    import surge_shapes as su  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 2 <= len(items) <= 5:
+        raise TextureError("items 要是 2–5 道浪，每道有 name 和 value")
+    pairs, focus, unit, size = [_strip_label(item, ("value",), "items") for item in items], s.raw.get("focus"), str(s.raw.get("unit") or ""), s.number("size", 28, 24, 40)
+    values = [v[0] for _, v in pairs]
+    if min(values) <= 0:
+        raise TextureError("浪高要大于 0")
+    if focus is not None and focus not in [name for name, _ in pairs]:
+        raise TextureError("focus 要是 items 里的一个名字")
+    x, y, w, h = s.box
+    strip = size * 2.8  # the water below, where the names are
+    water = y + h - strip
+    scale = min((h - strip - size * 2.0) / (max(values) * 1.12), (w - 24) / (1.42 * sum(values)))
+    if min(values) * scale < 40:
+        raise TextureError("最小的一道浪矮到看不清；把 box 放大，或者少放几道（最小的至少是最大的十分之一）")
+    room = (w - 1.42 * scale * sum(values)) / len(values)
+    feet, at = [], x
+    for value in values:
+        feet.append(at + room / 2 + 0.42 * scale * value)
+        at += room + 1.42 * scale * value
+    middles = [foot + 0.28 * scale * v for foot, v in zip(feet, values)]
+    wide = [text_width(name, size, bold=True) for name, _ in pairs]
+    if any(b - a < (p + q) / 2 + 12 for a, b, p, q in zip(middles, middles[1:], wide, wide[1:])) or middles[0] - wide[0] / 2 < x or middles[-1] + wide[-1] / 2 > x + w:
+        raise TextureError("浪的名字挤在一起；把名字写短，或者把 box 放宽")
+    sea = su.Scene()
+    for i in sorted(range(len(values)), key=lambda i: -values[i]):  # the small ones in front
+        high = values[i] * scale
+        su.curl(sea, feet[i], water, high, floor=water + 24, seed=4 + i, claws=8 if high < 160 else 10)
+    su.swell(sea, [(x - 20, water), (x + w * 0.3, water - 4), (x + w * 0.65, water + 3), (x + w + 20, water - 2)], y + h, (su.DEEP, su.BLUE, su.DEEP), 1.0, 2)
+    su.trim(sea, x, x + w)
+    s.parts += sea.paths()
+    for (name, _), value, middle in zip(pairs, values, middles):
+        top = water - value * scale - max(10.0, value * scale * 0.11) - size * 0.5
+        s.text(middle, top, f"{_amount(value)} {unit}".strip(), size * 1.25, s.accent if name == focus else s.theme.text, 900, "middle")
+        s.text(middle, y + h - size * 0.8, name, size, su.FOAM, 700, "middle")
+
+
+def draw_draught(s: Sheet) -> None:
+    """How heavy something weighs: the same boat, and the deeper it lies the more it carries."""
+    import surge_shapes as su  # noqa: PLC0415
+
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 1 <= len(items) <= 3:
+        raise TextureError("items 要是 1–3 条船，每条有 name、value（吃水多深）和 load（甲板上几箱）")
+    pairs, unit, size = [_strip_label(item, ("value",), "items") for item in items], str(s.raw.get("unit") or ""), s.number("size", 28, 24, 40)
+    values, loads = [v[0] for _, v in pairs], [item.get("load", 0) for item in items]
+    if min(values) <= 0:
+        raise TextureError("吃水要大于 0")
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in loads):
+        raise TextureError("load 是甲板上几箱，要是整数")
+    x, y, w, h = s.box
+    room = w / len(items)
+    k = min(room / 2.75, (h - size * 3.4) / 2.12)
+    if k < 70:
+        raise TextureError("box 太小；一条船至少要 200 宽、260 高")
+    water, scale = y + 2.10 * k - min(values) / max(values) * 0.60 * k, 0.60 * k / max(values)
+    sea, boats = su.Scene(), su.Scene()
+    su.swell(sea, [(x - 20 + (w + 40) * i / 8, water) for i in range(9)], y + h, (su.BLUE, su.DEEP, su.BLUE, su.DEEP), 0.8, 5)
+    lines = []
+    try:
+        for i, (value, load) in enumerate(zip(values, loads)):
+            cx = x + room * (i + 0.46)
+            bottom = su.afloat(boats, cx, water, value * scale, k, load=load)
+            su.ripple(boats, cx - 1.1 * k, water, 2.1 * k)
+            lines.append((cx + 1.2 * k, bottom))
+    except su.SurgeError as error:
+        raise TextureError(str(error)) from None
+    for a, bottom in lines:
+        boats.rect(a, water, 4, bottom - water, su.FOAM)
+        boats.rect(a - 12, water - 2, 28, 4, su.FOAM)
+        boats.rect(a - 12, bottom - 2, 28, 4, su.FOAM)
+    su.trim(sea, x, x + w)
+    su.trim(boats, x, x + w)
+    s.parts += [*sea.paths(), *boats.paths()]
+    for i, ((name, _), value) in enumerate(zip(pairs, values)):
+        s.text(x + room * (i + 0.46), y + h - size * 0.7, f"{name} {_amount(value)} {unit}".strip(), size * 1.2, su.FOAM, 800, "middle")
+
+
+def draw_adrift(s: Sheet) -> None:
+    """What went overboard, one by one."""
+    import surge_shapes as su  # noqa: PLC0415
+
+    count = s.raw.get("count")
+    if isinstance(count, bool) or not isinstance(count, int) or not 1 <= count <= 40:
+        raise TextureError("count 是漂着几箱，要是 1–40 的整数；更多就写明一箱代表几个")
+    x, y, w, h = s.box
+    rows = max(1, min(count, round(math.sqrt(count * h / w * 1.5))))
+    per = [count // rows + (r < count % rows) for r in range(rows)]
+    step = h / (rows + 0.25)
+    size = min(42.0, step * 0.40, w / max(per) * 0.30)
+    if size < 13:
+        raise TextureError("box 放不下这么多箱；放大一些，或者写明一箱代表几个")
+    tones = ((su.LIGHT, su.MID, su.ICE), (su.MID, su.LIGHT, su.BLUE), (su.BLUE, su.MID, su.DEEP), (su.DEEP, su.BLUE, su.MID))
+    sea = su.Scene()
+    for r, many in enumerate(per):
+        top = y + step * (r + 0.30)
+        su.swell(sea, [(x - 20 + (w + 40) * i / 5, top + (7 if (i + r) % 2 else -5)) for i in range(6)], y + h, tones[min(3, r * 4 // max(rows, 4) if rows > 3 else r)], 0.6 + r, 2 if rows > 1 else 3)
+        for i in range(many):
+            a = x + w * (i + 0.5 + (0.16 if r % 2 else -0.16)) / many + s.rnd.uniform(-0.08, 0.08) * w / many
+            su.crate(sea, min(x + w - size * 1.3, max(x + size * 1.3, a)), top + step * 0.46 + s.rnd.uniform(-0.05, 0.05) * step, size, s.rnd.uniform(-0.24, 0.24), i + r)
+    su.trim(sea, x, x + w)
+    s.parts += sea.paths()
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
     "scissor": draw_scissor, "ridges": draw_ridges, "calm": draw_calm, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
@@ -4787,6 +4902,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "vase": draw_vase, "sea": draw_sea, "bowl": draw_bowl,
     "rooms": draw_rooms, "households": draw_households,
     "lid": draw_lid, "polish": draw_polish, "tesserae": draw_tesserae,
+    "waves": draw_waves, "draught": draw_draught, "adrift": draw_adrift,
     "stream": draw_stream, "confluence": draw_confluence,
 }
 
@@ -4915,6 +5031,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "lid": ("四十天里，大半在等漆干", {"unit": "天", "focus": "动手", "box": [100, 60, 1080, 600], "items": [{"name": "等漆干", "value": 31}, {"name": "动手", "value": 9}]}),
     "polish": ("磨到哪里，亮到哪里", {"box": [100, 90, 1080, 560], "items": [{"name": "刚磨了一角", "value": 25}, {"name": "全磨完了", "value": 100}]}),
     "tesserae": ("一千二百人，一人一片", {"count": 1200, "last": 12, "box": [200, 90, 880, 560]}),
+    "waves": ("一道比一道高，第三道最高", {"unit": "米", "focus": "第三道", "box": [0, 60, 1280, 660], "items": [{"name": "第一道", "value": 3}, {"name": "第二道", "value": 5}, {"name": "第三道", "value": 9}]}),
+    "draught": ("货装得越满，船吃水越深", {"unit": "米", "box": [0, 60, 1280, 660], "items": [{"name": "空船", "value": 0.6, "load": 0}, {"name": "装满", "value": 1.8, "load": 15}]}),
+    "adrift": ("掉进海里的十二箱", {"count": 12, "box": [0, 220, 1280, 500]}),
     "galaxy": ("一颗星是一位经人介绍来的客人", {"unit": "位", "first": "第一位", "show": [0, 3, 7, 11], "box": [92, 170, 1096, 470], "items": [{"name": f"{i} 月", "value": v} for i, v in enumerate((1, 1, 2, 3, 4, 6, 7, 9, 12, 14, 17, 20), 1)]}),
     "constellation": ("谁介绍了谁，连起来看", {"focus": "老周", "box": [120, 160, 1040, 480], "links": [["老周", "小林"], ["老周", "阿青"], ["小林", "陈姐"], ["小林", "大刘"], ["阿青", "豆子"], ["阿青", "许老师"], ["许老师", "小满"]], "items": [
         {"name": "老周", "at": [0.46, 0.5]}, {"name": "小林", "at": [0.24, 0.28]}, {"name": "陈姐", "at": [0.02, 0.1]}, {"name": "大刘", "at": [0.06, 0.72]}, {"name": "阿青", "at": [0.7, 0.3]}, {"name": "豆子", "at": [0.86, 0.02]}, {"name": "许老师", "at": [0.8, 0.76]}, {"name": "小满", "at": [1, 0.52]}]}),

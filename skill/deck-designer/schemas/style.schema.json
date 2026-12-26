@@ -555,6 +555,9 @@
             "polish": {
               "type": "number"
             },
+            "swell": {
+              "type": "number"
+            },
             "links": {
               "type": "number"
             },

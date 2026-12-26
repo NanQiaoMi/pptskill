@@ -57,6 +57,7 @@ FLAGSHIP_NAMES = (
     "porcelain",
     "cutaway",
     "nacre",
+    "surge",
 )
 
 LEGACY_NAMES = (
@@ -506,6 +507,20 @@ EXPECTED_FLAGSHIP = {
         "cjk": "Noto Serif SC",
         "motion": "claude",
         "dna_doc": "references/styles/nacre.md",
+    },
+    "surge": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#F2E6CC",
+        "text": "#12263F",
+        "muted": "#4C6076",
+        "accent": "#B93226",
+        "surface": "#FAF3E3",
+        "border": "#8DB7C3",
+        "latin": "Inter",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/surge.md",
     },
     "ink-space": {
         "visual_style": "ink-notes",
@@ -1192,6 +1207,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "porcelain": False,
         "cutaway": False,
         "nacre": False,
+        "surge": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,
