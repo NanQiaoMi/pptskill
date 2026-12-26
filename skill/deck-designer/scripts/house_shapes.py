@@ -13,7 +13,8 @@ import math
 import random
 import re
 import sys
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterator, Sequence
+from contextlib import contextmanager
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -66,6 +67,14 @@ class Scene:
 
     def __init__(self) -> None:
         self.shapes: list[tuple[str, list[Point]]] = []
+        self.flat: list[tuple[int, int]] = []  # runs of shapes that lie side by side, so none covers another
+
+    @contextmanager
+    def side_by_side(self) -> Iterator[None]:
+        """What is drawn inside never overlaps, whatever the boxes around it say."""
+        first = len(self.shapes)
+        yield
+        self.flat.append((first, len(self.shapes)))
 
     def fill(self, points: Sequence[Point], color: str) -> None:
         points = list(points)
@@ -106,7 +115,9 @@ class Scene:
             return a[0] < b[2] - 0.3 and b[0] < a[2] - 0.3 and a[1] < b[3] - 0.3 and b[1] < a[3] - 0.3
 
         boxes = [box(points) for _, points in self.shapes]
-        waits = [{j for j in range(i) if self.shapes[j][0] != self.shapes[i][0] and over(boxes[i], boxes[j])} for i in range(len(boxes))]
+        sheet = {i: n for n, (first, last) in enumerate(self.flat) for i in range(first, last)}
+        apart = lambda i, j: i in sheet and sheet[i] == sheet.get(j)  # noqa: E731
+        waits = [{j for j in range(i) if self.shapes[j][0] != self.shapes[i][0] and over(boxes[i], boxes[j]) and not apart(i, j)} for i in range(len(boxes))]
         left, out = set(range(len(boxes))), []
         while left:  # the colour that can place most shapes now; a shape waits for everything it lies on
             ready: dict[str, list[int]] = {}

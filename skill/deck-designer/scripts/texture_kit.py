@@ -102,6 +102,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "bowl", "box": [...], "staples": [4, 3, 4]}   # 1–3 cracks, 1–6 staples each: what broke and was mended
     {"material": "rooms", "box": [...], "unit": "%", "focus": "空调", "items": [{"name": "空调", "value": 42, "scene": "sofa"}, …]}   # 2–8 rooms in a house cut open; a room is as large as its value. "scene": sofa, cook, bath, desk, read, dinner, cat, paint, repair, meet, tv, plant, store; "shape": [1, 2, 2] rooms per floor
     {"material": "households", "box": [...], "count": 12, "lit": 9, "which": [1, 2, 4, …], "columns": 3}   # 1–60 equal rooms, the lit ones are awake; "which" counts from 1
+    {"material": "lid", "box": [...], "unit": "天", "focus": "动手", "items": [{"name": "等漆干", "value": 31}, {"name": "动手", "value": 9}]}   # one petal is one, 6–60 in all, 1–6 groups; the focus is gold
+    {"material": "polish", "box": [...], "items": [{"name": "三月", "value": 25}, {"name": "六月", "value": 100}]}   # 1–3 butterflies of 96 pieces; that percentage is polished free
+    {"material": "tesserae", "box": [...], "count": 1200, "last": 12}   # one piece of shell is one, up to 1,500; the last ones in gold
     {"material": "assemble", "box": [...], "count": 5, "rows": ["◜◝◤", "■■·"], "marks": ["aaf", "ab·"]}   # "loose": true takes the same blocks apart
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
@@ -4689,6 +4692,86 @@ def draw_households(s: Sheet) -> None:
     s.parts += [*house.paths(), *marks, *inside.paths()]
 
 
+# ---------------------------------------------------------------- mother-of-pearl
+
+
+def draw_lid(s: Sheet) -> None:
+    """Small whole numbers that make one total: one petal is one, and the group that matters is gold."""
+    import nacre_shapes as na  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 1 <= len(items) <= 6:
+        raise TextureError("items 要是 1–6 组，每组有 name 和 value")
+    pairs, focus, unit, size = [_strip_label(item, ("value",), "items") for item in items], s.raw.get("focus"), str(s.raw.get("unit") or ""), s.number("size", 28, 24, 40)
+    if focus is not None and focus not in [name for name, _ in pairs]:
+        raise TextureError("focus 要是 items 里的一个名字")
+    if any(not isinstance(v[0], int) or v[0] < 1 for _, v in pairs):
+        raise TextureError("一瓣是一个，value 要是正整数")
+    x, y, w, h = s.box
+    labels = [f"{name} {_amount(v[0])} {unit}".strip() for name, v in pairs]
+    side = max(text_width(text, size, bold=True) for text in labels) + 34
+    r = min(h / 2 - 2, w / 2 - side)
+    if r < 150:
+        raise TextureError("box 放不下盒盖和两边的字；至少 300 高，左右各留出一组字的宽度")
+    cx, cy, ink = x + w / 2, y + h / 2, na.Inlay(4)
+    try:
+        middles = na.medallion(ink, cx, cy, r, [(v[0], name == focus) for name, v in pairs])
+    except na.NacreError as error:
+        raise TextureError(str(error)) from None
+    s.parts += ink.paths()
+    taken: list[tuple[int, float]] = []
+    for (name, _), text, a in zip(pairs, labels, middles):
+        way, at = 1 if math.cos(a) >= -1e-6 else -1, min(y + h - 10, max(y + size, cy + (r + 14) * math.sin(a) + size * 0.35))
+        while any(side_ == way and abs(other - at) < size * 1.3 for side_, other in taken):
+            at += size * 1.3
+        if at > y + h:
+            raise TextureError("盒盖边上的名字挤在一起；合并几组")
+        taken.append((way, at))
+        edge = math.sqrt(max(0.0, (r + 14) ** 2 - (at - size * 0.35 - cy) ** 2))
+        s.text(cx + way * (edge + 6), at, text, size, s.accent if name == focus else s.theme.text, 700, "start" if way > 0 else "end")
+
+
+def draw_polish(s: Sheet) -> None:
+    """How far something has come: the same butterfly, and that share of its 96 pieces shines."""
+    import nacre_shapes as na  # noqa: PLC0415
+
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 1 <= len(items) <= 3:
+        raise TextureError("items 要是 1–3 项，每项有 name 和 value（百分之几）")
+    pairs, size = [_strip_label(item, ("value",), "items") for item in items], s.number("size", 30, 24, 40)
+    if any(not 0 <= v[0] <= 100 for _, v in pairs):
+        raise TextureError("value 是磨出来百分之几，0 到 100")
+    x, y, w, h = s.box
+    room = w / len(pairs)
+    k = min((room - 24) / 484, (h - size * 3.4) / 412)
+    if k < 0.4:
+        raise TextureError("box 太小，看不清一片片的贝；一只至少要 220 宽、270 高")
+    ink = na.Inlay(3)
+    for i, (_, (value,)) in enumerate(pairs):
+        na.butterfly(ink, x + room * (i + 0.5), y + 218 * k, k, round(value / 100 * na.PIECES))
+    s.parts += ink.paths()
+    for i, (name, (value,)) in enumerate(pairs):
+        cx, base, color = x + room * (i + 0.5), y + 412 * k + size * 2.0, s.accent if value == 100 else s.theme.text
+        s.text(cx, base, f"{_amount(value)}%", size * 1.7, color, 900, "middle")
+        s.text(cx, base + size * 1.3, name, size, color, 700, "middle")
+
+
+def draw_tesserae(s: Sheet) -> None:
+    """A large number, one by one: every piece of shell is one."""
+    import nacre_shapes as na  # noqa: PLC0415
+
+    count, last = s.raw.get("count"), s.raw.get("last", 0)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, last)):
+        raise TextureError("count 是一共几片，last 是最后几片用金色，都要是整数")
+    ink = na.Inlay(2)
+    try:
+        na.tesserae(ink, s.box, count, last)
+    except na.NacreError as error:
+        raise TextureError(str(error)) from None
+    s.parts += ink.paths()
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
     "scissor": draw_scissor, "ridges": draw_ridges, "calm": draw_calm, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
@@ -4703,6 +4786,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "galaxy": draw_galaxy, "constellation": draw_constellation, "moons": draw_moons,
     "vase": draw_vase, "sea": draw_sea, "bowl": draw_bowl,
     "rooms": draw_rooms, "households": draw_households,
+    "lid": draw_lid, "polish": draw_polish, "tesserae": draw_tesserae,
     "stream": draw_stream, "confluence": draw_confluence,
 }
 
@@ -4828,6 +4912,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "rooms": ("一间房是一件事，面积就是占比", {"unit": "%", "focus": "空调", "box": [320, 24, 640, 660], "items": [
         {"name": n, "value": v, "scene": k} for n, v, k in (("空调", 42, "sofa"), ("热水", 23, "bath"), ("做饭", 17, "cook"), ("电视电脑", 10, "desk"), ("照明", 8, "cat"))]}),
     "households": ("十二户，亮着九户", {"count": 12, "lit": 9, "which": [1, 2, 4, 6, 7, 8, 9, 11, 12], "columns": 4, "box": [280, 90, 720, 540]}),
+    "lid": ("四十天里，大半在等漆干", {"unit": "天", "focus": "动手", "box": [100, 60, 1080, 600], "items": [{"name": "等漆干", "value": 31}, {"name": "动手", "value": 9}]}),
+    "polish": ("磨到哪里，亮到哪里", {"box": [100, 90, 1080, 560], "items": [{"name": "刚磨了一角", "value": 25}, {"name": "全磨完了", "value": 100}]}),
+    "tesserae": ("一千二百人，一人一片", {"count": 1200, "last": 12, "box": [200, 90, 880, 560]}),
     "galaxy": ("一颗星是一位经人介绍来的客人", {"unit": "位", "first": "第一位", "show": [0, 3, 7, 11], "box": [92, 170, 1096, 470], "items": [{"name": f"{i} 月", "value": v} for i, v in enumerate((1, 1, 2, 3, 4, 6, 7, 9, 12, 14, 17, 20), 1)]}),
     "constellation": ("谁介绍了谁，连起来看", {"focus": "老周", "box": [120, 160, 1040, 480], "links": [["老周", "小林"], ["老周", "阿青"], ["小林", "陈姐"], ["小林", "大刘"], ["阿青", "豆子"], ["阿青", "许老师"], ["许老师", "小满"]], "items": [
         {"name": "老周", "at": [0.46, 0.5]}, {"name": "小林", "at": [0.24, 0.28]}, {"name": "陈姐", "at": [0.02, 0.1]}, {"name": "大刘", "at": [0.06, 0.72]}, {"name": "阿青", "at": [0.7, 0.3]}, {"name": "豆子", "at": [0.86, 0.02]}, {"name": "许老师", "at": [0.8, 0.76]}, {"name": "小满", "at": [1, 0.52]}]}),

@@ -56,6 +56,7 @@ FLAGSHIP_NAMES = (
     "starchart",
     "porcelain",
     "cutaway",
+    "nacre",
 )
 
 LEGACY_NAMES = (
@@ -491,6 +492,20 @@ EXPECTED_FLAGSHIP = {
         "cjk": "Noto Sans SC",
         "motion": "material",
         "dna_doc": "references/styles/cutaway.md",
+    },
+    "nacre": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#130E0D",
+        "text": "#F6E9CC",
+        "muted": "#B9A98A",
+        "accent": "#D0A650",
+        "surface": "#241A18",
+        "border": "#4A3A33",
+        "latin": "Inter",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/nacre.md",
     },
     "ink-space": {
         "visual_style": "ink-notes",
@@ -1176,6 +1191,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "starchart": False,
         "porcelain": False,
         "cutaway": False,
+        "nacre": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

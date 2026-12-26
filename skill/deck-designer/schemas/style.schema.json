@@ -552,6 +552,9 @@
             "household": {
               "type": "number"
             },
+            "polish": {
+              "type": "number"
+            },
             "links": {
               "type": "number"
             },

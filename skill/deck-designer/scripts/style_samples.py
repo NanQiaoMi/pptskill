@@ -5617,6 +5617,77 @@ def _flagship_cutaway_media(style: dict[str, Any], sample: SampleContent) -> str
 
 
 
+def _nacre_ground(*clear: tuple[float, float, float, float]) -> str:
+    import nacre_shapes as na  # noqa: PLC0415 - only this style draws with it
+
+    ink = na.Inlay()
+    na.dust(ink, (0, 0, 1280, 720), 110, 3, clear=clear)
+    return _group("back-dust", (0, 0, 1280, 720), "\n".join(ink.paths()), extra_attrs='data-pptx-role="decoration"')
+
+
+def _flagship_nacre_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import nacre_shapes as na  # noqa: PLC0415 - only this style draws with it
+
+    p, ink = _palette(style), na.Inlay(6)
+    for size, rows in ((88, 2), (72, 3), (60, 4), (50, 6)):
+        title = _wrap_text(sample.title, 430, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 430, size, max_lines=rows)
+    step, subtitle = size * 1.3, _wrap_text(sample.subtitle, 430, 28, max_lines=2)
+    top = 300 - step * (len(title) - 1) / 2
+    below = top + step * (len(title) - 1) + 76
+    na.abalone(ink, 952, 402, 1.48, -0.28)
+    parts = [
+        _nacre_ground((40, top - size, 480, below - top + size + 80)),
+        _group("back-shell", (490, 0, 790, 720), "\n".join(ink.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, top - size, 446, step * (len(title) - 1) + size * 1.4), _text_lines(60, top, size, p["text"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (56, below - 30, 440, 40 * len(subtitle) + 4), _text_lines(60, below, 28, p["accent"], subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_nacre_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "One petal is one day. Sample figures" if english else "一瓣是一天；示例数据，仅用于比较风格"
+    names, unit = (("Waiting", "At work"), "d") if english else (("等", "动手"), "天")
+    for size, rows in ((56, 3), (48, 4), (42, 6)):
+        title = _wrap_text(sample.points[0] or sample.content_heading, 390, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title):
+            break
+    top = 330 - size * 1.35 * (len(title) - 1) / 2
+    parts = [
+        _nacre_ground((40, 40, 1200, 660)),
+        _group("headline", (56, top - size, 450, size * 1.35 * (len(title) - 1) + size * 1.4), _text_lines(60, top, size, p["text"], title, line_step=size * 1.35, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="lid", id="lid-diagram", box=[510, 60, 730, 560], unit=unit, focus=names[1], size=26, items=[{"name": names[0], "value": 31}, {"name": names[1], "value": 9}]),
+        _group("footer", (56, 664, 900, 36), _text(60, 690, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_nacre_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import nacre_shapes as na  # noqa: PLC0415 - only this style draws with it
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title, last, ink = _wrap_text(sample.content_heading, 1130, 56, max_lines=2), len(points) - 1, na.Inlay(9)
+    top = 190 if len(title) == 1 else 256
+    step = (690 - top) / 3
+    for i in range(len(points)):  # the same box: bare, lacquered, shining
+        na.casket(ink, 66, top + step * i + 116, 116, 98, 3 if i == last else i)
+    parts = [
+        _nacre_ground((40, 30, 1200, 660)),
+        _group("back-boxes", (60, top - 14, 156, step * last + 136), "\n".join(ink.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, 44, 1168, 74 * len(title) + 16), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading"))),
+    ]
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 940, 32, max_lines=2)
+        first = top + step * i + 74 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (246, first - 36, 978, 44 * len(lines) + 6), _text_lines(250, first, 32, p["accent"] if i == last else p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -5653,6 +5724,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "starchart": (_flagship_starchart_cover, _flagship_starchart_data, _flagship_starchart_media),
     "porcelain": (_flagship_porcelain_cover, _flagship_porcelain_data, _flagship_porcelain_media),
     "cutaway": (_flagship_cutaway_cover, _flagship_cutaway_data, _flagship_cutaway_media),
+    "nacre": (_flagship_nacre_cover, _flagship_nacre_data, _flagship_nacre_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
