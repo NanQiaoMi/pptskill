@@ -567,6 +567,9 @@
             "storytelling": {
               "type": "number"
             },
+            "imprint": {
+              "type": "number"
+            },
             "links": {
               "type": "number"
             },

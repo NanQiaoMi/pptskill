@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "deck": "m23-cyanotype-case-study",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-26T11:55:20Z",
+      "reviewer": "agent",
+      "notes": "M23 cyanotype 首轮；作者自评，打分前按截图和自动检查改过第 2、3、4、5、6 页",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m23/cc/case-study/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "cyanotype/cover-hero",
+        "02_client": "cyanotype/big-kpi",
+        "03_problem": "cyanotype/data-spotlight",
+        "04_root_causes": null,
+        "05_solution": null,
+        "06_results": null,
+        "07_voice": null,
+        "08_renewal": "cyanotype/big-kpi",
+        "09_next": "cyanotype/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "灯泡最亮，先看到它"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边蓝底很空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与副标题左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "88px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有蓝和白"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "灯泡就是这家仓库的办法"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "影子与范例同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处一眼看懂"
+            }
+          },
+          "overall_note": "均分 5.00。优势：灯泡最亮，先看到它；短板：灯泡最亮，先看到它。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "灯泡最亮，先看到它"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_client": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "大大的 9 先看到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右边六张贴得略紧，左下留空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题、说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有蓝和白"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "六张是六座仓库，东西是示意"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "纸和毛边与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：大大的 9 先看到；短板：右边六张贴得略紧，左下留空。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "大大的 9 先看到"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_problem": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "12 和十二个白格同时看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "格子铺满是有意的"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "数字与说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "190、48、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "白只给错单"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一千格真的画出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "蓝底与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "白格后排看得清"
+            }
+          },
+          "overall_note": "均分 5.00。优势：12 和十二个白格同时看到；短板：12 和十二个白格同时看到。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "12 和十二个白格同时看到"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_root_causes": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "三张分量接近，没有特别突出的"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "三张之间略紧"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三栏左边对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、44、26px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "都用半蓝，表示看不清"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "虚影讲得通，叠着的衬衫略绕"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "虚影与第 6 页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.62。优势：三栏左边对齐；短板：三张分量接近，没有特别突出的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三张分量接近，没有特别突出的"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_solution": {
+          "archetype": "callout-focus",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "灯和它照亮的货架先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左图右文留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三行左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、44、26px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有蓝和白"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "一张图讲三招，条码偏小"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "衬衫与别页一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "条码在后排看不清，靠文字补"
+            }
+          },
+          "overall_note": "均分 4.75。优势：灯和它照亮的货架先看到；短板：一张图讲三招，条码偏小。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "灯和它照亮的货架先看到"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_results": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "0.1% 最大"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右边三行略满"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "两张纸与两个数各自对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "96、56、26px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "1.2% 用浅一档的蓝"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "同一件衬衫从虚到实"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与第 4 页呼应"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：0.1% 最大；短板：右边三行略满。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "0.1% 最大"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_voice": {
+          "archetype": "pull-quote",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "引语和衬衫左右呼应"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "四周全蓝"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "两行引语左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "60、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有白和浅蓝"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一件工作服代表新人，不画真人"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "衬衫与别页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：引语和衬衫左右呼应；短板：引语和衬衫左右呼应。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "引语和衬衫左右呼应"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_renewal": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "数字 2 与两把白钥匙同时看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边行距开阔"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三行左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、22px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "淡影只给走掉的一家"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一把钥匙一家，照实画了走的那家"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "钥匙与第 2 页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：数字 2 与两把白钥匙同时看到；短板：数字 2 与两把白钥匙同时看到。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "数字 2 与两把白钥匙同时看到"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_next": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题最亮，空着的那张其次"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上下都空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "最浅的蓝只给空纸"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "还没晒的纸就是还没做的事"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "晾绳与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题最亮，空着的那张其次；短板：标题最亮，空着的那张其次。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题最亮，空着的那张其次"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 9,
+        "passing_slides": 9,
+        "failing_slides": 0,
+        "deck_avg": 4.89,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

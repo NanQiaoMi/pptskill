@@ -5965,6 +5965,70 @@ def _flagship_puppet_media(style: dict[str, Any], sample: SampleContent) -> str:
 
 
 
+def _flagship_cyanotype_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import cyanotype_shapes as cy  # noqa: PLC0415 - only this style draws with it
+
+    for size, rows in ((92, 2), (76, 3), (62, 4), (52, 5), (44, 6)):
+        title = _wrap_text(sample.title, 440, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 440, size, max_lines=rows)
+    step, subtitle = size * 1.28, _wrap_text(sample.subtitle, 420, 28, max_lines=2)
+    first = 360 - (step * (len(title) - 1) + 44 + 40 * len(subtitle)) / 2 + size * 0.40
+    below = first + step * (len(title) - 1) + size * 0.4 + 52
+    blue, things, box = cy.Print(), cy.Print(), (36, 26, 1206, 673.5)
+    cy.coat(blue, (20, 20, 1240, 680))
+    cy.lay(blue, "fern", 1150, 790, 640, cy.GHOST, turn=0.12, flip=True, box=(36, 26, 1176, 673.5))
+    cy.lay(things, "umbel", 1050, 770, 650, cy.SOFT, box=box)
+    cy.lay(things, "fern", 846, 760, 640, turn=-0.10, box=box)
+    cy.lay(things, "ginkgo", 1112, 674, 210, turn=-0.12, box=box)
+    parts = [
+        _group("back-coat", (0, 0, 1280, 720), "\n".join(blue.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("back-plants", (600, 40, 640, 660), "\n".join(things.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (96, first - size, 500, step * (len(title) - 1) + size * 1.4), _text_lines(100, first, size, cy.WHITE, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (96, below - 32, 500, 40 * len(subtitle) + 4), _text_lines(102, below, 28, cy.SOFT, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_cyanotype_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "As high as its number. Sample figures" if english else "影子多高，数就多大；示例数据，仅用于比较风格"
+    names, unit = (("March", "April", "May", "June"), "cm") if english else (("三月", "四月", "五月", "六月"), "厘米")
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 74
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 16), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="fronds", id="fronds-diagram", box=[60, top, 1160, 648 - top], unit=unit, focus=names[-1], items=[{"name": n, "value": v} for n, v in zip(names, (12, 26, 41, 58))]),
+        _group("footer", (56, 664, 900, 36), _text(60, 690, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_cyanotype_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import cyanotype_shapes as cy  # noqa: PLC0415 - only this style draws with it
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 176 if len(title) == 1 else 246
+    step = (690 - top) / 3
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 16), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    prints = cy.Print()
+    for i in range(len(points)):  # one small sheet for each point
+        cy.coat(prints, (60, top + step * i, 210, step - 22), seed=30 + i, rag=8)
+    with prints.apart():
+        for i, kind in zip(range(len(points)), ("ginkgo", "sprig", "feather")):
+            cy.lay(prints, kind, 165, top + step * i + step - 34, step - 46, fine=False)
+    parts.append(_group("back-prints", (56, top - 4, 220, step * len(points) - 10), "\n".join(prints.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 900, 32, max_lines=2)
+        first = top + step * i + (step - 22) / 2 + 11 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (306, first - 36, 918, 44 * len(lines) + 6), _text_lines(310, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -6006,6 +6070,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "marble": (_flagship_marble_cover, _flagship_marble_data, _flagship_marble_media),
     "tenon": (_flagship_tenon_cover, _flagship_tenon_data, _flagship_tenon_media),
     "puppet": (_flagship_puppet_cover, _flagship_puppet_data, _flagship_puppet_media),
+    "cyanotype": (_flagship_cyanotype_cover, _flagship_cyanotype_data, _flagship_cyanotype_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

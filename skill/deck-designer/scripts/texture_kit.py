@@ -111,6 +111,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "beam", "box": [...], "unit": "天", "items": [{"name": "需求", "value": 4}, …]}   # 2–5 stages as one timber in pieces: a piece is as long as its number, red where it meets the next
     {"material": "fit", "box": [...], "items": [{"name": "接口对齐", "value": 60}]}   # 1–3 joints; the tenon is that percentage of the way in, what is still out is red
     {"material": "pegs", "box": [...], "count": 36, "done": 30}   # one peg is one, up to 60; those not done are open holes
+    {"material": "exposure", "box": [...], "unit": "分", "items": [{"name": "", "value": 2}, {"name": "", "value": 16}]}   # 2–5 strips of one sun print: a strip is as wide as its number and as blue, one fern lies across them all
+    {"material": "fronds", "box": [...], "unit": "%", "focus": "四月", "items": [{"name": "一月", "value": 12}, …]}   # 2–5 ferns on one sun print, each as high as its number; "as" picks another thing (fern, umbel, sprig, feather, key, bottle, bulb …)
+    {"material": "pressed", "box": [...], "count": 36, "done": 30}   # one white shadow is one, up to 60; those not done are only a faint trace; "as" picks one thing for all
     {"material": "troupe", "box": [...], "unit": "人", "items": [{"name": "第一年", "value": 1200}, {"name": "第三年", "value": 8600, "as": "rooster"}]}   # 2–4 shadow puppets on one stage, each as tall as its number; "as" picks the character (chick, hen, rooster, general, elder, keeper)
     {"material": "lanterns", "box": [...], "count": 18, "done": 16}   # one lantern is one, up to 40; those not done are not lit
     {"material": "audience", "box": [...], "count": 1200}   # one head is one person, up to 1500
@@ -5163,6 +5166,107 @@ def draw_audience(s: Sheet) -> None:
     s.parts += stage.paths()
 
 
+# ---------------------------------------------------------------- sun prints
+
+
+def draw_exposure(s: Sheet) -> None:
+    """The longer something went on, the clearer it is: strips as wide as their number, bluer with every one."""
+    import cyanotype_shapes as cy  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, unit = s.raw.get("items"), str(s.raw.get("unit") or "")
+    if not isinstance(items, list) or not 2 <= len(items) <= 5:
+        raise TextureError("items 要是 2–5 格，每格有 value，name 可以不写")
+    pairs, size = [_strip_label(item, ("value",), "items") for item in items], s.number("size", 28, 24, 40)
+    values = [v[0] for _, v in pairs]
+    if min(values) <= 0:
+        raise TextureError("每一格都要大于 0")
+    x, y, w, h = s.box
+    named = any(name for name, _ in pairs)
+    below = size * (2.9 if named else 1.5)
+    if w < 400 or h - below < 120:
+        raise TextureError("box 太小；宽至少 400，高至少 200")
+    words = [f"{_amount(v)}{' ' + unit if unit else ''}" for v in values]
+    if any(max(text_width(word, size, bold=True), text_width(name, size, bold=True)) > w * v / sum(values) for word, (name, _), v in zip(words, pairs, values)):
+        raise TextureError("有一格太窄，写不下它的字；缩短名字，或者把太小的数合并")
+    paper = cy.Print()
+    strips = cy.exposure(paper, values, (x, y, w, h - below))
+    s.parts += paper.paths()
+    for (a, _, wide, _), word, (name, _) in zip(strips, words, pairs):
+        s.text(a + wide / 2, y + h - below + size * 1.2, word, size, s.accent if name and name == s.raw.get("focus") else s.theme.text, 900, "middle")
+        if name:
+            s.text(a + wide / 2, y + h - below + size * 2.5, name, size, s.theme.text, 700, "middle")
+
+
+def draw_fronds(s: Sheet) -> None:
+    """A few numbers as things laid on one sheet: how high each is, is its number."""
+    import cyanotype_shapes as cy  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, unit, focus = s.raw.get("items"), str(s.raw.get("unit") or ""), s.raw.get("focus")
+    if not isinstance(items, list) or not 2 <= len(items) <= 5:
+        raise TextureError("items 要是 2–5 个，每个有 name 和 value")
+    pairs, size = [_strip_label(item, ("value",), "items") for item in items], s.number("size", 28, 24, 40)
+    kinds = [str(item.get("as") or s.raw.get("as") or "fern") for item in items]
+    values = [v[0] for _, v in pairs]
+    if any(kind not in cy.KINDS for kind in kinds):
+        raise TextureError(f"as 要是 {'、'.join(cy.KINDS)} 之一")
+    if min(values) <= 0 or min(values) < max(values) * 0.12:
+        raise TextureError("每个数都要大于 0，最小的不低于最大的百分之十二，否则影子小到看不清")
+    x, y, w, h = s.box
+    big = size * 1.3
+    below, room = big * 1.2 + size * 1.5, (w - 72) / len(items)
+    words = [f"{_amount(v)}{' ' + unit if unit else ''}" for v in values]
+    if any(max(text_width(word, big, bold=True), text_width(name, size, bold=True)) > room - 8 for word, (name, _) in zip(words, pairs)):
+        raise TextureError("名字太长或 box 太窄，字会叠在一起")
+    k = min((h - below - 44) / max(values), *((room - 14) / cy.width(kind, v) for kind, v in zip(kinds, values)))
+    if max(values) * k < 130 or w < 300:
+        raise TextureError("box 太小；宽至少 300，高至少 260")
+    paper, deep = cy.Print(), h - below - 6
+    cy.coat(paper, (x, y, w, deep), seed=7, rag=12)
+    floor = y + deep - (deep - max(values) * k) / 2
+    with paper.apart():
+        for i, (kind, v) in enumerate(zip(kinds, values)):
+            cy.lay(paper, kind, x + 36 + room * (i + 0.5), floor, v * k, cy.WHITE if focus in (None, pairs[i][0]) else cy.LIGHT, fine=v * k > 200)
+    s.parts += paper.paths()
+    for i, (name, _) in enumerate(pairs):
+        middle = x + 36 + room * (i + 0.5)
+        s.text(middle, y + deep + big * 1.15, words[i], big, s.theme.text, 900, "middle")
+        s.text(middle, y + deep + big * 1.15 + size * 1.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_pressed(s: Sheet) -> None:
+    """Something to count one by one: a white shadow is one, a faint one is still to come."""
+    import cyanotype_shapes as cy  # noqa: PLC0415
+
+    count, only = s.raw.get("count"), s.raw.get("as")
+    done = s.raw.get("done", count)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, done)) or not 1 <= count <= 60 or not 0 <= done <= count:
+        raise TextureError("count 是一共几枚（1–60），done 是晒好几枚，都要是整数")
+    if only is not None and only not in cy.KINDS:
+        raise TextureError(f"as 要是 {'、'.join(cy.KINDS)} 之一")
+    x, y, w, h = s.box
+    if w < 160 or h < 120:
+        raise TextureError("box 太小；宽至少 160，高至少 120")
+    inside = (w - 64, h - 28)
+    fits = [(min(inside[0] / c, inside[1] / math.ceil(count / c) / 1.25), c) for c in range(1, count + 1)]
+    cell, columns = max((q for q in fits if q[0] >= max(fits)[0] * 0.8), key=lambda q: (-(-count % q[1]) / q[1], q[0]))
+    if cell < 34:
+        raise TextureError("box 放不下这么多枚；放大一些，或者写明一枚代表几个")
+    cell, rows = min(cell, 260.0), math.ceil(count / columns)
+    paper = cy.Print()
+    cy.coat(paper, (x, y, w, h), seed=9, rag=12)
+    kinds = [str(only)] if only else ["fern", "ginkgo", "sprig", "umbel", "feather"]
+    with paper.apart():
+        for i in range(count):
+            column, row = i % columns, i // columns
+            kind = kinds[(column * 2 + row) % len(kinds)]
+            high = min(cell * 1.02, (cell - 8) / cy.width(kind, 1.0, fine=count <= 6))
+            foot = y + h / 2 + (row - rows / 2 + 0.5) * cell * 1.25 + high / 2
+            cy.lay(paper, kind, x + w / 2 + (column - columns / 2 + 0.5) * cell, foot, high, cy.WHITE if i < done else cy.MIDDLE, fine=count <= 6)
+    s.parts += paper.paths()
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
     "scissor": draw_scissor, "ridges": draw_ridges, "calm": draw_calm, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
@@ -5180,6 +5284,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "lid": draw_lid, "polish": draw_polish, "tesserae": draw_tesserae,
     "waves": draw_waves, "draught": draw_draught, "adrift": draw_adrift,
     "beam": draw_beam, "fit": draw_fit, "pegs": draw_pegs,
+    "exposure": draw_exposure, "fronds": draw_fronds, "pressed": draw_pressed,
     "troupe": draw_troupe, "lanterns": draw_lanterns, "audience": draw_audience,
     "bloom": draw_bloom, "combed": draw_combed, "papers": draw_papers,
     "stream": draw_stream, "confluence": draw_confluence,
@@ -5316,6 +5421,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "beam": ("三十天的梁，四段接成", {"unit": "天", "focus": "开发", "box": [100, 130, 1080, 480], "items": [{"name": "需求", "value": 4}, {"name": "设计", "value": 6}, {"name": "开发", "value": 14}, {"name": "测试", "value": 6}]}),
     "fit": ("三处接口，装到哪一步了", {"box": [80, 100, 1120, 520], "items": [{"name": "登录", "value": 100}, {"name": "支付", "value": 60}, {"name": "消息", "value": 0}]}),
     "pegs": ("三十六处接口，接好三十处", {"count": 36, "done": 30, "box": [160, 60, 960, 600]}),
+    "exposure": ("晒得越久，影子越清楚", {"unit": "分", "box": [60, 120, 1160, 480], "items": [{"value": 2}, {"value": 4}, {"value": 8}, {"value": 16}]}),
+    "fronds": ("四个月，一个月比一个月高", {"unit": "厘米", "focus": "六月", "box": [100, 50, 1080, 620], "items": [{"name": "三月", "value": 12}, {"name": "四月", "value": 26}, {"name": "五月", "value": 41}, {"name": "六月", "value": 58}]}),
+    "pressed": ("三十六枚，晒好了三十枚", {"count": 36, "done": 30, "box": [160, 50, 960, 620]}),
     "troupe": ("三年的观众，一年比一年多", {"unit": "人", "focus": "第三年", "box": [60, 80, 1160, 580], "items": [{"name": "第一年", "value": 1200}, {"name": "第二年", "value": 3400}, {"name": "第三年", "value": 8600}]}),
     "lanterns": ("十八场戏，演完十六场", {"count": 18, "done": 16, "box": [160, 50, 960, 620]}),
     "audience": ("三百二十个人坐在台下", {"count": 320, "box": [80, 200, 1120, 460]}),

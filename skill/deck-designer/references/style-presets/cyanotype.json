@@ -1,0 +1,187 @@
+{
+  "name": "蓝晒",
+  "description": "像一张晒出来的蓝图：压过的地方留白，晒得越久蓝得越深；东西拿走了，影子留下来。",
+  "preset": "cyanotype",
+  "tier": "flagship",
+  "dna_doc": "references/styles/cyanotype.md",
+  "engine": {
+    "visual_style": "vintage-poster",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#F2EEE2",
+    "text": "#0E2F52",
+    "muted": "#3F5E79",
+    "accent": "#123F6D",
+    "surface": "#C6D8E4",
+    "border": "#B9CBD6"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Serif SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 28,
+    "roles": {
+      "display": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.28,
+        "size_px": 92
+      },
+      "heading": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.35,
+        "size_px": 52
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 500,
+        "size_px": 28,
+        "line_height": 1.45
+      },
+      "numeric": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.0,
+        "size_px": 216
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 400,
+        "size_px": 22,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "刷上去的一片深蓝，左右毛边；压在上面的东西只留白色的影子，透光的是半蓝；内容页是暖白的纸；不用渐变、投影、圆角卡片",
+  "image_direction": "A cyanotype photogram of the real subject from the material: only its flat white silhouette left on deep Prussian blue (#123F6D), glass parts half blue, crisp edges where it was pressed flat, brushed ragged edges of the blue at left and right on plain warm paper (#F2EEE2), large empty blue around it, only blue and white, no other colour, no lettering, not a copy of any historical print or any named artist's work.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "压过的地方留白",
+    "晒得越久，蓝得越深",
+    "一格多宽，就晒了多久",
+    "没压紧，影子就虚",
+    "只有蓝和白"
+  ],
+  "forbidden": [
+    "禁止第三种颜色",
+    "禁止影子的高度、格子的宽度和标的数对不上",
+    "禁止给影子加明暗、体积和投影",
+    "禁止用蓝的深浅区分类别",
+    "禁止什么题材都用蕨叶",
+    "禁止照抄任何一张历史蓝晒或某位作者的作品",
+    "禁止正文小于 26px、注脚小于 22px"
+  ],
+  "motion_language": "claude",
+  "reference_images": [],
+  "kit": {
+    "order": 41,
+    "summary": "一张晒出来的蓝图：压过的地方留白，晒得越久蓝得越深，适合标本档案、影像、田野手记和安静的观点",
+    "chart": {
+      "context": "#8AB0CB",
+      "context_line": "#3B74A5",
+      "context_ramp": [
+        "#D7E3EA",
+        "#C6D8E4",
+        "#A8C4D8",
+        "#8AB0CB"
+      ],
+      "bar_max": 48.0,
+      "rx": 0.0,
+      "focus_size": 36.0,
+      "line_width": 3.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 1.5,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "ring",
+      "link_width": 3
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: cyanotype photograms, flat white silhouettes on deep Prussian blue with brushed ragged edges, plain warm paper around, only blue and white, no lettering",
+    "recommend": {
+      "polish": -2,
+      "credit": -0.5,
+      "case-study": 0.5,
+      "exec-report": -2,
+      "keynote": 0.5,
+      "few-numbers": 0.5,
+      "some-data": -0.5,
+      "dense-data": -2.5,
+      "formal": -3,
+      "history": 0.5,
+      "mend": -0.5,
+      "culture": 0.5,
+      "growth": -1,
+      "gala": -2,
+      "product-launch": -0.5,
+      "training": -0.5,
+      "tech-talk": -1.5,
+      "pitch": -0.5,
+      "game": -2,
+      "howto": -1.5,
+      "young": -1,
+      "school": -1,
+      "community": -1,
+      "people": -0.5,
+      "service": -0.5,
+      "process": -0.5,
+      "method": -0.5,
+      "change": 0.5,
+      "modules": -0.5,
+      "origin": -0.5,
+      "funnel": -0.5,
+      "deviation": -0.5,
+      "nature": 0.5,
+      "single": 0,
+      "rhythm": -0.5,
+      "inward": -0.5,
+      "ranking": -0.5,
+      "vessel": -2,
+      "household": -2,
+      "links": 0,
+      "tone-reflective": 1,
+      "tone-warm": 0,
+      "tone-dramatic": -0.5,
+      "tone-instructional": -0.5,
+      "tone-rigorous": -1,
+      "quotes": 0,
+      "no-images": 1,
+      "concentration": -0.5,
+      "shares": -1,
+      "swell": -2,
+      "bookcraft": -1.5,
+      "joinery": -1.5,
+      "storytelling": -1.5,
+      "imprint": 6
+    }
+  }
+}
