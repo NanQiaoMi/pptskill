@@ -111,6 +111,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "beam", "box": [...], "unit": "天", "items": [{"name": "需求", "value": 4}, …]}   # 2–5 stages as one timber in pieces: a piece is as long as its number, red where it meets the next
     {"material": "fit", "box": [...], "items": [{"name": "接口对齐", "value": 60}]}   # 1–3 joints; the tenon is that percentage of the way in, what is still out is red
     {"material": "pegs", "box": [...], "count": 36, "done": 30}   # one peg is one, up to 60; those not done are open holes
+    {"material": "troupe", "box": [...], "unit": "人", "items": [{"name": "第一年", "value": 1200}, {"name": "第三年", "value": 8600, "as": "rooster"}]}   # 2–4 shadow puppets on one stage, each as tall as its number; "as" picks the character (chick, hen, rooster, general, elder, keeper)
+    {"material": "lanterns", "box": [...], "count": 18, "done": 16}   # one lantern is one, up to 40; those not done are not lit
+    {"material": "audience", "box": [...], "count": 1200}   # one head is one person, up to 1500
     {"material": "bloom", "box": [...], "unit": "%", "items": [{"name": "修旧书", "value": 46}, …]}   # 2–5 shares as one flower of marbled colour: every colour covers exactly its share, the first outermost; "legend": "right" or "none"
     {"material": "combed", "box": [...], "items": [{"name": "排好序的", "value": 60}]}   # 1–3 papers; the comb has gone that percentage of the way, the rest is still loose drops
     {"material": "papers", "box": [...], "count": 12, "done": 9}   # one small paper is one, up to 40; those not done are blank
@@ -5075,6 +5078,91 @@ def draw_pegs(s: Sheet) -> None:
     s.parts += wood.paths()
 
 
+# ---------------------------------------------------------------- shadow puppets
+
+
+def draw_troupe(s: Sheet) -> None:
+    """A few numbers as characters on one stage: how tall each stands is its number."""
+    import puppet_shapes as pp  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, unit = s.raw.get("items"), str(s.raw.get("unit") or "")
+    if not isinstance(items, list) or not 2 <= len(items) <= 4:
+        raise TextureError("items 要是 2–4 个角色，每个有 name 和 value")
+    pairs, size = [_strip_label(item, ("value",), "items") for item in items], s.number("size", 28, 24, 40)
+    values = [v[0] for _, v in pairs]
+    if min(values) <= 0 or min(values) < max(values) * 0.1:
+        raise TextureError("每个数都要大于 0，最小的不低于最大的十分之一，否则小到看不清")
+    order = sorted(range(len(values)), key=lambda i: values[i])
+    usual = dict(zip(order, ("chick", "hen", "rooster", "general")[-len(order):] if len(order) == 4 else ("chick", "hen", "rooster")[-len(order):]))
+    cast = [str(item.get("as") or usual[i]) for i, item in enumerate(items)]
+    if any(name not in pp.CAST for name in cast):
+        raise TextureError(f"as 要是 {'、'.join(pp.CAST)} 之一")
+    x, y, w, h = s.box
+    big = size * 1.3
+    below, gap = big * 1.2 + size * 1.5, size * 0.9
+    words = [f"{_amount(v)}{' ' + unit if unit else ''}" for v in values]
+    written = [max(text_width(word, big, bold=True), text_width(name, size, bold=True)) for word, (name, _) in zip(words, pairs)]
+    room = lambda k: [max(pp.width(name, v * k), wide) for name, v, wide in zip(cast, values, written)]  # noqa: E731
+    k = (h - below - 8) / max(values)
+    for _ in range(60):
+        if sum(room(k)) + gap * (len(values) + 1) <= w:
+            break
+        k *= 0.95
+    if sum(room(k)) + gap * (len(values) + 1) > w or max(values) * k < 150:
+        raise TextureError("box 放不下这些角色；宽至少 400、高至少 260，或者缩短名字")
+    slots = room(k)
+    spare = (w - sum(slots)) / (len(slots) + 1)
+    floor = y + (h - below - 8 - max(values) * k) / 2 + max(values) * k
+    stage, left = pp.Stage(), x
+    stage.rect(x, floor, w, 8, pp.WOOD)
+    for i, (name, v, slot) in enumerate(zip(cast, values, slots)):
+        left += spare
+        pp.place(stage, name, left + slot / 2, floor, v * k)
+        s.text(left + slot / 2, floor + 8 + big * 1.1, words[i], big, s.accent if pairs[i][0] == s.raw.get("focus") else s.theme.text, 900, "middle")
+        s.text(left + slot / 2, floor + 8 + big * 1.1 + size * 1.3, pairs[i][0], size, s.theme.text, 700, "middle")
+        left += slot
+    s.parts[:0] = stage.paths()
+
+
+def draw_lanterns(s: Sheet) -> None:
+    """Something to count one by one: a lit lantern is one done, a dark one is still to come."""
+    import puppet_shapes as pp  # noqa: PLC0415
+
+    count = s.raw.get("count")
+    done = s.raw.get("done", count)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, done)) or not 1 <= count <= 40 or not 0 <= done <= count:
+        raise TextureError("count 是一共几盏（1–40），done 是亮了几盏，都要是整数")
+    x, y, w, h = s.box
+    r, columns = pp.rows_of(count, w, h, 2.4, 3.7)
+    r = min(r, 90.0)
+    if r < 17:
+        raise TextureError("box 放不下这么多灯笼；放大一些，或者写明一盏代表几个")
+    rows = math.ceil(count / columns)
+    top, stage = y + (h - rows * r * 3.7) / 2, pp.Stage()
+    for i in range(rows):
+        line, inside = top + i * r * 3.7, min(columns, count - i * columns)
+        stage.rect(x + w / 2 - columns * r * 1.2, line, columns * r * 2.4, max(3.0, r * 0.12), pp.WOOD)
+        for j in range(inside):
+            pp.lantern(stage, x + w / 2 + (j + 0.5 - columns / 2) * r * 2.4, line + r * 1.55, r, lit=i * columns + j < done)
+    s.parts += stage.paths()
+
+
+def draw_audience(s: Sheet) -> None:
+    """How many people that is: every head is one."""
+    import puppet_shapes as pp  # noqa: PLC0415
+
+    count = s.raw.get("count")
+    if isinstance(count, bool) or not isinstance(count, int):
+        raise TextureError("count 是几个人（1–1500），要是整数")
+    stage = pp.Stage()
+    try:
+        pp.audience(stage, count, tuple(s.box), s.theme.text)
+    except pp.PuppetError as error:
+        raise TextureError(str(error)) from error
+    s.parts += stage.paths()
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
     "scissor": draw_scissor, "ridges": draw_ridges, "calm": draw_calm, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
@@ -5092,6 +5180,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "lid": draw_lid, "polish": draw_polish, "tesserae": draw_tesserae,
     "waves": draw_waves, "draught": draw_draught, "adrift": draw_adrift,
     "beam": draw_beam, "fit": draw_fit, "pegs": draw_pegs,
+    "troupe": draw_troupe, "lanterns": draw_lanterns, "audience": draw_audience,
     "bloom": draw_bloom, "combed": draw_combed, "papers": draw_papers,
     "stream": draw_stream, "confluence": draw_confluence,
 }
@@ -5227,6 +5316,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "beam": ("三十天的梁，四段接成", {"unit": "天", "focus": "开发", "box": [100, 130, 1080, 480], "items": [{"name": "需求", "value": 4}, {"name": "设计", "value": 6}, {"name": "开发", "value": 14}, {"name": "测试", "value": 6}]}),
     "fit": ("三处接口，装到哪一步了", {"box": [80, 100, 1120, 520], "items": [{"name": "登录", "value": 100}, {"name": "支付", "value": 60}, {"name": "消息", "value": 0}]}),
     "pegs": ("三十六处接口，接好三十处", {"count": 36, "done": 30, "box": [160, 60, 960, 600]}),
+    "troupe": ("三年的观众，一年比一年多", {"unit": "人", "focus": "第三年", "box": [60, 80, 1160, 580], "items": [{"name": "第一年", "value": 1200}, {"name": "第二年", "value": 3400}, {"name": "第三年", "value": 8600}]}),
+    "lanterns": ("十八场戏，演完十六场", {"count": 18, "done": 16, "box": [160, 50, 960, 620]}),
+    "audience": ("三百二十个人坐在台下", {"count": 320, "box": [80, 200, 1120, 460]}),
     "bloom": ("一年的活，快一半是修旧书", {"unit": "%", "box": [160, 50, 960, 620], "items": [{"name": "修旧书", "value": 46}, {"name": "订家谱", "value": 27}, {"name": "做本子", "value": 18}, {"name": "裱字画", "value": 9}]}),
     "combed": ("梳到哪里，齐到哪里", {"box": [120, 70, 1040, 600], "items": [{"name": "三月", "value": 35}, {"name": "六月", "value": 80}]}),
     "papers": ("十二张里，做好九张", {"count": 12, "done": 9, "box": [160, 50, 960, 620]}),

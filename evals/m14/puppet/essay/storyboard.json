@@ -1,0 +1,589 @@
+{
+  "deck": "m23-puppet-essay",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "claude",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "好软件应该在该停的地方让人停下来。",
+      "content_units": [
+        "u23"
+      ],
+      "fit_reason": "幕布亮了，老师傅握着刻刀站在灯前。",
+      "content": {
+        "headline": "慢一点的工具",
+        "support": [
+          "好软件，应该让你停下来"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "subtitle"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default",
+        "why": "开场"
+      },
+      "notes": "先看这位老师傅，他手里的刀不快。",
+      "copy": {
+        "headline": "慢一点的工具",
+        "hero": "慢一点",
+        "support": [
+          "好软件，应该让你停下来"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "慢一点",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "幕布亮了，老师傅握着刻刀站在灯前"
+      }
+    },
+    {
+      "id": "02_speed",
+      "role": "content",
+      "archetype": "statement",
+      "message": "过去十年，软件行业几乎只追求快，把停顿当成流失。",
+      "content_units": [
+        "u03",
+        "u05"
+      ],
+      "fit_reason": "大公鸡跑过台面，身后拖着三道影子。",
+      "content": {
+        "headline": "过去十年，只求一个快",
+        "support": [
+          "每一次停顿，都当成要流失"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "detail"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "detail",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default",
+        "why": "先说现状"
+      },
+      "notes": "我们把摩擦当成敌人，一路往前跑。",
+      "copy": {
+        "headline": "过去十年，只求一个快",
+        "hero": "快",
+        "support": [
+          "每一次停顿，都当成要流失"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "快",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "大公鸡跑过台面，身后拖着三道影子"
+      }
+    },
+    {
+      "id": "03_craftsman",
+      "role": "content",
+      "archetype": "pull-quote",
+      "message": "“工具太顺手的时候，手就不思考了。”",
+      "content_units": [
+        "u09",
+        "u08"
+      ],
+      "fit_reason": "暗场里只剩一圈灯，老师傅站在灯下。",
+      "content": {
+        "headline": "工具太顺手的时候，手就不思考了",
+        "support": [
+          "做了三十年家具的老师傅"
+        ]
+      },
+      "hierarchy": [
+        "quote",
+        "elder-diagram",
+        "source"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "quote",
+            "role": "hero"
+          },
+          {
+            "id": "elder-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "source",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "停一下，听老师傅说"
+      },
+      "notes": "正是那一点阻力，让他感觉到木纹的走向。",
+      "copy": {
+        "headline": "工具太顺手的时候，手就不思考了",
+        "hero": "手就不思考了",
+        "support": [
+          "做了三十年家具的老师傅"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "手就不思考了",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "暗场里只剩一圈灯，老师傅站在灯下"
+      }
+    },
+    {
+      "id": "04_pauses",
+      "role": "content",
+      "archetype": "callout-focus",
+      "message": "撤回倒计时、确认框、代码审查，都是有意保留的摩擦。",
+      "content_units": [
+        "u10",
+        "u11"
+      ],
+      "fit_reason": "台上挂着三盏亮着的灯笼。",
+      "content": {
+        "headline": "这些停顿，是有意留下的灯",
+        "support": [
+          "撤回倒计时：邮件发出之前",
+          "确认框：文件删除之前",
+          "审查：代码提交之前"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "lanterns-diagram",
+        "point-1",
+        "point-2",
+        "point-3"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "lanterns-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "point-1",
+            "role": "supporting"
+          },
+          {
+            "id": "point-2",
+            "role": "supporting"
+          },
+          {
+            "id": "point-3",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "给出三个例子"
+      },
+      "notes": "三盏灯都挂在回不了头的地方前面。",
+      "copy": {
+        "headline": "这些停顿，是有意留下的灯",
+        "hero": "有意留下",
+        "support": [
+          "撤回倒计时：邮件发出之前",
+          "确认框：文件删除之前",
+          "审查：代码提交之前"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "有意留下",
+        "feeling": "温暖",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "台上挂着三盏亮着的灯笼"
+      }
+    },
+    {
+      "id": "05_lost",
+      "role": "content",
+      "archetype": "three-pillar",
+      "message": "一键转发、无限滚动、自动补全，各省掉了一次停顿。",
+      "content_units": [
+        "u12",
+        "u13",
+        "u14",
+        "u15"
+      ],
+      "fit_reason": "三盏灯掉在台上，全灭了。",
+      "content": {
+        "headline": "省下一步，就灭了一盏",
+        "support": [
+          "一键转发：几秒到上千人，没人核实",
+          "无限滚动：没有翻页，不知何时离开",
+          "自动补全：写完句子，也替你选了词"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "lanterns-diagram",
+        "point-1",
+        "point-2",
+        "point-3"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "lanterns-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "point-1",
+            "role": "supporting"
+          },
+          {
+            "id": "point-2",
+            "role": "supporting"
+          },
+          {
+            "id": "point-3",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "刚挂上的灯掉了"
+      },
+      "notes": "刚才挂着的三盏，掉下来了。停一下，让大家看清。",
+      "copy": {
+        "headline": "省下一步，就灭了一盏",
+        "hero": "灭了一盏",
+        "support": [
+          "一键转发：几秒到上千人，没人核实",
+          "无限滚动：没有翻页，不知何时离开",
+          "自动补全：写完句子，也替你选了词"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "灭了一盏",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "三盏灯掉在台上，全灭了"
+      }
+    },
+    {
+      "id": "06_traits",
+      "role": "content",
+      "archetype": "callout-focus",
+      "message": "好的慢只在不可逆的动作前出现、给出信息、熟手可跳过而新手不会误跳。",
+      "content_units": [
+        "u16",
+        "u18"
+      ],
+      "fit_reason": "五盏灯只亮最后一盏；小鸡看着台下的人；栏杆两边一只大公鸡一只小鸡。",
+      "content": {
+        "headline": "好的慢，有三个特征",
+        "support": [
+          "只在最后关头亮：在不可逆的动作之前，不是每一步都拦",
+          "告诉你后果：会发给多少人，不只问“确定 / 取消”",
+          "熟手能过，新手不会误过：可以跳过，但不会被意外跳过"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "trait1-diagram",
+        "point-1",
+        "trait2-diagram",
+        "point-2",
+        "trait3-diagram",
+        "point-3"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "trait1-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "point-1",
+            "role": "supporting"
+          },
+          {
+            "id": "trait2-diagram",
+            "role": "supporting"
+          },
+          {
+            "id": "point-2",
+            "role": "supporting"
+          },
+          {
+            "id": "trait3-diagram",
+            "role": "supporting"
+          },
+          {
+            "id": "point-3",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "讲怎么做才对"
+      },
+      "notes": "好的慢不是卡顿，也不是繁琐的流程。",
+      "copy": {
+        "headline": "好的慢，有三个特征",
+        "hero": "三个特征",
+        "support": [
+          "只在最后关头亮：在不可逆的动作之前，不是每一步都拦",
+          "告诉你后果：会发给多少人，不只问“确定 / 取消”",
+          "熟手能过，新手不会误过：可以跳过，但不会被意外跳过"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "三个特征",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "五盏灯只亮最后一盏；小鸡看着台下的人；栏杆两边一只大公鸡一只小鸡"
+      }
+    },
+    {
+      "id": "07_recipients",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "告诉我这封邮件会发给 1,200 人，比问“确定发送吗”有用得多。",
+      "content_units": [
+        "u18"
+      ],
+      "fit_reason": "台下坐满一千二百个人。",
+      "content": {
+        "headline": "1,200 人会收到这封邮件",
+        "support": [
+          "“确定发送吗？”不如告诉他：这么多人"
+        ]
+      },
+      "hierarchy": [
+        "number",
+        "headline",
+        "people-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "number",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "people-diagram",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "把一个例子放大"
+      },
+      "notes": "这一页真的画了一千二百个人头，发送之前先看一眼台下。",
+      "copy": {
+        "headline": "1,200 人会收到这封邮件",
+        "hero": "1,200",
+        "support": [
+          "“确定发送吗？”不如告诉他：这么多人"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "1,200",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "台下坐满一千二百个人"
+      }
+    },
+    {
+      "id": "08_question",
+      "role": "content",
+      "archetype": "statement",
+      "message": "这一步省掉之后，用户还有机会改主意吗？",
+      "content_units": [
+        "u20",
+        "u21"
+      ],
+      "fit_reason": "台子中间少了一截，小鸡停在断口边上。",
+      "content": {
+        "headline": "这一步省掉之后，还有机会改主意吗？",
+        "support": [
+          "如果没有，这一步也许不该省"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "detail"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "detail",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default",
+        "why": "把问题交给听众"
+      },
+      "notes": "设计评审时，请多问这一句。",
+      "copy": {
+        "headline": "这一步省掉之后，还有机会改主意吗？",
+        "hero": "还有机会改主意吗",
+        "support": [
+          "如果没有，这一步也许不该省"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "还有机会改主意吗",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "台子中间少了一截，小鸡停在断口边上"
+      }
+    },
+    {
+      "id": "09_closing",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "快是手艺，慢是分寸。",
+      "content_units": [
+        "u22",
+        "u23"
+      ],
+      "fit_reason": "老师傅提着一盏灯，照着刚来的小鸡。",
+      "content": {
+        "headline": "快是手艺，慢是分寸",
+        "support": [
+          "好工具，让你在该停的地方停下来"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "subtitle"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default",
+        "why": "回到开头的人"
+      },
+      "notes": "回到老师傅。他把灯提到了新来的面前。",
+      "copy": {
+        "headline": "快是手艺，慢是分寸",
+        "hero": "慢是分寸",
+        "support": [
+          "好工具，让你在该停的地方停下来"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "慢是分寸",
+        "feeling": "温暖",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "老师傅提着一盏灯，照着刚来的小鸡"
+      }
+    }
+  ]
+}

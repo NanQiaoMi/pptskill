@@ -107,6 +107,10 @@ class Scene:
         xs, ys = [p[0] for _, q in self.shapes for p in q], [p[1] for _, q in self.shapes for p in q]
         return min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys)
 
+    def meet(self, i: int, j: int) -> bool:
+        """Whether two shapes whose boxes overlap really lie on each other; asked only to join more of one colour."""
+        return True
+
     def paths(self) -> list[str]:
         def box(points: Sequence[Point]) -> tuple[float, float, float, float]:
             return min(p[0] for p in points), min(p[1] for p in points), max(p[0] for p in points), max(p[1] for p in points)
@@ -117,7 +121,7 @@ class Scene:
         boxes = [box(points) for _, points in self.shapes]
         sheet = {i: n for n, (first, last) in enumerate(self.flat) for i in range(first, last)}
         apart = lambda i, j: i in sheet and sheet[i] == sheet.get(j)  # noqa: E731
-        waits = [{j for j in range(i) if self.shapes[j][0] != self.shapes[i][0] and over(boxes[i], boxes[j]) and not apart(i, j)} for i in range(len(boxes))]
+        waits = [{j for j in range(i) if self.shapes[j][0] != self.shapes[i][0] and over(boxes[i], boxes[j]) and not apart(i, j) and self.meet(i, j)} for i in range(len(boxes))]
         left, out = set(range(len(boxes))), []
         while left:  # the colour that can place most shapes now; a shape waits for everything it lies on
             ready: dict[str, list[int]] = {}

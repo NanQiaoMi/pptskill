@@ -60,6 +60,7 @@ FLAGSHIP_NAMES = (
     "surge",
     "marble",
     "tenon",
+    "puppet",
 )
 
 LEGACY_NAMES = (
@@ -551,6 +552,20 @@ EXPECTED_FLAGSHIP = {
         "cjk": "Noto Serif SC",
         "motion": "claude",
         "dna_doc": "references/styles/tenon.md",
+    },
+    "puppet": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#F9E8C2",
+        "text": "#2A1510",
+        "muted": "#6E4A30",
+        "accent": "#B92B22",
+        "surface": "#F6D58E",
+        "border": "#D9B06A",
+        "latin": "Inter",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/puppet.md",
     },
     "ink-space": {
         "visual_style": "ink-notes",
@@ -1240,6 +1255,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "surge": False,
         "marble": False,
         "tenon": False,
+        "puppet": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

@@ -564,6 +564,9 @@
             "joinery": {
               "type": "number"
             },
+            "storytelling": {
+              "type": "number"
+            },
             "links": {
               "type": "number"
             },

@@ -5900,6 +5900,71 @@ def _flagship_tenon_media(style: dict[str, Any], sample: SampleContent) -> str:
 
 
 
+def _flagship_puppet_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import puppet_shapes as pp  # noqa: PLC0415 - only this style draws with it
+
+    p = _palette(style)
+    for size, rows in ((92, 2), (76, 3), (62, 4), (52, 5), (44, 6)):
+        title = _wrap_text(sample.title, 420, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 420, size, max_lines=rows)
+    step, subtitle = size * 1.28, _wrap_text(sample.subtitle, 380, 28, max_lines=2)
+    first = 376 - (step * (len(title) - 1) + 44 + 40 * len(subtitle)) / 2 + size * 0.40
+    below = first + step * (len(title) - 1) + size * 0.4 + 52
+    light, actor, frame = pp.Stage(), pp.Stage(), pp.Stage()
+    light.rect(0, 0, 1280, 720, pp.EDGE)
+    pp.glow(light, 820, 350, (0, 20, 1280, 680))
+    pp.rods(light, [((720, 400), (640, 720)), ((800, 420), (770, 720)), ((1050, 220), (1200, 720))], (0, 20, 1280, 680))
+    pp.place(actor, "rooster", 890, 664, 540)
+    pp.fringe(frame)
+    parts = [
+        _group("back-screen", (0, 0, 1280, 720), "\n".join(light.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("back-rooster", (540, 110, 700, 560), "\n".join(actor.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("back-frame", (0, 0, 1280, 720), "\n".join(frame.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, first - size, 480, step * (len(title) - 1) + size * 1.4), _text_lines(60, first, size, p["text"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (56, below - 32, 480, 40 * len(subtitle) + 4), _text_lines(62, below, 28, p["text"], subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_puppet_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "As tall as its number. Sample figures" if english else "身量多高，数就多大；示例数据，仅用于比较风格"
+    names, unit = (("Year 1", "Year 2", "Year 3"), "") if english else (("第一年", "第二年", "第三年"), "人")
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 74
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 16), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="troupe", id="troupe-diagram", box=[60, top, 1160, 648 - top], unit=unit, focus=names[-1], items=[{"name": n, "value": v} for n, v in zip(names, (1200, 3400, 8600))]),
+        _group("footer", (56, 664, 900, 36), _text(60, 690, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_puppet_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import puppet_shapes as pp  # noqa: PLC0415 - only this style draws with it
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 176 if len(title) == 1 else 246
+    step = (690 - top) / 3
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 16), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    lights = pp.Stage()
+    lights.rect(110, top - 8, 90, 6, pp.WOOD)
+    lights.rect(153, top - 8, 4, step * (len(points) - 1) + 20, pp.LINE)  # the lanterns hang on one cord
+    for i in range(len(points)):
+        pp.lantern(lights, 155, top + step * i + 62, 42)
+    parts.append(_group("back-lanterns", (100, top - 12, 110, step * (len(points) - 1) + 156), "\n".join(lights.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 930, 32, max_lines=2)
+        first = top + step * i + 73 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (256, first - 36, 968, 44 * len(lines) + 6), _text_lines(260, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -5940,6 +6005,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "surge": (_flagship_surge_cover, _flagship_surge_data, _flagship_surge_media),
     "marble": (_flagship_marble_cover, _flagship_marble_data, _flagship_marble_media),
     "tenon": (_flagship_tenon_cover, _flagship_tenon_data, _flagship_tenon_media),
+    "puppet": (_flagship_puppet_cover, _flagship_puppet_data, _flagship_puppet_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

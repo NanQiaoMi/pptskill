@@ -121,7 +121,7 @@ SVG 1.1 没有自动换行引擎，所有多行文本都依赖作者通过 `<tsp
 
 ---
 
-## 5. 三十九套旗舰风格字体配对表与 SVG `font-family` 写法
+## 5. 四十套旗舰风格字体配对表与 SVG `font-family` 写法
 
 > **极其重要的 CSS/SVG 语法规则（Wave 0 实测踩坑结论）**：
 > 凡是字体家族名包含**空格或数字**（尤其是 **`'Source Serif 4'`**），在 SVG `font-family` 属性中**必须使用单引号包裹**！
@@ -170,6 +170,7 @@ SVG 1.1 没有自动换行引擎，所有多行文本都依赖作者通过 `<tsp
 | **`surge`** | 海浪：墨蓝的粗宋体写在纸色的天上 | `'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif` | `'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif` | `Inter, 'Noto Sans SC', sans-serif` | 标题、数字 `900`；说明 `500–700`；注脚 `400` |
 | **`marble`** | 湖染纸：靛蓝的粗宋体写在书名签和素纸上 | `'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif` | `'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif` | `Inter, 'Noto Sans SC', sans-serif` | 标题、数字 `900`；说明 `500–700`；注脚 `400` |
 | **`tenon`** | 榫卯：墨色的粗宋体写在素纸上，不压木头 | `'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif` | `'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif` | `Inter, 'Noto Sans SC', sans-serif` | 标题、数字 `900`；说明 `500–700`；注脚 `400` |
+| **`puppet`** | 皮影：深褐的粗宋体写在幕布上，不压角色 | `'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif` | `'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif` | `Inter, 'Noto Sans SC', sans-serif` | 标题、数字 `900`；说明 `500–700`；注脚 `400` |
 | **`riso-duotone`** | 孔版双色：两墨叠印、网点、窄斜大标题 | `'Smiley Sans Oblique', 'Noto Sans SC', 'SimHei', sans-serif` | `'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif` | `'Smiley Sans Oblique', 'Noto Sans SC', sans-serif` | 得意黑一律 `400`；正文 `400`，标签可 `500`–`700` |
 
 > **光学尺寸提示**：若在自定义实验中使用 `Source Serif 4 Display`，仅限 ≥ 36px 的大标题；`< 28px` 的正文与图注一律使用正文版 `'Source Serif 4'` 或无衬线 `'Inter', 'Noto Sans SC'`，避免小号高对比衬线笔画过细发虚。
