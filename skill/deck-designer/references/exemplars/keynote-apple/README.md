@@ -32,7 +32,7 @@
 | 原型 | 构图 | 文件 | 教学要点 |
 |---|---|---|---|
 | `three-pillar` | `lead` | [SVG](three-pillar--lead.svg) · [PNG](three-pillar--lead.png) · [说明](three-pillar--lead.md) | 一主两辅：7 栏产品图 + 右侧两条细线短文 |
-| `two-column-compare` | `tilted` | [SVG](two-column-compare--tilted.svg) · [PNG](two-column-compare--tilted.png) · [说明](two-column-compare--tilted.md) | 4:8 偏重一边：右侧深色出血 + 九点照度图 |
+| `two-column-compare` | `tilted` | [SVG](two-column-compare--tilted.svg) · [PNG](two-column-compare--tilted.png) · [说明](two-column-compare--tilted.md) | 4:8 偏重一边：右侧深色出血 + 两张受光的桌面 |
 | `big-kpi` | `bottom-number` | [SVG](big-kpi--bottom-number.svg) · [PNG](big-kpi--bottom-number.png) · [说明](big-kpi--bottom-number.md) | 数字压底：300px 巨数 + 等比厚度色带 |
 | `data-spotlight` | `chart-left` | [SVG](data-spotlight--chart-left.svg) · [PNG](data-spotlight--chart-left.png) · [说明](data-spotlight--chart-left.md) | 左图右数：光谱曲线 + 右侧窄栏结论 |
 

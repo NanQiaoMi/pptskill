@@ -156,10 +156,11 @@ def _hairline(c: float) -> list[Point]:
 
 
 def truck() -> list[Shape]:
-    """760 × 572, facing right; the box is the first 520."""
+    """760 × 572, facing right; the box is the first 520. Cut in five, every strip of the cab keeps one whole thing: roof, window, door handle, lamp."""
     wheels = ((122.0, 500.0), (640.0, 500.0))
-    shapes = [("body", rounded(0, 0, 520, 516)), ("body", rounded(500, 456, 60, 60)), ("body", [(534, 150), (668, 150), (724, 290), (760, 310), (760, 516), (534, 516)])]
-    shapes += [("light", [(566, 178), (650, 178), (692, 284), (566, 284)]), ("light", rounded(724, 364, 36, 32))]
+    cab = [(534, 138), (672, 138), (694, 146), (706, 164), (736, 304), (752, 314), (760, 330), (760, 516), (534, 516)]
+    shapes = [("body", rounded(0, 0, 520, 516)), ("body", rounded(500, 456, 60, 60)), ("body", cab)]
+    shapes += [("light", [(562, 212), (684, 212), (701, 290), (562, 290)]), ("light", rounded(562, 334, 44, 12)), ("light", rounded(724, 420, 36, 34))]
     for x, y in wheels:
         shapes += [("gap", oval(x, y, 84)), ("body", oval(x, y, 72)), ("light", oval(x, y, 28))]
     return shapes

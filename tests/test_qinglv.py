@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 import shutil
 from pathlib import Path
@@ -69,13 +70,15 @@ def test_the_gap_to_the_target_line_is_drawn_to_scale() -> None:
     assert (base - top) / (base - line) == pytest.approx(286 / 365, abs=0.003)
 
 
-def test_both_sides_of_the_comparison_use_one_scale() -> None:
-    heights = []
+def test_both_sides_of_the_comparison_count_the_same_birds() -> None:
+    counts, widths = [], []
     for side in ("before-diagram", "after-diagram"):
         group = next(g for g in _page("two-column-compare").iter(f"{SVG}g") if g.get("id") == side)
-        foot = _points(next(group.iter(f"{SVG}path")).get("d"))
-        heights.append(max(y for _, y in foot) - min(y for _, y in foot))
-    assert heights[1] / heights[0] == pytest.approx(54 / 9, rel=0.01)
+        birds = [_points(run) for run in next(group.iter(f"{SVG}path")).get("d").split("M")[1:]]
+        counts.append(len(birds))
+        widths += [math.dist(min(b), max(b)) for b in birds]
+    assert counts == [9, 54]
+    assert max(widths) < 1.35 * min(widths)  # one bird is one kind, so no bird may weigh more
 
 
 def test_exemplar_deck_has_no_findings(tmp_path: Path) -> None:

@@ -31,7 +31,7 @@
 
 | 原型 | 构图 | 文件 | 教学要点 |
 |---|---|---|---|
-| `three-pillar` | `columns` | [SVG](three-pillar.svg) · [PNG](three-pillar.png) · [说明](three-pillar.md) | 三栏并列：点阵、环形、双环三个图形领读 |
+| `three-pillar` | `columns` | [SVG](three-pillar.svg) · [PNG](three-pillar.png) · [说明](three-pillar.md) | 三栏并列：同一颗芯片的三处特写领读 |
 | `two-column-compare` | `versus` | [SVG](two-column-compare--versus.svg) · [PNG](two-column-compare--versus.png) · [说明](two-column-compare--versus.md) | 两半对撞：灰蓝与极光青各占半屏 |
 | `big-kpi` | `right-number` | [SVG](big-kpi--right-number.svg) · [PNG](big-kpi--right-number.png) · [说明](big-kpi--right-number.md) | 左注右数：300px 巨数靠右 + 功耗色条 |
 | `closing-cta` | `action-band` | [SVG](closing-cta--action-band.svg) · [PNG](closing-cta--action-band.png) · [说明](closing-cta--action-band.md) | 底部行动带：青色出血色带承载行动 |
