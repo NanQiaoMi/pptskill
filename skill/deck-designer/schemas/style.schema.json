@@ -549,6 +549,9 @@
             "vessel": {
               "type": "number"
             },
+            "household": {
+              "type": "number"
+            },
             "links": {
               "type": "number"
             },

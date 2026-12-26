@@ -100,6 +100,8 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "vase", "box": [...], "unit": "年", "focus": "我", "items": [{"name": "太奶奶", "value": 31}, …]}   # 1–5 bands from the foot up; a band is as high as its value, the bare neck is what is still to come
     {"material": "sea", "box": [...], "count": 110, "last": 12}   # one wave is one, 1–400 of them, bottom row first; the last ones in the accent
     {"material": "bowl", "box": [...], "staples": [4, 3, 4]}   # 1–3 cracks, 1–6 staples each: what broke and was mended
+    {"material": "rooms", "box": [...], "unit": "%", "focus": "空调", "items": [{"name": "空调", "value": 42, "scene": "sofa"}, …]}   # 2–8 rooms in a house cut open; a room is as large as its value. "scene": sofa, cook, bath, desk, read, dinner, cat, paint, repair, meet, tv, plant, store; "shape": [1, 2, 2] rooms per floor
+    {"material": "households", "box": [...], "count": 12, "lit": 9, "which": [1, 2, 4, …], "columns": 3}   # 1–60 equal rooms, the lit ones are awake; "which" counts from 1
     {"material": "assemble", "box": [...], "count": 5, "rows": ["◜◝◤", "■■·"], "marks": ["aaf", "ab·"]}   # "loose": true takes the same blocks apart
     {"material": "drops", "box": [...], "items": [{"name": "沤竹", "value": 60, "label": "60 天", "dark": true}]}
     {"material": "seal", "box": [...], "text": "等"}
@@ -4587,6 +4589,106 @@ def draw_bowl(s: Sheet) -> None:
     s.parts += ink.paths()
 
 
+# ---------------------------------------------------------------- a house cut open
+
+
+def _cut_house(s: Sheet, top: float) -> tuple[Any, tuple[float, float, float, float]]:
+    """The empty shell on the page and the box that is left for its rooms; ``top`` is kept free for the chimney."""
+    import house_shapes as hs  # noqa: PLC0415
+    from chart_kit import contrast  # noqa: PLC0415
+
+    x, y, w, h = s.box
+    if w < 200 or h < 180:
+        raise TextureError("box 太小，画不下一栋楼：至少 200 宽、180 高")
+    wall = str(s.raw.get("wall") or ("cream" if contrast(s.theme.bg, hs.WALL) >= 3 else "ink"))
+    if wall not in ("cream", "ink"):
+        raise TextureError("wall 只有 cream（夜里）和 ink（白天）两种")
+    inner = (x + 28, y + top, w - 56, h - top - 12)
+    scene = hs.Scene()
+    hs.shell(scene, inner, 12, hs.WALL if wall == "cream" else hs.INK, chimney=0.1 if top > 70 else -1)
+    return scene, inner
+
+
+def draw_rooms(s: Sheet) -> None:
+    """Parts of one whole: every room is one part, as large as its value, with the thing itself inside."""
+    import house_shapes as hs  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 2 <= len(items) <= 8:
+        raise TextureError("items 要是 2–8 项，从大到小排，每项有 name 和 value")
+    pairs, focus, unit, size = [_strip_label(item, ("value",), "items") for item in items], s.raw.get("focus"), str(s.raw.get("unit") or ""), s.number("size", 26, 24, 40)
+    if focus is not None and focus not in [name for name, _ in pairs]:
+        raise TextureError("focus 要是 items 里的一个名字")
+    shape = s.raw.get("shape")
+    if shape is not None and (not isinstance(shape, list) or any(isinstance(n, bool) or not isinstance(n, int) for n in shape)):
+        raise TextureError("shape 是每层几间，例如 [1, 2, 2]")
+    house, inner = _cut_house(s, 82)
+    try:
+        boxes = hs.plan([v[0] for _, v in pairs], inner, shape=shape)
+        words, inside, marks, cool = [], hs.Scene(), [], 0
+        for item, (name, (value,)), (x, y, w, h) in zip(items, pairs, boxes):
+            text, pad = f"{_amount(value)}{unit}", min(24.0, max(12.0, w * 0.05))
+            wide, tag, room, air = text_width(text, 1, bold=True), text_width(name, size, bold=True), w - 2 * pad, min(pad * 0.6, h * 0.08)
+            top = min(120.0, max(size * 1.35, 0.32 * math.sqrt(w * h)))  # a larger room carries a larger number
+            stacked = min(top, h * 0.52, h - 2 * air - 6 - size * 1.35, room / wide)
+            single = min(top, h * 0.6, (room - tag - 14) / wide)  # low rooms: name next to the number
+            low = stacked < size * 1.3 and single >= size
+            lead = single if low else stacked
+            if lead < size or tag > room:
+                raise TextureError(f"“{name}”这间太小，写不下字；合并几项或放大 box")
+            ground = hs.LIT if name == focus else hs.GROUNDS[cool % len(hs.GROUNDS)]
+            cool += name != focus
+            marks.append(f'<path data-value="{value}" d="{hs.path([(x, y), (x + w, y), (x + w, y + h), (x, y + h)])}" fill="{ground}"/>')
+            base = y + h / 2 + lead * 0.36 if low else y + air + lead * 0.86
+            words.append((x + pad, base, text, lead, 900))
+            words.append((x + pad + lead * wide + 14, base, name, size, 700) if low else (x + pad + 1, base + size * 1.3, name, size, 700))
+            taken, foot = (lead * wide + 14 + tag, base) if low else (max(lead * wide, tag), base + size * 1.3)
+            scene = item.get("scene")
+            if scene is None:
+                continue
+            if scene not in hs.SCENES:
+                raise TextureError(f"没有“{scene}”这个场景；可选：{'、'.join(hs.SCENES)}")
+            across, tall, _ = hs.SCENES[scene]
+            k = max(min((room - taken - 14) / across, (h - 10) / tall), min(room / across, (y + h - foot - 12) / tall))
+            if k >= 0.6:  # a scene smaller than this is a smudge; the room then only carries its number
+                k = min(k, 1.7)
+                hs.furnish(inside, scene, x + w - pad - across * k, y + h, k)
+    except hs.HouseError as error:
+        raise TextureError(str(error)) from None
+    s.parts += [*house.paths(), *marks, *inside.paths()]
+    for x, y, text, high, weight in words:
+        s.text(x, y, text, high, hs.INK, weight)
+
+
+def draw_households(s: Sheet) -> None:
+    """How many of the whole: equal rooms, one for each, and the ones that count have their light on."""
+    import house_shapes as hs  # noqa: PLC0415
+
+    count, lit, which = s.raw.get("count"), s.raw.get("lit"), s.raw.get("which")
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 0 <= lit <= count:
+        raise TextureError("count 是一共几户，lit 是亮着的几户，都要是整数")
+    if which is None:
+        which = [int((i + 0.5) * count / lit) + 1 for i in range(lit)]
+    if not isinstance(which, list) or len(set(which)) != lit or any(isinstance(i, bool) or not isinstance(i, int) or not 1 <= i <= count for i in which):
+        raise TextureError("which 要写清亮着的是第几户，个数和 lit 一样")
+    house, inner = _cut_house(s, 82)
+    best = min(range(1, min(12, count) + 1), key=lambda c: abs(math.log(inner[2] / c / (inner[3] / math.ceil(count / c)) / 1.45)) + (-count % c) / c)
+    columns = int(s.number("columns", best, 1, 12))
+    try:
+        rooms = hs.grid(count, inner, columns)
+    except hs.HouseError as error:
+        raise TextureError(str(error)) from None
+    if min(rooms[0][2:]) < 24:
+        raise TextureError("一户太小，看不清亮没亮；放大 box，或一格代表几户")
+    marks, inside, on = [], hs.Scene(), sorted(which)
+    for i, (x, y, w, h) in enumerate(rooms, 1):
+        ground = hs.WARM[on.index(i) % len(hs.WARM)] if i in on else hs.DUSK
+        marks.append(f'<path data-lit="{int(i in on)}" d="{hs.path([(x, y), (x + w, y), (x + w, y + h), (x, y + h)])}" fill="{ground}"/>')
+        hs.household(inside, (x, y, w, h), i in on, i - 1)
+    s.parts += [*house.paths(), *marks, *inside.paths()]
+
+
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
     "scissor": draw_scissor, "ridges": draw_ridges, "calm": draw_calm, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
@@ -4600,6 +4702,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "offset": draw_slip, "realign": draw_realign, "doors": draw_doors, "litwindows": draw_litwindows, "weave": draw_weave, "stamps": draw_stamps,
     "galaxy": draw_galaxy, "constellation": draw_constellation, "moons": draw_moons,
     "vase": draw_vase, "sea": draw_sea, "bowl": draw_bowl,
+    "rooms": draw_rooms, "households": draw_households,
     "stream": draw_stream, "confluence": draw_confluence,
 }
 
@@ -4722,6 +4825,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "vase": ("一圈花纹是一代人", {"unit": " 年", "focus": "我", "box": [330, 60, 640, 600], "items": [{"name": "太奶奶", "value": 31}, {"name": "奶奶", "value": 38}, {"name": "妈妈", "value": 29}, {"name": "我", "value": 12}]}),
     "sea": ("一片水纹是一年", {"count": 110, "last": 12, "box": [290, 120, 700, 500]}),
     "bowl": ("碎过三次，还在用", {"staples": [4, 3, 4], "box": [290, 130, 700, 460]}),
+    "rooms": ("一间房是一件事，面积就是占比", {"unit": "%", "focus": "空调", "box": [320, 24, 640, 660], "items": [
+        {"name": n, "value": v, "scene": k} for n, v, k in (("空调", 42, "sofa"), ("热水", 23, "bath"), ("做饭", 17, "cook"), ("电视电脑", 10, "desk"), ("照明", 8, "cat"))]}),
+    "households": ("十二户，亮着九户", {"count": 12, "lit": 9, "which": [1, 2, 4, 6, 7, 8, 9, 11, 12], "columns": 4, "box": [280, 90, 720, 540]}),
     "galaxy": ("一颗星是一位经人介绍来的客人", {"unit": "位", "first": "第一位", "show": [0, 3, 7, 11], "box": [92, 170, 1096, 470], "items": [{"name": f"{i} 月", "value": v} for i, v in enumerate((1, 1, 2, 3, 4, 6, 7, 9, 12, 14, 17, 20), 1)]}),
     "constellation": ("谁介绍了谁，连起来看", {"focus": "老周", "box": [120, 160, 1040, 480], "links": [["老周", "小林"], ["老周", "阿青"], ["小林", "陈姐"], ["小林", "大刘"], ["阿青", "豆子"], ["阿青", "许老师"], ["许老师", "小满"]], "items": [
         {"name": "老周", "at": [0.46, 0.5]}, {"name": "小林", "at": [0.24, 0.28]}, {"name": "陈姐", "at": [0.02, 0.1]}, {"name": "大刘", "at": [0.06, 0.72]}, {"name": "阿青", "at": [0.7, 0.3]}, {"name": "豆子", "at": [0.86, 0.02]}, {"name": "许老师", "at": [0.8, 0.76]}, {"name": "小满", "at": [1, 0.52]}]}),

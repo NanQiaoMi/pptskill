@@ -5537,6 +5537,86 @@ def _flagship_porcelain_media(style: dict[str, Any], sample: SampleContent) -> s
 
 
 
+def _cutaway_paths(scene: Any, box: tuple[float, float, float, float]) -> str:
+    body = "\n".join(scene.paths())
+    return _group("back-building", box, body, extra_attrs='data-pptx-role="decoration"')
+
+
+def _flagship_cutaway_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import house_shapes as hs  # noqa: PLC0415 - only this style draws with it
+
+    p = _palette(style)
+    for size, rows in ((88, 2), (72, 3), (60, 4), (50, 6)):
+        title = _wrap_text(sample.title, 440, size, max_lines=9)
+        if len(title) <= rows and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 440, size, max_lines=rows)
+    step, subtitle, scene = size * 1.25, _wrap_text(sample.subtitle, 440, 28, max_lines=2), hs.Scene()
+    top = 300 - step * (len(title) - 1) / 2
+    below = top + step * (len(title) - 1) + 72
+    scene.rect(0, 652, 1280, 68, "#16203B")
+    hs.shell(scene, (596, 160, 600, 480), 12)
+    names, cool, warm = ("paint", "sofa", "cook", "read", "dinner", "store", "repair", "cat"), 0, 0
+    for i, (x, y, w, h) in enumerate(hs.rows_of((5, 6, 6, 5, 5, 4, 7, 3), (596, 160, 600, 480), 10, (2, 2, 2, 2))):
+        lit = i in (1, 2, 4, 6)
+        scene.rect(x, y, w, h, hs.WARM[warm % 4] if lit else hs.GROUNDS[cool % 7])
+        warm, cool = warm + lit, cool + (not lit)
+        wide, tall, _ = hs.SCENES[names[i]]
+        k = min((w - 24) / wide, (h - 12) / tall)
+        hs.furnish(scene, names[i], x + (w - wide * k) / 2, y + h, k)
+    parts = [
+        _cutaway_paths(scene, (0, 80, 1280, 640)),
+        _group("headline", (56, top - size, 480, step * (len(title) - 1) + size * 1.4), _text_lines(60, top, size, p["text"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (56, below - 30, 480, 40 * len(subtitle) + 4), _text_lines(60, below, 28, p["accent"], subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_cutaway_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "A room is as large as its share. Sample figures" if english else "房间面积就是占比；示例数据，仅用于比较风格"
+    names = ("Meetings", "Writing", "Messages", "Research") if english else ("开会", "写方案", "回消息", "查资料")
+    items = [{"name": n, "value": v, "scene": k} for n, v, k in zip(names, (42, 26, 18, 14), ("meet", "desk", "tv", "read"))]
+    for size, rows in ((56, 3), (48, 4), (42, 6)):
+        title = _wrap_text(sample.points[0] or sample.content_heading, 480, size, max_lines=9)
+        if len(title) <= rows:
+            break
+    top = 330 - size * 1.35 * (len(title) - 1) / 2
+    parts = [
+        _group("headline", (56, top - size, 506, size * 1.35 * (len(title) - 1) + size * 1.4), _text_lines(60, top, size, p["text"], title, line_step=size * 1.35, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="rooms", id="rooms-diagram", box=[588, 40, 632, 600], unit="%", focus=names[0], items=items),
+        _group("footer", (56, 664, 900, 36), _text(60, 690, 22, p["text"], note, weight=500, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_cutaway_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import house_shapes as hs  # noqa: PLC0415 - only this style draws with it
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title, scene, last = _wrap_text(sample.content_heading, 1130, 52, max_lines=2), hs.Scene(), len(points) - 1
+    y = 220 if len(title) == 1 else 270
+    high, wide = 460 - y, (1152 - 12 * last) / len(points)
+    hs.shell(scene, (64, y, 1152, high), 12, chimney=0.9 if len(title) == 1 else -1)
+    for i, name in enumerate(("read", "meet", "sofa")[: last + 1]):  # one storey, one room for each point
+        x = 64 + i * (wide + 12)
+        scene.rect(x, y, wide, high, hs.LIT if i == last else hs.GROUNDS[i])
+        across, tall, _ = hs.SCENES[name]
+        k = min((wide - 40) / across, (high - 30) / tall)
+        hs.furnish(scene, name, x + (wide - across * k) / 2, y + high, k)
+    parts = [
+        _cutaway_paths(scene, (36, y - 76, 1208, high + 90)),
+        _group("headline", (56, 34, 1168, 66 * len(title) + 14), _text_lines(60, 88, 52, p["text"], title, line_step=66, weight=900, font_family=_role_font_stack(style, "heading"))),
+    ]
+    for i, text in enumerate(points):
+        x, tries = 64 + i * (wide + 12), [_wrap_text(text, wide - cut, 28, max_lines=4) for cut in (24, 48, 72)]
+        lines = next((t for t in tries if not any(line.endswith("…") for line in t)), tries[-1])
+        parts.append(_group(f"point-{i + 1}", (x, 500, wide - 8, 40 * len(lines) + 6), _text_lines(x + 2, 532, 28, p["accent"] if i == last else p["text"], lines, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -5572,6 +5652,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "guilloche": (_flagship_guilloche_cover, _flagship_guilloche_data, _flagship_guilloche_media),
     "starchart": (_flagship_starchart_cover, _flagship_starchart_data, _flagship_starchart_media),
     "porcelain": (_flagship_porcelain_cover, _flagship_porcelain_data, _flagship_porcelain_media),
+    "cutaway": (_flagship_cutaway_cover, _flagship_cutaway_data, _flagship_cutaway_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

@@ -57,6 +57,8 @@ $PY "$SKILL_DIR/scripts/texture_kit.py" render "$DECK/diagrams/01_x.json" --styl
 | `vase` | 几份叠在一只瓶上，花纹带的高度就是数，瓶颈留白 | `box`（至少 300 高）、`items` 1–5 项（`name`、`value`），从瓶底往上 | `focus` 重点的那一圈；`unit` 单位；`size` 字号 |
 | `sea` | 一片海水纹是一个 | `box`、`count` 1–400 | `last` 最后几片用重点色 |
 | `bowl` | 一只碗，裂缝是出过的事，锔钉是补过的地方 | `box`、`staples` 每道裂缝几枚钉（最多 3 道，每道 1–6） | 没碎过写 `[]` |
+| `rooms` | 一栋切开的楼，一间房是一份，面积就是数 | `box`、`items` 2–8 项（`name`、`value`），从大到小 | 每项可写 `scene`：`sofa`、`cook`、`bath`、`desk`、`read`、`dinner`、`cat`、`paint`、`repair`、`meet`、`tv`、`plant`、`store`，要和内容对得上；`focus` 亮灯的那间；`unit` 单位；`shape` 每层几间，如 `[1, 2, 2]`；`size` 字号；`wall` 白天用 `ink` |
+| `households` | 一格是一户，亮灯的是做到的 | `box`、`count` 1–60、`lit` 亮着几户 | `which` 亮的是第几户（从 1 数）；`columns` 每层几户；`wall` 白天用 `ink` |
 | `size_words` | 几个词，字号就是数值 | `box`、`items` 2–6 项（`name`、`value`；可写 `label`） | `focus` 重点那个词；`unit` 单位；`way` 一行 `row`、一大带几小 `lead`、下楼梯 `stairs`；`size` 标签字号；`gap` 间距；`scale` 一个单位多少像素（两页要比就写成一样） |
 | `word_wall` | 几行字各自撑满同一个宽度，拼成一面墙 | `box`、`rows` 几行文字 | `lead` 和整面墙一样高的一个词；`focus` 用重点色的那一行；`gap` 行距 |
 | `split` | 一块面积分成深浅两边，深色正好占这么多 | `box`、`share` 0–1 | `edge` 交界线：`cup` 杯子和月亮（50%–78%）、`fingers` 咬合的圆齿（20%–80%）、`sun` 太阳和月亮（25%–75%）、`swell` 海面（8%–92%）、`roofs` 屋顶（12%–88%）、`plain` 直线（3%–97%）；`dark`、`light` 两边的字（`name`、`label`）；`size`、`name_size` 字号 |
@@ -79,7 +81,7 @@ $PY "$SKILL_DIR/scripts/texture_kit.py" render "$DECK/diagrams/01_x.json" --styl
 - `id` 默认 `texture-diagram`，自定义须以 `-diagram` 结尾；分镜里 `visual.carrier` 写 `diagram`。
 - 换 `seed` 就换一只手：形状大小不变，只有手工痕迹不同。
 - 画材是画法，不是装饰。先按 `references/visual-ideas.md` 想清楚这页要说什么，再选画材。
-- `ink-space` 用 `brush`、`wash`、`drops`、`seal`；`riso-duotone` 用 `halftone`、`overprint`；`woodcut` 用 `carve`；`clear-manual` 用 `isometric`、`dimension`；`papercut` 用 `scissor`；`art-deco` 用 `seats`、`rays`；`bauhaus` 用 `heap`、`gauge`；`qinglv` 用 `peaks`、`river`；`metro` 用 `track`、`merge`；`pixel` 用 `bricks`、`level`；`glass` 用 `panes`、`window`；`comic` 用 `panels`、`burst`；`stitch` 用 `patches`、`darn`；`botanic` 用 `leaves`、`plant`；`hanzi` 用 `glyph_count`、`glyph_giant`；`colossus` 用 `core`、`slices`；`ribbon` 用 `ribbon_length`、`ribbon_digits`；`linefield` 用 `ridges`、`calm`；`strata` 用 `layers`、`shaft`；`balance` 用 `mobile`、`counterweight`；`porcelain` 用 `vase`、`sea`、`bowl`；`starchart` 用 `galaxy`、`constellation`、`moons`；`guilloche` 用 `weave`、`stamps`；`paperlight` 用 `doors`、`litwindows`；`slip` 用 `offset`、`realign`；`taper` 用 `stream`、`confluence`；`typescale` 用 `size_words`、`word_wall`；`figureground` 用 `split`、`tide`；`longshadow` 用 `shadows`、`gnomon`、`shade`；`modular` 用 `tiles`、`assemble`；其余 4 套旗舰风格不用画材铺底，它们的禁用清单仍然有效。
+- `ink-space` 用 `brush`、`wash`、`drops`、`seal`；`riso-duotone` 用 `halftone`、`overprint`；`woodcut` 用 `carve`；`clear-manual` 用 `isometric`、`dimension`；`papercut` 用 `scissor`；`art-deco` 用 `seats`、`rays`；`bauhaus` 用 `heap`、`gauge`；`qinglv` 用 `peaks`、`river`；`metro` 用 `track`、`merge`；`pixel` 用 `bricks`、`level`；`glass` 用 `panes`、`window`；`comic` 用 `panels`、`burst`；`stitch` 用 `patches`、`darn`；`botanic` 用 `leaves`、`plant`；`hanzi` 用 `glyph_count`、`glyph_giant`；`colossus` 用 `core`、`slices`；`ribbon` 用 `ribbon_length`、`ribbon_digits`；`linefield` 用 `ridges`、`calm`；`strata` 用 `layers`、`shaft`；`balance` 用 `mobile`、`counterweight`；`cutaway` 用 `rooms`、`households`；`porcelain` 用 `vase`、`sea`、`bowl`；`starchart` 用 `galaxy`、`constellation`、`moons`；`guilloche` 用 `weave`、`stamps`；`paperlight` 用 `doors`、`litwindows`；`slip` 用 `offset`、`realign`；`taper` 用 `stream`、`confluence`；`typescale` 用 `size_words`、`word_wall`；`figureground` 用 `split`、`tide`；`longshadow` 用 `shadows`、`gnomon`、`shade`；`modular` 用 `tiles`、`assemble`；其余 4 套旗舰风格不用画材铺底，它们的禁用清单仍然有效。
 - 自己画叠印时，用 `texture_kit.overlap(形状, 另一个凸多边形)` 求真正重叠的部分，颜色用 `chart_kit.overprint(蓝, 红, 纸)`。
 - `seal` 只给 `ink-space` 用，全套一枚。
 - 立体积木：x 朝右下，y 朝左下，z 朝上；两块不能占同一处地方。同一件东西要画几页时，直接用 `iso_kit.py` 的 `picture()` 和 `merge()`，每页共用一份零件表。
@@ -99,7 +101,7 @@ $PY "$SKILL_DIR/scripts/texture_kit.py" render "$DECK/diagrams/01_x.json" --styl
 - 封面挑字的次序写在 `styles/hanzi.md` 的“选哪个字”。
 - 两种都按真实轮廓的面积算，不按宽度。里面那块装不下、字放不下或某段不到 5% 时直接报错，并说出该换什么。
 - 手画别的物件时用 `scripts/slice_shapes.py`：明暗、切口、断口和裁到页内都有现成函数。
-- 画完量一遍：`layer_shapes.py depth <deck>`：层厚、井深和标的数值是否一致；`hang_shapes.py moments <page.svg> 支点X`：量平着的杆两边力矩是否相等；`glaze_shapes.py scales <page.svg>`：数每一组里有几片水纹；`sky_shapes.py count <page.svg>`：数每一组里有几颗星；`engrave_shapes.py threads <page.svg> X [X …]`：数织带在某个横坐标上有几根线；`paper_shapes.py areas <page.svg>`：量每个洞是最大那个的百分之几；`slip_shapes.py measure <page.svg> Y [Y …]`：量每一条从哪里开始；`stream_shapes.py measure <page.svg> X0 Y0 X1 Y1`：量河在一条线上有多宽。
+- 画完量一遍：`layer_shapes.py depth <deck>`：层厚、井深和标的数值是否一致；`hang_shapes.py moments <page.svg> 支点X`：量平着的杆两边力矩是否相等；`house_shapes.py rooms <page.svg>`：量每间房的面积是不是按数值画的、亮着几户；`glaze_shapes.py scales <page.svg>`：数每一组里有几片水纹；`sky_shapes.py count <page.svg>`：数每一组里有几颗星；`engrave_shapes.py threads <page.svg> X [X …]`：数织带在某个横坐标上有几根线；`paper_shapes.py areas <page.svg>`：量每个洞是最大那个的百分之几；`slip_shapes.py measure <page.svg> Y [Y …]`：量每一条从哪里开始；`stream_shapes.py measure <page.svg> X0 Y0 X1 Y1`：量河在一条线上有多宽。
 - 中心线长度严格按数值；放不下时报错，不会悄悄缩短。短的一段把字放在折角外侧。
 - 折出来的数字是图形，不可直接改字，标题里要用真文字再写一遍。
 - 线自动绕开 `clear` 和各段的字，框内一条线也没有；放不下时报错，不会让线穿过字。
