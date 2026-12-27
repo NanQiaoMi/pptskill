@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "nightlife": {
+              "type": "number"
+            },
             "cadence": {
               "type": "number"
             },

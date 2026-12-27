@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m25-neon-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-27T03:51:10Z",
+      "reviewer": "agent",
+      "notes": "M25 neon 首轮；作者自评，画的时候按截图和自动检查改过",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m25/wt/neon/work/m25/neon/nc/meeting-notes/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "neon/cover-hero",
+        "02_drop": "neon/big-kpi",
+        "03_cause": null,
+        "04_price": "neon/two-column-compare",
+        "05_sync": "neon/big-kpi",
+        "06_todo": null,
+        "07_close": "neon/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "黄色的勾最先看到，再看到外圈没亮"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边一大片暗墙"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "112px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "黄只给勾和标题后半句"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四根没通电的管就是四项行动"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "砖墙、接头、猫与范例同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处一眼看出勾亮着、圈没亮"
+            }
+          },
+          "overall_note": "均分 5.00。优势：黄色的勾最先看到，再看到外圈没亮；短板：黄色的勾最先看到，再看到外圈没亮。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "黄色的勾最先看到，再看到外圈没亮"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 最大，灰的那截在右下"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右之间留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "五道横管等距"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、60、28px，大字与图一样重"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "一红一黄一灰"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "灰的那截量出来正好是 9%"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "管、卡子、接头与范例一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "灰管在暗底上后排略弱"
+            }
+          },
+          "overall_note": "均分 4.75。优势：9% 最大，灰的那截在右下；短板：一红一黄一灰。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 最大，灰的那截在右下"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "5,400 和黄箭头连在一起看"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "文字和箭头四层，竖向偏满"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四层都从 x=60 开始"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "60、88、28px，1.1 万和标题一样大，略抢"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "黄只给少掉的那个数"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "箭头管的长度就是人数"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "同一粗细的管子"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "长短对比远处清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：5,400 和黄箭头连在一起看；短板：文字和箭头四层，竖向偏满。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "5,400 和黄箭头连在一起看"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "两块亮屏分量接近，要读标题才知道该看右边"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右边屏框旁边空出一块"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "左右两栏各自左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "88、60、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "黄给价签和方案 B"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四个框就是四屏，价签在第四个里"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "屏框用同一种灯管"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "亮屏在第几个，后排看得清"
+            }
+          },
+          "overall_note": "均分 4.75。优势：左右两栏各自左对齐；短板：两块亮屏分量接近，要读标题才知道该看右边。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "两块亮屏分量接近，要读标题才知道该看右边"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 最大，断开的两支箭头紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "图文之间留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三段左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、60、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "黄只给数，红只给亮着的那支"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一支亮一支灰，插头拔在下面，讲得通"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "砖墙和铁条与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：46 最大，断开的两支箭头紧跟着；短板：46 最大，断开的两支箭头紧跟着。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 最大，断开的两支箭头紧跟着"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四人并列，没有特别突出的"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "四格之间宽松"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "两行两列对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "60、44、26px，偏密"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "黄只给最急的两个日期"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "小图形近看像普通线条图标，靠插头才说明没通电"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "灰玻璃管与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "人名与日期清楚"
+            }
+          },
+          "overall_note": "均分 4.62。优势：四格之间宽松；短板：四人并列，没有特别突出的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四人并列，没有特别突出的"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "整块亮起来的招牌最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右边和下方都暗"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "100px 两行，28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红圈黄勾，没有第三种颜色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "封面没亮的四根管都亮了"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "湿地倒影与范例封面一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "它画的是做完以后的样子，不听讲解可能以为已经做完"
+            }
+          },
+          "overall_note": "均分 4.88。优势：整块亮起来的招牌最先看到；短板：它画的是做完以后的样子，不听讲解可能以为已经做完。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "整块亮起来的招牌最先看到"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.82,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "name": "霓虹",
+  "description": "夜里砖墙上手工弯的霓虹招牌：亮着的灯管多长，数就多大；没做到的那段是没通电的灰玻璃管。",
+  "preset": "neon",
+  "tier": "flagship",
+  "dna_doc": "references/styles/neon.md",
+  "engine": {
+    "visual_style": "vintage-poster",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#0C1517",
+    "text": "#FFF1DC",
+    "muted": "#C3D0CA",
+    "accent": "#FFBE3D",
+    "surface": "#1A282B",
+    "border": "#5C7073"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Sans SC",
+    "display": "Smiley Sans Oblique",
+    "title_weight": 400,
+    "scale": 1.4,
+    "body_px": 28,
+    "roles": {
+      "display": {
+        "family": "Smiley Sans Oblique, Inter",
+        "fallback": "Noto Sans SC, SimHei, sans-serif",
+        "weight": 400,
+        "tracking": 0,
+        "line_height": 1.18,
+        "size_px": 104
+      },
+      "heading": {
+        "family": "Smiley Sans Oblique, Inter",
+        "fallback": "Noto Sans SC, SimHei, sans-serif",
+        "weight": 400,
+        "tracking": 0,
+        "line_height": 1.28,
+        "size_px": 60
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "weight": 700,
+        "tracking": 0,
+        "line_height": 1.45,
+        "size_px": 28
+      },
+      "numeric": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.0,
+        "size_px": 216
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "weight": 400,
+        "tracking": 0,
+        "line_height": 1.4,
+        "size_px": 22
+      }
+    }
+  },
+  "shape_language": "手工弯的玻璃灯管，带电极、卡子、接头、电线和变压器；暗砖墙、旧瓷砖和湿地面，墙被灯照亮的程度按距离算；大片黑；不用渐变、模糊滤镜、投影、圆角卡片",
+  "image_direction": "One single small neon sign based on the material, bent by hand from three or four glass tubes, seen straight on against a dark wall, flat shapes only - warm red (#FF4B3A), amber (#FFBE3D), mint (#6FE0BE), warm white (#FFE7C8) - visible clips, black tube ends and one cable, one unlit grey glass tube, most of the picture near-black (#0C1517), no purple, no magenta, no city skyline, no lettering, not a copy of any real shop sign or brand.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "亮着的灯管长度就是数",
+    "没做到的那段是灰玻璃管",
+    "一根管走完一整夜，等长就是等时",
+    "每块砖按离灯的远近变亮",
+    "最亮的黄只给最要紧的一处"
+  ],
+  "forbidden": [
+    "禁止灯管的长度和标的数对不上",
+    "禁止正文做成发光字",
+    "禁止紫色、品红和城市天际线那种赛博风",
+    "禁止渐变、模糊滤镜和投影",
+    "禁止四种以外的灯管颜色",
+    "禁止照抄真实店招和商标",
+    "禁止正文小于 26px、注脚小于 22px"
+  ],
+  "motion_language": "claude",
+  "reference_images": [],
+  "kit": {
+    "order": 45,
+    "summary": "夜里的霓虹招牌：亮着的灯管多长数就多大，没做到的是灰玻璃管，适合夜间经济、餐饮街区与夜市、门店开业、酒吧演出",
+    "chart": {
+      "context": "#5B7378",
+      "context_line": "#87999A",
+      "context_ramp": [
+        "#A9BCBB",
+        "#87999A",
+        "#5B7378",
+        "#3A4D51"
+      ],
+      "bar_max": 48.0,
+      "rx": 0.0,
+      "focus_size": 36.0,
+      "line_width": 3.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 1.5,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "circle",
+      "link_width": 3
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: small hand-bent neon signs in warm red, amber, mint and warm white glass on a near-black wall, clips and cables visible, some tubes unlit grey, no purple, no lettering",
+    "recommend": {
+      "polish": -2,
+      "credit": -0.5,
+      "case-study": 0.5,
+      "exec-report": -2,
+      "keynote": 0.5,
+      "few-numbers": 0.5,
+      "some-data": -0.5,
+      "dense-data": -2.5,
+      "formal": -3,
+      "history": -0.5,
+      "mend": -0.5,
+      "culture": -0.5,
+      "growth": -1,
+      "gala": 0,
+      "product-launch": 0,
+      "training": -0.5,
+      "tech-talk": -1.5,
+      "pitch": -0.5,
+      "game": -2,
+      "howto": -2,
+      "young": 0.5,
+      "school": -2,
+      "community": 0.5,
+      "people": -0.5,
+      "service": -0.5,
+      "process": -0.5,
+      "method": -0.5,
+      "change": -0.5,
+      "modules": -0.5,
+      "origin": -1,
+      "funnel": -0.5,
+      "deviation": -0.5,
+      "nature": -1,
+      "single": 1,
+      "rhythm": -0.5,
+      "inward": 0.5,
+      "ranking": -0.5,
+      "vessel": -2,
+      "household": -2,
+      "links": 0,
+      "tone-reflective": -0.5,
+      "tone-warm": 0.5,
+      "tone-dramatic": 0.5,
+      "tone-instructional": -1,
+      "tone-rigorous": -1,
+      "quotes": 0,
+      "no-images": 1,
+      "concentration": -0.5,
+      "shares": -1,
+      "swell": -2,
+      "bookcraft": -1.5,
+      "joinery": -1.5,
+      "storytelling": -1,
+      "imprint": -1,
+      "converge": -2,
+      "nightlife": 6
+    }
+  }
+}

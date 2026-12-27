@@ -6245,6 +6245,69 @@ def _flagship_movement_media(style: dict[str, Any], sample: SampleContent) -> st
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_neon_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import neon_shapes as ns  # noqa: PLC0415 - only this style draws with it
+
+    p, display = _palette(style), _role_font_stack(style, "display")
+    for size, rows in ((116, 2), (92, 3), (72, 4), (58, 5), (48, 6), (40, 6)):
+        title = _wrap_text(sample.title, 470, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 470, size, max_lines=rows)
+    step, subtitle = size * 1.18, _wrap_text(sample.subtitle, 460, 28, max_lines=2)
+    first = 330 - (step * (len(title) - 1) + 44 + 40 * len(subtitle)) / 2 + size * 0.40
+    below = first + step * (len(title) - 1) + size * 0.4 + 52
+    paper, sign, foot = ns.Lit(), ns.Sign(), 612
+    ns.noodle_sign(sign, 902, 356, 0.94, share=0.75)
+    ns.wall(paper, sign, (0, 0, 1280, foot))
+    ns.street(paper, sign, foot)
+    ns.rail(paper, 588, 1216, 148)
+    ns.rail(paper, 588, 1216, 482)
+    sign.hang(paper)
+    parts = [
+        _group("back-sign", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, first - size, 510, step * (len(title) - 1) + size * 1.36), _text_lines(60, first, size, p["text"], title, line_step=step, weight=400, font_family=display)),
+        _group("subtitle", (56, below - 30, 510, 40 * len(subtitle) + 4), _text_lines(62, below, 28, p["muted"], subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_neon_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "The lit part is what was reached, the grey part what is missing. Sample figures" if english else "亮的那段是做到的，灰的那段还差着；示例数据，仅用于比较风格"
+    names = ("Spring", "Summer", "Autumn", "Winter") if english else ("春季", "夏季", "秋季", "冬季")
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 60, max_lines=2)
+    top = 76 * len(title) + 74
+    parts = [
+        _group("headline", (56, 44, 1168, 76 * len(title) + 14), _text_lines(60, 104, 60, p["text"], title, line_step=76, weight=400, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="tubes", id="tubes-diagram", box=[60, top, 1160, 636 - top], focus=2, items=[{"name": n, "value": v, "goal": 500} for n, v in zip(names, (240, 460, 340, 180))]),
+        _group("footer", (56, 664, 1168, 36), _text(60, 690, 22, p["muted"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_neon_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import neon_shapes as ns  # noqa: PLC0415 - only this style draws with it
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 60, max_lines=2)
+    top = 176 if len(title) == 1 else 250
+    step = (684 - top) / 3
+    parts = [_group("headline", (56, 44, 1168, 76 * len(title) + 14), _text_lines(60, 104, 60, p["text"], title, line_step=76, weight=400, font_family=_role_font_stack(style, "heading")))]
+    paper, sign = ns.Lit(), ns.Sign(glow=0.8)
+    for i, (name, color) in zip(range(len(points)), (("star", ns.YELLOW), ("moon", ns.RED), ("fish", ns.MINT))):  # one sign for each point
+        r, middle = min(56, step / 2 - 22), top + step * (i + 0.5)
+        sign.lit([(124 + r * u, middle + r * v) for u, v in ns.icons()[name]], color, 7)
+    sign.hang(paper)
+    parts.append(_group("back-signs", (52, top, 156, step * len(points)), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 930, 32, max_lines=2)
+        first = top + step * (i + 0.5) + 11 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (256, first - 36, 968, 44 * len(lines) + 6), _text_lines(260, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -6290,6 +6353,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "caisson": (_flagship_caisson_cover, _flagship_caisson_data, _flagship_caisson_media),
     "garden": (_flagship_garden_cover, _flagship_garden_data, _flagship_garden_media),
     "movement": (_flagship_movement_cover, _flagship_movement_data, _flagship_movement_media),
+    "neon": (_flagship_neon_cover, _flagship_neon_data, _flagship_neon_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

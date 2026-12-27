@@ -134,6 +134,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "gearing", "box": [...], "focus": 3, "unit": "分", "items": [{"name": "验光", "value": 24}, {"name": "磨片", "value": 60}, …]}   # 2–6 numbers as wheels that really mesh: one tooth is one unit (`per` when a tooth stands for more)
     {"material": "drivetrain", "box": [...], "unit": "圈", "focus": 4, "items": [{"name": "一周", "value": 1}, {"name": "一天", "value": 5}, …]}   # 2–5 shafts, value = turns in the same while; the teeth are worked out so that the ratios are exact
     {"material": "handsweep", "box": [...], "focus": 3, "unit": "分", "items": [{"name": "验光", "value": 24}, …]}   # 2–6 stretches of time on one dial: the angle the hand passes is the number (`whole` when once around is more than the sum)
+    {"material": "tubes", "box": [...], "focus": 2, "items": [{"name": "面档", "value": 460, "goal": 500}, …]}   # 2–6 neon tubes as long as their goals, lit as far as was reached; the rest is grey glass
+    {"material": "nightline", "box": [...], "unit": "小时", "items": [{"name": "串最忙", "value": 3, "shape": "skewers"}, {"name": "收摊", "value": 1, "shape": "cat", "off": true}, …]}   # one neon tube through 2–6 spells of time; equal glass is equal time; shapes: bulb pot skewers bowl cup cat hill
+    {"material": "signs", "box": [...], "count": 48, "done": 36}   # one small neon sign is one, up to 60; those without current are grey glass
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -2517,6 +2520,110 @@ def draw_handsweep(s: Sheet) -> None:
         middle = top + step * (i - 0.5)
         s.text(left + mark + 24, middle + size * 0.12, word, big, s.accent if i == focus else s.theme.text, 900)
         s.text(left + mark + 24, middle + size * 1.32, name, size, s.theme.text, 700)
+
+
+# ---------------------------------------------------------------- neon tubes
+
+
+def _neon_box(s: Sheet) -> tuple[Any, Any]:
+    import neon_shapes as ns  # noqa: PLC0415 - only these materials bend tubes
+    from chart_kit import contrast  # noqa: PLC0415
+
+    return ns, ns.Sign(day=contrast(s.theme.bg, "#000000") > 8)  # on pale paper there is no night to glow in
+
+
+def draw_tubes(s: Sheet) -> None:
+    """A few amounts against their goals: a tube is as long as the goal and lit as far as it was reached."""
+    from page_visuals import text_width  # noqa: PLC0415
+
+    ns, sign = _neon_box(s)
+    items, unit = s.raw.get("items"), str(s.raw.get("unit") or "")
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 根灯管，每根有 name 和 value，可以有 goal（目标）")
+    size, focus, rows = s.number("size", 28, 24, 40), s.raw.get("focus"), []
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(items)):
+        raise TextureError("focus 是第几根灯管，从 1 数起")
+    for item in items:
+        name, (value,) = _strip_label(item, ("value",), "items")
+        goal = item.get("goal", value)
+        if isinstance(goal, bool) or not isinstance(goal, (int, float)) or value < 0 or goal <= 0:
+            raise TextureError("value 不能小于 0，goal 要大于 0")
+        rows.append((name, value, goal))
+    x, y, w, h = s.box
+    big, step = size * 1.5, h / len(rows)
+    words = [f"{_amount(value)}{' ' + unit if unit else ''}" for _, value, _ in rows]
+    left = x + max(text_width(name, size, bold=True) for name, _, _ in rows) + 36
+    long = x + w - max(text_width(word, big, bold=True) for word in words) - 36 - left
+    if long < 240 or step < size * 2.2:
+        raise TextureError("box 太小，或名字太长；灯管至少要有 240 长，一行至少是字号的 2.2 倍高")
+    most, paper = max(max(value, goal) for _, value, goal in rows), ns.Lit()
+    for i, (_, value, goal) in enumerate(rows):
+        middle, whole = y + step * (i + 0.5), max(value, goal)
+        end = left + long * whole / most
+        if end - left < 24:
+            raise TextureError("有一根灯管短得看不见；分两张图，或者只留差得不太远的几项")
+        ns.gauge(sign, (left, middle), (end, middle), value, whole, ns.YELLOW if i + 1 == focus else ns.MINT if focus else ns.RED)
+        sign.clip([(left, middle), (end, middle)], min(22, (end - left) / 2), 14)
+    sign.hang(paper)
+    s.parts += paper.paths()
+    for i, ((name, value, goal), word) in enumerate(zip(rows, words)):
+        middle, color = y + step * (i + 0.5), s.accent if i + 1 == focus else s.theme.text
+        s.text(left - 36, middle + size * 0.36, name, size, s.theme.text, 700, "end")
+        s.text(left + long * max(value, goal) / most + 30, middle + big * 0.36, word, big, color, 900)
+
+
+def draw_nightline(s: Sheet) -> None:
+    """One tube through several spells of time: equal glass is equal time, each spell is bent into its own shape."""
+    from page_visuals import text_width  # noqa: PLC0415
+
+    ns, sign = _neon_box(s)
+    items, unit = s.raw.get("items"), str(s.raw.get("unit") or "")
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 段时间，每段有 name 和 value（多久），可以有 shape 和 off")
+    pairs, size, focus = [_strip_label(item, ("value",), "items") for item in items], s.number("size", 28, 24, 40), s.raw.get("focus")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(pairs)):
+        raise TextureError("focus 是第几段，从 1 数起")
+    x, y, w, h = s.box
+    big, line = size * 1.5, y + h - size * 4.1
+    spells = [(v[0], str(item.get("shape") or "hill"), None if item.get("off") is True else ns.YELLOW if i == focus else ns.RED) for i, (item, (_, v)) in enumerate(zip(items, pairs), 1)]
+    paper = ns.Lit()
+    try:
+        _, starts = ns.nightline(sign, spells, x + 34, line, w - 68, max(1.0, line - y - 36))  # the glow stays in the box too
+    except ns.NeonError as error:
+        raise TextureError(str(error)) from error
+    if line - y < 120:
+        raise TextureError("box 太矮；灯管上面要弯得出形，下面还要写两行字")
+    words = [f"{_amount(v[0])}{' ' + unit if unit else ''}" for _, v in pairs]
+    if any(max(text_width(word, big, bold=True), text_width(name, size, bold=True)) + 12 > b - a for word, (name, _), a, b in zip(words, pairs, starts, starts[1:])):
+        raise TextureError("有一段太窄，写不下它的名字；写短一些，或者合并掉太短的段")
+    sign.end([(starts[0] + 10, line), (starts[0] + 4, line)], width=10, reach=6)
+    sign.end([(starts[-1] - 10, line), (starts[-1] - 4, line)], width=10, reach=6)
+    sign.hang(paper)
+    s.parts += paper.paths()
+    for i, (word, (name, _), at) in enumerate(zip(words, pairs, starts), 1):
+        s.text(at + 4, line + big * 1.35, word, big, s.accent if i == focus else s.theme.text, 900)
+        s.text(at + 4, line + big * 1.35 + size * 1.45, name, size, s.theme.text, 700)
+
+
+def draw_signs(s: Sheet) -> None:
+    """Something to count one by one: a small neon sign is one, a grey one has no current yet."""
+    from cyanotype_shapes import rows_for  # noqa: PLC0415
+
+    ns, sign = _neon_box(s)
+    count = s.raw.get("count")
+    done = s.raw.get("done", count)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, done)) or not 1 <= count <= 60 or not 0 <= done <= count:
+        raise TextureError("count 是一共几块（1–60），done 是亮着几块，都要是整数")
+    x, y, w, h = (s.box[0] + 16, s.box[1] + 16, max(1.0, s.box[2] - 32), max(1.0, s.box[3] - 32))  # room for the glow
+    cell, columns = rows_for(count, w, h)
+    if cell < 48:
+        raise TextureError("box 放不下这么多招牌；放大一些，或者写明一块代表几个")
+    small = min(cell, 170.0) / cell
+    sign.glow = max(0.45, min(1.0, cell * small / 150))
+    ns.signs(sign, count, done, (x + w * (1 - small) / 2, y + h * (1 - small) / 2, w * small, h * small), columns, max(4.5, min(9.0, cell * small / 15)))
+    paper = ns.Lit()
+    sign.hang(paper)
+    s.parts += paper.paths()
 
 
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
@@ -5581,6 +5688,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
     "scissor": draw_scissor, "ridges": draw_ridges, "calm": draw_calm, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
     "gearing": draw_gearing, "drivetrain": draw_drivetrain, "handsweep": draw_handsweep,
+    "tubes": draw_tubes, "nightline": draw_nightline, "signs": draw_signs,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -5647,6 +5755,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "gearing": ("五道工序，磨片最久", {'focus': 3, 'box': [60, 40, 1160, 640], 'items': [{'name': '验光', 'value': 24}, {'name': '选架', 'value': 18}, {'name': '磨片', 'value': 60}, {'name': '装架', 'value': 30}, {'name': '校准', 'value': 16}]}),
     "drivetrain": ("一张单，带动四十盘", {'focus': 3, 'unit': '圈', 'box': [60, 40, 1160, 640], 'items': [{'name': '一周一张单', 'value': 1}, {'name': '一天八盘', 'value': 5}, {'name': '一小时一盘', 'value': 40}]}),
     "handsweep": ("一副眼镜，时间花在哪", {'focus': 3, 'unit': '分', 'box': [60, 40, 1160, 640], 'items': [{'name': '验光', 'value': 24}, {'name': '选架', 'value': 18}, {'name': '磨片', 'value': 60}, {'name': '装架', 'value': 30}, {'name': '校准', 'value': 16}]}),
+    "tubes": ("面档快坐满了", {'focus': 2, 'box': [80, 100, 1120, 520], 'items': [{'name': '粥档', 'value': 240, 'goal': 500}, {'name': '面档', 'value': 460, 'goal': 500}, {'name': '烤串', 'value': 340, 'goal': 500}, {'name': '糖水', 'value': 180, 'goal': 500}]}),
+    "nightline": ("七个钟头里，三个在烤串", {'unit': '小时', 'focus': 3, 'box': [60, 120, 1160, 480], 'items': [{'name': '开灯', 'value': 1, 'shape': 'bulb'}, {'name': '先上粥', 'value': 1, 'shape': 'pot'}, {'name': '串最忙', 'value': 3, 'shape': 'skewers'}, {'name': '来碗面', 'value': 2, 'shape': 'bowl'}, {'name': '收摊', 'value': 1, 'shape': 'cat', 'off': True}]}),
+    "signs": ("四十八块招牌，亮着三十六块", {'count': 48, 'done': 36, 'box': [200, 40, 880, 640]}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
