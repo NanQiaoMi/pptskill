@@ -80,11 +80,12 @@ description: 把文档、笔记、网页链接或一个主题，做成设计师�
 SKILL_DIR="/path/to/pptskill/skill/deck-designer"
 REPO_ROOT="$(cd "$SKILL_DIR/../.." && pwd)"
 PY="$REPO_ROOT/.venv/bin/python"
-[ -x "$PY" ] || PY=python3
+[ -x "$PY" ] || PY="$REPO_ROOT/.venv/Scripts/python.exe"   # Windows（Git Bash）
+[ -x "$PY" ] || PY=python3                                 # Windows 上没有 python3 时用 python
 DECK="$PWD/work/<deck-name>"
 ```
 
-skill 被软链到 `~/.claude/skills/deck-designer` 时，先解析软链目标定位 `REPO_ROOT`，不要假设当前目录就是 skill 目录。
+skill 被软链到 `~/.claude/skills/deck-designer` 时，先解析软链目标定位 `REPO_ROOT`，不要假设当前目录就是 skill 目录。Windows 上用目录联接（junction）安装，处理方式相同。
 
 ### 3.2 工作目录与只读边界
 
@@ -99,11 +100,11 @@ $PY "$REPO_ROOT/vendor/ppt-master/scripts/attribution_guard.py"
 
 ### 3.3 首次字体拉取与环境自检
 
-旗舰风格使用本地 `.fonts/` 中的 18 个 SIL OFL-1.1 静态 TrueType 字体（`Inter`、`Source Serif 4`、`Noto Sans SC`、`Noto Serif SC`、`LXGW WenKai Lite`、`Smiley Sans Oblique`），供 `snapshot.py` 无头渲染与 `engine.py export` 子集嵌入。`.fonts/` 已在就不用拉取，直接跑下面的 `check-env`（列出 18 个字体即可用）。只有缺字体、且 `$REPO_ROOT/scripts/fetch_fonts.sh` 存在时才执行；单独拷出来的文件夹没有这个脚本，请从完整仓库拷一份 `.fonts/`：
+旗舰风格使用本地 `.fonts/` 中的 18 个 SIL OFL-1.1 静态 TrueType 字体（`Inter`、`Source Serif 4`、`Noto Sans SC`、`Noto Serif SC`、`LXGW WenKai Lite`、`Smiley Sans Oblique`），供 `snapshot.py` 无头渲染与 `engine.py export` 子集嵌入。`.fonts/` 已在就不用拉取，直接跑下面的 `check-env`（列出 18 个字体即可用）。只有缺字体、且 `$REPO_ROOT/scripts/fetch_fonts.py` 存在时才执行；单独拷出来的文件夹没有这个脚本，请从完整仓库拷一份 `.fonts/`：
 
 ```bash
-bash "$REPO_ROOT/scripts/fetch_fonts.sh"          # 下载并校验 SHA-256（幂等，已有则跳过）
-bash "$REPO_ROOT/scripts/fetch_fonts.sh" --check  # 离线校验完整性
+$PY "$REPO_ROOT/scripts/fetch_fonts.py"          # 下载并校验 SHA-256（幂等，已有则跳过）
+$PY "$REPO_ROOT/scripts/fetch_fonts.py" --check  # 离线校验完整性
 ```
 
 然后运行环境自检：

@@ -33,6 +33,7 @@ from xml.etree import ElementTree as ET
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import chart_kit  # noqa: E402
+import host  # noqa: E402
 import style_registry  # noqa: E402
 
 A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
@@ -550,7 +551,7 @@ def place_logo(deck: Path, slides: list[str] | None = None, *, corner: str = "au
         (shadow / "svg_output").mkdir()
         for name in ("images", "icons", "style.json"):
             if (deck / name).exists():
-                (shadow / name).symlink_to(deck / name)
+                host.link_or_copy(deck / name, shadow / name)
         for page, text in texts.items():
             (shadow / "svg_output" / page.name).write_text(text, encoding="utf-8")
         shots = snapshot.render_snapshots(shadow)
@@ -784,4 +785,5 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    host.use_utf8_stdio()
     raise SystemExit(main())

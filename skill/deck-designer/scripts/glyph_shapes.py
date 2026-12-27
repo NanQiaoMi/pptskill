@@ -37,7 +37,7 @@ def _font_path() -> Path:
 
     path = fonts.default_fonts_dir() / FONT
     if not path.is_file():
-        raise GlyphError(f"找不到字体 {FONT}：字形要从字体文件里取，请先运行 ./scripts/fetch_fonts.sh")
+        raise GlyphError(f"找不到字体 {FONT}：字形要从字体文件里取，请先运行 python3 scripts/fetch_fonts.py")
     return path
 
 

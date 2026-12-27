@@ -20,7 +20,7 @@ import snapshot
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 FONTS_SCRIPT = REPO_ROOT / "skill" / "deck-designer" / "scripts" / "fonts.py"
-FETCH_SCRIPT = REPO_ROOT / "scripts" / "fetch_fonts.sh"
+FETCH_SCRIPT = REPO_ROOT / "scripts" / "fetch_fonts.py"
 LOCK_FILE = REPO_ROOT / "fonts.lock.json"
 
 FIXTURE_CHARS = (
@@ -198,7 +198,7 @@ def test_fonts_lock_json_and_fetch_script_offline(tmp_path: Path):
     # Offline --check against empty directory exits non-zero cleanly
     empty_dir = tmp_path / "empty-fonts"
     proc_fail = subprocess.run(
-        ["bash", str(FETCH_SCRIPT), "--check", "--dir", str(empty_dir)],
+        [sys.executable, str(FETCH_SCRIPT), "--check", "--dir", str(empty_dir)],
         capture_output=True,
         text=True,
         check=False,
@@ -229,7 +229,7 @@ def test_fonts_lock_json_and_fetch_script_offline(tmp_path: Path):
     )
     # Run fetch (idempotent cache hit -> writes OFL.txt without touching network)
     proc_ok = subprocess.run(
-        ["bash", str(FETCH_SCRIPT), "--dir", str(mini_dir), "--lock", str(mini_lock)],
+        [sys.executable, str(FETCH_SCRIPT), "--dir", str(mini_dir), "--lock", str(mini_lock)],
         capture_output=True,
         text=True,
         check=False,
@@ -242,7 +242,7 @@ def test_fonts_lock_json_and_fetch_script_offline(tmp_path: Path):
 
     proc_chk = subprocess.run(
         [
-            "bash",
+            sys.executable,
             str(FETCH_SCRIPT),
             "--check",
             "--dir",
@@ -691,7 +691,7 @@ def test_fetch_takes_one_pinned_font_out_of_an_archive(tmp_path: Path):
         }  # fmt: skip
         lock = tmp_path / f"{name}.json"
         lock.write_text(json.dumps({"fonts": [entry]}), encoding="utf-8")
-        command = ["bash", str(FETCH_SCRIPT), "--dir", str(tmp_path / name), "--lock", str(lock)]
+        command = [sys.executable, str(FETCH_SCRIPT), "--dir", str(tmp_path / name), "--lock", str(lock)]
         return subprocess.run(command, capture_output=True, text=True, check=False)
 
     assert fetch("good").returncode == 0
@@ -708,7 +708,7 @@ def test_real_fonts_if_present(tmp_path: Path):
     if not (real_dir / "Inter-Regular.ttf").is_file() or not (
         real_dir / "NotoSansSC-Regular.ttf"
     ).is_file():
-        pytest.skip("real .fonts/ not populated locally (run scripts/fetch_fonts.sh)")
+        pytest.skip("real .fonts/ not populated locally (run scripts/fetch_fonts.py)")
 
     for preset_name, style in (
         ("keynote-apple", {"type": {"latin": "Inter", "cjk": "Noto Sans SC"}}),

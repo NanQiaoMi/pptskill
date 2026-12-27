@@ -1489,7 +1489,7 @@ def embed_pptx(
     ):
         warning = (
             f"local fonts directory is missing or empty ({resolved_dir}); "
-            "run scripts/fetch_fonts.sh to enable font embedding"
+            "run scripts/fetch_fonts.py to enable font embedding"
         )
         warnings_out.append(warning)
         return {
@@ -1924,4 +1924,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    import host
+
+    host.use_utf8_stdio()
     raise SystemExit(main())

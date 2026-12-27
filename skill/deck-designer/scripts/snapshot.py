@@ -33,6 +33,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import host  # noqa: E402
 from slide_selector import resolve_slide_ids  # noqa: E402
 
 SKILL_DIR = SCRIPTS_DIR.parent
@@ -387,6 +388,7 @@ def _font(size: int, bold: bool = False):
         "/System/Library/Fonts/Helvetica.ttc",
         "/System/Library/Fonts/Supplemental/Arial.ttf",
         "/Library/Fonts/Arial.ttf",
+        *host.windows_fonts("arial.ttf"),
     )
     for candidate in candidates:
         if not Path(candidate).is_file():
@@ -504,7 +506,11 @@ def _find_soffice() -> str | None:
     ):
         if Path(candidate).is_file():
             return candidate
-    return None
+    # soffice.com waits for the conversion to finish; soffice.exe may return early.
+    return host.installed_program(
+        "LibreOffice/program/soffice.com",
+        "LibreOffice/program/soffice.exe",
+    )
 
 
 def _render_pptx_fallback(
@@ -666,8 +672,11 @@ def render_snapshots(
             "Install Chrome or set CHROME_BIN."
         )
     if chrome and to_render:
+        # Chrome's helpers can hold the profile for a moment after exit, and Windows
+        # refuses to delete open files; a leftover temp folder must not fail the run.
         with tempfile.TemporaryDirectory(
-            prefix="deck-snapshot-profile-"
+            prefix="deck-snapshot-profile-",
+            ignore_cleanup_errors=host.is_windows(),
         ) as profile:
             profile_dir = Path(profile)
             for svg_path in svg_files:
@@ -841,4 +850,5 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    host.use_utf8_stdio()
     raise SystemExit(main())

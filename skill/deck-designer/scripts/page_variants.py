@@ -30,6 +30,7 @@ import asset_plan
 import composition
 import deck_lint
 import engine
+import host
 import page_visuals
 import snapshot
 import style_registry
@@ -302,7 +303,7 @@ def _draft_deck(deck: Path, target: Path, board: dict[str, Any], slide_id: str, 
         if (deck / name).is_file():
             shutil.copy2(deck / name, target / name)
     if (deck / "sources").is_dir():
-        (target / "sources").symlink_to(deck / "sources", target_is_directory=True)
+        host.link_or_copy(deck / "sources", target / "sources")
     source = deck / "variants" / draft["file"]
     # Copied, not linked: the engine refuses pictures that resolve outside the deck.
     names = set(_LOCAL_FILE.findall(source.read_text(encoding="utf-8")))

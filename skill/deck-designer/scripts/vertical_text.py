@@ -145,6 +145,9 @@ def join_columns(pptx: Path) -> int:
 
 
 if __name__ == "__main__":
+    import host
+
+    host.use_utf8_stdio()
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     print(f"joined {join_columns(Path(sys.argv[1]))} vertical column(s)")

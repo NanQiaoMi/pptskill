@@ -26,7 +26,7 @@ ORDER = {
     "data-spotlight": "content", "two-column-compare": "content", "process-flow": "content", "closing-cta": "ending",
 }
 SVG = "{http://www.w3.org/2000/svg}"
-needs_fonts = pytest.mark.skipif(not (ROOT / ".fonts" / glyph_shapes.FONT).is_file(), reason="run scripts/fetch_fonts.sh first")
+needs_fonts = pytest.mark.skipif(not (ROOT / ".fonts" / glyph_shapes.FONT).is_file(), reason="run scripts/fetch_fonts.py first")
 
 
 def _render(**raw) -> ET.Element:
@@ -184,7 +184,7 @@ def test_a_character_the_font_does_not_have_is_named() -> None:
 def test_a_missing_font_is_said_and_how_to_get_it(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(glyph_shapes, "FONT", "没有这个字体.ttf")
     glyph_shapes._font_path.cache_clear() if hasattr(glyph_shapes._font_path, "cache_clear") else None
-    with pytest.raises(texture_kit.TextureError, match="fetch_fonts.sh"):
+    with pytest.raises(texture_kit.TextureError, match="fetch_fonts.py"):
         _render(material="glyph_giant", char="工")
 
 

@@ -275,8 +275,8 @@ font-family="'Smiley Sans Oblique', 'SimHei', sans-serif"
 仓库不提交二进制字体文件（`.fonts/` 在 `.gitignore` 中），首次使用或在 CI 外本地运行前执行：
 
 ```bash
-scripts/fetch_fonts.sh          # 下载 18 个固化 OFL 静态 TTF 并校验 SHA-256，同时写入 .fonts/OFL.txt
-scripts/fetch_fonts.sh --check  # 离线校验完整性
+python3 scripts/fetch_fonts.py          # 下载 18 个固化 OFL 静态 TTF 并校验 SHA-256，同时写入 .fonts/OFL.txt
+python3 scripts/fetch_fonts.py --check  # 离线校验完整性
 ```
 
 - **幂等与离线安全**：已存在且 SHA-256 一致的文件会直接跳过；无网络环境运行 `fonts.py` / `snapshot.py` 不会报错，而是优雅降级。
