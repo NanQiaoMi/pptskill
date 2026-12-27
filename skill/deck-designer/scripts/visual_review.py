@@ -32,6 +32,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import host  # noqa: E402
 from slide_selector import format_slide_scope, resolve_slide_ids  # noqa: E402
 
 SKILL_DIR = SCRIPTS_DIR.parent
@@ -419,6 +420,7 @@ def _cjk_font_candidates(fonts_dir: Path | None = None) -> list[Path]:
         "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
         "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc",
         "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+        *host.windows_fonts("msyh.ttc", "simhei.ttf", "simsun.ttc", "arial.ttf"),
         "/System/Library/Fonts/Supplemental/Arial.ttf",
         "/System/Library/Fonts/Helvetica.ttc",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
@@ -2109,4 +2111,5 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    host.use_utf8_stdio()
     raise SystemExit(main())

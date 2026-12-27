@@ -59,8 +59,8 @@
 ### 3.1 前置条件
 
 - Python **3.11**，使用 [uv](https://docs.astral.sh/uv/) 管理虚拟环境
-- Chrome 或 Chromium（G4 截图需要；优先读取 `CHROME_BIN`）
-- macOS / Linux；Windows 尚未作为主要验收平台
+- Chrome 或 Chromium（G4 截图需要；优先读取 `CHROME_BIN`；Windows 上没有 Chrome 时用自带的 Edge）
+- macOS / Linux / Windows 10、11；Windows 支持尚未在真机上完整验收，安装见 3.4
 - 可选：LibreOffice（仅用于 `snapshot.py --pptx` 的兜底渲染）
 
 ### 3.2 拉取固定引擎、创建虚拟环境、安装依赖与开源字体
@@ -74,8 +74,8 @@ uv pip install --python .venv/bin/python --only-binary=:all: \
   -r vendor/ppt-master/requirements.txt pytest jsonschema fonttools
 
 # 拉取 18 个 SIL OFL-1.1 静态 TrueType 字体至 .fonts/ 并校验 SHA-256
-bash scripts/fetch_fonts.sh
-bash scripts/fetch_fonts.sh --check
+python3 scripts/fetch_fonts.py
+python3 scripts/fetch_fonts.py --check
 ```
 
 ### 3.3 自检
@@ -86,6 +86,31 @@ bash scripts/fetch_fonts.sh --check
 
 应当看到 Python 版本、引擎版本 `6.11.0`、`Attribution guard: OK`、Chrome 路径以及 `.fonts/` 本地字体数。
 如果 Chrome 或 `.fonts/` 缺失，截图与字体嵌入会告警并优雅降级，不影响离线测试。
+
+### 3.4 Windows
+
+在 PowerShell 里，从仓库根目录运行。先装好 Git、[uv](https://docs.astral.sh/uv/) 和 Chrome：
+
+```powershell
+uv venv --python 3.11 .venv
+.venv\Scripts\python.exe scripts\fetch_vendor.py
+uv pip install --python .venv\Scripts\python.exe --only-binary=:all: `
+  -r vendor\ppt-master\requirements.txt pytest jsonschema fonttools
+.venv\Scripts\python.exe scripts\fetch_fonts.py
+.venv\Scripts\python.exe skill\deck-designer\scripts\engine.py check-env
+```
+
+安装 skill 用目录联接，不需要管理员权限：
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+New-Item -ItemType Junction -Path "$HOME\.claude\skills\deck-designer" `
+  -Target "$PWD\skill\deck-designer"
+```
+
+- 本文其余命令里的 `.venv/bin/python` 换成 `.venv\Scripts\python.exe`。
+- 仓库放在短路径（如 `D:\dev\pptskill`），避免超出 Windows 的路径长度限制。
+- 跑测试前先设 `$env:PYTHONUTF8 = "1"`，否则测试按系统编码读中文输出会出错。平时使用不需要。
 
 ---
 
@@ -163,7 +188,7 @@ G2 默认从以下 4 套具备完整设计立场（1280×720 网格、5 角色�
 
 ### 开源字体拉取、截图加载与 PPTX 嵌入
 
-- **一次拉取**：`bash scripts/fetch_fonts.sh` 按 `fonts.lock.json` 下载并校验 18 个静态 TrueType (`.ttf`, `glyf`) 字体至 `.fonts/`（`.gitignore` 忽略，不提交入 Git）；`--check` 可离线核验。
+- **一次拉取**：`python3 scripts/fetch_fonts.py` 按 `fonts.lock.json` 下载并校验 18 个静态 TrueType (`.ttf`, `glyf`) 字体至 `.fonts/`（`.gitignore` 忽略，不提交入 Git）；`--check` 可离线核验。
 - **无头截图加载**：`snapshot.py` 自动扫描 `.fonts/` 向临时 HTML 注入 `@font-face`（`file://`），无需操作系统安装字体；对含数字/空格的字体名（如 `'Source Serif 4'`）强制单引号包裹防止 Chromium 静默丢弃。
 - **PPTX 默认嵌入与随包**：`engine.py export` 导出后默认调用 `fonts.embed_pptx()`，自动回写只读引擎替换掉的 `Microsoft YaHei` / `SimSun` 主题与页面字体，并按全 deck 实际字符子集化封装为 W3C EOT 2.2（`.fntdata`）内嵌进 `.pptx`（传 `--no-embed-fonts` 跳过；Keynote 或深度中文编辑场景传 `--bundle-fonts` 额外输出 `exports/fonts/` 含完整 TTF + `OFL.txt` + `安装字体说明.md`）。`.fonts/` 缺失时优雅跳过不报错。
 
@@ -211,7 +236,7 @@ pptskill/
 │   └── ...
 ├── scripts/
 │   ├── fetch_vendor.py                  # 拉取与校验只读引擎
-│   └── fetch_fonts.sh                   # 拉取与校验 18 个本地 OFL 静态 TTF
+│   └── fetch_fonts.py                   # 拉取与校验 18 个本地 OFL 静态 TTF
 ├── fonts.lock.json                      # 开源字体锁定与 SHA-256 清单
 ├── vendor/ppt-master/                   # v6.11.0，只读，禁止修改
 ├── samples/

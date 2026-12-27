@@ -16,7 +16,7 @@
     - `schemas/`：`brief`、`content_map`、`style`、`motion`、`storyboard`、`visual_review` JSON Schema
     - `scripts/`：`validate.py`、`content_analyze.py`（阶段 ②b 内容地图）、`archetype_fit.py`（内容形状 → 原型适配，`engine.py suggest-archetypes`）、`composition.py`（8 个常用原型的构图变体、推荐与模块位置）、`chart_kit.py`（数据 JSON + `style.json` → 8 种图表 SVG、图型推荐）、`diagram_kit.py`（节点 JSON → 6 种示意图 SVG）、`type_kit.py`（4 种整页文字画面）、`visual_idea.py`（`engine.py suggest-ideas`：按原文关系建议画面立意）、`idea_kit.py`（5 种有寓意的画法）、`texture_kit.py`（7 种手工画材，图表经 `kit.chart.texture` 使用）、`chart_native.py`（`engine.py export --native-charts`：在临时副本里换成可编辑数据的原生图表）、`page_visuals.py`（画面载体识别与建议、版式重复与元素间距测量）、`style_registry.py`（旗舰风格名单与 `kit` 参数的唯一入口）、`style_recommend.py`（内容驱动的风格推荐）、`engine.py`、`slide_selector.py`、`style_samples.py`、`motion_plan.py`（按页面关系建议切换、核对导出动画）、`motion_compile.py`、`preview_motion.py`、`page_variants.py`（`engine.py page-variants`：关键页一页多稿，比构图或比立意、对比页、选稿写回）、`image_pipeline.py`、`asset_kit.py`（透明素材 6 种摆放配方）、`asset_plan.py`（网关体检、配图建议、提示词防泄漏、失败回退）、`fonts.py`、`deck_lint.py`、`snapshot.py`、`visual_review.py`
     - `references/`：访谈/叙事/版式/排版/装饰/规则/自检规范；`styles/*.md` 与 `style-presets/{keynote-apple,editorial-magazine,swiss-data,cn-launch-stage}.json`（4 套旗舰风格 DNA）及 legacy 预设；`exemplars/`（4 套 × 12 张 = 48 张范例页，构图变体名为 `<原型>--<构图>`）；`motion/{apple,material,claude}.json`；`visual-review.md`、`typography.md`
-  - `scripts/`：`fetch_vendor.py`（固定版本引擎拉取与校验）、`fetch_fonts.sh`（按 `fonts.lock.json` 拉取并校验 OFL 字体到 `.fonts/`）
+  - `scripts/`：`fetch_vendor.py`（固定版本引擎拉取与校验）、`fetch_fonts.py`（按 `fonts.lock.json` 拉取并校验 OFL 字体到 `.fonts/`）
   - `fonts.lock.json`：Inter、Source Serif 4、Noto Sans SC、Noto Serif SC、霞鹜文楷轻便版、得意黑等 OFL 字体锁定清单
   - `.fonts/` / `vendor/ppt-master/`：本地字体与只读引擎（均被 `.gitignore` 忽略，不提交入 Git）
   - `samples/`：`product-launch/`（纯文本+apple+抠图）、`web-article/`（HTML+claude+配图+抠图）、`pdf-report/`（PDF+material+配图+抠图）；旗舰基准 `flowos-stage/`（cn-launch-stage）、`async-essay/`（editorial-magazine），lint 须 0 告警
@@ -31,7 +31,7 @@
 # 拉取并校验只读引擎与 OFL 字体
 python3 scripts/fetch_vendor.py
 python3 scripts/fetch_vendor.py --check
-./scripts/fetch_fonts.sh
+python3 scripts/fetch_fonts.py
 
 # 环境与引擎完整性检查
 .venv/bin/python vendor/ppt-master/scripts/attribution_guard.py

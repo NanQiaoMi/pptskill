@@ -211,7 +211,7 @@ def _font_file(serif: bool) -> Path:
             found = sorted(folder.rglob(f"{name}-{weight}.ttf"))
             if found:
                 return found[0]
-    raise IdeaError("缺少开源字体，先运行 scripts/fetch_fonts.sh")
+    raise IdeaError("缺少开源字体，先运行 scripts/fetch_fonts.py")
 
 
 def _flatten(ops: list[Any]) -> list[tuple[float, float]]:
@@ -464,4 +464,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    import host
+
+    host.use_utf8_stdio()
     raise SystemExit(main())

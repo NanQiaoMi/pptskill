@@ -419,4 +419,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    import host
+
+    host.use_utf8_stdio()
     raise SystemExit(main())

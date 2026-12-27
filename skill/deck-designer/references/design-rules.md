@@ -49,7 +49,7 @@ chrome 文本。内容页的硬上限：
 - 不用 faux bold（描边模拟粗体）；SVG 里写真实 `font-weight`。
 - **旗舰风格（默认）**：使用 `style.json` `type.roles` 中声明的本地开源 **OFL-1.1 字体配对**（`Inter` / `Source Serif 4` + `Source Han Sans SC` / `Noto Sans SC` / `Source Han Serif SC` / `Noto Serif SC`）及其跨平台回退栈：
   - **单引号铁律**：SVG `font-family` 中所有具体字体名必须用单引号包裹（例如 `font-family="'Source Serif 4', 'Source Han Serif SC', 'Georgia', 'SimSun', serif"`），CSS 通用族（`serif` / `sans-serif` / `monospace`）不加引号。含数字的 `'Source Serif 4'` 若不加引号，Chromium/Blink 会静默丢弃整条声明。
-  - 本地 `.fonts/`（`scripts/fetch_fonts.sh` 拉取）会被 `snapshot.py` 自动加载，并在 `engine.py export` 时子集嵌入 `.pptx`（同时回写引擎默认的 `Microsoft YaHei`/`SimSun` 回退）。
+  - 本地 `.fonts/`（`scripts/fetch_fonts.py` 拉取）会被 `snapshot.py` 自动加载，并在 `engine.py export` 时子集嵌入 `.pptx`（同时回写引擎默认的 `Microsoft YaHei`/`SimSun` 回退）。
 - **经典兼容预设（`tier: "legacy"`）**：沿用 PowerPoint 跨平台安全字体组合（`Segoe UI` / `Arial` / `Calibri` / `Cambria` / `Georgia` / `Consolas` + `Microsoft YaHei` / `SimSun`）。
 - 禁止把未嵌入的 macOS 专属系统别名（`Helvetica Neue`、`SF Pro`、`Avenir`、`Hiragino Sans`、`-apple-system`）作为主字体写入 SVG；`FONT_ROLE_MISMATCH` 规则会拦截未在 `style.json` `type.roles` 中声明的字体。
 

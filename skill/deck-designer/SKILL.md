@@ -80,11 +80,12 @@ description: 把文档、笔记、网页链接或一个主题，做成设计师�
 SKILL_DIR="/path/to/pptskill/skill/deck-designer"
 REPO_ROOT="$(cd "$SKILL_DIR/../.." && pwd)"
 PY="$REPO_ROOT/.venv/bin/python"
-[ -x "$PY" ] || PY=python3
+[ -x "$PY" ] || PY="$REPO_ROOT/.venv/Scripts/python.exe"   # Windows（Git Bash）
+[ -x "$PY" ] || PY=python3                                 # Windows 上没有 python3 时用 python
 DECK="$PWD/work/<deck-name>"
 ```
 
-skill 被软链到 `~/.claude/skills/deck-designer` 时，先解析软链目标定位 `REPO_ROOT`，不要假设当前目录就是 skill 目录。
+skill 被软链到 `~/.claude/skills/deck-designer` 时，先解析软链目标定位 `REPO_ROOT`，不要假设当前目录就是 skill 目录。Windows 上用目录联接（junction）安装，处理方式相同。
 
 ### 3.2 工作目录与只读边界
 
@@ -102,8 +103,8 @@ $PY "$REPO_ROOT/vendor/ppt-master/scripts/attribution_guard.py"
 旗舰风格使用本地 `.fonts/` 中的 18 个 SIL OFL-1.1 静态 TrueType 字体（`Inter`、`Source Serif 4`、`Noto Sans SC`、`Noto Serif SC`、`LXGW WenKai Lite`、`Smiley Sans Oblique`），供 `snapshot.py` 无头渲染与 `engine.py export` 子集嵌入。首次运行或 `.fonts/` 缺失时先执行：
 
 ```bash
-bash "$REPO_ROOT/scripts/fetch_fonts.sh"          # 下载并校验 SHA-256（幂等，已有则跳过）
-bash "$REPO_ROOT/scripts/fetch_fonts.sh" --check  # 离线校验完整性
+$PY "$REPO_ROOT/scripts/fetch_fonts.py"          # 下载并校验 SHA-256（幂等，已有则跳过）
+$PY "$REPO_ROOT/scripts/fetch_fonts.py" --check  # 离线校验完整性
 ```
 
 然后运行环境自检：
@@ -545,7 +546,7 @@ $PY "$SKILL_DIR/scripts/engine.py" g4-verify "$DECK" --md "$DECK/validation/visu
 交付前逐项核对，全部为真方可放行：
 
 ```text
-[ ] 已运行 scripts/fetch_fonts.sh（或 --check 通过），本地 .fonts/ 已就绪
+[ ] 已运行 scripts/fetch_fonts.py（或 --check 通过），本地 .fonts/ 已就绪
 [ ] G1（outline.md）、G2（旗舰 style.json）、G3（preview/index.html）均已获用户确认
 [ ] 画页前已逐类目查看匹配的范例 PNG，且无照抄范例文案
 [ ] 正文 ≥ 22px、图注/标签 ≥ 16px（仅 footer/page-number ≥ 12px）；内容页 ≤ 3 档字号

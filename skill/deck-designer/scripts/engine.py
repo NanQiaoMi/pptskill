@@ -30,6 +30,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import host  # noqa: E402
 from slide_selector import format_slide_scope, resolve_slide_ids  # noqa: E402
 from style_registry import flagships  # noqa: E402
 from validate import resolve_morph_pairs, validate_file  # noqa: E402
@@ -312,7 +313,12 @@ def find_chrome() -> str | None:
         resolved = shutil.which(command)
         if resolved:
             return resolved
-    return None
+    # Edge comes last: same engine, and every Windows 10/11 has it.
+    return host.installed_program(
+        "Google/Chrome/Application/chrome.exe",
+        "Chromium/Application/chrome.exe",
+        "Microsoft/Edge/Application/msedge.exe",
+    )
 
 
 def check_environment(engine_dir: Path | None = None) -> dict[str, Any]:
@@ -388,7 +394,7 @@ def check_environment(engine_dir: Path | None = None) -> dict[str, Any]:
     if not font_files:
         warnings_out.append(
             f"Local OFL fonts directory is missing or empty ({fonts_dir}); "
-            "run scripts/fetch_fonts.sh to enable flagship font rendering and PPTX embedding"
+            "run scripts/fetch_fonts.py to enable flagship font rendering and PPTX embedding"
         )
 
     return {
@@ -2763,7 +2769,7 @@ def _print_environment(report: dict[str, Any]) -> None:
             )
         else:
             print(
-                f"Local fonts: not found (warning; run scripts/fetch_fonts.sh)"
+                f"Local fonts: not found (warning; run scripts/fetch_fonts.py)"
             )
     for error in report["errors"]:
         print(f"ERROR: {error}")
@@ -3267,4 +3273,5 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    host.use_utf8_stdio()
     raise SystemExit(main())
