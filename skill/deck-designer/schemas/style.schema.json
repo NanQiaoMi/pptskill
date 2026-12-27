@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "dimsum": {
+              "type": "number"
+            },
             "experiment": {
               "type": "number"
             },
