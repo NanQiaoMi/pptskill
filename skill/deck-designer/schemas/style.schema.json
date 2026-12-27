@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "tableware": {
+              "type": "number"
+            },
             "flocking": {
               "type": "number"
             },

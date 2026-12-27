@@ -6447,6 +6447,71 @@ def _flagship_flock_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_still_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import still_shapes as st  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from garden_shapes import tidy  # noqa: PLC0415
+
+    p = _palette(style)
+    for size, rows in ((96, 2), (76, 3), (58, 4), (48, 5), (42, 6)):
+        title = _wrap_text(sample.title, 500, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 500, size, max_lines=rows)
+    step, subtitle = size * 1.28, _wrap_text(sample.subtitle, 500, 28, max_lines=2)
+    first = 236 - (step * (len(title) - 1) + 44 + 40 * len(subtitle)) / 2 + size * 0.40
+    below = first + step * (len(title) - 1) + size * 0.4 + 48
+    paper = Print()
+    st.tabletop(paper, [st.Vessel("bowl", 330, 70, 84, 54, "cream"), *st.gathering(20)], spread=(762, 998))
+    tidy(paper)
+    parts = [
+        _group("back-table", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, first - size, 540, step * (len(title) - 1) + size * 1.4), _text_lines(64, first, size, p["text"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (56, below - 32, 540, 40 * len(subtitle) + 4), _text_lines(66, below, 28, p["muted"], subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_still_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "A vessel is as high as its number. Sample figures" if english else "器物多高，数就多大；示例数据，仅用于比较风格"
+    names = ("Spring", "Summer", "Autumn", "Winter") if english else ("春", "夏", "秋", "冬")
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 72
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 16), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="vessels", id="vessels-diagram", box=[60, top, 1160, 648 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (240, 60, 180, 320))]),
+        _group("footer", (56, 664, 900, 36), _text(60, 690, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_still_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import still_shapes as st  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from garden_shapes import tidy  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 160 if len(title) == 1 else 230
+    step = (690 - top) / 3
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 16), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper = Print()
+    for i, (kind, glaze, radius, high) in zip(range(len(points)), (("jug", "red", 0.24, 0.74), ("round", "sage", 0.34, 0.62), ("bowl", "clay", 0.42, 0.34))):  # one vessel on its own board for each point
+        ground = top + step * (i + 1) - 30
+        paper.rect(60, ground - 20, 200, 34, st.WOOD_LIGHT)
+        paper.rect(60, ground + 14, 200, 8, st.WOOD)
+        st.stand(paper, st.View(13, 150, ground), [st.Vessel(kind, 0, 0, step * radius, step * high, glaze, 0.3)], floor=(60, ground - 20, 200, 34), shadow="#B39D80", contact="", among=False)
+    tidy(paper)
+    parts.append(_group("back-boards", (56, top - 6, 208, step * len(points) + 6), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 890, 32, max_lines=2)
+        first = top + step * (i + 0.5) + 11 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (306, first - 36, 918, 44 * len(lines) + 6), _text_lines(310, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -6495,6 +6560,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "neon": (_flagship_neon_cover, _flagship_neon_data, _flagship_neon_media),
     "bamboo": (_flagship_bamboo_cover, _flagship_bamboo_data, _flagship_bamboo_media),
     "flock": (_flagship_flock_cover, _flagship_flock_data, _flagship_flock_media),
+    "still": (_flagship_still_cover, _flagship_still_data, _flagship_still_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

@@ -1,0 +1,190 @@
+{
+  "name": "静物",
+  "description": "一张桌子，几件陶器，一束侧光，几块平涂的颜色：东西多高，数就多大；影子多长，就是几点钟。",
+  "preset": "still",
+  "tier": "flagship",
+  "dna_doc": "references/styles/still.md",
+  "engine": {
+    "visual_style": "vintage-poster",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#DDD8CD",
+    "text": "#2B303A",
+    "muted": "#4F4D4B",
+    "accent": "#A0381F",
+    "surface": "#EDE8DC",
+    "border": "#C5BDAF"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Serif SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 28,
+    "roles": {
+      "display": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.28,
+        "size_px": 92
+      },
+      "heading": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.35,
+        "size_px": 52
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 500,
+        "size_px": 28,
+        "line_height": 1.45
+      },
+      "numeric": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.0,
+        "size_px": 216
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 400,
+        "size_px": 22,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "桌上的瓶、罐、碗、壶，由轮廓线转出来的真体积，每件四五块平涂的色块：亮面、本色、暗面、反光、口里；同一束从左上来的光，同一个方向的影子；大片空墙写字；不用渐变、模糊阴影、描边、圆角卡片",
+  "image_direction": "One quiet still life based on the material, a few plain ceramic vessels on one table, light from the upper left, every form built from four or five flat hard-edged planes of one colour - warm grey wall (#DDD8CD), pale table (#EDE8DC), shadows (#C5BDAF), muted glazes (#E6E0D3, #B98367, #CDA598, #97A48B, #4C5B74) - and only one vessel in brick red (#C0492B), large empty wall, no gradients, no outlines, no texture, no lettering, not a copy of any painting or any named maker's ware.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "器物多高，数就多大",
+    "影子多长，就是几点钟",
+    "一只杯子是一个，空位就是缺的",
+    "整页只有一束光，影子朝同一边",
+    "只有一件是砖红，那就是要看的那件"
+  ],
+  "forbidden": [
+    "禁止器物的高度和标的数对不上",
+    "禁止一页有两个方向的光",
+    "禁止两件砖红的器物",
+    "禁止渐变、模糊阴影、描边和釉面照片",
+    "禁止照抄任何画家的静物或名家名窑的器形",
+    "禁止器物悬空，或者重叠到看不出前后",
+    "禁止正文小于 26px、注脚小于 22px"
+  ],
+  "motion_language": "claude",
+  "reference_images": [],
+  "kit": {
+    "order": 48,
+    "summary": "一张桌子、几件陶器、一束侧光：东西多高数就多大，影子多长就是几点钟，适合手作与餐具、家居生活、小店四季",
+    "chart": {
+      "context": "#7F8C76",
+      "context_line": "#4F4D4B",
+      "context_ramp": [
+        "#D3D3C4",
+        "#B9BFAC",
+        "#97A48B",
+        "#7F8C76"
+      ],
+      "bar_max": 48.0,
+      "rx": 0.0,
+      "focus_size": 36.0,
+      "line_width": 3.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 1.5,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "circle",
+      "link_width": 3
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: plain ceramic vessels on one pale table, flat hard-edged planes, light from the upper left, muted glazes, only one vessel in brick red, large empty warm grey wall, no lettering",
+    "recommend": {
+      "polish": -2,
+      "credit": -0.5,
+      "case-study": 0.5,
+      "exec-report": -2,
+      "keynote": 0.5,
+      "few-numbers": 0.5,
+      "some-data": -0.5,
+      "dense-data": -2.5,
+      "formal": -3,
+      "history": -1,
+      "mend": -0.5,
+      "culture": 0,
+      "growth": -1,
+      "gala": -0.5,
+      "product-launch": -0.5,
+      "training": -0.5,
+      "tech-talk": -1.5,
+      "pitch": -0.5,
+      "game": -2,
+      "howto": -1.5,
+      "young": -1.5,
+      "school": -1,
+      "community": -1,
+      "people": -0.5,
+      "service": -0.5,
+      "process": -0.5,
+      "method": -0.5,
+      "change": -0.5,
+      "modules": -0.5,
+      "origin": -1,
+      "funnel": -0.5,
+      "deviation": -0.5,
+      "nature": -1,
+      "single": 0,
+      "rhythm": -0.5,
+      "inward": -0.5,
+      "ranking": -0.5,
+      "vessel": -2,
+      "household": -2,
+      "links": 0,
+      "tone-reflective": 1,
+      "tone-warm": 0.5,
+      "tone-dramatic": -0.5,
+      "tone-instructional": -0.5,
+      "tone-rigorous": -1,
+      "quotes": 0,
+      "no-images": 1,
+      "concentration": -0.5,
+      "shares": -1,
+      "swell": -2,
+      "bookcraft": -1.5,
+      "joinery": -1.5,
+      "storytelling": -1,
+      "imprint": -1,
+      "converge": -2,
+      "approach": -2,
+      "tableware": 6
+    }
+  }
+}

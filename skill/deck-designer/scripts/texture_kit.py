@@ -143,6 +143,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "flocks", "box": [...], "focus": 4, "items": [{"name": "老码头", "value": 58}, {"name": "老砖窑", "value": 552}, …]}   # 2–5 numbers as flocks: one bird is one (or `each`), all birds have the same room, so a flock is as large as its number
     {"material": "skein", "box": [...], "count": 16, "joined": 4}   # geese in a V, 3–40, one is one; the last `joined` ones in the accent colour
     {"material": "perch", "box": [...], "count": 48, "marked": 1}   # swallows on wires, one is one, up to 60; the last `marked` ones in the accent colour
+    {"material": "vessels", "box": [...], "focus": 4, "items": [{"name": "夏", "value": 60}, {"name": "冬", "value": 320}, …]}   # 2–5 numbers as vessels of one width on one table: a vessel is as high as its number
+    {"material": "daylight", "box": [...], "items": [{"name": "搬出来", "value": 9}, {"name": "收回去", "value": 15}, …]}   # 2–5 hours of one day, value = the hour (8–16, halves allowed); one bottle and its shadow, as long as the autumn sun makes it
+    {"material": "shelf", "box": [...], "count": 36, "done": 31}   # something to count: one cup is one, a ring on the board is one that is missing (1–60)
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -2846,6 +2849,112 @@ def draw_perch(s: Sheet) -> None:
     birds = fs.perch(count, highs, (x + 12, x + w - 12), size)
     fs.lay(paper, birds[: count - marked], s.theme.text)
     fs.lay(paper, birds[count - marked :], s.accent)
+    s.parts += paper.paths()
+
+
+# ---------------------------------------------------------------- ceramics on one table
+
+
+def draw_vessels(s: Sheet) -> None:
+    """A few numbers side by side: vessels of one width on one table, each as high as its number."""
+    import still_shapes as st  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from garden_shapes import tidy  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, unit = s.raw.get("items"), str(s.raw.get("unit") or "")
+    if not isinstance(items, list) or not 2 <= len(items) <= 5:
+        raise TextureError("items 要是 2–5 件，每件有 name 和 value")
+    pairs, size = [_strip_label(item, ("value",), "items") for item in items], s.number("size", 28, 24, 40)
+    values, focus = [v[0] for _, v in pairs], s.raw.get("focus")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(pairs)):
+        raise TextureError("focus 是第几件，从 1 数起")
+    x, y, w, h = s.box
+    cell, big = w / len(pairs), size * 1.7
+    words = [f"{_amount(v)}{' ' + unit if unit else ''}" for v in values]
+    if any(max(text_width(word, big, bold=True), text_width(name, size, bold=True)) > cell - 16 for word, (name, _) in zip(words, pairs)):
+        raise TextureError("名字或数太长，几件器物挤在一起；写短一些，或者把 box 放宽")
+    edge = y + h - size * 3.9
+    room = edge - y
+    if room < 170:
+        raise TextureError("box 太矮；器物下面还要写数和名字")
+    radius = min(cell * 0.31, room * 0.21, 92.0)
+    view = st.View(13, 0, edge - radius * 0.42)
+    middles = [x + cell * (i + 0.5) for i in range(len(pairs))]
+    quiet = [g for g in ("sage", "cream", "clay", "blue", "pink")]
+    try:
+        vessels = st.measured(view, values, middles, radius, room - radius * 0.42 + radius * 0.2 - 8, [st.fitting(v, max(values)) for v in values], ["red" if i == focus else quiet[i - 1] for i in range(1, len(pairs) + 1)])
+    except st.StillError as error:
+        raise TextureError(str(error)) from error
+    paper, line = Print(), edge - radius * 1.5
+    paper.rect(x, line, w, edge - line, st.TABLE)
+    paper.rect(x, edge, w, 9, st.FRONT)
+    st.stand(paper, view, vessels, floor=(x, line, w, edge - line))
+    tidy(paper)
+    s.parts += paper.paths()
+    for i, (at, word, (name, _)) in enumerate(zip(middles, words, pairs), 1):
+        s.text(at, edge + 9 + size * 1.75, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(at, edge + 9 + size * 3.2, name, size, s.theme.text, 700, "middle")
+
+
+def draw_daylight(s: Sheet) -> None:
+    """A few hours of one day: one bottle, and its shadow at every hour as the sun throws it."""
+    import still_shapes as st  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from garden_shapes import tidy  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items = s.raw.get("items")
+    if not isinstance(items, list) or not 2 <= len(items) <= 5:
+        raise TextureError("items 要是 2–5 个时刻，每个有 name 和 value（几点，8–16），从早到晚")
+    pairs, size = [_strip_label(item, ("value",), "items") for item in items], s.number("size", 28, 24, 40)
+    hours = [v[0] for _, v in pairs]
+    if any(hour * 2 != int(hour * 2) or not 8 <= hour <= 16 for hour in hours):
+        raise TextureError("value 是几点钟，8–16，可以有半点，例如 13.5")
+    words = [f"{int(hour)}:{'30' if hour % 1 else '00'}" for hour in hours]
+    x, y, w, h = s.box
+    first = max(text_width(word, size, bold=True) for word in words) + 24
+    label = first + max(text_width(name, size, bold=True) for name, _ in pairs)
+    try:
+        probe = st.daylight(Print(), st.View(40), hours, 0, 0, 15, 100, plain=True)
+        ends = [end for _, end, _ in probe]
+        top, bottom = min(-88.0, *(b - 14 for _, b in ends)), max(12.0, *(b + 14 for _, b in ends))
+        right = max(a for a, _ in ends) + 17
+        k = min(h / (bottom - top), (w - label - 40) / (right + 17), 4.6)
+        if k < 1.3:
+            raise TextureError("box 太小；影子至少要 260 见方，右边还要写得下时刻和名字")
+        if min((b - a) * k for (_, a), (_, b) in zip(ends, ends[1:])) < size * 1.5:
+            raise TextureError("两个时刻的影尖挨得太近，字叠在一起；时刻隔开一些，或者把 box 放高")
+        left, ground = x + (w - label - 40 - (right + 17) * k) / 2 + 17 * k, y + (h - (bottom - top) * k) / 2 - top * k
+        paper = Print()
+        found = st.daylight(paper, st.View(40, left, ground), hours, 0, 0, 15 * k, 100 * k, glaze="clay")
+    except st.StillError as error:
+        raise TextureError(str(error)) from error
+    tidy(paper)
+    s.parts += paper.paths()
+    for i, (word, (name, _), (_, (_, b), _)) in enumerate(zip(words, pairs, found)):
+        color = s.accent if i == len(pairs) - 1 else s.theme.text
+        at = left + right * k + 28
+        s.text(at, b + size * 0.36, word, size, color, 900)
+        s.text(at + first, b + size * 0.36, name, size, color, 700)
+
+
+def draw_shelf(s: Sheet) -> None:
+    """Something to count one by one: a cup on the board is one, a ring where a cup should be is one missing."""
+    import still_shapes as st  # noqa: PLC0415
+    from cyanotype_shapes import Print, rows_for  # noqa: PLC0415
+
+    count = s.raw.get("count")
+    done = s.raw.get("done", count)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, done)) or not 1 <= count <= 60 or not 0 <= done <= count:
+        raise TextureError("count 是一共几只（1–60），done 是做成几只，都要是整数")
+    cell, columns = rows_for(count, s.box[2], s.box[3])
+    if cell < 44:
+        raise TextureError("box 放不下这么多只；放大一些，或者写明一只代表几个")
+    x, y, w, h = s.box
+    cell, lines = min(cell, 170.0), -(-count // columns)
+    paper = Print()
+    st.shelf(paper, count, done, (x + (w - cell * columns) / 2, y + (h - cell * lines) / 2, cell * columns, cell * lines), columns)
     s.parts += paper.paths()
 
 
@@ -5914,6 +6023,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "tubes": draw_tubes, "nightline": draw_nightline, "signs": draw_signs,
     "trays": draw_trays, "baskets": draw_baskets, "mats": draw_mats,
     "flocks": draw_flocks, "skein": draw_skein, "perch": draw_perch,
+    "vessels": draw_vessels, "daylight": draw_daylight, "shelf": draw_shelf,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -5989,6 +6099,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "flocks": ("四处过夜的椋鸟，六成在老砖窑", {'focus': 4, 'box': [60, 40, 1160, 640], 'items': [{'name': '老码头', 'value': 58}, {'name': '鱼塘', 'value': 96}, {'name': '西堤柳林', 'value': 214}, {'name': '老砖窑', 'value': 332}]}),
     "skein": ("出发十二只，路上又来了四只", {'count': 16, 'joined': 4, 'box': [240, 60, 800, 600]}),
     "perch": ("电线上停了四十八只", {'count': 48, 'marked': 1, 'box': [60, 100, 1160, 520]}),
+    "vessels": ("四个季节，冬天追回来", {'focus': 4, 'box': [60, 40, 1160, 640], 'items': [{'name': '春', 'value': 240}, {'name': '夏', 'value': 60}, {'name': '秋', 'value': 180}, {'name': '冬', 'value': 320}]}),
+    "daylight": ("影子走一格，坯转一次", {'box': [120, 30, 1040, 660], 'items': [{'name': '搬出来晒', 'value': 9}, {'name': '转一次', 'value': 11}, {'name': '再转一次', 'value': 13}, {'name': '收回屋里', 'value': 15}]}),
+    "shelf": ("一窑三十六只，成了三十一只", {'count': 36, 'done': 31, 'box': [300, 30, 680, 660]}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
