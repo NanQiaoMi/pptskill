@@ -125,6 +125,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 - `chess` 数一共几个、其中几个用画材 `boardsquares`（4–120 格，一格是一个），比大小用 `boardlanes`（2–6 条道，棋子走多远数就多大），讲各自的角色用 `chesslineup`（2–6 枚，一枚一个名字）；其余用普通图表，平涂。
 - `stamp` 数一共几件、办完几件用画材 `stampsheet`（1–100 枚，一枚是一个，可以盖戳或撕掉），比大小用 `stampstrips`（2–7 条，一条多长数就多大），讲先后用 `postroute`（2–6 站，一站一个邮戳）；其余用普通图表，平涂。
 - `kite` 比大小用画材 `kiteheights`（2–7 只，飞多高数就多大），数一共几个、成了几个用 `kiteflock`（1–100 只，一只是一个），讲先后用 `kitetail`（2–6 步，尾巴上一个结一步）；其余用普通图表，平涂。
+- `vinyl` 比大小用画材 `vinylstacks`（2–7 摞，多高数就多大），数一共几个、剩几个用 `vinylcrate`（1–100 张，一张是一个），讲先后用 `vinylsongs`（2–6 步，从外圈到里圈）；其余用普通图表，平涂。
 - `riso-duotone` 每图最多 6 项，重点项印成蓝与珊瑚叠出的深色，其余项印珊瑚网点。
 - `swiss-data` 每张数据页左下角要写来源和口径。
 

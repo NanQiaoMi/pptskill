@@ -81,6 +81,7 @@ FLAGSHIP_NAMES = (
     "chess",
     "stamp",
     "kite",
+    "vinyl",
 )
 
 LEGACY_NAMES = (
@@ -867,6 +868,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/kite.md",
     },
+    "vinyl": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#F2DFBC",
+        "text": "#4A231A",
+        "muted": "#6E4A3A",
+        "accent": "#A93620",
+        "surface": "#FBF1DA",
+        "border": "#C9A873",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/vinyl.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -1576,6 +1591,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "chess": False,
         "stamp": False,
         "kite": False,
+        "vinyl": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

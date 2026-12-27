@@ -182,6 +182,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "kiteheights", "box": [...], "focus": 4, "unit": "万", "items": [{"name": "第一座城", "value": 120}, …]}   # 2–7 kites, each flying exactly as high as its number
     {"material": "kiteflock", "box": [...], "count": 40, "lit": 31}   # one small kite is one, up to 100; the first "lit" are coloured, the rest pale
     {"material": "kitetail", "box": [...], "focus": 4, "items": ["扎", "糊", "绘", "放"]}   # 2–6 steps, one bow on the tail for each
+    {"material": "vinylstacks", "box": [...], "focus": 4, "unit": "张", "items": [{"name": "第一年", "value": 600}, …]}   # 2–7 piles of records, each exactly as high as its number
+    {"material": "vinylcrate", "box": [...], "count": 40, "lit": 31}   # one sleeve is one, up to 100; the first "lit" keep their covers, the rest are empty squares
+    {"material": "vinylsongs", "box": [...], "focus": 1, "items": ["开场", "三支乐队", "换台", "返场"]}   # 2–6 steps, one ring for each from the rim to the label
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -4023,6 +4026,78 @@ def draw_kitetail(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- records
+
+
+def draw_vinylstacks(s: Sheet) -> None:
+    """Which is more: one pile of records for every number, exactly as high as it."""
+    import vinyl_shapes as vs  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "摞")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    if max(*(text_width(name, size, bold=True) for name in names), *(text_width(word, big, bold=True) for word in words)) > step - 12:
+        raise TextureError("名字或数字比一摞唱片的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = vs.stacks(paper, values, (x, y + big * 1.4, w, h - big * 1.4 - size * 1.7), focus=focus)
+    except vs.VinylError as error:
+        raise TextureError(str(error)) from error
+    vs.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, at), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, at - size * 0.5, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_vinylcrate(s: Sheet) -> None:
+    """How many out of how many: one sleeve is one, of the others only an empty square is left."""
+    import vinyl_shapes as vs  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几张（1–100），lit 是有封面的几张，都要是整数")
+    paper = Print()
+    try:
+        vs.crate(paper, count, s.box, lit=lit, ground=s.theme.bg)
+    except vs.VinylError as error:
+        raise TextureError(str(error)) from error
+    vs.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_vinylsongs(s: Sheet) -> None:
+    """In which order: one ring for every step, from the rim to the label, its name beside it."""
+    import vinyl_shapes as vs  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    paper = Print()
+    try:
+        spots = vs.songs(paper, len(names), (x, y, w, h), focus=focus)
+    except vs.VinylError as error:
+        raise TextureError(str(error)) from error
+    if max(text_width(name, size, bold=True) for name in names) > x + w - spots[0][0] or spots[1][1] - spots[0][1] < size * 1.2:
+        raise TextureError("名字放不下；写短一些，或者把 box 放大")
+    vs.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, py), name) in enumerate(zip(spots, names), 1):
+        s.text(px, py + size * 0.35, name, size, s.accent if i == focus else s.theme.text, 700, "start")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -7101,6 +7176,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "boardsquares": draw_boardsquares, "boardlanes": draw_boardlanes, "chesslineup": draw_chesslineup,
     "stampsheet": draw_stampsheet, "stampstrips": draw_stampstrips, "postroute": draw_postroute,
     "kiteheights": draw_kiteheights, "kiteflock": draw_kiteflock, "kitetail": draw_kitetail,
+    "vinylstacks": draw_vinylstacks, "vinylcrate": draw_vinylcrate, "vinylsongs": draw_vinylsongs,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -7215,6 +7291,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "kiteheights": ("四座城的收入各有多高", {'focus': 4, 'box': [90, 40, 1100, 640], 'items': [{'name': '第一座城', 'value': 120}, {'name': '第二座城', 'value': 210}, {'name': '第三座城', 'value': 340}, {'name': '第四座城', 'value': 520}]}),
     "kiteflock": ("四十个试点，飞起来三十一个", {'count': 40, 'lit': 31, 'box': [260, 40, 760, 640]}),
     "kitetail": ("做一只风筝要四步", {'focus': 4, 'box': [70, 140, 1140, 420], 'items': ['扎骨架', '糊白纸', '画花样', '顺风放']}),
+    "vinylstacks": ("四年各卖出多少张", {'focus': 4, 'box': [110, 40, 1060, 640], 'items': [{'name': '第一年', 'value': 600}, {'name': '第四年', 'value': 1500}, {'name': '第七年', 'value': 2600}, {'name': '第十年', 'value': 4200}]}),
+    "vinylcrate": ("四十位会员，回来了三十一位", {'count': 40, 'lit': 31, 'box': [200, 40, 880, 640]}),
+    "vinylsongs": ("一场演出分四段", {'box': [120, 80, 1040, 560], 'items': ['开场', '三支乐队', '换台', '返场']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
