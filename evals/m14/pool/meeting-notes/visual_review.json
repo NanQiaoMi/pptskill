@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m25-pool-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-27T04:22:11Z",
+      "reviewer": "agent",
+      "notes": "M25 pool 首轮；作者自评，画的时候按截图和自动检查改过",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m25/wt/pool/work/m25/pool/pc/meeting-notes/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "pool/cover-hero",
+        "02_drop": "pool/big-kpi",
+        "03_cause": null,
+        "04_price": "pool/two-column-compare",
+        "05_sync": "pool/big-kpi",
+        "06_todo": null,
+        "07_close": "pool/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "红圈和“捞上来”先看到，人正朝它伸手"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "天空和中层的水都空着"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给要捞的东西和标题后半句"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "人、气泡、红圈连成一条斜线，看得懂在捞东西"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "剖开的池子与范例同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处一眼看得见红圈"
+            }
+          },
+          "overall_note": "均分 5.00。优势：红圈和“捞上来”先看到，人正朝它伸手；短板：红圈和“捞上来”先看到，人正朝它伸手。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红圈和“捞上来”先看到，人正朝它伸手"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 最大，右下角空着的一段紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上半页留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "数、标题、浮标三段清楚"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给 9%"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一百个浮标沉了九个，数得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "平水和浮标与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "沉下去的九个后排看得见"
+            }
+          },
+          "overall_note": "均分 5.00。优势：9% 最大，右下角空着的一段紧跟着；短板：9% 最大，右下角空着的一段紧跟着。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 最大，右下角空着的一段紧跟着"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "5,400 最大，红泳帽停在半路"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "下半页空得开"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两段理由并排，与泳池左右边没有对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "72、56、28px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红只给少掉的那个数和那顶泳帽"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "指尖停在 1.1 万的一半左右，按数画；人物偏小"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "俯视泳道与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：5,400 最大，红泳帽停在半路；短板：两段理由并排，与泳池左右边没有对齐。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "5,400 最大，红泳帽停在半路"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "1.8% 和红圈都是红的，分量接近"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左边三段字加一列刻度，偏满"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三段说明各对着自己那一屏的深度"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "100、56、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红给价格和转化率"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四屏就是四段水深，价格沉在最下面，方案 B 挂在第一屏"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例流程页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "刻度远处看得清"
+            }
+          },
+          "overall_note": "均分 4.75。优势：三段说明各对着自己那一屏的深度；短板：1.8% 和红圈都是红的，分量接近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.8% 和红圈都是红的，分量接近"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 最大，断开的绳子紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边留得开，右边散而不挤"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三段左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给 46"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "串着的十个是平时，散开的三十六个是多出来的，数得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "浮标与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：46 最大，断开的绳子紧跟着；短板：46 最大，断开的绳子紧跟着。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 最大，断开的绳子紧跟着"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四人并列，没有特别突出的"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "四行之间宽松"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四行各对着一个出发台，字和台子之间隔得有点远"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "56、44、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给最急的两个日期和一顶泳帽"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "台上放着泳帽，等人下水；帽子和台面条纹叠在一起略乱"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "出发台与泳道线和范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "人名与日期清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：四行之间宽松；短板：四人并列，没有特别突出的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四人并列，没有特别突出的"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题和亮着的水先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "岸上大片是空的"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "四顶帽子四种颜色，红的一顶"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四顶泳帽晾在池边，对着四件事"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "夜景与范例结尾一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题和亮着的水先看到；短板：标题和亮着的水先看到。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题和亮着的水先看到"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.89,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

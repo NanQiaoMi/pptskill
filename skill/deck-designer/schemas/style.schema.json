@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "laps": {
+              "type": "number"
+            },
             "tableware": {
               "type": "number"
             },

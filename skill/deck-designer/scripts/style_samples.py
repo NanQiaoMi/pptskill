@@ -6512,6 +6512,76 @@ def _flagship_still_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_pool_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import pool_shapes as ps  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p = _palette(style)
+    for size, rows in ((116, 2), (84, 3), (64, 4), (52, 5), (42, 6), (34, 8)):
+        title = _wrap_text(sample.title, 440, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 440, size, max_lines=rows)
+    step, subtitle = size * 1.24, _wrap_text(sample.subtitle, 400, 28, max_lines=2)
+    first = 372 - (step * (len(title) - 1) + 44 + 40 * len(subtitle)) / 2 + size * 0.40
+    below = first + step * (len(title) - 1) + size * 0.4 + 52
+    paper = Print()
+    ps.oblique(paper, (500, 0, 780, 720), (640, 250), tip=17)
+    ps.tidy(paper)
+    parts = [
+        _group("back-pool", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 452, step * (len(title) - 1) + size * 1.4), _text_lines(56, first, size, p["text"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 32, 410, 40 * len(subtitle) + 4), _text_lines(58, below, 28, p["text"], subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_pool_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "A fingertip is exactly at its number, one float is one metre. Sample figures" if english else "指尖停在几米，数就是几；示例数据，仅用于比较风格"
+    names = ("Ana", "Mina", "Ben", "Omar") if english else ("小何", "阿敏", "陈伯", "老秦")
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 56
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 8), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="lanes", id="lanes-diagram", box=[60, top, 1160, 656 - top], focus=2, total=50, unit="m" if english else "米", items=[{"name": n, "value": v} for n, v in zip(names, (23, 50, 12, 36))]),
+        _group("footer", (56, 664, 900, 36), _text(60, 690, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_pool_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import pool_shapes as ps  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 176 if len(title) == 1 else 246
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 16), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, lane, water = Print(), (690 - top) / 3, ps.Water(23, 100)
+    pool = (0.0, float(top), 400.0, lane * len(points))
+    paper.rect(*pool, ps.WATER)
+    ps.shine(paper, water, pool)
+    for i in range(1, len(points)):  # one lane for each point; the first swimmer is ahead
+        rope = Print()
+        ps.rope(rope, paper, water, (0, top + lane * i), 20, 20, 0, 6, box=pool)
+        paper.layers += rope.layers
+    for i in range(len(points)):
+        x, y = 372 - 52 * i, top + lane * (i + 0.5)
+        ps.wake(paper, x, y, x, 0, 1.1, lane / 2 - 14, seed=i + 2, box=pool)
+        ps.swimmer(paper, water, x, y, 0, 1.1, cap=ps.CAPS[i], stroke=("free", "breast", "free")[i], side=1 - i, trunks=i == 1, skin=i, drop=(18, 24), seed=i + 2, box=pool)
+    paper.rect(400, top, 14, pool[3], ps.WHITE)
+    paper.rect(400, top, 4, pool[3], ps.BLUE)
+    ps.tidy(paper)
+    parts.append(_group("back-lanes", (0, top, 420, pool[3]), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 740, 32, max_lines=2)
+        first = top + lane * (i + 0.5) + 11 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (456, first - 36, 768, 44 * len(lines) + 6), _text_lines(460, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -6561,6 +6631,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "bamboo": (_flagship_bamboo_cover, _flagship_bamboo_data, _flagship_bamboo_media),
     "flock": (_flagship_flock_cover, _flagship_flock_data, _flagship_flock_media),
     "still": (_flagship_still_cover, _flagship_still_data, _flagship_still_media),
+    "pool": (_flagship_pool_cover, _flagship_pool_data, _flagship_pool_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

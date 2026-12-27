@@ -146,6 +146,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "vessels", "box": [...], "focus": 4, "items": [{"name": "夏", "value": 60}, {"name": "冬", "value": 320}, …]}   # 2–5 numbers as vessels of one width on one table: a vessel is as high as its number
     {"material": "daylight", "box": [...], "items": [{"name": "搬出来", "value": 9}, {"name": "收回去", "value": 15}, …]}   # 2–5 hours of one day, value = the hour (8–16, halves allowed); one bottle and its shadow, as long as the autumn sun makes it
     {"material": "shelf", "box": [...], "count": 36, "done": 31}   # something to count: one cup is one, a ring on the board is one that is missing (1–60)
+    {"material": "lanes", "box": [...], "focus": 2, "total": 50, "unit": "米", "items": [{"name": "小何", "value": 23}, …]}   # 1–6 swimmers towards one goal: the fingertip is exactly at the number, "total" is the length of the pool
+    {"material": "depths", "box": [...], "focus": 3, "unit": "米", "items": [{"name": "儿童区", "value": 0.6}, …]}   # 2–6 parts of a pool cut open: each floor lies as deep as its number
+    {"material": "floats", "box": [...], "count": 24, "done": 21}   # one float on the rope is one, up to 100; those still to come lie on the floor
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -2955,6 +2958,113 @@ def draw_shelf(s: Sheet) -> None:
     cell, lines = min(cell, 170.0), -(-count // columns)
     paper = Print()
     st.shelf(paper, count, done, (x + (w - cell * columns) / 2, y + (h - cell * lines) / 2, cell * columns, cell * lines), columns)
+    s.parts += paper.paths()
+
+
+# ---------------------------------------------------------------- a swimming pool
+
+
+def draw_lanes(s: Sheet) -> None:
+    """Who has come how far towards one goal: a swimmer in every lane, the fingertip exactly at the number."""
+    import pool_shapes as ps  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, unit = s.raw.get("items"), str(s.raw.get("unit") or "")
+    if not isinstance(items, list) or not 1 <= len(items) <= 6:
+        raise TextureError("items 要是 1–6 条泳道，每条有 name 和 value")
+    pairs, size = [_strip_label(item, ("value",), "items") for item in items], s.number("size", 28, 24, 40)
+    values, focus = [v[0] for _, v in pairs], s.raw.get("focus")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(pairs)):
+        raise TextureError("focus 是第几条泳道，从 1 数起")
+    total = s.raw.get("total", max(values))
+    if isinstance(total, bool) or not isinstance(total, (int, float)) or total <= 0:
+        raise TextureError("total 是泳池全长（目标或满分），要大于 0")
+    x, y, w, h = s.box
+    words = [f"{_amount(v)}{' ' + unit if unit else ''}" for v in values]
+    big, lane = size * 1.5, min((h - size * 1.7 - 16) / len(pairs), 130.0)
+    left, right = max(text_width(name, size, bold=True) for name, _ in pairs) + 66, max(text_width(word, big, bold=True) for word in words) + 34
+    pool = (x + left, y + 16 + (h - size * 1.7 - 16 - lane * len(pairs)) / 2, w - left - right, lane * len(pairs))
+    if pool[2] < 420 or lane < 60:
+        raise TextureError("box 太小，或者名字太长；泳池至少 420 宽，一条泳道至少 60 高")
+    count = next((int(total / k) for k in (1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000, 5000, 10000) if total % k == 0 and 5 <= total / k <= min(60, pool[2] / 8)), 0) if total == int(total) else 0
+    if any(a + pool[1] > 720 for a in (pool[3],)):
+        raise TextureError("box 超出了页面")
+    paper = Print()
+    try:
+        ps.race(paper, values, total, pool, focus=focus, floats=count or 25)
+    except ps.PoolError as error:
+        raise TextureError(str(error)) from error
+    ps.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((name, _), word) in enumerate(zip(pairs, words), 1):
+        middle = pool[1] + lane * (i - 0.5)
+        s.text(x, middle + size * 0.36, name, size, s.theme.text, 700)
+        s.text(pool[0] + pool[2] + 28, middle + big * 0.36, word, big, s.accent if i == focus else s.theme.text, 900)
+    end, foot = _amount(total) + (f" {unit}" if unit else ""), pool[1] + pool[3] + 16 + size * 1.05
+    s.text(pool[0], foot, "0", max(22.0, size * 0.8), s.theme.text, 700, "middle")
+    s.text(pool[0] + pool[2], foot, end, max(22.0, size * 0.8), s.theme.text, 700, "middle")
+
+
+def draw_depths(s: Sheet) -> None:
+    """How deep each thing lies: a pool cut open, every floor as deep as its number, a weighted line down to it."""
+    import pool_shapes as ps  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, unit = s.raw.get("items"), str(s.raw.get("unit") or "")
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 段水深，每段有 name 和 value")
+    pairs, size = [_strip_label(item, ("value",), "items") for item in items], s.number("size", 28, 24, 40)
+    values, focus = [v[0] for _, v in pairs], s.raw.get("focus")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(pairs)):
+        raise TextureError("focus 是第几段，从 1 数起")
+    x, y, w, h = s.box
+    big, words = size * 1.6, [f"{_amount(v)}{' ' + unit if unit else ''}" for v in values]
+    head, part = big + size * 1.75 + 24, (w - 28) / len(pairs)
+    if max(max(text_width(word, big, bold=True), text_width(name, size, bold=True)) for word, (name, _) in zip(words, pairs)) > part - 12:
+        raise TextureError("名字或数太长，几段挤在一起；写短一些，或者把 box 放宽")
+    if h - head < 180:
+        raise TextureError("box 太矮；水面上还要写名字和数")
+    paper = Print()
+    try:
+        spots = ps.soundings(paper, values, (x + 14, y + head, w - 28, h - head - 14), focus=focus, ground=s.theme.bg)
+    except ps.PoolError as error:
+        raise TextureError(str(error)) from error
+    ps.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((at, _), word, (name, _)) in enumerate(zip(spots, words, pairs), 1):
+        s.text(at, y + size, name, size, s.theme.text, 700, "middle")
+        s.text(at, y + size * 1.35 + big, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+
+
+def draw_floats(s: Sheet) -> None:
+    """Something to count one by one: one float on the rope is one, what is still to come lies on the floor."""
+    import pool_shapes as ps  # noqa: PLC0415
+    from cyanotype_shapes import Print, rows_for  # noqa: PLC0415
+
+    count = s.raw.get("count")
+    done = s.raw.get("done", count)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, done)) or not 1 <= count <= 100 or not 0 <= done <= count:
+        raise TextureError("count 是一共几个（1–100），done 是做完几个，都要是整数")
+    x, y, w, h = s.box
+    inner = (x + 30, y + 26, w - 60, h - 52)
+    if inner[2] < 160 or inner[3] < 60:
+        raise TextureError("box 太小；泳池至少 220 宽、112 高")
+    _, columns = rows_for(count, inner[2], inner[3], 0.62)
+    columns = min(columns, 20)
+    rows = math.ceil(count / columns)
+    high = min(inner[3], rows * inner[2] / (columns + 1.6) * 1.05)
+    pool = (x + 14, y + (h - high) / 2 - 12, w - 28, high + 24)
+    paper = Print()
+    paper.rect(*pool, ps.WATER)
+    water = ps.Water(7, 150)
+    ps.shine(paper, water, pool, None, (ps.mix(ps.WATER, ps.PALE, 0.30), ps.mix(ps.WATER, ps.PALE, 0.70)))
+    try:
+        ps.winding(paper, count, done, (inner[0], y + (h - high) / 2, inner[2], high), columns, water=water)
+    except ps.PoolError as error:
+        raise TextureError(str(error)) from error
+    ps.edge(paper, pool, tile=45)
     s.parts += paper.paths()
 
 
@@ -6024,6 +6134,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "trays": draw_trays, "baskets": draw_baskets, "mats": draw_mats,
     "flocks": draw_flocks, "skein": draw_skein, "perch": draw_perch,
     "vessels": draw_vessels, "daylight": draw_daylight, "shelf": draw_shelf,
+    "lanes": draw_lanes, "depths": draw_depths, "floats": draw_floats,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -6102,6 +6213,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "vessels": ("四个季节，冬天追回来", {'focus': 4, 'box': [60, 40, 1160, 640], 'items': [{'name': '春', 'value': 240}, {'name': '夏', 'value': 60}, {'name': '秋', 'value': 180}, {'name': '冬', 'value': 320}]}),
     "daylight": ("影子走一格，坯转一次", {'box': [120, 30, 1040, 660], 'items': [{'name': '搬出来晒', 'value': 9}, {'name': '转一次', 'value': 11}, {'name': '再转一次', 'value': 13}, {'name': '收回屋里', 'value': 15}]}),
     "shelf": ("一窑三十六只，成了三十一只", {'count': 36, 'done': 31, 'box': [300, 30, 680, 660]}),
+    "lanes": ("八周以后，阿敏到了对岸", {'focus': 2, 'total': 50, 'unit': '米', 'box': [60, 60, 1160, 600], 'items': [{'name': '小何', 'value': 23}, {'name': '阿敏', 'value': 50}, {'name': '陈伯', 'value': 12}, {'name': '老秦', 'value': 36}]}),
+    "depths": ("四个池子，深水区才能跳", {'focus': 4, 'unit': '米', 'box': [80, 60, 1120, 600], 'items': [{'name': '儿童区', 'value': 0.6}, {'name': '浅水区', 'value': 1.2}, {'name': '训练区', 'value': 2}, {'name': '跳水区', 'value': 3.8}]}),
+    "floats": ("二十四节课，来了二十一节", {'count': 24, 'done': 21, 'box': [160, 60, 960, 600]}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
