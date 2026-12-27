@@ -88,6 +88,7 @@ FLAGSHIP_NAMES = (
     "lantern",
     "flask",
     "steamer",
+    "cabinet",
 )
 
 LEGACY_NAMES = (
@@ -972,6 +973,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/steamer.md",
     },
+    "cabinet": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#EFE3C8",
+        "text": "#2F1B10",
+        "muted": "#6A5240",
+        "accent": "#A82A1C",
+        "surface": "#F8F0DC",
+        "border": "#CDB98F",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/cabinet.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -1688,6 +1703,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "lantern": False,
         "flask": False,
         "steamer": False,
+        "cabinet": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

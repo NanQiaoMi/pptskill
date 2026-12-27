@@ -7861,6 +7861,73 @@ def _flagship_steamer_media(style: dict[str, Any], sample: SampleContent) -> str
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_cabinet_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import cabinet_shapes as ca  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    for size, rows in ((104, 2), (84, 2), (66, 3), (52, 4), (42, 6), (34, 8)):
+        title = _wrap_text(sample.title, 440, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 440, size, max_lines=rows)
+    step, subtitle = size * 1.18, _wrap_text(sample.subtitle, 440, 28, max_lines=2)
+    first = 64 + size * 0.86
+    below = first + step * (len(title) - 1) + size * 0.34 + 42
+    paper = Print()
+    paper.rect(0, 0, 1280, 720, ca.PAPER)
+    paper.rect(560, 0, 720, 616, ca.FRAME)
+    paper.rect(560, 0, 16, 616, ca.mix(ca.FRAME, "#FFFFFF", 0.10))
+    spots = ca.cabinet(paper, (594, 36, 700, 536), 5, 4, skip=[(1, 2)], quiet=[(2, 2)])
+    ca.pulled(paper, *spots[1, 2])
+    ca.counter(paper)
+    ca.packet(paper, 396, 650, 0.72)
+    ca.packet(paper, 500, 650, 0.60)
+    ca.tidy(paper)
+    parts = [
+        _group("back-art", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 470, step * (len(title) - 1) + size * 1.34), _text_lines(60, first, size, ca.INK, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 30, 470, 40 * len(subtitle) + 4), _text_lines(62, below, 28, ca.INK, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_cabinet_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "A jar is as full as its number. Sample figures" if english else "一罐多满，数就多大；示例数据，仅用于比较风格"
+    names = ('Too slow', 'Unclear', 'Wrong item', 'Late refund') if english else ('等太久', '说不清', '发错货', '退款慢')
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 46
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 2), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="herbjars", id="jars-diagram", box=[110, top + 6, 1060, 644 - top], focus=1, items=[{"name": n, "value": v} for n, v in zip(names, (46, 28, 17, 9))]),
+        _group("footer", (56, 666, 900, 36), _text(60, 692, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_cabinet_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import cabinet_shapes as ca  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 150 if len(title) == 1 else 222
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row = Print(), (690 - top) / 3
+    for i in range(len(points)):
+        foot = top + row * (i + 1) - 22
+        ca.packet(paper, 150, foot, min(1.05, (row - 32) / 122), label=(ca.RED, ca.BRASS, "#5E6E4A")[i])
+        paper.rect(56, foot, 1164, 3, p["border"])
+    ca.tidy(paper)
+    parts.append(_group("back-packets", (52, top - 6, 1172, 700 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 932, 32, max_lines=2)
+        first = top + row * (i + 0.5) + 6 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (276, first - 36, 938, 44 * len(lines) + 6), _text_lines(280, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -7929,6 +7996,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "lantern": (_flagship_lantern_cover, _flagship_lantern_data, _flagship_lantern_media),
     "flask": (_flagship_flask_cover, _flagship_flask_data, _flagship_flask_media),
     "steamer": (_flagship_steamer_cover, _flagship_steamer_data, _flagship_steamer_media),
+    "cabinet": (_flagship_cabinet_cover, _flagship_cabinet_data, _flagship_cabinet_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "remedy": {
+              "type": "number"
+            },
             "dimsum": {
               "type": "number"
             },

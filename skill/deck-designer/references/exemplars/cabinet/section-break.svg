@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="section" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#4A2716"/>
+<g id="back-drawer" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M0 0L1280 0L1280 720L0 720Z" fill="#4A2716"/>
+<path d="M650 120L1190 120L1190 600L650 600Z" fill="#804A2A"/>
+<path d="M650 120L1190 120L1190 139.6L650 139.6Z" fill="#996E55"/>
+<path d="M650 576.5L1190 576.5L1190 600L650 600Z" fill="#59321C"/>
+<path d="M693.2 244.8L822.8 244.8L822.8 254.2L693.2 254.2ZM1006.4 216L1125.2 216L1125.2 225.4L1006.4 225.4ZM714.8 504L822.8 504L822.8 513.4L714.8 513.4ZM1006.4 475.2L1136 475.2L1136 484.6L1006.4 484.6Z" fill="#6B3D23"/>
+<path d="M920 195L1017.8 292.8L920 390.6L822.2 292.8Z" fill="#F1E2BE"/>
+<path d="M920 228.2L984.6 292.8L920 357.4L855.4 292.8Z" fill="#DECAA3"/>
+<path d="M951.3 456L948.9 465L942.1 472.6L932 477.7L920 479.5L908 477.7L897.9 472.6L891.1 465L888.7 456L891.1 447L897.9 439.4L908 434.3L920 432.5L932 434.3L942.1 439.4L948.9 447ZM977.4 470.6L979.7 483.3L979 497.3L975.1 510.7L968.2 522.8L958.6 533L947 540.7L933.9 545.5L920 547.2L906.1 545.5L893 540.7L881.4 533L871.8 522.8L864.9 510.7L861 497.3L860.3 483.3L862.6 470.6L880.3 473.9L878.2 484.5L878.7 494.3L881.5 503.7L886.3 512.2L893 519.3L901.1 524.7L910.3 528L920 529.2L929.7 528L938.9 524.7L947 519.3L953.7 512.2L958.5 503.7L961.3 494.3L961.8 484.5L959.7 473.9Z" fill="#D9A441"/>
+<path d="M638 108L1202 108L1202 120L638 120ZM638 600L1202 600L1202 612L638 612ZM638 108L650 108L650 612L638 612ZM1190 108L1202 108L1202 612L1190 612Z" fill="#2A150C"/></g>
+<g id="headline" data-pptx-bounds="63 242 489 133"><text x="66" y="340" font-size="104" font-weight="900" fill="#F8F0DC" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">先别开方</text></g>
+<g id="subtitle" data-pptx-bounds="67 384 298 36"><text x="70" y="410" font-size="28" font-weight="700" fill="#F8F0DC" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">头两周，只听客人说</text></g>
+</svg>
