@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "uplift": {
+              "type": "number"
+            },
             "mailing": {
               "type": "number"
             },

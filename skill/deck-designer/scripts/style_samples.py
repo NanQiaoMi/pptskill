@@ -7311,6 +7311,77 @@ def _flagship_stamp_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_kite_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import kite_shapes as kt  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    for size, rows in ((108, 2), (84, 2), (68, 3), (54, 4), (44, 5), (36, 7)):
+        title = _wrap_text(sample.title, 530, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 530, size, max_lines=rows)
+    step, subtitle = size * 1.2, _wrap_text(sample.subtitle, 520, 28, max_lines=2)
+    first = 110 + size * 0.86
+    below = first + step * (len(title) - 1) + size * 0.34 + 44
+    paper = Print()
+    paper.rect(0, 0, 1280, 720, kt.SKY)
+    for r, tone in ((330, kt.GLOW), (232, kt.HALO)):
+        kt.crop(paper, [kt._oval(1010, 250, r, sides=72)], tone)
+    kt.cloud(paper, 1190, 556, 1.15)
+    kt.hills(paper)
+    kt.cord(paper, [(254, 564), (460, 572), (720, 500), (928, 312)])
+    kt.swallow(paper, 932, 326, 0.74, turn=0.16)
+    kt.flyer(paper, 238, 642)
+    kt.tidy(paper)
+    parts = [
+        _group("back-sky", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 570, step * (len(title) - 1) + size * 1.34), _text_lines(60, first, size, kt.INK, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 30, 560, 40 * len(subtitle) + 4), _text_lines(62, below, 28, kt.INK, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_kite_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "A kite flies as high as its number. Sample figures" if english else "风筝飞多高，数就多大；示例数据，仅用于比较风格"
+    names = ("City 1", "City 2", "City 3", "City 4") if english else ("第一座城", "第二座城", "第三座城", "第四座城")
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 46
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 2), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="kiteheights", id="kites-diagram", box=[90, top + 4, 1100, 646 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (120, 210, 340, 520))]),
+        _group("footer", (56, 666, 900, 36), _text(60, 692, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_kite_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import kite_shapes as kt  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 150 if len(title) == 1 else 222
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row = Print(), (696 - top) / 3  # one kite for each point
+    for i in range(len(points)):
+        y = top + row * (i + 0.5)
+        if i == 0:
+            kt.swallow(paper, 200, y - 12, 0.30, turn=0.08)
+        elif i == 1:
+            kt.carp(paper, 196, y, 0.52, turn=-0.06)
+        else:
+            kt.butterfly(paper, 200, y, 0.46, turn=0.06)
+    kt.tidy(paper)
+    parts.append(_group("back-kites", (60, top - 14, 280, 722 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 800, 32, max_lines=2)
+        first = top + row * (i + 0.5) + 11 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (396, first - 36, 818, 44 * len(lines) + 6), _text_lines(400, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -7371,6 +7442,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "umbrella": (_flagship_umbrella_cover, _flagship_umbrella_data, _flagship_umbrella_media),
     "chess": (_flagship_chess_cover, _flagship_chess_data, _flagship_chess_media),
     "stamp": (_flagship_stamp_cover, _flagship_stamp_data, _flagship_stamp_media),
+    "kite": (_flagship_kite_cover, _flagship_kite_data, _flagship_kite_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

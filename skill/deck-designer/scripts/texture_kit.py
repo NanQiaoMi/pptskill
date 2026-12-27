@@ -179,6 +179,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "stampsheet", "box": [...], "count": 36, "done": 11, "gone": 0}   # one stamp is one matter, up to 100, from the top left; "done" are cancelled, "gone" are torn out
     {"material": "stampstrips", "box": [...], "focus": 4, "unit": "家", "items": [{"name": "今年", "value": 4}, …]}   # 2–7 strips of stamps, each torn off exactly at its number
     {"material": "postroute", "box": [...], "focus": 4, "items": ["写", "封", "寄", "拆"]}   # 2–6 stops, a dashed line swings from postmark to postmark
+    {"material": "kiteheights", "box": [...], "focus": 4, "unit": "万", "items": [{"name": "第一座城", "value": 120}, …]}   # 2–7 kites, each flying exactly as high as its number
+    {"material": "kiteflock", "box": [...], "count": 40, "lit": 31}   # one small kite is one, up to 100; the first "lit" are coloured, the rest pale
+    {"material": "kitetail", "box": [...], "focus": 4, "items": ["扎", "糊", "绘", "放"]}   # 2–6 steps, one bow on the tail for each
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -3947,6 +3950,79 @@ def draw_postroute(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, tone, 700, "middle")
 
 
+# ---------------------------------------------------------------- kites on their lines
+
+
+def draw_kiteheights(s: Sheet) -> None:
+    """Which is more: one kite for every number, flying exactly that high above the grass."""
+    import kite_shapes as kt  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "只")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    if max(*(text_width(name, size, bold=True) for name in names), *(text_width(word, big, bold=True) for word in words)) > step - 12:
+        raise TextureError("名字或数字比一只风筝的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper, top = Print(), y + big * 1.2
+    try:
+        spots = kt.heights(paper, values, (x, top, w, h - big * 1.2 - size * 1.6), focus=focus)
+    except kt.KiteError as error:
+        raise TextureError(str(error)) from error
+    kt.tidy(paper)
+    s.parts += paper.paths()
+    kite = min(step * 0.62, (h - big * 1.2 - size * 1.6) * 0.30, 150.0)
+    for i, ((mid, at), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, at - kite * 0.44 - size * 0.4, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_kiteflock(s: Sheet) -> None:
+    """How many out of how many: one small kite is one, the rest are only pale paper."""
+    import kite_shapes as kt  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几只（1–100），lit 是飞起来的几只，都要是整数")
+    paper = Print()
+    try:
+        kt.flock(paper, count, lit, s.box, ground=s.theme.bg)
+    except kt.KiteError as error:
+        raise TextureError(str(error)) from error
+    kt.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_kitetail(s: Sheet) -> None:
+    """In which order: a kite with a long tail, one bow for every step, its name beneath it."""
+    import kite_shapes as kt  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    paper = Print()
+    try:
+        spots = kt.tail(paper, len(names), (x, y, w, h - size * 1.4), focus=focus)
+    except kt.KiteError as error:
+        raise TextureError(str(error)) from error
+    if max(text_width(name, size, bold=True) for name in names) > spots[1][0] - spots[0][0] - 14:
+        raise TextureError("名字比一个结的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    kt.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -7024,6 +7100,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "brollies": draw_brollies, "canopyshares": draw_canopyshares, "raingauges": draw_raingauges,
     "boardsquares": draw_boardsquares, "boardlanes": draw_boardlanes, "chesslineup": draw_chesslineup,
     "stampsheet": draw_stampsheet, "stampstrips": draw_stampstrips, "postroute": draw_postroute,
+    "kiteheights": draw_kiteheights, "kiteflock": draw_kiteflock, "kitetail": draw_kitetail,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -7135,6 +7212,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "stampsheet": ("三十六件事，办完了十一件", {'count': 36, 'done': 11, 'box': [330, 40, 620, 640]}),
     "stampstrips": ("四年各开到几家店", {'focus': 4, 'box': [90, 60, 1100, 600], 'items': [{'name': '今年', 'value': 4}, {'name': '明年', 'value': 9}, {'name': '后年', 'value': 16}, {'name': '第三年', 'value': 24}]}),
     "postroute": ("一封信走过的四站", {'focus': 4, 'box': [80, 140, 1120, 420], 'items': ['写一页', '封起来', '寄存', '三年后拆']}),
+    "kiteheights": ("四座城的收入各有多高", {'focus': 4, 'box': [90, 40, 1100, 640], 'items': [{'name': '第一座城', 'value': 120}, {'name': '第二座城', 'value': 210}, {'name': '第三座城', 'value': 340}, {'name': '第四座城', 'value': 520}]}),
+    "kiteflock": ("四十个试点，飞起来三十一个", {'count': 40, 'lit': 31, 'box': [260, 40, 760, 640]}),
+    "kitetail": ("做一只风筝要四步", {'focus': 4, 'box': [70, 140, 1140, 420], 'items': ['扎骨架', '糊白纸', '画花样', '顺风放']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [

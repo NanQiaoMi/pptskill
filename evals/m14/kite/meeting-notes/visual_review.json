@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m28-kite-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-27T16:28:19Z",
+      "reviewer": "agent",
+      "notes": "M28 kite 首轮；作者自评，画的时候按截图和自动检查改过",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m26/kite/meeting-notes/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "kite/cover-hero",
+        "02_drop": "kite/big-kpi",
+        "03_cause": null,
+        "04_price": "kite/two-column-compare",
+        "05_sync": "kite/big-kpi",
+        "06_todo": null,
+        "07_close": "kite/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先看到，再看到天上两只"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边天空空得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题和说明左对齐，风筝在右"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "砖红只给标题后半句"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "两只在天上，三只正往下掉"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例封面同一片山坡"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题先看到，再看到天上两只；短板：标题先看到，再看到天上两只。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先看到，再看到天上两只"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 最大，褪色的九只紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "数、标题、说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "砖红只给 9%，风筝颜色多但都小"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "一百只里正好九只褪色，都在最下面"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例大数字页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "小风筝远处看成一片，数字清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：9% 最大，褪色的九只紧跟着；短板：一百只里正好九只褪色，都在最下面。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 最大，褪色的九只紧跟着"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "5,400 最大，两只风筝紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一块，不挤"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "图下字对着各自那只"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "100、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "砖红只给少掉的那个数"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "两只按人数定高，右边正好约一半"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例数据页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：5,400 最大，两只风筝紧跟着；短板：5,400 最大，两只风筝紧跟着。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "5,400 最大，两只风筝紧跟着"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "1.8% 和第四个结分量接近"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一块，不挤"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "说明左对齐，屏数写在各自的结旁边"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "100、56、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "砖红给转化率和第四个结"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四个结就是四屏，价格在最下面"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "风筝与别页同一种菱形"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "价格远处看得清"
+            }
+          },
+          "overall_note": "均分 4.88。优势：左右各一块，不挤；短板：1.8% 和第四个结分量接近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.8% 和第四个结分量接近"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 最大，落在草地上的紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四段左对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "砖红只给标题后半句"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "十只在天上，三十六只在草地上，数得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "草地与封面同一种绿"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：46 最大，落在草地上的紧跟着；短板：216、52、28px。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 最大，落在草地上的紧跟着"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四人并列，没有特别突出的"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上图下字，下面留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四列各对着自己那只"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、44、28px，日期与正文只靠颜色分开"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "四只风筝颜色不同，都来自同一组"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四只都不一样，各有各的线"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "画法与范例流程页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "人名与日期清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：上图下字，下面留得开；短板：四人并列，没有特别突出的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四人并列，没有特别突出的"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先看到，再看到四只风筝"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "天空空得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题在左，说明在右"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84px，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "暖橙底，太阳是浅黄"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四只都飞着，正好是四件事"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例结尾同一个傍晚"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题先看到，再看到四只风筝；短板：标题先看到，再看到四只风筝。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先看到，再看到四只风筝"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.93,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}
