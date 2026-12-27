@@ -70,6 +70,7 @@ FLAGSHIP_NAMES = (
     "flock",
     "still",
     "pool",
+    "alpine",
 )
 
 LEGACY_NAMES = (
@@ -701,6 +702,20 @@ EXPECTED_FLAGSHIP = {
         "cjk": "Noto Sans SC",
         "motion": "claude",
         "dna_doc": "references/styles/pool.md",
+    },
+    "alpine": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#F6E7C8",
+        "text": "#16303F",
+        "muted": "#3E5560",
+        "accent": "#BB2D1A",
+        "surface": "#FFF3DD",
+        "border": "#9FA9B8",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/alpine.md",
     },
     "ink-space": {
         "visual_style": "ink-notes",
@@ -1400,6 +1415,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "flock": False,
         "still": False,
         "pool": False,
+        "alpine": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

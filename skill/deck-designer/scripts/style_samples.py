@@ -6582,6 +6582,79 @@ def _flagship_pool_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_alpine_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import alpine_shapes as al  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    for size, rows in ((104, 2), (80, 3), (62, 4), (50, 5), (40, 6), (34, 7)):
+        title = _wrap_text(sample.title, 470, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 470, size, max_lines=rows)
+    step, subtitle = size * 1.24, _wrap_text(sample.subtitle, 430, 28, max_lines=2)
+    first = 60 + size * 0.95
+    below = first + step * (len(title) - 1) + size * 0.4 + 50
+    paper = Print()
+    al.sky(paper, ("#1B536D", "#236078", "#2C6D83", al.TEAL, al.MIST), (150, 270, 420, 458))
+    al.far_range(paper, 492, 70)
+    al.massif(paper, (760, 260), 520, 960, 620, al.FAR, seed=4)
+    al.massif(paper, (1190, 236), 960, 1480, 620, al.FAR, seed=9)
+    al.massif(paper, (960, 64), 610, 1350, 640, al.NEAR, seed=21, spurs=10)
+    al.woods(paper, 600, 24, 1.0, 78, 52, al.WOODS[0])
+    al.woods(paper, 640, 20, 3.1, 56, 78, al.WOODS[1])
+    al.woods(paper, 702, 12, 0.4, 34, 112, al.WOODS[2])
+    al.ropeway(paper, (-20, 668), (962, 72), 0.66, size=1.1, sag=0.03, done=al.INK)
+    al.flag(paper, 960, 64)
+    al.tidy(paper)
+    parts = [
+        _group("back-alpine", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, first - size, 500, step * (len(title) - 1) + size * 1.4), _text_lines(64, first, size, al.CREAM, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (56, below - 32, 460, 40 * len(subtitle) + 4), _text_lines(66, below, 28, al.CREAM, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_alpine_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "A mountain is as high as its number. Sample figures" if english else "山尖多高，数就多大；示例数据，仅用于比较风格"
+    names = ("Year 1", "Year 2", "Year 3", "This year") if english else ("第一年", "第二年", "第三年", "今年")
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 60
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 8), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="summits", id="summits-diagram", box=[60, top, 1160, 650 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (120, 290, 410, 538))]),
+        _group("footer", (56, 664, 900, 36), _text(60, 690, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_alpine_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import alpine_shapes as al  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 190 if len(title) == 1 else 260
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 16), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, step = Print(), (660 - top) / 3  # one camp for each point, the first is the highest
+    al.massif(paper, (380, top - 10), -40, 760, 700, al.NEAR, seed=12)
+    levels = [660 - step * (len(points) - i - 0.55) for i in range(len(points))]
+    spots = [(380 - 300 * (y - top + 10) / (690 - top) + 26, y) for y in levels]
+    al.trail(paper, [(30, 690), *spots[::-1]], al.RED, 6)
+    for x, y in spots:
+        al.tent(paper, x, y + 6, 0.95)
+    paper.rect(0, 690, 1280, 30, al.WOODS[1][0])
+    al.woods(paper, 694, 3, 2, 46, 32, al.WOODS[1], box=(0, 0, 1280, 720))
+    al.tidy(paper)
+    parts.append(_group("back-mountain", (0, top - 20, 1280, 740 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, (text, (_, y)) in enumerate(zip(points, spots)):
+        lines = _wrap_text(text, 440, 30, max_lines=3)
+        first = min(y + 8 - 20 * (len(lines) - 1), 668 - 40 * (len(lines) - 1))
+        parts.append(_group(f"point-{i + 1}", (776, first - 32, 460, 40 * len(lines) + 4), _text_lines(780, first, 30, p["text"], lines, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -6632,6 +6705,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "flock": (_flagship_flock_cover, _flagship_flock_data, _flagship_flock_media),
     "still": (_flagship_still_cover, _flagship_still_data, _flagship_still_media),
     "pool": (_flagship_pool_cover, _flagship_pool_data, _flagship_pool_media),
+    "alpine": (_flagship_alpine_cover, _flagship_alpine_data, _flagship_alpine_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

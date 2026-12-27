@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "ascent": {
+              "type": "number"
+            },
             "laps": {
               "type": "number"
             },

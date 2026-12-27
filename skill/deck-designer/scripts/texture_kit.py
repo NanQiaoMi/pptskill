@@ -149,6 +149,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "lanes", "box": [...], "focus": 2, "total": 50, "unit": "米", "items": [{"name": "小何", "value": 23}, …]}   # 1–6 swimmers towards one goal: the fingertip is exactly at the number, "total" is the length of the pool
     {"material": "depths", "box": [...], "focus": 3, "unit": "米", "items": [{"name": "儿童区", "value": 0.6}, …]}   # 2–6 parts of a pool cut open: each floor lies as deep as its number
     {"material": "floats", "box": [...], "count": 24, "done": 21}   # one float on the rope is one, up to 100; those still to come lie on the floor
+    {"material": "summits", "box": [...], "focus": 4, "unit": "米", "items": [{"name": "云台山", "value": 1200}, …]}   # 2–6 mountains on one level ground: the peak is exactly as high as the number
+    {"material": "ropeway", "box": [...], "total": 40, "done": 26, "unit": "家店", "stops": [{"name": "上半年", "value": 18}]}   # how far something has come: the cable car hangs after exactly done of total
+    {"material": "pinewood", "box": [...], "count": 60, "standing": 47}   # one tree is one, up to 120; those that are gone are stumps
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -3067,6 +3070,107 @@ def draw_floats(s: Sheet) -> None:
     except ps.PoolError as error:
         raise TextureError(str(error)) from error
     ps.edge(paper, pool, tile=45)
+    s.parts += paper.paths()
+
+
+# ---------------------------------------------------------------- mountains
+
+
+def draw_summits(s: Sheet) -> None:
+    """A few numbers side by side: every mountain exactly as high as its number, name and number above the peak."""
+    import alpine_shapes as al  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, unit = s.raw.get("items"), str(s.raw.get("unit") or "")
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 座山，每座有 name 和 value")
+    pairs, size = [_strip_label(item, ("value",), "items") for item in items], s.number("size", 28, 24, 40)
+    values, focus = [v[0] for _, v in pairs], s.raw.get("focus")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(pairs)):
+        raise TextureError("focus 是第几座山，从 1 数起")
+    x, y, w, h = s.box
+    big, words = size * 1.6, [f"{_amount(v)}{' ' + unit if unit else ''}" for v in values]
+    if max(max(text_width(word, big, bold=True), text_width(name, size, bold=True)) for word, (name, _) in zip(words, pairs)) > w / len(pairs) - 12:
+        raise TextureError("名字或数太长，几座山挤在一起；写短一些，或者把 box 放宽")
+    head = big + size * 1.5 + 16 + (46 if focus else 0)
+    if h - head < 150:
+        raise TextureError("box 太矮；山尖上还要写名字和数")
+    paper = Print()
+    try:
+        tops = al.summits(paper, values, (x, y + head, w, h - head - 8), focus=focus, rock=al.Rock(al.SNOW, al.FAR_SHADE, al.FAR_HALF))
+        al.woods(paper, y + h - 7, 2, 2, round(w / 26), 26, al.WOODS[1], box=s.box)  # hides the straight foot
+    except al.AlpineError as error:
+        raise TextureError(str(error)) from error
+    al.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, py), word, (name, _)) in enumerate(zip(tops, words, pairs), 1):
+        level = py - (62 if i == focus else 18)
+        s.text(px, level - big * 1.05, name, size, s.theme.text, 700, "middle")
+        s.text(px, level, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+
+
+def draw_ropeway(s: Sheet) -> None:
+    """How far something has come: a cable car after exactly ``done`` of ``total``; stations stand where they belong."""
+    import alpine_shapes as al  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    done, total, unit, stops = s.raw.get("done"), s.raw.get("total"), str(s.raw.get("unit") or ""), s.raw.get("stops") or []
+    if any(isinstance(n, bool) or not isinstance(n, (int, float)) for n in (done, total)) or total <= 0 or not 0 <= done <= total:
+        raise TextureError("total 是全程，done 是走到哪，要在 0 和 total 之间")
+    if not isinstance(stops, list) or len(stops) > 4:
+        raise TextureError("stops 是沿途的站，最多 4 个，每个有 name 和 value")
+    pairs, size = [_strip_label(item, ("value",), "stops") for item in stops], s.number("size", 28, 24, 40)
+    if any(not 0 < v[0] <= total for _, v in pairs):
+        raise TextureError("每一站都要在 0 和 total 之间")
+    x, y, w, h = s.box
+    if w < 620 or h < 360:
+        raise TextureError("box 太小；索道至少 620 宽、360 高")
+    paper, foot = Print(), y + h - size * 1.9
+    a, b = (x + 60, foot - 110), (x + w - 150, y + 66)
+    al.massif(paper, (b[0], b[1] + 4), x + w * 0.42, x + w, foot, al.Rock(al.SNOW, al.FAR_SHADE, al.FAR_HALF), seed=12)
+    line = al.cable(a, b, 0.05)
+    for name, v in pairs:
+        at = al.along(line, v[0] / total)
+        if v[0] < total:
+            al.pylon(paper, *at, foot, 0.8, al.mix(al.INK, s.theme.bg, 0.45))
+    al.woods(paper, foot + 6, 3, 2, round(w / 24), 30, al.WOODS[1], box=(x, y, w, foot + 14 - y))
+    spot = al.ropeway(paper, a, b, done / total, size=1.15, done=s.accent)
+    al.flag(paper, b[0], b[1], 0.9)
+    al.tidy(paper)
+    s.parts += paper.paths()
+    last = x - 20.0
+    for name, v in sorted(pairs, key=lambda p: p[1][0]):
+        at = al.along(line, v[0] / total)[0]
+        wide = text_width(name, size, bold=True)
+        left = min(at - wide / 2, x + w - wide)
+        if left < last + 10:
+            raise TextureError("沿途的站离得太近，名字会叠在一起；少写几站，或者把名字写短")
+        s.text(left, foot + size * 1.5, name, size, s.theme.text, 700)
+        last = left + wide
+    word = f"{_amount(done)}{' ' + unit if unit else ''}"
+    big = size * 2.2
+    s.text(max(x, spot[0] - 60 - text_width(word, big, bold=True)), max(y + big, spot[1] - 24), word, big, s.accent, 900)
+
+
+def draw_pinewood(s: Sheet) -> None:
+    """Something to count one by one: one tree is one, and what is gone is a stump."""
+    import alpine_shapes as al  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count = s.raw.get("count")
+    standing = s.raw.get("standing", count)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, standing)) or not 1 <= count <= 120 or not 0 <= standing <= count:
+        raise TextureError("count 是一共几棵（1–120），standing 是还站着几棵，都要是整数")
+    x, y, w, h = s.box
+    fits = lambda c: min(h / (math.ceil(count / c) * 1.06 + 0.04), w / c * 1.75)  # noqa: E731
+    columns = max(range(1, min(count, 30) + 1), key=lambda c: (round(fits(c), 1), count % c == 0))
+    try:
+        paper = Print()
+        al.pinewood(paper, count, standing, (x, y, w, h), columns)
+    except al.AlpineError as error:
+        raise TextureError(str(error)) from error
     s.parts += paper.paths()
 
 
@@ -6137,6 +6241,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "flocks": draw_flocks, "skein": draw_skein, "perch": draw_perch,
     "vessels": draw_vessels, "daylight": draw_daylight, "shelf": draw_shelf,
     "lanes": draw_lanes, "depths": draw_depths, "floats": draw_floats,
+    "summits": draw_summits, "ropeway": draw_ropeway, "pinewood": draw_pinewood,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -6218,6 +6323,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "lanes": ("八周以后，阿敏到了对岸", {'focus': 2, 'total': 50, 'unit': '米', 'box': [60, 60, 1160, 600], 'items': [{'name': '小何', 'value': 23}, {'name': '阿敏', 'value': 50}, {'name': '陈伯', 'value': 12}, {'name': '老秦', 'value': 36}]}),
     "depths": ("四个池子，深水区才能跳", {'focus': 4, 'unit': '米', 'box': [80, 60, 1120, 600], 'items': [{'name': '儿童区', 'value': 0.6}, {'name': '浅水区', 'value': 1.2}, {'name': '训练区', 'value': 2}, {'name': '跳水区', 'value': 3.8}]}),
     "floats": ("二十四节课，来了二十一节", {'count': 24, 'done': 21, 'box': [160, 60, 960, 600]}),
+    "summits": ("三年爬了四座", {'focus': 4, 'unit': '米', 'box': [60, 50, 1160, 620], 'items': [{'name': '云台山', 'value': 1200}, {'name': '雪宝岭', 'value': 2900}, {'name': '四眼峰', 'value': 4100}, {'name': '青岩峰', 'value': 5380}]}),
+    "ropeway": ("四十家店，开了二十六家", {'total': 40, 'done': 26, 'unit': '家', 'box': [60, 50, 1160, 620], 'stops': [{'name': '春', 'value': 8}, {'name': '夏', 'value': 18}]}),
+    "pinewood": ("六十个老客户，留下四十七个", {'count': 60, 'standing': 47, 'box': [80, 60, 1120, 600]}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
