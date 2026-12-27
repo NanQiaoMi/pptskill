@@ -6655,6 +6655,68 @@ def _flagship_alpine_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_cake_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import cake_shapes as ck  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p = _palette(style)
+    for size, rows in ((108, 2), (84, 3), (64, 4), (52, 5), (42, 6), (34, 8)):
+        title = _wrap_text(sample.title, 440, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 440, size, max_lines=rows)
+    step, subtitle = size * 1.24, _wrap_text(sample.subtitle, 420, 28, max_lines=2)
+    first = 330 - (step * (len(title) - 1) + 44 + 40 * len(subtitle)) / 2 + size * 0.40
+    below = first + step * (len(title) - 1) + size * 0.4 + 52
+    paper, cake = Print(), ck.Cake(892, 262, 272, 214)
+    paper.rect(0, 0, 1280, 580, ck.WALL)
+    paper.rect(0, 580, 1280, 140, ck.TABLE)
+    ck.stand(paper, cake, 646)
+    ck.cut(paper, cake, 0.18, facing=1.40)
+    ck.tidy(paper)
+    parts = [
+        _group("back-cake", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 470, step * (len(title) - 1) + size * 1.4), _text_lines(60, first, size, p["text"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 32, 440, 40 * len(subtitle) + 4), _text_lines(62, below, 28, p["text"], subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_cake_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "A piece is as large as its number. Sample figures" if english else "切多大，就是占多少；示例数据，仅用于比较风格"
+    names = ("Goods", "People", "Rent", "Shared") if english else ("原料", "人工", "房租", "分成")
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 52
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 6), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="wedges", id="wedges-diagram", box=[60, top, 1160, 656 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (35, 30, 20, 15))]),
+        _group("footer", (56, 664, 900, 36), _text(60, 690, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_cake_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import cake_shapes as ck  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 160 if len(title) == 1 else 232
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row = Print(), (704 - top) / 3  # one piece of cake for each point
+    for i in range(len(points)):
+        ck.serving(paper, 210, top + row * (i + 0.5) + row * 0.24, row * 0.80, 0.16, high=row * 0.42, flavour=(ck.BLACK_FOREST, ck.VANILLA, ck.MATCHA)[i], tilt=0.34)
+    ck.tidy(paper)
+    parts.append(_group("back-plates", (30, top - 10, 380, 726 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 740, 32, max_lines=2)
+        first = top + row * (i + 0.5) + 11 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (436, first - 36, 768, 44 * len(lines) + 6), _text_lines(440, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -6706,6 +6768,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "still": (_flagship_still_cover, _flagship_still_data, _flagship_still_media),
     "pool": (_flagship_pool_cover, _flagship_pool_data, _flagship_pool_media),
     "alpine": (_flagship_alpine_cover, _flagship_alpine_data, _flagship_alpine_media),
+    "cake": (_flagship_cake_cover, _flagship_cake_data, _flagship_cake_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

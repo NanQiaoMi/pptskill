@@ -152,6 +152,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "summits", "box": [...], "focus": 4, "unit": "米", "items": [{"name": "云台山", "value": 1200}, …]}   # 2–6 mountains on one level ground: the peak is exactly as high as the number
     {"material": "ropeway", "box": [...], "total": 40, "done": 26, "unit": "家店", "stops": [{"name": "上半年", "value": 18}]}   # how far something has come: the cable car hangs after exactly done of total
     {"material": "pinewood", "box": [...], "count": 60, "standing": 47}   # one tree is one, up to 120; those that are gone are stumps
+    {"material": "wedges", "box": [...], "focus": 4, "unit": "%", "items": [{"name": "原料", "value": 35}, …]}   # 2–6 shares: a round cake cut so that every piece is exactly as large as its number
+    {"material": "sponge", "box": [...], "focus": 1, "items": [{"name": "底胚", "value": 40}, …]}   # 2–6 layers from the bottom up: a cut cake, every layer exactly as thick as its number
+    {"material": "candles", "box": [...], "count": 12, "lit": 9}   # one candle is one, up to 60; those that are done burn
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -3171,6 +3174,130 @@ def draw_pinewood(s: Sheet) -> None:
         al.pinewood(paper, count, standing, (x, y, w, h), columns)
     except al.AlpineError as error:
         raise TextureError(str(error)) from error
+    s.parts += paper.paths()
+
+
+# ---------------------------------------------------------------- cakes
+
+
+def draw_wedges(s: Sheet) -> None:
+    """How something is shared out: a round cake cut so that every piece is exactly as large as its number."""
+    import cake_shapes as ck  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, unit = s.raw.get("items"), str(s.raw.get("unit") or "")
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 份，每份有 name 和 value")
+    pairs, size = [_strip_label(item, ("value",), "items") for item in items], s.number("size", 28, 24, 40)
+    values, focus = [v[0] for _, v in pairs], s.raw.get("focus")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(pairs)):
+        raise TextureError("focus 是第几份，从 1 数起")
+    x, y, w, h = s.box
+    big, words = size * 1.6, [f"{_amount(v)}{unit}" for v in values]
+    side = max(max(text_width(word, big, bold=True), text_width(name, size, bold=True)) for word, (name, _) in zip(words, pairs)) + 26
+    label = big + size * 1.35
+    r = min((w - 2 * side) / 2.7, (h - 2 * label) / 1.80)
+    if r < 110:
+        raise TextureError("box 太小，或者名字太长；蛋糕至少要 280 宽，四周还要写名字")
+    high = r * 0.46
+    cake = ck.Cake(x + w / 2, y + label + r * 0.60, r, high, 0.50)
+    paper = Print()
+    paper.fill(ck._oval(cake.x + 8, cake.y + high + 6, r * 1.22, r * 0.61, sides=60), ck.mix(s.theme.bg, ck.INK, 0.14))
+    try:
+        parts = ck.sizes(values, 6, "蛋糕")
+        lead = parts[focus - 1] if focus else 0
+        start = math.pi * 0.36 - math.pi * lead - 2 * math.pi * sum(parts[: focus - 1]) if focus else -math.pi / 2  # the marked piece comes out towards us
+        places = ck.slices(paper, cake, values, focus=focus, apart=0.09, pull=0.28, start=start)
+    except ck.CakeError as error:
+        raise TextureError(str(error)) from error
+    ck.tidy(paper)
+    s.parts += paper.paths()
+    spots = []
+    for i, ((_, turn), word, (name, _)) in enumerate(zip(places, words, pairs), 1):
+        c, d = math.cos(turn), math.sin(turn)
+        out = 1.44 if i == focus else 1.25
+        wide = max(text_width(word, big, bold=True), text_width(name, size, bold=True))
+        px, py = cake.x + r * out * c, cake.y + r * 0.5 * out * d + (high + 8 if d > 0 else high * 0.3 * (1 - abs(d)))
+        anchor = "middle" if abs(c) < 0.35 else "start" if c > 0 else "end"
+        left = min(max(px - {"start": 0, "middle": wide / 2, "end": wide}[anchor], x), x + w - wide)
+        spots.append([left, min(max(py - label * (0.5 - 0.5 * d), y), y + h - label), wide, anchor, i])
+    meet = lambda a, b: a[0] < b[0] + b[2] + 10 and b[0] < a[0] + a[2] + 10 and a[1] < b[1] + label and b[1] < a[1] + label  # noqa: E731
+    for _ in range(60):  # names that touch move apart, up and down
+        for k, a in enumerate(spots):
+            for b in spots[k + 1 :]:
+                if meet(a, b):
+                    high_one, low_one = sorted((a, b), key=lambda spot: spot[1])
+                    push = (high_one[1] + label - low_one[1]) / 2 + 1
+                    high_one[1], low_one[1] = max(y, high_one[1] - push), min(y + h - label, low_one[1] + push)
+    if any(meet(a, b) for k, a in enumerate(spots) for b in spots[k + 1 :]):
+        raise TextureError("几份太小又挨着，名字会叠在一起；把小的合并")
+    for left, top, wide, anchor, i in spots:
+        at = {"start": left, "middle": left + wide / 2, "end": left + wide}[anchor]
+        s.text(at, top + big * 0.86, words[i - 1], big, s.accent if i == focus else s.theme.text, 900, anchor)
+        s.text(at, top + big * 0.86 + size * 1.25, pairs[i - 1][0], size, s.theme.text, 700, anchor)
+
+
+def draw_sponge(s: Sheet) -> None:
+    """What something is built from: a cut layer cake, every layer exactly as thick as its number, the first at the bottom."""
+    import cake_shapes as ck  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, unit = s.raw.get("items"), str(s.raw.get("unit") or "")
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 层，每层有 name 和 value，第一层在最下面")
+    pairs, size = [_strip_label(item, ("value",), "items") for item in items], s.number("size", 28, 24, 40)
+    values, focus = [v[0] for _, v in pairs], s.raw.get("focus")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(pairs)):
+        raise TextureError("focus 是第几层，从 1 数起")
+    x, y, w, h = s.box
+    big, words = size * 1.35, [f"{_amount(v)}{unit}" for v in values]
+    left, right = max(text_width(name, size, bold=True) for name, _ in pairs) + 40, max(text_width(word, big, bold=True) for word in words) + 64
+    wide, top, tall = min(w - left - right, 420.0), y + 58, h - 58 - 26
+    at = x + left + (w - left - right - wide) / 2
+    paper = Print()
+    paper.fill(ck._oval(at + wide / 2 + 10, y + h - 14, wide * 0.72, 12, sides=50), ck.STAND_DARK)
+    paper.fill(ck._oval(at + wide / 2 + 10, y + h - 20, wide * 0.72, 12, sides=50), ck.STAND_LIGHT)
+    try:
+        levels = ck.sponge(paper, values, (at, top, wide, tall), focus=focus)
+    except ck.CakeError as error:
+        raise TextureError(str(error)) from error
+    paper.fill([(at, top), (at + wide, top), (at + wide + 32, top - 26), (at + 32, top - 26)], ck.CHOCOLATE)
+    paper.fill([(at + wide, top), (at + wide + 32, top - 26), (at + wide + 32, top + tall - 26), (at + wide, top + tall)], "#4A271D")
+    ck.berry(paper, at + wide / 2 + 16, top - 20, 24)
+    ck.tidy(paper)
+    s.parts += paper.paths()
+    if min(b - a for a, b in levels) < size * 1.15:
+        raise TextureError("最薄的一层放不下名字；把小的合并，或者把图放高")
+    for i, ((a, b), (name, _), word) in enumerate(zip(levels, pairs, words), 1):
+        color = s.accent if i == focus else s.theme.text
+        s.text(at - 24, (a + b) / 2 + size * 0.36, name, size, s.theme.text, 700, "end")
+        s.text(at + wide + 50, (a + b) / 2 + big * 0.36, word, big, color, 900)
+
+
+def draw_candles(s: Sheet) -> None:
+    """Something to count one by one: one candle is one, and those that are done burn."""
+    import cake_shapes as ck  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count = s.raw.get("count")
+    lit = s.raw.get("lit", count)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 60 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几根蜡烛（1–60），lit 是点着几根，都要是整数")
+    x, y, w, h = s.box
+    r = min(w / 2.72, h / 1.95)  # the shadow falls to the right
+    if r < 120:
+        raise TextureError("box 太小；蛋糕至少要 320 宽、240 高")
+    tall = r * (0.34 if count <= 12 else 0.27)
+    cake = ck.Cake(x + w / 2 - r * 0.07, y + (h - r * 1.92) / 2 + r * 0.80, r, r * 0.50, 0.34, ck.VANILLA)
+    paper = Print()
+    ck.stand(paper, cake, cake.y + cake.high + r * 0.50, shadow=ck.mix(s.theme.bg, ck.INK, 0.14))
+    ck.wedge(paper, cake, -math.pi / 2, 1.5 * math.pi)
+    candles = Print()
+    ck.candles(candles, count, lit, cake, tall)
+    ck.tidy(candles)
+    paper.layers += candles.layers
     s.parts += paper.paths()
 
 
@@ -6242,6 +6369,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "vessels": draw_vessels, "daylight": draw_daylight, "shelf": draw_shelf,
     "lanes": draw_lanes, "depths": draw_depths, "floats": draw_floats,
     "summits": draw_summits, "ropeway": draw_ropeway, "pinewood": draw_pinewood,
+    "wedges": draw_wedges, "sponge": draw_sponge, "candles": draw_candles,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -6326,6 +6454,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "summits": ("三年爬了四座", {'focus': 4, 'unit': '米', 'box': [60, 50, 1160, 620], 'items': [{'name': '云台山', 'value': 1200}, {'name': '雪宝岭', 'value': 2900}, {'name': '四眼峰', 'value': 4100}, {'name': '青岩峰', 'value': 5380}]}),
     "ropeway": ("四十家店，开了二十六家", {'total': 40, 'done': 26, 'unit': '家', 'box': [60, 50, 1160, 620], 'stops': [{'name': '春', 'value': 8}, {'name': '夏', 'value': 18}]}),
     "pinewood": ("六十个老客户，留下四十七个", {'count': 60, 'standing': 47, 'box': [80, 60, 1120, 600]}),
+    "wedges": ("一百块钱，店员分到十五块", {'focus': 4, 'unit': '%', 'box': [60, 50, 1160, 620], 'items': [{'name': '原料', 'value': 35}, {'name': '人工', 'value': 30}, {'name': '房租水电', 'value': 20}, {'name': '分给店员', 'value': 15}]}),
+    "sponge": ("六十六分钟，花在哪一层", {'focus': 1, 'unit': ' 分钟', 'box': [140, 40, 1000, 640], 'items': [{'name': '烤胚', 'value': 40}, {'name': '抹奶油', 'value': 15}, {'name': '淋酱', 'value': 11}]}),
+    "candles": ("开店第十二年", {'count': 12, 'lit': 12, 'box': [240, 40, 800, 640]}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
