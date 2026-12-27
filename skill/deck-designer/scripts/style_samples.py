@@ -7951,8 +7951,8 @@ def _flagship_piano_cover(style: dict[str, Any], sample: SampleContent) -> str:
     pn.tidy(paper)
     parts = [
         _group("back-art", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
-        _group("headline", (52, first - size, 340, step * (len(title) - 1) + size * 1.34), _text_lines(60, first, size, pn.EBONY, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
-        _group("subtitle", (52, below - 30, 340, 40 * len(subtitle) + 4), _text_lines(62, below, 28, pn.EBONY, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+        _group("headline", (52, first - size, 450, step * (len(title) - 1) + size * 1.34), _text_lines(60, first, size, pn.EBONY, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 30, 450, 40 * len(subtitle) + 4), _text_lines(62, below, 28, pn.EBONY, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
     ]
     return _svg_document(style, sample, "cover", "\n".join(parts))
 
