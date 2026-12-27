@@ -133,6 +133,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 - `flask` 比大小用画材 `flasklevels`（2–7 个量杯，液面多高数就多大），数一共几个、成了几个用 `flaskrack`（1–100 支试管），讲先后用 `flaskchain`（2–6 个瓶子，装到要看的一步）；其余用普通图表，平涂。
 - `steamer` 比大小用画材 `steampiles`（2–7 摞，多高数就多大），数一共几个、好了几个用 `steamspread`（1–100 笼，从上往下看），讲先后用 `steamcourse`（2–6 笼，揭到要看的一笼）；其余用普通图表，平涂。
 - `cabinet` 比大小用画材 `herbjars`（2–7 罐，多满数就多大），数一共几个、出问题的几个用 `drawerwall`（1–100 格，拉开的是要讲的），讲先后用 `herbpackets`（2–6 包，扎到要看的一包）；其余用普通图表，平涂。
+- `piano` 比大小用画材 `pianostrings`（2–7 根，弦多长数就多大），数一共几个、其中几个用 `pianokeys`（1–100 个白键，按下的是红的），讲先后用 `melody`（2–6 个音，一步比一步高）；其余用普通图表，平涂。
 - `riso-duotone` 每图最多 6 项，重点项印成蓝与珊瑚叠出的深色，其余项印珊瑚网点。
 - `swiss-data` 每张数据页左下角要写来源和口径。
 

@@ -89,6 +89,7 @@ FLAGSHIP_NAMES = (
     "flask",
     "steamer",
     "cabinet",
+    "piano",
 )
 
 LEGACY_NAMES = (
@@ -987,6 +988,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/cabinet.md",
     },
+    "piano": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#F8E3DA",
+        "text": "#17161A",
+        "muted": "#6B4F49",
+        "accent": "#A32518",
+        "surface": "#EFC6B7",
+        "border": "#DDB2A3",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/piano.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -1704,6 +1719,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "flask": False,
         "steamer": False,
         "cabinet": False,
+        "piano": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

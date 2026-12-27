@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "recital": {
+              "type": "number"
+            },
             "remedy": {
               "type": "number"
             },

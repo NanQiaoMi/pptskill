@@ -7928,6 +7928,73 @@ def _flagship_cabinet_media(style: dict[str, Any], sample: SampleContent) -> str
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_piano_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import piano_shapes as pn  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    for size, rows in ((88, 2), (72, 2), (56, 3), (46, 4), (38, 6), (30, 8)):
+        title = _wrap_text(sample.title, 420, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 420, size, max_lines=rows)
+    step, subtitle = size * 1.18, _wrap_text(sample.subtitle, 420, 28, max_lines=2)
+    first = 60 + size * 0.86
+    below = first + step * (len(title) - 1) + size * 0.34 + 42
+    paper = Print()
+    paper.rect(0, 0, 1280, 720, "#E9B7A6")
+    paper.fill([(620, 0), (1280, 0), (1280, 720), (480, 720)], pn.ROSE)
+    pn.grand(paper, 600, 118, 0.9)
+    pn.stool(paper, 516, 268, 0.9)
+    pn.sheet(paper, 1130, 600, 0.9, turn=-0.16)
+    pn.sheet(paper, 1206, 512, 0.9, turn=0.22)
+    pn.tidy(paper)
+    parts = [
+        _group("back-art", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 340, step * (len(title) - 1) + size * 1.34), _text_lines(60, first, size, pn.EBONY, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 30, 340, 40 * len(subtitle) + 4), _text_lines(62, below, 28, pn.EBONY, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_piano_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "A string is as long as its number. Sample figures" if english else "弦多长，数就多大；示例数据，仅用于比较风格"
+    names = ('Month 1', 'Month 2', 'Month 3', 'Day 100') if english else ('第一月', '第二月', '第三月', '第一百天')
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 46
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 2), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="pianostrings", id="strings-diagram", box=[110, top + 6, 1060, 644 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (12, 31, 58, 86))]),
+        _group("footer", (56, 666, 900, 36), _text(60, 692, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_piano_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import piano_shapes as pn  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 150 if len(title) == 1 else 222
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row = Print(), (690 - top) / 3
+    for i in range(len(points)):
+        foot = top + row * (i + 1) - 22
+        high = min(150.0, row - 26)
+        paper.rect(70, foot - high, 160, high, pn.EBONY)
+        pn.keyboard(paper, (76, foot - high + 6, 148, high - 12), 4, pressed=(i + 1,))
+        paper.rect(56, foot, 1164, 3, p["border"])
+    pn.tidy(paper)
+    parts.append(_group("back-keys", (52, top - 6, 1172, 700 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 932, 32, max_lines=2)
+        first = top + row * (i + 0.5) + 6 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (276, first - 36, 938, 44 * len(lines) + 6), _text_lines(280, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -7997,6 +8064,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "flask": (_flagship_flask_cover, _flagship_flask_data, _flagship_flask_media),
     "steamer": (_flagship_steamer_cover, _flagship_steamer_data, _flagship_steamer_media),
     "cabinet": (_flagship_cabinet_cover, _flagship_cabinet_data, _flagship_cabinet_media),
+    "piano": (_flagship_piano_cover, _flagship_piano_data, _flagship_piano_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
