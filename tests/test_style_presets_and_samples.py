@@ -806,7 +806,7 @@ EXPECTED_FLAGSHIP = {
         "muted": "#54635A",
         "accent": "#B23A26",
         "surface": "#FBF4E4",
-        "border": "#B9804C",
+        "border": "#C89663",
         "latin": "Source Serif 4",
         "cjk": "Noto Serif SC",
         "motion": "claude",
