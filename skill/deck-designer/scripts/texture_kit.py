@@ -173,6 +173,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "brollies", "box": [...], "count": 100, "lit": 64}   # one umbrella from above is one person, up to 120; the first "lit" are coloured, the rest pale
     {"material": "canopyshares", "box": [...], "focus": 1, "unit": "%", "items": [{"name": "躲雨", "value": 45}, …]}   # one umbrella from above, 2–6 shares clockwise from the top, each exactly as wide as its number
     {"material": "raingauges", "box": [...], "focus": 3, "unit": "毫米", "items": [{"name": "四月", "value": 90}, …]}   # 2–7 rain gauges, each filled exactly as high as its number
+    {"material": "boardsquares", "box": [...], "count": 64, "marked": 5}   # a board from above, one square is one, 4–120; the marked ones are red
+    {"material": "boardlanes", "box": [...], "focus": 4, "unit": "%", "items": [{"name": "甲家", "value": 8}, …]}   # 2–6 lanes of squares, each pawn has walked exactly as far as its number
+    {"material": "chesslineup", "box": [...], "focus": 4, "items": [{"name": "守老客户", "piece": "rook"}, …]}   # 2–6 pieces to one scale; piece: pawn, rook, knight, bishop, queen, king
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -3788,6 +3791,83 @@ def draw_raingauges(s: Sheet) -> None:
         s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- a chessboard
+
+
+def draw_boardsquares(s: Sheet) -> None:
+    """How many out of how many: a board from straight above, one square is one, the marked ones stand out."""
+    import chess_shapes as cs  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, marked = s.raw.get("count"), s.raw.get("marked", 0)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, marked)) or not 4 <= count <= 120 or not 0 <= marked <= count:
+        raise TextureError("count 是一共几格（4–120），marked 是标红的几格，都要是整数")
+    if not marked or marked > count * 0.4:
+        spots = tuple(range(count - marked + 1, count + 1))  # many: one block at the end
+    else:
+        spots = tuple(sorted(random.Random(count * 7 + marked).sample(range(1, count + 1), marked)))  # few: here and there, like losses
+    paper = Print()
+    try:
+        cs.squares(paper, count, s.box, marked=spots, light=cs.LIGHT, mark=cs.CLAY)
+    except cs.ChessError as error:
+        raise TextureError(str(error)) from error
+    cs.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_boardlanes(s: Sheet) -> None:
+    """Which is more: a lane of squares for every number, its pawn has walked exactly that far."""
+    import chess_shapes as cs  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 6, "条")
+    x, y, w, h = s.box
+    big, words = size * 1.7, [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    left = max(text_width(name, size, bold=True) for name in names) + 24
+    right = max(text_width(word, big, bold=True) for word in words) + 24
+    paper = Print()
+    try:
+        ends = cs.lanes(paper, values, (x + left, y, w - left - right, h - 6), focus=focus, ground=s.theme.bg)
+    except cs.ChessError as error:
+        raise TextureError(str(error)) from error
+    cs.tidy(paper)
+    s.parts += paper.paths()
+    deep = min(46.0, (h - 6) / len(values) * 0.34)
+    for i, ((_, foot), name, word) in enumerate(zip(ends, names, words), 1):  # the numbers stand in one column, clear of the squares
+        s.text(x, foot + deep / 2 + size * 0.36, name, size, s.theme.text, 700)
+        s.text(x + w, foot + deep / 2 + big * 0.36, word, big, s.accent if i == focus else s.theme.text, 900, "end")
+
+
+def draw_chesslineup(s: Sheet) -> None:
+    """Who plays which part: one piece for every name, all to the same scale on one line."""
+    import chess_shapes as cs  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6 or any(not isinstance(i, dict) or not str(i.get("name") or "").strip() for i in items):
+        raise TextureError("items 要是 2–6 枚，每枚有 name 和 piece")
+    kinds = [str(i.get("piece") or "pawn") for i in items]
+    if any(kind not in cs.KINDS for kind in kinds):
+        raise TextureError("piece 可选：" + "、".join(cs.KINDS))
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(items)):
+        raise TextureError("focus 是第几枚，从 1 数起")
+    names = [str(i["name"]).strip() for i in items]
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一枚子的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        tops = cs.lineup(paper, kinds, (x, y, w, h - size * 1.7), focus=focus)
+    except cs.ChessError as error:
+        raise TextureError(str(error)) from error
+    cs.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, _), name) in enumerate(zip(tops, names), 1):
+        s.text(mid, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -6863,6 +6943,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "divebells": draw_divebells, "shoal": draw_shoal, "sounding": draw_sounding,
     "bookspines": draw_bookspines, "bookpile": draw_bookpile, "bookrack": draw_bookrack,
     "brollies": draw_brollies, "canopyshares": draw_canopyshares, "raingauges": draw_raingauges,
+    "boardsquares": draw_boardsquares, "boardlanes": draw_boardlanes, "chesslineup": draw_chesslineup,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -6968,6 +7049,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "brollies": ("一百个人里，六十四个是来躲雨的", {'count': 100, 'lit': 64, 'box': [240, 40, 800, 640]}),
     "canopyshares": ("雨天进店的人，为什么进来", {'focus': 1, 'unit': '%', 'box': [160, 60, 960, 600], 'items': [{'name': '躲雨', 'value': 45}, {'name': '取货', 'value': 25}, {'name': '等人', 'value': 18}, {'name': '专门来买', 'value': 12}]}),
     "raingauges": ("四个月各下了多少雨", {'focus': 3, 'box': [90, 60, 1100, 600], 'items': [{'name': '四月', 'value': 90}, {'name': '五月', 'value': 150}, {'name': '六月', 'value': 270}, {'name': '七月', 'value': 210}]}),
+    "boardsquares": ("六十四个大客户，走了五个", {'count': 64, 'marked': 5, 'box': [320, 40, 640, 640]}),
+    "boardlanes": ("四家对手各降了多少", {'focus': 4, 'unit': '%', 'box': [70, 60, 1140, 600], 'items': [{'name': '甲家', 'value': 8}, {'name': '乙家', 'value': 12}, {'name': '丙家', 'value': 19}, {'name': '丁家', 'value': 27}]}),
+    "chesslineup": ("四步棋，各走一枚子", {'focus': 4, 'box': [80, 120, 1120, 480], 'items': [{'name': '守老客户', 'piece': 'rook'}, {'name': '换打法', 'piece': 'bishop'}, {'name': '进新城市', 'piece': 'knight'}, {'name': '收产品线', 'piece': 'king'}]}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [

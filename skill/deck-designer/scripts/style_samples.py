@@ -7177,6 +7177,76 @@ def _flagship_umbrella_media(style: dict[str, Any], sample: SampleContent) -> st
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_chess_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import chess_shapes as cs  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    for size, rows in ((108, 2), (84, 2), (68, 3), (54, 4), (44, 5), (36, 6)):
+        title = _wrap_text(sample.title, 620, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 620, size, max_lines=rows)
+    step, subtitle = size * 1.18, _wrap_text(sample.subtitle, 560, 28, max_lines=1)
+    first = 56 + size * 0.86
+    below = first + step * (len(title) - 1) + size * 0.30 + 42
+    paper = Print()
+    paper.rect(0, 0, 1280, 720, cs.DUSK)
+    paper.fill(cs._oval(1000, 250, 226, 0, 72), cs.SUN)
+    at = cs.field(paper, 372, middle=690)
+    stand = (("queen", 2.7, 2.55, cs.PLUM), ("king", 1.05, 1.55, cs.PLUM), ("pawn", -0.72, 1.2, cs.IVORY))
+    for kind, u, z, _ in stand:
+        x, y, k = at(u, z)
+        cs.cast(paper, kind, x, y, k * 1.02)
+    for kind, u, z, color in stand:
+        x, y, k = at(u, z)
+        cs.piece(paper, kind, x, y, k * 1.02, color)
+    cs.tidy(paper)
+    parts = [
+        _group("back-field", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 660, step * (len(title) - 1) + size * 1.32), _text_lines(60, first, size, cs.CREAM, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 30, 600, 44), _text_lines(62, below, 28, cs.CREAM, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_chess_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "A pawn has walked as far as its number. Sample figures" if english else "棋子走多远，数就多大；示例数据，仅用于比较风格"
+    names = ("Firm A", "Firm B", "Firm C", "Firm D") if english else ("甲家", "乙家", "丙家", "丁家")
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 50
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 6), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="boardlanes", id="lanes-diagram", box=[60, top, 1140, 650 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (8, 12, 19, 27))]),
+        _group("footer", (56, 666, 900, 36), _text(60, 692, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_chess_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import chess_shapes as cs  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 150 if len(title) == 1 else 222
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row = Print(), (696 - top) / 3  # one piece for each point, each on a short piece of board
+    for i, kind in enumerate(("rook", "knight", "queen")[: len(points)]):
+        foot, k = top + row * (i + 1) - 26, (row - 46) / cs.HEIGHT[("rook", "knight", "queen")[i]]
+        for n in range(8):
+            paper.rect(60 + n * 32, foot, 32, 14, (cs.LIGHT, cs.GREEN)[n % 2])
+        cs.piece(paper, kind, 188, foot + 1, k, cs.CLAY if i == 0 else cs.PLUM, foot=False)
+    cs.tidy(paper)
+    parts.append(_group("back-pieces", (50, top - 14, 280, 722 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 800, 32, max_lines=2)
+        first = top + row * (i + 0.5) + 7 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (396, first - 36, 818, 44 * len(lines) + 6), _text_lines(400, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -7235,6 +7305,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "deepsea": (_flagship_deepsea_cover, _flagship_deepsea_data, _flagship_deepsea_media),
     "bookshelf": (_flagship_bookshelf_cover, _flagship_bookshelf_data, _flagship_bookshelf_media),
     "umbrella": (_flagship_umbrella_cover, _flagship_umbrella_data, _flagship_umbrella_media),
+    "chess": (_flagship_chess_cover, _flagship_chess_data, _flagship_chess_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

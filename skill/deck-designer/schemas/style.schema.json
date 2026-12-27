@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "rivalry": {
+              "type": "number"
+            },
             "rainy": {
               "type": "number"
             },
