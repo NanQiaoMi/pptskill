@@ -2,7 +2,7 @@
   "metrics_version": 1,
   "case": "meeting-notes",
   "deck": "meeting-notes",
-  "pipeline_sha": "3e5af4c",
+  "pipeline_sha": "17d31c94",
   "style": "机芯",
   "structure": {
     "slide_count": 7,
@@ -80,8 +80,8 @@
   },
   "visual_review": {
     "passed": true,
-    "deck_avg": 4.8,
-    "first_round_deck_avg": 4.8,
+    "deck_avg": 4.84,
+    "first_round_deck_avg": 4.84,
     "rounds": 1,
     "min_dimension_score": 4
   }

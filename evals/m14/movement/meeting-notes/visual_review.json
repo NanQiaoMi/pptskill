@@ -9,7 +9,7 @@
   "rounds": [
     {
       "round": 1,
-      "timestamp": "2026-12-27T03:52:11Z",
+      "timestamp": "2026-12-27T04:41:43Z",
       "reviewer": "agent",
       "notes": "M25 movement 首轮；作者自评，画的时候按截图和自动检查改过",
       "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m25/wt/movement/work/m25/movement/mc/meeting-notes/validation/round1.json",
@@ -169,16 +169,16 @@
           "archetype": "two-column-compare",
           "scores": {
             "focal_hierarchy": {
-              "score": 4,
-              "observation": "1.8% 和方案 B 都是红的，分量接近"
+              "score": 5,
+              "observation": "方案 B 是唯一的红字，1.8% 靠大小先看到"
             },
             "whitespace_breathing": {
-              "score": 4,
-              "observation": "左边一栏中间空了一截，右下也空"
+              "score": 5,
+              "observation": "左右两栏留得开"
             },
             "grid_alignment": {
               "score": 5,
-              "observation": "两行轮子从同一条线开始"
+              "observation": "两行轮子和左边两段字各自对齐"
             },
             "typography_craft": {
               "score": 5,
@@ -186,11 +186,11 @@
             },
             "color_restraint": {
               "score": 5,
-              "observation": "红给方案 B 和转化率"
+              "observation": "红只给方案 B"
             },
             "image_integration": {
               "score": 5,
-              "observation": "四只轮就是四屏，价格在第四只"
+              "observation": "同样四只轮，黄铜那只从第四换到第一"
             },
             "style_consistency": {
               "score": 5,
@@ -201,13 +201,13 @@
               "observation": "一只轮是一屏，要看注脚才明白"
             }
           },
-          "overall_note": "均分 4.62。优势：两行轮子从同一条线开始；短板：1.8% 和方案 B 都是红的，分量接近。",
+          "overall_note": "均分 4.88。优势：方案 B 是唯一的红字，1.8% 靠大小先看到；短板：一只轮是一屏，要看注脚才明白。",
           "rework": [],
           "intent": {
             "met": true,
-            "observation": "1.8% 和方案 B 都是红的，分量接近"
+            "observation": "方案 B 是唯一的红字，1.8% 靠大小先看到"
           },
-          "page_avg": 4.62,
+          "page_avg": 4.88,
           "min_score": 4,
           "passed": true,
           "fail_reasons": []
@@ -360,7 +360,7 @@
         "slide_count": 7,
         "passing_slides": 7,
         "failing_slides": 0,
-        "deck_avg": 4.8,
+        "deck_avg": 4.84,
         "min_dimension_score": 4,
         "reasons": [],
         "failing_by_layer": {}
