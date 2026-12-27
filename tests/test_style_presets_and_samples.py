@@ -64,6 +64,7 @@ FLAGSHIP_NAMES = (
     "cyanotype",
     "caisson",
     "garden",
+    "movement",
 )
 
 LEGACY_NAMES = (
@@ -611,6 +612,20 @@ EXPECTED_FLAGSHIP = {
         "cjk": "Noto Serif SC",
         "motion": "claude",
         "dna_doc": "references/styles/garden.md",
+    },
+    "movement": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#E3E7EA",
+        "text": "#18202C",
+        "muted": "#4E5A66",
+        "accent": "#AE1838",
+        "surface": "#CDD5DA",
+        "border": "#A7B3BB",
+        "latin": "Inter",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/movement.md",
     },
     "ink-space": {
         "visual_style": "ink-notes",
@@ -1304,6 +1319,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "cyanotype": False,
         "caisson": False,
         "garden": False,
+        "movement": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

@@ -6177,6 +6177,74 @@ def _flagship_garden_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_movement_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import movement_shapes as ms  # noqa: PLC0415 - only this style draws with it
+    from garden_shapes import tidy  # noqa: PLC0415
+
+    for size, rows in ((92, 2), (76, 3), (60, 4), (50, 5), (42, 6)):
+        title = _wrap_text(sample.title, 400, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 400, size, max_lines=rows)
+    step, subtitle = size * 1.28, _wrap_text(sample.subtitle, 380, 28, max_lines=3)
+    first = 372 - (step * (len(title) - 1) + 44 + 40 * len(subtitle)) / 2 + size * 0.40
+    below = first + step * (len(title) - 1) + size * 0.4 + 52
+    tray = ms.Tray()
+    ms.movement(tray, 1062, 366, 548)
+    tidy(tray)
+    parts = [
+        _group("back-movement", (498, 0, 782, 720), "\n".join(tray.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, first - size, 430, step * (len(title) - 1) + size * 1.4), _text_lines(60, first, size, ms.WHITE, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (56, below - 32, 410, 40 * len(subtitle) + 4), _text_lines(62, below, 28, ms.WHITE, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    night = {**style, "palette": {**style["palette"], "bg": ms.NIGHT, "text": ms.WHITE}}
+    return _svg_document(night, sample, "cover", "\n".join(parts))
+
+
+def _flagship_movement_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "One tooth is one minute. Sample figures" if english else "一个齿就是一分钟；示例数据，仅用于比较风格"
+    names = ("Test", "Frame", "Grind", "Fit", "Check") if english else ("验光", "选架", "磨片", "装架", "校准")
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 64
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 16), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="gearing", id="gearing-diagram", box=[60, top, 1160, 652 - top], focus=3, items=[{"name": n, "value": v} for n, v in zip(names, (24, 18, 60, 30, 16))]),
+        _group("footer", (56, 664, 900, 36), _text(60, 690, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_movement_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import movement_shapes as ms  # noqa: PLC0415 - only this style draws with it
+    from garden_shapes import tidy  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 176 if len(title) == 1 else 246
+    step = (690 - top) / 3
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 16), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    tray = ms.Tray()  # a slim plate down the page, one jewel or screw for each point
+    spots = [top + step * (i + 0.5) for i in range(len(points))]
+    waist = [(136, y + step * k, wide) for y in spots for k, wide in ((0, 92), (0.5, 62))][:-1]  # wide at every bearing, slim between
+    ms.plate(tray, ms.finger(waist if len(spots) > 1 else [(136, spots[0] - 30, 92), (136, spots[0] + 30, 92)]))
+    for i, y in enumerate(spots):
+        x = 136
+        if i:
+            ms.screw(tray, x, y, 25, 0.5 + i)
+        else:
+            ms.jewel(tray, x, y, 21)
+    tray.settle()
+    tidy(tray)
+    parts.append(_group("back-plate", (76, top - 10, 140, step * len(points) + 30), "\n".join(tray.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 930, 32, max_lines=2)
+        first = top + step * (i + 0.5) + 11 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (256, first - 36, 968, 44 * len(lines) + 6), _text_lines(260, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -6221,6 +6289,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "cyanotype": (_flagship_cyanotype_cover, _flagship_cyanotype_data, _flagship_cyanotype_media),
     "caisson": (_flagship_caisson_cover, _flagship_caisson_data, _flagship_caisson_media),
     "garden": (_flagship_garden_cover, _flagship_garden_data, _flagship_garden_media),
+    "movement": (_flagship_movement_cover, _flagship_movement_data, _flagship_movement_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

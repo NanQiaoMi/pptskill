@@ -131,6 +131,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "seal", "box": [...], "text": "等"}
     {"material": "overprint", "box": [...], "share": 0.4}                    # two circles; the overlap is 40% of each
     {"material": "overprint", "box": [...], "left": "剩", "right": "缺",      # bars; the overlap is the smaller value
+    {"material": "gearing", "box": [...], "focus": 3, "unit": "分", "items": [{"name": "验光", "value": 24}, {"name": "磨片", "value": 60}, …]}   # 2–6 numbers as wheels that really mesh: one tooth is one unit (`per` when a tooth stands for more)
+    {"material": "drivetrain", "box": [...], "unit": "圈", "focus": 4, "items": [{"name": "一周", "value": 1}, {"name": "一天", "value": 5}, …]}   # 2–5 shafts, value = turns in the same while; the teeth are worked out so that the ratios are exact
+    {"material": "handsweep", "box": [...], "focus": 3, "unit": "分", "items": [{"name": "验光", "value": 24}, …]}   # 2–6 stretches of time on one dial: the angle the hand passes is the number (`whole` when once around is more than the sum)
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -2390,6 +2393,130 @@ def draw_overprint(s: Sheet) -> None:
             s.text(start + whole + 14, base, note(item), 24, s.theme.text, 700)
 
 # ---------------------------------------------------------------- comic panels: the size of a panel is its weight
+
+
+def _gear_labels(s: Sheet, spots: list[float], words: list[str], names: list[str], top: float, size: float, focus: int | None) -> None:
+    """Number over name under every wheel, on one line for the whole row."""
+    from page_visuals import text_width  # noqa: PLC0415
+
+    big, wide = size * 1.4, []
+    for word, name in zip(words, names):
+        wide.append(max(text_width(word, big, bold=True), text_width(name, size, bold=True)))
+    places = list(spots)
+    for i in range(1, len(places)):  # two small wheels stand close together: move their words apart a little
+        places[i] = max(places[i], places[i - 1] + (wide[i - 1] + wide[i]) / 2 + 18)
+    over = places[-1] + wide[-1] / 2 - (s.box[0] + s.box[2])
+    if over > 0:
+        places[-1] -= over
+        for i in range(len(places) - 2, -1, -1):
+            places[i] = min(places[i], places[i + 1] - (wide[i + 1] + wide[i]) / 2 - 18)
+    if places[0] - wide[0] / 2 < s.box[0] - 0.5 or any(abs(a - b) > 90 for a, b in zip(places, spots)):
+        raise TextureError("名字或数太长，几只轮下面写不开；写短一些，或者把 box 放宽")
+    for i, (at, word, name) in enumerate(zip(places, words, names), 1):
+        s.text(at, top + big * 0.86, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(at, top + big * 0.86 + size * 1.4, name, size, s.theme.text, 700, "middle")
+
+
+def _gear_items(s: Sheet, what: str, least: int, most: int) -> tuple[list[str], list[float], int | None, str, float]:
+    items, unit = s.raw.get("items"), str(s.raw.get("unit") or "")
+    if not isinstance(items, list) or not least <= len(items) <= most:
+        raise TextureError(f"items 要是 {least}–{most} {what}，每项有 name 和 value")
+    pairs, focus = [_strip_label(item, ("value",), "items") for item in items], s.raw.get("focus")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(pairs)):
+        raise TextureError("focus 是第几项，从 1 数起")
+    return [name for name, _ in pairs], [v[0] for _, v in pairs], focus, unit, s.number("size", 28, 24, 40)
+
+
+def draw_gearing(s: Sheet) -> None:
+    """A few numbers side by side: wheels that mesh, each with as many teeth as its number."""
+    import movement_shapes as ms  # noqa: PLC0415
+    from garden_shapes import tidy  # noqa: PLC0415
+
+    names, values, focus, unit, size = _gear_items(s, "只轮", 2, 6)
+    per = s.number("per", 1, 0.01, 1e9)
+    counts = [round(v / per) for v in values]
+    if any(abs(v / per - c) > 1e-6 for v, c in zip(values, counts)):
+        raise TextureError("value 除以 per（一齿代表几）要是整数，不然齿数对不上数")
+    x, y, w, h = s.box
+    room = h - size * 3.4
+    if room < 120:
+        raise TextureError("box 太矮；轮子下面还要写数和名字")
+    tray = ms.Tray()
+    try:
+        seats = ms.fit_row(counts, (x + 4, y + 4, w - 16, room - 12))
+    except ms.MovementError as error:
+        raise TextureError(str(error)) from error
+    ms.gears(tray, seats, None if focus is None else focus - 1)
+    tidy(tray)
+    s.parts += tray.paths()
+    words = [f"{_amount(v)}{' ' + unit if unit else ''}" for v in values]
+    _gear_labels(s, [q.x for q in seats], words, names, max(q.y + q.reach for q in seats) + size * 0.7, size, focus)
+
+
+def draw_drivetrain(s: Sheet) -> None:
+    """One turn becomes many: a train of wheels whose teeth give exactly the turns asked for."""
+    import movement_shapes as ms  # noqa: PLC0415
+    from garden_shapes import tidy  # noqa: PLC0415
+
+    names, values, focus, unit, size = _gear_items(s, "根轴（同一段时间里各转几圈，从少到多）", 2, 5)
+    x, y, w, h = s.box
+    room, tray = h - size * 3.4, ms.Tray(fine=False)
+    if room < 160:
+        raise TextureError("box 太矮；轮子下面还要写圈数和名字")
+    try:
+        wheels, pinions = ms.train(values)
+        left, last = wheels[0].reach, pinions[-1]
+        end = max(last.r * 1.9, 11)
+        tall = 2 * max(max(q.reach for q in wheels), end)
+        module = min((w - 16) / (left + last.x + end), (room - 14) / tall, 9.0)
+        if module < 2.2:
+            raise ms.MovementError("轮子太小，齿看不清；把 box 放大，或者少几级")
+        wide = module * (left + last.x + end)
+        start = (x + (w - wide) / 2 + left * module, y + 4 + module * tall / 2)
+        wheels, pinions = ms.train(values, module, start)
+    except ms.MovementError as error:
+        raise TextureError(str(error)) from error
+    ms.drive(tray, wheels, pinions)
+    tidy(tray)
+    s.parts += tray.paths()
+    words = [f"{_amount(v)}{' ' + unit if unit else ''}" for v in values]
+    bottom = max([q.y + q.reach for q in wheels] + [pinions[-1].y + end * module])
+    _gear_labels(s, [wheels[0].x, *(p.x for p in pinions)], words, names, bottom + size * 0.7, size, focus)
+
+
+def draw_handsweep(s: Sheet) -> None:
+    """Where the time went: one hand goes around a dial, and the angle it passes is the number."""
+    import movement_shapes as ms  # noqa: PLC0415
+    from garden_shapes import tidy  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, unit, size = _gear_items(s, "段", 2, 6)
+    whole = s.number("whole", sum(values) if min(values) > 0 else 1, 1e-6, 1e12)
+    x, y, w, h = s.box
+    words, big, step = [f"{_amount(v)}{' ' + unit if unit else ''}" for v in values], size * 1.4, min(h / len(values), size * 3.6)
+    wide = max(max(text_width(a, big, bold=True), text_width(b, size, bold=True)) for a, b in zip(words, names))
+    mark = size * 0.95
+    r = min(h - 24, w - wide - 2 * mark - 84) / 2.20
+    if r < 100 or step < size * 2.7:
+        raise TextureError("box 太小；表盘至少 220 见方，右边还要写得下每一段")
+    ticks = int(whole) if whole in (12, 24, 36, 48, 60) else 12  # small ticks only where one of them is one unit
+    tray = ms.Tray()
+    try:
+        parts = ms.sweep(tray, x + r * 1.10, y + h / 2, r, values, whole, None if focus is None else focus - 1, ticks=ticks, accent=s.accent)
+    except ms.MovementError as error:
+        raise TextureError(str(error)) from error
+    left, top = x + 2.2 * r + 48 + mark, y + (h - step * len(values)) / 2
+    for i, (a, b) in enumerate(parts):  # beside every name the same piece of the same dial
+        middle = top + step * (i + 0.5)
+        tray.add(0, ms.STEEL[1], [ms.circle(left, middle, mark)])
+        tray.add(1, s.accent if i + 1 == focus else ms.STEEL[3], [ms.sector(left, middle, mark, 0, a - math.pi / 2, b - math.pi / 2)])
+    tray.settle()
+    tidy(tray)
+    s.parts += tray.paths()
+    for i, (word, name) in enumerate(zip(words, names), 1):
+        middle = top + step * (i - 0.5)
+        s.text(left + mark + 24, middle + size * 0.12, word, big, s.accent if i == focus else s.theme.text, 900)
+        s.text(left + mark + 24, middle + size * 1.32, name, size, s.theme.text, 700)
 
 
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
@@ -5453,6 +5580,7 @@ def draw_windows(s: Sheet) -> None:
 MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "halftone": draw_halftone, "brush": draw_brush, "wash": draw_wash, "carve": draw_carve,
     "scissor": draw_scissor, "ridges": draw_ridges, "calm": draw_calm, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
+    "gearing": draw_gearing, "drivetrain": draw_drivetrain, "handsweep": draw_handsweep,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -5516,6 +5644,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
         {"name": "蒸煮", "value": 9, "label": "9 天"}, {"name": "抄纸", "value": 16, "label": "16 天"}]}),
     "seal": ("一方印，只刻一个字", {"text": "等", "box": [592, 320, 96, 96]}),
     "overprint": ("两种墨叠在一起，才有第三种颜色", {"share": 0.34, "box": [200, 190, 880, 400]}),
+    "gearing": ("五道工序，磨片最久", {'focus': 3, 'box': [60, 40, 1160, 640], 'items': [{'name': '验光', 'value': 24}, {'name': '选架', 'value': 18}, {'name': '磨片', 'value': 60}, {'name': '装架', 'value': 30}, {'name': '校准', 'value': 16}]}),
+    "drivetrain": ("一张单，带动四十盘", {'focus': 3, 'unit': '圈', 'box': [60, 40, 1160, 640], 'items': [{'name': '一周一张单', 'value': 1}, {'name': '一天八盘', 'value': 5}, {'name': '一小时一盘', 'value': 40}]}),
+    "handsweep": ("一副眼镜，时间花在哪", {'focus': 3, 'unit': '分', 'box': [60, 40, 1160, 640], 'items': [{'name': '验光', 'value': 24}, {'name': '选架', 'value': 18}, {'name': '磨片', 'value': 60}, {'name': '装架', 'value': 30}, {'name': '校准', 'value': 16}]}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [

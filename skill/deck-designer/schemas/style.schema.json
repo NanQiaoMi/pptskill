@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "cadence": {
+              "type": "number"
+            },
             "links": {
               "type": "number"
             },
