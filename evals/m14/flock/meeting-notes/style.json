@@ -1,0 +1,190 @@
+{
+  "name": "鸟群",
+  "description": "傍晚的大天空，成百上千只飞鸟聚成一个会呼吸的形：画一只就是一只，群有多大，数就有多大。",
+  "preset": "flock",
+  "tier": "flagship",
+  "dna_doc": "references/styles/flock.md",
+  "engine": {
+    "visual_style": "vintage-poster",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#FAE0BA",
+    "text": "#222538",
+    "muted": "#5B4152",
+    "accent": "#A81E12",
+    "surface": "#CBDADC",
+    "border": "#9C6C6E"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Sans SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 28,
+    "roles": {
+      "display": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.28,
+        "size_px": 84
+      },
+      "heading": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.35,
+        "size_px": 52
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 500,
+        "size_px": 28,
+        "line_height": 1.45
+      },
+      "numeric": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.0,
+        "size_px": 216
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 400,
+        "size_px": 22,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "平涂的天空两三块，边缘缓缓起伏；单色的飞鸟、雁阵、电线上的燕子和水上的雁，姿态各不相同；地面只有很低的芦苇、水面、柳树和屋顶；不用渐变、投影、圆角卡片",
+  "image_direction": "One wide flat dusk sky in two or three flat colour fields (coral #EB9F7C, peach #F4BF95, pale #FAE0BA, mist blue #CBDADC), a flock of single-colour bird silhouettes in dark ink (#222538) based on the material forming one flowing shape, no bird touching another, a very low line of reeds, water or roofs at the bottom, deep red (#A81E12) only on one bird or one flock, large empty sky, no gradients, no shadows, no clouds with texture, no lettering, not a copy of any real photograph or artist's work.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "画一只就是一只",
+    "每只鸟占的天一样大，群的大小就是数",
+    "地面压得很低，天空留给鸟和字",
+    "红色只给一只或一群",
+    "天黑只留给结尾"
+  ],
+  "forbidden": [
+    "禁止多画或少画一只",
+    "禁止鸟碰着鸟、数不出来",
+    "禁止红色用在要看的那只、那群和重点文字以外",
+    "禁止渐变天空、照片和飞鸟剪贴画",
+    "禁止地面高过画面的四分之一",
+    "禁止往左飞的鸟肚皮朝天",
+    "禁止正文小于 26px、注脚小于 22px"
+  ],
+  "motion_language": "claude",
+  "reference_images": [],
+  "kit": {
+    "order": 44,
+    "summary": "大天空里的鸟群：一只就是一个，群有多大数就有多大，适合人数与规模、聚集、迁徙和团队扩张",
+    "chart": {
+      "context": "#4A5578",
+      "context_line": "#5B4152",
+      "context_ramp": [
+        "#F4D3A8",
+        "#EB9F7C",
+        "#9C6C6E",
+        "#4A5578"
+      ],
+      "bar_max": 48.0,
+      "rx": 0.0,
+      "focus_size": 36.0,
+      "line_width": 3.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 1.5,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "circle",
+      "link_width": 3
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: flat dusk sky in coral, peach and pale fields, dark ink bird silhouettes in one flowing flock, very low reeds and water, deep red only on one bird, large empty sky, no lettering",
+    "recommend": {
+      "polish": -2,
+      "credit": -0.5,
+      "case-study": 0.5,
+      "exec-report": -2,
+      "keynote": 0.5,
+      "few-numbers": 0,
+      "some-data": 0,
+      "dense-data": -2.5,
+      "formal": -3,
+      "history": -0.5,
+      "mend": -0.5,
+      "culture": -0.5,
+      "growth": -0.5,
+      "gala": -0.5,
+      "product-launch": -0.5,
+      "training": -0.5,
+      "tech-talk": -1.5,
+      "pitch": -0.5,
+      "game": -2,
+      "howto": -1.5,
+      "young": -1.5,
+      "school": -1,
+      "community": 0,
+      "people": 0,
+      "service": -0.5,
+      "process": -0.5,
+      "method": -0.5,
+      "change": 0,
+      "modules": -0.5,
+      "origin": -1,
+      "funnel": -0.5,
+      "deviation": -0.5,
+      "nature": 0,
+      "single": -0.5,
+      "rhythm": -0.5,
+      "inward": -0.5,
+      "ranking": -0.5,
+      "vessel": -2,
+      "household": -2,
+      "links": -0.5,
+      "tone-reflective": 0.5,
+      "tone-warm": 0.5,
+      "tone-dramatic": 0.5,
+      "tone-instructional": -0.5,
+      "tone-rigorous": -1,
+      "quotes": 0,
+      "no-images": 1,
+      "concentration": -0.5,
+      "shares": -1,
+      "swell": -2,
+      "bookcraft": -1.5,
+      "joinery": -1.5,
+      "storytelling": -1,
+      "imprint": -1,
+      "converge": -2,
+      "approach": -1,
+      "flocking": 6
+    }
+  }
+}

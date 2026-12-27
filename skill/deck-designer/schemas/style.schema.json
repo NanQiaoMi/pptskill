@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "flocking": {
+              "type": "number"
+            },
             "pledge": {
               "type": "number"
             },

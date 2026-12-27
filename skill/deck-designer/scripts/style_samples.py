@@ -6374,6 +6374,79 @@ def _flagship_bamboo_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_flock_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import flock_shapes as fs  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p = _palette(style)
+    for size, rows in ((92, 2), (76, 3), (60, 4), (50, 5), (42, 6)):
+        title = _wrap_text(sample.title, 480, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 480, size, max_lines=rows)
+    step, subtitle = size * 1.24, _wrap_text(sample.subtitle, 480, 28, max_lines=2)
+    first = 330 - (step * (len(title) - 1) + 44 + 40 * len(subtitle)) / 2 + size * 0.40
+    below = first + step * (len(title) - 1) + size * 0.4 + 50
+    paper, sky = Print(), fs.Sky()
+    fs.bank(paper, 250, 44, 5, fs.PEACH)
+    fs.bank(paper, 484, 36, 8, p["bg"])
+    paper.fill([(1000 + 104 * math.cos(math.pi * i / 50), 566 + 104 * math.sin(math.pi * i / 50)) for i in range(100)], fs.GLOW)
+    fs.bank(paper, 600, 14, 4, fs.FAR, 610)
+    paper.rect(0, 608, 1280, 112, "#EDAE88")
+    fs.glints(paper, (760, 614, 480, 44), 30)
+    fs.bank(paper, 660, 14, 3, p["text"])
+    fs.reeds(paper, [1130 + i * 61.8 % 150 for i in range(16)], 684, 104, seed=6, lean=-0.16, color=p["text"])
+    fs.counter(paper, 640, 656, 0.86, p["text"])
+    flock = fs.stream(420, [(660, 96), (780, 110), (930, 160), (1080, 190), (1170, 270), (1130, 370), (1040, 440), (985, 520), (975, 588)], [24, 60, 104, 100, 84, 78, 52, 24, 7], [30, 21, 15, 12.5, 11, 9.5, 8, 6.6, 5.4], sky, seed=11, veil=6)
+    fs.lay(paper, flock, p["text"])
+    fs.lay(paper, [fs.bird("starling", 690, 330, 40, -0.2, 2)], p["accent"])
+    parts = [
+        _group("back-sky", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, first - size, 540, step * (len(title) - 1) + size * 1.4), _text_lines(60, first, size, p["text"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (56, below - 32, 540, 40 * len(subtitle) + 4), _text_lines(62, below, 28, p["text"], subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document({**style, "palette": {**style["palette"], "bg": fs.CORAL}}, sample, "cover", "\n".join(parts))
+
+
+def _flagship_flock_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "One bird is one, and each has the same room. Sample figures" if english else "画一只就是一只，每只占的天一样大；示例数据，仅用于比较风格"
+    names = ("Pier", "Pond", "Willows", "Kiln") if english else ("老码头", "鱼塘", "柳林", "老砖窑")
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 68 * len(title) + 56
+    parts = [
+        _group("headline", (56, 44, 1168, 68 * len(title) + 10), _text_lines(60, 98, 52, p["text"], title, line_step=68, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="flocks", id="flocks-diagram", box=[60, top, 1160, 652 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (42, 70, 120, 330))]),
+        _group("footer", (56, 664, 900, 36), _text(60, 690, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_flock_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import flock_shapes as fs  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 150 if len(title) == 1 else 224
+    step = (690 - top) / 3
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 16), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper = Print()
+    fs.bank(paper, top + step * 1.5, 40, 5, fs.PEACH)
+    wires = [top + step * (i + 1) - 40 for i in range(len(points))]
+    fs.pole(paper, 116, 720, top + 6, wires, 40, p["text"])
+    highs = fs.wires(paper, [((116, y), (1340, y)) for y in wires], 6, p["text"])
+    for i, high in enumerate(highs):  # one bird on its own wire for each point
+        fs.lay(paper, [fs.bird("perched", 236, high(236), 92, 0, i % 3, i == 1)], p["accent"] if i == 0 else p["text"])
+    parts.append(_group("back-wires", (0, top - 10, 1280, 730 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, (text, y) in enumerate(zip(points, wires)):
+        lines = _wrap_text(text, 870, 32, max_lines=2)
+        first = y - 22 - 42 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (316, first - 36, 908, 42 * len(lines) + 6), _text_lines(320, first, 32, p["text"], lines, line_step=42, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -6421,6 +6494,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "movement": (_flagship_movement_cover, _flagship_movement_data, _flagship_movement_media),
     "neon": (_flagship_neon_cover, _flagship_neon_data, _flagship_neon_media),
     "bamboo": (_flagship_bamboo_cover, _flagship_bamboo_data, _flagship_bamboo_media),
+    "flock": (_flagship_flock_cover, _flagship_flock_data, _flagship_flock_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

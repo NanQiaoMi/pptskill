@@ -67,6 +67,7 @@ FLAGSHIP_NAMES = (
     "movement",
     "neon",
     "bamboo",
+    "flock",
 )
 
 LEGACY_NAMES = (
@@ -656,6 +657,20 @@ EXPECTED_FLAGSHIP = {
         "cjk": "Noto Serif SC",
         "motion": "claude",
         "dna_doc": "references/styles/bamboo.md",
+    },
+    "flock": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#FAE0BA",
+        "text": "#222538",
+        "muted": "#5B4152",
+        "accent": "#A81E12",
+        "surface": "#CBDADC",
+        "border": "#9C6C6E",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/flock.md",
     },
     "ink-space": {
         "visual_style": "ink-notes",
@@ -1352,6 +1367,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "movement": False,
         "neon": False,
         "bamboo": False,
+        "flock": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

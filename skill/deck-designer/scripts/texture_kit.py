@@ -140,6 +140,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "trays", "box": [...], "focus": 1, "unit": "人", "items": [{"name": "桥头街", "value": 96}, {"name": "镇外", "value": 18}, …]}   # 2–5 whole numbers as round bamboo trays: one end sticking out round the edge is one, every tenth is dark
     {"material": "baskets", "box": [...], "unit": "天", "items": [{"name": "打桥墩", "value": 6}, {"name": "铺桥面", "value": 14}, …]}   # 2–4 whole numbers as baskets of one width: one round of weaving is one, so the height is the number
     {"material": "mats", "box": [...], "unit": "户", "items": [{"name": "去年", "value": 12}, {"name": "今年", "value": 31}, …]}   # 2–4 whole numbers as flat woven pieces of one height: one upright strip is one, so the width is the number
+    {"material": "flocks", "box": [...], "focus": 4, "items": [{"name": "老码头", "value": 58}, {"name": "老砖窑", "value": 552}, …]}   # 2–5 numbers as flocks: one bird is one (or `each`), all birds have the same room, so a flock is as large as its number
+    {"material": "skein", "box": [...], "count": 16, "joined": 4}   # geese in a V, 3–40, one is one; the last `joined` ones in the accent colour
+    {"material": "perch", "box": [...], "count": 48, "marked": 1}   # swallows on wires, one is one, up to 60; the last `marked` ones in the accent colour
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -2747,6 +2750,103 @@ def draw_mats(s: Sheet) -> None:
     for i, (at, word, (name, _)) in enumerate(zip(middles, words, pairs), 1):
         s.text(at, top - out - size * 0.55, word, size * 1.6, s.accent if i == focus else s.theme.text, 900, "middle")
         s.text(at, top + high + out + size * 1.45, name, size, s.theme.text, 700, "middle")
+
+
+# ---------------------------------------------------------------- birds in a wide sky
+
+
+def draw_flocks(s: Sheet) -> None:
+    """A few numbers side by side: one bird is one (or ``each``), and every bird has the same room, so a flock is as large as its number."""
+    import flock_shapes as fs  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, unit, focus = s.raw.get("items"), str(s.raw.get("unit") or ""), s.raw.get("focus")
+    if not isinstance(items, list) or not 2 <= len(items) <= 5:
+        raise TextureError("items 要是 2–5 群，每群有 name 和 value")
+    pairs, size, each = [_strip_label(item, ("value",), "items") for item in items], s.number("size", 28, 24, 40), s.number("each", 1, 1e-6, 1e12)
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(pairs)):
+        raise TextureError("focus 是第几群，从 1 数起")
+    counts = [round(v[0] / each) for _, v in pairs]
+    if min(counts) < 1:
+        raise TextureError("最小的一群连一只都不到；把 each（一只代表多少）改小")
+    if sum(counts) > 700:
+        raise TextureError(f"一共要画 {sum(counts)} 只，最多 700 只；用 each 写明一只代表多少")
+    x, y, w, h = s.box
+    big, note = size * 1.7, abs(each - 1) > 1e-9
+    foot = y + h - size * (3.55 + 1.4 * note)
+    words = [f"{_amount(v[0])}{' ' + unit if unit else ''}" for _, v in pairs]
+    texts = [max(text_width(word, big, bold=True), text_width(name, size, bold=True)) for word, (name, _) in zip(words, pairs)]
+    gap = 26.0
+    widths = lambda room: [max(t, fs.cover(fs.FUNNEL, n, room)[1][2] + 8) for t, n in zip(texts, counts)]  # noqa: E731
+    fits = lambda room: sum(widths(room)) + gap * (len(counts) - 1) <= w and fs.cover(fs.FUNNEL, max(counts), room)[1][3] + 24 <= foot - y  # noqa: E731
+    if not fits(44.0):
+        raise TextureError("box 太小，鸟会画得认不出；放大 box，或者用 each 让一只代表更多")
+    low, high = 44.0, 420.0
+    for _ in range(24):
+        low, high = ((low + high) / 2, high) if fits((low + high) / 2) else (low, (low + high) / 2)
+    wide, sky, ground = widths(low), fs.Sky((x, y, w, foot - y)), Print()
+    left = x + (w - sum(wide) - gap * (len(wide) - 1)) / 2
+    ground.rect(x, foot, w, 4, s.theme.text)
+    s.parts += ground.paths()
+    for i, (n, room, word, (name, _)) in enumerate(zip(counts, wide, words, pairs), 1):
+        _, (a, _, across, _) = fs.cover(fs.FUNNEL, n, low)
+        paper, color = Print(), s.accent if i == focus else s.theme.text
+        try:
+            fs.lay(paper, fs.gather(n, (left + (room - across) / 2 - a, foot - 10), low, sky, seed=i), color)
+        except fs.FlockError as error:
+            raise TextureError(str(error)) from error
+        s.parts += paper.paths()
+        s.text(left + room / 2, foot + size * 1.45, name, size, s.theme.text, 700, "middle")
+        s.text(left + room / 2, foot + size * 3.2, word, big, color, 900, "middle")
+        left += room + gap
+    if note:
+        exact = all(abs(v[0] / each - n) < 1e-9 for (_, v), n in zip(pairs, counts))
+        s.text(x, y + h - size * 0.3, f"一只{'是' if exact else '约'} {_amount(each)}{' ' + unit if unit else ''}", max(22.0, size * 0.8), s.theme.text, 400)
+
+
+def draw_skein(s: Sheet) -> None:
+    """A team on its way: geese in a V, one is one, those who joined last in the accent colour."""
+    import flock_shapes as fs  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, joined = s.raw.get("count"), s.raw.get("joined", 0)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, joined)) or not 3 <= count <= 40 or not 0 <= joined < count:
+        raise TextureError("count 是一共几只（3–40），joined 是后来加入的几只，都要是整数")
+    x, y, w, h = s.box
+    arm = count - 1 - (count - 1) // 2 + 0.25
+    size = min(60.0, w / (arm * 1.6 * math.cos(0.42) + 2.4), h / (2 * arm * 1.6 * math.sin(0.42) + 2.8))
+    if size < 12:
+        raise TextureError("box 放不下这么多雁；放大一些，或者少画几只")
+    try:
+        birds = fs.skein(count, (x + w / 2 + arm * 0.8 * size * math.cos(0.42), y + h / 2), 0.0, size, fs.Sky((x, y, w, h)))
+    except fs.FlockError as error:
+        raise TextureError(str(error)) from error
+    for some, color in ((birds[: count - joined], s.theme.text), (birds[count - joined :], s.accent)):
+        paper = Print()
+        fs.lay(paper, some, color)
+        s.parts += paper.paths()
+
+
+def draw_perch(s: Sheet) -> None:
+    """Something to count one by one: swallows on wires, the last few in the accent colour."""
+    import flock_shapes as fs  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, marked = s.raw.get("count"), s.raw.get("marked", 0)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, marked)) or not 1 <= count <= 60 or not 0 <= marked <= count:
+        raise TextureError("count 是一共几只（1–60），marked 是要标出来的几只，都要是整数")
+    x, y, w, h = s.box
+    size, rows = max((min(90.0, (w - 24) / (math.ceil(count / k) * 0.74 * 1.3), (h - 16) / (1.55 * k)), k) for k in range(1, 7))
+    if size < 24:
+        raise TextureError("box 放不下这么多燕子；放大一些，或者写明一只代表几个")
+    paper, step = Print(), size * 1.55
+    top = y + (h - step * rows) / 2 + size * 0.84
+    highs = fs.wires(paper, [((x, top + i * step), (x + w, top + i * step)) for i in range(rows)], min(8.0, size * 0.1), s.theme.text, max(1.6, size * 0.036))
+    birds = fs.perch(count, highs, (x + 12, x + w - 12), size)
+    fs.lay(paper, birds[: count - marked], s.theme.text)
+    fs.lay(paper, birds[count - marked :], s.accent)
+    s.parts += paper.paths()
 
 
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
@@ -5813,6 +5913,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "gearing": draw_gearing, "drivetrain": draw_drivetrain, "handsweep": draw_handsweep,
     "tubes": draw_tubes, "nightline": draw_nightline, "signs": draw_signs,
     "trays": draw_trays, "baskets": draw_baskets, "mats": draw_mats,
+    "flocks": draw_flocks, "skein": draw_skein, "perch": draw_perch,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -5885,6 +5986,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "trays": ("四条街来的人", {'focus': 1, 'box': [60, 60, 1160, 600], 'items': [{'name': '桥头街', 'value': 96}, {'name': '河东巷', 'value': 52}, {'name': '新小区', 'value': 34}, {'name': '镇外', 'value': 18}]}),
     "baskets": ("三段工期", {'focus': 2, 'unit': '天', 'box': [90, 40, 1100, 640], 'items': [{'name': '打桥墩', 'value': 6}, {'name': '铺桥面', 'value': 14}, {'name': '装栏杆', 'value': 4}]}),
     "mats": ("两年入社的户数", {'focus': 2, 'unit': '户', 'box': [100, 60, 1080, 600], 'items': [{'name': '去年', 'value': 12}, {'name': '今年', 'value': 31}]}),
+    "flocks": ("四处过夜的椋鸟，六成在老砖窑", {'focus': 4, 'box': [60, 40, 1160, 640], 'items': [{'name': '老码头', 'value': 58}, {'name': '鱼塘', 'value': 96}, {'name': '西堤柳林', 'value': 214}, {'name': '老砖窑', 'value': 332}]}),
+    "skein": ("出发十二只，路上又来了四只", {'count': 16, 'joined': 4, 'box': [240, 60, 800, 600]}),
+    "perch": ("电线上停了四十八只", {'count': 48, 'marked': 1, 'box': [60, 100, 1160, 520]}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
