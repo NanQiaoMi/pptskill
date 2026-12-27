@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#E3EFE9"/>
+<g id="headline" data-pptx-bounds="57 47 549 67"><text x="60" y="96" font-size="52" font-weight="900" fill="#16324A" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">入口一挪，浅了一半</text></g>
+<g id="levels-chart" data-pptx-bounds="60 140 580 484"><path d="M110 156L310 156L310 608L110 608ZM98 606L322 606L322 616L98 616ZM390 156L590 156L590 608L390 608ZM378 606L602 606L602 616L378 616Z" fill="#A9C9C2"/>
+<path d="M118 156L302 156L302 603L118 603ZM398 156L582 156L582 603L398 603Z" fill="#F6FBF8"/>
+<path d="M302 189L302 603L118 603L118 189Z" fill="#5B8FA8"/>
+<path d="M302 189L302 603L254.2 603L254.2 189Z" fill="#508099"/>
+<path d="M302 189L302 198L118 198L118 189Z" fill="#A0BECD"/>
+<path d="M102 150L318 150L318 162L102 162ZM382 150L598 150L598 162L382 162Z" fill="#A9C9C2"/>
+<path d="M124 561.6L137 561.6L137 564L124 564ZM124 520.2L137 520.2L137 522.6L124 522.6ZM124 478.8L137 478.8L137 481.2L124 481.2ZM124 437.4L137 437.4L137 439.8L124 439.8ZM124 396L146 396L146 398.4L124 398.4ZM124 354.6L137 354.6L137 357L124 357ZM124 313.2L137 313.2L137 315.6L124 315.6ZM124 271.8L137 271.8L137 274.2L124 274.2ZM124 230.4L137 230.4L137 232.8L124 232.8ZM404 396L426 396L426 398.4L404 398.4ZM404 354.6L417 354.6L417 357L404 357ZM404 313.2L417 313.2L417 315.6L404 315.6ZM404 271.8L417 271.8L417 274.2L404 274.2ZM404 230.4L417 230.4L417 232.8L404 232.8Z" fill="#C7DCD7"/>
+<path d="M582 399.8L582 603L398 603L398 399.8Z" fill="#EE6A50"/>
+<path d="M582 399.8L582 603L534.2 603L534.2 399.8Z" fill="#CB614F"/>
+<path d="M582 399.8L582 408.8L398 408.8L398 399.8Z" fill="#F5A99A"/>
+<path d="M404 561.6L417 561.6L417 564L404 564ZM404 520.2L417 520.2L417 522.6L404 522.6ZM404 478.8L417 478.8L417 481.2L404 481.2ZM404 437.4L417 437.4L417 439.8L404 439.8Z" fill="#C7DCD7"/></g>
+<g id="names" data-pptx-bounds="86 634 504 36"><text x="210" y="660" font-size="28" font-weight="700" fill="#16324A" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">1.1 万人，在首页</text>
+<text x="490" y="660" font-size="28" font-weight="700" fill="#16324A" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">挪进二级菜单</text></g>
+<g id="after" data-pptx-bounds="757 196 397 156"><text x="760" y="290" font-size="100" font-weight="900" fill="#B23420" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">5,400</text>
+<text x="1022" y="290" font-size="28" font-weight="700" fill="#B23420" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">人</text>
+<text x="764" y="342" font-size="28" font-weight="700" fill="#16324A" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">4.8 版挪了入口以后，约数</text></g>
+<g id="reason" data-pptx-bounds="761 420 461 78"><text x="764" y="446" font-size="28" font-weight="500" fill="#16324A" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">当时挪走，是因为首页太挤</text>
+<text x="764" y="488" font-size="28" font-weight="500" fill="#16324A" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">同期竞品也有活动，影响小一些</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="59 679 516 28"><text x="62" y="700" font-size="22" font-weight="400" fill="#16324A" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">液面多高，人就有多少；下周单独开会谈改版</text></g>
+</svg>

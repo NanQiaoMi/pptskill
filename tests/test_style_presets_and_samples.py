@@ -86,6 +86,7 @@ FLAGSHIP_NAMES = (
     "tangram",
     "harbor",
     "lantern",
+    "flask",
 )
 
 LEGACY_NAMES = (
@@ -942,6 +943,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/lantern.md",
     },
+    "flask": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#E3EFE9",
+        "text": "#16324A",
+        "muted": "#4A6374",
+        "accent": "#B23420",
+        "surface": "#F6FBF8",
+        "border": "#B7D0C9",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/flask.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -1656,6 +1671,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "tangram": False,
         "harbor": False,
         "lantern": False,
+        "flask": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

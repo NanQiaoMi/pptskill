@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m30-flask-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-27T18:10:58Z",
+      "reviewer": "agent",
+      "notes": "M30 flask 首轮；作者自评，画的时候按截图和自动检查改过",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m26/flask/meeting-notes/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "flask/cover-hero",
+        "02_drop": "flask/big-kpi",
+        "03_cause": null,
+        "04_price": "flask/two-column-compare",
+        "05_sync": "flask/big-kpi",
+        "06_todo": null,
+        "07_close": "flask/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先看到，再看到裂了缝的瓶子"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左上空得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题和说明左对齐，瓶子在右"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "96px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "浅底，标题后半句是砖红"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "瓶子裂了，液体滴到台上"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例封面同一张台、同一种玻璃"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题先看到，再看到裂了缝的瓶子；短板：标题先看到，再看到裂了缝的瓶子。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先看到，再看到裂了缝的瓶子"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 最大，空着的九支紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "数、标题、说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "砖红只给 9%，试管一色青绿，面积偏大"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "一百支里正好空九支，都在最后"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例大数字页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "试管远处看成一片，数字清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：9% 最大，空着的九支紧跟着；短板：一百支里正好空九支，都在最后。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 最大，空着的九支紧跟着"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "5,400 最大，红色液面紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一块，不挤"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "图下字对着各自那杯"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "100、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给少掉的一杯"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "两杯液面按人数定，右边正好约一半"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例数据页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：5,400 最大，红色液面紧跟着；短板：5,400 最大，红色液面紧跟着。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "5,400 最大，红色液面紧跟着"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "1.8% 和最底下的红层分量接近"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一块，不挤"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "说明左对齐，屏数对着各自那层"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "100、56、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红给转化率和第四层"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一瓶四层，价格沉在最下面"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "玻璃与别页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "价格远处看得清"
+            }
+          },
+          "overall_note": "均分 4.88。优势：左右各一块，不挤；短板：1.8% 和最底下的红层分量接近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.8% 和最底下的红层分量接近"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 最大，红气泡紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四段左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红给多出来的气泡和一句标题"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "十个浅的在瓶底，三十六个红的往上冒，数得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "圆底瓶与封面范例同一只"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：46 最大，红气泡紧跟着；短板：46 最大，红气泡紧跟着。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 最大，红气泡紧跟着"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四人并列，没有特别突出的"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上图下字，下面留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四列各对着自己那瓶"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、44、28px，日期与正文只靠颜色分开"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "四只瓶子四种颜色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四种玻璃站在同一张台上"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "都是范例里有的瓶子"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "人名与日期清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：上图下字，下面留得开；短板：四人并列，没有特别突出的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四人并列，没有特别突出的"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先看到，再看到四瓶"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上边空得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题在左，说明在右"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84px，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "整页琥珀黄"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "台上正好四瓶，对应四件事"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例结尾同一种瓶子"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题先看到，再看到四瓶；短板：标题先看到，再看到四瓶。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先看到，再看到四瓶"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.95,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

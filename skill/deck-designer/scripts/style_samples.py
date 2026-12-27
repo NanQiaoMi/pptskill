@@ -7721,6 +7721,75 @@ def _flagship_lantern_media(style: dict[str, Any], sample: SampleContent) -> str
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_flask_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import flask_shapes as fk  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    for size, rows in ((104, 2), (84, 2), (68, 3), (54, 4), (44, 5), (36, 7)):
+        title = _wrap_text(sample.title, 510, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 510, size, max_lines=rows)
+    step, subtitle = size * 1.18, _wrap_text(sample.subtitle, 510, 28, max_lines=2)
+    first = 70 + size * 0.86
+    below = first + step * (len(title) - 1) + size * 0.34 + 42
+    paper = Print()
+    paper.rect(0, 0, 1280, 720, fk.MINT)
+    fk.tiles(paper)
+    fk.bench(paper)
+    fk.stand(paper, 1072, 604, 484, -208, 322)
+    fk.pipe(paper, [(864, 220), (864, 132), (1146, 132), (1146, 360)], inside=fk.CORAL)
+    fk.vessel(paper, "ball", 864, 512, 1.02, full=0.36, color=fk.CORAL)
+    fk.vessel(paper, "cone", 1146, 592, 0.92, full=0.42, color=fk.AMBER)
+    fk.burner(paper, 864, 604)
+    fk.vessel(paper, "beaker", 670, 604, 0.78, full=0.44, color=fk.VIOLET)
+    fk.tidy(paper)
+    parts = [
+        _group("back-art", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 540, step * (len(title) - 1) + size * 1.34), _text_lines(60, first, size, fk.INK, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 30, 540, 40 * len(subtitle) + 4), _text_lines(62, below, 28, fk.INK, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_flask_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "The liquid is as high as its number. Sample figures" if english else "液面多高，数就多大；示例数据，仅用于比较风格"
+    names = ('Trial 1', 'Trial 3', 'Trial 6', 'Trial 9') if english else ('第一次', '第三次', '第六次', '第九次')
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 46
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 2), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="flasklevels", id="levels-diagram", box=[110, top + 6, 1060, 644 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (1, 2.5, 4, 8))]),
+        _group("footer", (56, 666, 900, 36), _text(60, 692, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_flask_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import flask_shapes as fk  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 150 if len(title) == 1 else 222
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row = Print(), (690 - top) / 3
+    for i in range(len(points)):
+        foot = top + row * (i + 1) - 22
+        kind, k = ("cone", "beaker", "ball")[i], min(0.72, (row - 30) / 270)
+        fk.vessel(paper, kind, 160, foot, k * (1.25 if kind == "beaker" else 0.9 if kind == "ball" else 1), full=0.42, color=(fk.CORAL, fk.AMBER, fk.TEAL)[i])
+        paper.rect(56, foot, 1164, 3, p["border"])
+    fk.tidy(paper)
+    parts.append(_group("back-glass", (52, top - 6, 1172, 700 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 922, 32, max_lines=2)
+        first = top + row * (i + 0.5) + 6 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (286, first - 36, 928, 44 * len(lines) + 6), _text_lines(290, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -7787,6 +7856,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "tangram": (_flagship_tangram_cover, _flagship_tangram_data, _flagship_tangram_media),
     "harbor": (_flagship_harbor_cover, _flagship_harbor_data, _flagship_harbor_media),
     "lantern": (_flagship_lantern_cover, _flagship_lantern_data, _flagship_lantern_media),
+    "flask": (_flagship_flask_cover, _flagship_flask_data, _flagship_flask_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
