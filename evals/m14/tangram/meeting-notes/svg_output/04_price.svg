@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F4E9D4"/>
+<g id="headline" data-pptx-bounds="57 47 461 72"><text x="60" y="100" font-size="56" font-weight="900" fill="#16305E" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">价格压在第四块</text></g>
+<g id="rate" data-pptx-bounds="57 156 364 200"><text x="60" y="250" font-size="100" font-weight="900" fill="#B5341D" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">1.8%</text>
+<text x="64" y="306" font-size="28" font-weight="700" fill="#16305E" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">付费转化率，行业约 3%</text>
+<text x="64" y="346" font-size="28" font-weight="500" fill="#16305E" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">付费会员 2,870 人</text></g>
+<g id="pile-diagram" data-pptx-bounds="720 130 520 510"><path d="M946.6 152L1006.6 264L1000 252L940 140Z" fill="#1C4486"/>
+<path d="M1006.6 264L796.6 264L790 252L1000 252Z" fill="#1B407E"/>
+<path d="M730 140L940 140L1000 252L790 252Z" fill="#1F4C97"/>
+<path d="M1006.6 274L946.6 386L940 374L1000 262Z" fill="#4672AE"/>
+<path d="M946.6 386L736.6 386L730 374L940 374Z" fill="#3D659E"/>
+<path d="M790 262L1000 262L940 374L730 374Z" fill="#5B8FD0"/>
+<path d="M946.6 396L1006.6 508L1000 496L940 384Z" fill="#1C4486"/>
+<path d="M1006.6 508L796.6 508L790 496L1000 496Z" fill="#1B407E"/>
+<path d="M730 384L940 384L1000 496L790 496Z" fill="#1F4C97"/>
+<path d="M1006.6 518L946.6 630L940 618L1000 506Z" fill="#AA4B48"/>
+<path d="M946.6 630L736.6 630L730 618L940 618Z" fill="#8C464D"/>
+<path d="M790 506L1000 506L940 618L730 618Z" fill="#E9573F"/>
+<text x="1036" y="206" font-size="28" font-weight="700" fill="#16305E" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">第 1 屏</text>
+<text x="1036" y="328" font-size="28" font-weight="700" fill="#16305E" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">第 2 屏</text>
+<text x="1036" y="450" font-size="28" font-weight="700" fill="#16305E" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">第 3 屏</text>
+<text x="1036" y="572" font-size="28" font-weight="700" fill="#B5341D" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">第 4 屏：价格</text></g>
+<g id="after" data-pptx-bounds="61 434 365 78"><text x="64" y="460" font-size="28" font-weight="900" fill="#16305E" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">方案 B：价格放第一屏</text>
+<text x="64" y="502" font-size="28" font-weight="500" fill="#16305E" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">做 A/B，跑两周，看转化</text></g>
+<g id="before" data-pptx-bounds="61 548 428 36"><text x="64" y="574" font-size="28" font-weight="500" fill="#16305E" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">也有人担心：直接放会吓跑人</text></g>
+</svg>

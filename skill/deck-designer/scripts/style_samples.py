@@ -7528,6 +7528,68 @@ def _flagship_flapboard_media(style: dict[str, Any], sample: SampleContent) -> s
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_tangram_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import tangram_shapes as tg  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    for size, rows in ((104, 2), (84, 2), (68, 3), (54, 4), (44, 6), (36, 8)):
+        title = _wrap_text(sample.title, 520, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 520, size, max_lines=rows)
+    step, subtitle = size * 1.2, _wrap_text(sample.subtitle, 520, 28, max_lines=2)
+    first = 100 + size * 0.86
+    below = first + step * (len(title) - 1) + size * 0.34 + 44
+    paper = Print()
+    paper.rect(0, 0, 1280, 720, tg.BLUE)
+    paper.rect(0, 618, 1280, 102, tg.NIGHT)
+    paper.fill([(850, 622), (1216, 622), (1280, 650), (1280, 686), (1000, 686)], "#122F63")
+    tg.figure(paper, "cat", 936, 622, 92)
+    tg.tidy(paper)
+    parts = [
+        _group("back-cat", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 560, step * (len(title) - 1) + size * 1.34), _text_lines(60, first, size, tg.IVORY, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 30, 560, 40 * len(subtitle) + 4), _text_lines(62, below, 28, tg.YELLOW, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_tangram_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "A part is as large as its share. Sample figures" if english else "一块多大，就占多少；示例数据，仅用于比较风格"
+    names = ("Product", "Engineering", "Operations", "Design", "Support") if english else ("产品", "工程", "运营", "设计", "客服")
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 46
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 2), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="tangramshare", id="share-diagram", box=[62, top + 14, 1080, 630 - top], focus=1, items=[{"name": n, "value": v} for n, v in zip(names, (40, 25, 15, 12, 8))]),
+        _group("footer", (56, 666, 900, 36), _text(60, 692, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_tangram_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import tangram_shapes as tg  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 150 if len(title) == 1 else 222
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row = Print(), (696 - top) / 3  # one figure for each point, all of the same seven pieces
+    for i in range(len(points)):
+        name = ("house", "fish", "cat")[i]
+        tg.figure(paper, name, 170, top + row * (i + 1) - 18, (row - 34) / 6, tones={"square": tg.SKY})
+    tg.tidy(paper)
+    parts.append(_group("back-figures", (56, top - 6, 240, 712 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 880, 32, max_lines=2)
+        first = top + row * (i + 0.5) + 11 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (326, first - 36, 890, 44 * len(lines) + 6), _text_lines(330, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -7591,6 +7653,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "kite": (_flagship_kite_cover, _flagship_kite_data, _flagship_kite_media),
     "vinyl": (_flagship_vinyl_cover, _flagship_vinyl_data, _flagship_vinyl_media),
     "flapboard": (_flagship_flapboard_cover, _flagship_flapboard_data, _flagship_flapboard_media),
+    "tangram": (_flagship_tangram_cover, _flagship_tangram_data, _flagship_tangram_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

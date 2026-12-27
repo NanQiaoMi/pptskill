@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "allocation": {
+              "type": "number"
+            },
             "timetable": {
               "type": "number"
             },

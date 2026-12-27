@@ -83,6 +83,7 @@ FLAGSHIP_NAMES = (
     "kite",
     "vinyl",
     "flapboard",
+    "tangram",
 )
 
 LEGACY_NAMES = (
@@ -897,6 +898,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/flapboard.md",
     },
+    "tangram": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#F4E9D4",
+        "text": "#16305E",
+        "muted": "#4F5D78",
+        "accent": "#B5341D",
+        "surface": "#FCF6E8",
+        "border": "#C9BB9C",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/tangram.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -1608,6 +1623,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "kite": False,
         "vinyl": False,
         "flapboard": False,
+        "tangram": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

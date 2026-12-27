@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="ending" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F2B632"/>
+<g id="back-house" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M0 0L1280 0L1280 720L0 720Z" fill="#F2B632"/>
+<path d="M0 628L1280 628L1280 720L0 720Z" fill="#DE9F22"/>
+<path d="M836 632L1128 632L1258 687.9L966 687.9Z" fill="#C0851A"/>
+<path d="M1128.8 496.5L844.1 496.5L837.6 484.8L1122.3 484.8Z" fill="#8C464D"/>
+<path d="M837.6 484.8L980 342.4L1122.3 484.8Z" fill="#E9573F"/>
+<path d="M1128.8 498.9L986.4 641.2L980 629.6L1122.3 487.2ZM986.4 641.2L844.1 498.9L837.6 487.2L980 629.6Z" fill="#9499A0"/>
+<path d="M837.6 487.2L1122.3 487.2L980 629.6Z" fill="#F7EBD3"/>
+<path d="M983 642L842.1 642L835.7 630.3L976.6 630.3Z" fill="#916465"/>
+<path d="M835.7 489.4L976.6 630.3L835.7 630.3Z" fill="#F28C6B"/>
+<path d="M986.4 349.1L916 278.7L909.6 267L980 337.4ZM1056.8 278.7L986.4 349.1L980 337.4L1050.4 267Z" fill="#1B407E"/>
+<path d="M980 337.4L909.6 267L980 196.6L1050.4 267Z" fill="#1F4C97"/>
+<path d="M1131.2 501.3L1131.2 640L1124.8 628.4L1124.8 489.6Z" fill="#1C4486"/>
+<path d="M1131.2 640L1061.9 570.7L1055.4 559L1124.8 628.4Z" fill="#1B407E"/>
+<path d="M1124.8 489.6L1124.8 628.4L1055.4 559Z" fill="#1F4C97"/>
+<path d="M1128.8 642.5L990.1 642.5L983.6 630.8L1122.3 630.8Z" fill="#916465"/>
+<path d="M1122.3 630.8L983.6 630.8L1053 561.4Z" fill="#F28C6B"/>
+<path d="M1131.1 353L1131.1 493.8L1124.7 482.1L1124.7 341.3Z" fill="#1C4486"/>
+<path d="M1131.1 493.8L1060.7 423.4L1054.3 411.7L1124.7 482.1Z" fill="#1B407E"/>
+<path d="M1054.3 411.7L1054.3 270.9L1124.7 341.3L1124.7 482.1Z" fill="#1F4C97"/></g>
+<g id="headline" data-pptx-bounds="63 167 414 225"><text x="66" y="250" font-size="88" font-weight="900" fill="#16305E" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">明年，</text>
+<text x="66" y="362" font-size="88" font-weight="900" fill="#16305E" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">换个拼法</text></g>
+<g id="subtitle" data-pptx-bounds="67 406 233 36"><text x="70" y="432" font-size="28" font-weight="700" fill="#16305E" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">块，还是这七块</text></g>
+</svg>

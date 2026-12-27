@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F4E9D4"/>
+<g id="headline" data-pptx-bounds="57 55 609 67"><text x="60" y="104" font-size="52" font-weight="900" fill="#16305E" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">产品组，占了四成人手</text></g>
+<g id="share-diagram" data-pptx-bounds="62 146 516 516"><path d="M122.8 154L570 154L570 601.2Z" fill="#E9573F"/>
+<path d="M70 154L122.8 154L322.8 354L70 606.8Z" fill="#1F4C97"/>
+<path d="M322.8 354L570 601.2L570 654L474.9 654L248.8 427.9Z" fill="#F2B632"/>
+<path d="M474.9 654L313.4 654L168.1 508.7L248.8 427.9Z" fill="#3F7F74"/>
+<path d="M313.4 654L70 654L70 606.8L168.1 508.7Z" fill="#5B8FD0"/>
+<path d="M122.8 154L570 154L570 156.8L122.8 156.8ZM570 154L570 601.2L567.2 601.2L567.2 154ZM570 601.2L568.1 603.2L120.8 155.9L122.8 154L126.7 154L570 597.3ZM70 154L122.8 154L122.8 156.8L70 156.8ZM122.8 154L126.7 154L324.7 352L320.8 355.9L120.8 155.9ZM324.7 355.9L71.9 608.7L70 606.8L70 602.9L320.8 352ZM70 606.8L70 154L72.8 154L72.8 606.8ZM324.7 352L570 597.3L570 601.2L568.1 603.2L320.8 355.9ZM570 601.2L570 654L567.2 654L567.2 601.2ZM570 654L474.9 654L474.9 651.2L570 651.2ZM474.9 654L471 654L246.9 429.9L250.8 426L476.9 652.1ZM246.9 426L320.8 352L324.7 355.9L250.8 429.9ZM474.9 654L313.4 654L313.4 651.2L474.9 651.2ZM313.4 654L309.5 654L166.1 510.6L170 506.7L315.3 652.1ZM166.1 506.7L246.9 426L250.8 429.9L170 510.6ZM250.8 426L476.9 652.1L474.9 654L471 654L246.9 429.9ZM313.4 654L70 654L70 651.2L313.4 651.2ZM70 654L70 606.8L72.8 606.8L72.8 654ZM70 606.8L70 602.9L166.1 506.7L170 510.6L71.9 608.7ZM170 506.7L315.3 652.1L313.4 654L309.5 654L166.1 510.6Z" fill="#F4E9D4"/></g>
+<g id="back-keys" data-pptx-role="decoration" data-pptx-bounds="684 148 54 440"><path d="M690 196L690 154L732 196Z" fill="#E9573F"/>
+<path d="M690 290L690 248L732 290Z" fill="#1F4C97"/>
+<path d="M690 384L690 342L732 384Z" fill="#F2B632"/>
+<path d="M690 478L690 436L732 478Z" fill="#3F7F74"/>
+<path d="M690 572L690 530L732 572Z" fill="#5B8FD0"/></g>
+<g id="share-1" data-pptx-bounds="761 128 432 92"><text x="764" y="196" font-size="40" font-weight="900" fill="#16305E" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">产品</text>
+<text x="1190" y="196" font-size="72" font-weight="900" fill="#B5341D" text-anchor="end" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">40%</text></g>
+<g id="share-2" data-pptx-bounds="761 241 432 67"><text x="764" y="290" font-size="40" font-weight="900" fill="#16305E" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">工程</text>
+<text x="1190" y="290" font-size="52" font-weight="900" fill="#16305E" text-anchor="end" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">25%</text></g>
+<g id="share-3" data-pptx-bounds="761 335 432 67"><text x="764" y="384" font-size="40" font-weight="900" fill="#16305E" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">运营</text>
+<text x="1190" y="384" font-size="52" font-weight="900" fill="#16305E" text-anchor="end" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">15%</text></g>
+<g id="share-4" data-pptx-bounds="761 429 432 67"><text x="764" y="478" font-size="40" font-weight="900" fill="#16305E" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">设计</text>
+<text x="1190" y="478" font-size="52" font-weight="900" fill="#16305E" text-anchor="end" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">12%</text></g>
+<g id="share-5" data-pptx-bounds="761 523 432 67"><text x="764" y="572" font-size="40" font-weight="900" fill="#16305E" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">客服</text>
+<text x="1190" y="572" font-size="52" font-weight="900" fill="#16305E" text-anchor="end" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">8%</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="687 639 389 28"><text x="690" y="660" font-size="22" font-weight="400" fill="#16305E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">面积多大，就占多少人；虚构示例</text></g>
+</svg>

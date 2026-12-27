@@ -188,6 +188,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "flapstrips", "box": [...], "focus": 4, "unit": "人", "items": [{"name": "三月", "value": 120}, …]}   # 2–6 rows of flaps, each lit exactly as far as its number
     {"material": "flapwall", "box": [...], "count": 90, "lit": 52}   # one flap is one, up to 100; the first "lit" have turned yellow, the rest are dark
     {"material": "flaptable", "box": [...], "focus": 1, "items": [{"time": "09:05", "name": "先立项目", "state": "正点"}, …]}   # 2–6 departures: a time, a name and, if there is one, how it stands
+    {"material": "tangramshare", "box": [...], "focus": 1, "items": [{"name": "产品", "value": 40}, …]}   # a square cut into 2–7 parts, each exactly its share of the area
+    {"material": "tangrambars", "box": [...], "focus": 4, "unit": "件", "items": [{"name": "春", "value": 9}, …]}   # 2–7 columns of paired triangles, each exactly as high as its number
+    {"material": "tangramcount", "box": [...], "count": 40, "lit": 31}   # one small square is one, up to 100; the first "lit" are coloured, of the rest only the place is left
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -4183,6 +4186,87 @@ def draw_flaptable(s: Sheet) -> None:
                 s.text(u + size * 0.6 if c == 1 else u + a / 2, v + b / 2 + size * 0.36, word, size, fl.YELLOW if i == focus else fl.CREAM, 700, "start" if c == 1 else "middle")
 
 
+# ---------------------------------------------------------------- seven pieces
+
+
+def draw_tangramshare(s: Sheet) -> None:
+    """How a whole is divided: a square cut by straight lines, every part exactly its share of the area."""
+    import tangram_shapes as tg  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "块")
+    x, y, w, h = s.box
+    side, whole = min(h, w * 0.56), sum(values)
+    row = h / len(values)
+    words = [f"{v / whole * 100:.0f}%" for v in values]
+    big = min(size * 1.5, row * 0.62)
+    if row < size * 1.5 or side < 160:
+        raise TextureError("地方太矮，名字排不下；放高一些，或者少分几块")
+    if max(text_width(name, size, bold=True) for name in names) + max(text_width(word, big, bold=True) for word in words) + 60 > w - side - 40:
+        raise TextureError("名字太长，方块旁边放不下；写短一些，或者把 box 放宽")
+    order = sorted(range(len(values)), key=lambda i: -values[i])
+    palette = [tg.BLUE, tg.YELLOW, "#3F7F74", tg.SKY, tg.CORAL, tg.MINT, "#7A5230"]
+    lead = focus - 1 if focus else order[0]
+    tones = {lead: tg.RED, **dict(zip([i for i in order if i != lead], palette))}
+    paper = Print()
+    try:
+        tg.cut_square(paper, values, x, y + (h - side) / 2, side, [tones[i] for i in range(len(values))], ground=s.theme.bg)
+    except tg.TangramError as error:
+        raise TextureError(str(error)) from error
+    left = x + side + 40
+    for i in range(len(values)):
+        mid = y + row * (i + 0.5)
+        paper.fill([(left, mid - 15), (left + 32, mid + 15), (left, mid + 15)], tones[i])
+    tg.tidy(paper)
+    s.parts += paper.paths()
+    for i, (name, word) in enumerate(zip(names, words)):
+        mid = y + row * (i + 0.5)
+        s.text(left + 50, mid + size * 0.36, name, size, s.theme.text, 700)
+        s.text(x + w, mid + big * 0.36, word, big, s.accent if i == lead else s.theme.text, 900, "end")
+
+
+def draw_tangrambars(s: Sheet) -> None:
+    """Which is more: columns of paired triangles, each exactly as high as its number."""
+    import tangram_shapes as tg  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "根")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    if max(*(text_width(name, size, bold=True) for name in names), *(text_width(word, big, bold=True) for word in words)) > step - 12:
+        raise TextureError("名字或数字比一根的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = tg.columns(paper, values, (x, y + big * 1.4, w, h - big * 1.4 - size * 1.7), focus=focus)
+    except tg.TangramError as error:
+        raise TextureError(str(error)) from error
+    tg.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, at), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, at - size * 0.5, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_tangramcount(s: Sheet) -> None:
+    """How many out of how many: one small square is one, of the others only the place is left."""
+    import tangram_shapes as tg  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几块（1–100），lit 是有颜色的几块，都要是整数")
+    paper = Print()
+    try:
+        tg.count(paper, count, lit, s.box, ground=s.theme.bg)
+    except tg.TangramError as error:
+        raise TextureError(str(error)) from error
+    tg.tidy(paper)
+    s.parts += paper.paths()
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -7263,6 +7347,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "kiteheights": draw_kiteheights, "kiteflock": draw_kiteflock, "kitetail": draw_kitetail,
     "vinylstacks": draw_vinylstacks, "vinylcrate": draw_vinylcrate, "vinylsongs": draw_vinylsongs,
     "flapstrips": draw_flapstrips, "flapwall": draw_flapwall, "flaptable": draw_flaptable,
+    "tangramshare": draw_tangramshare, "tangrambars": draw_tangrambars, "tangramcount": draw_tangramcount,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -7383,6 +7468,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "flapstrips": ("四场各有多少人报名", {'focus': 4, 'box': [60, 80, 1160, 560], 'items': [{'name': '三月', 'value': 120}, {'name': '六月', 'value': 260}, {'name': '八月', 'value': 410}, {'name': '十月', 'value': 780}]}),
     "flapwall": ("九十天，过了五十二天", {'count': 90, 'lit': 52, 'box': [260, 40, 760, 640]}),
     "flaptable": ("发布前的四件事", {'focus': 1, 'box': [140, 120, 1000, 480], 'items': [{'time': '一月', 'name': '先立项目', 'state': '正点'}, {'time': '三月', 'name': '招齐六人', 'state': '候车'}, {'time': '六月', 'name': '试跑两城', 'state': '候车'}, {'time': '十二月', 'name': '全线开通', 'state': '待定'}]}),
+    "tangramshare": ("人手分给了谁", {'focus': 1, 'box': [80, 60, 1100, 560], 'items': [{'name': '产品', 'value': 40}, {'name': '工程', 'value': 25}, {'name': '运营', 'value': 15}, {'name': '设计', 'value': 12}, {'name': '客服', 'value': 8}]}),
+    "tangrambars": ("四季各拼成了几件事", {'focus': 4, 'box': [110, 40, 1060, 640], 'items': [{'name': '春', 'value': 9}, {'name': '夏', 'value': 14}, {'name': '秋', 'value': 22}, {'name': '冬', 'value': 31}]}),
+    "tangramcount": ("四十件事，三十一件一起做", {'count': 40, 'lit': 31, 'box': [200, 40, 880, 640]}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
