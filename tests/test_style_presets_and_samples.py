@@ -72,6 +72,7 @@ FLAGSHIP_NAMES = (
     "pool",
     "alpine",
     "cake",
+    "matchstick",
 )
 
 LEGACY_NAMES = (
@@ -731,6 +732,20 @@ EXPECTED_FLAGSHIP = {
         "cjk": "Noto Serif SC",
         "motion": "claude",
         "dna_doc": "references/styles/cake.md",
+    },
+    "matchstick": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#142A38",
+        "text": "#F4E3BE",
+        "muted": "#C9BFA6",
+        "accent": "#F9B233",
+        "surface": "#1D3A4B",
+        "border": "#D9B878",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/matchstick.md",
     },
     "ink-space": {
         "visual_style": "ink-notes",
@@ -1432,6 +1447,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "pool": False,
         "alpine": False,
         "cake": False,
+        "matchstick": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

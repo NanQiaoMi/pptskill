@@ -6717,6 +6717,71 @@ def _flagship_cake_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_matchstick_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import match_shapes as ma  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p = _palette(style)
+    for size, rows in ((108, 2), (84, 3), (64, 4), (52, 5), (42, 6), (34, 8)):
+        title = _wrap_text(sample.title, 450, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 450, size, max_lines=rows)
+    step, subtitle = size * 1.24, _wrap_text(sample.subtitle, 420, 28, max_lines=2)
+    first = 340 - (step * (len(title) - 1) + 44 + 40 * len(subtitle)) / 2 + size * 0.40
+    below = first + step * (len(title) - 1) + size * 0.4 + 52
+    paper = Print()
+    ma.glow(paper, 734, 262, 240, p["bg"])
+    ma.open_box(paper, 876, 236)
+    ma.match(paper, 730, 330, 470, 15, ma.PI / 2 + 0.10, burnt=0.10, lit=True, fire=160, lean=0.03, seed=3)
+    ma.sparks(paper, 736, 200, 140, 7, seed=5)
+    ma.tidy(paper)
+    parts = [
+        _group("back-matchbox", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 490, step * (len(title) - 1) + size * 1.4), _text_lines(60, first, size, p["text"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 32, 440, 40 * len(subtitle) + 4), _text_lines(62, below, 28, p["accent"], subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_matchstick_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "The burnt part is what has been used. Sample figures" if english else "烧掉的那段就是用掉的；示例数据，仅用于比较风格"
+    names = ("Shopfront", "Online", "Market", "Members") if english else ("店招改版", "线上课", "夜市摊位", "会员日")
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 60
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 6), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="burnt", id="burnt-diagram", box=[60, top, 1160, 646 - top], focus=2, unit="%", items=[{"name": n, "value": v} for n, v in zip(names, (35, 80, 55, 15))]),
+        _group("footer", (56, 664, 900, 36), _text(60, 690, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_matchstick_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import match_shapes as ma  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 160 if len(title) == 1 else 232
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row = Print(), (704 - top) / 3  # one match for each point, the first already burning
+    for i in range(len(points)):
+        level = top + row * (i + 0.5) + 16
+        if i == 0:
+            ma.glow(paper, 112, level - 34, 92, p["bg"])
+        ma.match(paper, 92, level, 262, 17, 0.0, burnt=0.12 if i == 0 else 0.0, lit=i == 0, fire=84, lean=0.10, char=ma.ASH, seed=i + 3)
+    ma.tidy(paper)
+    parts.append(_group("back-matches", (10, top - 20, 360, 740 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 770, 32, max_lines=2)
+        first = top + row * (i + 0.5) + 27 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (406, first - 36, 798, 44 * len(lines) + 6), _text_lines(410, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -6769,6 +6834,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "pool": (_flagship_pool_cover, _flagship_pool_data, _flagship_pool_media),
     "alpine": (_flagship_alpine_cover, _flagship_alpine_data, _flagship_alpine_media),
     "cake": (_flagship_cake_cover, _flagship_cake_data, _flagship_cake_media),
+    "matchstick": (_flagship_matchstick_cover, _flagship_matchstick_data, _flagship_matchstick_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

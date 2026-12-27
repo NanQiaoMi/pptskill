@@ -155,6 +155,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "wedges", "box": [...], "focus": 4, "unit": "%", "items": [{"name": "原料", "value": 35}, …]}   # 2–6 shares: a round cake cut so that every piece is exactly as large as its number
     {"material": "sponge", "box": [...], "focus": 1, "items": [{"name": "底胚", "value": 40}, …]}   # 2–6 layers from the bottom up: a cut cake, every layer exactly as thick as its number
     {"material": "candles", "box": [...], "count": 12, "lit": 9}   # one candle is one, up to 60; those that are done burn
+    {"material": "burnt", "box": [...], "total": 100, "focus": 2, "unit": "%", "items": [{"name": "线上课", "value": 80}, …]}   # 1–6 matches as long as total, burnt exactly as far as each number
+    {"material": "matchbox", "box": [...], "count": 20, "used": 17}   # one match is one, up to 60; those that are used are black and the last one burns
+    {"material": "kindle", "box": [...], "focus": 4, "steps": ["写下来", "算成本", …]}   # 2–5 steps: each match lights the next, the first has burnt down furthest
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -3301,6 +3304,96 @@ def draw_candles(s: Sheet) -> None:
     s.parts += paper.paths()
 
 
+# ---------------------------------------------------------------- matches
+
+
+def draw_burnt(s: Sheet) -> None:
+    """How much is used up: matches as long as ``total``, each burnt exactly as far as its number."""
+    import match_shapes as ma  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, unit, total = s.raw.get("items"), str(s.raw.get("unit") or ""), s.raw.get("total", 100)
+    if not isinstance(items, list) or not 1 <= len(items) <= 6:
+        raise TextureError("items 要是 1–6 根，每根有 name 和 value")
+    if isinstance(total, bool) or not isinstance(total, (int, float)):
+        raise TextureError("total 是整根火柴代表多少，要是数字")
+    pairs, size = [_strip_label(item, ("value",), "items") for item in items], s.number("size", 28, 24, 40)
+    values, focus = [v[0] for _, v in pairs], s.raw.get("focus")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(pairs)):
+        raise TextureError("focus 是第几根，从 1 数起")
+    x, y, w, h = s.box
+    big, words = size * 1.6, [f"{_amount(v)}{unit}" for v in values]
+    left = max(text_width(name, size, bold=True) for name, _ in pairs) + 34
+    right = max(text_width(word, big, bold=True) for word in words) + 44
+    paper = Print()
+    try:
+        tips = ma.burning(paper, values, total, (x + left, y, w - left - right, h), focus=focus, ground=s.theme.bg, window=s.box)
+    except ma.MatchError as error:
+        raise TextureError(str(error)) from error
+    ma.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((_, level), (name, _), word) in enumerate(zip(tips, pairs, words), 1):
+        s.text(x, level + size * 0.36, name, size, s.theme.text, 700)
+        s.text(x + w - right + 44, level + big * 0.36, word, big, s.accent if i == focus else s.theme.text, 900)
+
+
+def draw_matchbox(s: Sheet) -> None:
+    """Something to count one by one: one match is one; those that are used are black, the last of them still burns."""
+    import match_shapes as ma  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count = s.raw.get("count")
+    used = s.raw.get("used", 0)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, used)) or not 1 <= count <= 60 or not 0 <= used <= count:
+        raise TextureError("count 是一共几根火柴（1–60），used 是用掉几根，都要是整数")
+    x, y, w, h = s.box
+
+    def grid(columns: int) -> tuple[float, float]:
+        return (w - 20) / columns, h / math.ceil(count / columns)
+
+    fits = [c for c in range(1, count + 1) if grid(c)[0] >= 16 and grid(c)[1] >= 104]
+    if not fits:
+        raise TextureError("box 太小，火柴挤在一起；放大 box，或者少放几根")
+    # a stick about five times as long as the room beside it; full drawers first
+    columns = min(fits, key=lambda c: (abs(math.log(grid(c)[1] / grid(c)[0] / 5.0)) + (0.1 + 0.6 * (1 - count % c / c) if count % c else 0), c))
+    paper = Print()
+    try:
+        ma.tray(paper, count, used, (x, y, w, h), columns, lit=used > 0)
+    except ma.MatchError as error:
+        raise TextureError(str(error)) from error
+    ma.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_kindle(s: Sheet) -> None:
+    """How one thing starts the next: a row of matches, the first burnt down furthest."""
+    import match_shapes as ma  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    steps, size = s.raw.get("steps"), s.number("size", 32, 24, 44)
+    if not isinstance(steps, list) or not 2 <= len(steps) <= 5 or any(not isinstance(step, str) or not step.strip() for step in steps):
+        raise TextureError("steps 要是 2–5 步，每步是一个短句")
+    focus = s.raw.get("focus")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(steps)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    room = w / len(steps)
+    if max(text_width(step, size, bold=True) for step in steps) > room - 16:
+        raise TextureError("步骤的名字太长，会挨到旁边的；写短一些，或者把 box 放宽")
+    paper = Print()
+    burnt = [0.60 - 0.55 * i / (len(steps) - 1) for i in range(len(steps))]
+    try:
+        ma.relay(paper, burnt, (x, y + 64, w, h - size * 2 - 64), ground=s.theme.bg, window=s.box)
+    except ma.MatchError as error:
+        raise TextureError(str(error)) from error
+    ma.tidy(paper)
+    s.parts += paper.paths()
+    for i, step in enumerate(steps, 1):
+        s.text(x + room * (i - 0.5), y + h - size * 0.5, step, size, s.accent if i == focus else s.theme.text, 900, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -6370,6 +6463,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "lanes": draw_lanes, "depths": draw_depths, "floats": draw_floats,
     "summits": draw_summits, "ropeway": draw_ropeway, "pinewood": draw_pinewood,
     "wedges": draw_wedges, "sponge": draw_sponge, "candles": draw_candles,
+    "burnt": draw_burnt, "matchbox": draw_matchbox, "kindle": draw_kindle,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -6457,6 +6551,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "wedges": ("一百块钱，店员分到十五块", {'focus': 4, 'unit': '%', 'box': [60, 50, 1160, 620], 'items': [{'name': '原料', 'value': 35}, {'name': '人工', 'value': 30}, {'name': '房租水电', 'value': 20}, {'name': '分给店员', 'value': 15}]}),
     "sponge": ("六十六分钟，花在哪一层", {'focus': 1, 'unit': ' 分钟', 'box': [140, 40, 1000, 640], 'items': [{'name': '烤胚', 'value': 40}, {'name': '抹奶油', 'value': 15}, {'name': '淋酱', 'value': 11}]}),
     "candles": ("开店第十二年", {'count': 12, 'lit': 12, 'box': [240, 40, 800, 640]}),
+    "burnt": ("四个点子各花了多少预算", {'focus': 2, 'unit': '%', 'box': [60, 90, 1160, 540], 'items': [{'name': '店招改版', 'value': 35}, {'name': '线上课', 'value': 80}, {'name': '夜市摊位', 'value': 55}, {'name': '会员日', 'value': 15}]}),
+    "matchbox": ("试到第十七次才成", {'count': 20, 'used': 17, 'box': [240, 60, 800, 600]}),
+    "kindle": ("一根点着一根", {'focus': 4, 'box': [60, 100, 1160, 520], 'steps': ['写下来', '算成本', '画样子', '试一天']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [

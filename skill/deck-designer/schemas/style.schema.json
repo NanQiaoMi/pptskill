@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "spark": {
+              "type": "number"
+            },
             "dessert": {
               "type": "number"
             },

@@ -59,7 +59,8 @@ def _tone_has(*words: str) -> Callable[[Facts], bool]:
 
 
 def _topic_has(*words: str) -> Callable[[Facts], bool]:
-    return lambda f: any(word in f.topic.casefold() for word in words)
+    storm = "" if "头脑风暴" not in words else "头脑风暴"  # a brainstorm is not a storm at sea
+    return lambda f: any(word in f.topic.casefold().replace("头脑风暴", storm) for word in words)
 
 
 # "history" is also a word for a log: version history, order history and the like are not stories of the past.
@@ -134,6 +135,7 @@ RULES: tuple[Rule, ...] = (
     Rule("laps", "题材：运动与健身 / 训练计划 / 夏季活动 / 场馆与会员 / 距离目标", _topic_has("游泳", "泳池", "泳道", "泳队", "跳水", "水上运动", "健身", "锻炼", "运动会", "体育", "训练营", "训练计划", "体能", "马拉松", "跑步", "骑行", "夏令营", "夏季活动", "暑期班", "场馆预约", "里程目标", "swimming", "fitness", "marathon", "workout", "summer camp", "training plan")),
     Rule("ascent", "题材：年度目标与冲刺 / 登山与户外 / 滑雪与雪季 / 团队挑战", _topic_has("登山", "爬山", "雪山", "攀登", "攀岩", "登顶", "山峰", "高峰", "高原", "徒步", "越野", "户外", "滑雪", "雪季", "冰雪", "年度目标", "目标冲刺", "冲刺", "挑战赛", "团队挑战", "里程碑回顾", "mountaineering", "climbing", "hiking", "ski resort", "annual goal", "summit push")),
     Rule("dessert", "题材：占比与分成 / 甜品与蛋糕 / 庆生与周年 / 合伙与分红", _topic_has("蛋糕", "甜品店", "甜点", "巧克力", "草莓", "下午茶", "糕点", "西点", "分成", "分红", "怎么分", "分蛋糕", "利润分配", "股权分配", "合伙开店", "店庆", "生日", "庆生", "满月", "一周岁", "dessert", "patisserie", "birthday", "profit sharing", "revenue share")),
+    Rule("spark", "题材：点子与灵感 / 预算消耗 / 倒计时 / 试错", _topic_has("火柴", "点子", "灵感", "头脑风暴", "火花", "点燃", "点着", "星星之火", "燃烧", "烧钱", "预算消耗", "倒计时", "试错", "brainstorm", "ideation", "spark", "ignite", "burn rate", "countdown")),
     Rule("approach", "题材：参观路线与动线 / 园林与景观 / 展陈导览 / 入口与访客", _topic_has("园林", "园子", "花园", "公园", "庭院", "造园", "景观", "参观路线", "参观动线", "游览", "游客", "访客", "导览", "动线", "展陈", "布展", "策展", "新展", "迎宾", "入口改造", "入口", "gardens", "garden tour", "courtyard", "visitor route", "wayfinding", "exhibition design", "entrance")),
     Rule("inward", "题材：阅读 / 绘本 / 夜晚与灯 / 民宿露营", _topic_has("阅读推广", "夜读", "读书会", "图书馆", "图书室", "书店", "绘本", "童话", "睡前", "夜晚", "夜间", "深夜", "一盏灯", "留灯", "灯会", "民宿", "露营", "年度回顾", "层层深入", "library", "bookshop", "picture book", "bedtime", "lantern", "camping", "guesthouse", "year in review")),
     Rule("history", "题材：人物 / 历史 / 行业故事", lambda f: _tells_history(f) or _topic_has("人物", "历史", "口述", "往事", "纪念", "周年", "传记", "老一辈", "老工人", "守灯", "渔民", "矿工", "biography", "anniversary")(f)),
