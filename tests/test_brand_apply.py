@@ -95,7 +95,7 @@ def test_files_that_cannot_be_read_are_explained(tmp_path: Path) -> None:
 def test_only_the_accent_changes_and_words_stay_readable(preset: str) -> None:
     before = style_registry.read_preset(preset)
     if brand_apply.clash(before, GREEN):
-        assert preset in {"papercut", "qinglv"}  # they already have a green of their own
+        assert preset in {"papercut", "qinglv", "deepsea", "bookshelf"}  # they already have a green of their own
         return
     style = brand_apply.recolour(before, GREEN)
     palette = style["palette"]
