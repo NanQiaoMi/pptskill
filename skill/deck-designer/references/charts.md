@@ -123,6 +123,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 - `bookshelf` 比大小用画材 `bookspines`（2–7 本，书多高数就多大），讲一个整体分成几份用 `bookpile`（2–7 本叠着，书多厚数就多大），数一共几个、有了几个用 `bookrack`（1–120 本，一本是一个）；其余用普通图表，平涂。
 - `umbrella` 数一共几个人、其中几个用画材 `brollies`（1–120 把，一把是一个），讲一个整体分成几份用 `canopyshares`（2–6 份，伞面按数切开），比大小用 `raingauges`（2–7 个，水多高数就多大）；其余用普通图表，平涂。
 - `chess` 数一共几个、其中几个用画材 `boardsquares`（4–120 格，一格是一个），比大小用 `boardlanes`（2–6 条道，棋子走多远数就多大），讲各自的角色用 `chesslineup`（2–6 枚，一枚一个名字）；其余用普通图表，平涂。
+- `stamp` 数一共几件、办完几件用画材 `stampsheet`（1–100 枚，一枚是一个，可以盖戳或撕掉），比大小用 `stampstrips`（2–7 条，一条多长数就多大），讲先后用 `postroute`（2–6 站，一站一个邮戳）；其余用普通图表，平涂。
 - `riso-duotone` 每图最多 6 项，重点项印成蓝与珊瑚叠出的深色，其余项印珊瑚网点。
 - `swiss-data` 每张数据页左下角要写来源和口径。
 
