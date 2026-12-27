@@ -185,6 +185,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "vinylstacks", "box": [...], "focus": 4, "unit": "张", "items": [{"name": "第一年", "value": 600}, …]}   # 2–7 piles of records, each exactly as high as its number
     {"material": "vinylcrate", "box": [...], "count": 40, "lit": 31}   # one sleeve is one, up to 100; the first "lit" keep their covers, the rest are empty squares
     {"material": "vinylsongs", "box": [...], "focus": 1, "items": ["开场", "三支乐队", "换台", "返场"]}   # 2–6 steps, one ring for each from the rim to the label
+    {"material": "flapstrips", "box": [...], "focus": 4, "unit": "人", "items": [{"name": "三月", "value": 120}, …]}   # 2–6 rows of flaps, each lit exactly as far as its number
+    {"material": "flapwall", "box": [...], "count": 90, "lit": 52}   # one flap is one, up to 100; the first "lit" have turned yellow, the rest are dark
+    {"material": "flaptable", "box": [...], "focus": 1, "items": [{"time": "09:05", "name": "先立项目", "state": "正点"}, …]}   # 2–6 departures: a time, a name and, if there is one, how it stands
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -4098,6 +4101,88 @@ def draw_vinylsongs(s: Sheet) -> None:
         s.text(px, py + size * 0.35, name, size, s.accent if i == focus else s.theme.text, 700, "start")
 
 
+# ---------------------------------------------------------------- a split-flap board
+
+
+def draw_flapstrips(s: Sheet) -> None:
+    """Which is more: a row of flaps for every number, lit exactly that far."""
+    import flap_shapes as fl  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 6, "行")
+    x, y, w, h = s.box
+    big = size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    left = max(text_width(name, size, bold=True) for name in names) + 26
+    right = max(text_width(word, big, bold=True) for word in words) + 24
+    if w - left - right < 240:
+        raise TextureError("名字和数字太长，翻牌放不下；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        ends = fl.strips(paper, values, (x + left, y, w - left - right, h), focus=focus)
+    except fl.FlapError as error:
+        raise TextureError(str(error)) from error
+    fl.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((_, mid), name, word) in enumerate(zip(ends, names, words), 1):
+        s.text(x, mid + size * 0.36, name, size, s.theme.text, 700)
+        s.text(x + w, mid + big * 0.36, word, big, s.accent if i == focus else s.theme.text, 900, "end")
+
+
+def draw_flapwall(s: Sheet) -> None:
+    """How many out of how many: one flap is one, those that have turned are lit."""
+    import flap_shapes as fl  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", 0)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几块（1–100），lit 是亮的几块，都要是整数")
+    paper = Print()
+    try:
+        fl.wall(paper, count, s.box, lit=range(1, lit + 1))
+    except fl.FlapError as error:
+        raise TextureError(str(error)) from error
+    fl.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_flaptable(s: Sheet) -> None:
+    """When what leaves: one row is one departure with its time, its name and how it stands."""
+    import flap_shapes as fl  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 32, 24, 44)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6 or not all(isinstance(i, dict) for i in items):
+        raise TextureError("items 要是 2–6 行，每行有 time、name，可以有 state")
+    lines = [[str(i.get(key) or "").strip() for key in ("time", "name", "state")] for i in items]
+    if not all(line[0] and line[1] for line in lines):
+        raise TextureError("每一行都要有 time 和 name")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(lines)):
+        raise TextureError("focus 是第几行，从 1 数起")
+    columns = 3 if any(line[2] for line in lines) else 2
+    need = [max(text_width(line[c], size, bold=True) for line in lines) + size * 1.3 for c in range(columns)]
+    x, y, w, h = s.box
+    spare = w - sum(need) - 12 * (columns - 1)
+    if spare < 0:
+        raise TextureError("一行放不下；把字写短一些，或者把 box 放宽")
+    need[1] += spare
+    if h / len(lines) * 0.8 < size * 1.5:
+        raise TextureError("一行太矮，字放不下；放高一些，或者少放几行")
+    paper = Print()
+    try:
+        rows = fl.table(paper, len(lines), need, s.box)
+    except fl.FlapError as error:
+        raise TextureError(str(error)) from error
+    fl.tidy(paper)
+    s.parts += paper.paths()
+    for i, (cells, line) in enumerate(zip(rows, lines), 1):
+        for c, ((u, v, a, b), word) in enumerate(zip(cells, line)):
+            if word:
+                s.text(u + size * 0.6 if c == 1 else u + a / 2, v + b / 2 + size * 0.36, word, size, fl.YELLOW if i == focus else fl.CREAM, 700, "start" if c == 1 else "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -7177,6 +7262,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "stampsheet": draw_stampsheet, "stampstrips": draw_stampstrips, "postroute": draw_postroute,
     "kiteheights": draw_kiteheights, "kiteflock": draw_kiteflock, "kitetail": draw_kitetail,
     "vinylstacks": draw_vinylstacks, "vinylcrate": draw_vinylcrate, "vinylsongs": draw_vinylsongs,
+    "flapstrips": draw_flapstrips, "flapwall": draw_flapwall, "flaptable": draw_flaptable,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -7294,6 +7380,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "vinylstacks": ("四年各卖出多少张", {'focus': 4, 'box': [110, 40, 1060, 640], 'items': [{'name': '第一年', 'value': 600}, {'name': '第四年', 'value': 1500}, {'name': '第七年', 'value': 2600}, {'name': '第十年', 'value': 4200}]}),
     "vinylcrate": ("四十位会员，回来了三十一位", {'count': 40, 'lit': 31, 'box': [200, 40, 880, 640]}),
     "vinylsongs": ("一场演出分四段", {'box': [120, 80, 1040, 560], 'items': ['开场', '三支乐队', '换台', '返场']}),
+    "flapstrips": ("四场各有多少人报名", {'focus': 4, 'box': [60, 80, 1160, 560], 'items': [{'name': '三月', 'value': 120}, {'name': '六月', 'value': 260}, {'name': '八月', 'value': 410}, {'name': '十月', 'value': 780}]}),
+    "flapwall": ("九十天，过了五十二天", {'count': 90, 'lit': 52, 'box': [260, 40, 760, 640]}),
+    "flaptable": ("发布前的四件事", {'focus': 1, 'box': [140, 120, 1000, 480], 'items': [{'time': '一月', 'name': '先立项目', 'state': '正点'}, {'time': '三月', 'name': '招齐六人', 'state': '候车'}, {'time': '六月', 'name': '试跑两城', 'state': '候车'}, {'time': '十二月', 'name': '全线开通', 'state': '待定'}]}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [

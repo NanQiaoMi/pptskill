@@ -7443,6 +7443,91 @@ def _flagship_vinyl_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_flapboard_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import flap_shapes as fl  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    square = all(ord(c) > 0x2E80 for c in sample.title)  # one flap for one character needs full-width characters
+    if square and 2 <= len(sample.title) <= 5:
+        title, size = [sample.title], {5: 144}.get(len(sample.title), 164)
+    else:
+        for size, rows in ((104, 2), (84, 2), (68, 3), (54, 4), (44, 5), (36, 7)):
+            title = _wrap_text(sample.title, 700, size, max_lines=9)
+            if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+                break
+        else:
+            title = _wrap_text(sample.title, 700, size, max_lines=rows)
+        square = False
+    paper, cut = Print(), Print()
+    paper.rect(0, 0, 1280, 720, fl.HALL)
+    fl.frame(paper)
+    fl.clock(paper, 1040, 226, 134, 9, 5)
+    step = size * 1.34 if square else size * 1.36
+    if square:
+        boxes, first = fl.flaps(paper, 62, 96, size, len(title[0]))
+    else:
+        boxes = [fl.flap(paper, 62, 76 + step * i, max(text_width(line, size, bold=True) for line in title) + 44, step - 8) for i, line in enumerate(title)]
+        first = 76 + (step - 8) / 2 + size * 0.36
+    if size >= 44:
+        fl.seams(cut, boxes)
+    left, bottom = 62 if square else 84, boxes[-1][1] + boxes[-1][3]
+    subtitle = _wrap_text(sample.subtitle, 760, 28, max_lines=1)
+    shown = min(3, int((680 - bottom - 70) // 72))
+    for i in range(shown):  # quiet rows, nothing written: what is on them is for the deck to say
+        y = 676 - 72 * (shown - i)
+        for x, w in ((62, 150), (226, 460), (700, 260), (974, 160)):
+            fl.flap(paper, x, y, w, 58)
+        fl.lamp(paper, 1180, y + 29, 13, (fl.YELLOW, fl.GREEN, fl.DIM)[i])
+    fl.tidy(paper)
+    parts = [
+        _group("back-board", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (left - 8, first - size, 780, step * (len(title) - 1) + size * 1.34), _text_lines(left, first, size, fl.YELLOW, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, bottom + 18, 800, 44), _text_lines(64, bottom + 50, 28, fl.CREAM, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    if cut.paths():
+        parts.insert(2, _group("back-seams", (0, 0, 1280, 720), "\n".join(cut.paths()), extra_attrs='data-pptx-role="decoration"'))
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_flapboard_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "A strip is lit as far as its number. Sample figures" if english else "亮多长，数就多大；示例数据，仅用于比较风格"
+    names = ("March", "June", "August", "October") if english else ("三月", "六月", "八月", "十月")
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 46
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 2), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="flapstrips", id="strips-diagram", box=[60, top + 14, 1150, 626 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (120, 260, 410, 780))]),
+        _group("footer", (56, 666, 900, 36), _text(60, 692, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_flapboard_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import flap_shapes as fl  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 160 if len(title) == 1 else 232
+    paper = Print()  # one row for each point
+    rows = fl.table(paper, len(points), (120, 960), (60, top, 1092, 672 - top))
+    for i, line in enumerate(rows):
+        fl.lamp(paper, line[0][0] + 60, line[0][1] + line[0][3] / 2, 20, (fl.YELLOW, fl.GREEN, fl.CREAM)[i])
+    fl.tidy(paper)
+    parts = [
+        _group("back-rows", (54, top - 6, 1110, 684 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading"))),
+    ]
+    for i, (text, line) in enumerate(zip(points, rows)):
+        x, y, _, h = line[1]
+        words = _wrap_text(text, 890, 32, max_lines=2)
+        first = y + h / 2 + 11 - 22 * (len(words) - 1)
+        parts.append(_group(f"point-{i + 1}", (x + 28, first - 36, 900, 44 * len(words) + 6), _text_lines(x + 32, first, 32, fl.CREAM, words, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -7505,6 +7590,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "stamp": (_flagship_stamp_cover, _flagship_stamp_data, _flagship_stamp_media),
     "kite": (_flagship_kite_cover, _flagship_kite_data, _flagship_kite_media),
     "vinyl": (_flagship_vinyl_cover, _flagship_vinyl_data, _flagship_vinyl_media),
+    "flapboard": (_flagship_flapboard_cover, _flagship_flapboard_data, _flagship_flapboard_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "timetable": {
+              "type": "number"
+            },
             "turntable": {
               "type": "number"
             },
