@@ -14,7 +14,7 @@
     "muted": "#5B4152",
     "accent": "#A81E12",
     "surface": "#CBDADC",
-    "border": "#9C6C6E"
+    "border": "#BC8A85"
   },
   "grid": {
     "columns": 12,
@@ -102,7 +102,7 @@
       "context_ramp": [
         "#F4D3A8",
         "#EB9F7C",
-        "#9C6C6E",
+        "#BC8A85",
         "#4A5578"
       ],
       "bar_max": 48.0,

@@ -2995,6 +2995,8 @@ def draw_lanes(s: Sheet) -> None:
         ps.race(paper, values, total, pool, focus=focus, floats=count or 25)
     except ps.PoolError as error:
         raise TextureError(str(error)) from error
+    glints = {ps.mix(cap, ps.WHITE, 0.55) for cap, _ in ps.CAPS}  # two pixels wide here: leave them out
+    paper.layers = [(color, shapes) for color, shapes in paper.layers if color not in glints]
     ps.tidy(paper)
     s.parts += paper.paths()
     for i, ((name, _), word) in enumerate(zip(pairs, words), 1):
