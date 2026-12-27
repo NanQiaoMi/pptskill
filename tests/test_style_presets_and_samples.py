@@ -84,6 +84,7 @@ FLAGSHIP_NAMES = (
     "vinyl",
     "flapboard",
     "tangram",
+    "harbor",
 )
 
 LEGACY_NAMES = (
@@ -912,6 +913,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/tangram.md",
     },
+    "harbor": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#F8E6C8",
+        "text": "#17384A",
+        "muted": "#4C626C",
+        "accent": "#AE3620",
+        "surface": "#FBF0DA",
+        "border": "#D3BE97",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/harbor.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -1624,6 +1639,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "vinyl": False,
         "flapboard": False,
         "tangram": False,
+        "harbor": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,
