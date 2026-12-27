@@ -167,6 +167,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "divebells", "box": [...], "focus": 4, "unit": "人", "items": [{"name": "第一轮", "value": 4}, …]}   # 2–6 diving bells on lines from the surface, each hanging exactly as deep as its number
     {"material": "shoal", "box": [...], "count": 100, "lit": 4}   # one fish is one, up to 120; the lit ones shine and swim the other way
     {"material": "sounding", "box": [...], "focus": 4, "unit": " 米", "items": [{"name": "为什么买得少了", "value": 10}, …]}   # 2–6 floats on one plumb line, shallow to deep, each exactly at its depth; leave out unit to hide the depths
+    {"material": "bookspines", "box": [...], "focus": 4, "unit": "本", "items": [{"name": "春天", "value": 14}, …]}   # 2–7 books standing on a shelf, each exactly as high as its number
+    {"material": "bookpile", "box": [...], "focus": 1, "unit": "%", "items": [{"name": "小说", "value": 45}, …]}   # 2–7 books lying on each other, each exactly as thick as its share; the first lies on top
+    {"material": "bookrack", "box": [...], "count": 106, "done": 92, "rest": "wrapped"}   # one book is one, up to 120, from the top left; the rest are still wrapped, or dark gaps with "rest": "gap"
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -3629,6 +3632,77 @@ def draw_sounding(s: Sheet) -> None:
             s.text(x + w, at + size * 0.45, f"{_amount(value)}{unit}", size * 1.25, color, 700, "end")
 
 
+# ---------------------------------------------------------------- books on their shelves
+
+
+def draw_bookspines(s: Sheet) -> None:
+    """Which is more: books standing on one shelf, each exactly as high as its number."""
+    import bookshelf_shapes as bk  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "本")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.7
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    if max(*(text_width(name, size, bold=True) for name in names), *(text_width(word, big, bold=True) for word in words)) > step - 12:
+        raise TextureError("名字或数字比一本书的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        tops = bk.spines(paper, values, (x, y + big * 1.25, w, h - big * 1.25 - size * 1.6), focus=focus)
+    except bk.BookshelfError as error:
+        raise TextureError(str(error)) from error
+    bk.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(tops, names, words), 1):
+        s.text(mid, top - size * 0.55, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_bookpile(s: Sheet) -> None:
+    """What a whole is made of: books lying on each other, each exactly as thick as its number."""
+    import bookshelf_shapes as bk  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "本")
+    x, y, w, h = s.box
+    big, words = size * 1.25, [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    side = max(text_width(word, big, bold=True) for word in words) + 26
+    paper = Print()
+    try:
+        books = bk.pile(paper, values, (x, y, w - side, h), focus=focus)
+    except bk.BookshelfError as error:
+        raise TextureError(str(error)) from error
+    if min(thick for _, thick in books) < size * 1.15 or max(text_width(name, size, bold=True) for name in names) > (w - side) * 0.62:
+        raise TextureError("有一本太薄或者太短，名字写不下；放大 box、写短一些，或者把小的合并")
+    bk.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, _), name, word) in enumerate(zip(books, names, words), 1):
+        s.text(x + (w - side) * 0.52, mid + size * 0.36, name, size, bk.PAGE_LIGHT, 700, "middle")  # as if stamped on the spine
+        s.text(x + w - side + 26, mid + big * 0.36, word, big, s.accent if i == focus else s.theme.text, 900)
+
+
+def draw_bookrack(s: Sheet) -> None:
+    """Something to count one by one: one book is one; what is missing is a dark gap, what is still to come is wrapped."""
+    import bookshelf_shapes as bk  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, done, rest = s.raw.get("count"), s.raw.get("done", s.raw.get("count")), s.raw.get("rest", "wrapped")
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, done)) or not 1 <= count <= 120 or not 0 <= done <= count:
+        raise TextureError("count 是一共几本（1–120），done 是有了几本，都要是整数")
+    if rest not in ("wrapped", "gap"):
+        raise TextureError("rest 是剩下的怎么画：wrapped 还包着，gap 空着")
+    left = tuple(range(done + 1, count + 1))
+    paper = Print()
+    try:
+        bk.rack(paper, count, s.box, gone=left if rest == "gap" else (), closed=left if rest == "wrapped" else ())
+    except bk.BookshelfError as error:
+        raise TextureError(str(error)) from error
+    bk.tidy(paper)
+    s.parts += paper.paths()
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -6702,6 +6776,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "paddies": draw_paddies, "stairfields": draw_stairfields, "cascade": draw_cascade,
     "openfans": draw_openfans, "pleats": draw_pleats, "foldscreen": draw_foldscreen,
     "divebells": draw_divebells, "shoal": draw_shoal, "sounding": draw_sounding,
+    "bookspines": draw_bookspines, "bookpile": draw_bookpile, "bookrack": draw_bookrack,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -6801,6 +6876,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "divebells": ("每多问一轮，说真话的人", {'focus': 4, 'box': [60, 60, 1160, 600], 'items': [{'name': '第一轮', 'value': 4}, {'name': '第二轮', 'value': 11}, {'name': '第三轮', 'value': 19}, {'name': '第四轮', 'value': 27}]}),
     "shoal": ("一百个人里开口的四个", {'count': 100, 'lit': 4, 'box': [240, 60, 800, 600]}),
     "sounding": ("一个为什么，往下问四层", {'focus': 4, 'box': [240, 60, 800, 600], 'items': [{'name': '为什么买得少了', 'value': 10}, {'name': '为什么中午不来', 'value': 20}, {'name': '为什么要等', 'value': 30}, {'name': '只有一台机器', 'value': 40}]}),
+    "bookspines": ("四个季度读完几本", {'focus': 4, 'box': [90, 60, 1100, 600], 'items': [{'name': '春天', 'value': 14}, {'name': '夏天', 'value': 19}, {'name': '秋天', 'value': 26}, {'name': '冬天', 'value': 33}]}),
+    "bookpile": ("这一年都读了些什么", {'focus': 1, 'unit': '%', 'box': [260, 80, 760, 560], 'items': [{'name': '小说', 'value': 45}, {'name': '历史', 'value': 25}, {'name': '科普', 'value': 18}, {'name': '诗', 'value': 12}]}),
+    "bookrack": ("一百零六本，读完九十二本", {'count': 106, 'done': 92, 'box': [240, 60, 800, 600]}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [

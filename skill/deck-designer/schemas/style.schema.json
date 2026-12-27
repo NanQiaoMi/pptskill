@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "booklist": {
+              "type": "number"
+            },
             "fathom": {
               "type": "number"
             },

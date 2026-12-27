@@ -7022,6 +7022,87 @@ def _flagship_deepsea_media(style: dict[str, Any], sample: SampleContent) -> str
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_bookshelf_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import bookshelf_shapes as bk  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    for size, rows in ((108, 2), (84, 2), (68, 3), (54, 4), (44, 5), (36, 7)):
+        title = _wrap_text(sample.title, 560, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 560, size, max_lines=rows)
+    step, subtitle = size * 1.2, _wrap_text(sample.subtitle, 520, 28, max_lines=2)
+    first = 130 + size * 0.86
+    below = first + step * (len(title) - 1) + size * 0.34 + 44
+    paper = Print()
+    paper.rect(0, 0, 1280, 720, bk.WALL)
+    paper.rect(690, 0, 590, 720, bk.RECESS)
+    for shelf, seed in ((214, 61), (456, 62), (698, 63)):
+        end = bk.row(paper, 710, 960 if shelf == 214 else 1130 if shelf == 698 else 1290, shelf, 214, seed=seed)
+        if shelf == 214:
+            bk.plant(paper, end + 104, shelf)
+            bk.row(paper, end + 206, 1290, shelf, 214, seed=64)
+        if shelf == 698:
+            bk.book(paper, end + 34, shelf, 34, 186, bk.CLOTH[3], turn=-0.15, kind=1, seed=3)
+            bk.row(paper, end + 74, 1290, shelf, 214, seed=65)
+        bk.board(paper, 690, shelf, 590)
+    bk.post(paper, 668, 0, 720)
+    page = Print()
+    for color, shapes in paper.layers:
+        bk.crop(page, shapes, color)
+    bk.tidy(page)
+    parts = [
+        _group("back-shelf", (0, 0, 1280, 720), "\n".join(page.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 600, step * (len(title) - 1) + size * 1.34), _text_lines(60, first, size, bk.CREAM, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 30, 560, 40 * len(subtitle) + 4), _text_lines(62, below, 28, bk.CREAM, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_bookshelf_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "A book is as high as its number. Sample figures" if english else "一本书多高，数就多大；示例数据，仅用于比较风格"
+    names = ("Spring", "Summer", "Autumn", "Winter") if english else ("春天", "夏天", "秋天", "冬天")
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 50
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 6), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="bookspines", id="spines-diagram", box=[90, top, 1100, 650 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (14, 19, 26, 33))]),
+        _group("footer", (56, 666, 900, 36), _text(60, 692, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_bookshelf_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import bookshelf_shapes as bk  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 150 if len(title) == 1 else 222
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row = Print(), (696 - top) / 3  # one shelf for each point: a few spines, an open book, a pile with a mug
+    for i in range(len(points)):
+        shelf, high = top + row * (i + 1) - 24, row - 40
+        if i == 0:
+            bk.row(paper, 66, 346, shelf, high, seed=71, wide=(18, 22, 26, 30, 36))
+        elif i == 1:
+            bk.open_book(paper, 204, shelf, min(0.74, high / 90))
+        else:
+            for n, (wide, cloth) in enumerate(((220, 4), (196, 0), (206, 1))):
+                bk.flat(paper, 96 + (220 - wide) / 2, shelf - n * high * 0.22, wide, high * 0.22, bk.CLOTH[cloth], seed=n)
+            bk.mug(paper, 206, shelf - high * 0.66, high / 150)
+        bk.board(paper, 50, shelf, 312, thick=14, shadow=None)
+    bk.tidy(paper)
+    parts.append(_group("back-shelves", (40, top - 14, 350, 722 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 770, 32, max_lines=2)
+        first = top + row * (i + 0.5) + 7 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (426, first - 36, 788, 44 * len(lines) + 6), _text_lines(430, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -7078,6 +7159,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "terrace": (_flagship_terrace_cover, _flagship_terrace_data, _flagship_terrace_media),
     "fan": (_flagship_fan_cover, _flagship_fan_data, _flagship_fan_media),
     "deepsea": (_flagship_deepsea_cover, _flagship_deepsea_data, _flagship_deepsea_media),
+    "bookshelf": (_flagship_bookshelf_cover, _flagship_bookshelf_data, _flagship_bookshelf_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F3E8D0"/>
+<g id="headline" data-pptx-bounds="57 51 656 72"><text x="60" y="104" font-size="56" font-weight="900" fill="#22382F" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">四项待办，一人领一本</text></g>
+<g id="books-diagram" data-pptx-bounds="46 156 1180 280"><path d="M66 178L266 178L266 430L66 430ZM370 178L570 178L570 430L370 430ZM674 178L874 178L874 430L674 430ZM978 178L1178 178L1178 430L978 430Z" fill="#DACBA8"/>
+<path d="M62 171L261 171L261 420L62 420ZM366 171L565 171L565 420L366 420ZM670 171L869 171L869 420L670 420ZM974 171L1173 171L1173 420L974 420Z" fill="#EADBBB"/>
+<path d="M56 164L252 164L252 420L56 420Z" fill="#2F6F73"/>
+<path d="M56 164L73.6 164L73.6 420L56 420Z" fill="#255658"/>
+<path d="M73.6 164L76.6 164L76.6 420L73.6 420Z" fill="#5D8F92"/>
+<path d="M99.1 215.2L228.5 215.2L228.5 292L99.1 292Z" fill="#F0E3C4"/>
+<path d="M104.1 220.2L223.5 220.2L223.5 221.8L104.1 221.8ZM104.1 285.4L223.5 285.4L223.5 287L104.1 287Z" fill="#B23A26"/>
+<path d="M360 164L556 164L556 420L360 420Z" fill="#1F3A56"/>
+<path d="M360 164L377.6 164L377.6 420L360 420Z" fill="#1A3043"/>
+<path d="M377.6 164L380.6 164L380.6 420L377.6 420Z" fill="#50657B"/>
+<path d="M403.1 215.2L532.5 215.2L532.5 292L403.1 292Z" fill="#F0E3C4"/>
+<path d="M408.1 220.2L527.5 220.2L527.5 221.8L408.1 221.8ZM408.1 285.4L527.5 285.4L527.5 287L408.1 287Z" fill="#B23A26"/>
+<path d="M664 164L860 164L860 420L664 420Z" fill="#8C2F39"/>
+<path d="M664 164L681.6 164L681.6 420L664 420Z" fill="#68282E"/>
+<path d="M681.6 164L684.6 164L684.6 420L681.6 420Z" fill="#A55D65"/>
+<path d="M707.1 215.2L836.5 215.2L836.5 292L707.1 292Z" fill="#F0E3C4"/>
+<path d="M712.1 220.2L831.5 220.2L831.5 221.8L712.1 221.8ZM712.1 285.4L831.5 285.4L831.5 287L712.1 287Z" fill="#B23A26"/>
+<path d="M968 164L1164 164L1164 420L968 420Z" fill="#54713F"/>
+<path d="M968 164L985.6 164L985.6 420L968 420Z" fill="#405732"/>
+<path d="M985.6 164L988.6 164L988.6 420L985.6 420Z" fill="#7A9069"/>
+<path d="M1011.1 215.2L1140.5 215.2L1140.5 292L1011.1 292Z" fill="#F0E3C4"/>
+<path d="M1016.1 220.2L1135.5 220.2L1135.5 221.8L1016.1 221.8ZM1016.1 285.4L1135.5 285.4L1135.5 287L1016.1 287Z" fill="#B23A26"/>
+<text x="164" y="266" font-size="36" font-weight="900" fill="#22382F" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">入口</text>
+<text x="468" y="266" font-size="36" font-weight="900" fill="#22382F" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">同步</text>
+<text x="772" y="266" font-size="36" font-weight="900" fill="#22382F" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">付费页</text>
+<text x="1076" y="266" font-size="36" font-weight="900" fill="#22382F" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">首页</text></g>
+<g id="item-1" data-pptx-bounds="53 473 266 153"><text x="56" y="514" font-size="44" font-weight="900" fill="#22382F" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">小雯</text>
+<text x="162" y="512" font-size="28" font-weight="900" fill="#B23A26" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">周五前</text>
+<text x="56" y="574" font-size="28" font-weight="500" fill="#22382F" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">打卡入口回首页，</text>
+<text x="56" y="616" font-size="28" font-weight="500" fill="#22382F" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">先出两个版本</text></g>
+<g id="item-2" data-pptx-bounds="357 473 233 153"><text x="360" y="514" font-size="44" font-weight="900" fill="#22382F" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">老周</text>
+<text x="466" y="512" font-size="28" font-weight="900" fill="#B23A26" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">周五前</text>
+<text x="360" y="574" font-size="28" font-weight="500" fill="#22382F" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">修好同步问题，</text>
+<text x="360" y="616" font-size="28" font-weight="500" fill="#22382F" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">修完发公告</text></g>
+<g id="item-3" data-pptx-bounds="661 473 303 153"><text x="664" y="514" font-size="44" font-weight="900" fill="#22382F" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">阿杰</text>
+<text x="770" y="512" font-size="28" font-weight="900" fill="#22382F" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">下周一</text>
+<text x="664" y="574" font-size="28" font-weight="500" fill="#22382F" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">付费页 A/B 上线，</text>
+<text x="664" y="616" font-size="28" font-weight="500" fill="#22382F" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">方案 B 价格放第一屏</text></g>
+<g id="item-4" data-pptx-bounds="965 473 203 153"><text x="968" y="514" font-size="44" font-weight="900" fill="#22382F" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">Mia</text>
+<text x="1068" y="512" font-size="28" font-weight="900" fill="#22382F" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">下周二</text>
+<text x="968" y="574" font-size="28" font-weight="500" fill="#22382F" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">约设计开会，</text>
+<text x="968" y="616" font-size="28" font-weight="500" fill="#22382F" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">专谈首页改版</text></g>
+</svg>
