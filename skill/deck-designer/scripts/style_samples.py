@@ -7103,6 +7103,80 @@ def _flagship_bookshelf_media(style: dict[str, Any], sample: SampleContent) -> s
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_umbrella_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import umbrella_shapes as um  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    for size, rows in ((108, 2), (84, 2), (68, 3), (54, 4), (44, 5), (36, 7)):
+        title = _wrap_text(sample.title, 560, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 560, size, max_lines=rows)
+    step, subtitle = size * 1.2, _wrap_text(sample.subtitle, 520, 28, max_lines=2)
+    first = 110 + size * 0.86
+    below = first + step * (len(title) - 1) + size * 0.34 + 44
+    keep = (40.0, 60.0, 590.0, below + 40 * len(subtitle) - 60)
+    street = Print()
+    um.stones(street)
+    um.ripples(street, 70, (0, 0, 1280, 720), "#8294A0", seed=9, keep=keep)
+    um.puddle(street, 700, 610, 142, 88)
+    for x, y, r, cloth, turn in ((750, 96, 84, (um.ASH,), 0.3), (930, 84, 90, (um.CORAL, um.CREAM), 0.1), (1150, 104, 106, (um.NAVY,), 0.2), (800, 300, 94, (um.OCHRE,), 0.18), (1020, 316, 118, (um.TEAL, um.TEAL, um.CREAM, um.CREAM), 0.05), (1234, 350, 88, (um.WINE,), 0.35), (930, 560, 90, (um.ASH,), 0.0), (1146, 570, 112, (um.NAVY, um.CREAM), 0.12)):
+        um.brolly(street, x, y, r, cloth, turn=turn)
+    um.ring(street, 692, 610, 76, 56, um.PALE, 2.4)
+    um.brolly(street, 692, 610, 50, (um.YELLOW,), turn=0.3, shadow="#6E8791")
+    um.rain(street, 50, (0, 0, 1280, 720), "#93A4AE", keep=keep)
+    page = Print()
+    for color, shapes in street.layers:
+        um.crop(page, shapes, color)
+    um.tidy(page)
+    parts = [
+        _group("back-street", (0, 0, 1280, 720), "\n".join(page.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 600, step * (len(title) - 1) + size * 1.34), _text_lines(60, first, size, um.WHITE, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 30, 560, 40 * len(subtitle) + 4), _text_lines(62, below, 28, um.WHITE, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_umbrella_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "The water stands as high as the number. Sample figures" if english else "水面多高，数就多大；示例数据，仅用于比较风格"
+    names = ("April", "May", "June", "July") if english else ("四月", "五月", "六月", "七月")
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 60
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 6), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="raingauges", id="gauges-diagram", box=[90, top, 1100, 650 - top], focus=3, items=[{"name": n, "value": v} for n, v in zip(names, (90, 150, 270, 210))]),
+        _group("footer", (56, 666, 900, 36), _text(60, 692, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_umbrella_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import umbrella_shapes as um  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 150 if len(title) == 1 else 222
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row = Print(), (696 - top) / 3  # one strip of wet street down the left, one umbrella for each point
+    street = Print()
+    um.stones(street, (0, top - 20, 330, 740 - top), wide=94, high=48)
+    um.ripples(street, 22, (0, top - 20, 330, 740 - top), "#8294A0", seed=5)
+    for i in range(len(points)):
+        um.brolly(street, 150 + (46 if i % 2 else 0), top + row * (i + 0.5) - 4, row * 0.40, ((um.YELLOW,), (um.TEAL, um.CREAM), (um.NAVY,))[i], turn=0.1 + i * 0.2)
+    for color, shapes in street.layers:
+        um.crop(paper, shapes, color, (0, top - 20, 330, 740 - top))
+    um.tidy(paper)
+    parts.append(_group("back-street", (0, top - 20, 330, 740 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 800, 32, max_lines=2)
+        first = top + row * (i + 0.5) + 7 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (396, first - 36, 818, 44 * len(lines) + 6), _text_lines(400, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -7160,6 +7234,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "fan": (_flagship_fan_cover, _flagship_fan_data, _flagship_fan_media),
     "deepsea": (_flagship_deepsea_cover, _flagship_deepsea_data, _flagship_deepsea_media),
     "bookshelf": (_flagship_bookshelf_cover, _flagship_bookshelf_data, _flagship_bookshelf_media),
+    "umbrella": (_flagship_umbrella_cover, _flagship_umbrella_data, _flagship_umbrella_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

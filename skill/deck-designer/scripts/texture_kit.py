@@ -170,6 +170,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "bookspines", "box": [...], "focus": 4, "unit": "本", "items": [{"name": "春天", "value": 14}, …]}   # 2–7 books standing on a shelf, each exactly as high as its number
     {"material": "bookpile", "box": [...], "focus": 1, "unit": "%", "items": [{"name": "小说", "value": 45}, …]}   # 2–7 books lying on each other, each exactly as thick as its share; the first lies on top
     {"material": "bookrack", "box": [...], "count": 106, "done": 92, "rest": "wrapped"}   # one book is one, up to 120, from the top left; the rest are still wrapped, or dark gaps with "rest": "gap"
+    {"material": "brollies", "box": [...], "count": 100, "lit": 64}   # one umbrella from above is one person, up to 120; the first "lit" are coloured, the rest pale
+    {"material": "canopyshares", "box": [...], "focus": 1, "unit": "%", "items": [{"name": "躲雨", "value": 45}, …]}   # one umbrella from above, 2–6 shares clockwise from the top, each exactly as wide as its number
+    {"material": "raingauges", "box": [...], "focus": 3, "unit": "毫米", "items": [{"name": "四月", "value": 90}, …]}   # 2–7 rain gauges, each filled exactly as high as its number
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -3703,6 +3706,88 @@ def draw_bookrack(s: Sheet) -> None:
     s.parts += paper.paths()
 
 
+# ---------------------------------------------------------------- a street in the rain
+
+
+def draw_brollies(s: Sheet) -> None:
+    """How many people out of how many: one umbrella from above is one person, the rest are pale."""
+    import umbrella_shapes as um  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 120 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几个人（1–120），lit 是有颜色的几个，都要是整数")
+    paper = Print()
+    try:
+        um.crowd(paper, count, lit, s.box, ground=s.theme.bg)
+    except um.UmbrellaError as error:
+        raise TextureError(str(error)) from error
+    um.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_canopyshares(s: Sheet) -> None:
+    """What a whole is made of: one umbrella from above, divided exactly by the numbers, clockwise from the top."""
+    import umbrella_shapes as um  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 6, "份")
+    x, y, w, h = s.box
+    big, step = size * 1.3, size * 2.7
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    side = max(*(text_width(name, size, bold=True) for name in names), *(text_width(word, big, bold=True) for word in words)) + 26
+    r = min(h / 2.16, (w - 2 * side - 40) / 2.12)
+    middle, centre = x + w / 2, y + h / 2 - r * 0.03
+    paper = Print()
+    try:
+        shares = um.canopy(paper, values, middle, centre, r, focus=focus, shadow=um.mix(s.theme.bg, um.SHADOW, 0.16))
+    except um.UmbrellaError as error:
+        raise TextureError(str(error)) from error
+    um.tidy(paper)
+    s.parts += paper.paths()
+    for right in (True, False):  # the words stand beside their share, pushed apart where shares are thin
+        rows = sorted((centre + r * math.sin(a), a, i) for i, (_, a) in enumerate(shares) if (math.cos(a) >= 0) is right)
+        if not rows:
+            continue
+        if len(rows) * step > h:
+            raise TextureError("一边的文字太多，放不下；把 box 放高，或者把小的合并")
+        spots = [max(y + step / 2, min(y + h - step / 2, at)) for at, *_ in rows]
+        for k in range(1, len(spots)):
+            spots[k] = max(spots[k], spots[k - 1] + step)
+        spots[-1] = min(spots[-1], y + h - step / 2)
+        for k in range(len(spots) - 2, -1, -1):
+            spots[k] = min(spots[k], spots[k + 1] - step)
+        edge = middle + (r + 38 if right else -r - 26)
+        for at, (_, _, i) in zip(spots, rows):
+            s.text(edge, at - size * 0.12, words[i], big, s.accent if i + 1 == focus else s.theme.text, 900, "start" if right else "end")
+            s.text(edge, at + size * 1.0, names[i], size, s.theme.text, 700, "start" if right else "end")
+
+
+def draw_raingauges(s: Sheet) -> None:
+    """Which is more: glass tubes in a row, each filled exactly as high as its number."""
+    import umbrella_shapes as um  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "个")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.7
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    if max(*(text_width(name, size, bold=True) for name in names), *(text_width(word, big, bold=True) for word in words)) > step - 12:
+        raise TextureError("名字或数字比一个雨量筒的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        tubes = um.gauges(paper, values, (x, y + big * 1.3, w, h - big * 1.3 - size * 1.7), focus=focus)
+    except um.UmbrellaError as error:
+        raise TextureError(str(error)) from error
+    um.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, _), name, word) in enumerate(zip(tubes, names, words), 1):
+        s.text(mid, y + big * 0.9, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -6777,6 +6862,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "openfans": draw_openfans, "pleats": draw_pleats, "foldscreen": draw_foldscreen,
     "divebells": draw_divebells, "shoal": draw_shoal, "sounding": draw_sounding,
     "bookspines": draw_bookspines, "bookpile": draw_bookpile, "bookrack": draw_bookrack,
+    "brollies": draw_brollies, "canopyshares": draw_canopyshares, "raingauges": draw_raingauges,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -6879,6 +6965,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "bookspines": ("四个季度读完几本", {'focus': 4, 'box': [90, 60, 1100, 600], 'items': [{'name': '春天', 'value': 14}, {'name': '夏天', 'value': 19}, {'name': '秋天', 'value': 26}, {'name': '冬天', 'value': 33}]}),
     "bookpile": ("这一年都读了些什么", {'focus': 1, 'unit': '%', 'box': [260, 80, 760, 560], 'items': [{'name': '小说', 'value': 45}, {'name': '历史', 'value': 25}, {'name': '科普', 'value': 18}, {'name': '诗', 'value': 12}]}),
     "bookrack": ("一百零六本，读完九十二本", {'count': 106, 'done': 92, 'box': [240, 60, 800, 600]}),
+    "brollies": ("一百个人里，六十四个是来躲雨的", {'count': 100, 'lit': 64, 'box': [240, 40, 800, 640]}),
+    "canopyshares": ("雨天进店的人，为什么进来", {'focus': 1, 'unit': '%', 'box': [160, 60, 960, 600], 'items': [{'name': '躲雨', 'value': 45}, {'name': '取货', 'value': 25}, {'name': '等人', 'value': 18}, {'name': '专门来买', 'value': 12}]}),
+    "raingauges": ("四个月各下了多少雨", {'focus': 3, 'box': [90, 60, 1100, 600], 'items': [{'name': '四月', 'value': 90}, {'name': '五月', 'value': 150}, {'name': '六月', 'value': 270}, {'name': '七月', 'value': 210}]}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
