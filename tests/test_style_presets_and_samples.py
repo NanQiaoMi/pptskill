@@ -75,6 +75,7 @@ FLAGSHIP_NAMES = (
     "matchstick",
     "terrace",
     "fan",
+    "deepsea",
 )
 
 LEGACY_NAMES = (
@@ -776,6 +777,20 @@ EXPECTED_FLAGSHIP = {
         "cjk": "Noto Serif SC",
         "motion": "claude",
         "dna_doc": "references/styles/fan.md",
+    },
+    "deepsea": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#113D59",
+        "text": "#FFFFFF",
+        "muted": "#B9D6DC",
+        "accent": "#FFD873",
+        "surface": "#175473",
+        "border": "#57B0BC",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/deepsea.md",
     },
     "ink-space": {
         "visual_style": "ink-notes",
@@ -1480,6 +1495,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "matchstick": False,
         "terrace": False,
         "fan": False,
+        "deepsea": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

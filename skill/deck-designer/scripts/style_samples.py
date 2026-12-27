@@ -6940,6 +6940,88 @@ def _flagship_fan_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_deepsea_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import deepsea_shapes as ds  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p = _palette(style)
+    for size, rows in ((104, 2), (80, 2), (64, 3), (52, 4), (42, 6)):
+        title = _wrap_text(sample.title, 640, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 640, size, max_lines=rows)
+    step, subtitle = size * 1.2, _wrap_text(sample.subtitle, 600, 28, max_lines=2)
+    first = (372 if len(title) < 5 else 330) + size * 0.86
+    below = first + step * (len(title) - 1) + size * 0.34 + 42
+    levels = (60, 116, 176, 250, 336, 450, 580)
+    paper = Print()
+    ds.water(paper, levels)
+    ds.beams(paper, levels, ds.WATER, ((620, 700, 420, 640), (900, 960, 800, 940), (1090, 1190, 1130, 1310)), 724)
+    ds.whale(paper, 800, 218, 0.92)
+    ds.submarine(paper, 1040, 560)
+    ds.bubbles(paper, 1174, 530, 150, 7, "#5F9FB0")
+    ds.jelly(paper, 1200, 420, 0.8)
+    ds.seabed(paper, 700)
+    ds.tidy(paper)
+    parts = [
+        _group("back-sea", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 720, step * (len(title) - 1) + size * 1.34), _text_lines(60, first, size, p["text"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 30, 640, 38 * len(subtitle) + 4), _text_lines(62, below, 28, p["text"], subtitle, line_step=38, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _deepsea_water(levels: tuple[float, ...]) -> str:
+    import deepsea_shapes as ds  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    paper = Print()
+    ds.water(paper, levels, ds.WATER[3:], high=7)
+    return _group("back-water", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"')
+
+
+def _flagship_deepsea_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "A bell hangs as deep as its number. Sample figures" if english else "挂多深，数就多大；示例数据，仅用于比较风格"
+    names = ("Round 1", "Round 2", "Round 3", "Round 4") if english else ("第一轮", "第二轮", "第三轮", "第四轮")
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 60
+    parts = [
+        _deepsea_water((180, 330, 480, 610)),
+        _group("headline", (56, 44, 1168, 70 * len(title) + 6), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="divebells", id="bells-diagram", box=[60, top, 1160, 650 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (4, 11, 19, 27))]),
+        _group("footer", (56, 666, 900, 36), _text(60, 692, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_deepsea_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import deepsea_shapes as ds  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 150 if len(title) == 1 else 222
+    parts = [_deepsea_water((190, 350, 510, 630)), _group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row = Print(), (690 - top) / 3  # deeper with every point: a jellyfish, the submarine, the anglerfish
+    for i in range(len(points)):
+        middle, k = top + row * (i + 0.5), row / 180
+        if i == 0:
+            ds.jelly(paper, 214, middle - 22 * k, 1.35 * k, long=74)
+        elif i == 1:
+            ds.submarine(paper, 200, middle + 14 * k, 1.15 * k, left=False)
+        else:
+            ds.angler(paper, 206, middle + 16 * k, 1.0 * k, left=False, body="#2B5672")
+    ds.tidy(paper)
+    parts.append(_group("back-company", (40, top - 14, 350, 722 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 770, 32, max_lines=2)
+        first = top + row * (i + 0.5) + 11 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (426, first - 36, 788, 44 * len(lines) + 6), _text_lines(430, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -6995,6 +7077,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "matchstick": (_flagship_matchstick_cover, _flagship_matchstick_data, _flagship_matchstick_media),
     "terrace": (_flagship_terrace_cover, _flagship_terrace_data, _flagship_terrace_media),
     "fan": (_flagship_fan_cover, _flagship_fan_data, _flagship_fan_media),
+    "deepsea": (_flagship_deepsea_cover, _flagship_deepsea_data, _flagship_deepsea_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

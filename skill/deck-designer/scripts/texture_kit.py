@@ -164,6 +164,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "openfans", "box": [...], "focus": 4, "unit": "把", "items": [{"name": "2022", "value": 1200}, …]}   # 2–5 folding fans, each opened exactly as far as its number; the largest is half a circle
     {"material": "pleats", "box": [...], "count": 36, "done": 28}   # one pleat of a big fan is one, 2–100, from the left; those not done yet are bare paper
     {"material": "foldscreen", "box": [...], "focus": 3, "items": ["裁纸", "折纸", …]}   # 2–6 panels of a folding screen, one after another; the one that matters is painted
+    {"material": "divebells", "box": [...], "focus": 4, "unit": "人", "items": [{"name": "第一轮", "value": 4}, …]}   # 2–6 diving bells on lines from the surface, each hanging exactly as deep as its number
+    {"material": "shoal", "box": [...], "count": 100, "lit": 4}   # one fish is one, up to 120; the lit ones shine and swim the other way
+    {"material": "sounding", "box": [...], "focus": 4, "unit": " 米", "items": [{"name": "为什么买得少了", "value": 10}, …]}   # 2–6 floats on one plumb line, shallow to deep, each exactly at its depth; leave out unit to hide the depths
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -3558,6 +3561,74 @@ def draw_foldscreen(s: Sheet) -> None:
         s.text(x + w / 2, y + h * 0.36 + size * 1.9, item, size, color, 700, "middle")
 
 
+# ---------------------------------------------------------------- the deep sea
+
+
+def draw_divebells(s: Sheet) -> None:
+    """Which is more: diving bells on their lines, each hanging exactly as deep as its number."""
+    import deepsea_shapes as ds  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 6, "只钟")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.7
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    r = min(34.0, step * 0.17)
+    if max(text_width(name, size, bold=True) for name in names) > step - 14 or max(text_width(word, big, bold=True) for word in words) > step - r - 22:
+        raise TextureError("名字或数字太宽，会碰到旁边的绳子；写短一些，或者把 box 放宽")
+    paper, room = Print(), size * 1.9
+    try:
+        out = ds.dive(paper, values, (x, y + room, w - r * 1.4, h - room - 4), focus=focus, line=s.theme.text)
+    except ds.DeepSeaError as error:
+        raise TextureError(str(error)) from error
+    ds.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((cx, deep), name, word) in enumerate(zip(out, names, words), 1):
+        s.text(cx, y + size * 0.95, name, size, s.theme.text, 700, "middle")
+        s.text(cx + r + 12, deep - r + big * 0.36, word, big, s.accent if i == focus else s.theme.text, 900)
+
+
+def draw_shoal(s: Sheet) -> None:
+    """Something to count one by one: one fish is one, up to 120; some of them shine and swim the other way."""
+    import deepsea_shapes as ds  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", 0)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 120 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几条鱼（1–120），lit 是亮着的几条，都要是整数")
+    paper = Print()
+    try:
+        ds.shoal(paper, count, lit, s.box)
+    except ds.DeepSeaError as error:
+        raise TextureError(str(error)) from error
+    s.parts += paper.paths()
+
+
+def draw_sounding(s: Sheet) -> None:
+    """One after another, deeper and deeper: floats on a plumb line, each exactly at its depth."""
+    import deepsea_shapes as ds  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 6, "处")
+    x, y, w, h = s.box
+    unit = s.raw.get("unit")
+    if max(text_width(name, size * 1.25, bold=True) for name in names) > w - 80 - (size * 5 if unit else 0):
+        raise TextureError("名字比 box 还宽；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        floats = ds.sounding(paper, values, (x + 14, y + 10, 40, h - 26), focus=focus, line=s.theme.text)
+    except ds.DeepSeaError as error:
+        raise TextureError(str(error)) from error
+    s.parts += paper.paths()
+    for i, ((_, at), name, value) in enumerate(zip(floats, names, values), 1):
+        color = s.accent if i == focus else s.theme.text
+        s.text(x + 80, at + size * 0.45, name, size * 1.25, color, 900)
+        if unit:  # without a unit the depths only give the order
+            s.text(x + w, at + size * 0.45, f"{_amount(value)}{unit}", size * 1.25, color, 700, "end")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -6630,6 +6701,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "burnt": draw_burnt, "matchbox": draw_matchbox, "kindle": draw_kindle,
     "paddies": draw_paddies, "stairfields": draw_stairfields, "cascade": draw_cascade,
     "openfans": draw_openfans, "pleats": draw_pleats, "foldscreen": draw_foldscreen,
+    "divebells": draw_divebells, "shoal": draw_shoal, "sounding": draw_sounding,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -6726,6 +6798,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "openfans": ("四年里卖掉的扇子", {'focus': 4, 'box': [60, 120, 1160, 480], 'items': [{'name': '2022', 'value': 1200}, {'name': '2023', 'value': 1900}, {'name': '2024', 'value': 2600}, {'name': '2025', 'value': 3400}]}),
     "pleats": ("三十六折，画好了二十八折", {'count': 36, 'done': 28, 'box': [180, 80, 920, 560]}),
     "foldscreen": ("四步，要紧的是第三步", {'focus': 3, 'box': [140, 100, 1000, 520], 'items': ['裁纸', '折纸', '穿骨', '上画']}),
+    "divebells": ("每多问一轮，说真话的人", {'focus': 4, 'box': [60, 60, 1160, 600], 'items': [{'name': '第一轮', 'value': 4}, {'name': '第二轮', 'value': 11}, {'name': '第三轮', 'value': 19}, {'name': '第四轮', 'value': 27}]}),
+    "shoal": ("一百个人里开口的四个", {'count': 100, 'lit': 4, 'box': [240, 60, 800, 600]}),
+    "sounding": ("一个为什么，往下问四层", {'focus': 4, 'box': [240, 60, 800, 600], 'items': [{'name': '为什么买得少了', 'value': 10}, {'name': '为什么中午不来', 'value': 20}, {'name': '为什么要等', 'value': 30}, {'name': '只有一台机器', 'value': 40}]}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [

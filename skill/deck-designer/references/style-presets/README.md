@@ -2,7 +2,7 @@
 
 这里保存 `deck-designer` 的全部风格预设，分为两层：
 
-1. **旗舰风格（`tier: "flagship"`，54 套）**：具备完整设计系统（风格 DNA 文档 `references/styles/<id>.md`、1280×720 网格、`type.roles` 角色字号阶梯、标志性构图母题与明确禁用清单）。**G2 默认从旗舰 54 套中选择候选**，每套在对比页展示 **封面 + 数据/KPI 页 + 图文页** 3 张样稿。
+1. **旗舰风格（`tier: "flagship"`，55 套）**：具备完整设计系统（风格 DNA 文档 `references/styles/<id>.md`、1280×720 网格、`type.roles` 角色字号阶梯、标志性构图母题与明确禁用清单）。**G2 默认从旗舰 55 套中选择候选**，每套在对比页展示 **封面 + 数据/KPI 页 + 图文页** 3 张样稿。
 2. **经典兼容预设（`tier: "legacy"`，8 套）**：保留用于向后兼容与历史样例回归；如显式指定仍可生成 2 张样稿并落盘为 `style.json`。
 
 风格不是简单换色板，而是一套有明确设计立场的网格、字排、图像与禁用规则系统。选择前先完成 `outline.md`，否则样稿会漂亮但没有内容。
@@ -66,6 +66,7 @@
 | `matchstick.json` | 火柴 | `references/styles/matchstick.md` | `vintage-poster` / `narrative` | `claude` | Source Serif 4 + 思源宋体 900 | 点子与灵感、预算消耗、倒计时、试错复盘；不主动推荐给密集数据、消防安全与正式汇报 |
 | `terrace.json` | 梯田 | `references/styles/terrace.md` | `vintage-poster` / `narrative` | `claude` | Source Serif 4 + 思源宋体 900 | 乡村与粮食、长期积累、分层分级、年度复盘；不主动推荐给密集数据与技术架构 |
 | `fan.json` | 折扇 | `references/styles/fan.md` | `vintage-poster` / `narrative` | `claude` | Source Serif 4 + 思源宋体 900 | 老手艺与老字号、品牌焕新、逐步展开的计划；不主动推荐给密集数据与技术架构 |
+| `deepsea.json` | 深海 | `references/styles/deepsea.md` | `vintage-poster` / `narrative` | `claude` | Source Serif 4 + 思源宋体 900 | 用户调研、市场分析、追问原因、风险排查；不主动推荐给密集数据与财务报表 |
 | `riso-duotone.json` | 孔版双色 | `references/styles/riso-duotone.md` | `zine` / `narrative` | `material` | 得意黑 + Inter / 思源黑体 | 社区活动、市集、公益、校园、年轻品牌；不主动推荐给董事会、财务、合规与数据密集的汇报 |
 
 ### 气质速查（给用户介绍候选时用）
@@ -125,6 +126,7 @@
 | `matchstick` | 火柴：烧掉多长就是用了多少，一根火柴是一个 | Source Serif 4 + 思源宋体 900 | `claude` |
 | `terrace` | 梯田：一块田是一个，一级多高数就多大 | Source Serif 4 + 思源宋体 900 | `claude` |
 | `fan` | 折扇：打开多大数就多大，一折是一份 | Source Serif 4 + 思源宋体 900 | `claude` |
+| `deepsea` | 深海：挂多深数就多大，一条鱼是一个 | Source Serif 4 + 思源宋体 900 | `claude` |
 | `riso-duotone` | 孔版双色：两种油墨叠印、网点、大块几何形，重叠处就是重点 | 得意黑（标题、数字）+ Inter / 思源黑体 | `material` |
 
 ---
@@ -144,7 +146,7 @@
 
 ---
 
-## 3. 怎么选 G2 候选（默认从旗舰 54 套选 3 套）
+## 3. 怎么选 G2 候选（默认从旗舰 55 套选 3 套）
 
 G2 默认只给 3 个差异显著的候选，避免把选择变成逛画廊。`style_samples.py` 不传 `--presets` 时默认生成：
 
@@ -152,7 +154,7 @@ G2 默认只给 3 个差异显著的候选，避免把选择变成逛画廊。`s
 keynote-apple, editorial-magazine, swiss-data
 ```
 
-（发布会 / 硬件 / 强舞台场景可把其中一个替换为 `cn-launch-stage`，或一次展示全部 54 套旗舰）。推荐选型逻辑：
+（发布会 / 硬件 / 强舞台场景可把其中一个替换为 `cn-launch-stage`，或一次展示全部 55 套旗舰）。推荐选型逻辑：
 
 1. **稳妥主选**：最贴合 `brief.purpose` 与内容密度的一套——例如数据复盘选 `swiss-data`，深度观点/品牌故事选 `editorial-magazine`，旗舰发布选 `cn-launch-stage` 或 `keynote-apple`。
 2. **表达型备选**：拉开叙事气质的第二套——例如从 `editorial-magazine` 与 `keynote-apple` 之间对比「温润纸媒」与「画廊极简」。
@@ -231,11 +233,11 @@ python skill/deck-designer/scripts/validate.py style my-style.json
 python skill/deck-designer/scripts/style_samples.py work/my-deck
 ```
 
-或显式指定全部 54 套旗舰 / 自定义组合：
+或显式指定全部 55 套旗舰 / 自定义组合：
 
 ```bash
 python skill/deck-designer/scripts/style_samples.py work/my-deck \
-  --presets keynote-apple,editorial-magazine,swiss-data,cn-launch-stage,ink-space,riso-duotone,woodcut,clear-manual,papercut,art-deco,bauhaus,qinglv,metro,pixel,glass,comic,stitch,botanic,hanzi,colossus,ribbon,linefield,typescale,figureground,longshadow,modular,strata,balance,slip,taper,paperlight,guilloche,starchart,porcelain,cutaway,nacre,surge,marble,tenon,puppet,cyanotype,caisson,garden,movement,neon,bamboo,flock,still,pool,alpine,cake,matchstick,terrace,fan
+  --presets keynote-apple,editorial-magazine,swiss-data,cn-launch-stage,ink-space,riso-duotone,woodcut,clear-manual,papercut,art-deco,bauhaus,qinglv,metro,pixel,glass,comic,stitch,botanic,hanzi,colossus,ribbon,linefield,typescale,figureground,longshadow,modular,strata,balance,slip,taper,paperlight,guilloche,starchart,porcelain,cutaway,nacre,surge,marble,tenon,puppet,cyanotype,caisson,garden,movement,neon,bamboo,flock,still,pool,alpine,cake,matchstick,terrace,fan,deepsea
 ```
 
 浏览器打开 `work/my-deck/style_samples/index.html`（或用 `snapshot.py` 渲染 PNG 联系表查看）。确认后落盘：
