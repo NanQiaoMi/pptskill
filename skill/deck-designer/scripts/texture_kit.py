@@ -158,6 +158,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "burnt", "box": [...], "total": 100, "focus": 2, "unit": "%", "items": [{"name": "线上课", "value": 80}, …]}   # 1–6 matches as long as total, burnt exactly as far as each number
     {"material": "matchbox", "box": [...], "count": 20, "used": 17}   # one match is one, up to 60; those that are used are black and the last one burns
     {"material": "kindle", "box": [...], "focus": 4, "steps": ["写下来", "算成本", …]}   # 2–5 steps: each match lights the next, the first has burnt down furthest
+    {"material": "paddies", "box": [...], "count": 40, "done": 31}   # one field is one, up to 100, from the top row down; those not done yet lie dry
+    {"material": "stairfields", "box": [...], "focus": 4, "unit": "斤", "items": [{"name": "第 10 年", "value": 210}, …]}   # 2–6 steps cut into a hill, each exactly as high as its number
+    {"material": "cascade", "box": [...], "focus": 4, "unit": "%", "items": [{"name": "山泉", "value": 100}, …]}   # 2–5 levels: the water falling over each bank is exactly as wide as its number
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -3394,6 +3397,89 @@ def draw_kindle(s: Sheet) -> None:
         s.text(x + room * (i - 0.5), y + h - size * 0.5, step, size, s.accent if i == focus else s.theme.text, 900, "middle")
 
 
+# ---------------------------------------------------------------- rice terraces
+
+
+def draw_paddies(s: Sheet) -> None:
+    """Something to count one by one: one field is one, from the top row down; what is not done yet lies dry."""
+    import terrace_shapes as tr  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count = s.raw.get("count")
+    done = s.raw.get("done", count)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, done)) or not 1 <= count <= 100 or not 0 <= done <= count:
+        raise TextureError("count 是一共几块田（1–100），done 是做成几块，都要是整数")
+    try:
+        land = tr.plots(count, s.box)
+    except tr.TerraceError as error:
+        raise TextureError(str(error)) from error
+    tones = (tr.WATER, tr.WATER_PALE, tr.RICE, tr.WATER_DEEP, tr.RICE)
+    look = {spot: tones[(i * 7 + i // 5) % 5] if i < done else tr.DRY for i, spot in enumerate(tr.order(land))}
+    paper = Print()
+    tr.paint(paper, land, lambda k, j: look[k, j], box=s.box)
+    tr.tidy(paper)
+    s.parts += paper.paths()
+
+
+def _terrace_items(s: Sheet, most: int, what: str) -> tuple[list[str], list[float], int | None, float]:
+    items, focus = s.raw.get("items"), s.raw.get("focus")
+    if not isinstance(items, list) or not 2 <= len(items) <= most:
+        raise TextureError(f"items 要是 2–{most} {what}，每{what}有 name 和 value")
+    pairs = [_strip_label(item, ("value",), "items") for item in items]
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(pairs)):
+        raise TextureError(f"focus 是第几{what}，从 1 数起")
+    return [name for name, _ in pairs], [v[0] for _, v in pairs], focus, s.number("size", 28, 24, 40)
+
+
+def draw_stairfields(s: Sheet) -> None:
+    """Which is more: a hill cut into steps, each exactly as high as its number."""
+    import terrace_shapes as tr  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 6, "级")
+    unit = str(s.raw.get("unit") or "")
+    x, y, w, h = s.box
+    step, big = (w - 30) / len(values), size * 1.7
+    words = [f"{_amount(v)}{unit}" for v in values]
+    if max(*(text_width(name, size, bold=True) for name in names), *(text_width(word, big, bold=True) for word in words)) > step - 14:
+        raise TextureError("名字或数字比一级还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper, room, spare = Print(), size * 1.6, big * 1.1
+    try:
+        tops = tr.stairs(paper, values, (x, y + spare, w, h - room - spare), focus=focus)
+    except tr.TerraceError as error:
+        raise TextureError(str(error)) from error
+    tr.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(tops, names, words), 1):
+        inside = y + h - room - top > big + 34  # the number stands on the bank; a low step carries it on top
+        color = (tr.SHINE if i != focus else "#FFE3A3") if inside else s.accent if i == focus else s.theme.text
+        s.text(mid + (0 if inside else 15), top + 26 + big * 0.86 if inside else top - 44, word, big, color, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_cascade(s: Sheet) -> None:
+    """What is left on the way down: the water falling over each bank is exactly as wide as its number."""
+    import terrace_shapes as tr  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 5, "层")
+    x, y, w, h = s.box
+    big, words = size * 1.5, [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    left, right = max(text_width(name, size, bold=True) for name in names) + 26, max(text_width(word, big, bold=True) for word in words) * 1.06 + 26
+    paper = Print()
+    try:
+        levels = tr.cascade(paper, values, (x + left, y, w - left - right, h), focus=focus)
+    except tr.TerraceError as error:
+        raise TextureError(str(error)) from error
+    tr.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, _, _), name, word) in enumerate(zip(levels, names, words), 1):
+        s.text(x, mid + size * 0.36, name, size, s.theme.text, 700)
+        s.text(x + w - right + 26, mid + big * 0.36, word, big, s.accent if i == focus else s.theme.text, 900)
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -6464,6 +6550,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "summits": draw_summits, "ropeway": draw_ropeway, "pinewood": draw_pinewood,
     "wedges": draw_wedges, "sponge": draw_sponge, "candles": draw_candles,
     "burnt": draw_burnt, "matchbox": draw_matchbox, "kindle": draw_kindle,
+    "paddies": draw_paddies, "stairfields": draw_stairfields, "cascade": draw_cascade,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -6554,6 +6641,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "burnt": ("四个点子各花了多少预算", {'focus': 2, 'unit': '%', 'box': [60, 90, 1160, 540], 'items': [{'name': '店招改版', 'value': 35}, {'name': '线上课', 'value': 80}, {'name': '夜市摊位', 'value': 55}, {'name': '会员日', 'value': 15}]}),
     "matchbox": ("试到第十七次才成", {'count': 20, 'used': 17, 'box': [240, 60, 800, 600]}),
     "kindle": ("一根点着一根", {'focus': 4, 'box': [60, 100, 1160, 520], 'steps': ['写下来', '算成本', '画样子', '试一天']}),
+    "paddies": ("四十块田，种上了三十一块", {'count': 40, 'done': 31, 'box': [240, 50, 800, 620]}),
+    "stairfields": ("一亩收多少斤", {'focus': 4, 'box': [60, 80, 1160, 580], 'items': [{'name': '第 10 年', 'value': 210}, {'name': '第 20 年', 'value': 270}, {'name': '第 30 年', 'value': 340}, {'name': '第 40 年', 'value': 420}]}),
+    "cascade": ("一股水走到最后还剩两成", {'focus': 4, 'unit': '%', 'box': [100, 60, 1080, 600], 'items': [{'name': '山泉', 'value': 100}, {'name': '秧田', 'value': 76}, {'name': '大田', 'value': 48}, {'name': '鱼塘', 'value': 20}]}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [

@@ -6782,6 +6782,83 @@ def _flagship_matchstick_media(style: dict[str, Any], sample: SampleContent) -> 
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_terrace_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import random  # noqa: PLC0415
+
+    import terrace_shapes as tr  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, q = _palette(style), random.Random(12)
+    for size, rows in ((100, 1), (76, 2), (60, 2), (46, 3), (38, 3), (32, 4)):
+        title = _wrap_text(sample.title, 1000, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 1000, size, max_lines=rows)
+    step, subtitle = size * 1.24, _wrap_text(sample.subtitle, 1000, 28, max_lines=1)
+    first = 40 + size * 0.95
+    below = first + step * (len(title) - 1) + size * 0.34 + 40
+    land = tr.slope(332, 16, seed=232, far=11, near=58)
+    look = {spot: tr.RICE if q.random() < 0.22 and spot[0] > 1 else q.choice(tr.GLOW) if q.random() < 0.95 - abs(land.middle(*spot)[0] - 900) / 620 else q.choice((tr.WATER, tr.WATER_DEEP, tr.WATER_PALE)) for spot in tr.order(land)}
+    paper = Print()
+    tr.crop(paper, [[(-10, 720), (-10, 214), (320, 200), (700, 212), (1290, 196), (1290, 720)]], tr.SKY_PALE)
+    paper.fill(tr._oval(1080, 244, 46, sides=48), tr.SUN)
+    tr.hills(paper, 284, step=25)
+    tr.paint(paper, land, lambda k, j: look[k, j])
+    tr.tidy(paper)
+    parts = [
+        _group("back-terrace", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 1060, step * (len(title) - 1) + size * 1.34), _text_lines(60, first, size, p["text"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 28, 1060, 42), _text_lines(62, below, 28, p["text"], subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_terrace_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "A step is as high as its number. Sample figures" if english else "一级多高，数就多大；示例数据，仅用于比较风格"
+    names = ("Year 10", "Year 20", "Year 30", "Year 40") if english else ("第 10 年", "第 20 年", "第 30 年", "第 40 年")
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 50
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 6), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="stairfields", id="stairs-diagram", box=[60, top, 1160, 654 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (210, 270, 340, 420))]),
+        _group("footer", (56, 666, 900, 36), _text(60, 692, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_terrace_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import random  # noqa: PLC0415
+
+    import terrace_shapes as tr  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 160 if len(title) == 1 else 232
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row, q = Print(), (700 - top) / 3, random.Random(9)  # one field for each point: water, rice, harvest
+    for i in range(len(points)):
+        y = top + row * i + row * 0.24
+        deep = row * 0.40
+        paper.fill([(92, y), (344, y), (366, y + deep), (60, y + deep)], tr.GRASS)
+        paper.fill([(99, y + 6), (336, y + 6), (350, y + deep - 5), (77, y + deep - 5)], (tr.WATER_PALE, tr.WATER, tr.GOLD)[i])
+        tr._bank(paper, 60, y + deep, 306, row * 0.24, q)
+        for line in range(2 if i else 0):
+            for c in range(9):
+                tr.seedling(paper, 104 + c * 27 - line * 9, y + deep * (0.46 + 0.36 * line), 20 + 14 * i, color=tr.RICE_DARK if i == 1 else tr.GOLD_DARK, seed=i * 40 + line * 9 + c)
+        if i == 0:
+            tr.farmer(paper, 212, y + deep * 0.62, row / 150, water=tr.mix(tr.WATER, tr.INK, 0.18))
+    tr.tidy(paper)
+    parts.append(_group("back-fields", (50, top - 14, 330, 722 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 770, 32, max_lines=2)
+        first = top + row * (i + 0.5) + 19 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (416, first - 36, 788, 44 * len(lines) + 6), _text_lines(420, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -6835,6 +6912,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "alpine": (_flagship_alpine_cover, _flagship_alpine_data, _flagship_alpine_media),
     "cake": (_flagship_cake_cover, _flagship_cake_data, _flagship_cake_media),
     "matchstick": (_flagship_matchstick_cover, _flagship_matchstick_data, _flagship_matchstick_media),
+    "terrace": (_flagship_terrace_cover, _flagship_terrace_data, _flagship_terrace_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
