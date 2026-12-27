@@ -161,6 +161,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "paddies", "box": [...], "count": 40, "done": 31}   # one field is one, up to 100, from the top row down; those not done yet lie dry
     {"material": "stairfields", "box": [...], "focus": 4, "unit": "斤", "items": [{"name": "第 10 年", "value": 210}, …]}   # 2–6 steps cut into a hill, each exactly as high as its number
     {"material": "cascade", "box": [...], "focus": 4, "unit": "%", "items": [{"name": "山泉", "value": 100}, …]}   # 2–5 levels: the water falling over each bank is exactly as wide as its number
+    {"material": "openfans", "box": [...], "focus": 4, "unit": "把", "items": [{"name": "2022", "value": 1200}, …]}   # 2–5 folding fans, each opened exactly as far as its number; the largest is half a circle
+    {"material": "pleats", "box": [...], "count": 36, "done": 28}   # one pleat of a big fan is one, 2–100, from the left; those not done yet are bare paper
+    {"material": "foldscreen", "box": [...], "focus": 3, "items": ["裁纸", "折纸", …]}   # 2–6 panels of a folding screen, one after another; the one that matters is painted
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -3480,6 +3483,81 @@ def draw_cascade(s: Sheet) -> None:
         s.text(x + w - right + 26, mid + big * 0.36, word, big, s.accent if i == focus else s.theme.text, 900)
 
 
+# ---------------------------------------------------------------- folding fans
+
+
+def draw_openfans(s: Sheet) -> None:
+    """Which is more: folding fans in a row, each opened exactly as far as its number; the largest is half a circle."""
+    import fan_shapes as fn  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 5, "把")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.7
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    if max(*(text_width(name, size, bold=True) for name in names), *(text_width(word, big, bold=True) for word in words)) > step - 14:
+        raise TextureError("名字或数字比一把扇子还宽，会叠在一起；写短一些，或者把 box 放宽")
+    room = big * 1.35 + size * 1.7
+    r = min(step * 0.47, (h - room) / 1.12)
+    top = y + (h - room - r * 1.12) / 2
+    paper = Print()
+    try:
+        fn.fans(paper, values, (x, top, w, r * 1.12), focus=focus, ground=s.theme.bg)
+    except fn.FanError as error:
+        raise TextureError(str(error)) from error
+    fn.tidy(paper)
+    s.parts += paper.paths()
+    for i, (name, word) in enumerate(zip(names, words), 1):
+        mid = x + step * (i - 0.5)
+        s.text(mid, top + r * 1.12 + big * 1.15, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, top + r * 1.12 + big * 1.35 + size * 1.15, name, size, s.theme.text, 700, "middle")
+
+
+def draw_pleats(s: Sheet) -> None:
+    """Something to count one by one: one pleat of a big fan is one; what is not done yet is bare paper."""
+    import fan_shapes as fn  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count = s.raw.get("count")
+    done = s.raw.get("done", count)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, done)) or not 2 <= count <= 100 or not 0 <= done <= count:
+        raise TextureError("count 是一共几折（2–100），done 是画好几折，都要是整数")
+    paper = Print()
+    try:
+        fn.pleated(paper, count, done, s.box)
+    except fn.FanError as error:
+        raise TextureError(str(error)) from error
+    fn.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_foldscreen(s: Sheet) -> None:
+    """One after another: a folding screen, one panel for each step, the one that matters painted."""
+    import fan_shapes as fn  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 32, 24, 48)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6 or not all(isinstance(item, str) and item.strip() for item in items):
+        raise TextureError("items 要是 2–6 扇，每扇一句短话")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(items)):
+        raise TextureError("focus 是第几扇，从 1 数起")
+    if max(text_width(item, size, bold=True) for item in items) > s.box[2] / len(items) * 0.80:
+        raise TextureError("字比一扇屏风还宽；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        faces = fn.screen(paper, len(items), s.box, focus=focus)
+    except fn.FanError as error:
+        raise TextureError(str(error)) from error
+    fn.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((x, y, w, h), item) in enumerate(zip(faces, items), 1):
+        color = fn.CREAM if i == focus else fn.INK
+        s.text(x + w / 2, y + h * 0.36, str(i), size * 1.9, color, 900, "middle")
+        s.text(x + w / 2, y + h * 0.36 + size * 1.9, item, size, color, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -6551,6 +6629,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "wedges": draw_wedges, "sponge": draw_sponge, "candles": draw_candles,
     "burnt": draw_burnt, "matchbox": draw_matchbox, "kindle": draw_kindle,
     "paddies": draw_paddies, "stairfields": draw_stairfields, "cascade": draw_cascade,
+    "openfans": draw_openfans, "pleats": draw_pleats, "foldscreen": draw_foldscreen,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -6644,6 +6723,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "paddies": ("四十块田，种上了三十一块", {'count': 40, 'done': 31, 'box': [240, 50, 800, 620]}),
     "stairfields": ("一亩收多少斤", {'focus': 4, 'box': [60, 80, 1160, 580], 'items': [{'name': '第 10 年', 'value': 210}, {'name': '第 20 年', 'value': 270}, {'name': '第 30 年', 'value': 340}, {'name': '第 40 年', 'value': 420}]}),
     "cascade": ("一股水走到最后还剩两成", {'focus': 4, 'unit': '%', 'box': [100, 60, 1080, 600], 'items': [{'name': '山泉', 'value': 100}, {'name': '秧田', 'value': 76}, {'name': '大田', 'value': 48}, {'name': '鱼塘', 'value': 20}]}),
+    "openfans": ("四年里卖掉的扇子", {'focus': 4, 'box': [60, 120, 1160, 480], 'items': [{'name': '2022', 'value': 1200}, {'name': '2023', 'value': 1900}, {'name': '2024', 'value': 2600}, {'name': '2025', 'value': 3400}]}),
+    "pleats": ("三十六折，画好了二十八折", {'count': 36, 'done': 28, 'box': [180, 80, 920, 560]}),
+    "foldscreen": ("四步，要紧的是第三步", {'focus': 3, 'box': [140, 100, 1000, 520], 'items': ['裁纸', '折纸', '穿骨', '上画']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [

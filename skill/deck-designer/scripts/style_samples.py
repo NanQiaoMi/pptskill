@@ -6859,6 +6859,87 @@ def _flagship_terrace_media(style: dict[str, Any], sample: SampleContent) -> str
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_fan_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import fan_shapes as fn  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p = _palette(style)
+    for size, rows in ((108, 2), (84, 2), (68, 3), (54, 4), (44, 5), (36, 7)):
+        title = _wrap_text(sample.title, 560, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 560, size, max_lines=rows)
+    step, subtitle = size * 1.2, _wrap_text(sample.subtitle, 520, 28, max_lines=2)
+    first = 60 + size * 0.95
+    below = first + step * (len(title) - 1) + size * 0.34 + 44
+    fan = fn.spread(1010, 700, 540, 0.86, 26)  # the right end leaves the page
+    paper = Print()
+    fn.shade(paper, fan)
+    fn.ribs(paper, fan)
+    fn.leaf(paper, fan)
+    fn.sun(paper, fan, 0.60, 0.68, 0.22)
+    fn.ranges(paper, fan)
+    fn.waves(paper, fan)
+    fn.on_leaf(paper, fan, fn.crane(), 0.36, 0.66, 0.18)
+    fn.on_leaf(paper, fan, fn.crane(), 0.20, 0.52, 0.13)
+    fn.guards(paper, fan)
+    page = Print()
+    for color, shapes in paper.layers:
+        fn.crop(page, shapes, color)
+    fn.tidy(page)
+    parts = [
+        _group("back-fan", (0, 0, 1280, 720), "\n".join(page.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 600, step * (len(title) - 1) + size * 1.34), _text_lines(60, first, size, p["text"], title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 30, 560, 40 * len(subtitle) + 4), _text_lines(62, below, 28, p["text"], subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_fan_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "A fan is open as far as its number. Sample figures" if english else "扇子打开多大，数就多大；示例数据，仅用于比较风格"
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 60
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 6), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="openfans", id="fans-diagram", box=[50, top, 1180, 640 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(("2022", "2023", "2024", "2025"), (1200, 1900, 2600, 3400))]),
+        _group("footer", (56, 666, 900, 36), _text(60, 692, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_fan_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import fan_shapes as fn  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 150 if len(title) == 1 else 222
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row = Print(), (700 - top) / 3  # one fan for each point: a sun, waves, a crane
+    r = min(142, row * 0.80)
+    for i in range(len(points)):
+        fan = fn.spread(210, top + row * i + row * 0.5 + r * 0.44, r, 0.94, 14)
+        fn.shade(paper, fan, by=(7, 9))
+        fn.ribs(paper, fan)
+        fn.leaf(paper, fan, (fn.TEAL, fn.RIB, "#3B5B45")[i])
+        if i == 0:
+            fn.sun(paper, fan, 0.5, 0.55, 0.26)
+        elif i == 1:
+            fn.waves(paper, fan, 3, 9, size=0.17, dark=fn.RIB)
+        else:
+            fn.on_leaf(paper, fan, fn.crane(), 0.52, 0.48, 0.34)
+        fn.guards(paper, fan)
+    fn.tidy(paper)
+    parts.append(_group("back-fans", (40, top - 14, 350, 722 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 770, 32, max_lines=2)
+        first = top + row * (i + 0.5) + 11 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (426, first - 36, 788, 44 * len(lines) + 6), _text_lines(430, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -6913,6 +6994,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "cake": (_flagship_cake_cover, _flagship_cake_data, _flagship_cake_media),
     "matchstick": (_flagship_matchstick_cover, _flagship_matchstick_data, _flagship_matchstick_media),
     "terrace": (_flagship_terrace_cover, _flagship_terrace_data, _flagship_terrace_media),
+    "fan": (_flagship_fan_cover, _flagship_fan_data, _flagship_fan_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

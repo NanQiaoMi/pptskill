@@ -74,6 +74,7 @@ FLAGSHIP_NAMES = (
     "cake",
     "matchstick",
     "terrace",
+    "fan",
 )
 
 LEGACY_NAMES = (
@@ -761,6 +762,20 @@ EXPECTED_FLAGSHIP = {
         "cjk": "Noto Serif SC",
         "motion": "claude",
         "dna_doc": "references/styles/terrace.md",
+    },
+    "fan": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#EDE0C6",
+        "text": "#17404A",
+        "muted": "#4C5F5E",
+        "accent": "#B5321F",
+        "surface": "#F7EDD6",
+        "border": "#54230F",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/fan.md",
     },
     "ink-space": {
         "visual_style": "ink-notes",
@@ -1464,6 +1479,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "cake": False,
         "matchstick": False,
         "terrace": False,
+        "fan": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,
