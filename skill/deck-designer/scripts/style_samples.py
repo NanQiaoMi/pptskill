@@ -7654,6 +7654,73 @@ def _flagship_harbor_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_lantern_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import lantern_shapes as ln  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    for size, rows in ((108, 2), (88, 2), (68, 3), (54, 4), (44, 5), (36, 7)):
+        title = _wrap_text(sample.title, 470, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 470, size, max_lines=rows)
+    step, subtitle = size * 1.17, _wrap_text(sample.subtitle, 470, 28, max_lines=2)
+    first = 70 + size * 0.86
+    below = first + step * (len(title) - 1) + size * 0.34 + 42
+    paper, lamps = Print(), ((640, 206, 0.78), (806, 276, 1.10), (1006, 196, 0.86), (1168, 300, 1.0))
+    paper.rect(0, 0, 1280, 720, ln.NIGHT)
+    ln.moon(paper, 890, 300, 320)
+    ln.street(paper, 560)
+    ln.water(paper, 556, [(x, k) for x, _, k in lamps])
+    for x, y, k in lamps:
+        paper.rect(x - 1.6, 0, 3.2, y - 66 * k, ln.ROPE)
+        ln.lamp(paper, x, y, k)
+    ln.tidy(paper)
+    parts = [
+        _group("back-street", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 500, step * (len(title) - 1) + size * 1.34), _text_lines(60, first, size, ln.CREAM, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 30, 500, 40 * len(subtitle) + 4), _text_lines(62, below, 28, ln.CREAM, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_lantern_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "A string is as long as its number. Sample figures" if english else "一串多长，数就多大；示例数据，仅用于比较风格"
+    names = ("Before", "Year 1", "Year 2", "Year 3") if english else ("开街前", "第一年", "第二年", "第三年")
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 46
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 2), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="lampstrings", id="strings-diagram", box=[110, top + 14, 1060, 636 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (9, 14, 23, 41))]),
+        _group("footer", (56, 666, 900, 36), _text(60, 692, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_lantern_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import lantern_shapes as ln  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 150 if len(title) == 1 else 222
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row = Print(), (690 - top) / 3  # one lantern of its own kind for each point
+    k = min(0.80, (row - 22) / 194)
+    for i, draw in enumerate((ln.lamp, ln.palace, ln.melon)[: len(points)]):
+        draw(paper, 146, top + row * (i + 0.5) - 25 * k, k)
+        if i:
+            paper.rect(260, top + row * i, 960, 2, p["border"])
+    ln.tidy(paper)
+    parts.append(_group("back-lamps", (52, top - 6, 1172, 700 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 940, 34, max_lines=2)
+        first = top + row * (i + 0.5) + 8 - 23 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (256, first - 38, 962, 46 * len(lines) + 6), _text_lines(260, first, 34, p["text"], lines, line_step=46, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -7719,6 +7786,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "flapboard": (_flagship_flapboard_cover, _flagship_flapboard_data, _flagship_flapboard_media),
     "tangram": (_flagship_tangram_cover, _flagship_tangram_data, _flagship_tangram_media),
     "harbor": (_flagship_harbor_cover, _flagship_harbor_data, _flagship_harbor_media),
+    "lantern": (_flagship_lantern_cover, _flagship_lantern_data, _flagship_lantern_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

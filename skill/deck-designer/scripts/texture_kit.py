@@ -194,6 +194,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "harborstacks", "box": [...], "focus": 4, "unit": "箱", "items": [{"name": "第一年", "value": 420}, …]}   # 2–7 piles of containers, each exactly as high as its number
     {"material": "harboryard", "box": [...], "count": 40, "lit": 37}   # one container is one, up to 100; the first "lit" are here, of the rest only the marked place is left
     {"material": "harborroute", "box": [...], "focus": 3, "items": ["装箱", "上船", "过海", "到港"]}   # 2–6 steps along the water, a buoy for each, the ship at "focus"
+    {"material": "lampstrings", "box": [...], "focus": 4, "unit": "家", "items": [{"name": "第一年", "value": 14}, …]}   # 2–7 strings of lanterns, each exactly as long as its number
+    {"material": "lampwall", "box": [...], "count": 48, "lit": 41}   # one lantern is one, up to 100; the first "lit" are burning, the others are dark
+    {"material": "lamprope", "box": [...], "focus": 3, "items": ["修", "通", "挂", "开"]}   # 2–6 steps on one line, a lantern for each, lit as far as "focus"
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -4342,6 +4345,78 @@ def draw_harborroute(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- an old street at night
+
+
+def draw_lampstrings(s: Sheet) -> None:
+    """Which is more: one string of lanterns for every number, exactly as long as it."""
+    import lantern_shapes as ln  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "串")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    if max(*(text_width(name, size, bold=True) for name in names), *(text_width(word, big, bold=True) for word in words)) > step - 12:
+        raise TextureError("名字或数字比一串灯笼的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = ln.strings(paper, values, (x, y + size * 1.6, w, h - size * 1.6 - big * 1.35), focus=focus)
+    except ln.LanternError as error:
+        raise TextureError(str(error)) from error
+    ln.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, at), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, y + size, name, size, s.theme.text, 700, "middle")
+        s.text(mid, at + big * 1.05, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+
+
+def draw_lampwall(s: Sheet) -> None:
+    """How many out of how many: one lantern is one, those that are out hang there dark."""
+    import lantern_shapes as ln  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几盏（1–100），lit 是亮着的几盏，都要是整数")
+    paper = Print()
+    try:
+        ln.wall(paper, count, lit, s.box)
+    except ln.LanternError as error:
+        raise TextureError(str(error)) from error
+    ln.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_lamprope(s: Sheet) -> None:
+    """In which order: a lantern for every step on one line, lit as far as we have come."""
+    import lantern_shapes as ln  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 盏，每盏一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一盏都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是亮到第几盏，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一盏灯的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = ln.rope(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except ln.LanternError as error:
+        raise TextureError(str(error)) from error
+    ln.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -7424,6 +7499,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "flapstrips": draw_flapstrips, "flapwall": draw_flapwall, "flaptable": draw_flaptable,
     "tangramshare": draw_tangramshare, "tangrambars": draw_tangrambars, "tangramcount": draw_tangramcount,
     "harborstacks": draw_harborstacks, "harboryard": draw_harboryard, "harborroute": draw_harborroute,
+    "lampstrings": draw_lampstrings, "lampwall": draw_lampwall, "lamprope": draw_lamprope,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -7550,6 +7626,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "harborstacks": ("四年各发了多少箱", {'focus': 4, 'box': [110, 40, 1060, 640], 'items': [{'name': '第一年', 'value': 420}, {'name': '第二年', 'value': 980}, {'name': '第四年', 'value': 1900}, {'name': '第六年', 'value': 3600}]}),
     "harboryard": ("四十箱，到了三十七箱", {'count': 40, 'lit': 37, 'box': [200, 40, 880, 640]}),
     "harborroute": ("一箱货走到第三步", {'focus': 3, 'box': [60, 180, 1160, 360], 'items': ['装箱', '上船', '过海', '到港']}),
+    "lampstrings": ("夜里开门的店，四年各几家", {'focus': 4, 'box': [110, 40, 1060, 640], 'items': [{'name': '开街前', 'value': 9}, {'name': '第一年', 'value': 14}, {'name': '第二年', 'value': 23}, {'name': '第三年', 'value': 41}]}),
+    "lampwall": ("四十八盏，亮着四十一盏", {'count': 48, 'lit': 41, 'box': [260, 40, 760, 640]}),
+    "lamprope": ("一条街亮到第三步", {'focus': 3, 'box': [60, 150, 1160, 420], 'items': ['修屋顶', '接电线', '挂灯笼', '开门']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
