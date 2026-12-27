@@ -137,6 +137,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "tubes", "box": [...], "focus": 2, "items": [{"name": "面档", "value": 460, "goal": 500}, …]}   # 2–6 neon tubes as long as their goals, lit as far as was reached; the rest is grey glass
     {"material": "nightline", "box": [...], "unit": "小时", "items": [{"name": "串最忙", "value": 3, "shape": "skewers"}, {"name": "收摊", "value": 1, "shape": "cat", "off": true}, …]}   # one neon tube through 2–6 spells of time; equal glass is equal time; shapes: bulb pot skewers bowl cup cat hill
     {"material": "signs", "box": [...], "count": 48, "done": 36}   # one small neon sign is one, up to 60; those without current are grey glass
+    {"material": "trays", "box": [...], "focus": 1, "unit": "人", "items": [{"name": "桥头街", "value": 96}, {"name": "镇外", "value": 18}, …]}   # 2–5 whole numbers as round bamboo trays: one end sticking out round the edge is one, every tenth is dark
+    {"material": "baskets", "box": [...], "unit": "天", "items": [{"name": "打桥墩", "value": 6}, {"name": "铺桥面", "value": 14}, …]}   # 2–4 whole numbers as baskets of one width: one round of weaving is one, so the height is the number
+    {"material": "mats", "box": [...], "unit": "户", "items": [{"name": "去年", "value": 12}, {"name": "今年", "value": 31}, …]}   # 2–4 whole numbers as flat woven pieces of one height: one upright strip is one, so the width is the number
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -2624,6 +2627,126 @@ def draw_signs(s: Sheet) -> None:
     paper = ns.Lit()
     sign.hang(paper)
     s.parts += paper.paths()
+
+
+# ---------------------------------------------------------------- bamboo strips, counted
+
+
+def _basketry_items(s: Sheet, low: int, high: int, most: int, what: str) -> tuple[list[tuple[str, int]], int | None, float]:
+    items, focus = s.raw.get("items"), s.raw.get("focus")
+    if not isinstance(items, list) or not 2 <= len(items) <= most:
+        raise TextureError(f"items 要是 2–{most} 项，每项有 name 和 value")
+    pairs = [(name, value[0]) for name, value in (_strip_label(item, ("value",), "items") for item in items)]
+    if any(not isinstance(v, int) or not low <= v <= high for _, v in pairs):
+        raise TextureError(f"{what}，value 要是 {low}–{high} 的整数；数太大就写明一根代表几个")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(pairs)):
+        raise TextureError("focus 是第几项，从 1 数起")
+    return pairs, focus, s.number("size", 28, 24, 40)
+
+
+def _basketry_words(s: Sheet, pairs: list[tuple[str, int]], size: float) -> tuple[list[str], list[float]]:
+    from page_visuals import text_width  # noqa: PLC0415
+
+    unit = str(s.raw.get("unit") or "")
+    words = [f"{_amount(v)}{' ' + unit if unit else ''}" for _, v in pairs]
+    return words, [max(text_width(word, size * 1.6, bold=True), text_width(name, size, bold=True)) for word, (name, _) in zip(words, pairs)]
+
+
+def _basketry_row(s: Sheet, things: list[float], words: list[float]) -> list[float]:
+    """The middle of each thing in a row, or an explanation why they do not fit."""
+    x, _, w, _ = s.box
+    wide = [max(a, b) for a, b in zip(things, words)]
+    room = w - sum(wide)
+    if room < 20 * (len(wide) - 1):
+        raise TextureError("名字太长或 box 太窄，几件挤在一起；写短一些，或者把 box 放宽")
+    gap = min(90.0, room / (len(wide) - 1))
+    left, out = x + (room - gap * (len(wide) - 1)) / 2, []
+    for one in wide:
+        out.append(left + one / 2)
+        left += one + gap
+    return out
+
+
+def draw_trays(s: Sheet) -> None:
+    """A few numbers as round bamboo trays: one end sticking out round the edge is one, and the width follows."""
+    import basket_shapes as bs  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    pairs, focus, size = _basketry_items(s, 8, 120, 5, "匾边一个篾头是一个")
+    words, wide = _basketry_words(s, pairs, size)
+    x, y, w, h = s.box
+    values = [v for _, v in pairs]
+    room, across = h - size * 3.6, w - 24 * (len(pairs) - 1) - 34 * len(pairs)
+    unit = min(3.2, (room - 34) / 2 / max(values), across / 2 / sum(values))
+    if unit * min(values) < 14 or unit < 1.2:
+        raise TextureError("最小的匾太小，编纹看不清；放大 box，少放几项，或者写明一个篾头代表几个")
+    middles = _basketry_row(s, [2 * unit * v + 34 for v in values], wide)
+    paper, layers, foot = Print(), bs.Layers(4), y + room
+    for i, (at, v) in enumerate(zip(middles, values), 1):
+        paper.fill(circle(at + 7, foot - 17 - unit * v + 10, unit * v + 8, 72), bs.SHADE)
+        bs.tray(layers, at, foot - 17 - unit * v, v, unit, seed=i, tip="fresh" if focus in (None, i) else "weft")
+    layers.onto(paper)
+    s.parts += paper.paths()
+    for i, (at, word, (name, _)) in enumerate(zip(middles, words, pairs), 1):
+        s.text(at, foot + size * 1.9, word, size * 1.6, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(at, foot + size * 3.25, name, size, s.theme.text, 700, "middle")
+
+
+def draw_baskets(s: Sheet) -> None:
+    """A few numbers as baskets of one width: each round is one, so the basket is as high as its number."""
+    import basket_shapes as bs  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    pairs, focus, size = _basketry_items(s, 1, 40, 4, "一圈是一个")
+    words, wide = _basketry_words(s, pairs, size)
+    x, y, w, h = s.box
+    most = max(v for _, v in pairs)
+    room, mouth = h - size * 4.2, min(170.0, (w - 40 * (len(pairs) - 1)) / len(pairs) / 2.24, h * 0.26)
+    pitch = min(26.0, (room - mouth * 0.95) / 0.906 / (most + 1.5))
+    if mouth < 60 or pitch < 5.5:
+        raise TextureError("box 太小，一圈一圈看不清；放大一些，少放几项，或者写明一圈代表几个")
+    middles = _basketry_row(s, [2.24 * mouth] * len(pairs), wide)
+    paper, layers, foot = Print(), bs.Layers(3), y + h - size * 1.9 - mouth * 0.42
+    made = []
+    for i, (at, (_, v)) in enumerate(zip(middles, pairs), 1):
+        made.append(bs.Basket(at, foot, mouth * 0.80, mouth, pitch, v, 32, full=max(most, 6), fresh=range(v) if i == focus else (), fine=False))
+        paper.fill([(at + mouth * 0.06 + (a - at) * 1.0, foot + 6 + (b - foot) * 0.42) for a, b in circle(at, foot, mouth * 1.02, 60)], bs.SHADE)
+    for one in made:
+        one.floor(layers)
+        bs.finished(layers, one)
+    layers.onto(paper)
+    s.parts += paper.paths()
+    for i, (at, word, one, (name, _)) in enumerate(zip(middles, words, made, pairs), 1):
+        top = one.at(one.radius(one.top), -math.pi / 2, one.top + pitch * 1.5)[1]
+        s.text(at, top - size * 0.5, word, size * 1.6, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(at, y + h - size * 0.35, name, size, s.theme.text, 700, "middle")
+
+
+def draw_mats(s: Sheet) -> None:
+    """A few numbers as flat pieces of one height: one upright strip is one, so a piece is as wide as its number."""
+    import basket_shapes as bs  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    pairs, focus, size = _basketry_items(s, 2, 80, 4, "一根竖篾是一个")
+    words, wide = _basketry_words(s, pairs, size)
+    x, y, w, h = s.box
+    values, high = [v for _, v in pairs], min(420.0, (h - size * 4.0) * 0.86)
+    pitch = min(26.0, (w - 30 * (len(pairs) - 1)) / (sum(values) + 0.7 * len(values)))
+    if pitch < 6 or high < 110:
+        raise TextureError("box 太小，一根一根看不清；放大一些，少放几项，或者写明一根代表几个")
+    middles = _basketry_row(s, [pitch * (v + 0.7) for v in values], wide)
+    paper, layers, top = Print(), bs.Layers(4), y + (h - high - size * 4.0) / 2 + size * 2.4
+    rows = max(3, round(high / max(pitch * 1.9, 30)))
+    out = high / rows / 2
+    for i, (at, v) in enumerate(zip(middles, values), 1):
+        left = at - pitch * v / 2
+        paper.rect(left + 8, top + 8, pitch * v, high, bs.SHADE)
+        bs.mat(layers, left, top, v, pitch, rows, height=high / rows, fresh=range(v) if i == focus else (), seed=i)
+    layers.onto(paper)
+    s.parts += paper.paths()
+    for i, (at, word, (name, _)) in enumerate(zip(middles, words, pairs), 1):
+        s.text(at, top - out - size * 0.55, word, size * 1.6, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(at, top + high + out + size * 1.45, name, size, s.theme.text, 700, "middle")
 
 
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
@@ -5689,6 +5812,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "scissor": draw_scissor, "ridges": draw_ridges, "calm": draw_calm, "core": draw_core, "slices": draw_slices, "isometric": draw_isometric, "dimension": draw_dimension, "rays": draw_rays, "seats": draw_seats, "heap": draw_heap, "gauge": draw_gauge, "peaks": draw_peaks, "river": draw_river, "track": draw_track, "merge": draw_merge, "bricks": draw_bricks, "level": draw_level, "panes": draw_panes, "window": draw_window, "panels": draw_panels, "burst": draw_burst, "patches": draw_patches, "darn": draw_darn, "leaves": draw_leaves, "plant": draw_plant, "glyph_count": draw_glyph_count, "glyph_giant": draw_glyph_giant, "drops": draw_drops, "seal": draw_seal, "overprint": draw_overprint,
     "gearing": draw_gearing, "drivetrain": draw_drivetrain, "handsweep": draw_handsweep,
     "tubes": draw_tubes, "nightline": draw_nightline, "signs": draw_signs,
+    "trays": draw_trays, "baskets": draw_baskets, "mats": draw_mats,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -5758,6 +5882,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "tubes": ("面档快坐满了", {'focus': 2, 'box': [80, 100, 1120, 520], 'items': [{'name': '粥档', 'value': 240, 'goal': 500}, {'name': '面档', 'value': 460, 'goal': 500}, {'name': '烤串', 'value': 340, 'goal': 500}, {'name': '糖水', 'value': 180, 'goal': 500}]}),
     "nightline": ("七个钟头里，三个在烤串", {'unit': '小时', 'focus': 3, 'box': [60, 120, 1160, 480], 'items': [{'name': '开灯', 'value': 1, 'shape': 'bulb'}, {'name': '先上粥', 'value': 1, 'shape': 'pot'}, {'name': '串最忙', 'value': 3, 'shape': 'skewers'}, {'name': '来碗面', 'value': 2, 'shape': 'bowl'}, {'name': '收摊', 'value': 1, 'shape': 'cat', 'off': True}]}),
     "signs": ("四十八块招牌，亮着三十六块", {'count': 48, 'done': 36, 'box': [200, 40, 880, 640]}),
+    "trays": ("四条街来的人", {'focus': 1, 'box': [60, 60, 1160, 600], 'items': [{'name': '桥头街', 'value': 96}, {'name': '河东巷', 'value': 52}, {'name': '新小区', 'value': 34}, {'name': '镇外', 'value': 18}]}),
+    "baskets": ("三段工期", {'focus': 2, 'unit': '天', 'box': [90, 40, 1100, 640], 'items': [{'name': '打桥墩', 'value': 6}, {'name': '铺桥面', 'value': 14}, {'name': '装栏杆', 'value': 4}]}),
+    "mats": ("两年入社的户数", {'focus': 2, 'unit': '户', 'box': [100, 60, 1080, 600], 'items': [{'name': '去年', 'value': 12}, {'name': '今年', 'value': 31}]}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [

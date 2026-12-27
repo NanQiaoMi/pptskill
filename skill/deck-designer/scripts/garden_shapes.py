@@ -201,7 +201,7 @@ def _visitor(umbrella: bool = True) -> Pieces:
     return out
 
 
-THINGS: dict[str, Callable[..., Pieces]] = {"pavilion": _pavilion, "rock": _rock, "bamboo": _bamboo, "plantain": _plantain, "pine": _pine, "lotus": _lotus, "bridge": _bridge, "visitor": _visitor}
+THINGS: dict[str, Callable[..., Pieces]] = {"pavilion": _pavilion, "rock": _rock, "canes": _bamboo, "plantain": _plantain, "pine": _pine, "lotus": _lotus, "bridge": _bridge, "visitor": _visitor}
 
 
 @cache
@@ -306,7 +306,7 @@ def scene(paper: Print, name: str, x: float, y: float, r: float, seed: int = 5) 
         crop(paper, [_oval(x + q.uniform(-1, 1) * r, y + q.uniform(line + 0.05, 1) * r, q.uniform(8, 30) * size, 1.2, sides=12) for _ in range(20)], SHINE, box)
     if name == "grove":
         for a, k, high, lean, s in ((-0.42, 1.0, 300, -30, 1), (0.02, 1.12, 300, 24, 2), (0.40, 0.95, 300, 40, 4)):
-            stand("bamboo", a, 0.95, k, high, lean, s, 11)
+            stand("canes", a, 0.95, k, high, lean, s, 11)
     elif name == "yard":
         stand("plantain", -0.34, 0.86, 1.02, 3)
         stand("rock", 0.44, 0.90, 0.62)
@@ -316,7 +316,7 @@ def scene(paper: Print, name: str, x: float, y: float, r: float, seed: int = 5) 
     elif name == "bridge":
         mirrored(paper, "bridge", x - 0.02 * r, y + 0.34 * r, 0.98 * size, box)
         stand("lotus", -0.10, 0.74, 1.35, 3, 6, 170)
-        stand("bamboo", 0.86, 0.30, 0.9, 230, -40, 6, 8)
+        stand("canes", 0.86, 0.30, 0.9, 230, -40, 6, 8)
     else:
         mirrored(paper, "pavilion", x - 0.24 * r, y + 0.35 * r, 0.98 * size, box)
         stand("pine", 0.56, 0.44, 0.86)
@@ -399,11 +399,11 @@ def passage(paper: Print, distances: Sequence[float], x: float, y: float, r: flo
             put(paper, "plantain", c - near + 74 * k * before, stand + 10 * k, 1.10 * m, box, 8)
         elif i % 3 == 2:
             put(paper, "rock", c + near - 78 * k * before, stand + 8 * k, 1.06 * m, box)
-            put(paper, "bamboo", c - near + 45 * k * before, stand + 6 * k, 1.13 * m, box, 330, 26, 8, 9)
-            put(paper, "bamboo", c - near + 78 * k * before, stand + 10 * k, 1.03 * m, box, 280, 30, 9, 9)
+            put(paper, "canes", c - near + 45 * k * before, stand + 6 * k, 1.13 * m, box, 330, 26, 8, 9)
+            put(paper, "canes", c - near + 78 * k * before, stand + 10 * k, 1.03 * m, box, 280, 30, 9, 9)
         else:
             put(paper, "plantain", c - near + 88 * k * before, stand + 8 * k, 1.06 * m, box, 5)
-            put(paper, "bamboo", c + near - 68 * k * before, stand + 4 * k, 1.20 * m, box, 300, -30, 3, 9)
+            put(paper, "canes", c + near - 68 * k * before, stand + 4 * k, 1.20 * m, box, 300, -30, 3, 9)
         if visitor and i == 1:
             put(paper, "visitor", a - 6 * k, stand + 6 * k, 0.96 * m, box)
     pierced(paper, _rect(box[0] - 1, box[1] - 1, box[2] + 2, box[3] + 1), [opening("moon", x, y, r)], wall)

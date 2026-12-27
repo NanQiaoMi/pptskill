@@ -6308,6 +6308,72 @@ def _flagship_neon_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_bamboo_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import basket_shapes as bs  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    for size, rows in ((96, 2), (76, 3), (60, 4), (50, 5), (42, 6)):
+        title = _wrap_text(sample.title, 500, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 500, size, max_lines=rows)
+    step, subtitle = size * 1.28, _wrap_text(sample.subtitle, 470, 28, max_lines=2)
+    first = 312 - (step * (len(title) - 1) + 44 + 40 * len(subtitle)) / 2 + size * 0.40
+    below = first + step * (len(title) - 1) + size * 0.4 + 52
+    paper = Print()
+    bs.unfinished(paper, 900, 590)
+    parts = [
+        _group("back-basket", (0, 40, 1280, 660), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (56, first - size, 540, step * (len(title) - 1) + size * 1.4), _text_lines(60, first, size, bs.CREAM, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (56, below - 32, 540, 40 * len(subtitle) + 4), _text_lines(62, below, 28, bs.SPROUT, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document({**style, "palette": {**style["palette"], "bg": bs.NIGHT}}, sample, "cover", "\n".join(parts))
+
+
+def _flagship_bamboo_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "One end round the edge is one, every tenth is dark. Sample figures" if english else "匾边一个篾头是一个，每满十个染深一个；示例数据，仅用于比较风格"
+    names = ("Bridge St", "East Lane", "New Block", "Outside") if english else ("桥头街", "河东巷", "新小区", "镇外")
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 60
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 12), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="trays", id="trays-diagram", box=[60, top, 1160, 650 - top], focus=1, items=[{"name": n, "value": v} for n, v in zip(names, (96, 52, 34, 18))]),
+        _group("footer", (56, 664, 900, 36), _text(60, 690, 22, p["muted"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_bamboo_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import basket_shapes as bs  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 176 if len(title) == 1 else 246
+    step = (690 - top) / 3
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 16), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, layers, x = Print(), bs.Layers(5), 60 + step / 2
+    r = step / 2 - 10
+    for i in range(len(points)):  # one thing for each point: a tray, a basket, a sieve
+        y = top + step * (i + 0.5)
+        if i == 0:
+            bs.tray(layers, x, y, 24, (r - 8) / 24, seed=2)
+        elif i == 1:
+            bs.finished(layers, bs.Basket(x, y + r * 0.62, r * 0.66, r * 0.86, r * 0.115, 9, 24, fresh=(6, 7, 8), fine=False, tilt=28))
+        else:
+            for a, b in bs.sieve(layers, x, y, 1, r * 0.60):
+                bs.egg(layers, a, b, r * 0.15, 0.5, 2)
+    layers.onto(paper)
+    parts.append(_group("back-ware", (56, top, step + 8, step * len(points)), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 930, 32, max_lines=2)
+        first = top + step * (i + 0.5) + 11 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (256, first - 36, 968, 44 * len(lines) + 6), _text_lines(260, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -6354,6 +6420,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "garden": (_flagship_garden_cover, _flagship_garden_data, _flagship_garden_media),
     "movement": (_flagship_movement_cover, _flagship_movement_data, _flagship_movement_media),
     "neon": (_flagship_neon_cover, _flagship_neon_data, _flagship_neon_media),
+    "bamboo": (_flagship_bamboo_cover, _flagship_bamboo_data, _flagship_bamboo_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
