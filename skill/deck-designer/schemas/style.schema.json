@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "accuracy": {
+              "type": "number"
+            },
             "countdown": {
               "type": "number"
             },

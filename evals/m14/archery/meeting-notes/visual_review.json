@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m32-archery-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-28T09:58:47Z",
+      "reviewer": "agent",
+      "notes": "M32 archery 首轮；作者自评，画的时候按截图和自动检查改过",
+      "input_file": "D:\\2027project\\pptskill\\pptskill\\work\\m32\\archery\\meeting-notes\\validation\\round1.json",
+      "exemplars_used": {
+        "01_cover": "archery/cover-hero",
+        "02_drop": "archery/big-kpi",
+        "03_cause": null,
+        "04_price": "archery/two-column-compare",
+        "05_sync": "archery/big-kpi",
+        "06_todo": null,
+        "07_close": "archery/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先看到，再看到靶心边上那支箭"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左上写字，左下只有几朵小花"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "箭靶与文字左右各占一半"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "96px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红字和箭羽是一路颜色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "只有一支箭，偏出将近一环"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例同一只箭靶"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题先看到，再看到靶心边上那支箭；短板：标题先看到，再看到靶心边上那支箭。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先看到，再看到靶心边上那支箭"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 最大，箭就在靶心旁边"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "靶出血，左边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "靶心落在右边三分之一处"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216 级大数、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红给数和靶纸，绿底上不打架"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "一环是 10%，要读注脚才知道"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "同一只靶放大"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：9% 最大，箭就在靶心旁边；短板：一环是 10%，要读注脚才知道。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 最大，箭就在靶心旁边"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "5,400 最大，两支箭一高一低"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一块，不挤"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两条靶纸偏左，中间空了一块"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "右边三段说明字号相同，层次靠空行"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给一个数"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "靶心在最下面，高就是多，和别处越近越好相反"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "靶条和箭靶同一种"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：5,400 最大，两支箭一高一低；短板：两条靶纸偏左，中间空了一块。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "5,400 最大，两支箭一高一低"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "前三只是空草垛，第四只有靶纸，一眼跳出来"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上面写字，下面一排"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "上面两栏文字和下面四格不对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "屏数 24px，比说明小一号"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红字给 1.8% 和第 4 屏"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "前三屏没有靶子可射，意思到了"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "箭靶与别页同一只"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "第四只远处看得清"
+            }
+          },
+          "overall_note": "均分 4.88。优势：前三只是空草垛，第四只有靶纸，一眼跳出来；短板：上面两栏文字和下面四格不对齐。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "前三只是空草垛，第四只有靶纸，一眼跳出来"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 和一只扎满箭的靶同时看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "靶上四十六支箭，左边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "靶占右半页，左边四行字左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "白羽十支，红羽三十六支"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "落点只为排匀，不代表偏差"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "箭与别页同一种"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：46 和一只扎满箭的靶同时看到；短板：落点只为排匀，不代表偏差。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 和一只扎满箭的靶同时看到"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四只靶一样重，没有特别突出的"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "下半页字多"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "四列各对着自己那只"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、36、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红字给周五前的两人"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "离靶心几环就是几天，要读注脚才懂"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "箭靶与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "人名清楚"
+            }
+          },
+          "overall_note": "均分 4.62。优势：下半页字多；短板：四只靶一样重，没有特别突出的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四只靶一样重，没有特别突出的"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题在左上，箭插在下面"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "箭拔走了，靶面很净"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "与封面同一个位置"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "88px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红给后半句"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四支箭是四件事，靶上还留着这周的孔"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面同一只靶"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题在左上，箭插在下面；短板：标题在左上，箭插在下面。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题在左上，箭插在下面"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.86,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

@@ -144,6 +144,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 - `pencil` 比大小用画材 `pencilbars`（2–7 支竖着的铅笔，有多长数就多大），一共多少、还剩多少用 `pencilrun`（一支笔压在自己原来的轮廓上，用掉一成刨花转一圈），讲先后用 `pencilsteps`（2–6 步，一条线画到重点那步）；其余用普通图表，平涂。
 - `sushi` 比大小用画材 `platestack`（2–7 摞碟子，叠多高数就多大），一共几个、拿了几个用 `beltseats`（一条带子，没碟的位子留一个圈），讲先后用 `beltsteps`（2–6 步，红碟是重点那步）；其余用普通图表，平涂。
 - `hourglass` 比大小用画材 `sandtubes`（2–7 根玻璃管，沙子多高数就多大），一共几份、还剩几份用 `sandglass`（一只沙漏，每层面积一样），讲先后用 `sandsteps`（2–6 步，漏完的、正在漏的、还没漏的）；其余用普通图表，平涂。
+- `archery` 比偏差大小用画材 `targetstrips`（2–7 条靶纸，箭离靶心多远数就多大），一共几次、中了几次用 `targethits`（上靶的和落在草里的都数得出来），讲一轮轮往里收用 `targetsteps`（2–6 步）；其余用普通图表，平涂。
 - `riso-duotone` 每图最多 6 项，重点项印成蓝与珊瑚叠出的深色，其余项印珊瑚网点。
 - `swiss-data` 每张数据页左下角要写来源和口径。
 
