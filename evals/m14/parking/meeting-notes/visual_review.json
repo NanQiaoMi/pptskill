@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m33-parking-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-28T13:18:23Z",
+      "reviewer": "agent",
+      "notes": "M33 parking 首轮；作者自评，画的时候按截图和自动检查改过",
+      "input_file": "D:\\2027project\\pptskill\\pptskill\\work\\m33\\parking\\meeting-notes\\validation\\round1.json",
+      "exemplars_used": {
+        "01_cover": "parking/cover-hero",
+        "02_drop": "parking/big-kpi",
+        "03_cause": null,
+        "04_price": "parking/two-column-compare",
+        "05_sync": "parking/big-kpi",
+        "06_todo": null,
+        "07_close": "parking/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先看到，再看到四个黄框"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左上写字，车位在右"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "两排车位上下对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "82px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "明黄给后半句和四个空位"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四个空位正好四件事"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例同一片停车场"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题先看到，再看到四个黄框；短板：标题先看到，再看到四个黄框。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先看到，再看到四个黄框"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 最大，白车里一个黄框"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一半，留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "车位四个一排，最后一排三个"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "196 级大数、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "黄只给数和空位"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "十一个位空一个，数得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "同一种车和线"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：9% 最大，白车里一个黄框；短板：9% 最大，白车里一个黄框。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 最大，白车里一个黄框"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "5,400 最大，黄车那列短一半"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一块"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "名字对着各自那列"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "右边三段字号相同，层次靠空行"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "黄是现在，白是以前"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "车偏小，靠长短看，不靠细节"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "车与别页同一种"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：5,400 最大，黄车那列短一半；短板：车偏小，靠长短看，不靠细节。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "5,400 最大，黄车那列短一半"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "四辆一样大，第四辆是黄的"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上面写字，下面一排"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "上面两栏文字和下面四格不对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "屏数 24px，比说明小一号"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "黄给 1.8% 和第四辆"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "牌子贴在车上，看得懂"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与别页同一种"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "牌子远处看得清"
+            }
+          },
+          "overall_note": "均分 4.88。优势：四辆一样大，第四辆是黄的；短板：上面两栏文字和下面四格不对齐。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四辆一样大，第四辆是黄的"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 和一片红车同时看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右边一大片，左边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "十辆一排，最后一排六辆"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "前十辆白，其余红"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "车小，看不清车型"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与别页同一片车位"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：46 和一片红车同时看到；短板：车小，看不清车型。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 和一片红车同时看到"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四辆一样重，没有特别突出的"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "格子越长天数越多，上面留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四列各对着自己那辆"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、36、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "黄给周五前的两人"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "前面几格就是几天"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "线和车与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "人名清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：格子越长天数越多，上面留得开；短板：四辆一样重，没有特别突出的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四辆一样重，没有特别突出的"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题在右，停满的车位在左"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右下空着"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "两排对齐，左边出画"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "四辆黄车就是请回来的"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "和封面对照，四个空位都停上了"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面同一片"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题在右，停满的车位在左；短板：标题在右，停满的车位在左。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题在右，停满的车位在左"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.93,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

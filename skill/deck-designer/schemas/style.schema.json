@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "occupied": {
+              "type": "number"
+            },
             "redo": {
               "type": "number"
             },

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#3F4554"/>
+<g id="back-scene" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M594.1 267.7L592.9 257.8L1276 175.4L1280 208.6L1280 292.2L1267.3 186.5L1052.8 212.4L1102.5 624.4L1092.6 625.6L1042.9 213.6L828.4 239.5L878.1 651.5L868.2 652.7L818.5 240.6L604.1 266.5L653.7 678.5L643.8 679.7L594.1 267.7Z" fill="#F3F0E6"/>
+<path d="M1020.7 231.4L1024.2 231.5L1027.4 232.7L1030.2 234.9L1032.2 237.8L1033.1 241.2L1075.4 592.2L1075.3 595.7L1074.1 599L1071.9 601.8L1069 603.7L1065.7 604.7L901.3 624.5L897.8 624.4L894.5 623.2L891.7 621L889.8 618.1L888.8 614.7L846.5 263.7L846.6 260.2L847.8 256.9L850 254.1L852.9 252.2L856.2 251.2Z" fill="#F6B81A"/>
+<path d="M1012.6 246.5L1014.8 246.5L1016.8 247.3L1018.6 248.6L1019.8 250.5L1020.4 252.6L1060.4 584.2L1060.3 586.4L1059.5 588.4L1058.2 590.1L1056.4 591.4L1054.3 592L909.3 609.4L907.1 609.3L905.1 608.6L903.3 607.2L902.1 605.4L901.5 603.3L861.5 271.7L861.6 269.5L862.4 267.5L863.7 265.8L865.5 264.5L867.7 263.9Z" fill="#555B6B"/></g>
+<g id="headline" data-pptx-bounds="57 110 674 234"><text x="60" y="200" font-size="96" font-weight="900" fill="#FFFFFF" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">空着一个位，</text>
+<text x="60" y="311" font-size="96" font-weight="900" fill="#FFCF3D" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">车才转得开</text></g>
+</svg>

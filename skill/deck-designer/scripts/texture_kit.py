@@ -254,6 +254,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "scarfrow", "box": [...], "focus": 1, "unit": "小时", "items": [{"name": "需求没说清", "value": 18}, …]}   # 2–7 scarves on one needle, each hanging down exactly as far as its number
     {"material": "stitchcount", "box": [...], "count": 60, "lit": 24}   # "count" stitches (1–100), ten to a row, "lit" of them red
     {"material": "knitsteps", "box": [...], "focus": 3, "items": ["停", "找", "拆", "补"]}   # 2–6 pieces, four rows longer each time; after the step that matters only the stitches on the needle
+    {"material": "carqueue", "box": [...], "focus": 1, "unit": "个", "items": [{"name": "产品组", "value": 9}, …]}   # 2–7 lines of parked cars, each exactly as long as its number
+    {"material": "lotcount", "box": [...], "count": 24, "lit": 18}   # "count" places in a car park (1–100), cars in "lit" of them
+    {"material": "lotsteps", "box": [...], "focus": 3, "items": ["数", "排", "走", "停"]}   # 2–6 places; empty before the step that matters, a yellow car driving out at it, still parked after it
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -5874,6 +5877,79 @@ def draw_knitsteps(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- a car park from above
+
+
+def draw_carqueue(s: Sheet) -> None:
+    """Which is more: a line of parked cars for each number, the ground under it exactly as long as the number is large."""
+    import parking_shapes as pk  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "行")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper, room = Print(), max(text_width(name, size, bold=True) for name in names) + size * 0.8
+    tail = max(text_width(word, big, bold=True) for word in words) + big * 0.5
+    if room + tail > w * 0.6:
+        raise TextureError("名字或数字太长，车没有地方停；写短一些，或者把 box 放宽")
+    try:
+        spots = pk.queues(paper, values, (x + room, y, w - room - tail, h), focus=focus, shadow=None)
+    except pk.ParkingError as error:
+        raise TextureError(str(error)) from error
+    pk.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((right, mid), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(x, mid + size * 0.36, name, size, s.theme.text, 700)
+        s.text(right + big * 0.4, mid + big * 0.36, word, big, s.accent if i == focus else s.theme.text, 900)
+
+
+def draw_lotcount(s: Sheet) -> None:
+    """How many are taken: places in a car park, some with a car in them and the others empty."""
+    import parking_shapes as pk  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几个车位（1–100），lit 是停着车的几个，都要是整数")
+    paper = Print()
+    try:
+        pk.lot(paper, count, lit, s.box, shadow=None)
+    except pk.ParkingError as error:
+        raise TextureError(str(error)) from error
+    pk.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_lotsteps(s: Sheet) -> None:
+    """In which order: one car leaves at every step; the one that matters is just driving out."""
+    import parking_shapes as pk  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = pk.leaving(paper, len(names), (x, y, w, h - size * 1.7), focus=focus, shadow=None)
+    except pk.ParkingError as error:
+        raise TextureError(str(error)) from error
+    pk.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -8976,6 +9052,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "blocktowers": draw_blocktowers, "blockcount": draw_blockcount, "blocksteps": draw_blocksteps,
     "dollrow": draw_dollrow, "dollcount": draw_dollcount, "dollsteps": draw_dollsteps,
     "scarfrow": draw_scarfrow, "stitchcount": draw_stitchcount, "knitsteps": draw_knitsteps,
+    "carqueue": draw_carqueue, "lotcount": draw_lotcount, "lotsteps": draw_lotsteps,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -9162,6 +9239,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "scarfrow": ("返工最久的，是需求没说清", {'focus': 1, 'unit': '小时', 'box': [70, 40, 1140, 620], 'items': [{'name': '需求没说清', 'value': 18}, {'name': '设计改稿', 'value': 12}, {'name': '接口对不上', 'value': 8}, {'name': '文案漏写', 'value': 5}]}),
     "stitchcount": ("六十个问题，二十四个补好了", {'count': 60, 'lit': 24, 'box': [240, 30, 800, 660]}),
     "knitsteps": ("做到第三步了", {'focus': 3, 'box': [60, 120, 1160, 480], 'items': ['停下来', '找漏针', '往下拆', '挑上来']}),
+    "carqueue": ("产品组一口气停了九辆", {'focus': 1, 'unit': '个', 'box': [70, 60, 1140, 600], 'items': [{'name': '产品组', 'value': 9}, {'name': '市场组', 'value': 6}, {'name': '运营组', 'value': 5}, {'name': '设计组', 'value': 3}]}),
+    "lotcount": ("二十四个位，停了十八辆", {'count': 24, 'lit': 18, 'box': [140, 40, 1000, 640]}),
+    "lotsteps": ("第三辆正开出来", {'focus': 3, 'box': [60, 120, 1160, 480], 'items': ['数车位', '排先后', '开走一辆', '再看一遍']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [

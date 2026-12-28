@@ -105,6 +105,7 @@ FLAGSHIP_NAMES = (
     "blocktower",
     "dolls",
     "knit",
+    "parking",
 )
 
 LEGACY_NAMES = (
@@ -1227,6 +1228,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/knit.md",
     },
+    "parking": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#555B6B",
+        "text": "#FFFFFF",
+        "muted": "#E6E8EE",
+        "accent": "#FFCF3D",
+        "surface": "#3F4554",
+        "border": "#C9CCD1",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/parking.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -1960,6 +1975,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "blocktower": False,
         "dolls": False,
         "knit": False,
+        "parking": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,
