@@ -95,6 +95,7 @@ FLAGSHIP_NAMES = (
     "gacha",
     "domino",
     "billiards",
+    "lighthouse",
 )
 
 LEGACY_NAMES = (
@@ -1077,6 +1078,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/billiards.md",
     },
+    "lighthouse": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#FBF0D2",
+        "text": "#22304A",
+        "muted": "#5A5A68",
+        "accent": "#B82D14",
+        "surface": "#F5DFA6",
+        "border": "#DCC592",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/lighthouse.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -1800,6 +1815,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "gacha": False,
         "domino": False,
         "billiards": False,
+        "lighthouse": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

@@ -2,7 +2,7 @@
 
 这里保存 `deck-designer` 的全部风格预设，分为两层：
 
-1. **旗舰风格（`tier: "flagship"`，74 套）**：具备完整设计系统（风格 DNA 文档 `references/styles/<id>.md`、1280×720 网格、`type.roles` 角色字号阶梯、标志性构图母题与明确禁用清单）。**G2 默认从旗舰 74 套中选择候选**，每套在对比页展示 **封面 + 数据/KPI 页 + 图文页** 3 张样稿。
+1. **旗舰风格（`tier: "flagship"`，75 套）**：具备完整设计系统（风格 DNA 文档 `references/styles/<id>.md`、1280×720 网格、`type.roles` 角色字号阶梯、标志性构图母题与明确禁用清单）。**G2 默认从旗舰 75 套中选择候选**，每套在对比页展示 **封面 + 数据/KPI 页 + 图文页** 3 张样稿。
 2. **经典兼容预设（`tier: "legacy"`，8 套）**：保留用于向后兼容与历史样例回归；如显式指定仍可生成 2 张样稿并落盘为 `style.json`。
 
 风格不是简单换色板，而是一套有明确设计立场的网格、字排、图像与禁用规则系统。选择前先完成 `outline.md`，否则样稿会漂亮但没有内容。
@@ -86,6 +86,7 @@
 | `gacha.json` | 扭蛋机 | `references/styles/gacha.md` | `vintage-poster` / `narrative` | `claude` | Source Serif 4 + 思源宋体 900 | 抽样与抽检、概率与分布、扭蛋与盲盒、玩具与潮玩、把一批东西拆开看；不主动推荐给财务细账，也不拿来鼓动多抽几次 |
 | `domino.json` | 多米诺 | `references/styles/domino.md` | `vintage-poster` / `narrative` | `claude` | Source Serif 4 + 思源宋体 900 | 连锁反应、上下游影响、及时止损、牵一发动全身的故事；不主动推荐给财务细账与轻松喜庆的场合 |
 | `billiards.json` | 台球 | `references/styles/billiards.md` | `vintage-poster` / `narrative` | `claude` | Source Serif 4 + 思源宋体 900 | 先做哪件后做哪件、换个角度绕过去、连续得分的故事、台球与运动休闲；不主动推荐给财务细账和庄重场合 |
+| `lighthouse.json` | 灯塔 | `references/styles/lighthouse.md` | `vintage-poster` / `narrative` | `claude` | Source Serif 4 + 思源宋体 900 | 值守与预警、照亮盲区、看得见多远、长期守望；不主动推荐给出海航运与年度战略聚焦 |
 | `riso-duotone.json` | 孔版双色 | `references/styles/riso-duotone.md` | `zine` / `narrative` | `material` | 得意黑 + Inter / 思源黑体 | 社区活动、市集、公益、校园、年轻品牌；不主动推荐给董事会、财务、合规与数据密集的汇报 |
 
 ### 气质速查（给用户介绍候选时用）
@@ -165,6 +166,7 @@
 | `gacha` | 扭蛋机：一颗扭蛋是一个，颜色的比例就是占的份 | Source Serif 4 + 思源宋体 900 | `claude` |
 | `domino` | 多米诺：一张牌是一个，倒下几张就是几 | Source Serif 4 + 思源宋体 900 | `claude` |
 | `billiards` | 台球：一颗球是一件，走多远数就多大 | Source Serif 4 + 思源宋体 900 | `claude` |
+| `lighthouse` | 灯塔：光扫过多大角就是覆盖多少，光多长数就多大 | Source Serif 4 + 思源宋体 900 | `claude` |
 | `riso-duotone` | 孔版双色：两种油墨叠印、网点、大块几何形，重叠处就是重点 | 得意黑（标题、数字）+ Inter / 思源黑体 | `material` |
 
 ---
@@ -184,7 +186,7 @@
 
 ---
 
-## 3. 怎么选 G2 候选（默认从旗舰 74 套选 3 套）
+## 3. 怎么选 G2 候选（默认从旗舰 75 套选 3 套）
 
 G2 默认只给 3 个差异显著的候选，避免把选择变成逛画廊。`style_samples.py` 不传 `--presets` 时默认生成：
 
@@ -192,7 +194,7 @@ G2 默认只给 3 个差异显著的候选，避免把选择变成逛画廊。`s
 keynote-apple, editorial-magazine, swiss-data
 ```
 
-（发布会 / 硬件 / 强舞台场景可把其中一个替换为 `cn-launch-stage`，或一次展示全部 74 套旗舰）。推荐选型逻辑：
+（发布会 / 硬件 / 强舞台场景可把其中一个替换为 `cn-launch-stage`，或一次展示全部 75 套旗舰）。推荐选型逻辑：
 
 1. **稳妥主选**：最贴合 `brief.purpose` 与内容密度的一套——例如数据复盘选 `swiss-data`，深度观点/品牌故事选 `editorial-magazine`，旗舰发布选 `cn-launch-stage` 或 `keynote-apple`。
 2. **表达型备选**：拉开叙事气质的第二套——例如从 `editorial-magazine` 与 `keynote-apple` 之间对比「温润纸媒」与「画廊极简」。
@@ -271,11 +273,11 @@ python skill/deck-designer/scripts/validate.py style my-style.json
 python skill/deck-designer/scripts/style_samples.py work/my-deck
 ```
 
-或显式指定全部 74 套旗舰 / 自定义组合：
+或显式指定全部 75 套旗舰 / 自定义组合：
 
 ```bash
 python skill/deck-designer/scripts/style_samples.py work/my-deck \
-  --presets keynote-apple,editorial-magazine,swiss-data,cn-launch-stage,ink-space,riso-duotone,woodcut,clear-manual,papercut,art-deco,bauhaus,qinglv,metro,pixel,glass,comic,stitch,botanic,hanzi,colossus,ribbon,linefield,typescale,figureground,longshadow,modular,strata,balance,slip,taper,paperlight,guilloche,starchart,porcelain,cutaway,nacre,surge,marble,tenon,puppet,cyanotype,caisson,garden,movement,neon,bamboo,flock,still,pool,alpine,cake,matchstick,terrace,fan,deepsea,bookshelf,umbrella,chess,stamp,kite,vinyl,flapboard,tangram,harbor,lantern,flask,steamer,cabinet,piano,honeycomb,ferris,gacha,domino,billiards
+  --presets keynote-apple,editorial-magazine,swiss-data,cn-launch-stage,ink-space,riso-duotone,woodcut,clear-manual,papercut,art-deco,bauhaus,qinglv,metro,pixel,glass,comic,stitch,botanic,hanzi,colossus,ribbon,linefield,typescale,figureground,longshadow,modular,strata,balance,slip,taper,paperlight,guilloche,starchart,porcelain,cutaway,nacre,surge,marble,tenon,puppet,cyanotype,caisson,garden,movement,neon,bamboo,flock,still,pool,alpine,cake,matchstick,terrace,fan,deepsea,bookshelf,umbrella,chess,stamp,kite,vinyl,flapboard,tangram,harbor,lantern,flask,steamer,cabinet,piano,honeycomb,ferris,gacha,domino,billiards,lighthouse
 ```
 
 浏览器打开 `work/my-deck/style_samples/index.html`（或用 `snapshot.py` 渲染 PNG 联系表查看）。确认后落盘：

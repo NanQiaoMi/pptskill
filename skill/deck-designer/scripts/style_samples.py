@@ -8325,6 +8325,66 @@ def _flagship_billiards_media(style: dict[str, Any], sample: SampleContent) -> s
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_lighthouse_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import lighthouse_shapes as lh  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    for size, rows in ((88, 2), (72, 3), (56, 4), (46, 5), (38, 6), (30, 8)):
+        title = _wrap_text(sample.title, 480, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 480, size, max_lines=rows)
+    step, subtitle = size * 1.18, _wrap_text(sample.subtitle, 480, 28, max_lines=2)
+    first = 76 + size * 0.86
+    below = first + step * (len(title) - 1) + size * 0.34 + 42
+    paper = Print()
+    lh.seascape(paper, ((150, 640, 0.92), (440, 676, 0.80), (640, 604, 0.62), (700, 520, 0.40)), up=14, down=34)
+    lh.tidy(paper)
+    parts = [
+        _group("back-art", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 510, step * (len(title) - 1) + size * 1.34), _text_lines(60, first, size, lh.INK, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 30, 510, 40 * len(subtitle) + 4), _text_lines(62, below, 28, lh.INK, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_lighthouse_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "A beam is as long as its number. Sample figures" if english else "光束多长，数就多大；示例数据，仅用于比较风格"
+    names = ('Quarter 1', 'Quarter 2', 'Quarter 3', 'Quarter 4') if english else ('一季度', '二季度', '三季度', '四季度')
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 46
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 2), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="beamreach", id="beams-diagram", box=[110, top + 6, 1060, 644 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (8, 19, 34, 52))]),
+        _group("footer", (56, 666, 900, 36), _text(60, 692, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_lighthouse_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import lighthouse_shapes as lh  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 150 if len(title) == 1 else 222
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row = Print(), (690 - top) / 3
+    for i in range(len(points)):
+        foot = top + row * (i + 1) - 22
+        lh.storm(paper, 116, foot, min(1.15, (row - 34) / 116))
+        paper.rect(56, foot, 1164, 3, p["border"])
+    lh.tidy(paper)
+    parts.append(_group("back-lamps", (52, top - 6, 1172, 700 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 1002, 32, max_lines=2)
+        first = top + row * (i + 0.5) + 6 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (206, first - 36, 1008, 44 * len(lines) + 6), _text_lines(210, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -8400,6 +8460,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "gacha": (_flagship_gacha_cover, _flagship_gacha_data, _flagship_gacha_media),
     "domino": (_flagship_domino_cover, _flagship_domino_data, _flagship_domino_media),
     "billiards": (_flagship_billiards_cover, _flagship_billiards_data, _flagship_billiards_media),
+    "lighthouse": (_flagship_lighthouse_cover, _flagship_lighthouse_data, _flagship_lighthouse_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

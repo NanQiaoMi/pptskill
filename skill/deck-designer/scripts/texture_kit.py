@@ -224,6 +224,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "ballroll", "box": [...], "focus": 4, "unit": "家", "items": [{"name": "第一周", "value": 4}, …]}   # 2–6 balls played from one line, each exactly as far as its number
     {"material": "tenrack", "box": [...], "count": 40, "lit": 6, "gone": false}   # one ball is one, ten to a triangle, up to 100; the last "lit" are chalk blue, or empty rings when "gone"
     {"material": "cushionroute", "box": [...], "focus": 4, "items": ["看", "瞄", "打", "停"]}   # 2–6 cushions a ball touches one after another, angle in = angle out, the last step a pocket
+    {"material": "beamreach", "box": [...], "focus": 4, "unit": "分钟", "items": [{"name": "一季度", "value": 8}, …]}   # 2–6 beams on a night sea, each exactly as long as its number
+    {"material": "beamsweep", "box": [...], "count": 25, "lit": 18}   # from above: the light turns through lit/count of the circle and falls on that many of up to 100 boats
+    {"material": "lampstairs", "box": [...], "focus": 3, "items": ["看", "叫", "守", "记"]}   # 2–6 landings up a stair, a lamp on each, the one that matters burning
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -5124,6 +5127,78 @@ def draw_cushionroute(s: Sheet) -> None:
         s.text(max(x + half, min(px, x + w - half)), y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- a lighthouse
+
+
+def draw_beamreach(s: Sheet) -> None:
+    """Which reaches further: one lighthouse a row on a night sea, each beam exactly as long as its number."""
+    import lighthouse_shapes as lh  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 6, "道")
+    x, _, _, h = s.box
+    big = min(size * 1.6, h / len(values) * 0.5)
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    left, right = max(text_width(name, size, bold=True) for name in names) + 44, max(text_width(word, big, bold=True) for word in words) + 34
+    paper = Print()
+    try:
+        tips = lh.reach(paper, values, s.box, focus=focus, left=left, right=right)
+    except lh.LighthouseError as error:
+        raise TextureError(str(error)) from error
+    lh.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((tip, mid), name, word) in enumerate(zip(tips, names, words), 1):
+        s.text(x + 24, mid + size * 0.36, name, size, lh.CREAM, 700)
+        s.text(tip + 14, mid + big * 0.36, word, big, lh.AMBER if i == focus else lh.CREAM, 900)
+
+
+def draw_beamsweep(s: Sheet) -> None:
+    """How many out of how many, from above: the light turns through that share of the circle and falls on that many boats."""
+    import lighthouse_shapes as lh  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", 0)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几条船（1–100），lit 是照到几条，都要是整数")
+    paper = Print()
+    try:
+        x, y, w, h = s.box
+        lh.sweep(paper, count, lit, (x + w / 2, y + h / 2), min(w, h) / 2 - 6, box=s.box)
+    except lh.LighthouseError as error:
+        raise TextureError(str(error)) from error
+    lh.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_lampstairs(s: Sheet) -> None:
+    """In which order: one landing for every step up the stair, a lamp on each, the one that matters burning."""
+    import lighthouse_shapes as lh  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = lh.climb(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except lh.LighthouseError as error:
+        raise TextureError(str(error)) from error
+    lh.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -8216,6 +8291,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "capsulejar": draw_capsulejar, "capsuletubes": draw_capsuletubes, "capsuleslide": draw_capsuleslide,
     "dominolanes": draw_dominolanes, "dominorun": draw_dominorun, "knockon": draw_knockon,
     "ballroll": draw_ballroll, "tenrack": draw_tenrack, "cushionroute": draw_cushionroute,
+    "beamreach": draw_beamreach, "beamsweep": draw_beamsweep, "lampstairs": draw_lampstairs,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -8372,6 +8448,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "ballroll": ("试用的门店，一周比一周多", {'focus': 4, 'box': [90, 60, 1100, 600], 'items': [{'name': '第一周', 'value': 4}, {'name': '第三周', 'value': 12}, {'name': '第五周', 'value': 21}, {'name': '第七周', 'value': 34}]}),
     "tenrack": ("四十家门店，还剩六家", {'count': 40, 'lit': 6, 'box': [300, 30, 680, 660]}),
     "cushionroute": ("一杆球，走四步", {'focus': 4, 'box': [60, 150, 1160, 400], 'items': ['看清楚', '瞄一库', '打一杆', '留位置']}),
+    "beamreach": ("出事之前，越来越早看见", {'focus': 4, 'box': [110, 40, 1060, 640], 'items': [{'name': '一季度', 'value': 8}, {'name': '二季度', 'value': 19}, {'name': '三季度', 'value': 34}, {'name': '四季度', 'value': 52}]}),
+    "beamsweep": ("二十五项服务，十八项夜里有人看", {'count': 25, 'lit': 18, 'box': [300, 20, 680, 680]}),
+    "lampstairs": ("夜里一声响，走到第三步", {'focus': 3, 'box': [60, 120, 1160, 480], 'items': ['看一眼', '叫到人', '守到修好', '记下来']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [

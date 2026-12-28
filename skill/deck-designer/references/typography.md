@@ -121,7 +121,7 @@ SVG 1.1 没有自动换行引擎，所有多行文本都依赖作者通过 `<tsp
 
 ---
 
-## 5. 七十四套旗舰风格字体配对表与 SVG `font-family` 写法
+## 5. 七十五套旗舰风格字体配对表与 SVG `font-family` 写法
 
 > **极其重要的 CSS/SVG 语法规则（Wave 0 实测踩坑结论）**：
 > 凡是字体家族名包含**空格或数字**（尤其是 **`'Source Serif 4'`**），在 SVG `font-family` 属性中**必须使用单引号包裹**！
@@ -205,6 +205,7 @@ SVG 1.1 没有自动换行引擎，所有多行文本都依赖作者通过 `<tsp
 | **`gacha`** | 扭蛋机：最粗的宋体写在薄荷绿的墙上，扭蛋机占右边 | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | 标题、数字 `900`；说明 `500–700`；注脚用黑体 `400` |
 | **`domino`** | 多米诺：最粗的宋体写在芥末黄桌面的空处，骨牌从近处排向远处 | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | 标题、数字 `900`；说明 `500–700`；注脚用黑体 `400` |
 | **`billiards`** | 台球：最粗的宋体写在酒红台呢上，从上往下看的球台铺满整页 | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | 标题、数字 `900`；说明 `500–700`；注脚用黑体 `400` |
+| **`lighthouse`** | 灯塔：最粗的宋体写在奶黄色的光里，或写在蓝灰的夜色上 | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | 标题、数字 `900`；说明 `500–700`；注脚用黑体 `400` |
 | **`riso-duotone`** | 孔版双色：两墨叠印、网点、窄斜大标题 | `'Smiley Sans Oblique', 'Noto Sans SC', 'SimHei', sans-serif` | `'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif` | `'Smiley Sans Oblique', 'Noto Sans SC', sans-serif` | 得意黑一律 `400`；正文 `400`，标签可 `500`–`700` |
 
 > **光学尺寸提示**：若在自定义实验中使用 `Source Serif 4 Display`，仅限 ≥ 36px 的大标题；`< 28px` 的正文与图注一律使用正文版 `'Source Serif 4'` 或无衬线 `'Inter', 'Noto Sans SC'`，避免小号高对比衬线笔画过细发虚。

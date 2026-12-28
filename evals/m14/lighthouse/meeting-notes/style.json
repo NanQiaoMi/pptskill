@@ -1,0 +1,192 @@
+{
+  "name": "灯塔",
+  "description": "黄昏海边的一座灯塔：光扫过多大角就是覆盖多少，光多长数就多大，一条船是一个。",
+  "preset": "lighthouse",
+  "tier": "flagship",
+  "dna_doc": "references/styles/lighthouse.md",
+  "engine": {
+    "visual_style": "vintage-poster",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#FBF0D2",
+    "text": "#22304A",
+    "muted": "#5A5A68",
+    "accent": "#B82D14",
+    "surface": "#F5DFA6",
+    "border": "#DCC592"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Source Serif 4",
+    "cjk": "Noto Serif SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 28,
+    "roles": {
+      "display": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.28,
+        "size_px": 96
+      },
+      "heading": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.35,
+        "size_px": 52
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 500,
+        "size_px": 28,
+        "line_height": 1.45
+      },
+      "numeric": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.0,
+        "size_px": 216
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 400,
+        "size_px": 22,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "黄昏到入夜的海边，礁石上一座红白相间的灯塔，走廊栏杆、灯室玻璃和一圈圈棱镜都看得清；一道奶黄色的光束横过画面，光里的天、海和船是亮的，光外是蓝灰的，边界干净；海上几条小帆船，只有光里那条是红帆；天边几层雾粉晚霞，左上角空着；平涂，不用渐变、光晕、镜头眩光、描边",
+  "image_direction": "Flat vector seaside at dusk, a red and white banded lighthouse on worn rocks with gallery rail, lantern glass and prism lens, one wide cream beam (#FCE9B4) crossing the picture with a crisp edge, sky, sea and boats bright inside it and slate blue (#2C3A55) outside, a few small sailing boats, only the one in the light with red sails, dusty pink bands near the horizon, upper left empty for text, no gradients, no glow, no lens flare, no outlines, no lettering.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "光扫过的角度就是占比，一圈是全部",
+    "光束多长，数就多大",
+    "一条船是一个，照到的才是亮的",
+    "光里光外是同一个场景，只在光束边上换颜色",
+    "夜色蓝灰配奶黄，红色只给要讲的那一处"
+  ],
+  "forbidden": [
+    "禁止角度、光长和条数跟标的数对不上",
+    "禁止光束用渐变、半透明或光晕",
+    "禁止光束从灯室以外的地方发出来",
+    "禁止画真实存在的灯塔、船名和旗号",
+    "禁止惊涛骇浪、沉船和遇险的人",
+    "禁止每一页都是同一座塔加一道光",
+    "禁止正文小于 26px、注脚小于 22px"
+  ],
+  "motion_language": "claude",
+  "reference_images": [],
+  "kit": {
+    "order": 70,
+    "summary": "黄昏海边一座灯塔：光扫过多大角就是覆盖多少，光多长数就多大，适合值守预警、照亮盲区、长期守望的故事",
+    "chart": {
+      "context": "#6B7488",
+      "context_line": "#5A5A68",
+      "context_ramp": [
+        "#22304A",
+        "#4C5E7E",
+        "#7A5A1E",
+        "#5A5A68"
+      ],
+      "bar_max": 48.0,
+      "rx": 0.0,
+      "focus_size": 36.0,
+      "line_width": 3.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 1.5,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "circle",
+      "link_width": 3
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: flat red and white lighthouse on worn rocks, brass prism lens, cream beam with a crisp edge, slate blue dusk sea, small sailing boats, storm lamp, log book, no lettering",
+    "recommend": {
+      "polish": -2,
+      "credit": -0.5,
+      "case-study": 0.5,
+      "exec-report": 0,
+      "keynote": 0.5,
+      "few-numbers": 0.5,
+      "some-data": -0.5,
+      "dense-data": -2.5,
+      "formal": -3,
+      "history": -2,
+      "mend": -0.5,
+      "culture": -1,
+      "growth": 0,
+      "gala": -0.5,
+      "product-launch": -0.5,
+      "training": 0.5,
+      "tech-talk": -1.5,
+      "pitch": -0.5,
+      "game": -2,
+      "howto": -0.5,
+      "young": 0.5,
+      "school": -0.5,
+      "community": 0,
+      "people": 0,
+      "service": 0,
+      "process": 0,
+      "method": -0.5,
+      "change": 0,
+      "modules": -0.5,
+      "origin": -1,
+      "funnel": -0.5,
+      "deviation": -0.5,
+      "nature": -0.5,
+      "single": -0.5,
+      "rhythm": -1,
+      "inward": -0.5,
+      "ranking": -0.5,
+      "vessel": -2,
+      "household": -1,
+      "links": 0,
+      "tone-reflective": -0.5,
+      "tone-warm": 0.5,
+      "tone-dramatic": -0.5,
+      "tone-instructional": -0.5,
+      "tone-rigorous": -1,
+      "quotes": 0,
+      "no-images": 1,
+      "concentration": -0.5,
+      "shares": -1,
+      "swell": -2,
+      "bookcraft": -1.5,
+      "joinery": -1.5,
+      "storytelling": -1,
+      "imprint": -1,
+      "converge": -2,
+      "approach": -1.5,
+      "beacon": 6,
+      "laps": -1,
+      "tableware": -1
+    }
+  }
+}

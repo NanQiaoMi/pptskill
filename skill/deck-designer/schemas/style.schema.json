@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "beacon": {
+              "type": "number"
+            },
             "bankshot": {
               "type": "number"
             },
