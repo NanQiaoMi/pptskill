@@ -150,6 +150,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 - `dolls` 比大小用画材 `dollrow`（2–7 只，套娃有多高数就多大），数个数用 `dollcount`（一只就是一个，挑出来的穿红衣），一层层往里问用 `dollsteps`（2–6 步，一步比一步小一号）；其余用普通图表，平涂。
 - `knit` 比大小用画材 `scarfrow`（2–7 条围巾挂在一根棒针上，垂得多长数就多大），数个数用 `stitchcount`（一针就是一个，十针一行），讲先后用 `knitsteps`（2–6 步，一步多织几行）；其余用普通图表，平涂。
 - `parking` 比大小用画材 `carqueue`（2–7 行，车排得多长数就多大），一共几个位、停了几个用 `lotcount`（空位数得出来），讲先后用 `lotsteps`（2–6 步，一步开走一辆）；其余用普通图表，平涂。
+- `ice` 比大小用画材 `lollyrow`（2–7 根，冰有多高数就多大），过掉几个、还剩几个用 `lollycount`（用掉的只剩木棍），一步比一步少用 `lollysteps`（2–6 步，一步化掉一层）；其余用普通图表，平涂。
 - `riso-duotone` 每图最多 6 项，重点项印成蓝与珊瑚叠出的深色，其余项印珊瑚网点。
 - `swiss-data` 每张数据页左下角要写来源和口径。
 

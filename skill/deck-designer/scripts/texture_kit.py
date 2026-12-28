@@ -257,6 +257,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "carqueue", "box": [...], "focus": 1, "unit": "个", "items": [{"name": "产品组", "value": 9}, …]}   # 2–7 lines of parked cars, each exactly as long as its number
     {"material": "lotcount", "box": [...], "count": 24, "lit": 18}   # "count" places in a car park (1–100), cars in "lit" of them
     {"material": "lotsteps", "box": [...], "focus": 3, "items": ["数", "排", "走", "停"]}   # 2–6 places; empty before the step that matters, a yellow car driving out at it, still parked after it
+    {"material": "lollyrow", "box": [...], "focus": 4, "unit": "天", "items": [{"name": "会员券", "value": 24}, …]}   # 2–7 ice lollies, the ice of each exactly as high as its number
+    {"material": "lollycount", "box": [...], "count": 30, "lit": 20}   # "count" ice lollies (1–100), "lit" of them whole, bare sticks for the others
+    {"material": "lollysteps", "box": [...], "focus": 3, "items": ["列", "挑", "用", "提醒"]}   # 2–6 ice lollies, a layer shorter each time; after the step that matters only the outline
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -5950,6 +5953,78 @@ def draw_lotsteps(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- ice lollies that melt
+
+
+def draw_lollyrow(s: Sheet) -> None:
+    """Which is more: an ice lolly for each number, its ice exactly as high as the number is large."""
+    import ice_shapes as ic  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "根")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = ic.upright(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except ic.IceError as error:
+        raise TextureError(str(error)) from error
+    ic.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_lollycount(s: Sheet) -> None:
+    """How many are left: ice lollies in rows; of those that are gone only the stick is left."""
+    import ice_shapes as ic  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几根（1–100），lit 是还没化的几根，都要是整数")
+    paper = Print()
+    try:
+        ic.boxful(paper, count, lit, s.box)
+    except ic.IceError as error:
+        raise TextureError(str(error)) from error
+    ic.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_lollysteps(s: Sheet) -> None:
+    """In which order: an ice lolly for each step, a layer shorter every time."""
+    import ice_shapes as ic  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = ic.melting(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except ic.IceError as error:
+        raise TextureError(str(error)) from error
+    ic.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -9053,6 +9128,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "dollrow": draw_dollrow, "dollcount": draw_dollcount, "dollsteps": draw_dollsteps,
     "scarfrow": draw_scarfrow, "stitchcount": draw_stitchcount, "knitsteps": draw_knitsteps,
     "carqueue": draw_carqueue, "lotcount": draw_lotcount, "lotsteps": draw_lotsteps,
+    "lollyrow": draw_lollyrow, "lollycount": draw_lollycount, "lollysteps": draw_lollysteps,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -9242,6 +9318,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "carqueue": ("产品组一口气停了九辆", {'focus': 1, 'unit': '个', 'box': [70, 60, 1140, 600], 'items': [{'name': '产品组', 'value': 9}, {'name': '市场组', 'value': 6}, {'name': '运营组', 'value': 5}, {'name': '设计组', 'value': 3}]}),
     "lotcount": ("二十四个位，停了十八辆", {'count': 24, 'lit': 18, 'box': [140, 40, 1000, 640]}),
     "lotsteps": ("第三辆正开出来", {'focus': 3, 'box': [60, 120, 1160, 480], 'items': ['数车位', '排先后', '开走一辆', '再看一遍']}),
+    "lollyrow": ("新人券只剩四天", {'focus': 4, 'unit': '天', 'box': [70, 40, 1140, 620], 'items': [{'name': '会员券', 'value': 24}, {'name': '运费券', 'value': 15}, {'name': '满减券', 'value': 9}, {'name': '新人券', 'value': 4}]}),
+    "lollycount": ("三十天，过了十天", {'count': 30, 'lit': 20, 'box': [140, 30, 1000, 660]}),
+    "lollysteps": ("做到第三步了", {'focus': 3, 'box': [60, 120, 1160, 480], 'items': ['列出来', '挑一张', '先用掉', '再提醒']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
