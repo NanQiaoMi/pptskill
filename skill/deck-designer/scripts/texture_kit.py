@@ -266,6 +266,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "beadrow", "box": [...], "focus": 1, "unit": "元", "items": [{"name": "电费", "value": 4800}, …]}   # 2–7 rods, the beads on each together exactly as high as its number
     {"material": "beadcount", "box": [...], "count": 30, "lit": 22}   # "count" beads (1–100), ten to a wire, "lit" of them red and pushed to the left
     {"material": "beadsteps", "box": [...], "focus": 3, "items": ["记", "归", "拨", "对"]}   # 2–6 frames, one more bead at the beam each time; after the step that matters none has moved
+    {"material": "pinrow", "box": [...], "focus": 1, "unit": "家", "items": [{"name": "东区", "value": 48}, …]}   # 2–7 pins, each exactly as high as its number
+    {"material": "pincount", "box": [...], "count": 40, "lit": 31}   # "count" pins (1–100), the first "lit" of them lying down
+    {"material": "pinsteps", "box": [...], "focus": 3, "items": ["看", "瞄", "推", "补"]}   # 2–6 pins: before the step that matters they lie, at it the ball hits, after it they stand
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -6176,6 +6179,78 @@ def draw_beadsteps(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- a bowling lane where every pin is a thing to do
+
+
+def draw_pinrow(s: Sheet) -> None:
+    """Which is more: a bowling pin for each number, exactly as high as the number is large."""
+    import bowling_shapes as bw  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "瓶")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = bw.lined(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except bw.BowlingError as error:
+        raise TextureError(str(error)) from error
+    bw.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_pincount(s: Sheet) -> None:
+    """How many are done: that many pins have fallen, the others still stand."""
+    import bowling_shapes as bw  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几个（1–100），lit 是倒了的几个，都要是整数")
+    paper = Print()
+    try:
+        bw.rack(paper, count, lit, s.box)
+    except bw.BowlingError as error:
+        raise TextureError(str(error)) from error
+    bw.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_pinsteps(s: Sheet) -> None:
+    """In which order: a pin for each step; those done lie down, a ball is hitting the one it is about."""
+    import bowling_shapes as bw  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = bw.knocked(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except bw.BowlingError as error:
+        raise TextureError(str(error)) from error
+    bw.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -9282,6 +9357,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "lollyrow": draw_lollyrow, "lollycount": draw_lollycount, "lollysteps": draw_lollysteps,
     "tuberow": draw_tuberow, "tubecount": draw_tubecount, "tubesteps": draw_tubesteps,
     "beadrow": draw_beadrow, "beadcount": draw_beadcount, "beadsteps": draw_beadsteps,
+    "pinrow": draw_pinrow, "pincount": draw_pincount, "pinsteps": draw_pinsteps,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -9480,6 +9556,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "beadrow": ("电费省得最多", {'focus': 1, 'unit': '元', 'box': [70, 40, 1140, 620], 'items': [{'name': '电费', 'value': 4800}, {'name': '耗材', 'value': 3600}, {'name': '快递', 'value': 2700}, {'name': '加班餐', 'value': 1770}]}),
     "beadcount": ("三十天，22 天没超支", {'count': 30, 'lit': 22, 'box': [140, 30, 1000, 660]}),
     "beadsteps": ("做到第三步了", {'focus': 3, 'box': [60, 120, 1160, 480], 'items': ['记下来', '归个类', '加上去', '再对账']}),
+    "pinrow": ("东区签得最多", {'focus': 1, 'unit': '家', 'box': [70, 40, 1140, 620], 'items': [{'name': '东区', 'value': 48}, {'name': '西区', 'value': 36}, {'name': '南区', 'value': 27}, {'name': '北区', 'value': 15}]}),
+    "pincount": ("四十个客户，拜访完 31 个", {'count': 40, 'lit': 31, 'box': [140, 30, 1000, 660]}),
+    "pinsteps": ("做到第三步了", {'focus': 3, 'box': [60, 120, 1160, 480], 'items': ['看一看', '瞄准了', '推出去', '再补一球']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [

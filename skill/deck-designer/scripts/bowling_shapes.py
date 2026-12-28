@@ -56,9 +56,10 @@ def pin(paper, x: float, foot: float, tall: float, turn: float = 0.0, *, color: 
     sheet = Turned(paper, x, foot, 1, turn)
     put(sheet, body, color)
     put(sheet, body - body.move(-tall * .055, 0), dark)
+    band, dim = (IVORY, "#F7C3CC") if color == PINK else (STRIPE, STRIPE_DARK)
     for y in (-.75, -.68):
-        put(sheet, body & rect(-tall, y * tall, 2 * tall, tall * .04), STRIPE)
-        put(sheet, body & rect(tall * .035, y * tall, tall, tall * .04), STRIPE_DARK)
+        put(sheet, body & rect(-tall, y * tall, 2 * tall, tall * .04), band)
+        put(sheet, body & rect(tall * .035, y * tall, tall, tall * .04), dim)
 
 
 def ball(paper, x: float, y: float, r: float, *, turn: float = 0.0, shade: str | None = SHADE, rush: int = 0) -> None:
@@ -128,15 +129,15 @@ def lined(paper, values: Sequence[float], box: Box, *, focus: int | None = None)
     return out
 
 
-def rack(paper, count: int, down: int, box: Box, *, colors: tuple[str, str] = (IVORY, SKY)) -> None:
+def rack(paper, count: int, down: int, box: Box, *, colors: tuple[str, str] = (IVORY, SKY), across: int | None = None) -> None:
     """``count`` pins in rows; the first ``down`` have fallen, the others stand. With ``down`` negative nothing has fallen and that
-    many of them, from the first, are in the second colour."""
+    many of them, from the first, are in the second colour. ``across`` is how many stand in a row."""
     x, y, w, h = box
     pale, down = max(0, -down), max(0, down)
     if not 1 <= count <= 100 or down > count or pale > count:
         raise BowlingError("要 1–100 个，倒了的不能比一共的多")
     ratio = 1.02 if down else .46
-    high, across = max((min(w / n / ratio, h / math.ceil(count / n) / 1.12, 250), n) for n in range(1, count + 1))
+    high, across = max((min(w / n / ratio, h / math.ceil(count / n) / 1.12, 250), n) for n in ([min(across, count)] if across else range(1, count + 1)))
     if high < 26:
         raise BowlingError("瓶子太小，数不清；把 box 放大")
     rows, sheets = math.ceil(count / across), []
@@ -161,7 +162,7 @@ def knocked(paper, count: int, box: Box, *, focus: int | None = None) -> list[Po
     if focus is not None and not 1 <= focus <= count:
         raise BowlingError("focus 是第几步，从 1 数起")
     step = w / count
-    high = min(h - 8, step * .92, 380)
+    high = min(h - 8, step, 380)
     if high < 60:
         raise BowlingError("地方太小，瓶子看不清；把 box 放大")
     foot, sheets, out = y + h - 4, [], []

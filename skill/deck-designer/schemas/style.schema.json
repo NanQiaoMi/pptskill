@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "strike": {
+              "type": "number"
+            },
             "ledger": {
               "type": "number"
             },
