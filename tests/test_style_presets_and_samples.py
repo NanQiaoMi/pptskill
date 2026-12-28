@@ -90,6 +90,7 @@ FLAGSHIP_NAMES = (
     "steamer",
     "cabinet",
     "piano",
+    "honeycomb",
 )
 
 LEGACY_NAMES = (
@@ -1002,6 +1003,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/piano.md",
     },
+    "honeycomb": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#CFE7F1",
+        "text": "#3B1F10",
+        "muted": "#5E4333",
+        "accent": "#B0175A",
+        "surface": "#FBF0CF",
+        "border": "#8FB6C5",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/honeycomb.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -1720,6 +1735,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "steamer": False,
         "cabinet": False,
         "piano": False,
+        "honeycomb": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

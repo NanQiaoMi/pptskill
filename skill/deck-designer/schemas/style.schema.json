@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "hive": {
+              "type": "number"
+            },
             "recital": {
               "type": "number"
             },
