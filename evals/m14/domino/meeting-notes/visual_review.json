@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m31-domino-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-28T07:55:05Z",
+      "reviewer": "agent",
+      "notes": "M31 domino 首轮；作者自评，画的时候按截图和自动检查改过",
+      "input_file": "D:\\2027project\\pptskill\\pptskill\\work\\m31\\wt\\domino\\work\\m31\\domino\\meeting-notes\\validation\\round1.json",
+      "exemplars_used": {
+        "01_cover": "domino/cover-hero",
+        "02_drop": "domino/big-kpi",
+        "03_cause": null,
+        "04_price": "domino/two-column-compare",
+        "05_sync": "domino/big-kpi",
+        "06_todo": null,
+        "07_close": "domino/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先看到，再顺着朱红的第一张看过去"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左上写字，右下空得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题和说明左对齐，牌列斜着穿过整页"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "100px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "芥末黄底，只有第一张牌是朱红"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "九张倒了，一张搭着一张，后四张站着"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例封面同一种牌和桌面"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题先看到，再顺着朱红的第一张看过去；短板：标题先看到，再顺着朱红的第一张看过去。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先看到，再顺着朱红的第一张看过去"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 最大，最前面一排倒牌紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "一百张牌铺满右边，偏满"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "数、标题、说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给 9%"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "一百张里正好倒九张，但站着的牌多，倒牌要找一下"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "与范例大数字页同一画法，朝向相间，黑白有点花"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚，牌远看成一片"
+            }
+          },
+          "overall_note": "均分 4.62。优势：9% 最大，最前面一排倒牌紧跟着；短板：一百张牌铺满右边，偏满。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 最大，最前面一排倒牌紧跟着"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "5,400 最大，矮的一摞紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一块，不挤"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "图下字对着各自那摞牌"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "100、52、28px，注脚离名字有点近"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给少掉的一摞的最上面一张和数"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "两摞牌按人数量高度，零头用更薄的一张"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "牌的木层和别页一样"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：5,400 最大，矮的一摞紧跟着；短板：100、52、28px，注脚离名字有点近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "5,400 最大，矮的一摞紧跟着"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "1.8% 和朱红的第四张分量接近"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一块，不挤"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "说明左对齐，屏数写在各自的牌下"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "100、56、28px，第三、第四屏的字挨得近"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红给转化率和第四张"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "前三张倒了，第四张才是价格"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "牌与别页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "价格远处看得清"
+            }
+          },
+          "overall_note": "均分 4.75。优势：左右各一块，不挤；短板：1.8% 和朱红的第四张分量接近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.8% 和朱红的第四张分量接近"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 最大，一地的牌紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四段左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给一行标题"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "后排站着十张，地上三十六张，数得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "从高处往下看，牌与别页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：46 最大，一地的牌紧跟着；短板：46 最大，一地的牌紧跟着。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 最大，一地的牌紧跟着"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四人并列，没有特别突出的"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上图下字，下面留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四列各对着自己那张牌"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、44、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给最近的两个日期"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "一人一张，后面的影子表示刚扶起来，要想一下才懂"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "牌与范例流程页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "人名与日期清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：上图下字，下面留得开；短板：四人并列，没有特别突出的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四人并列，没有特别突出的"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先看到，再看到最近的一张"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左下和左上各一块字，中间空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "字左对齐，牌往右后方排"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "88px，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "整页黑，象牙白牌"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四张牌隔得很开，对应四件事"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例章节页同一种黑底"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题先看到，再看到最近的一张；短板：标题先看到，再看到最近的一张。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先看到，再看到最近的一张"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.86,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

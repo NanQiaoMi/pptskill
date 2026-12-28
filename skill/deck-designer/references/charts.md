@@ -137,6 +137,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 - `honeycomb` 比大小用画材 `honeyjars`（2–7 罐，蜜多高数就多大），数一共几个、满了几个用 `combfill`（1–100 格，没满的是空格），讲先后用 `beeline`（2–6 朵花，蜂停在重点那一步）；其余用普通图表，平涂。
 - `ferris` 比各自走到几成用画材 `wheelturns`（2–5 座小轮子，转过的角度就是占 `total` 的几成），数一共几个、其中几个用 `gondolas`（1–100 个座舱，挑出来的是橙的），讲先后用 `ferrisrim`（一段轮圈上 2–6 个座舱）；其余用普通图表，平涂。
 - `gacha` 各种各占几份用画材 `capsulejar`（2–4 种，合起来最多 100 颗），比多少用 `capsuletubes`（2–7 罐，一颗代表 `each` 个），讲先后用 `capsuleslide`（2–6 步，往下滚）；其余用普通图表，平涂。
+- `domino` 比多少用画材 `dominolanes`（2–5 列，每列同样多张，倒下几张就是几，数要是 0–24 的整数），数一共几个、其中几个用 `dominorun`（1–100 张，倒下的是要讲的），讲先后和停在哪一步用 `knockon`（2–6 张，朱红的拦住）；数更大时用普通图表，平涂。
 - `riso-duotone` 每图最多 6 项，重点项印成蓝与珊瑚叠出的深色，其余项印珊瑚网点。
 - `swiss-data` 每张数据页左下角要写来源和口径。
 

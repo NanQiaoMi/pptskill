@@ -218,6 +218,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "capsulejar", "box": [...], "focus": 4, "unit": "颗", "items": [{"name": "小鸭", "value": 45}, …]}   # 2–4 kinds mixed in one globe, one capsule is one, up to 100 in all
     {"material": "capsuletubes", "box": [...], "focus": 2, "each": 200, "unit": "人", "items": [{"name": "改版前", "value": 11000}, …]}   # 2–7 equal jars, one capsule for every "each"
     {"material": "capsuleslide", "box": [...], "focus": 2, "items": ["抽", "拧", "数", "记"]}   # 2–6 capsules rolling down a chute, the one that matters open
+    {"material": "dominolanes", "box": [...], "total": 12, "focus": 4, "unit": "个", "items": [{"name": "一小时", "value": 2}, …]}   # 2–5 equal rows of dominoes, as many down as the number says
+    {"material": "dominorun", "box": [...], "count": 36, "lit": 4}   # one tile is one, up to 100, in a winding run; the first "lit" have fallen
+    {"material": "knockon", "box": [...], "focus": 3, "items": ["看", "抽", "扶", "摆"]}   # 2–6 dominoes in a row, those before "focus" down, the red one holding
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -4967,6 +4970,82 @@ def draw_capsuleslide(s: Sheet) -> None:
         s.text(px, py + size * 1.1, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- dominoes on a table
+
+
+def draw_dominolanes(s: Sheet) -> None:
+    """Which goes further: equal rows of dominoes, as many of them down as the number says."""
+    import domino_shapes as dm  # noqa: PLC0415
+    from cyanotype_shapes import Print, mix  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 5, "列")
+    total, x, y, w, h = s.raw.get("total"), *s.box
+    if total is not None and (isinstance(total, bool) or not isinstance(total, int)):
+        raise TextureError("total 是每列一共几张，要是整数")
+    words, big = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values], size * 1.6
+    left, right = max(text_width(name, size, bold=True) for name in names) + 34, max(text_width(word, big, bold=True) for word in words) + 40
+    if left + right > w * 0.5:
+        raise TextureError("名字或数字太长，牌没有地方摆；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        ends = dm.lanes(paper, values, (x + left, y, w - left - right, h), total=total, focus=focus, floor=mix(s.theme.bg, dm.SHADE, 0.55))
+    except dm.DominoError as error:
+        raise TextureError(str(error)) from error
+    dm.tidy(paper)
+    s.parts += paper.paths()
+    for i, (((ax, ay), (bx, by)), name, word) in enumerate(zip(ends, names, words), 1):
+        s.text(ax - 24, ay + size * 0.7, name, size, s.theme.text, 700, "end")
+        s.text(bx + 28, by + big * 0.2, word, big, s.accent if i == focus else s.theme.text, 900)
+
+
+def draw_dominorun(s: Sheet) -> None:
+    """How many out of how many: one tile is one, the fallen ones are the ones meant."""
+    import domino_shapes as dm  # noqa: PLC0415
+    from cyanotype_shapes import Print, mix  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", 0)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几张牌（1–100），lit 是倒下的几张，都要是整数")
+    paper = Print()
+    try:
+        dm.run(paper, count, lit, s.box, floor=mix(s.theme.bg, dm.SHADE, 0.55))
+    except dm.DominoError as error:
+        raise TextureError(str(error)) from error
+    dm.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_knockon(s: Sheet) -> None:
+    """In which order: one tile for every step, those already knocked over leaning on the red one that holds."""
+    import domino_shapes as dm  # noqa: PLC0415
+    from cyanotype_shapes import Print, mix  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = dm.stages(paper, len(names), (x, y, w, h - size * 1.7), focus=focus, floor=mix(s.theme.bg, dm.SHADE, 0.55))
+    except dm.DominoError as error:
+        raise TextureError(str(error)) from error
+    dm.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        half = text_width(name, size, bold=True) / 2
+        px = min(max(px, x + half), x + w - half)
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -8057,6 +8136,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "honeyjars": draw_honeyjars, "combfill": draw_combfill, "beeline": draw_beeline,
     "wheelturns": draw_wheelturns, "gondolas": draw_gondolas, "ferrisrim": draw_ferrisrim,
     "capsulejar": draw_capsulejar, "capsuletubes": draw_capsuletubes, "capsuleslide": draw_capsuleslide,
+    "dominolanes": draw_dominolanes, "dominorun": draw_dominorun, "knockon": draw_knockon,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -8207,6 +8287,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "capsulejar": ("每一百颗，放五只兔子", {'focus': 4, 'unit': '颗', 'box': [90, 50, 1100, 600], 'items': [{'name': '小鸭', 'value': 45}, {'name': '小猪', 'value': 30}, {'name': '小鲸', 'value': 20}, {'name': '兔子', 'value': 5}]}),
     "capsuletubes": ("四箱抽下来，第四箱坏得最多", {'focus': 4, 'unit': '颗', 'box': [110, 40, 1060, 640], 'items': [{'name': '第一箱', 'value': 2}, {'name': '第二箱', 'value': 3}, {'name': '第三箱', 'value': 1}, {'name': '第四箱', 'value': 8}]}),
     "capsuleslide": ("抽检走到第二步", {'focus': 2, 'box': [60, 80, 1160, 560], 'items': ['随手抽', '当面拧', '分开数', '照实记']}),
+    "dominolanes": ("停得越久，倒得越多", {'focus': 3, 'total': 5, 'box': [340, 180, 600, 360], 'items': [{'name': '一小时', 'value': 1}, {'name': '两小时', 'value': 2}, {'name': '四小时', 'value': 4}]}),
+    "dominorun": ("三十六单，退了四单", {'count': 36, 'lit': 4, 'box': [220, 40, 840, 640]}),
+    "knockon": ("倒到第三步，拦住了", {'focus': 3, 'box': [60, 160, 1160, 440], 'items': ['冷库停了', '奶油化了', '门店补货', '照常开门']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
