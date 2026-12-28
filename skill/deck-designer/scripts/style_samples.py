@@ -8260,6 +8260,71 @@ def _flagship_domino_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_billiards_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import billiards_shapes as bl  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    for size, rows in ((92, 2), (76, 2), (60, 3), (46, 4), (36, 6), (28, 9)):
+        title = _wrap_text(sample.title, 384, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 384, size, max_lines=rows)
+    step, subtitle = size * 1.18, _wrap_text(sample.subtitle, 384, 28, max_lines=2)
+    first = 130 + size * 0.86
+    below = first + step * (len(title) - 1) + size * 0.34 + 42
+    paper = Print()
+    bl.opening(paper)
+    bl.tidy(paper)
+    parts = [
+        _group("back-art", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 414, step * (len(title) - 1) + size * 1.34), _text_lines(60, first, size, bl.IVORY, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 30, 414, 40 * len(subtitle) + 4), _text_lines(62, below, 28, bl.IVORY, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_billiards_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "A ball rolls as far as its number. Sample figures" if english else "球滚多远，数就多大；示例数据，仅用于比较风格"
+    names = ('Week 1', 'Week 3', 'Week 5', 'Week 7') if english else ('第一周', '第三周', '第五周', '第七周')
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 46
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 2), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="ballroll", id="rolls-diagram", box=[110, top + 6, 1060, 644 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (8, 15, 24, 36))]),
+        _group("footer", (56, 666, 900, 36), _text(60, 692, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_billiards_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import billiards_shapes as bl  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 150 if len(title) == 1 else 222
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row = Print(), (690 - top) / 3
+    for i in range(len(points)):
+        foot = top + row * (i + 1) - 22
+        high = min(150.0, row - 26)
+        unit, box = high * 0.72, (70, foot - high, 200, high)
+        here = bl.table(paper, 170 - 4 * unit, foot - high + 0.541 * unit, unit, box=box, detail=False)
+        spot = (170.0, foot - high + unit * 1.08)
+        bl.route(paper, [(spot, here.pockets[1])], unit / 4, clear=[(*spot, here.r + 3)], dot=0, parts=1, wide=3)
+        bl.ball(paper, *spot, here.r, i + 1, lamp=(230, foot - high))
+        paper.rect(56, foot, 1164, 3, p["border"])
+    bl.tidy(paper)
+    parts.append(_group("back-pockets", (52, top - 6, 1172, 700 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 902, 32, max_lines=2)
+        first = top + row * (i + 0.5) + 6 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (306, first - 36, 908, 44 * len(lines) + 6), _text_lines(310, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -8334,6 +8399,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "ferris": (_flagship_ferris_cover, _flagship_ferris_data, _flagship_ferris_media),
     "gacha": (_flagship_gacha_cover, _flagship_gacha_data, _flagship_gacha_media),
     "domino": (_flagship_domino_cover, _flagship_domino_data, _flagship_domino_media),
+    "billiards": (_flagship_billiards_cover, _flagship_billiards_data, _flagship_billiards_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

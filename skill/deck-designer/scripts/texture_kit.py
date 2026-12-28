@@ -221,6 +221,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "dominolanes", "box": [...], "total": 12, "focus": 4, "unit": "个", "items": [{"name": "一小时", "value": 2}, …]}   # 2–5 equal rows of dominoes, as many down as the number says
     {"material": "dominorun", "box": [...], "count": 36, "lit": 4}   # one tile is one, up to 100, in a winding run; the first "lit" have fallen
     {"material": "knockon", "box": [...], "focus": 3, "items": ["看", "抽", "扶", "摆"]}   # 2–6 dominoes in a row, those before "focus" down, the red one holding
+    {"material": "ballroll", "box": [...], "focus": 4, "unit": "家", "items": [{"name": "第一周", "value": 4}, …]}   # 2–6 balls played from one line, each exactly as far as its number
+    {"material": "tenrack", "box": [...], "count": 40, "lit": 6, "gone": false}   # one ball is one, ten to a triangle, up to 100; the last "lit" are chalk blue, or empty rings when "gone"
+    {"material": "cushionroute", "box": [...], "focus": 4, "items": ["看", "瞄", "打", "停"]}   # 2–6 cushions a ball touches one after another, angle in = angle out, the last step a pocket
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -5046,6 +5049,81 @@ def draw_knockon(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- a pool table
+
+
+def draw_ballroll(s: Sheet) -> None:
+    """Which went further: balls played from one line, each exactly as far as its number."""
+    import billiards_shapes as bl  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 6, "颗")
+    x, y, w, h = s.box
+    lane, big = h / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    before = max(text_width(name, size, bold=True) for name in names) + 22
+    after = max(text_width(word, big, bold=True) for word in words) + 18
+    if lane < big * 1.15:
+        raise TextureError("每颗球分到的高度不够，数字会叠在一起；把 box 加高，或者少放几颗")
+    paper, lanes = Print(), (x + before, y, w - before - after, h)
+    try:
+        spots, r = bl.rolls(paper, values, lanes, focus=focus), bl.roll_radius(values, lanes)
+    except bl.BilliardsError as error:
+        raise TextureError(str(error)) from error
+    bl.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((end, mid), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(x, mid + size * 0.36, name, size, s.theme.text, 700)
+        s.text(end + r + 16, mid + big * 0.36, word, big, s.accent if i == focus else s.theme.text, 900)
+
+
+def draw_tenrack(s: Sheet) -> None:
+    """How many out of how many: one ball is one, ten to a triangle, the last ones chalk blue or gone."""
+    import billiards_shapes as bl  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", 0)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几颗球（1–100），lit 是挑出来的几颗，都要是整数")
+    paper = Print()
+    try:
+        bl.racks(paper, count, lit, s.box, gone=s.raw.get("gone") is True, floor=bl.DARK)
+    except bl.BilliardsError as error:
+        raise TextureError(str(error)) from error
+    bl.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_cushionroute(s: Sheet) -> None:
+    """In which order: a ball touching one cushion after another, the angle in the angle out, the last step a pocket."""
+    import billiards_shapes as bl  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = bl.rails(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except bl.BilliardsError as error:
+        raise TextureError(str(error)) from error
+    bl.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        half = text_width(name, size, bold=True) / 2
+        s.text(max(x + half, min(px, x + w - half)), y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -8137,6 +8215,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "wheelturns": draw_wheelturns, "gondolas": draw_gondolas, "ferrisrim": draw_ferrisrim,
     "capsulejar": draw_capsulejar, "capsuletubes": draw_capsuletubes, "capsuleslide": draw_capsuleslide,
     "dominolanes": draw_dominolanes, "dominorun": draw_dominorun, "knockon": draw_knockon,
+    "ballroll": draw_ballroll, "tenrack": draw_tenrack, "cushionroute": draw_cushionroute,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -8290,6 +8369,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "dominolanes": ("停得越久，倒得越多", {'focus': 3, 'total': 5, 'box': [340, 180, 600, 360], 'items': [{'name': '一小时', 'value': 1}, {'name': '两小时', 'value': 2}, {'name': '四小时', 'value': 4}]}),
     "dominorun": ("三十六单，退了四单", {'count': 36, 'lit': 4, 'box': [220, 40, 840, 640]}),
     "knockon": ("倒到第三步，拦住了", {'focus': 3, 'box': [60, 160, 1160, 440], 'items': ['冷库停了', '奶油化了', '门店补货', '照常开门']}),
+    "ballroll": ("试用的门店，一周比一周多", {'focus': 4, 'box': [90, 60, 1100, 600], 'items': [{'name': '第一周', 'value': 4}, {'name': '第三周', 'value': 12}, {'name': '第五周', 'value': 21}, {'name': '第七周', 'value': 34}]}),
+    "tenrack": ("四十家门店，还剩六家", {'count': 40, 'lit': 6, 'box': [300, 30, 680, 660]}),
+    "cushionroute": ("一杆球，走四步", {'focus': 4, 'box': [60, 150, 1160, 400], 'items': ['看清楚', '瞄一库', '打一杆', '留位置']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
