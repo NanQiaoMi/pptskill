@@ -1339,6 +1339,99 @@ def _rewrite_slide_fonts(
     return ET.tostring(root, encoding="utf-8", xml_declaration=True), changes
 
 
+def _share_cjk_serif(entries: dict[str, bytes], fonts: list[FontAsset], before: dict[str, bytes]) -> int:
+    """Let Noto Serif SC draw the figures and Latin letters beside it too, in place of Source Serif 4.
+
+    PowerPoint does not always load an embedded face in time: a slide exported as a picture never has
+    it, a slide in a show sometimes not, and its figures then come out in Arial. The same happens to a
+    face PowerPoint embedded itself. Noto Serif SC comes with recent Windows, and its Latin glyphs are
+    Source Serif's, only larger; so a run without Chinese in it is made smaller, to stay as wide as it
+    was, and its box gets that much room on top, to keep the baseline. Its bold is thinner than Source
+    Serif's, so such a run takes the Black where that is embedded too. Italics keep their face, there are none in Noto Serif SC. ``before`` holds the themes as they came
+    in: where one named Noto Serif SC already, its runs have the right size. Returns how many places changed.
+    """
+    from fontTools.ttLib import TTFont
+
+    old, new, heavy = "Source Serif 4", "Noto Serif SC", "Noto Serif SC Black"
+    files = {(a.family, a.slot): a.path for a in fonts if a.typeface in (old, new)}
+    files.update({(heavy, "regular"): a.path for a in fonts if a.typeface == heavy})
+    if not all((face, "regular") in files for face in (old, new)):
+        return 0
+    widths: dict[tuple[str, str], dict[int, float]] = {}
+    for key, path in files.items():
+        with TTFont(path) as font:
+            unit, advance = font["head"].unitsPerEm, font["hmtx"]
+            widths[key] = {code: advance[glyph][0] / unit for code, glyph in font.getBestCmap().items() if code < 0x250}
+
+    def refit(text: str, bold: bool) -> tuple[str, float]:
+        """The face for this run and how much smaller it gets; ("", 1) leaves both as they are."""
+        slot = "bold" if bold and all((face, "bold") in files for face in (old, new)) else "regular"
+        face = heavy if bold and (heavy, "regular") in files else ""
+        was, now = widths[old, slot], widths[(heavy, "regular") if face else (new, slot)]
+        if not text.strip() or any(ord(c) not in was or ord(c) not in now for c in text):
+            return "", 1.0
+        return face, min(1.0, sum(was[ord(c)] for c in text) / max(sum(now[ord(c)] for c in text), 1e-6))
+
+    def biggest(body: ET.Element) -> int:
+        first = body.find(q("p"))
+        sizes = [int(el.get("sz")) for el in first.iterfind(f"{q('r')}/{q('rPr')}") if el.get("sz")] if first is not None else []
+        return max(sizes, default=0)
+
+    q, changes = f"{{{DML_NS}}}".__add__, 0
+    themed: set[str] = set()
+    for name in entries:
+        if not re.fullmatch(r"ppt/theme/theme\d+\.xml", name):
+            continue
+        root = ET.fromstring(entries[name])
+        came, touched = ET.fromstring(before[name]), False
+        for bucket, mark in (("majorFont", "+mj-lt"), ("minorFont", "+mn-lt")):
+            latin = root.find(f".//{q(bucket)}/{q('latin')}")
+            if latin is not None and latin.get("typeface") == old:
+                latin.set("typeface", new)
+                touched = True
+                first = came.find(f".//{q(bucket)}/{q('latin')}")
+                if first is None or first.get("typeface") != new:
+                    changes += 1
+                    if name == "ppt/theme/theme1.xml":
+                        themed.add(mark)
+        if touched:
+            entries[name] = ET.tostring(root, encoding="utf-8", xml_declaration=True)
+    for name in entries:
+        if not re.fullmatch(r"ppt/(slides/slide|charts/chart)\d+\.xml", name):
+            continue
+        root = ET.fromstring(entries[name])
+        here = 0
+        said = {props: run.findtext(q("t")) or "" for run in root.iter(q("r")) if (props := run.find(q("rPr"))) is not None}
+        bodies = [(body, biggest(body)) for body in root.iter(f"{{{PML_NS}}}txBody")]
+        for props in root.iter():
+            latin = props.find(q("latin"))
+            if latin is None or latin.get("typeface") not in themed | {old}:
+                continue
+            if props.get("i") in ("1", "true"):
+                if latin.get("typeface") == old:
+                    continue
+                latin.set("typeface", old)
+            else:
+                if latin.get("typeface") == old:
+                    latin.set("typeface", new)
+                if props in said and props.get("sz"):
+                    face, ratio = refit(said[props], props.get("b") in ("1", "true"))
+                    props.set("sz", str(round(int(props.get("sz")) * ratio)))
+                    if face:  # the Black is a face of its own; bold on top would smear it
+                        latin.set("typeface", face)
+                        props.set("b", "0")
+            here += 1
+        for body, size in bodies:
+            frame, lost = body.find(q("bodyPr")), size - biggest(body)
+            if lost > 0 and frame is not None and frame.get("anchor", "t") == "t":
+                # PowerPoint sets the first baseline 0.973 of the size below the top; 127 EMU = 1/100 pt
+                frame.set("tIns", str(int(frame.get("tIns", 45720)) + round(lost * 127 * 0.973)))
+        if here:
+            entries[name] = ET.tostring(root, encoding="utf-8", xml_declaration=True)
+            changes += here
+    return changes
+
+
 def _validate_vendor_embedded_fonts(pptx_path: Path) -> tuple[bool, list[str]]:
     """Verify PPTX embedded font parts against vendor/ppt-master contract (read-only)."""
     vendor_scripts = REPO_ROOT / "vendor" / "ppt-master" / "scripts"
@@ -1559,6 +1652,8 @@ def embed_pptx(
     with zipfile.ZipFile(src_pptx, "r") as zin:
         entries = {name: zin.read(name) for name in zin.namelist()}
 
+    themes = {name: data for name, data in entries.items() if name.startswith("ppt/theme/")}
+
     # 1. Rewrite engine-substituted theme & slide font names back to intended families
     latin_map, ea_map = _build_rewrite_maps(resolution)
     own_cjk_faces = frozenset(a.typeface for a in resolution.fonts if a.family in CJK_STAND_INS)
@@ -1602,6 +1697,8 @@ def embed_pptx(
             updated, count = _rewrite_slide_fonts(entries[name], latin_map, ea_map, own_cjk_faces)
             entries[name] = updated
             slide_rewrites += count
+
+    shared = _share_cjk_serif(entries, resolution.fonts, themes)
 
     pres_root = ET.fromstring(entries["ppt/presentation.xml"])
     rels_root = ET.fromstring(entries["ppt/_rels/presentation.xml.rels"])
@@ -1803,6 +1900,7 @@ def embed_pptx(
         "unique_cjk_chars": cjk_count,
         "theme_rewrites": theme_rewrites,
         "slide_rewrites": slide_rewrites,
+        "shared_serif_rewrites": shared,
         "python_pptx_reopened_slides": reopened_slides,
         "vendor_contract_ok": vendor_ok,
         "vendor_typefaces": vendor_typefaces,
