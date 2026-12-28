@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "leftover": {
+              "type": "number"
+            },
             "zipup": {
               "type": "number"
             },

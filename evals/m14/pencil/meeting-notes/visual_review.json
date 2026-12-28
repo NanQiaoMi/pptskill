@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m32-pencil-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-28T09:25:34Z",
+      "reviewer": "agent",
+      "notes": "M32 pencil 首轮；作者自评，画的时候按截图和自动检查改过",
+      "input_file": "D:\\2027project\\pptskill\\pptskill\\work\\m32\\pencil\\meeting-notes\\validation\\round1.json",
+      "exemplars_used": {
+        "01_cover": null,
+        "02_drop": null,
+        "03_cause": null,
+        "04_price": null,
+        "05_sync": null,
+        "06_todo": null,
+        "07_close": null
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先看到，红铅笔把视线带到短掉的一截"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右上和右下都空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "铅笔斜着，和左对齐的字没有对应关系"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "100px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红笔杆与红字同一色系，灰线安静"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "刨花和灰线占的正好是一成刻度"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例同一支红铅笔"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：标题先看到，红铅笔把视线带到短掉的一截；短板：铅笔斜着，和左对齐的字没有对应关系。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先看到，红铅笔把视线带到短掉的一截"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 最大，红色量尺指着短掉的一截"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一块"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "两支笔尾端对齐，长短在笔尖那头看"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "上面灰、下面蓝，红只给差的一截"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "差的一截只有 58px，靠量尺和灰线提示"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与别页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：9% 最大，红色量尺指着短掉的一截；短板：差的一截只有 58px，靠量尺和灰线提示。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 最大，红色量尺指着短掉的一截"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "5,400 最大，右边那支短笔紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一块，不挤"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "图下字对着各自那支"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "右边三段说明字号相同，层次靠空行"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给一个数"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "两支笔的长度按人数算"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "灰笔杆是以前，蓝的是现在，和上一页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：5,400 最大，右边那支短笔紧跟着；短板：两支笔的长度按人数算。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "5,400 最大，右边那支短笔紧跟着"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "红圈圈着的价格最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边三段，右边一叠纸"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "四张纸错开的方向与左边文字没有对应关系"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "屏数 24px，比说明小一号"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给 1.8% 和红圈"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "前三张写满，第四张只有价格"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "红笔与封面同一支"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "价格圈远处看得清"
+            }
+          },
+          "overall_note": "均分 4.88。优势：红圈圈着的价格最先看到；短板：四张纸错开的方向与左边文字没有对应关系。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红圈圈着的价格最先看到"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 最大，正字一眼看出多"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "白纸四边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "正字三个一行，左边三行字左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "两个灰字，其余红"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "正字的笔画粗细接近，不像真手写那样有轻重"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "纸和上一页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：46 最大，正字一眼看出多；短板：正字的笔画粗细接近，不像真手写那样有轻重。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 最大，正字一眼看出多"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四支笔一样重，没有特别突出的"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "下半页字多，标题离人名只有一行空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "四列各对着自己那支笔"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "52、34、26px，正文比别页小一号"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红字给周五前的两人，和第一支红笔撞色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四支笔刚落在纸上，说明还没开始"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "四种笔杆与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "人名清楚，正文偏小"
+            }
+          },
+          "overall_note": "均分 4.75。优势：下半页字多，标题离人名只有一行空；短板：四支笔一样重，没有特别突出的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四支笔一样重，没有特别突出的"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "铅笔和线先看到，再看到标题"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左上到右下一条线，两边都空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "右对齐的标题与左边说明各成一块，中间没有对应"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "88px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红给后半句"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "封面缺的一截没再缺，后面多了四圈线"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面同一支笔，掉了个头"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：铅笔和线先看到，再看到标题；短板：右对齐的标题与左边说明各成一块，中间没有对应。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "铅笔和线先看到，再看到标题"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.86,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}
