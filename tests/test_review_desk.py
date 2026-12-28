@@ -159,5 +159,5 @@ def test_it_runs_in_a_browser(tmp_path: Path) -> None:
 
 def test_command(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert engine.main(["review", str(_deck(tmp_path))]) == 0
-    assert "review/index.html" in capsys.readouterr().out
+    assert str(Path("review/index.html")) in capsys.readouterr().out
     assert engine.main(["review", str(tmp_path / "none")]) == 1

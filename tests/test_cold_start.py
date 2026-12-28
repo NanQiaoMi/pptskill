@@ -42,9 +42,15 @@ def test_kit_can_stop_at_the_storyboard(tmp_path: Path) -> None:
 def test_kit_forgets_commands_that_point_back_to_the_repository(tmp_path: Path) -> None:
     (tmp_path / "pip").write_text(f"#!{ROOT}/.venv/bin/python\n", encoding="utf-8")
     (tmp_path / "other").write_text("#!/bin/sh\n", encoding="utf-8")
-    (tmp_path / "python").symlink_to(sys.executable)
+    kept = {"other"}
+    try:
+        (tmp_path / "python").symlink_to(sys.executable)
+        kept.add("python")
+    except OSError:  # Windows refuses symlinks without Developer Mode or administrator rights
+        if sys.platform != "win32":
+            raise
     cold_start._forget_repository(tmp_path)
-    assert {p.name for p in tmp_path.iterdir()} == {"other", "python"}
+    assert {p.name for p in tmp_path.iterdir()} == kept
 
 
 def test_skill_does_not_carry_the_answers_to_the_evaluation() -> None:

@@ -915,7 +915,7 @@ def _display_path(path: Path) -> str:
 
     resolved = path.resolve()
     try:
-        return str(resolved.relative_to(REPO_ROOT.resolve()))
+        return resolved.relative_to(REPO_ROOT.resolve()).as_posix()
     except ValueError:
         return str(resolved)
 
