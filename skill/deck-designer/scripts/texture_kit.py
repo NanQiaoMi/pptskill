@@ -251,6 +251,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "dollrow", "box": [...], "focus": 1, "unit": "单", "items": [{"name": "尺码不准", "value": 120}, …]}   # 2–7 nesting dolls, each exactly as tall as its number
     {"material": "dollcount", "box": [...], "count": 30, "lit": 12}   # "count" small nesting dolls (1–80), "lit" of them in red
     {"material": "dollsteps", "box": [...], "focus": 3, "items": ["看", "问", "再问", "改"]}   # 2–6 dolls, each a size smaller; open up to the step that matters, shut after it
+    {"material": "scarfrow", "box": [...], "focus": 1, "unit": "小时", "items": [{"name": "需求没说清", "value": 18}, …]}   # 2–7 scarves on one needle, each hanging down exactly as far as its number
+    {"material": "stitchcount", "box": [...], "count": 60, "lit": 24}   # "count" stitches (1–100), ten to a row, "lit" of them red
+    {"material": "knitsteps", "box": [...], "focus": 3, "items": ["停", "找", "拆", "补"]}   # 2–6 pieces, four rows longer each time; after the step that matters only the stitches on the needle
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -5799,6 +5802,78 @@ def draw_dollsteps(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- knitting on a needle
+
+
+def draw_scarfrow(s: Sheet) -> None:
+    """Which is more: a knitted scarf for each number, hanging down exactly as far as the number is large."""
+    import knit_shapes as kn  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "条")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = kn.scarves(paper, values, (x, y + size * 1.5, w, h - size * 1.5 - big * 1.3), focus=focus)
+    except kn.KnitError as error:
+        raise TextureError(str(error)) from error
+    kn.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, low), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, y + size, name, size, s.theme.text, 700, "middle")
+        s.text(mid, low + big * 1.05, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+
+
+def draw_stitchcount(s: Sheet) -> None:
+    """How many: a piece of knitting, one stitch for each, some of them in red."""
+    import knit_shapes as kn  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几针（1–100），lit 是其中红的几针，都要是整数")
+    paper = Print()
+    try:
+        kn.swatch(paper, count, lit, s.box)
+    except kn.KnitError as error:
+        raise TextureError(str(error)) from error
+    kn.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_knitsteps(s: Sheet) -> None:
+    """In which order: a piece of knitting for each step, longer every time; what is not done yet is only on the needle."""
+    import knit_shapes as kn  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = kn.growing(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except kn.KnitError as error:
+        raise TextureError(str(error)) from error
+    kn.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -8900,6 +8975,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "balloonclimb": draw_balloonclimb, "ballast": draw_ballast, "balloonsteps": draw_balloonsteps,
     "blocktowers": draw_blocktowers, "blockcount": draw_blockcount, "blocksteps": draw_blocksteps,
     "dollrow": draw_dollrow, "dollcount": draw_dollcount, "dollsteps": draw_dollsteps,
+    "scarfrow": draw_scarfrow, "stitchcount": draw_stitchcount, "knitsteps": draw_knitsteps,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -9083,6 +9159,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "dollrow": ("退货的理由，尺码最大", {'focus': 1, 'unit': '单', 'box': [70, 40, 1140, 620], 'items': [{'name': '尺码不准', 'value': 120}, {'name': '和图不一样', 'value': 76}, {'name': '等太久', 'value': 52}, {'name': '包装破了', 'value': 30}]}),
     "dollcount": ("三十个为什么，十二个问到了底", {'count': 30, 'lit': 12, 'box': [140, 50, 1000, 620]}),
     "dollsteps": ("问到第三层了", {'focus': 3, 'box': [60, 120, 1160, 480], 'items': ['看外面', '问一层', '再问一层', '改里面']}),
+    "scarfrow": ("返工最久的，是需求没说清", {'focus': 1, 'unit': '小时', 'box': [70, 40, 1140, 620], 'items': [{'name': '需求没说清', 'value': 18}, {'name': '设计改稿', 'value': 12}, {'name': '接口对不上', 'value': 8}, {'name': '文案漏写', 'value': 5}]}),
+    "stitchcount": ("六十个问题，二十四个补好了", {'count': 60, 'lit': 24, 'box': [240, 30, 800, 660]}),
+    "knitsteps": ("做到第三步了", {'focus': 3, 'box': [60, 120, 1160, 480], 'items': ['停下来', '找漏针', '往下拆', '挑上来']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [

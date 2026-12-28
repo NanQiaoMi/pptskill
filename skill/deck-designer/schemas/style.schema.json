@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "redo": {
+              "type": "number"
+            },
             "why": {
               "type": "number"
             },
