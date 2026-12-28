@@ -96,6 +96,7 @@ FLAGSHIP_NAMES = (
     "domino",
     "billiards",
     "lighthouse",
+    "zipper",
 )
 
 LEGACY_NAMES = (
@@ -1092,6 +1093,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/lighthouse.md",
     },
+    "zipper": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#305285",
+        "text": "#FFF4DE",
+        "muted": "#C9D6EA",
+        "accent": "#FFBC3D",
+        "surface": "#1D3357",
+        "border": "#4F6EA6",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/zipper.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -1816,6 +1831,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "domino": False,
         "billiards": False,
         "lighthouse": False,
+        "zipper": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

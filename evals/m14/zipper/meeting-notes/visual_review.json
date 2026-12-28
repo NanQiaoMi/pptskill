@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m32-zipper-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-28T09:05:09Z",
+      "reviewer": "agent",
+      "notes": "M32 zipper 首轮；作者自评，画的时候按截图和自动检查改过",
+      "input_file": "D:\\2027project\\pptskill\\pptskill\\work\\m32\\zipper\\meeting-notes\\validation\\round1.json",
+      "exemplars_used": {
+        "01_cover": "zipper/cover-hero",
+        "02_drop": "zipper/big-kpi",
+        "03_cause": null,
+        "04_price": "zipper/two-column-compare",
+        "05_sync": "zipper/big-kpi",
+        "06_todo": null,
+        "07_close": "zipper/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "崩开的口子是唯一一块红，标题紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左上和右下都空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "口子上沿离副标题不远，斜线与左对齐的字没有对应关系"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "100px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "里衬红只在口子里，橙黄给后半句"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "九对牙全在口子两边，数得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例同一种牙和明线"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：崩开的口子是唯一一块红，标题紧跟着；短板：口子上沿离副标题不远，斜线与左对齐的字没有对应关系。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "崩开的口子是唯一一块红，标题紧跟着"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 最大，敞着的末尾紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边留得开，拉链盘在右边"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "拉链右边离页边只有二十几像素"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "米白底，砖红只给 9%"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一百对牙正好敞九对"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "散拉链与缝着的是同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "牙远处连成一条，数字清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：9% 最大，敞着的末尾紧跟着；短板：拉链右边离页边只有二十几像素。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 最大，敞着的末尾紧跟着"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "5,400 最大，右边那条拉链紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一块，不挤"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "图下字对着各自那条"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "右边三段说明字号相同，层次靠空行"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "橙黄给数字，米白拉片标重点"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "两条一样长，拉头高低按人数算"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例数据页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：5,400 最大，右边那条拉链紧跟着；短板：两条一样长，拉头高低按人数算。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "5,400 最大，右边那条拉链紧跟着"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "1.8% 和敞着的口袋分量接近"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一块"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四条拉链等距，屏数在各自上方"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "屏数 24px，比说明小一号，靠近明线"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只在第四只口袋"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "前三只拉着，第四只敞着露出价格牌"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "口袋与散拉链同一套牙"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "价格牌远处看得清"
+            }
+          },
+          "overall_note": "均分 4.75。优势：左右各一块；短板：1.8% 和敞着的口袋分量接近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.8% 和敞着的口袋分量接近"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 最大，一地牙紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "散开的牙之间留得开"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "散落的牙没有和文字对齐的边"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "橙黄只给标题后半句"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "中间十颗淡色朝向一致，外面三十六颗乱躺"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "牙与别页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：46 最大，一地牙紧跟着；短板：散落的牙没有和文字对齐的边。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 最大，一地牙紧跟着"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四条拉链一样重，没有特别突出的"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "下半页字多，标题离人名只有一行空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "四列各对着自己那条，中线略偏左"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "52、34、26px，正文比别页小一号"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "橙黄给周五前的两人"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "四只拉头都在最底下，说明还没开始"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与数据页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "人名清楚，正文偏小"
+            }
+          },
+          "overall_note": "均分 4.62。优势：下半页字多，标题离人名只有一行空；短板：四条拉链一样重，没有特别突出的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四条拉链一样重，没有特别突出的"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先看到，再看到变小的口子"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右下空得开"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "斜线与右对齐的字没有对应关系"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "88px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "橙黄给后半句"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "封面敞九对，这里只剩五对"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面同一条拉链，左右翻过来"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：标题先看到，再看到变小的口子；短板：斜线与右对齐的字没有对应关系。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先看到，再看到变小的口子"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.8,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

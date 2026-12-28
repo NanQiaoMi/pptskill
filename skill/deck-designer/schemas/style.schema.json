@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "zipup": {
+              "type": "number"
+            },
             "beacon": {
               "type": "number"
             },
