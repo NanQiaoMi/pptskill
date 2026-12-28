@@ -155,6 +155,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 - `abacus` 比大小用画材 `beadrow`（2–7 串，珠子串多高数就多大），数个数用 `beadcount`（一根杆十颗，算进去的拨到左边），一步拨一颗用 `beadsteps`（2–6 步）；其余用普通图表，平涂。
 - `bowling` 比大小用画材 `pinrow`（2–7 个瓶，瓶子多高数就多大），数个数用 `pincount`（倒了的在前，站着的在后），一步倒一个用 `pinsteps`（2–6 步）；其余用普通图表，平涂。
 - `laundry` 比大小用画材 `towelrow`（2–7 条毛巾，垂得多长数就多大），数个数用 `sockcount`（干了的橙色，没干的蓝色还滴水），讲先后用 `drysteps`（2–6 步，一步少滴一滴）；其余用普通图表，平涂。
+- `suitcase` 比大小用画材 `caserow`（2–7 只箱子，箱子多高数就多大），数个数用 `rollcount`（装进去几件、还空几格），一步多一层用 `packsteps`（2–6 步）；其余用普通图表，平涂。
 - `riso-duotone` 每图最多 6 项，重点项印成蓝与珊瑚叠出的深色，其余项印珊瑚网点。
 - `swiss-data` 每张数据页左下角要写来源和口径。
 

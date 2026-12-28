@@ -111,6 +111,7 @@ FLAGSHIP_NAMES = (
     "abacus",
     "bowling",
     "laundry",
+    "suitcase",
 )
 
 LEGACY_NAMES = (
@@ -1317,6 +1318,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/laundry.md",
     },
+    "suitcase": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#F79A52",
+        "text": "#1A2C50",
+        "muted": "#26325A",
+        "accent": "#7A1206",
+        "surface": "#FFE3C4",
+        "border": "#FFD9AE",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/suitcase.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2056,6 +2071,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "abacus": False,
         "bowling": False,
         "laundry": False,
+        "suitcase": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

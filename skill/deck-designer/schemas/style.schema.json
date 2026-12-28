@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "packing": {
+              "type": "number"
+            },
             "dry": {
               "type": "number"
             },
