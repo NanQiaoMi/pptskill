@@ -8129,6 +8129,73 @@ def _flagship_ferris_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_gacha_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import gacha_shapes as ga  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    for size, rows in ((104, 2), (88, 2), (72, 3), (56, 4), (46, 5), (38, 7), (30, 8)):
+        title = _wrap_text(sample.title, 530, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 530, size, max_lines=rows)
+    step, subtitle = size * 1.18, _wrap_text(sample.subtitle, 530, 28, max_lines=2)
+    first = 74 + size * 0.86
+    below = first + step * (len(title) - 1) + size * 0.34 + 42
+    paper = Print()
+    paper.rect(0, 0, 1280, 720, ga.MINT)
+    paper.rect(0, 590, 1280, 130, ga.COUNTER)
+    paper.rect(0, 590, 1280, 7, ga.COUNTER_EDGE)
+    ga.machine(paper, 910, 664, 1.03, ((ga.YELLOW, 9), (ga.PINK, 6), (ga.BLUE, 4)), edge=590)
+    ga.coin(paper, 1180, 652)
+    ga.dome(paper, 516, 702, 47)
+    ga.opened(paper, 640, 700, 47)
+    ga.tidy(paper)
+    parts = [
+        _group("back-art", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 560, step * (len(title) - 1) + size * 1.34), _text_lines(60, first, size, ga.INK, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 30, 560, 40 * len(subtitle) + 4), _text_lines(62, below, 28, ga.INK, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_gacha_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "One capsule is one. Sample figures" if english else "一颗就是一个；示例数据，仅用于比较风格"
+    names = ('Box 1', 'Box 2', 'Box 3', 'Box 4') if english else ('第一箱', '第二箱', '第三箱', '第四箱')
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 46
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 2), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="capsuletubes", id="tubes-diagram", box=[110, top + 6, 1060, 644 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (5, 8, 6, 11))]),
+        _group("footer", (56, 666, 900, 36), _text(60, 692, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_gacha_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import gacha_shapes as ga  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 150 if len(title) == 1 else 222
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row = Print(), (690 - top) / 3
+    for i in range(len(points)):
+        foot = top + row * (i + 1) - 22
+        size = min(56.0, row * 0.30)
+        ga.opened(paper, 150, foot, size, (ga.YELLOW, ga.PINK, ga.ACCENT)[i], ("duck", "pig", "rabbit")[i], floor=None)
+        paper.rect(56, foot, 1164, 3, p["border"])
+    ga.tidy(paper)
+    parts.append(_group("back-capsules", (52, top - 6, 1172, 700 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 932, 32, max_lines=2)
+        first = top + row * (i + 0.5) + 6 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (276, first - 36, 938, 44 * len(lines) + 6), _text_lines(280, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -8201,6 +8268,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "piano": (_flagship_piano_cover, _flagship_piano_data, _flagship_piano_media),
     "honeycomb": (_flagship_honeycomb_cover, _flagship_honeycomb_data, _flagship_honeycomb_media),
     "ferris": (_flagship_ferris_cover, _flagship_ferris_data, _flagship_ferris_media),
+    "gacha": (_flagship_gacha_cover, _flagship_gacha_data, _flagship_gacha_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

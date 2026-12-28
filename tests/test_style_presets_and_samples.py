@@ -92,6 +92,7 @@ FLAGSHIP_NAMES = (
     "piano",
     "honeycomb",
     "ferris",
+    "gacha",
 )
 
 LEGACY_NAMES = (
@@ -1032,6 +1033,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/ferris.md",
     },
+    "gacha": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#DFF2E9",
+        "text": "#173A36",
+        "muted": "#48635D",
+        "accent": "#5B2A96",
+        "surface": "#BDE4D2",
+        "border": "#A3D3BF",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/gacha.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -1752,6 +1767,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "piano": False,
         "honeycomb": False,
         "ferris": False,
+        "gacha": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,
