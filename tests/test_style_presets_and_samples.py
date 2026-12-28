@@ -110,6 +110,7 @@ FLAGSHIP_NAMES = (
     "toothpaste",
     "abacus",
     "bowling",
+    "laundry",
 )
 
 LEGACY_NAMES = (
@@ -1302,6 +1303,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/bowling.md",
     },
+    "laundry": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#A9DDF6",
+        "text": "#17325C",
+        "muted": "#35507A",
+        "accent": "#B0122A",
+        "surface": "#E9F6FD",
+        "border": "#8DB4CC",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/laundry.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2040,6 +2055,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "toothpaste": False,
         "abacus": False,
         "bowling": False,
+        "laundry": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

@@ -114,6 +114,27 @@ def blob(points: Sequence[Point], fine: int = 6) -> Shape:
     return poly(curve(points, True, fine))
 
 
+def drawn(outline: str, fine: int = 6) -> Shape:
+    """The shape of an SVG outline; its curves become ``fine`` straight pieces each."""
+    from fontTools.pens.recordingPen import RecordingPen  # noqa: PLC0415
+    from fontTools.svgLib.path import parse_path  # noqa: PLC0415
+
+    pen = RecordingPen()
+    parse_path(outline, pen)
+    rings: list[list[Point]] = []
+    for verb, points in pen.value:
+        if verb == "moveTo":
+            rings.append([points[0]])
+        elif verb == "lineTo":
+            rings[-1].append(points[0])
+        elif verb in ("curveTo", "qCurveTo"):
+            hull = [rings[-1][-1], *points]
+            n = len(hull) - 1
+            for t in (k / fine for k in range(1, fine + 1)):
+                rings[-1].append(tuple(sum(math.comb(n, i) * (1 - t) ** (n - i) * t**i * hull[i][z] for i in range(n + 1)) for z in (0, 1)))
+    return poly(rings[0]) if len(rings) == 1 else join(poly(r) for r in rings)
+
+
 def join(shapes: Iterable[Shape]) -> Shape:
     builder = pathops.OpBuilder(**_OPTIONS)
     for shape in shapes:
@@ -160,4 +181,4 @@ def flatten(paper: Any, start: int = 0) -> None:
             paper.fill(ring, color)
 
 
-__all__ = ["Shape", "blob", "curve", "flatten", "join", "oval", "poly", "put", "rect", "stroke"]
+__all__ = ["Shape", "blob", "curve", "drawn", "flatten", "join", "oval", "poly", "put", "rect", "stroke"]

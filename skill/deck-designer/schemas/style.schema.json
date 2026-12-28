@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "dry": {
+              "type": "number"
+            },
             "strike": {
               "type": "number"
             },
