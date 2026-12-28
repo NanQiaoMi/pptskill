@@ -1258,7 +1258,8 @@ def _rewrite_theme_fonts(
     """Update majorFont/minorFont latin & ea typefaces in ppt/theme/theme*.xml.
 
     Runs point at the theme fonts the engine picked from the pages. ``rename`` turns that pair back
-    into the faces the pages asked for; without it the faces declared in style.json are written.
+    into the faces the pages asked for; a face it does not know falls back to style.json's. Writing
+    style.json's body face over a page that sets its titles in the body slot changes every title.
     """
     if not any((major_latin, minor_latin, major_ea, minor_ea)):
         return theme_xml, 0
@@ -1274,7 +1275,8 @@ def _rewrite_theme_fonts(
             continue
         if rename is not None:
             picked = [node.find(f"{{{DML_NS}}}{tag}") for tag in ("latin", "ea")]
-            latin_face, ea_face = rename(*("" if el is None else el.get("typeface", "") for el in picked))
+            page_latin, page_ea = rename(*("" if el is None else el.get("typeface", "") for el in picked))
+            latin_face, ea_face = page_latin or latin_face, page_ea or ea_face
         if latin_face:
             for tag in ("latin", "cs"):
                 el = node.find(f"{{{DML_NS}}}{tag}")
@@ -1570,9 +1572,13 @@ def embed_pptx(
     theme_rewrites = 0
     slide_rewrites = 0
 
+    from_pages = deck is not None and any((deck / "svg_output").glob("*.svg"))
+    embedded_faces = {asset.family for asset in resolution.fonts} | own_cjk_faces
+
     def page_faces(latin: str, ea: str) -> tuple[str, str]:
         latin = latin_map.get(latin.strip().casefold(), latin)
-        return latin, latin if latin in own_cjk_faces else ea_map.get(ea.strip().casefold(), ea)
+        ea = latin if latin in own_cjk_faces else ea_map.get(ea.strip().casefold(), ea)
+        return (latin if latin in embedded_faces else "", ea if ea in embedded_faces else "")
 
     for name in list(entries):
         if name.startswith("ppt/theme/theme") and name.endswith(".xml"):
@@ -1582,7 +1588,7 @@ def embed_pptx(
                 minor_latin=resolution.latin_family,
                 major_ea=resolution.heading_cjk_family,
                 minor_ea=resolution.cjk_family,
-                rename=page_faces if own_cjk_faces else None,
+                rename=page_faces if from_pages else None,
             )
             entries[name] = updated
             theme_rewrites += count

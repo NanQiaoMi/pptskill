@@ -2313,6 +2313,20 @@ def quality_check(
     }
 
 
+def _passed_final_check(deck: Path) -> bool:
+    """Whether the engine would accept these exact pages; it refuses pages changed since their check."""
+    try:
+        report = json.loads((deck / "validation" / "svg_quality_report.json").read_text(encoding="utf-8"))
+        checked, blocking = report["source_fingerprint"], report["categories"]["blocking"]["count"]
+        now = [
+            {"file": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+            for path in sorted((deck / "svg_output").glob("*.svg"), key=lambda item: item.name)
+        ]
+        return report["stage"] == "final" and blocking == 0 and checked["files"] == now
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
 PAGE_CHECKS = Path("validation") / "page_checks.json"
 MAX_UNCHECKED_PAGES = 4
 
@@ -2583,6 +2597,7 @@ def export_deck(
     with_notes = _notes_present(deck) if notes is None else bool(notes)
     note_flag = "--with-notes" if with_notes else "--no-notes"
     chart_report = None
+    solid_paths = _load_local_script("solid_paths")
     if native_charts:
         chart_native = _load_local_script("chart_native")
         if explicit_output is None:
@@ -2591,6 +2606,8 @@ def export_deck(
         with tempfile.TemporaryDirectory(prefix="deck-native-charts-") as scratch:
             staged = Path(scratch).resolve() / deck.name
             chart_report = chart_native.stage(deck, staged)
+            solid, joined_paths, path_warnings = solid_paths.solid_pages(staged)
+            solid_paths.overlay(staged, solid)
             quality = quality_check(staged)
             if not quality["ok"]:
                 output = quality["stdout"] or quality["stderr"]
@@ -2604,10 +2621,28 @@ def export_deck(
         if result.returncode == 0 and explicit_output.is_file():
             chart_native.fix_labels(explicit_output, chart_report)
     else:
-        arguments = [str(deck), "--quick-generate", note_flag]
-        if explicit_output is not None:
-            arguments.extend(["-o", str(explicit_output)])
-        result = _run_engine_script("svg_to_pptx.py", arguments, check=False)
+        extra = ["--quick-generate", note_flag, *(["-o", str(explicit_output)] if explicit_output is not None else [])]
+        # Pages that did not pass their check go to the engine as they are, and it refuses them.
+        solid, joined_paths, path_warnings = solid_paths.solid_pages(deck) if _passed_final_check(deck) else ({}, {}, [])
+        if solid:
+            # PowerPoint empties the overlaps inside one path; join them on a copy of the pages.
+            with tempfile.TemporaryDirectory(prefix="deck-solid-paths-") as scratch:
+                staged = Path(scratch).resolve() / deck.name
+                solid_paths.stage(deck, staged, solid)
+                quality = quality_check(staged)
+                if not quality["ok"]:
+                    raise EngineCommandError(
+                        "the pages did not pass the quality check after their overlapping shapes were joined:\n"
+                        + (quality["stdout"] or quality["stderr"]),
+                        stdout=quality["stdout"], stderr=quality["stderr"], returncode=quality["returncode"],
+                    )
+                arguments = [str(staged), *extra]
+                result = _run_engine_script("svg_to_pptx.py", arguments, check=False)
+                if result.returncode == 0:
+                    solid_paths.bring_back(staged, deck)
+        else:
+            arguments = [str(deck), *extra]
+            result = _run_engine_script("svg_to_pptx.py", arguments, check=False)
     if result.returncode != 0:
         detail = (result.stderr or result.stdout).strip()
         raise EngineCommandError(
@@ -2655,6 +2690,8 @@ def export_deck(
             "bundle_fonts": bundle_fonts,
             "font_embed": font_report,
             "vertical_columns": vertical_columns,
+            "joined_paths": joined_paths,
+            "path_warnings": path_warnings,
             "native_charts": chart_report.to_dict() if chart_report else None,
         }
     return exported
@@ -3091,6 +3128,10 @@ def _command_export(args: argparse.Namespace) -> int:
     latest_pptx = report.get("latest_pptx")
     if latest_pptx and latest_pptx != report["pptx"]:
         print(f"Latest PPTX: {latest_pptx}")
+    if report["joined_paths"]:
+        print(f"Overlapping shapes joined for PowerPoint: {sum(report['joined_paths'].values())} on {len(report['joined_paths'])} pages")
+    for warning in report["path_warnings"]:
+        print(f"[WARN] PowerPoint may leave a hole in {warning}", file=sys.stderr)
     charts = report.get("native_charts")
     if charts:
         print(f"Native charts: {len(charts['converted'])} editable, {len(charts['kept'])} kept as shapes")
