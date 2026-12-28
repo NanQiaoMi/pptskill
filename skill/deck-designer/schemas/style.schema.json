@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "picking": {
+              "type": "number"
+            },
             "leftover": {
               "type": "number"
             },

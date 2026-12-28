@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m32-sushi-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-28T09:42:20Z",
+      "reviewer": "agent",
+      "notes": "M32 sushi 首轮；作者自评，画的时候按截图和自动检查改过",
+      "input_file": "D:\\2027project\\pptskill\\pptskill\\work\\m32\\sushi\\meeting-notes\\validation\\round1.json",
+      "exemplars_used": {
+        "01_cover": "sushi/cover-hero",
+        "02_drop": "sushi/big-kpi",
+        "03_cause": null,
+        "04_price": "sushi/two-column-compare",
+        "05_sync": "sushi/big-kpi",
+        "06_todo": null,
+        "07_close": "sushi/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先看到，带子把视线从右上带到右下"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左上写字，左下空着"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "弯的带子和左对齐的字没有对应关系"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "绿底上三种碟色都跳得出来，橙字只一处"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "最远的一个红圈被虾碟挡住一小块，要细看才数到四个"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例同一条带子"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：标题先看到，带子把视线从右上带到右下；短板：弯的带子和左对齐的字没有对应关系。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先看到，带子把视线从右上带到右下"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 最大，最后一条全是红圈，马上看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一块"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "七条满的上下对齐，第八条单独短一截"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "上面橙，最后一条只剩圈"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "碟子小，看得出是寿司但看不清米粒"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "一百个位子正好七排加九个"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：9% 最大，最后一条全是红圈，马上看到；短板：碟子小，看得出是寿司但看不清米粒。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 最大，最后一条全是红圈，马上看到"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "5,400 最大，右边那摞矮了一半"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一块，不挤"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "图下字对着各自那摞"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "右边三段说明字号相同，层次靠空行"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红碟是现在，蓝碟是以前"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "一只碟约一千人，没有写在图上，只写了高低"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "碟子与别页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：5,400 最大，右边那摞矮了一半；短板：一只碟约一千人，没有写在图上，只写了高低。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "5,400 最大，右边那摞矮了一半"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "价格牌最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上面写字，下面一条带子"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "上面两栏文字和下面四只碟不对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "屏数 24px，比说明小一号"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "钢罩是灰的，只有第四碟有颜色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "三只罩子，一块牌子，等的感觉有了"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "带子与封面同一条"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "牌子远处看得清"
+            }
+          },
+          "overall_note": "均分 4.88。优势：价格牌最先看到；短板：上面两栏文字和下面四只碟不对齐。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "价格牌最先看到"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 和一贯大鱼籽同时看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右边一贯占半页，左边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "碟子居中，左边四行字左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "浅色十粒、橙色三十六粒"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一粒一粒数得清"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "和范例的鱼籽同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：46 和一贯大鱼籽同时看到；短板：46 和一贯大鱼籽同时看到。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 和一贯大鱼籽同时看到"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四碟一样重，没有特别突出的"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "碟子和名字之间空得偏大"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "四列各对着自己那只碟"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、36、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "橙字给周五前的两人"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四种寿司都认得出"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "碟色与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "人名清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：碟子和名字之间空得偏大；短板：四碟一样重，没有特别突出的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四碟一样重，没有特别突出的"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题在右上，带子从左下绕上来"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右下空着"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "右对齐的说明离带子最近处只有十几像素"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "80px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "橙给后半句"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "四只空碟等着盛，和封面的四个圈是同一处，但要翻回去才想得起来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面同一条带子，掉了个头"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：标题在右上，带子从左下绕上来；短板：右对齐的说明离带子最近处只有十几像素。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题在右上，带子从左下绕上来"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.86,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

@@ -98,6 +98,7 @@ FLAGSHIP_NAMES = (
     "lighthouse",
     "zipper",
     "pencil",
+    "sushi",
 )
 
 LEGACY_NAMES = (
@@ -1122,6 +1123,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/pencil.md",
     },
+    "sushi": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#1B322B",
+        "text": "#F6EEDC",
+        "muted": "#CFC9B2",
+        "accent": "#FF8F5E",
+        "surface": "#11221D",
+        "border": "#4C6B5D",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/sushi.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -1848,6 +1863,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "lighthouse": False,
         "zipper": False,
         "pencil": False,
+        "sushi": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,
