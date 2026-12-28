@@ -248,6 +248,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "blocktowers", "box": [...], "focus": 1, "unit": "道", "items": [{"name": "法务", "value": 11}, …]}   # 2–7 towers of blocks, each exactly as high as its number
     {"material": "blockcount", "box": [...], "count": 36, "lit": 32}   # a tower built of "count" blocks (3–54), "lit" of them still in it, the others beside it
     {"material": "blocksteps", "box": [...], "focus": 3, "items": ["推", "问", "抽", "等"]}   # 2–6 towers, one block more out of each; whole after the step that matters
+    {"material": "dollrow", "box": [...], "focus": 1, "unit": "单", "items": [{"name": "尺码不准", "value": 120}, …]}   # 2–7 nesting dolls, each exactly as tall as its number
+    {"material": "dollcount", "box": [...], "count": 30, "lit": 12}   # "count" small nesting dolls (1–80), "lit" of them in red
+    {"material": "dollsteps", "box": [...], "focus": 3, "items": ["看", "问", "再问", "改"]}   # 2–6 dolls, each a size smaller; open up to the step that matters, shut after it
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -5724,6 +5727,78 @@ def draw_blocksteps(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- nesting dolls
+
+
+def draw_dollrow(s: Sheet) -> None:
+    """Which is more: a nesting doll for each number, exactly as tall as the number is large."""
+    import dolls_shapes as dl  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "只")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = dl.line_up(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus, shadow=None)
+    except dl.DollsError as error:
+        raise TextureError(str(error)) from error
+    dl.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_dollcount(s: Sheet) -> None:
+    """How many: rows of small nesting dolls, one for each, some of them in red."""
+    import dolls_shapes as dl  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几只（1–80），lit 是其中穿红衣的几只，都要是整数")
+    paper = Print()
+    try:
+        dl.crowd(paper, count, lit, s.box)
+    except dl.DollsError as error:
+        raise TextureError(str(error)) from error
+    dl.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_dollsteps(s: Sheet) -> None:
+    """In which order: a doll for each step, each one a size smaller, open as far as you have got."""
+    import dolls_shapes as dl  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = dl.opens(paper, len(names), (x, y, w, h - size * 1.7), focus=focus, shadow=None)
+    except dl.DollsError as error:
+        raise TextureError(str(error)) from error
+    dl.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -8824,6 +8899,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "targetstrips": draw_targetstrips, "targethits": draw_targethits, "targetsteps": draw_targetsteps,
     "balloonclimb": draw_balloonclimb, "ballast": draw_ballast, "balloonsteps": draw_balloonsteps,
     "blocktowers": draw_blocktowers, "blockcount": draw_blockcount, "blocksteps": draw_blocksteps,
+    "dollrow": draw_dollrow, "dollcount": draw_dollcount, "dollsteps": draw_dollsteps,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -9004,6 +9080,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "blocktowers": ("哪个部门的手续最多", {'focus': 1, 'unit': '道', 'box': [70, 40, 1140, 620], 'items': [{'name': '法务', 'value': 11}, {'name': '采购', 'value': 9}, {'name': '财务', 'value': 7}, {'name': '行政', 'value': 5}]}),
     "blockcount": ("三十六道，抽掉四道", {'count': 36, 'lit': 32, 'box': [120, 30, 1040, 650]}),
     "blocksteps": ("做到第三步了", {'focus': 3, 'box': [60, 120, 1160, 480], 'items': ['盘点', '停一道', '再停一道', '复盘']}),
+    "dollrow": ("退货的理由，尺码最大", {'focus': 1, 'unit': '单', 'box': [70, 40, 1140, 620], 'items': [{'name': '尺码不准', 'value': 120}, {'name': '和图不一样', 'value': 76}, {'name': '等太久', 'value': 52}, {'name': '包装破了', 'value': 30}]}),
+    "dollcount": ("三十个为什么，十二个问到了底", {'count': 30, 'lit': 12, 'box': [140, 50, 1000, 620]}),
+    "dollsteps": ("问到第三层了", {'focus': 3, 'box': [60, 120, 1160, 480], 'items': ['看外面', '问一层', '再问一层', '改里面']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [

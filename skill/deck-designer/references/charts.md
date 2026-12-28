@@ -147,6 +147,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 - `archery` 比偏差大小用画材 `targetstrips`（2–7 条靶纸，箭离靶心多远数就多大），一共几次、中了几次用 `targethits`（上靶的和落在草里的都数得出来），讲一轮轮往里收用 `targetsteps`（2–6 步）；其余用普通图表，平涂。
 - `balloon` 比大小用画材 `balloonclimb`（2–7 只气球，吊篮多高数就多大），一共几件、还剩几件用 `ballast`（挂着的和落地的都数得出来），讲先后用 `balloonsteps`（2–6 步，一步扔一袋、升一节）；其余用普通图表，平涂。
 - `blocktower` 比大小用画材 `blocktowers`（2–7 座塔，一层是一格，多高数就多大），一共几个、还留几个用 `blockcount`（抽掉的摆在旁边，数得出来），讲先后用 `blocksteps`（2–6 步，一步多抽一根）；其余用普通图表，平涂。
+- `dolls` 比大小用画材 `dollrow`（2–7 只，套娃有多高数就多大），数个数用 `dollcount`（一只就是一个，挑出来的穿红衣），一层层往里问用 `dollsteps`（2–6 步，一步比一步小一号）；其余用普通图表，平涂。
 - `riso-duotone` 每图最多 6 项，重点项印成蓝与珊瑚叠出的深色，其余项印珊瑚网点。
 - `swiss-data` 每张数据页左下角要写来源和口径。
 

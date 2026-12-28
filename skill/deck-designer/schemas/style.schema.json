@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "why": {
+              "type": "number"
+            },
             "trim": {
               "type": "number"
             },

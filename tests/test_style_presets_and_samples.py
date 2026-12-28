@@ -103,6 +103,7 @@ FLAGSHIP_NAMES = (
     "archery",
     "balloon",
     "blocktower",
+    "dolls",
 )
 
 LEGACY_NAMES = (
@@ -1197,6 +1198,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/blocktower.md",
     },
+    "dolls": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#F7A9BC",
+        "text": "#4A1028",
+        "muted": "#6A1E3A",
+        "accent": "#9C0F27",
+        "surface": "#FFE6EA",
+        "border": "#D9698A",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/dolls.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -1928,6 +1943,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "archery": False,
         "balloon": False,
         "blocktower": False,
+        "dolls": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,
