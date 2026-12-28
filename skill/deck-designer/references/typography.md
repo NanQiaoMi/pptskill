@@ -122,7 +122,7 @@ SVG 1.1 没有自动换行引擎，所有多行文本都依赖作者通过 `<tsp
 
 ---
 
-## 5. 八十七套旗舰风格字体配对表与 SVG `font-family` 写法
+## 5. 八十八套旗舰风格字体配对表与 SVG `font-family` 写法
 
 > **极其重要的 CSS/SVG 语法规则（Wave 0 实测踩坑结论）**：
 > 凡是字体家族名包含**空格或数字**（尤其是 **`'Source Serif 4'`**），在 SVG `font-family` 属性中**必须使用单引号包裹**！
@@ -219,6 +219,7 @@ SVG 1.1 没有自动换行引擎，所有多行文本都依赖作者通过 `<tsp
 | **`parking`** | 停车场：白色粗宋体写在柏油灰上，右边两排从上往下看的小车 | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | 标题、数字 `900`；说明 `500–700`；注脚用黑体 `400` |
 | **`ice`** | 冰棍：深紫粗宋体写在淡紫墙上，右边一根正在化的三色冰棍 | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | 标题、数字 `900`；说明 `500–700`；注脚用黑体 `400` |
 | **`toothpaste`** | 牙膏：深蓝粗宋体写在薄荷绿瓷砖上，右边一支卷起尾巴的三色牙膏 | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | 标题、数字 `900`；说明 `500–700`；注脚用黑体 `400` |
+| **`abacus`** | 算盘：奶油色粗宋体写在深绿绒面上，右边一把拨好数的木算盘 | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | 标题、数字 `900`；说明 `500–700`；注脚用黑体 `400` |
 | **`riso-duotone`** | 孔版双色：两墨叠印、网点、窄斜大标题 | `'Smiley Sans Oblique', 'Noto Sans SC', 'SimHei', sans-serif` | `'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif` | `'Smiley Sans Oblique', 'Noto Sans SC', sans-serif` | 得意黑一律 `400`；正文 `400`，标签可 `500`–`700` |
 
 > **光学尺寸提示**：若在自定义实验中使用 `Source Serif 4 Display`，仅限 ≥ 36px 的大标题；`< 28px` 的正文与图注一律使用正文版 `'Source Serif 4'` 或无衬线 `'Inter', 'Noto Sans SC'`，避免小号高对比衬线笔画过细发虚。

@@ -152,6 +152,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 - `parking` 比大小用画材 `carqueue`（2–7 行，车排得多长数就多大），一共几个位、停了几个用 `lotcount`（空位数得出来），讲先后用 `lotsteps`（2–6 步，一步开走一辆）；其余用普通图表，平涂。
 - `ice` 比大小用画材 `lollyrow`（2–7 根，冰有多高数就多大），过掉几个、还剩几个用 `lollycount`（用掉的只剩木棍），一步比一步少用 `lollysteps`（2–6 步，一步化掉一层）；其余用普通图表，平涂。
 - `toothpaste` 比大小用画材 `tuberow`（2–7 支，管身有多长数就多大），一共几项、压过几项用 `tubecount`（压过的卷到头），一步比一步少用 `tubesteps`（2–6 步，一步卷一格）；其余用普通图表，平涂。
+- `abacus` 比大小用画材 `beadrow`（2–7 串，珠子串多高数就多大），数个数用 `beadcount`（一根杆十颗，算进去的拨到左边），一步拨一颗用 `beadsteps`（2–6 步）；其余用普通图表，平涂。
 - `riso-duotone` 每图最多 6 项，重点项印成蓝与珊瑚叠出的深色，其余项印珊瑚网点。
 - `swiss-data` 每张数据页左下角要写来源和口径。
 

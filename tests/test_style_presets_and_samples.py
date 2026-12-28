@@ -108,6 +108,7 @@ FLAGSHIP_NAMES = (
     "parking",
     "ice",
     "toothpaste",
+    "abacus",
 )
 
 LEGACY_NAMES = (
@@ -1272,6 +1273,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/toothpaste.md",
     },
+    "abacus": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#0F6152",
+        "text": "#FFF4DC",
+        "muted": "#D9E3CF",
+        "accent": "#FFD054",
+        "surface": "#0A4237",
+        "border": "#F0D29B",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/abacus.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2008,6 +2023,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "parking": False,
         "ice": False,
         "toothpaste": False,
+        "abacus": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,
