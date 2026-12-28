@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "countdown": {
+              "type": "number"
+            },
             "picking": {
               "type": "number"
             },

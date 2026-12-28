@@ -99,6 +99,7 @@ FLAGSHIP_NAMES = (
     "zipper",
     "pencil",
     "sushi",
+    "hourglass",
 )
 
 LEGACY_NAMES = (
@@ -1137,6 +1138,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/sushi.md",
     },
+    "hourglass": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#F0B9A3",
+        "text": "#3A1710",
+        "muted": "#5E2F20",
+        "accent": "#0B4F4E",
+        "surface": "#F6CBB8",
+        "border": "#7E3525",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/hourglass.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -1864,6 +1879,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "zipper": False,
         "pencil": False,
         "sushi": False,
+        "hourglass": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

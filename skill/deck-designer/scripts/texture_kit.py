@@ -236,6 +236,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "platestack", "box": [...], "focus": 4, "items": [{"name": "三季度", "value": 9}, …]}   # 2–7 stacks of plates, each exactly as high as its number
     {"material": "beltseats", "box": [...], "count": 12, "lit": 7}   # "count" places on belts, plates on the first "lit", a ring on every other
     {"material": "beltsteps", "box": [...], "focus": 3, "items": ["摆", "标", "拿", "收"]}   # 2–6 steps along the belt, plates as far as it has got, the red one matters
+    {"material": "sandtubes", "box": [...], "focus": 1, "unit": "天", "items": [{"name": "联调", "value": 20}, …]}   # 2–7 glasses, the sand in each exactly as high as its number
+    {"material": "sandglass", "box": [...], "count": 10, "lit": 3}   # one hourglass of "count" equal layers (1–30), "lit" of them still above
+    {"material": "sandsteps", "box": [...], "focus": 3, "items": ["砍", "联调", "测试", "上线"]}   # 2–6 hourglasses, run out before the step that matters, running at it, full after it
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -5424,6 +5427,78 @@ def draw_beltsteps(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- sand running through a glass
+
+
+def draw_sandtubes(s: Sheet) -> None:
+    """Which is more: sand in straight glasses, each standing exactly as high as its number."""
+    import hourglass_shapes as hs  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "管")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一管；写短一些，或者把 box 放宽")
+    try:
+        spots = hs.tubes(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except hs.HourglassError as error:
+        raise TextureError(str(error)) from error
+    hs.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.3, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_sandglass(s: Sheet) -> None:
+    """How much is left out of how much: an hourglass in equal layers, some still above and the rest below."""
+    import hourglass_shapes as hs  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几层（1–30），lit 是上面还剩几层，都要是整数")
+    paper = Print()
+    try:
+        hs.run(paper, count, lit, s.box)
+    except hs.HourglassError as error:
+        raise TextureError(str(error)) from error
+    hs.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_sandsteps(s: Sheet) -> None:
+    """In which order: one hourglass for each step, run out, still running or not begun."""
+    import hourglass_shapes as hs  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = hs.steps(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except hs.HourglassError as error:
+        raise TextureError(str(error)) from error
+    hs.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -8520,6 +8595,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "zipbars": draw_zipbars, "ziprun": draw_ziprun, "zipsteps": draw_zipsteps,
     "pencilbars": draw_pencilbars, "pencilrun": draw_pencilrun, "pencilsteps": draw_pencilsteps,
     "platestack": draw_platestack, "beltseats": draw_beltseats, "beltsteps": draw_beltsteps,
+    "sandtubes": draw_sandtubes, "sandglass": draw_sandglass, "sandsteps": draw_sandsteps,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -8688,6 +8764,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "platestack": ("四个季度各拿了几个", {'focus': 4, 'box': [70, 60, 1140, 600], 'items': [{'name': '三季度', 'value': 9}, {'name': '四季度', 'value': 8}, {'name': '一季度', 'value': 6}, {'name': '二季度', 'value': 5}]}),
     "beltseats": ("十二个位子，还有七碟", {'count': 12, 'lit': 7, 'box': [60, 140, 1160, 440]}),
     "beltsteps": ("走到第三步了", {'focus': 3, 'box': [60, 160, 1160, 420], 'items': ['摆上', '标好', '拿走', '叠起']}),
+    "sandtubes": ("四件事各要几天", {'focus': 1, 'unit': '天', 'box': [70, 40, 1140, 620], 'items': [{'name': '联调', 'value': 20}, {'name': '测试', 'value': 15}, {'name': '培训', 'value': 10}, {'name': '上线', 'value': 5}]}),
+    "sandglass": ("十周，还剩三周", {'count': 10, 'lit': 3, 'box': [340, 40, 600, 640]}),
+    "sandsteps": ("做到第三步了", {'focus': 3, 'box': [60, 120, 1160, 460], 'items': ['砍掉', '联调', '测试', '上线']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
