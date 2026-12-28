@@ -101,6 +101,7 @@ FLAGSHIP_NAMES = (
     "sushi",
     "hourglass",
     "archery",
+    "balloon",
 )
 
 LEGACY_NAMES = (
@@ -1167,6 +1168,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/archery.md",
     },
+    "balloon": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#FDEBD2",
+        "text": "#143C3E",
+        "muted": "#2F5254",
+        "accent": "#B52B15",
+        "surface": "#FAD6B6",
+        "border": "#0E5F5A",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/balloon.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -1896,6 +1911,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "sushi": False,
         "hourglass": False,
         "archery": False,
+        "balloon": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,
