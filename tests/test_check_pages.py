@@ -70,6 +70,10 @@ def test_chart_forms_tell_ranked_bars_from_equal_or_scattered_marks() -> None:
     assert page_visuals.chart_forms(_page(_bars((300, 300, 300)))) == set()
     columns = "".join(f'<rect x="{200 + 90 * i}" y="{600 - h}" width="60" height="{h}" fill="#333333"/>' for i, h in enumerate((300, 150)))
     assert page_visuals.chart_forms(_page(columns)) == {"column"}
+    slanted = "".join(f'<path d="M100 {y}L{100 + w} {y + 70}L{100 + w} {y + 100}L100 {y + 30}Z" fill="#333333"/>' for y, w in ((100, 400), (300, 200)))
+    assert page_visuals.chart_forms(_page(slanted)) == set()  # the sides of a box seen at an angle
+    lying = "".join(f'<path d="M100 {y}L{100 + w} {y}L{100 + w} {y + 40}L100 {y + 40}Z" fill="#333333"/>' for y, w in ((100, 400), (300, 200)))
+    assert page_visuals.chart_forms(_page(lying)) == {"bar"}
 
 
 @pytest.mark.parametrize(

@@ -103,6 +103,7 @@ class Shape:
     filled: bool
     decorative: bool = False
     in_chart: bool = False
+    solid: bool = True  # one outline that fills most of its box, as a bar does
 
     @property
     def width(self) -> float:
@@ -312,6 +313,14 @@ def path_points(d: str) -> list[tuple[float, float]]:
     return points
 
 
+def _fills_its_box(d: str, points: list[tuple[float, float]]) -> bool:
+    if len(re.findall(r"[Mm]", d)) != 1:
+        return False
+    area = abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(points, [*points[1:], points[0]]))) / 2
+    box = (max(p[0] for p in points) - min(p[0] for p in points)) * (max(p[1] for p in points) - min(p[1] for p in points))
+    return area >= 0.7 * box
+
+
 def shapes(root: ET.Element) -> list[Shape]:
     """Visible drawn elements, without backgrounds, glows and page furniture."""
     canvas_w, canvas_h = dl._canvas_size(root)
@@ -358,7 +367,7 @@ def shapes(root: ET.Element) -> list[Shape]:
         xs = [tx + sx * px for px, _ in points]
         ys = [ty + sy * py for _, py in points]
         shape = Shape(tag, min(xs), min(ys), max(xs), max(ys), filled, decorative,
-                      dl._is_chart_group(element, box.ancestors))
+                      dl._is_chart_group(element, box.ancestors), tag != "path" or _fills_its_box(element.get("d") or "", points))
         if shape.width >= 0.85 * canvas_w and shape.height >= 0.85 * canvas_h and tag != "image":
             continue
         if dl._is_in_role(element, box.ancestors, _FURNITURE_ROLES) or (
@@ -640,7 +649,7 @@ BAR_MIN_LENGTH_PX = 100.0
 def chart_forms(root: ET.Element) -> set[str]:
     """``bar`` (lying) and ``column`` (standing): two or more marks of one thickness and different
     lengths that start on one line. Layout checks miss them, because the bars move around the page."""
-    marks = [s for s in shapes(root) if s.kind in {"rect", "path"} and s.filled and not _is_rule(s)]
+    marks = [s for s in shapes(root) if s.kind in {"rect", "path"} and s.filled and s.solid and not _is_rule(s)]
     found: set[str] = set()
     for form, start, thick, long in (("bar", "left", "height", "width"), ("column", "bottom", "width", "height")):
         rows: dict[tuple[int, int], list[Shape]] = {}

@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "trim": {
+              "type": "number"
+            },
             "subtract": {
               "type": "number"
             },

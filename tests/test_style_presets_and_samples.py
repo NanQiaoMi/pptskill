@@ -102,6 +102,7 @@ FLAGSHIP_NAMES = (
     "hourglass",
     "archery",
     "balloon",
+    "blocktower",
 )
 
 LEGACY_NAMES = (
@@ -1182,6 +1183,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/balloon.md",
     },
+    "blocktower": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#B72E1E",
+        "text": "#FFF4DC",
+        "muted": "#FFE8CC",
+        "accent": "#FFE14D",
+        "surface": "#8A1E11",
+        "border": "#F1CD8F",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/blocktower.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -1912,6 +1927,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "hourglass": False,
         "archery": False,
         "balloon": False,
+        "blocktower": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,
