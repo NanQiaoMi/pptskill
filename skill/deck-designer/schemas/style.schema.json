@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "hatch": {
+              "type": "number"
+            },
             "packing": {
               "type": "number"
             },
