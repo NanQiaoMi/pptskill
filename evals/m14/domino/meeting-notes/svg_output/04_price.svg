@@ -41,7 +41,7 @@
 <path d="M619.4 430.8L617.9 431.1L616.4 431.3L615.2 431.3L614.1 431.1L613.3 430.7L612.9 430.2L612.8 429.5L613 428.8L613.5 428L614.4 427.3L615.5 426.5L616.8 425.8L618.3 425.2L619.8 424.7L621.3 424.4L622.7 424.3L624 424.3L625 424.5L625.8 424.9L626.3 425.4L626.4 426L626.2 426.7L625.7 427.5L624.8 428.3L623.7 429L622.4 429.7L620.9 430.4Z" fill="#D9A441"/>
 <text x="594" y="582" font-size="28" font-weight="700" fill="#1E1A17" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">第 1 屏</text>
 <text x="813" y="549" font-size="28" font-weight="700" fill="#1E1A17" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">第 2 屏</text>
-<text x="1017" y="518" font-size="28" font-weight="700" fill="#1E1A17" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">第 3 屏</text>
+<text x="987" y="518" font-size="28" font-weight="700" fill="#1E1A17" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">第 3 屏</text>
 <text x="1222" y="488" font-size="28" font-weight="700" fill="#98190B" text-anchor="end" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">第 4 屏：价格</text></g>
 <g id="after" data-pptx-bounds="61 426 365 78"><text x="64" y="452" font-size="28" font-weight="900" fill="#1E1A17" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">方案 B：价格放第一屏</text>
 <text x="64" y="494" font-size="28" font-weight="500" fill="#1E1A17" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">做 A/B，跑两周，看转化</text></g>

@@ -9,10 +9,10 @@
   "rounds": [
     {
       "round": 1,
-      "timestamp": "2026-12-28T07:54:58Z",
+      "timestamp": "2026-12-28T08:03:09Z",
       "reviewer": "agent",
       "notes": "M31 gacha 首轮；作者自评，画的时候按截图和自动检查改过",
-      "input_file": "D:\\2027project\\pptskill\\pptskill\\work\\m31\\wt\\gacha\\work\\m31\\gacha\\meeting-notes\\validation\\round1.json",
+      "input_file": "D:\\2027project\\pptskill\\pptskill\\work\\m31\\gacha\\meeting-notes\\validation\\round1.json",
       "exemplars_used": {
         "01_cover": "gacha/cover-hero",
         "02_drop": "gacha/big-kpi",

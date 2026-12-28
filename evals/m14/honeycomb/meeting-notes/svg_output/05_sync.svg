@@ -33,7 +33,7 @@
 <text x="318" y="270" font-size="52" font-weight="900" fill="#3B1F10" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">条</text></g>
 <g id="headline" data-pptx-bounds="57 359 380 137"><text x="60" y="408" font-size="52" font-weight="900" fill="#3B1F10" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">“无法同步”，</text>
 <text x="60" y="478" font-size="52" font-weight="900" fill="#B0175A" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">捅了一窝蜂</text></g>
-<g id="detail" data-pptx-bounds="59 518 461 78"><text x="62" y="544" font-size="28" font-weight="700" fill="#3B1F10" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">平时一周约 10 条，中间淡色的</text>
+<g id="detail" data-pptx-bounds="59 518 512 78"><text x="62" y="544" font-size="28" font-weight="700" fill="#3B1F10" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">平时一周约 10 条（中间淡色的）；</text>
 <text x="62" y="586" font-size="28" font-weight="700" fill="#3B1F10" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">服务器迁移留下的，周五前修好</text></g>
 <g id="footer" data-pptx-role="footer" data-pptx-bounds="59 669 210 28"><text x="62" y="690" font-size="22" font-weight="400" fill="#3B1F10" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">一只蜂是一条投诉</text></g>
 </svg>

@@ -12,7 +12,7 @@
 <text x="1018" y="250" font-size="52" font-weight="900" fill="#FCEBD0" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">条</text></g>
 <g id="headline" data-pptx-bounds="749 339 380 137"><text x="752" y="388" font-size="52" font-weight="900" fill="#FCEBD0" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">“无法同步”，</text>
 <text x="752" y="458" font-size="52" font-weight="900" fill="#FCEBD0" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">退票排成长龙</text></g>
-<g id="detail" data-pptx-bounds="751 502 461 80"><text x="754" y="528" font-size="28" font-weight="700" fill="#FCEBD0" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">平时一周约 10 条，浅色那些</text>
+<g id="detail" data-pptx-bounds="751 502 480 80"><text x="754" y="528" font-size="28" font-weight="700" fill="#FCEBD0" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">平时一周约 10 条（浅色那些）；</text>
 <text x="754" y="572" font-size="28" font-weight="700" fill="#FCEBD0" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">服务器迁移留下的，周五前修好</text></g>
 <g id="footer" data-pptx-role="footer" data-pptx-bounds="751 671 210 28"><text x="754" y="692" font-size="22" font-weight="400" fill="#FCEBD0" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">一张票是一条投诉</text></g>
 </svg>

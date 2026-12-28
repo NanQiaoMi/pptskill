@@ -9,10 +9,10 @@
   "rounds": [
     {
       "round": 1,
-      "timestamp": "2026-12-28T07:51:27Z",
+      "timestamp": "2026-12-28T08:01:50Z",
       "reviewer": "agent",
       "notes": "M31 ferris 首轮；作者自评，画的时候按截图和自动检查改过",
-      "input_file": "D:\\2027project\\pptskill\\pptskill\\work\\m31\\wt\\ferris\\work\\m31\\ferris\\meeting-notes\\validation\\round1.json",
+      "input_file": "D:\\2027project\\pptskill\\pptskill\\work\\m31\\ferris\\meeting-notes\\validation\\round1.json",
       "exemplars_used": {
         "01_cover": "ferris/cover-hero",
         "02_drop": "ferris/big-kpi",

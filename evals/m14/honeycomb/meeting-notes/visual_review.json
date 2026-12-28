@@ -9,10 +9,10 @@
   "rounds": [
     {
       "round": 1,
-      "timestamp": "2026-12-28T07:51:12Z",
+      "timestamp": "2026-12-28T08:01:50Z",
       "reviewer": "agent",
       "notes": "M31 honeycomb 首轮；作者自评，画的时候按截图和自动检查改过",
-      "input_file": "D:\\2027project\\pptskill\\pptskill\\work\\m31\\wt\\honeycomb\\work\\m31\\honeycomb\\meeting-notes\\validation\\round1.json",
+      "input_file": "D:\\2027project\\pptskill\\pptskill\\work\\m31\\honeycomb\\meeting-notes\\validation\\round1.json",
       "exemplars_used": {
         "01_cover": "honeycomb/cover-hero",
         "02_drop": "honeycomb/big-kpi",
