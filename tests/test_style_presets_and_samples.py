@@ -91,6 +91,7 @@ FLAGSHIP_NAMES = (
     "cabinet",
     "piano",
     "honeycomb",
+    "ferris",
 )
 
 LEGACY_NAMES = (
@@ -1017,6 +1018,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/honeycomb.md",
     },
+    "ferris": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#43245A",
+        "text": "#FCEBD0",
+        "muted": "#D6C2E0",
+        "accent": "#FF9550",
+        "surface": "#532F69",
+        "border": "#7C5489",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/ferris.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -1736,6 +1751,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "cabinet": False,
         "piano": False,
         "honeycomb": False,
+        "ferris": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

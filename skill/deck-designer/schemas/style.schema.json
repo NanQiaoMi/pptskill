@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "season": {
+              "type": "number"
+            },
             "hive": {
               "type": "number"
             },

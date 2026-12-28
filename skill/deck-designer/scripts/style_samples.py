@@ -8062,6 +8062,73 @@ def _flagship_honeycomb_media(style: dict[str, Any], sample: SampleContent) -> s
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_ferris_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import ferris_shapes as fr  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    for size, rows in ((88, 2), (72, 2), (56, 3), (46, 4), (38, 6), (30, 8)):
+        title = _wrap_text(sample.title, 420, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 420, size, max_lines=rows)
+    step, subtitle = size * 1.18, _wrap_text(sample.subtitle, 420, 28, max_lines=2)
+    first = 60 + size * 0.86
+    below = first + step * (len(title) - 1) + size * 0.34 + 42
+    paper = Print()
+    frame = fr.Window(paper)
+    fr.sky(frame, first=560, last=620, seed=2)
+    fr.trees(frame, 650)
+    frame.rect(0, 648, 1280, 72, fr.PATH)
+    fr.wheel(frame, 1000, 311, 304, turn=5 / 12, ground=706, size=1.0)
+    frame.rect(0, 706, 1280, 14, fr.GROUND)
+    fr.tidy(paper)
+    parts = [
+        _group("back-art", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 450, step * (len(title) - 1) + size * 1.34), _text_lines(60, first, size, fr.CREAM, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 30, 450, 40 * len(subtitle) + 4), _text_lines(62, below, 28, fr.CREAM, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_ferris_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "A full turn is 100; each wheel has turned as far as its number. Sample figures" if english else "转满一圈是 100，转过多少就是多少；示例数据，仅用于比较风格"
+    names = ('Winter', 'Spring', 'Autumn', 'Summer') if english else ('冬', '春', '秋', '夏')
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 46
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 2), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="wheelturns", id="turns-diagram", box=[110, top + 6, 1060, 644 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (22, 46, 63, 91))]),
+        _group("footer", (56, 666, 900, 36), _text(60, 692, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_ferris_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import ferris_shapes as fr  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 150 if len(title) == 1 else 222
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row = Print(), (690 - top) / 3
+    for i in range(len(points)):
+        foot = top + row * (i + 1) - 22
+        k = min(1.7, (row - 40) / 81)
+        fr.truss(fr.Window(paper, (56, foot - 81 * k - 8, 270, 60)), 191, foot - 81 * k + 800, 800, start=0.44, end=0.56, deep=14, k=0.6)
+        fr.cabin(paper, 191, foot - 81 * k, k, color=(fr.PLUM, fr.LILAC, fr.ROSE)[i], riders=i + 1, bright=True)
+        paper.rect(56, foot, 1164, 3, p["border"])
+    fr.tidy(paper)
+    parts.append(_group("back-cabins", (52, top - 6, 1172, 700 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 840, 32, max_lines=2)
+        first = top + row * (i + 0.5) + 6 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (368, first - 36, 846, 44 * len(lines) + 6), _text_lines(372, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -8133,6 +8200,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "cabinet": (_flagship_cabinet_cover, _flagship_cabinet_data, _flagship_cabinet_media),
     "piano": (_flagship_piano_cover, _flagship_piano_data, _flagship_piano_media),
     "honeycomb": (_flagship_honeycomb_cover, _flagship_honeycomb_data, _flagship_honeycomb_media),
+    "ferris": (_flagship_ferris_cover, _flagship_ferris_data, _flagship_ferris_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

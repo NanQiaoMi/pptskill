@@ -212,6 +212,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "honeyjars", "box": [...], "focus": 4, "unit": "篇", "items": [{"name": "春天", "value": 12}, …]}   # 2–7 jars of one size, the honey exactly as high as its number
     {"material": "combfill", "box": [...], "count": 100, "lit": 93}   # one cell is one, up to 100; the first "lit" hold honey, the rest are empty
     {"material": "beeline", "box": [...], "focus": 3, "items": ["采", "割", "摇", "装"]}   # 2–6 clovers, the bee flies from one to the next and lands on the one that matters
+    {"material": "wheelturns", "box": [...], "total": 100, "focus": 3, "unit": "%", "items": [{"name": "冬", "value": 22}, …]}   # 2–5 small wheels, each turned by exactly its share of "total"
+    {"material": "gondolas", "box": [...], "count": 30, "lit": 5}   # one cabin hung on a rail is one, up to 100; the first "lit" are orange and lit
+    {"material": "ferrisrim", "box": [...], "focus": 3, "items": ["冬", "春", "夏", "秋"]}   # 2–6 cabins on a piece of the rim, the one that matters orange
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -4793,6 +4796,81 @@ def draw_beeline(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- a Ferris wheel
+
+
+def draw_wheelturns(s: Sheet) -> None:
+    """How far each has come: one small wheel for every number, turned by exactly its share of the total."""
+    import ferris_shapes as fr  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 5, "座")
+    total = s.raw.get("total", 100)
+    if isinstance(total, bool) or not isinstance(total, (int, float)):
+        raise TextureError("total 是转满一圈的数，要大于 0，不写就是 100")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    if max(*(text_width(name, size, bold=True) for name in names), *(text_width(word, big, bold=True) for word in words)) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一座；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = fr.dials(paper, values, total, (x, y, w, h - size * 1.7 - big * 1.35), focus=focus)
+    except fr.FerrisError as error:
+        raise TextureError(str(error)) from error
+    fr.tidy(paper)
+    s.parts += paper.paths()
+    for i, (((mid, _), _), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, y + h - size * 1.75, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_gondolas(s: Sheet) -> None:
+    """How many out of how many: one cabin hung on a rail is one, the first ones are orange and lit."""
+    import ferris_shapes as fr  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", 0)
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几个座舱（1–100），lit 是挑出来的几个，都要是整数")
+    paper = Print()
+    try:
+        fr.racks(paper, count, lit, s.box)
+    except fr.FerrisError as error:
+        raise TextureError(str(error)) from error
+    fr.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_ferrisrim(s: Sheet) -> None:
+    """In which order: one cabin for every step on a piece of the rim, the one that matters orange."""
+    import ferris_shapes as fr  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = [pin for pin, _ in fr.climb(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)]
+    except fr.FerrisError as error:
+        raise TextureError(str(error)) from error
+    fr.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -7881,6 +7959,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "herbjars": draw_herbjars, "drawerwall": draw_drawerwall, "herbpackets": draw_herbpackets,
     "pianostrings": draw_pianostrings, "pianokeys": draw_pianokeys, "melody": draw_melody,
     "honeyjars": draw_honeyjars, "combfill": draw_combfill, "beeline": draw_beeline,
+    "wheelturns": draw_wheelturns, "gondolas": draw_gondolas, "ferrisrim": draw_ferrisrim,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -8025,6 +8104,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "honeyjars": ("一季比一季满", {'focus': 4, 'box': [110, 40, 1060, 640], 'items': [{'name': '春天', 'value': 12}, {'name': '夏天', 'value': 35}, {'name': '秋天', 'value': 61}, {'name': '年底', 'value': 93}]}),
     "combfill": ("一百篇，还差七篇", {'count': 100, 'lit': 93, 'box': [180, 40, 920, 640]}),
     "beeline": ("飞到第三朵了", {'focus': 3, 'box': [60, 120, 1160, 460], 'items': ['去问人', '写下来', '试一遍', '放进库']}),
+    "wheelturns": ("夏天的夜里，差一点坐满", {'focus': 3, 'unit': '%', 'box': [60, 60, 1160, 600], 'items': [{'name': '冬', 'value': 22}, {'name': '春', 'value': 46}, {'name': '夏', 'value': 91}, {'name': '秋', 'value': 63}]}),
+    "gondolas": ("三十个舱，五个换轴", {'count': 30, 'lit': 5, 'box': [240, 30, 800, 660]}),
+    "ferrisrim": ("一年转到夏天", {'focus': 3, 'box': [60, 160, 1160, 400], 'items': ['冬天检修', '春天试灯', '夏天加班', '秋天清点']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [

@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m31-ferris-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-28T07:51:27Z",
+      "reviewer": "agent",
+      "notes": "M31 ferris 首轮；作者自评，画的时候按截图和自动检查改过",
+      "input_file": "D:\\2027project\\pptskill\\pptskill\\work\\m31\\wt\\ferris\\work\\m31\\ferris\\meeting-notes\\validation\\round1.json",
+      "exemplars_used": {
+        "01_cover": "ferris/cover-hero",
+        "02_drop": "ferris/big-kpi",
+        "03_cause": null,
+        "04_price": "ferris/two-column-compare",
+        "05_sync": "ferris/big-kpi",
+        "06_todo": null,
+        "07_close": "ferris/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先看到，再看到橙色座舱和差的那一段"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "标题上下留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题和说明左对齐，轮子靠右出画"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "暮色里只有后半句标题、一个座舱和一段轮圈是橙的"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "差的九格画在轮圈上，座舱停在九成一的位置"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例同一座轮子"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题先看到，再看到橙色座舱和差的那一段；短板：标题先看到，再看到橙色座舱和差的那一段。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先看到，再看到橙色座舱和差的那一段"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 在圈里最大，九盏橙灯跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题说明左对齐，数在圆心"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "一圈黄灯很密，和橙灯隔得不够远"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "一百盏灯里正好九盏是橙的，都在最后"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "轮圈与别页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "灯远处连成一圈，数字清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：9% 在圈里最大，九盏橙灯跟着；短板：一百盏灯里正好九盏是橙的，都在最后。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 在圈里最大，九盏橙灯跟着"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "5,400 最大，短的那条队紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "三段上下分开，不挤"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "说明比队伍靠左，上下两行起点不同"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "100、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "排队的人五种衣服颜色，略花"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "两条队按人数排，下面正好约一半"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "售票亭与范例封面同一个"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "队伍长短远处看得清"
+            }
+          },
+          "overall_note": "均分 4.75。优势：5,400 最大，短的那条队紧跟着；短板：说明比队伍靠左，上下两行起点不同。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "5,400 最大，短的那条队紧跟着"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "1.8% 和橙色座舱分量接近"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "中间留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "说明左对齐，屏数对着各自座舱"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "100、56、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "橙给转化率和第四个舱"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四个舱沿着轮圈往上，价格在最上面"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "座舱与别页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "价格远处看得清"
+            }
+          },
+          "overall_note": "均分 4.88。优势：中间留得开；短板：1.8% 和橙色座舱分量接近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.8% 和橙色座舱分量接近"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 最大，一长条粉票紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四段左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "橙只给 46，票用浅色和粉色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "十张浅的，三十六张粉的，数得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "票面与售票亭招牌同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：46 最大，一长条粉票紧跟着；短板：46 最大，一长条粉票紧跟着。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 最大，一长条粉票紧跟着"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四人并列，没有特别突出的"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上图下字，下面留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四列各对着自己的座舱"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、44、28px，日期用颜色分开"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "四个座舱四种颜色，橙只给周五的日期"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一人坐一个舱，从左往右"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例流程页同一段轮圈，方向相反"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "人名与日期清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：上图下字，下面留得开；短板：四人并列，没有特别突出的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四人并列，没有特别突出的"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先看到，再看到四个橙舱"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左上空得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题和说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84px，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "天全黑了，只有四个舱是橙的"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四个舱对应四件事"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例结尾同一种夜色"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题先看到，再看到四个橙舱；短板：标题先看到，再看到四个橙舱。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先看到，再看到四个橙舱"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.91,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

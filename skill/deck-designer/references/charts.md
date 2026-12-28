@@ -135,6 +135,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 - `cabinet` 比大小用画材 `herbjars`（2–7 罐，多满数就多大），数一共几个、出问题的几个用 `drawerwall`（1–100 格，拉开的是要讲的），讲先后用 `herbpackets`（2–6 包，扎到要看的一包）；其余用普通图表，平涂。
 - `piano` 比大小用画材 `pianostrings`（2–7 根，弦多长数就多大），数一共几个、其中几个用 `pianokeys`（1–100 个白键，按下的是红的），讲先后用 `melody`（2–6 个音，一步比一步高）；其余用普通图表，平涂。
 - `honeycomb` 比大小用画材 `honeyjars`（2–7 罐，蜜多高数就多大），数一共几个、满了几个用 `combfill`（1–100 格，没满的是空格），讲先后用 `beeline`（2–6 朵花，蜂停在重点那一步）；其余用普通图表，平涂。
+- `ferris` 比各自走到几成用画材 `wheelturns`（2–5 座小轮子，转过的角度就是占 `total` 的几成），数一共几个、其中几个用 `gondolas`（1–100 个座舱，挑出来的是橙的），讲先后用 `ferrisrim`（一段轮圈上 2–6 个座舱）；其余用普通图表，平涂。
 - `riso-duotone` 每图最多 6 项，重点项印成蓝与珊瑚叠出的深色，其余项印珊瑚网点。
 - `swiss-data` 每张数据页左下角要写来源和口径。
 
