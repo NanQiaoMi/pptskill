@@ -9081,6 +9081,68 @@ def _flagship_ice_media(style: dict[str, Any], sample: SampleContent) -> str:
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_toothpaste_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import toothpaste_shapes as tp  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    for size, rows in ((100, 2), (84, 2), (62, 3), (50, 4), (40, 6), (32, 8)):
+        title = _wrap_text(sample.title, 540, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 540, size, max_lines=rows)
+    step, subtitle = size * 1.18, _wrap_text(sample.subtitle, 540, 28, max_lines=2)
+    first = 50 + size * 0.86
+    below = first + step * (len(title) - 1) + size * 0.34 + 42
+    paper = Print()
+    page = tp.Trimmed(paper)
+    tp.shelf(page, 580)
+    tp.standing(page, 950, 664, 220, 330, cells=5, rolled=4, full=420)
+    tp.tidy(paper)
+    parts = [
+        _group("back-art", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 570, step * (len(title) - 1) + size * 1.34), _text_lines(60, first, size, tp.INK, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 30, 570, 40 * len(subtitle) + 4), _text_lines(62, below, 28, tp.INK, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_toothpaste_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "The printed part of each tube is as long as its number. Sample figures" if english else "管身有多长，数就多大；示例数据，仅用于比较风格"
+    names = ('Ops', 'Product', 'Market', 'Support') if english else ('运营', '产品', '市场', '客服')
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 46
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 2), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="tuberow", id="numbers-diagram", box=[110, top + 6, 1060, 644 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (5, 4, 3, 2))]),
+        _group("footer", (56, 666, 900, 36), _text(60, 692, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_toothpaste_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import toothpaste_shapes as tp  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 150 if len(title) == 1 else 222
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row = Print(), (690 - top) / 3
+    for i in range(len(points)):
+        foot = top + row * (i + 1) - 22
+        tp.standing(paper, 160, foot - 6, min(62, row * 0.42), min(86, row - 100), paint=tp.REDS if i == 0 else tp.BLUES, closed=tp.RED if i == 0 else tp.BLUE)
+        paper.rect(56, foot, 1164, 3, p["border"])
+    tp.tidy(paper)
+    parts.append(_group("back-things", (52, top - 6, 1172, 700 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 840, 32, max_lines=2)
+        first = top + row * (i + 0.5) + 6 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (368, first - 36, 846, 44 * len(lines) + 6), _text_lines(372, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -9168,6 +9230,7 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "knit": (_flagship_knit_cover, _flagship_knit_data, _flagship_knit_media),
     "parking": (_flagship_parking_cover, _flagship_parking_data, _flagship_parking_media),
     "ice": (_flagship_ice_cover, _flagship_ice_data, _flagship_ice_media),
+    "toothpaste": (_flagship_toothpaste_cover, _flagship_toothpaste_data, _flagship_toothpaste_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {

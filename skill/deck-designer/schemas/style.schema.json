@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "squeeze": {
+              "type": "number"
+            },
             "window": {
               "type": "number"
             },

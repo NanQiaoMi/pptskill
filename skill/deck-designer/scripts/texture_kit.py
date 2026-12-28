@@ -260,6 +260,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "lollyrow", "box": [...], "focus": 4, "unit": "天", "items": [{"name": "会员券", "value": 24}, …]}   # 2–7 ice lollies, the ice of each exactly as high as its number
     {"material": "lollycount", "box": [...], "count": 30, "lit": 20}   # "count" ice lollies (1–100), "lit" of them whole, bare sticks for the others
     {"material": "lollysteps", "box": [...], "focus": 3, "items": ["列", "挑", "用", "提醒"]}   # 2–6 ice lollies, a layer shorter each time; after the step that matters only the outline
+    {"material": "tuberow", "box": [...], "focus": 1, "unit": "万", "items": [{"name": "服务器", "value": 8}, …]}   # 2–7 lying tubes, each exactly as long as its number
+    {"material": "tubecount", "box": [...], "count": 10, "lit": 6}   # "count" tubes (1–100), "lit" of them full, the others rolled up
+    {"material": "tubesteps", "box": [...], "focus": 3, "items": ["列", "排", "挤", "留"]}   # 2–6 tubes, a cell shorter each time; those after the step that matters are pale
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -6025,6 +6028,79 @@ def draw_lollysteps(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- a toothpaste tube rolled up from its end
+
+
+def draw_tuberow(s: Sheet) -> None:
+    """Which is more: a tube of toothpaste for each number, its flat part exactly as long as the number is large."""
+    import toothpaste_shapes as tp  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "行")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper, room = Print(), max(text_width(name, size, bold=True) for name in names) + size * 0.8
+    tail = max(text_width(word, big, bold=True) for word in words) + big * 0.5
+    if room + tail > w * 0.6:
+        raise TextureError("名字或数字太长，牙膏没有地方放；写短一些，或者把 box 放宽")
+    try:
+        spots = tp.lengths(paper, values, (x + room, y, w - room - tail, h), focus=focus)
+    except tp.ToothpasteError as error:
+        raise TextureError(str(error)) from error
+    tp.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((right, mid), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(x, mid + size * 0.36, name, size, s.theme.text, 700)
+        s.text(right + big * 0.4, mid + big * 0.36, word, big, s.accent if i == focus else s.theme.text, 900)
+
+
+def draw_tubecount(s: Sheet) -> None:
+    """How many are left: tubes on their caps in rows; those squeezed out are rolled up to the neck."""
+    import toothpaste_shapes as tp  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几支（1–100），lit 是还没挤的几支，都要是整数")
+    paper = Print()
+    try:
+        tp.tray(paper, count, lit, s.box)
+    except tp.ToothpasteError as error:
+        raise TextureError(str(error)) from error
+    tp.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_tubesteps(s: Sheet) -> None:
+    """In which order: a tube for each step, rolled up by one more cell every time."""
+    import toothpaste_shapes as tp  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = tp.squeezing(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except tp.ToothpasteError as error:
+        raise TextureError(str(error)) from error
+    tp.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -9129,6 +9205,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "scarfrow": draw_scarfrow, "stitchcount": draw_stitchcount, "knitsteps": draw_knitsteps,
     "carqueue": draw_carqueue, "lotcount": draw_lotcount, "lotsteps": draw_lotsteps,
     "lollyrow": draw_lollyrow, "lollycount": draw_lollycount, "lollysteps": draw_lollysteps,
+    "tuberow": draw_tuberow, "tubecount": draw_tubecount, "tubesteps": draw_tubesteps,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -9321,6 +9398,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "lollyrow": ("新人券只剩四天", {'focus': 4, 'unit': '天', 'box': [70, 40, 1140, 620], 'items': [{'name': '会员券', 'value': 24}, {'name': '运费券', 'value': 15}, {'name': '满减券', 'value': 9}, {'name': '新人券', 'value': 4}]}),
     "lollycount": ("三十天，过了十天", {'count': 30, 'lit': 20, 'box': [140, 30, 1000, 660]}),
     "lollysteps": ("做到第三步了", {'focus': 3, 'box': [60, 120, 1160, 480], 'items': ['列出来', '挑一张', '先用掉', '再提醒']}),
+    "tuberow": ("服务器最长", {'focus': 1, 'unit': '万', 'box': [70, 60, 1140, 600], 'items': [{'name': '服务器', 'value': 8}, {'name': '外包', 'value': 5}, {'name': '差旅', 'value': 4}, {'name': '办公', 'value': 2}]}),
+    "tubecount": ("十项压了四项", {'count': 10, 'lit': 6, 'box': [140, 30, 1000, 660]}),
+    "tubesteps": ("做到第三步了", {'focus': 3, 'box': [60, 110, 1160, 500], 'items': ['列出来', '排好序', '卷一格', '够了就停']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
