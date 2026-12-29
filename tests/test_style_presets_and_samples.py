@@ -134,6 +134,7 @@ FLAGSHIP_NAMES = (
     "parachute",
     "torn",
     "opart",
+    "thermal",
 )
 
 LEGACY_NAMES = (
@@ -1662,6 +1663,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/opart.md",
     },
+    "thermal": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#150A38",
+        "text": "#FFFFFF",
+        "muted": "#CFC4F2",
+        "accent": "#FFC637",
+        "surface": "#24105A",
+        "border": "#A493D8",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/thermal.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2424,6 +2439,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "parachute": False,
         "torn": False,
         "opart": False,
+        "thermal": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,
