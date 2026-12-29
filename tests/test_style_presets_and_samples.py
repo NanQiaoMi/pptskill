@@ -115,6 +115,7 @@ FLAGSHIP_NAMES = (
     "eggs",
     "elevator",
     "jigsaw",
+    "train",
 )
 
 LEGACY_NAMES = (
@@ -1377,6 +1378,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/jigsaw.md",
     },
+    "train": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#FFE6BF",
+        "text": "#26324F",
+        "muted": "#6B4326",
+        "accent": "#A81E2A",
+        "surface": "#FFD59A",
+        "border": "#BF9C78",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/train.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2120,6 +2135,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "eggs": False,
         "elevator": False,
         "jigsaw": False,
+        "train": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

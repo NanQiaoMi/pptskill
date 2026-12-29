@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "coupling": {
+              "type": "number"
+            },
             "missingpiece": {
               "type": "number"
             },
