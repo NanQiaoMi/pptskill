@@ -97,7 +97,7 @@ def test_a_new_style_works_without_touching_any_script(tmp_path: Path) -> None:
     data.update(preset=FAKE, name="测试孔版")
     data["palette"]["accent"] = "#0B5FA5"
     data["kit"] = {
-        "order": 99, "summary": "两种油墨叠印，适合社区活动",
+        "order": 9999, "summary": "两种油墨叠印，适合社区活动",
         "chart": {"context": "#AABBCC"}, "diagram": {"marker": "square"},
         "recommend": {"training": 50},
     }
