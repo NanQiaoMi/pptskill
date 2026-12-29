@@ -129,6 +129,7 @@ FLAGSHIP_NAMES = (
     "chameleon",
     "ants",
     "owl",
+    "coffee",
 )
 
 LEGACY_NAMES = (
@@ -1587,6 +1588,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/owl.md",
     },
+    "coffee": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#5F3224",
+        "text": "#FFF6E6",
+        "muted": "#EBCBB0",
+        "accent": "#FFC98A",
+        "surface": "#744232",
+        "border": "#CDA086",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/coffee.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2344,6 +2359,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "chameleon": False,
         "ants": False,
         "owl": False,
+        "coffee": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

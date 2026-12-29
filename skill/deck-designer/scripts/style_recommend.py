@@ -192,6 +192,7 @@ RULES: tuple[Rule, ...] = (
     Rule("adapting", "题材：因地制宜 / 入乡随俗 / 换打法", _topic_has("变色龙", "因地制宜", "入乡随俗", "本地化", "换个地方", "换身颜色", "换打法", "一地一策", "一城一策", "因人而异", "适应变化", "localization", "localisation", "adapting to")),
     Rule("together", "题材：众人合力 / 化整为零", _topic_has("蚂蚁", "人多力量大", "化整为零", "一人一点", "一人搬一点", "搬走", "分头干", "蚁群", "like ants", "ant colony", "bit by bit")),
     Rule("nightwatching", "题材：夜里有人守着", _topic_has("猫头鹰", "值夜", "半夜", "凌晨", "有人看着", "还醒着", "夜里谁在", "夜猫子", "night shift", "night owl", "while you sleep")),
+    Rule("filtering", "题材：去粗取精 / 线索转化", _topic_has("咖啡", "手冲", "去粗取精", "过滤", "线索转化", "线索到成交", "条线索", "优中选优", "留下精华", "cup of coffee", "shortlist", "filtering")),
     Rule("approach", "题材：参观路线与动线 / 园林与景观 / 展陈导览 / 入口与访客", _topic_has("园林", "园子", "花园", "公园", "庭院", "造园", "景观", "参观路线", "参观动线", "游览", "游客", "访客", "导览", "动线", "展陈", "布展", "策展", "新展", "迎宾", "入口改造", "入口", "gardens", "garden tour", "courtyard", "visitor route", "wayfinding", "exhibition design", "entrance")),
     Rule("inward", "题材：阅读 / 绘本 / 夜晚与灯 / 民宿露营", _topic_has("阅读推广", "夜读", "读书会", "图书馆", "图书室", "书店", "绘本", "童话", "睡前", "夜晚", "夜间", "深夜", "一盏灯", "留灯", "民宿", "露营", "年度回顾", "层层深入", "library", "bookshop", "picture book", "bedtime", "paper lantern", "camping", "guesthouse", "year in review")),
     Rule("history", "题材：人物 / 历史 / 行业故事", lambda f: _tells_history(f) or _topic_has("人物", "历史", "口述", "往事", "纪念", "周年", "传记", "老一辈", "老工人", "守灯", "渔民", "矿工", "biography", "anniversary")(f)),
