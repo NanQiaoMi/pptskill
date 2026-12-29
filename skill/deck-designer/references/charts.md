@@ -169,6 +169,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 - `lights` 比大小用画材 `lamprow`（2–7 个灯箱，箱多高数就多大），数个数用 `lampcount`（亮绿的算数），走到哪一步用 `gosteps`（2–6 步，过了的绿、正在的黄、没到的红）；其余用普通图表，平涂。
 - `octopus` 比大小用画材 `armrow`（2–7 只手，伸多高数就多大），数个数用 `pupcount`（珊瑚色的算数），一步多拿几样用 `holdsteps`（2–6 步）；其余用普通图表，平涂。
 - `magnet` 比大小用画材 `barrow`（2–7 根条形磁铁，多高数就多大），数个数用 `clipcount`（蓝的算数），一次吸住更多用 `pullsteps`（2–6 步）；其余用普通图表，平涂。
+- `snail` 比大小用画材 `climbrow`（2–7 只，爬多高数就多大），数个数用 `snailcount`（露头的算数，缩回壳里的不算），走到哪一步用 `crawlsteps`（2–6 步）；其余用普通图表，平涂。
 - `riso-duotone` 每图最多 6 项，重点项印成蓝与珊瑚叠出的深色，其余项印珊瑚网点。
 - `swiss-data` 每张数据页左下角要写来源和口径。
 

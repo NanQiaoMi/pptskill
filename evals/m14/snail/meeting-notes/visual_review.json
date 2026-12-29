@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m36-snail-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-29T08:37:16Z",
+      "reviewer": "agent",
+      "notes": "M36 snail 首轮；作者自评，画的时候按截图和自动检查改过",
+      "input_file": "D:\\2027project\\pptskill\\pptskill\\work\\m36\\snail\\meeting-notes\\validation\\round1.json",
+      "exemplars_used": {
+        "01_cover": "snail/cover-hero",
+        "02_drop": "snail/big-kpi",
+        "03_cause": null,
+        "04_price": "snail/two-column-compare",
+        "05_sync": "snail/big-kpi",
+        "06_todo": null,
+        "07_close": "snail/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先看到，再看到四只蜗牛"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左上写字，两根树枝在右"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "上下各两只，间距相同"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "96px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "深红给后半句，橘红给壳"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四只蜗牛正好四件事"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例同一种蜗牛"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题先看到，再看到四只蜗牛；短板：标题先看到，再看到四只蜗牛。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先看到，再看到四只蜗牛"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 最大，缩着的那只接着看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一半"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四只一排对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "196 级大数、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "深红给数，在的是橘红"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "缩回去一只，要靠注脚说明是十一分之一"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "同一种蜗牛"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：9% 最大，缩着的那只接着看到；短板：缩回去一只，要靠注脚说明是十一分之一。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 最大，缩着的那只接着看到"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "5,400 最大，橘红的矮一半"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一块"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "名字对着各自那只"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "右边三段字号相同，层次靠空行"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "橘红是现在，灰紫是以前"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "爬多高就是多少人，看得出一半"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与别页同一种"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：5,400 最大，橘红的矮一半；短板：5,400 最大，橘红的矮一半。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "5,400 最大，橘红的矮一半"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "第四棵红的最显眼"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上面写字，下面一排"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "上面两栏文字和下面四棵不对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "屏数 24px，比说明小一号"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色给第四棵，深红给 1.8%"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "树上写着价格，看得懂"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "颜色与别页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "牌子远处看得清"
+            }
+          },
+          "overall_note": "均分 4.88。优势：第四棵红的最显眼；短板：上面两栏文字和下面四棵不对齐。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "第四棵红的最显眼"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 和几排蜗牛同时看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右边一块，左边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "七只一排，最后一排四只"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "前十只灰紫壳，其余橘红"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "蜗牛可爱，和投诉的语气有点远"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "颜色与别页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：46 和几排蜗牛同时看到；短板：蜗牛可爱，和投诉的语气有点远。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 和几排蜗牛同时看到"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四组多少不同，没有特别突出的"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "少的旁边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四列各对着自己那组"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、36、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "橘红给周五前的两人"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "几只就是几天，数得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "人名清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：少的旁边留得开；短板：四组多少不同，没有特别突出的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四组多少不同，没有特别突出的"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题在右，蜗牛在左"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右上、右下都空着"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "文字在垂直中间"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "深红给后半句"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "和范例结尾画面相同，少了点新意"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面同一只蜗牛"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：标题在右，蜗牛在左；短板：和范例结尾画面相同，少了点新意。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题在右，蜗牛在左"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.91,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}
