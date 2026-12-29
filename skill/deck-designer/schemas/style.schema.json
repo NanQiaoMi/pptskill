@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "accumulating": {
+              "type": "number"
+            },
             "afterglow": {
               "type": "number"
             },

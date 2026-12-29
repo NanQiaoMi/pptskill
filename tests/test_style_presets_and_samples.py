@@ -135,6 +135,7 @@ FLAGSHIP_NAMES = (
     "torn",
     "opart",
     "thermal",
+    "pointillist",
 )
 
 LEGACY_NAMES = (
@@ -1677,6 +1678,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/thermal.md",
     },
+    "pointillist": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#FFF6E3",
+        "text": "#14265C",
+        "muted": "#46507A",
+        "accent": "#B3172E",
+        "surface": "#FBE6C4",
+        "border": "#7A6A58",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/pointillist.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2440,6 +2455,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "torn": False,
         "opart": False,
         "thermal": False,
+        "pointillist": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,
