@@ -82,7 +82,7 @@ def test_schema_and_rules_agree_on_the_signals() -> None:
 
 def test_scripts_do_not_name_styles_in_code() -> None:
     """Only the hand-drawn G2 samples and prompt wording may name a flagship."""
-    pictures = {"pencil", "jigsaw"}  # also plain words: the shadow kit drew a pencil and "tangram" knew the topic "jigsaw" before there were styles of that name
+    pictures = {"pencil", "jigsaw", "coffee"}  # also plain words: the shadow kit drew a pencil, "tangram" knew the topic "jigsaw" and the plants had a "coffee" branch before there were styles of that name
     names = "|".join(map(re.escape, sorted({*style_registry.flagships()} - pictures)))
     named = re.compile(rf"""(?<=["',])(?:{names})(?=["',])""")  # as a value or in a list: "pixel" is also a plain word
     found = {p.name for p in (SKILL / "scripts").glob("*.py") if named.search(p.read_text("utf-8"))}
