@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "savesup": {
+              "type": "number"
+            },
             "rollson": {
               "type": "number"
             },
