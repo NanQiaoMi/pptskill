@@ -58,6 +58,16 @@ ET.register_namespace("p", PML_NS)
 ET.register_namespace("a", DML_NS)
 ET.register_namespace("r", REL_NS)
 
+
+def _parse(xml: bytes | str) -> ET.Element:
+    """Read a part and remember its prefixes. ``mc:Choice Requires="p159"`` names one in its text: written back as ``ns4``, a slide
+    with a Morph is a file PowerPoint refuses to open."""
+    text = xml if isinstance(xml, str) else xml.decode("utf-8", "ignore")
+    for prefix, uri in re.findall(r"""\bxmlns:([\w.-]+)=["']([^"']+)["']""", text):
+        if not re.fullmatch(r"ns\d+", prefix):
+            ET.register_namespace(prefix, uri)
+    return ET.fromstring(xml)
+
 # Canonical family aliases (bidirectional mapping into local OFL families)
 FAMILY_ALIASES: dict[str, str] = {
     "inter": "Inter",
@@ -916,7 +926,7 @@ def extract_pptx_text(pptx_path: Path) -> str:
             )
         )
         for name in xml_parts:
-            root = ET.fromstring(zf.read(name))
+            root = _parse(zf.read(name))
             for elem in root.iter(f"{{{DML_NS}}}t"):
                 if elem.text:
                     chunks.append(elem.text)
@@ -1263,7 +1273,7 @@ def _rewrite_theme_fonts(
     """
     if not any((major_latin, minor_latin, major_ea, minor_ea)):
         return theme_xml, 0
-    root = ET.fromstring(theme_xml)
+    root = _parse(theme_xml)
     changes = 0
     targets = (
         ("majorFont", major_latin or minor_latin, major_ea or minor_ea),
@@ -1310,7 +1320,7 @@ def _rewrite_slide_fonts(
     """
     if not latin_map and not ea_map:
         return xml_bytes, 0
-    root = ET.fromstring(xml_bytes)
+    root = _parse(xml_bytes)
     changes = 0
     for tag, mapping in (
         (f"{{{DML_NS}}}latin", latin_map),
@@ -1382,8 +1392,8 @@ def _share_cjk_serif(entries: dict[str, bytes], fonts: list[FontAsset], before: 
     for name in entries:
         if not re.fullmatch(r"ppt/theme/theme\d+\.xml", name):
             continue
-        root = ET.fromstring(entries[name])
-        came, touched = ET.fromstring(before[name]), False
+        root = _parse(entries[name])
+        came, touched = _parse(before[name]), False
         for bucket, mark in (("majorFont", "+mj-lt"), ("minorFont", "+mn-lt")):
             latin = root.find(f".//{q(bucket)}/{q('latin')}")
             if latin is not None and latin.get("typeface") == old:
@@ -1399,7 +1409,7 @@ def _share_cjk_serif(entries: dict[str, bytes], fonts: list[FontAsset], before: 
     for name in entries:
         if not re.fullmatch(r"ppt/(slides/slide|charts/chart)\d+\.xml", name):
             continue
-        root = ET.fromstring(entries[name])
+        root = _parse(entries[name])
         here = 0
         said = {props: run.findtext(q("t")) or "" for run in root.iter(q("r")) if (props := run.find(q("rPr"))) is not None}
         bodies = [(body, biggest(body)) for body in root.iter(f"{{{PML_NS}}}txBody")]
@@ -1447,8 +1457,8 @@ def _validate_vendor_embedded_fonts(pptx_path: Path) -> tuple[bool, list[str]]:
         import pptx_embedded_fonts as pef
 
         with zipfile.ZipFile(pptx_path, "r") as zchk:
-            p_root = ET.fromstring(zchk.read("ppt/presentation.xml"))
-            r_root = ET.fromstring(zchk.read("ppt/_rels/presentation.xml.rels"))
+            p_root = _parse(zchk.read("ppt/presentation.xml"))
+            r_root = _parse(zchk.read("ppt/_rels/presentation.xml.rels"))
             rels_map: dict[str, dict[str, Any]] = {}
             for rel in r_root:
                 rid = rel.attrib.get("Id", "")
@@ -1700,9 +1710,9 @@ def embed_pptx(
 
     shared = _share_cjk_serif(entries, resolution.fonts, themes)
 
-    pres_root = ET.fromstring(entries["ppt/presentation.xml"])
-    rels_root = ET.fromstring(entries["ppt/_rels/presentation.xml.rels"])
-    ct_root = ET.fromstring(entries["[Content_Types].xml"])
+    pres_root = _parse(entries["ppt/presentation.xml"])
+    rels_root = _parse(entries["ppt/_rels/presentation.xml.rels"])
+    ct_root = _parse(entries["[Content_Types].xml"])
 
     # 2. Remove prior embedded font parts/rels for idempotency
     for rel in list(rels_root):
@@ -1858,7 +1868,7 @@ def embed_pptx(
         with zipfile.ZipFile(tmp_path, "r") as zchk:
             for info in zchk.infolist():
                 if info.filename.endswith((".xml", ".rels")):
-                    ET.fromstring(zchk.read(info.filename))
+                    _parse(zchk.read(info.filename))
                 if info.filename.startswith("ppt/fonts/"):
                     compressed_sizes[info.filename] = info.compress_size
 

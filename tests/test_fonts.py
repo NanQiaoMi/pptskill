@@ -795,3 +795,15 @@ def test_real_fonts_if_present(tmp_path: Path):
     parsed = fonts.verify_eot_payload(eot)
     assert parsed["magic"] == fonts.EOT_MAGIC
     assert parsed["version"] == fonts.EOT_VERSION_22
+
+
+def test_a_prefix_named_only_in_text_survives_font_embedding() -> None:
+    """``Requires="p159"`` names a prefix; written back as ``ns4``, PowerPoint refuses to open the file."""
+    p = "http://schemas.openxmlformats.org/presentationml/2006/main"
+    mc = "http://schemas.openxmlformats.org/markup-compatibility/2006"
+    p159 = "http://schemas.microsoft.com/office/powerpoint/2015/09/main"
+    xml = (
+        f'<p:sld xmlns:p="{p}" xmlns:mc="{mc}" xmlns:p159="{p159}"><mc:AlternateContent><mc:Choice Requires="p159">'
+        "<p159:morph/></mc:Choice></mc:AlternateContent></p:sld>"
+    )
+    assert "xmlns:p159=" in fonts.ET.tostring(fonts._parse(xml.encode()), encoding="unicode")
