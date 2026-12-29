@@ -126,6 +126,7 @@ FLAGSHIP_NAMES = (
     "octopus",
     "magnet",
     "snail",
+    "chameleon",
 )
 
 LEGACY_NAMES = (
@@ -1542,6 +1543,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/snail.md",
     },
+    "chameleon": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#FFF0DC",
+        "text": "#2B1B45",
+        "muted": "#5B4A72",
+        "accent": "#A81C1C",
+        "surface": "#FFDDB3",
+        "border": "#6E5C86",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/chameleon.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2296,6 +2311,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "octopus": False,
         "magnet": False,
         "snail": False,
+        "chameleon": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

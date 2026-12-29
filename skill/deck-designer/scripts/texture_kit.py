@@ -317,6 +317,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "climbrow", "box": [...], "focus": 4, "unit": " 公里", "items": [{"name": "一月", "value": 2}, …]}   # 2–7 snails that climbed a stalk, each exactly as high as its number; "focus" has a red shell
     {"material": "snailcount", "box": [...], "count": 30, "lit": 26}   # "count" snails (1–100), the first "lit" on their way, the others only a shell
     {"material": "crawlsteps", "box": [...], "focus": 3, "items": ["看", "分", "走", "到"]}   # one branch, 2–6 steps along it; the snail has come to "focus", its trail shines behind it
+    {"material": "groundrow", "box": [...], "focus": 3, "unit": " 万", "items": [{"name": "上海", "value": 36}, …]}   # 2–7 blocks, each exactly as high as its number, a chameleon on each; only "focus" is in colour
+    {"material": "chameleoncount", "box": [...], "count": 24, "lit": 18}   # "count" chameleons (1–100), the first "lit" in colour, the others grey
+    {"material": "groundsteps", "box": [...], "focus": 3, "items": ["看", "问", "换", "守"]}   # 2–6 grounds side by side; the chameleon has come to "focus" and wears its colour
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -7451,6 +7454,78 @@ def draw_crawlsteps(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- a chameleon that takes the colour of the ground
+
+
+def draw_groundrow(s: Sheet) -> None:
+    """Which is more: a block of ground for each number, exactly as high as the number is large, with a chameleon in its colour on top."""
+    import chameleon_shapes as ch  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "只")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = ch.patches(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except ch.ChameleonError as error:
+        raise TextureError(str(error)) from error
+    ch.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_chameleoncount(s: Sheet) -> None:
+    """How many of them: chameleons on tiles in rows, those that do not count are still grey."""
+    import chameleon_shapes as ch  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几只（1–100），lit 是算数的几只，都要是整数")
+    paper = Print()
+    try:
+        ch.chameleons(paper, count, lit, s.box)
+    except ch.ChameleonError as error:
+        raise TextureError(str(error)) from error
+    ch.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_groundsteps(s: Sheet) -> None:
+    """In which order: one ground after another, the chameleon on the one that matters and in its colour."""
+    import chameleon_shapes as ch  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = ch.changes(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except ch.ChameleonError as error:
+        raise TextureError(str(error)) from error
+    ch.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -10574,6 +10649,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "armrow": draw_armrow, "pupcount": draw_pupcount, "holdsteps": draw_holdsteps,
     "barrow": draw_barrow, "clipcount": draw_clipcount, "pullsteps": draw_pullsteps,
     "climbrow": draw_climbrow, "snailcount": draw_snailcount, "crawlsteps": draw_crawlsteps,
+    "groundrow": draw_groundrow, "chameleoncount": draw_chameleoncount, "groundsteps": draw_groundsteps,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -10823,6 +10899,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "climbrow": ("四月爬得最高", {'focus': 4, 'unit': ' 公里', 'box': [70, 40, 1140, 620], 'items': [{'name': '一月', 'value': 2}, {'name': '二月', 'value': 3}, {'name': '三月', 'value': 3}, {'name': '四月', 'value': 5}]}),
     "snailcount": ("三十天，走了 26 天", {'count': 30, 'lit': 26, 'box': [140, 30, 1000, 660]}),
     "crawlsteps": ("爬到第三步了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['看终点', '分小段', '每天走', '到头歇']}),
+    "groundrow": ("曼谷卖得最好", {'focus': 3, 'unit': ' 万', 'box': [70, 40, 1140, 620], 'items': [{'name': '上海', 'value': 36}, {'name': '成都', 'value': 28}, {'name': '曼谷', 'value': 44}, {'name': '东京', 'value': 20}]}),
+    "chameleoncount": ("二十四家店，换了 18 家", {'count': 24, 'lit': 18, 'box': [140, 30, 1000, 660]}),
+    "groundsteps": ("走到第三块了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['看', '问', '换', '守']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
