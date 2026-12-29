@@ -196,6 +196,7 @@ RULES: tuple[Rule, ...] = (
     Rule("leaping", "题材：跨越式增长 / 一次比一次远", _topic_has("袋鼠", "跨越式", "跳得更远", "一次比一次远", "一跳比一跳", "起跳", "三级跳", "大跨步", "翻番", "蓄力", "加速增长", "leap", "doubling")),
     Rule("landing", "题材：平稳上线 / 分批放量 / 落地", _topic_has("降落伞", "软着陆", "平稳落地", "平稳上线", "稳稳落地", "分批上线", "灰度发布", "灰度上线", "零故障", "空投", "soft landing", "safe landing", "phased rollout")),
     Rule("uncovering", "题材：表面和真相 / 客户的真话", _topic_has("撕海报", "撕开", "真话", "客气话", "说的和想的", "表面满意", "将就", "真实想法", "底下一层", "揭开", "under the surface", "what customers really")),
+    Rule("spotlighting", "题材：只押一个 / 从一堆里挑一个", _topic_has("视幻", "错视", "只押一个", "押一个产品", "盯住", "聚光", "挑出一个", "all in on one", "single bet", "optical illusion")),
     Rule("approach", "题材：参观路线与动线 / 园林与景观 / 展陈导览 / 入口与访客", _topic_has("园林", "园子", "花园", "公园", "庭院", "造园", "景观", "参观路线", "参观动线", "游览", "游客", "访客", "导览", "动线", "展陈", "布展", "策展", "新展", "迎宾", "入口改造", "入口", "gardens", "garden tour", "courtyard", "visitor route", "wayfinding", "exhibition design", "entrance")),
     Rule("inward", "题材：阅读 / 绘本 / 夜晚与灯 / 民宿露营", _topic_has("阅读推广", "夜读", "读书会", "图书馆", "图书室", "书店", "绘本", "童话", "睡前", "夜晚", "夜间", "深夜", "一盏灯", "留灯", "民宿", "露营", "年度回顾", "层层深入", "library", "bookshop", "picture book", "bedtime", "paper lantern", "camping", "guesthouse", "year in review")),
     Rule("history", "题材：人物 / 历史 / 行业故事", lambda f: _tells_history(f) or _topic_has("人物", "历史", "口述", "往事", "纪念", "周年", "传记", "老一辈", "老工人", "守灯", "渔民", "矿工", "biography", "anniversary")(f)),

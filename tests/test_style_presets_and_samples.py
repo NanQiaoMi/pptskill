@@ -133,6 +133,7 @@ FLAGSHIP_NAMES = (
     "kangaroo",
     "parachute",
     "torn",
+    "opart",
 )
 
 LEGACY_NAMES = (
@@ -1647,6 +1648,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/torn.md",
     },
+    "opart": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#FFFFFF",
+        "text": "#0B0B0D",
+        "muted": "#474752",
+        "accent": "#2B1BFF",
+        "surface": "#ECECF2",
+        "border": "#666674",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/opart.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2408,6 +2423,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "kangaroo": False,
         "parachute": False,
         "torn": False,
+        "opart": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

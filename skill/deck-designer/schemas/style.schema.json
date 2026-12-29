@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "spotlighting": {
+              "type": "number"
+            },
             "uncovering": {
               "type": "number"
             },
