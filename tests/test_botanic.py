@@ -19,7 +19,7 @@ import texture_kit
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/botanic"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/botanic"
 STYLE = style_registry.read_preset("botanic")
 GREENS = texture_kit.Greens.of(chart_kit.build_theme(STYLE))
 INK, PAPER, HOT, CARD = "#1F2F28", "#EEF1E6", "#C92B17", "#FBFBF4"

@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path[:0] = [str(ROOT / "skill/deck-designer/scripts"), str(Path(__file__).parent)]
+sys.path[:0] = [str(ROOT / "skill/youyang-ppt/scripts"), str(Path(__file__).parent)]
 import brand_apply  # noqa: E402
 import chart_kit  # noqa: E402
 import diagram_kit  # noqa: E402

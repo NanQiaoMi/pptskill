@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://youyang-ppt.local/schemas/visual_review.schema.json",
+  "title": "Deck Designer Visual Review Scores Input",
+  "description": "Per-slide 8-dimension visual review scores with concrete observations and layer-targeted rework actions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slides"
+  ],
+  "properties": {
+    "reviewer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "notes": {
+      "type": "string"
+    },
+    "slides": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/slideReview"
+      }
+    }
+  },
+  "$defs": {
+    "dimensionKey": {
+      "type": "string",
+      "enum": [
+        "focal_hierarchy",
+        "whitespace_breathing",
+        "grid_alignment",
+        "typography_craft",
+        "color_restraint",
+        "image_integration",
+        "style_consistency",
+        "distance_legibility"
+      ]
+    },
+    "owningLayer": {
+      "type": "string",
+      "enum": [
+        "outline",
+        "storyboard",
+        "style",
+        "authoring",
+        "image"
+      ]
+    },
+    "dimensionScore": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "score",
+        "observation"
+      ],
+      "properties": {
+        "score": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "observation": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "reworkItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "owning_layer",
+        "action"
+      ],
+      "properties": {
+        "owning_layer": {
+          "$ref": "#/$defs/owningLayer"
+        },
+        "dimension": {
+          "$ref": "#/$defs/dimensionKey"
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "slideReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scores",
+        "overall_note",
+        "rework"
+      ],
+      "properties": {
+        "scores": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "focal_hierarchy",
+            "whitespace_breathing",
+            "grid_alignment",
+            "typography_craft",
+            "color_restraint",
+            "image_integration",
+            "style_consistency",
+            "distance_legibility"
+          ],
+          "properties": {
+            "focal_hierarchy": {
+              "$ref": "#/$defs/dimensionScore"
+            },
+            "whitespace_breathing": {
+              "$ref": "#/$defs/dimensionScore"
+            },
+            "grid_alignment": {
+              "$ref": "#/$defs/dimensionScore"
+            },
+            "typography_craft": {
+              "$ref": "#/$defs/dimensionScore"
+            },
+            "color_restraint": {
+              "$ref": "#/$defs/dimensionScore"
+            },
+            "image_integration": {
+              "$ref": "#/$defs/dimensionScore"
+            },
+            "style_consistency": {
+              "$ref": "#/$defs/dimensionScore"
+            },
+            "distance_legibility": {
+              "$ref": "#/$defs/dimensionScore"
+            }
+          }
+        },
+        "overall_note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rework": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reworkItem"
+          }
+        },
+        "intent": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "met",
+            "observation"
+          ],
+          "description": "Per-slide check of storyboard design_intent (required when the slide declares one).",
+          "properties": {
+            "met": {
+              "type": "boolean"
+            },
+            "observation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "idea_conveyed": {
+              "type": "boolean",
+              "description": "With the copy covered, does the picture still say visual_idea.meaning? Required when the slide declares a visual_idea."
+            }
+          }
+        }
+      }
+    }
+  }
+}

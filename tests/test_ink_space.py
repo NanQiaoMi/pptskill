@@ -21,7 +21,7 @@ from lxml import etree
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/ink-space"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/ink-space"
 STYLE = style_registry.read_preset("ink-space")
 RED = STYLE["palette"]["accent"]
 ORDER = {

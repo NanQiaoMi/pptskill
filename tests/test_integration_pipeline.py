@@ -16,7 +16,7 @@ from PIL import Image
 from pptx import Presentation
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = REPO_ROOT / "skill" / "deck-designer" / "scripts"
+SCRIPTS = REPO_ROOT / "skill" / "youyang-ppt" / "scripts"
 ENGINE = SCRIPTS / "engine.py"
 VALIDATE = SCRIPTS / "validate.py"
 STYLE_SAMPLES = SCRIPTS / "style_samples.py"

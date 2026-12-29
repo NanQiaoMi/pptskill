@@ -21,7 +21,7 @@ from page_visuals import text_width
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/strata"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/strata"
 CASE = ROOT / "evals/m14/strata/essay/svg_output"
 STYLE = style_registry.read_preset("strata")
 TEAL = "#35D9C0"

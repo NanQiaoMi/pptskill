@@ -18,7 +18,7 @@ import texture_kit
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/hanzi"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/hanzi"
 STYLE = style_registry.read_preset("hanzi")
 LIME, INK, RED = "#D8EE3C", "#12130F", "#C3001F"
 ORDER = {

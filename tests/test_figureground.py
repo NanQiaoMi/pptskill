@@ -19,7 +19,7 @@ import texture_kit
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/figureground"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/figureground"
 CASE = ROOT / "evals/m14/figureground/case-study/svg_output"
 STYLE = style_registry.read_preset("figureground")
 MINT, INK, RED, DEEP, PALE = "#9FE0C5", "#0C2A24", "#FF5636", "#A3200C", "#D3F3E5"

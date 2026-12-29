@@ -18,7 +18,7 @@ import texture_kit
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/bauhaus"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/bauhaus"
 STYLE = style_registry.read_preset("bauhaus")
 RED, BLUE, YELLOW, INK, PAPER = "#D8321F", "#1F4E9E", "#F2B81B", "#16161A", "#F0ECE2"
 ORDER = {

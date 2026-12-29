@@ -50,7 +50,7 @@ def request_text(case: dict[str, Any], *, until: str = "end") -> str:
     pages = b["slide_count"]
     return f"""# 请帮我做一份 PPT
 
-材料是 `input.md`，请用 `skill/deck-designer/SKILL.md` 里的流程，{"从头做到分镜" if until == "storyboard" else "从头做到能交付的 `.pptx`"}。
+材料是 `input.md`，请用 `skill/youyang-ppt/SKILL.md` 里的流程，{"从头做到分镜" if until == "storyboard" else "从头做到能交付的 `.pptx`"}。
 
 - 标题：{b["title"]}
 - 用途：{PURPOSES.get(b["purpose"], b["purpose"])}（`{b["purpose"]}`）
@@ -98,7 +98,7 @@ def build_kit(case_id: str, out: Path, *, tools: tuple[str, ...] = TOOLS, until:
         raise SystemExit(f"{out} is not empty")
     out.mkdir(parents=True, exist_ok=True)
     listed = subprocess.run(
-        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "skill/deck-designer", "fonts.lock.json"],
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "skill/youyang-ppt", "fonts.lock.json"],
         cwd=REPO_ROOT, capture_output=True, text=True, check=True,
     ).stdout.split("\0")
     for name in filter(None, listed):

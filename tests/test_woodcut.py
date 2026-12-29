@@ -17,9 +17,9 @@ import texture_kit
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/woodcut"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/woodcut"
 STYLE = style_registry.read_preset("woodcut")
-KIT = json.loads((ROOT / "skill/deck-designer/references/style-presets/woodcut.json").read_text("utf-8"))["kit"]
+KIT = json.loads((ROOT / "skill/youyang-ppt/references/style-presets/woodcut.json").read_text("utf-8"))["kit"]
 PAPER, INK, RED = (STYLE["palette"][k] for k in ("bg", "text", "accent"))
 ORDER = {
     "cover-hero": "cover", "section-break": "section", "statement": "content", "big-kpi": "content",

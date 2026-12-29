@@ -20,7 +20,7 @@ from page_visuals import text_width
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-REFERENCES = ROOT / "skill/deck-designer/references"
+REFERENCES = ROOT / "skill/youyang-ppt/references"
 PAGES = REFERENCES / "exemplars/surge"
 CASE = ROOT / "evals/m14/surge/case-study/svg_output"
 STYLE = json.loads((REFERENCES / "style-presets/surge.json").read_text("utf-8"))

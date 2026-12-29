@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "skill" / "deck-designer"
+SKILL = ROOT / "skill" / "youyang-ppt"
 sys.path.insert(0, str(SKILL / "scripts"))
 
 import style_recommend  # noqa: E402
@@ -90,7 +90,7 @@ def test_scripts_do_not_name_styles_in_code() -> None:
 
 
 def test_a_new_style_works_without_touching_any_script(tmp_path: Path) -> None:
-    skill = tmp_path / "skill" / "deck-designer"
+    skill = tmp_path / "skill" / "youyang-ppt"
     for part in ("scripts", "schemas", "references/style-presets"):
         shutil.copytree(SKILL / part, skill / part, ignore=shutil.ignore_patterns("__pycache__"))
     data = json.loads((SKILL / "references/style-presets/editorial-magazine.json").read_text("utf-8"))

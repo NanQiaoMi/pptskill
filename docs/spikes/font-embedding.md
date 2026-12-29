@@ -52,7 +52,7 @@
      Slide XML typefaces emitted by ppt-master: [('cs', '+mn-cs'), ('ea', '+mn-ea'), ('latin', '+mn-lt')]
      Theme XML typefaces emitted by ppt-master: [('latin', 'Inter'), ('ea', 'Microsoft YaHei'), ('cs', 'Inter'), ...]
      ```
-   - **架构含义**：因禁止修改 `vendor/ppt-master/`，设计层（`skill/deck-designer/scripts/fonts.py`）**必须在 `engine.py export` 之后对 `.pptx` 做后处理**，把 `ppt/theme/theme1.xml`（以及 slide XML 中任何显式 `<a:ea typeface="Microsoft YaHei"/>` / `"SimSun"`）回写为 `style.json` 声明的目标中文字体（如 `Noto Sans SC` / `Noto Serif SC`），否则即使嵌入或本地安装了字体，PowerPoint 依然只会去渲染微软雅黑 / 宋体！
+   - **架构含义**：因禁止修改 `vendor/ppt-master/`，设计层（`skill/youyang-ppt/scripts/fonts.py`）**必须在 `engine.py export` 之后对 `.pptx` 做后处理**，把 `ppt/theme/theme1.xml`（以及 slide XML 中任何显式 `<a:ea typeface="Microsoft YaHei"/>` / `"SimSun"`）回写为 `style.json` 声明的目标中文字体（如 `Noto Sans SC` / `Noto Serif SC`），否则即使嵌入或本地安装了字体，PowerPoint 依然只会去渲染微软雅黑 / 宋体！
    - 此外，`vendor/ppt-master` 导出的形状包裹在 `<p:grpSp>` 分组内，`python-pptx` 顶层 `slide.shapes` 遍历 `shape.has_text_frame` 会返回 0 字符；提取全 deck 字符必须直接遍历 `ppt/slides/slide*.xml`（及 notes）中的 `<a:t>` 节点。
 
 ### 1.3 原型脚本与实测子集体积（`docs/spikes/embed_fonts_proto.py`）
@@ -61,8 +61,8 @@
 
 执行命令：
 ```bash
-.venv/bin/python skill/deck-designer/scripts/engine.py quality-check work/spike/product-launch
-.venv/bin/python skill/deck-designer/scripts/engine.py export work/spike/product-launch -o work/spike/product-launch/exports/product-launch.pptx
+.venv/bin/python skill/youyang-ppt/scripts/engine.py quality-check work/spike/product-launch
+.venv/bin/python skill/youyang-ppt/scripts/engine.py export work/spike/product-launch -o work/spike/product-launch/exports/product-launch.pptx
 
 for mode in noto-ttf source-han-vf source-han-otf; do
   uv run --no-project --with fonttools --with python-pptx --with lxml \
@@ -111,7 +111,7 @@ done
 | 非 RIBBI 字重（Medium/Black） | 需按 `nameID=1` 拆独立 `embeddedFont` 且需真机验证 | 安装完整字族后直接可用 |
 
 **落地策略建议（供 Claude / 用户拍板）**：
-1. Wave 1 在 `skill/deck-designer/scripts/fonts.py` 实现 **post-export `<a:ea>`/`theme1.xml` 回写 + EOT 2.2 子集嵌入**（成本极低，~150 行纯 Python + `fontTools`）；
+1. Wave 1 在 `skill/youyang-ppt/scripts/fonts.py` 实现 **post-export `<a:ea>`/`theme1.xml` 回写 + EOT 2.2 子集嵌入**（成本极低，~150 行纯 Python + `fontTools`）；
 2. **验收门槛**：在 Wave 1 合并前，由用户在装有 PowerPoint 的电脑上实际打开一份 `work/spike/product-launch/exports/product-launch-noto-ttf.pptx` 做 30 秒验证；
 3. **回退与 Keynote 保障**：无论 PowerPoint 验证结果如何，同时支持 `--bundle-fonts`（在 `exports/fonts/` 下输出本 deck 用到的完整静态 `.ttf` 与一页 `FONTS_README.md` 提示 macOS Keynote / 深度编辑用户双击安装）；若真机 PowerPoint 测试发现任何字体替换问题，直接将默认模式切为 `BUNDLE` 即可，零返工。
 
@@ -121,7 +121,7 @@ done
 
 ### 2.1 技术方案
 
-检查 `skill/deck-designer/scripts/snapshot.py` 发现：它本身已将 SVG 内联写入与 SVG 同目录的临时 `.snapshot-*.html` 包装页，并传入 `--allow-file-access-from-files` 启动无头 Chrome。
+检查 `skill/youyang-ppt/scripts/snapshot.py` 发现：它本身已将 SVG 内联写入与 SVG 同目录的临时 `.snapshot-*.html` 包装页，并传入 `--allow-file-access-from-files` 启动无头 Chrome。
 
 原型 `docs/spikes/snapshot_fonts_proto.py` 验证了零侵入方案：
 - 直接在 HTML wrapper 的 `<style>` 顶部注入指向 `<repo>/.fonts/*.ttf` 绝对 `file://` URI 的 `@font-face` 规则（设 `font-display: block`），并将 `--virtual-time-budget` 设为 `2000`（保证 10–15 MB CJK 字体从本地磁盘解码完毕再截图）。

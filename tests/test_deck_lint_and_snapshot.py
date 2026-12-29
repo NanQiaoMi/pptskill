@@ -13,7 +13,7 @@ import deck_lint
 import snapshot
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = REPO_ROOT / "skill" / "deck-designer" / "scripts"
+SCRIPTS = REPO_ROOT / "skill" / "youyang-ppt" / "scripts"
 LINT_SCRIPT = SCRIPTS / "deck_lint.py"
 SNAPSHOT_SCRIPT = SCRIPTS / "snapshot.py"
 

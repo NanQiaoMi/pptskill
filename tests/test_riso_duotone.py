@@ -18,7 +18,7 @@ import texture_kit
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/riso-duotone"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/riso-duotone"
 STYLE = style_registry.read_preset("riso-duotone")
 PAPER, BLUE, CORAL = (STYLE["palette"][k] for k in ("bg", "text", "accent"))
 DARK = chart_kit.overprint(BLUE, CORAL, PAPER)

@@ -20,7 +20,7 @@ import visual_review
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-REFS = ROOT / "skill" / "deck-designer" / "references"
+REFS = ROOT / "skill" / "youyang-ppt" / "references"
 EXEMPLARS = REFS / "exemplars"
 STYLES = ("keynote-apple", "editorial-magazine", "swiss-data", "cn-launch-stage", "ink-space", "riso-duotone", "woodcut", "clear-manual", "papercut", "art-deco", "bauhaus", "qinglv", "metro", "pixel", "glass", "comic", "stitch", "botanic", "hanzi", "colossus", "ribbon", "linefield", "typescale", "figureground", "longshadow", "modular", "strata", "balance", "slip", "taper", "paperlight", "guilloche", "starchart", "porcelain", "cutaway", "nacre", "surge", "marble", "tenon", "puppet", "cyanotype", "caisson", "garden", "movement", "neon", "bamboo", "flock", "still", "pool", "alpine", "cake", "matchstick", "terrace", "fan", "deepsea", "bookshelf", "umbrella", "chess", "stamp", "kite", "vinyl", "flapboard", "tangram", "harbor", "lantern", "flask", "steamer", "cabinet", "piano", "honeycomb", "ferris", "gacha", "domino", "billiards", "lighthouse", "zipper", "pencil", "sushi", "hourglass", "archery", "balloon", "blocktower", "dolls", "knit", "parking", "ice", "toothpaste", "abacus", "bowling", "laundry", "suitcase", "eggs", "elevator", "jigsaw", "train", "bucket", "keys", "plug", "giraffe", "snowball", "piggy", "lights", "octopus", "magnet", "snail", "chameleon", "ants", "owl", "coffee", "kangaroo", "parachute", "torn", "opart", "thermal", "pointillist", "scanner", "receipt", "lightroom", "constructivist", "memphis", "dotlink", "maze", "origami")
 ALL = [(a, c) for a, options in composition.CATALOG.items() for c in options]
@@ -41,7 +41,7 @@ def _unit(shape: str, weight: str = "support", items: list[str] | None = None, n
 
 
 def test_every_archetype_has_three_or_four_really_different_compositions() -> None:
-    schema = json.loads((ROOT / "skill/deck-designer/schemas/storyboard.schema.json").read_text(encoding="utf-8"))
+    schema = json.loads((ROOT / "skill/youyang-ppt/schemas/storyboard.schema.json").read_text(encoding="utf-8"))
     known = set(schema["$defs"]["slide"]["properties"]["archetype"]["enum"])
     for archetype, options in composition.CATALOG.items():
         assert archetype in known

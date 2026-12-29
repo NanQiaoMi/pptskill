@@ -17,9 +17,9 @@ import texture_kit
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/metro"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/metro"
 STYLE = style_registry.read_preset("metro")
-PRESET = json.loads((ROOT / "skill/deck-designer/references/style-presets/metro.json").read_text("utf-8"))
+PRESET = json.loads((ROOT / "skill/youyang-ppt/references/style-presets/metro.json").read_text("utf-8"))
 INK, RED, REST = "#1A1C20", "#D62A2A", "#B9BBB8"
 LINES = [RED, *PRESET["kit"]["chart"]["context_ramp"]]
 ORDER = {

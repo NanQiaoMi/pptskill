@@ -23,7 +23,7 @@ from PIL import Image
 from surge_shapes import mix
 
 ROOT = Path(__file__).resolve().parents[1]
-REFERENCES = ROOT / "skill/deck-designer/references"
+REFERENCES = ROOT / "skill/youyang-ppt/references"
 PAGES = REFERENCES / "exemplars/neon"
 CASE = ROOT / "evals/m14/neon/meeting-notes/svg_output"
 STYLE = json.loads((REFERENCES / "style-presets/neon.json").read_text("utf-8"))

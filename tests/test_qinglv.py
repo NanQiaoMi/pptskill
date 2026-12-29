@@ -18,7 +18,7 @@ import texture_kit
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/qinglv"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/qinglv"
 STYLE = style_registry.read_preset("qinglv")
 SILK, DEEP, AZURITE, OCHRE, MUD = "#E9D8B0", "#12333F", "#1E5C8C", "#C9A565", "#8A6B3C"
 ORDER = {

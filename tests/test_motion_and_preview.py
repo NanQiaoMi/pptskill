@@ -19,8 +19,8 @@ import preview_motion
 from validate import validate_file
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = REPO_ROOT / "skill" / "deck-designer" / "scripts"
-MOTION_DIR = REPO_ROOT / "skill" / "deck-designer" / "references" / "motion"
+SCRIPTS = REPO_ROOT / "skill" / "youyang-ppt" / "scripts"
+MOTION_DIR = REPO_ROOT / "skill" / "youyang-ppt" / "references" / "motion"
 
 
 BRIEF = {

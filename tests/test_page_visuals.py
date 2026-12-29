@@ -20,7 +20,7 @@ import visual_review
 from test_visual_review import BASE_STORYBOARD, _make_deck
 
 ROOT = Path(__file__).resolve().parents[1]
-EXEMPLARS = ROOT / "skill" / "deck-designer" / "references" / "exemplars"
+EXEMPLARS = ROOT / "skill" / "youyang-ppt" / "references" / "exemplars"
 CRAFT_CODES = {
     "VISUAL_CARRIER_MISSING",
     "TYPE_ONLY_RUN",
@@ -162,7 +162,7 @@ def test_suggest_carriers_needs_numbers_for_charts_and_respects_style() -> None:
     parallel = {"id": "u02", "shape": "parallel", "weight": "core"}
     assert page_visuals.suggest_carriers([parallel])[0][0] == "icon-set"
     swiss = json.loads(
-        (ROOT / "skill/deck-designer/references/style-presets/swiss-data.json").read_text(encoding="utf-8")
+        (ROOT / "skill/youyang-ppt/references/style-presets/swiss-data.json").read_text(encoding="utf-8")
     )
     assert page_visuals.suggest_carriers([parallel], swiss)[0][0] == "table"
     assert set(page_visuals.SHAPE_CARRIERS) == set(archetype_fit.PRIMARY)

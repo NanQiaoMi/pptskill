@@ -1,8 +1,8 @@
-# deck-designer
+# 有样
 
 > 把文档、笔记或一个主题，做成设计师级、可直接交付的原生 `.pptx`。
 
-`deck-designer` 是一个面向 Claude Code 的演示设计 Skill。它负责访谈、叙事、风格、
+**有样**（Skill 名 `youyang-ppt`）是一个面向 Claude Code 的演示设计 Skill。它负责访谈、叙事、风格、
 分镜、动画编排和终审；读取文档、生成 SVG、写入原生动画与导出 PowerPoint 的“施工”
 交给固定版本的 **ppt-master v6.11.0**。
 
@@ -34,7 +34,7 @@
 用户输入（文档 / 网页 / 主题）
               │
               ▼
-┌──────────────────── deck-designer（设计层）────────────────────┐
+┌───────────────────── youyang-ppt（设计层）─────────────────────┐
 │ ① ingest → ② brief → ③ outline ──[G1]                        │
 │      → ④ style samples ──[G2] → ⑤ storyboard                 │
 │      → ⑥ SVG 画页 → ⑥b 动画编译 + 浏览器预演 ──[G3]          │
@@ -82,7 +82,7 @@ python3 scripts/fetch_fonts.py --check
 ### 3.3 自检
 
 ```bash
-.venv/bin/python skill/deck-designer/scripts/engine.py check-env
+.venv/bin/python skill/youyang-ppt/scripts/engine.py check-env
 ```
 
 应当看到 Python 版本、引擎版本 `6.11.0`、`Attribution guard: OK`、Chrome 路径以及 `.fonts/` 本地字体数。
@@ -98,15 +98,15 @@ uv venv --python 3.11 .venv
 uv pip install --python .venv\Scripts\python.exe --only-binary=:all: `
   -r vendor\ppt-master\requirements.txt pytest jsonschema fonttools
 .venv\Scripts\python.exe scripts\fetch_fonts.py
-.venv\Scripts\python.exe skill\deck-designer\scripts\engine.py check-env
+.venv\Scripts\python.exe skill\youyang-ppt\scripts\engine.py check-env
 ```
 
 安装 skill 用目录联接，不需要管理员权限：
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-New-Item -ItemType Junction -Path "$HOME\.claude\skills\deck-designer" `
-  -Target "$PWD\skill\deck-designer"
+New-Item -ItemType Junction -Path "$HOME\.claude\skills\youyang-ppt" `
+  -Target "$PWD\skill\youyang-ppt"
 ```
 
 - 本文其余命令里的 `.venv/bin/python` 换成 `.venv\Scripts\python.exe`。
@@ -121,19 +121,19 @@ New-Item -ItemType Junction -Path "$HOME\.claude\skills\deck-designer" `
 
 ```bash
 mkdir -p ~/.claude/skills
-ln -s /abs/path/to/pptskill/skill/deck-designer \
-  ~/.claude/skills/deck-designer
+ln -s /abs/path/to/pptskill/skill/youyang-ppt \
+  ~/.claude/skills/youyang-ppt
 ```
 
 如果目标已存在，先确认并移除旧链接：
 
 ```bash
-ls -l ~/.claude/skills/deck-designer
-rm ~/.claude/skills/deck-designer   # 仅在确认是旧软链时
+ls -l ~/.claude/skills/youyang-ppt
+rm ~/.claude/skills/youyang-ppt   # 仅在确认是旧软链时
 ```
 
 安装后，在 Claude Code 里说“帮我把这份材料做成 PPT”即可触发。**不要**只复制
-`skill/deck-designer` 而丢掉仓库里的 `vendor/ppt-master/`；引擎通过相对路径定位
+`skill/youyang-ppt` 而丢掉仓库里的 `vendor/ppt-master/`；引擎通过相对路径定位
 固定版本。
 
 ---
@@ -144,7 +144,7 @@ rm ~/.claude/skills/deck-designer   # 仅在确认是旧软链时
 
 ```bash
 export REPO_ROOT="/abs/path/to/pptskill"
-export SKILL_DIR="$REPO_ROOT/skill/deck-designer"
+export SKILL_DIR="$REPO_ROOT/skill/youyang-ppt"
 export PY="$REPO_ROOT/.venv/bin/python"
 export DECK="$PWD/work/flowos-launch"
 ```
@@ -328,7 +328,7 @@ G2 默认从以下 123 套具备完整设计立场（1280×720 网格、5 角色
 
 ```text
 pptskill/
-├── skill/deck-designer/                 # 可软链到 ~/.claude/skills/
+├── skill/youyang-ppt/                 # 可软链到 ~/.claude/skills/
 │   ├── SKILL.md                         # 主流程：阶段、审核关、按需加载表
 │   ├── schemas/                         # brief/style/storyboard/motion 契约
 │   ├── scripts/
@@ -468,9 +468,9 @@ work/<deck>/
 `.env.example` 已提供本地 OpenAI 兼容生图网关模板（默认 `http://localhost:8000/v1` + `gpt-image-2` + 2 候选择优）。常用命令：
 
 ```bash
-.venv/bin/python skill/deck-designer/scripts/image_pipeline.py plan "$DECK" --json
-.venv/bin/python skill/deck-designer/scripts/image_pipeline.py generate "$DECK" --candidates 2 --json
-.venv/bin/python skill/deck-designer/scripts/image_pipeline.py select "$DECK" --choice <id>=<1|2> --update-storyboard --json
+.venv/bin/python skill/youyang-ppt/scripts/image_pipeline.py plan "$DECK" --json
+.venv/bin/python skill/youyang-ppt/scripts/image_pipeline.py generate "$DECK" --candidates 2 --json
+.venv/bin/python skill/youyang-ppt/scripts/image_pipeline.py select "$DECK" --choice <id>=<1|2> --update-storyboard --json
 ```
 
 `vendor/ppt-master/` 继续保持未修改的只读依赖。
@@ -495,12 +495,12 @@ work/<deck>/
 
 **软链后引擎找不到 `vendor/ppt-master`**
 
-确认软链指向仓库内的 `skill/deck-designer`，而不是只复制出来的子目录；也可以设置
+确认软链指向仓库内的 `skill/youyang-ppt`，而不是只复制出来的子目录；也可以设置
 `PPT_MASTER_DIR=/abs/path/to/pptskill/vendor/ppt-master`。
 
 **可以修改 `vendor/ppt-master` 吗？**
 
-不可以。发现问题时改 `storyboard.json`、SVG 或 deck-designer 脚本；vendor 升级通过
+不可以。发现问题时改 `storyboard.json`、SVG 或 youyang-ppt 脚本；vendor 升级通过
 替换固定版本完成，任何改动都会触发 attribution guard。
 
 ## 11. 授权
@@ -511,4 +511,4 @@ work/<deck>/
 - 代码和其余文件：[MIT](LICENSE)
 - 什么时候要标注、怎么写、第三方内容：见 [NOTICE.md](NOTICE.md)
 
-> 模板：deck-designer / NanQiaoMi，https://github.com/NanQiaoMi/pptskill ，CC BY 4.0
+> 模板：有样 / NanQiaoMi，https://github.com/NanQiaoMi/pptskill ，CC BY 4.0

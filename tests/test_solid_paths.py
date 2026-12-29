@@ -13,7 +13,7 @@ import pytest
 import solid_paths
 
 ROOT = Path(__file__).resolve().parents[1]
-EXEMPLARS = ROOT / "skill" / "deck-designer" / "references" / "exemplars"
+EXEMPLARS = ROOT / "skill" / "youyang-ppt" / "references" / "exemplars"
 NS = 'xmlns="http://www.w3.org/2000/svg"'
 TWO = "M0 0H100V100H0ZM50 50H150V150H50Z"  # share a 50 x 50 corner
 

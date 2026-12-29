@@ -19,7 +19,7 @@ import texture_kit
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/papercut"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/papercut"
 STYLE = style_registry.read_preset("papercut")
 FIVE = {"#FBF1DE", "#F7B731", "#E2452C", "#1F6A4B", "#1B2742"}
 ORDER = {

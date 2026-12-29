@@ -15,7 +15,7 @@ import style_samples
 from validate import validate_file, wcag_contrast_ratio
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SKILL_DIR = REPO_ROOT / "skill" / "deck-designer"
+SKILL_DIR = REPO_ROOT / "skill" / "youyang-ppt"
 PRESET_DIR = SKILL_DIR / "references" / "style-presets"
 STYLES_DNA_DIR = SKILL_DIR / "references" / "styles"
 SAMPLES_SCRIPT = SKILL_DIR / "scripts" / "style_samples.py"

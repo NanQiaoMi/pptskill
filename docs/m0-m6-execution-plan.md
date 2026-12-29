@@ -11,7 +11,7 @@
 pptskill/
 ├── pyproject.toml                              # Python >= 3.11, pytest 配置
 ├── .env.example                                # M7 本地生图网关环境变量模板（默认未启用）
-├── skill/deck-designer/                        # 可直接软链至 ~/.claude/skills/deck-designer
+├── skill/youyang-ppt/                        # 可直接软链至 ~/.claude/skills/youyang-ppt
 │   ├── SKILL.md                                # 7 阶段 + 4 道审核关 (G1-G4) 主控编排说明
 │   ├── schemas/
 │   │   ├── brief.schema.json                   # 访谈产物契约

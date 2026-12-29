@@ -17,7 +17,7 @@ import texture_kit
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/comic"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/comic"
 STYLE = style_registry.read_preset("comic")
 INK, PAPER, HOT = "#111114", "#FFFCF2", "#E0006B"
 ORDER = {

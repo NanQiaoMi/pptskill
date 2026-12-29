@@ -36,7 +36,7 @@ from typing import Any, Iterable
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CASES_DIR = REPO_ROOT / "evals" / "cases"
-SCRIPTS_DIR = REPO_ROOT / "skill" / "deck-designer" / "scripts"
+SCRIPTS_DIR = REPO_ROOT / "skill" / "youyang-ppt" / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 

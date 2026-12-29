@@ -18,7 +18,7 @@ import texture_kit
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/glass"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/glass"
 STYLE = style_registry.read_preset("glass")
 LEAD, OPAL, AMBER, TEAL, WINE, INDIGO = "#17161C", "#F1E9D2", "#FFAE1A", "#0E6E66", "#8A1F45", "#2B3A8C"
 GREY = texture_kit.UNLIT

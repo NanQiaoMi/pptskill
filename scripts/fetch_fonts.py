@@ -140,7 +140,7 @@ def download(url: str, dest: Path) -> None:
             check=True,
         )
         return
-    request = urllib.request.Request(url, headers={"User-Agent": "deck-designer-fetch-fonts/1.0"})
+    request = urllib.request.Request(url, headers={"User-Agent": "youyang-ppt-fetch-fonts/1.0"})
     with urllib.request.urlopen(request, timeout=60) as response, dest.open("wb") as out:
         shutil.copyfileobj(response, out)
 
@@ -205,7 +205,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Error: failed to fetch {name}: {exc}", file=sys.stderr)
             print(
                 f"Hint: check network connectivity/proxy, or copy verified OFL TTF files into {args.dir}.\n"
-                "      deck-designer works offline without .fonts/ "
+                "      youyang-ppt works offline without .fonts/ "
                 "(embedding/local font rendering will skip gracefully).",
                 file=sys.stderr,
             )

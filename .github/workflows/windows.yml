@@ -8,8 +8,8 @@ on:
       - ".github/workflows/windows.yml"
       - ".gitattributes"
       - "scripts/**"
-      - "skill/deck-designer/scripts/host.py"
-      - "skill/deck-designer/scripts/snapshot.py"
+      - "skill/youyang-ppt/scripts/host.py"
+      - "skill/youyang-ppt/scripts/snapshot.py"
       - "tests/test_host.py"
 
 concurrency:
@@ -46,7 +46,7 @@ jobs:
         run: .venv\Scripts\python.exe scripts\fetch_fonts.py
 
       - name: Verify engine integrity and environment
-        run: .venv\Scripts\python.exe skill\deck-designer\scripts\engine.py check-env
+        run: .venv\Scripts\python.exe skill\youyang-ppt\scripts\engine.py check-env
 
       - name: Run pytest suite
         run: .venv\Scripts\python.exe -m pytest -v

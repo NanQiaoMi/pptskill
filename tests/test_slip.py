@@ -21,7 +21,7 @@ from page_visuals import text_width
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/slip"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/slip"
 CASE = ROOT / "evals/m14/slip/case-study/svg_output"
 STYLE = style_registry.read_preset("slip")
 INK, HOT = "#11171C", "#FF4B1F"

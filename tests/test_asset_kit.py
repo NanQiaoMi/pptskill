@@ -11,7 +11,7 @@ import pytest
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS_DIR = ROOT / "skill" / "deck-designer" / "scripts"
+SCRIPTS_DIR = ROOT / "skill" / "youyang-ppt" / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
@@ -48,7 +48,7 @@ def _png(path: Path, *, ring: bool = False, color=(90, 200, 230, 255), size=(400
 
 
 def _style(preset: str) -> dict:
-    return json.loads((ROOT / f"skill/deck-designer/references/style-presets/{preset}.json").read_text("utf-8"))
+    return json.loads((ROOT / f"skill/youyang-ppt/references/style-presets/{preset}.json").read_text("utf-8"))
 
 
 def _place(tmp_path: Path, recipe: str, *groups: str, preset: str = "cn-launch-stage", **kwargs):

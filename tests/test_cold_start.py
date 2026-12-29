@@ -28,7 +28,7 @@ def test_kit_holds_the_request_and_the_skill_and_nothing_from_before(tmp_path: P
     kit = cold_start.build_kit("training", tmp_path / "kit", tools=())
     assert {p.name for p in kit.iterdir()} == {"TASK.md", "input.md", "skill", "work", "fonts.lock.json"}
     assert not list((kit / "work").iterdir()) and not list(kit.rglob("__pycache__"))
-    assert (kit / "skill/deck-designer/SKILL.md").is_file()
+    assert (kit / "skill/youyang-ppt/SKILL.md").is_file()
     case = run_eval.load_case("training")
     task = (kit / "TASK.md").read_text("utf-8")
     assert all(item in task for item in case["brief"]["must_keep"]) and "first_round/svg_output" in task
@@ -55,7 +55,7 @@ def test_kit_forgets_commands_that_point_back_to_the_repository(tmp_path: Path) 
 
 def test_skill_does_not_carry_the_answers_to_the_evaluation() -> None:
     names = ["ops-review", "meeting-notes", "run_eval", "evals/"]
-    skill = ROOT / "skill/deck-designer"
+    skill = ROOT / "skill/youyang-ppt"
     for path in [*skill.rglob("*.md"), *skill.rglob("*.py"), *skill.rglob("*.json")]:
         text = path.read_text("utf-8")
         assert not [n for n in names if n in text], path

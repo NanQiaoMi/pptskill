@@ -8,7 +8,7 @@
 
 | 部分 | 包括什么 | 许可证 |
 | --- | --- | --- |
-| 设计模板 | `skill/deck-designer/references/` 里的 `style-presets/`、`styles/`、`exemplars/`，以及 `samples/` | [CC BY 4.0](LICENSE-TEMPLATES) |
+| 设计模板 | `skill/youyang-ppt/references/` 里的 `style-presets/`、`styles/`、`exemplars/`，以及 `samples/` | [CC BY 4.0](LICENSE-TEMPLATES) |
 | 代码和其余文件 | 除上面以外的脚本、测试、文档 | [MIT](LICENSE) |
 
 ## 可以做什么
@@ -28,7 +28,7 @@
 
 放在最后一页、页脚、备注或发布说明里都行，照抄这一行：
 
-> 模板：deck-designer / NanQiaoMi，https://github.com/NanQiaoMi/pptskill ，CC BY 4.0
+> 模板：有样 / NanQiaoMi，https://github.com/NanQiaoMi/pptskill ，CC BY 4.0
 
 标注来源不代表作者为你的内容背书。
 

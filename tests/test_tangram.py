@@ -23,7 +23,7 @@ from PIL import Image
 from texture_kit import overlap
 
 ROOT = Path(__file__).resolve().parents[1]
-REFERENCES = ROOT / "skill/deck-designer/references"
+REFERENCES = ROOT / "skill/youyang-ppt/references"
 PAGES = REFERENCES / "exemplars/tangram"
 CASE = ROOT / "evals/m14/tangram/meeting-notes/svg_output"
 STYLE = json.loads((REFERENCES / "style-presets/tangram.json").read_text("utf-8"))

@@ -10,14 +10,14 @@ from xml.etree import ElementTree as ET
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "skill/deck-designer/scripts"))
+sys.path.insert(0, str(ROOT / "skill/youyang-ppt/scripts"))
 
 import deck_lint  # noqa: E402
 import page_visuals  # noqa: E402
 import reading_checks as rc  # noqa: E402
 from validate import validate_data  # noqa: E402
 
-PAGES = sorted((ROOT / "skill/deck-designer/references/exemplars").glob("*/*.svg"))
+PAGES = sorted((ROOT / "skill/youyang-ppt/references/exemplars").glob("*/*.svg"))
 CASES = ROOT / "evals/m14"
 
 
@@ -126,7 +126,7 @@ def test_brief_accepts_a_known_venue_only() -> None:
 
 def test_rule_texts_agree_with_the_linter() -> None:
     """Four numbers used to differ between the rule files."""
-    refs = ROOT / "skill/deck-designer/references"
+    refs = ROOT / "skill/youyang-ppt/references"
     checklist = (refs / "qa-checklist.md").read_text(encoding="utf-8")
     assert "不超过 28 个中文字" in checklist and "34 个中文字" not in checklist
     assert f"字号 ≥{deck_lint.DEFAULT_LINT_CONFIG['min_caption_px']:g}px" in checklist

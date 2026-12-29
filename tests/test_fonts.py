@@ -19,7 +19,7 @@ import fonts
 import snapshot
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-FONTS_SCRIPT = REPO_ROOT / "skill" / "deck-designer" / "scripts" / "fonts.py"
+FONTS_SCRIPT = REPO_ROOT / "skill" / "youyang-ppt" / "scripts" / "fonts.py"
 FETCH_SCRIPT = REPO_ROOT / "scripts" / "fetch_fonts.py"
 LOCK_FILE = REPO_ROOT / "fonts.lock.json"
 

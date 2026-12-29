@@ -22,7 +22,7 @@ import texture_kit
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/linefield"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/linefield"
 STYLE = style_registry.read_preset("linefield")
 INK, PAPER, HOT = "#2A1A5E", "#E6E2F0", "#B82B00"
 SVG = "{http://www.w3.org/2000/svg}"
@@ -324,5 +324,5 @@ def test_the_ground_colour_is_its_own_and_words_are_readable() -> None:
 @pytest.mark.parametrize("module", ["texture_kit", "style_samples", "field_shapes"])
 def test_no_helper_replaces_another_of_the_same_name(module: str) -> None:
     """These files are long: a second `def` with the same name silently breaks an older material."""
-    names = re.findall(r"^(?:def|class) (\w+)", (ROOT / f"skill/deck-designer/scripts/{module}.py").read_text("utf-8"), re.M)
+    names = re.findall(r"^(?:def|class) (\w+)", (ROOT / f"skill/youyang-ppt/scripts/{module}.py").read_text("utf-8"), re.M)
     assert sorted(n for n in set(names) if names.count(n) > 1) == []

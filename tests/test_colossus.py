@@ -19,7 +19,7 @@ import texture_kit
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/colossus"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/colossus"
 LAUNCH = ROOT / "evals/m14/colossus/launch/svg_output"
 STYLE = style_registry.read_preset("colossus")
 RED, CREAM, HALF, DARK, YOLK, SHADOW, INK = "#BE1E10", "#FFF6E6", "#F0DBBF", "#DCBE99", "#FFDB57", "#8C1208", "#3A0B06"

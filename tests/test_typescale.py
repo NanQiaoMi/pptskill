@@ -18,7 +18,7 @@ import texture_kit
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/typescale"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/typescale"
 DECK = ROOT / "evals/m14/typescale/training/svg_output"
 STYLE = style_registry.read_preset("typescale")
 WHITE, YELLOW = "#FFFFFF", "#FFE11A"

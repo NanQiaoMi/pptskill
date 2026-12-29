@@ -19,7 +19,7 @@ import texture_kit
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/art-deco"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/art-deco"
 STYLE = style_registry.read_preset("art-deco")
 INKS = {"#0F3B34", "#082621", "#17503F", "#DDB25A", "#F6EAD0", "#8C2232", "#6A1626", "#558C7B"}
 ORDER = {

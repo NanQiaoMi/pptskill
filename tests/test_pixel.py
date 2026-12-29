@@ -17,7 +17,7 @@ import texture_kit
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/pixel"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/pixel"
 STYLE = style_registry.read_preset("pixel")
 NIGHT, CREAM, RED, GRASS, SOIL = "#191A3D", "#FFF4D6", "#FF4D5E", "#4FC36B", "#A8603A"
 ORDER = {

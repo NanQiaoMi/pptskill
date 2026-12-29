@@ -19,7 +19,7 @@ from chart_kit import contrast
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/longshadow"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/longshadow"
 DECK = ROOT / "evals/m14/longshadow/ops-review"
 STYLE = style_registry.read_preset("longshadow")
 GROUND, PLUM, MINT, CREAM = "#F6A21A", "#3A1240", "#8CF0D0", "#FFF3DC"

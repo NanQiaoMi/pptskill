@@ -19,7 +19,7 @@ from page_visuals import text_width
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/modular"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/modular"
 STYLE = style_registry.read_preset("modular")
 PLUM, PINK, CREAM, ORANGE = "#4A0F2E", "#F58FB0", "#FFF1DC", "#FF6B1A"
 ORDER = {

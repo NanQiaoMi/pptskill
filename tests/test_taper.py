@@ -21,7 +21,7 @@ from page_visuals import text_width
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/taper"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/taper"
 CASE = ROOT / "evals/m14/taper/ops-review/svg_output"
 STYLE = style_registry.read_preset("taper")
 RIVER, GONE = "#F6EBD2", "#FF7D5C"

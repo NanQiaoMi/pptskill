@@ -21,7 +21,7 @@ from page_visuals import text_width
 from PIL import Image, ImageChops, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
-REFERENCES = ROOT / "skill/deck-designer/references"
+REFERENCES = ROOT / "skill/youyang-ppt/references"
 PAGES = REFERENCES / "exemplars/movement"
 CASE = ROOT / "evals/m14/movement/meeting-notes/svg_output"
 STYLE = json.loads((REFERENCES / "style-presets/movement.json").read_text("utf-8"))

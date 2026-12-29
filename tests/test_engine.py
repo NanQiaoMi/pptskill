@@ -14,7 +14,7 @@ from pptx import Presentation
 import engine
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-ENGINE_SCRIPT = REPO_ROOT / "skill" / "deck-designer" / "scripts" / "engine.py"
+ENGINE_SCRIPT = REPO_ROOT / "skill" / "youyang-ppt" / "scripts" / "engine.py"
 VENDOR = REPO_ROOT / "vendor" / "ppt-master"
 
 
@@ -521,7 +521,7 @@ def test_vendor_tree_has_no_tracked_modifications():
 # brief, default font embedding / bundling / graceful skip, and G4 gate wiring
 # ---------------------------------------------------------------------------
 
-PRESET_DIR = REPO_ROOT / "skill" / "deck-designer" / "references" / "style-presets"
+PRESET_DIR = REPO_ROOT / "skill" / "youyang-ppt" / "references" / "style-presets"
 
 
 def _load_preset(name: str) -> dict:
@@ -890,7 +890,7 @@ def test_g4_prepare_and_g4_verify_gate_wiring(tmp_path):
     assert before["ok"] is False
 
     # Record a valid passing visual review round and verify g4-verify passes
-    scripts_dir = str(REPO_ROOT / "skill" / "deck-designer" / "scripts")
+    scripts_dir = str(REPO_ROOT / "skill" / "youyang-ppt" / "scripts")
     if scripts_dir not in sys.path:
         sys.path.insert(0, scripts_dir)
     import visual_review
@@ -963,7 +963,7 @@ def test_g4_verify_and_visual_review_check_resolve_relative_md_same_way(tmp_path
     prep = engine.g4_prepare(deck)
     assert prep["ok"] is True, prep["errors"]
 
-    scripts_dir = str(REPO_ROOT / "skill" / "deck-designer" / "scripts")
+    scripts_dir = str(REPO_ROOT / "skill" / "youyang-ppt" / "scripts")
     if scripts_dir not in sys.path:
         sys.path.insert(0, scripts_dir)
     import visual_review

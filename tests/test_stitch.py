@@ -17,7 +17,7 @@ import texture_kit
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/stitch"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/stitch"
 NOTES = ROOT / "evals/m14/stitch/meeting-notes/svg_output"
 STYLE = style_registry.read_preset("stitch")
 LINEN, NAVY, BRICK, CREAM = "#EADFC8", "#1E2E55", "#B23A1C", "#F7F0E0"

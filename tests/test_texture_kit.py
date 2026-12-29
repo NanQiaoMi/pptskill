@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "skill" / "deck-designer"
+SKILL = ROOT / "skill" / "youyang-ppt"
 sys.path.insert(0, str(SKILL / "scripts"))
 
 import chart_kit  # noqa: E402

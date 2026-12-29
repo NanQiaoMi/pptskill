@@ -19,7 +19,7 @@ import texture_kit
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/ribbon"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/ribbon"
 STYLE = style_registry.read_preset("ribbon")
 PINK, INK, FRONT, BACK, ORANGE = "#F8C6D2", "#062A1E", "#0B5A3E", "#083F2C", "#F2592C"
 ORDER = {

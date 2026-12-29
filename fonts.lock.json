@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "status": "pinned",
   "license": "OFL-1.1",
-  "notes": "Pinned OFL-1.1 static TrueType (.ttf, glyf outlines, fsType=0) fonts for deck-designer typography, headless Chrome snapshot rendering, and PPTX W3C EOT 2.2 subset embedding.",
+  "notes": "Pinned OFL-1.1 static TrueType (.ttf, glyf outlines, fsType=0) fonts for youyang-ppt typography, headless Chrome snapshot rendering, and PPTX W3C EOT 2.2 subset embedding.",
   "licenses": [
     {
       "family": "Inter",

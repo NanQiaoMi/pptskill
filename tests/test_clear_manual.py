@@ -18,7 +18,7 @@ import texture_kit
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / "skill/deck-designer/references/exemplars/clear-manual"
+PAGES = ROOT / "skill/youyang-ppt/references/exemplars/clear-manual"
 STYLE = style_registry.read_preset("clear-manual")
 ORANGE = {"#F2581B", "#FF8A55", "#C4400C"}
 ORDER = {
