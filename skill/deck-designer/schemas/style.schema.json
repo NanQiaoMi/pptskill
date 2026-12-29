@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "missingpiece": {
+              "type": "number"
+            },
             "floors": {
               "type": "number"
             },

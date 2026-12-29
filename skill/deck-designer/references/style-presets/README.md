@@ -2,7 +2,7 @@
 
 这里保存 `deck-designer` 的全部风格预设，分为两层：
 
-1. **旗舰风格（`tier: "flagship"`，93 套）**：具备完整设计系统（风格 DNA 文档 `references/styles/<id>.md`、1280×720 网格、`type.roles` 角色字号阶梯、标志性构图母题与明确禁用清单）。**G2 默认从旗舰 93 套中选择候选**，每套在对比页展示 **封面 + 数据/KPI 页 + 图文页** 3 张样稿。
+1. **旗舰风格（`tier: "flagship"`，94 套）**：具备完整设计系统（风格 DNA 文档 `references/styles/<id>.md`、1280×720 网格、`type.roles` 角色字号阶梯、标志性构图母题与明确禁用清单）。**G2 默认从旗舰 94 套中选择候选**，每套在对比页展示 **封面 + 数据/KPI 页 + 图文页** 3 张样稿。
 2. **经典兼容预设（`tier: "legacy"`，8 套）**：保留用于向后兼容与历史样例回归；如显式指定仍可生成 2 张样稿并落盘为 `style.json`。
 
 风格不是简单换色板，而是一套有明确设计立场的网格、字排、图像与禁用规则系统。选择前先完成 `outline.md`，否则样稿会漂亮但没有内容。
@@ -105,6 +105,7 @@
 | `suitcase.json` | 行李箱 | `references/styles/suitcase.md` | `vintage-poster` / `narrative` | `claude` | Source Serif 4 + 思源宋体 900 | 版本范围、取舍、打包清单、出行和搬迁准备；不主动推荐给裁员、事故和悼念类内容 |
 | `eggs.json` | 鸡蛋 | `references/styles/eggs.md` | `vintage-poster` / `narrative` | `claude` | Source Serif 4 + 思源宋体 900 | 孵化项目、试点、点子筛选和需要耐心等的事；不主动推荐给金融合规与严肃公文 |
 | `elevator.json` | 电梯 | `references/styles/elevator.md` | `vintage-poster` / `narrative` | `claude` | Source Serif 4 + 思源宋体 900 | 分阶段进展、升级路线、走到哪一步和还剩几步；不主动推荐给裁员、事故和职级比较类内容 |
+| `jigsaw.json` | 拼图 | `references/styles/jigsaw.md` | `vintage-poster` / `narrative` | `claude` | Source Serif 4 + 思源宋体 900 | 完成度、收尾清单、还缺哪一块；人手和业务怎么组合用七巧板 |
 | `riso-duotone.json` | 孔版双色 | `references/styles/riso-duotone.md` | `zine` / `narrative` | `material` | 得意黑 + Inter / 思源黑体 | 社区活动、市集、公益、校园、年轻品牌；不主动推荐给董事会、财务、合规与数据密集的汇报 |
 
 ### 气质速查（给用户介绍候选时用）
@@ -203,6 +204,7 @@
 | `suitcase` | 行李箱：装不下，就留一件 | Source Serif 4 + 思源宋体 900 | `claude` |
 | `eggs` | 鸡蛋：十二个里，先出来一个 | Source Serif 4 + 思源宋体 900 | `claude` |
 | `elevator` | 电梯：到了三楼，还有三层 | Source Serif 4 + 思源宋体 900 | `claude` |
+| `jigsaw` | 拼图：只差一块，就拼完了 | Source Serif 4 + 思源宋体 900 | `claude` |
 | `riso-duotone` | 孔版双色：两种油墨叠印、网点、大块几何形，重叠处就是重点 | 得意黑（标题、数字）+ Inter / 思源黑体 | `material` |
 
 ---
@@ -222,7 +224,7 @@
 
 ---
 
-## 3. 怎么选 G2 候选（默认从旗舰 93 套选 3 套）
+## 3. 怎么选 G2 候选（默认从旗舰 94 套选 3 套）
 
 G2 默认只给 3 个差异显著的候选，避免把选择变成逛画廊。`style_samples.py` 不传 `--presets` 时默认生成：
 
@@ -230,7 +232,7 @@ G2 默认只给 3 个差异显著的候选，避免把选择变成逛画廊。`s
 keynote-apple, editorial-magazine, swiss-data
 ```
 
-（发布会 / 硬件 / 强舞台场景可把其中一个替换为 `cn-launch-stage`，或一次展示全部 93 套旗舰）。推荐选型逻辑：
+（发布会 / 硬件 / 强舞台场景可把其中一个替换为 `cn-launch-stage`，或一次展示全部 94 套旗舰）。推荐选型逻辑：
 
 1. **稳妥主选**：最贴合 `brief.purpose` 与内容密度的一套——例如数据复盘选 `swiss-data`，深度观点/品牌故事选 `editorial-magazine`，旗舰发布选 `cn-launch-stage` 或 `keynote-apple`。
 2. **表达型备选**：拉开叙事气质的第二套——例如从 `editorial-magazine` 与 `keynote-apple` 之间对比「温润纸媒」与「画廊极简」。
@@ -309,11 +311,11 @@ python skill/deck-designer/scripts/validate.py style my-style.json
 python skill/deck-designer/scripts/style_samples.py work/my-deck
 ```
 
-或显式指定全部 93 套旗舰 / 自定义组合：
+或显式指定全部 94 套旗舰 / 自定义组合：
 
 ```bash
 python skill/deck-designer/scripts/style_samples.py work/my-deck \
-  --presets keynote-apple,editorial-magazine,swiss-data,cn-launch-stage,ink-space,riso-duotone,woodcut,clear-manual,papercut,art-deco,bauhaus,qinglv,metro,pixel,glass,comic,stitch,botanic,hanzi,colossus,ribbon,linefield,typescale,figureground,longshadow,modular,strata,balance,slip,taper,paperlight,guilloche,starchart,porcelain,cutaway,nacre,surge,marble,tenon,puppet,cyanotype,caisson,garden,movement,neon,bamboo,flock,still,pool,alpine,cake,matchstick,terrace,fan,deepsea,bookshelf,umbrella,chess,stamp,kite,vinyl,flapboard,tangram,harbor,lantern,flask,steamer,cabinet,piano,honeycomb,ferris,gacha,domino,billiards,lighthouse,zipper,pencil,sushi,hourglass,archery,balloon,blocktower,dolls,knit,parking,ice,toothpaste,abacus,bowling,laundry,suitcase,eggs,elevator
+  --presets keynote-apple,editorial-magazine,swiss-data,cn-launch-stage,ink-space,riso-duotone,woodcut,clear-manual,papercut,art-deco,bauhaus,qinglv,metro,pixel,glass,comic,stitch,botanic,hanzi,colossus,ribbon,linefield,typescale,figureground,longshadow,modular,strata,balance,slip,taper,paperlight,guilloche,starchart,porcelain,cutaway,nacre,surge,marble,tenon,puppet,cyanotype,caisson,garden,movement,neon,bamboo,flock,still,pool,alpine,cake,matchstick,terrace,fan,deepsea,bookshelf,umbrella,chess,stamp,kite,vinyl,flapboard,tangram,harbor,lantern,flask,steamer,cabinet,piano,honeycomb,ferris,gacha,domino,billiards,lighthouse,zipper,pencil,sushi,hourglass,archery,balloon,blocktower,dolls,knit,parking,ice,toothpaste,abacus,bowling,laundry,suitcase,eggs,elevator,jigsaw
 ```
 
 浏览器打开 `work/my-deck/style_samples/index.html`（或用 `snapshot.py` 渲染 PNG 联系表查看）。确认后落盘：

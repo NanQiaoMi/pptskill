@@ -281,6 +281,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "shaftrow", "box": [...], "focus": 1, "unit": "秒", "items": [{"name": "早上", "value": 95}, …]}   # 2–7 lifts, each cabin exactly as high as its number
     {"material": "buttoncount", "box": [...], "count": 24, "lit": 9}   # a brass plate with "count" buttons (1–100), the first "lit" of them glowing
     {"material": "ridesteps", "box": [...], "focus": 3, "items": ["按", "等", "进", "到"]}   # 2–6 doors: open up to the step that matters, the cat is inside that one, the rest are shut
+    {"material": "piecerow", "box": [...], "focus": 1, "unit": "项", "items": [{"name": "会场", "value": 8}, …]}   # 2–7 piles of puzzle pieces, each exactly as high as its number
+    {"material": "piececount", "box": [...], "count": 20, "lit": 19}   # a puzzle of "count" pieces (1–100), the first "lit" in place, the others still holes
+    {"material": "piecesteps", "box": [...], "focus": 3, "items": ["边", "块", "对", "补"]}   # 2–6 small puzzles, one more piece in place each time; after the step that matters they are empty
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -6551,6 +6554,78 @@ def draw_ridesteps(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- a jigsaw whose pieces really fit
+
+
+def draw_piecerow(s: Sheet) -> None:
+    """Which is more: a pile of fitted pieces for each number, exactly as high as the number is large."""
+    import jigsaw_shapes as jg  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "摞")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = jg.stacks(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except jg.JigsawError as error:
+        raise TextureError(str(error)) from error
+    jg.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_piececount(s: Sheet) -> None:
+    """How many are in place: pieces that fit together, and holes for those still missing."""
+    import jigsaw_shapes as jg  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几块（1–100），lit 是拼好的几块，都要是整数")
+    paper = Print()
+    try:
+        jg.laid(paper, count, lit, s.box)
+    except jg.JigsawError as error:
+        raise TextureError(str(error)) from error
+    jg.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_piecesteps(s: Sheet) -> None:
+    """In which order: the same small puzzle for each step with one more piece in it."""
+    import jigsaw_shapes as jg  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = jg.growing(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except jg.JigsawError as error:
+        raise TextureError(str(error)) from error
+    jg.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -9662,6 +9737,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "caserow": draw_caserow, "rollcount": draw_rollcount, "packsteps": draw_packsteps,
     "eggrow": draw_eggrow, "broodcount": draw_broodcount, "hatchsteps": draw_hatchsteps,
     "shaftrow": draw_shaftrow, "buttoncount": draw_buttoncount, "ridesteps": draw_ridesteps,
+    "piecerow": draw_piecerow, "piececount": draw_piececount, "piecesteps": draw_piecesteps,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -9875,6 +9951,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "shaftrow": ("早上等得最久", {'focus': 1, 'unit': '秒', 'box': [70, 40, 1140, 620], 'items': [{'name': '早上', 'value': 95}, {'name': '中午', 'value': 60}, {'name': '下午', 'value': 42}, {'name': '晚上', 'value': 25}]}),
     "buttoncount": ("二十四层，亮着 9 个", {'count': 24, 'lit': 9, 'box': [140, 30, 1000, 660]}),
     "ridesteps": ("做到第三步了", {'focus': 3, 'box': [60, 100, 1160, 520], 'items': ['按一下', '等一等', '走进去', '到了下']}),
+    "piecerow": ("会场的事最多", {'focus': 1, 'unit': '项', 'box': [70, 40, 1140, 620], 'items': [{'name': '会场', 'value': 8}, {'name': '嘉宾', 'value': 6}, {'name': '物料', 'value': 4}, {'name': '宣传', 'value': 2}]}),
+    "piececount": ("二十块，拼好 19 块", {'count': 20, 'lit': 19, 'box': [140, 30, 1000, 660]}),
+    "piecesteps": ("做到第三步了", {'focus': 3, 'box': [60, 100, 1160, 520], 'items': ['拼四边', '分颜色', '对形状', '补空位']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
