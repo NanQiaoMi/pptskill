@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="section" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#E8ECE7"/>
+<g id="back-scene" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M640 90L1200 90L1200 360L930 640L640 640Z" fill="#FBFCF9"/>
+<path d="M1200 372L1212 384L940 652L652 652L640 640L930 640Z" fill="#CBD5CF"/>
+<path d="M1200 360L930 640L890 322Z" fill="#DB4228"/>
+<path d="M890 322L1200 360L1066 499Z" fill="#F26944"/></g>
+<g id="headline" data-pptx-bounds="57 156 586 244"><text x="60" y="250" font-size="100" font-weight="900" fill="#1E2A33" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">先折一角，</text>
+<text x="60" y="366" font-size="100" font-weight="900" fill="#B8231A" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">再说别的</text></g>
+<g id="subtitle" data-pptx-bounds="63 404 233 78"><text x="66" y="430" font-size="28" font-weight="700" fill="#1E2A33" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">折错了能摊开，</text>
+<text x="66" y="472" font-size="28" font-weight="700" fill="#1E2A33" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">撕了就回不去</text></g>
+</svg>

@@ -122,7 +122,7 @@ SVG 1.1 没有自动换行引擎，所有多行文本都依赖作者通过 `<tsp
 
 ---
 
-## 5. 一百二十二套旗舰风格字体配对表与 SVG `font-family` 写法
+## 5. 一百二十三套旗舰风格字体配对表与 SVG `font-family` 写法
 
 > **极其重要的 CSS/SVG 语法规则（Wave 0 实测踩坑结论）**：
 > 凡是字体家族名包含**空格或数字**（尤其是 **`'Source Serif 4'`**），在 SVG `font-family` 属性中**必须使用单引号包裹**！
@@ -254,6 +254,7 @@ SVG 1.1 没有自动换行引擎，所有多行文本都依赖作者通过 `<tsp
 | **`memphis`** | 孟菲斯：得意黑跟着桌板一起歪，字只写在纯色上 | `'Smiley Sans Oblique', 'Inter', 'Noto Sans SC', sans-serif` | `'Smiley Sans Oblique', 'Inter', 'Noto Sans SC', sans-serif` | `'Smiley Sans Oblique', 'Inter', 'Noto Sans SC', sans-serif` | 标题、数字 `400`（得意黑只有一个字重，不加粗）；28px 以下用思源黑体；说明 `500–700`；注脚 `400` |
 | **`dotlink`** | 连线画：粗黑体写在大象肚子里，点上的号码也是黑体 | `'Inter', 'Noto Sans SC', sans-serif` | `'Inter', 'Noto Sans SC', sans-serif` | `'Inter', 'Noto Sans SC', sans-serif` | 标题、数字 `900`；说明 `500–700`；注脚用黑体 `400` |
 | **`maze`** | 迷宫：粗黑体写在迷宫中间的空地上，墙只有一种黑 | `'Inter', 'Noto Sans SC', sans-serif` | `'Inter', 'Noto Sans SC', sans-serif` | `'Inter', 'Noto Sans SC', sans-serif` | 标题、数字 `900`；说明 `500–700`；注脚用黑体 `400` |
+| **`origami`** | 折纸：宋体大字写在灰白桌面上，红字和红纸呼应 | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | 标题、数字 `900`；说明 `500–700`；注脚用黑体 `400` |
 | **`riso-duotone`** | 孔版双色：两墨叠印、网点、窄斜大标题 | `'Smiley Sans Oblique', 'Noto Sans SC', 'SimHei', sans-serif` | `'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif` | `'Smiley Sans Oblique', 'Noto Sans SC', sans-serif` | 得意黑一律 `400`；正文 `400`，标签可 `500`–`700` |
 
 > **光学尺寸提示**：若在自定义实验中使用 `Source Serif 4 Display`，仅限 ≥ 36px 的大标题；`< 28px` 的正文与图注一律使用正文版 `'Source Serif 4'` 或无衬线 `'Inter', 'Noto Sans SC'`，避免小号高对比衬线笔画过细发虚。

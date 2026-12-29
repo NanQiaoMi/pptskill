@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "refolding": {
+              "type": "number"
+            },
             "wayfinding": {
               "type": "number"
             },

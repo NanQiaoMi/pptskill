@@ -187,6 +187,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 - `memphis` 比大小用画材 `memphistowers`（2–7 块，积木多高数就多大），数个数用 `memphistiles`（有花纹的算数，没花纹的不算），走到哪一步用 `memphisstack`（2–6 步，一步叠一块）；其余用普通图表，平涂。
 - `dotlink` 比大小用画材 `linkclimbs`（2–7 条，线爬多高数就多大），数个数用 `linkstars`（连成的算数，还是点的不算），走到哪一步用 `linkboat`（2–6 步，一条船一步比一步完整）；其余用普通图表，平涂。
 - `maze` 比大小用画材 `mazetowers`（2–7 座，迷宫多高数就多大），数个数用 `mazeknots`（走通的算数，没走通的不算），走到哪一步用 `mazewalk`（2–6 步，红线一步比一步深）；其余用普通图表，平涂。
+- `origami` 比大小用画材 `foldstrips`（2–7 条，折纸立多高数就多大），数个数用 `foldplanes`（折成飞机的算数，没折的不算），走到哪一步用 `foldsteps`（2–6 步，一步多折一下）；其余用普通图表，平涂。
 - `riso-duotone` 每图最多 6 项，重点项印成蓝与珊瑚叠出的深色，其余项印珊瑚网点。
 - `swiss-data` 每张数据页左下角要写来源和口径。
 
