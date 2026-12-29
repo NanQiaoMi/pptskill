@@ -6,7 +6,7 @@
 分镜、动画编排和终审；读取文档、生成 SVG、写入原生动画与导出 PowerPoint 的“施工”
 交给固定版本的 **ppt-master v6.11.0**。
 
-**当前状态：M0–M11 已完成，M12（内容智能）待用户盲选验收，见 `evals/report.md`；M13（画面表现力）进行中，见 `docs/m13-visual-craft-plan.md`。** 已内置 98 套旗舰风格 DNA（含角色化 OFL 字体阶梯与禁用清单）、本地 OFL 字体拉取/截图加载/PPTX EOT 2.2 子集嵌入、反模板 `deck_lint` 规则、8 维视觉评审闭环（`visual_review.py`）、本地生图与 M8 透明抠图管线，以及全链路集成测试。
+**当前状态：M0–M11 已完成，M12（内容智能）待用户盲选验收，见 `evals/report.md`；M13（画面表现力）进行中，见 `docs/m13-visual-craft-plan.md`。** 已内置 99 套旗舰风格 DNA（含角色化 OFL 字体阶梯与禁用清单）、本地 OFL 字体拉取/截图加载/PPTX EOT 2.2 子集嵌入、反模板 `deck_lint` 规则、8 维视觉评审闭环（`visual_review.py`）、本地生图与 M8 透明抠图管线，以及全链路集成测试。
 
 ---
 
@@ -155,7 +155,7 @@ export DECK="$PWD/work/flowos-launch"
 | ① | 解析输入 | `$PY "$SKILL_DIR/scripts/engine.py" ingest "$DECK" ./input.md --no-images --json` | `sources/*.md` |
 | ② | 访谈 | 写 `brief.json` 后运行 `$PY "$SKILL_DIR/scripts/validate.py" brief "$DECK/brief.json"` | `brief.json` |
 | ③ / **G1** | 大纲与内容确认 | 写 `outline.md`；逐页审内容，用户确认后才可继续 | `outline.md` |
-| ④ / **G2** | 旗舰风格选择 | `$PY "$SKILL_DIR/scripts/style_samples.py" "$DECK"`（默认从 98 套旗舰选 3 套，每套 3 张样稿）<br>`$PY "$SKILL_DIR/scripts/style_samples.py" "$DECK" --presets editorial-magazine --select editorial-magazine` | `style_samples/index.html`、`style.json` |
+| ④ / **G2** | 旗舰风格选择 | `$PY "$SKILL_DIR/scripts/style_samples.py" "$DECK"`（默认从 99 套旗舰选 3 套，每套 3 张样稿）<br>`$PY "$SKILL_DIR/scripts/style_samples.py" "$DECK" --presets editorial-magazine --select editorial-magazine` | `style_samples/index.html`、`style.json` |
 | ⑤ | 分镜与画页规范 | `$PY "$SKILL_DIR/scripts/validate.py" storyboard "$DECK/storyboard.json"`<br>`$PY "$SKILL_DIR/scripts/engine.py" calibrate "$DECK"`<br>`$PY "$SKILL_DIR/scripts/engine.py" authoring-brief "$DECK"` | `storyboard.json`、`validation/typography_calibration.txt`、`authoring-prompt.md`（含风格 DNA + 范例 SVG + 字体栈 + 反模板清单） |
 | ⑥ | 画页与技术质检 | 先打开匹配范例 PNG → 写 SVG → `$PY "$SKILL_DIR/scripts/engine.py" verify-alignment "$DECK" --json`<br>`$PY "$SKILL_DIR/scripts/engine.py" quality-check "$DECK" --stage final`<br>`$PY "$SKILL_DIR/scripts/engine.py" sync-notes "$DECK"` | `svg_output/*.svg`、`notes/*.md`、`validation/svg_quality_report.json` |
 | ⑥b / **G3** | 动画编译与预演 | `$PY "$SKILL_DIR/scripts/motion_compile.py" "$DECK" --brief "$DECK/brief.json" --style "$DECK/style.json" --json`<br>`$PY "$SKILL_DIR/scripts/engine.py" validate-animations "$DECK"`<br>`$PY "$SKILL_DIR/scripts/preview_motion.py" "$DECK"` | `animations.json`、`preview/index.html` |
@@ -165,7 +165,7 @@ export DECK="$PWD/work/flowos-launch"
 ### 四道门
 
 - **G1 内容**：页数、顺序、每页一句话、删改合并；用户确认后才写最终视觉参数。
-- **G2 风格**：默认从 98 套旗舰风格中选 3 套并排对比（每套 封面 + 数据/KPI + 图文 3 张样稿）；确认后才定稿 `style.json`。
+- **G2 风格**：默认从 99 套旗舰风格中选 3 套并排对比（每套 封面 + 数据/KPI + 图文 3 张样稿）；确认后才定稿 `style.json`。
 - **G3 页面与动画**：看真实 SVG、时间轴、Morph 补间；动画太花/太慢时改
   `storyboard.json` 或动态语言参数，不手改 `animations.json`。
 - **看稿**：`engine.py review <deck>` 把样稿、选稿、动画和检查结果放进一个本地网页，意见一键复制成修改清单，不联网、不上传。
@@ -175,9 +175,9 @@ export DECK="$PWD/work/flowos-launch"
 
 ## 5.5 旗舰风格、开源字体与视觉评审闭环（M9）
 
-### 98 套旗舰风格 DNA（`tier: "flagship"`）
+### 99 套旗舰风格 DNA（`tier: "flagship"`）
 
-G2 默认从以下 98 套具备完整设计立场（1280×720 网格、5 角色字阶、5 条构图母题、明确禁用清单与图像方向）的旗舰风格中选择（原有 8 套预设保留为 `tier: "legacy"` 兼容）：
+G2 默认从以下 99 套具备完整设计立场（1280×720 网格、5 角色字阶、5 条构图母题、明确禁用清单与图像方向）的旗舰风格中选择（原有 8 套预设保留为 `tier: "legacy"` 兼容）：
 
 | ID | 名称 | 核心设计 DNA | 开源字体配对（OFL-1.1） | 动态语言 |
 |---|---|---|---|---|
@@ -278,6 +278,7 @@ G2 默认从以下 98 套具备完整设计立场（1280×720 网格、5 角色�
 | `bucket` | 木桶 | 青绿底上一只有短板的木桶：水面有多高，看最短的那块 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
 | `keys` | 钥匙 | 正红底上一把打开的金色挂锁：插着的那把对了，别的都试过 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
 | `plug` | 插线板 | 深紫底上一块插线板连着一盏台灯：插头插上，那一头才亮 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `giraffe` | 长颈鹿 | 粉底上一只长颈鹿站在尺子旁边：半年长高了一截，刻度上读得出来 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
 | `riso-duotone` | 孔版双色 | 米色纸上蓝、珊瑚两种油墨，叠印出的深色就是重点；网点、大块几何形 | `Smiley Sans`（得意黑）+ `Inter` / `Noto Sans SC` | `material` |
 
 `engine.py authoring-brief` 会自动把所选风格的完整 DNA 文档、角色精确单引号 `font-family` 栈、对应 `archetype` 范例页（`references/exemplars/<style_id>/<archetype>.{svg,png,md}`）以及反模板清单注入 `authoring-prompt.md`。
@@ -326,8 +327,8 @@ pptskill/
 │   │   ├── qa-checklist.md
 │   │   ├── visual-review.md             # 8 维锚点与反打分膨胀规则
 │   │   ├── motion/{apple,material,claude}.json
-│   │   ├── styles/*.md                  # 98 套旗舰风格 DNA 文档
-│   │   ├── style-presets/*.json         # 98 套旗舰 + 8 套 legacy 预设
+│   │   ├── styles/*.md                  # 99 套旗舰风格 DNA 文档
+│   │   ├── style-presets/*.json         # 99 套旗舰 + 8 套 legacy 预设
 │   │   └── exemplars/<style>/<arch>.*   # 旗舰风格参考范例库（SVG/PNG/MD）
 │   └── ...
 ├── scripts/

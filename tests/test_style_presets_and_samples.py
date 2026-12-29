@@ -119,6 +119,7 @@ FLAGSHIP_NAMES = (
     "bucket",
     "keys",
     "plug",
+    "giraffe",
 )
 
 LEGACY_NAMES = (
@@ -1437,6 +1438,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/plug.md",
     },
+    "giraffe": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#FF8FA6",
+        "text": "#4A1326",
+        "muted": "#6B2338",
+        "accent": "#17347F",
+        "surface": "#FFB3C0",
+        "border": "#5B2333",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/giraffe.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2184,6 +2199,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "bucket": False,
         "keys": False,
         "plug": False,
+        "giraffe": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

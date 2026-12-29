@@ -296,6 +296,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "postrow", "box": [...], "focus": 1, "unit": "组", "items": [{"name": "总部", "value": 42}, …]}   # 2–7 street lamps, each exactly as high as its number; only the one at "focus" shines
     {"material": "bulbcount", "box": [...], "count": 24, "lit": 18}   # "count" bulbs (1–100), the first "lit" shining, the others dark
     {"material": "lightsteps", "box": [...], "focus": 3, "items": ["量", "接", "试", "开"]}   # 2–6 bulbs on one cord, shining up to the step that matters, the others still dark
+    {"material": "neckrow", "box": [...], "focus": 1, "unit": "%", "items": [{"name": "城东", "value": 42}, …]}   # 2–7 giraffes behind a hedge, each exactly as high as its number; "focus" wears a scarf
+    {"material": "birdcount", "box": [...], "count": 24, "lit": 16}   # "count" birds (1–100), the first "lit" blue, the others cream
+    {"material": "tallsteps", "box": [...], "focus": 3, "items": ["量", "定", "长", "比"]}   # 2–6 giraffes, each taller than the last; after the step that matters they are only shapes
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -6926,6 +6929,78 @@ def draw_lightsteps(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- a giraffe that has grown against its ruler
+
+
+def draw_neckrow(s: Sheet) -> None:
+    """Which is more: a giraffe behind the hedge for each number, its horns exactly as high as the number is large."""
+    import giraffe_shapes as gf  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "只")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = gf.necks(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except gf.GiraffeError as error:
+        raise TextureError(str(error)) from error
+    gf.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_birdcount(s: Sheet) -> None:
+    """How many of them: small birds on their wires, those that count in blue."""
+    import giraffe_shapes as gf  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几只（1–100），lit 是算数的几只，都要是整数")
+    paper = Print()
+    try:
+        gf.birds(paper, count, lit, s.box)
+    except gf.GiraffeError as error:
+        raise TextureError(str(error)) from error
+    gf.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_tallsteps(s: Sheet) -> None:
+    """In which order: the same giraffe for each step, a little taller every time."""
+    import giraffe_shapes as gf  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = gf.taller(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except gf.GiraffeError as error:
+        raise TextureError(str(error)) from error
+    gf.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -10042,6 +10117,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "boardrow": draw_boardrow, "pailcount": draw_pailcount, "mendsteps": draw_mendsteps,
     "keyrow": draw_keyrow, "keycount": draw_keycount, "locksteps": draw_locksteps,
     "postrow": draw_postrow, "bulbcount": draw_bulbcount, "lightsteps": draw_lightsteps,
+    "neckrow": draw_neckrow, "birdcount": draw_birdcount, "tallsteps": draw_tallsteps,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -10270,6 +10346,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "postrow": ("总部接上的最多", {'focus': 1, 'unit': '组', 'box': [70, 40, 1140, 620], 'items': [{'name': '总部', 'value': 42}, {'name': '华东', 'value': 30}, {'name': '华南', 'value': 24}, {'name': '西部', 'value': 12}]}),
     "bulbcount": ("二十四盏，亮 18 盏", {'count': 24, 'lit': 18, 'box': [140, 30, 1000, 660]}),
     "lightsteps": ("做到第三步了", {'focus': 3, 'box': [60, 60, 1160, 600], 'items': ['量一量', '接起来', '试一盏', '全打开']}),
+    "neckrow": ("城东长得最快", {'focus': 1, 'unit': '%', 'box': [70, 40, 1140, 620], 'items': [{'name': '城东', 'value': 42}, {'name': '城南', 'value': 30}, {'name': '城西', 'value': 24}, {'name': '城北', 'value': 18}]}),
+    "birdcount": ("二十四只，蓝的 16 只", {'count': 24, 'lit': 16, 'box': [140, 30, 1000, 660]}),
+    "tallsteps": ("做到第三步了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['量一量', '定个数', '长一截', '比一比']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
