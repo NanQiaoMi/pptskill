@@ -199,6 +199,7 @@ RULES: tuple[Rule, ...] = (
     Rule("spotlighting", "题材：只押一个 / 从一堆里挑一个", _topic_has("视幻", "错视", "只押一个", "押一个产品", "盯住", "聚光", "挑出一个", "all in on one", "single bet", "optical illusion")),
     Rule("afterglow", "题材：余温 / 哪里最热", _topic_has("热成像", "热力图", "余温", "热度", "还在聊", "哪里最热", "最受关注", "回响", "heat map", "heatmap", "afterglow", "buzz")),
     Rule("accumulating", "题材：很多小点拼成一片 / 退一步看全局", _topic_has("点彩", "一个点一个点", "拼成一片", "聚沙成塔", "退一步看", "退一步就", "看见全局", "看清全貌", "dot by dot", "the bigger picture", "step back and see")),
+    Rule("inspecting", "题材：排查 / 审计 / 看清里面", _topic_has("安检", "透视", "排查", "自查", "体检报告", "隐藏的问题", "摸底", "看清里面", "without opening", "inspection", "x-ray")),
     Rule("approach", "题材：参观路线与动线 / 园林与景观 / 展陈导览 / 入口与访客", _topic_has("园林", "园子", "花园", "公园", "庭院", "造园", "景观", "参观路线", "参观动线", "游览", "游客", "访客", "导览", "动线", "展陈", "布展", "策展", "新展", "迎宾", "入口改造", "入口", "gardens", "garden tour", "courtyard", "visitor route", "wayfinding", "exhibition design", "entrance")),
     Rule("inward", "题材：阅读 / 绘本 / 夜晚与灯 / 民宿露营", _topic_has("阅读推广", "夜读", "读书会", "图书馆", "图书室", "书店", "绘本", "童话", "睡前", "夜晚", "夜间", "深夜", "一盏灯", "留灯", "民宿", "露营", "年度回顾", "层层深入", "library", "bookshop", "picture book", "bedtime", "paper lantern", "camping", "guesthouse", "year in review")),
     Rule("history", "题材：人物 / 历史 / 行业故事", lambda f: _tells_history(f) or _topic_has("人物", "历史", "口述", "往事", "纪念", "周年", "传记", "老一辈", "老工人", "守灯", "渔民", "矿工", "biography", "anniversary")(f)),

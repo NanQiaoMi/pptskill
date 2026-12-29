@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "inspecting": {
+              "type": "number"
+            },
             "accumulating": {
               "type": "number"
             },
