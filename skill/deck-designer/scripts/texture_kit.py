@@ -320,6 +320,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "groundrow", "box": [...], "focus": 3, "unit": " 万", "items": [{"name": "上海", "value": 36}, …]}   # 2–7 blocks, each exactly as high as its number, a chameleon on each; only "focus" is in colour
     {"material": "chameleoncount", "box": [...], "count": 24, "lit": 18}   # "count" chameleons (1–100), the first "lit" in colour, the others grey
     {"material": "groundsteps", "box": [...], "focus": 3, "items": ["看", "问", "换", "守"]}   # 2–6 grounds side by side; the chameleon has come to "focus" and wears its colour
+    {"material": "antpiles", "box": [...], "focus": 3, "unit": " 箱", "items": [{"name": "第一天", "value": 260}, …]}   # 2–7 ants, each holding a pile exactly as high as its number; "focus" holds biscuits, the rest pale slabs
+    {"material": "antcount", "box": [...], "count": 40, "lit": 34}   # "count" ants (1–100), the first "lit" carry a crumb, the others have nothing
+    {"material": "antsteps", "box": [...], "focus": 3, "items": ["切", "分", "搬", "清"]}   # 2–6 pieces along the ground; ants have picked them up as far as "focus", their hill is at the end
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -7526,6 +7529,78 @@ def draw_groundsteps(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- ants that carry a big thing away in small pieces
+
+
+def draw_antpiles(s: Sheet) -> None:
+    """Which is more: an ant for each number, holding up a pile exactly as high as the number is large."""
+    import ants_shapes as an  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "摞")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = an.piles(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except an.AntsError as error:
+        raise TextureError(str(error)) from error
+    an.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_antcount(s: Sheet) -> None:
+    """How many of them: ants in rows, those that count hold up a crumb."""
+    import ants_shapes as an  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几只（1–100），lit 是算数的几只，都要是整数")
+    paper = Print()
+    try:
+        an.crew(paper, count, lit, s.box)
+    except an.AntsError as error:
+        raise TextureError(str(error)) from error
+    an.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_antsteps(s: Sheet) -> None:
+    """In which order: a piece for each step along the ground, picked up as far as they have come, their home at the end."""
+    import ants_shapes as an  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = an.line_up(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except an.AntsError as error:
+        raise TextureError(str(error)) from error
+    an.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -10650,6 +10725,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "barrow": draw_barrow, "clipcount": draw_clipcount, "pullsteps": draw_pullsteps,
     "climbrow": draw_climbrow, "snailcount": draw_snailcount, "crawlsteps": draw_crawlsteps,
     "groundrow": draw_groundrow, "chameleoncount": draw_chameleoncount, "groundsteps": draw_groundsteps,
+    "antpiles": draw_antpiles, "antcount": draw_antcount, "antsteps": draw_antsteps,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -10902,6 +10978,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "groundrow": ("曼谷卖得最好", {'focus': 3, 'unit': ' 万', 'box': [70, 40, 1140, 620], 'items': [{'name': '上海', 'value': 36}, {'name': '成都', 'value': 28}, {'name': '曼谷', 'value': 44}, {'name': '东京', 'value': 20}]}),
     "chameleoncount": ("二十四家店，换了 18 家", {'count': 24, 'lit': 18, 'box': [140, 30, 1000, 660]}),
     "groundsteps": ("走到第三块了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['看', '问', '换', '守']}),
+    "antpiles": ("第三天搬得最多", {'focus': 3, 'unit': ' 箱', 'box': [70, 40, 1140, 620], 'items': [{'name': '第一天', 'value': 260}, {'name': '第二天', 'value': 420}, {'name': '第三天', 'value': 520}]}),
+    "antcount": ("四十趟，搬完 34 趟", {'count': 40, 'lit': 34, 'box': [140, 30, 1000, 660]}),
+    "antsteps": ("搬到第三步了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['切', '分', '搬', '清']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
