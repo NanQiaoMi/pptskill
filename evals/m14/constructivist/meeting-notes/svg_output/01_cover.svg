@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="cover" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#EFE5D0"/>
+<g id="back-scene" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M0 514.7L1280 289L1280 715.5L1254.4 720L5.3 720L0 690.1Z" fill="#16120E"/>
+<path d="M200.6 388L338.4 363.6L362 720L310.2 720ZM870.2 269.9L1008.1 245.6L1039.4 720L1018.9 720Z" fill="#EFE5D0"/>
+<path d="M212.4 385.9L326.6 365.7L355.2 720L315.2 720ZM535.4 328.9L673.3 304.6L700.7 720L664.6 720ZM547.2 326.8L661.5 306.7L694.8 720L668.2 720ZM882.1 267.8L996.3 247.6L1034.4 720L1021.2 720Z" fill="#C8201A"/></g>
+<g id="headline" data-pptx-bounds="57 44 540 225"><text x="60" y="130" font-size="92" font-weight="900" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">劈成四块，</text>
+<text x="60" y="237" font-size="92" font-weight="900" fill="#A8140F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">一人扛一块</text></g>
+<g id="subtitle" data-pptx-bounds="61 273 298 78"><text x="64" y="299" font-size="28" font-weight="700" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">周三产品会纪要：</text>
+<text x="64" y="341" font-size="28" font-weight="700" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">日活下滑与四项行动</text></g>
+</svg>

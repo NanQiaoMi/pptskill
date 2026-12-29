@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "breaking-through": {
+              "type": "number"
+            },
             "focusing": {
               "type": "number"
             },

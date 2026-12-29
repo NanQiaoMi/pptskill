@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#EFE5D0"/>
+<g id="headline" data-pptx-bounds="57 47 461 72"><text x="60" y="100" font-size="56" font-weight="900" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">砍审批，分四步</text></g>
+<g id="steps-diagram" data-pptx-bounds="0 130 1280 410"><path d="M155.6 276.5L209 355.1L262.4 276.5L313.3 276.5L313.3 522L104.7 522L104.7 276.5L155.6 276.5ZM453.3 276.5L507 416.5L560.7 276.5L611.3 276.5L611.3 522L402.7 522L402.7 276.5L453.3 276.5ZM679.8 276.5L734.1 276.5L784.1 522L679.8 522ZM875.9 276.5L930.2 276.5L930.2 522L825.9 522Z" fill="#16120E"/>
+<path d="M121.4 150L296.6 150L257.1 276.5L209 350.1L160.9 276.5ZM419.4 150L594.6 150L555.1 276.5L507 411.5L458.9 276.5ZM729.1 150L880.9 150L853.1 276.5L805 522L756.9 276.5Z" fill="#C8201A"/>
+<path d="M998.7 276.5L1207.3 276.5L1207.3 522L998.7 522Z" fill="#C9BA9C"/></g>
+<g id="step-1" data-pptx-bounds="61 551 168 114"><text x="64" y="604" font-size="56" font-weight="900" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">找</text>
+<text x="64" y="656" font-size="28" font-weight="700" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">哪一道最慢</text></g>
+<g id="step-2" data-pptx-bounds="359 551 201 114"><text x="362" y="604" font-size="56" font-weight="900" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">问</text>
+<text x="362" y="656" font-size="28" font-weight="700" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">它拦住过什么</text></g>
+<g id="step-3" data-pptx-bounds="657 551 201 114"><text x="660" y="604" font-size="56" font-weight="900" fill="#A8140F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">砍</text>
+<text x="660" y="656" font-size="28" font-weight="700" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">没拦住过就砍</text></g>
+<g id="step-4" data-pptx-bounds="955 551 201 114"><text x="958" y="604" font-size="56" font-weight="900" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">并</text>
+<text x="958" y="656" font-size="28" font-weight="700" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">剩下的同时走</text></g>
+</svg>

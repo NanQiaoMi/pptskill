@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#EFE5D0"/>
+<g id="numbers-chart" data-pptx-bounds="0 117 1280 603"><path d="M0 349.2L1280 169.3L1280 720L0 720Z" fill="#16120E"/>
+<path d="M56.1 315.1L303.7 280.3L292.4 308.1L186.6 704.7L74.6 338.7Z" fill="#C8201A"/>
+<path d="M353.2 273.3L561.1 244.1L552.3 271.6L454.2 539.9L369.3 297.3ZM600.7 238.5L769.1 214.9L762.6 242L678.2 423.5L614.5 262.9ZM818.6 207.9L986.9 184.3L980.5 211.4L890.3 351.3L832.3 232.2ZM1016.6 180.1L1194.9 155L1187.8 182.3L1082.5 260.7L1031 204.3Z" fill="#C9BA9C"/>
+<text x="59" y="297" font-size="64" font-weight="900" fill="#A8140F" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" transform="rotate(-8 59 297)">18 天</text>
+<text x="107" y="387" font-size="38" font-weight="900" fill="#FFFFFF" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" transform="rotate(-8 107 387)">合同</text>
+<text x="355" y="255" font-size="40" font-weight="900" fill="#16120E" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" transform="rotate(-8 355 255)">12 天</text>
+<text x="396" y="334" font-size="28" font-weight="900" fill="#16120E" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" transform="rotate(-8 396 334)">采购</text>
+<text x="602" y="220" font-size="40" font-weight="900" fill="#16120E" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" transform="rotate(-8 602 220)">8 天</text>
+<text x="637" y="300" font-size="28" font-weight="900" fill="#16120E" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" transform="rotate(-8 637 300)">报销</text>
+<text x="819" y="190" font-size="40" font-weight="900" fill="#16120E" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" transform="rotate(-8 819 190)">6 天</text>
+<text x="854" y="266" font-size="28" font-weight="900" fill="#16120E" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" transform="rotate(-8 854 266)">招聘</text>
+<text x="1018" y="162" font-size="40" font-weight="900" fill="#16120E" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" transform="rotate(-8 1018 162)">3 天</text>
+<text x="1077" y="224" font-size="28" font-weight="900" fill="#16120E" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" transform="rotate(-8 1077 224)">用章</text></g>
+<g id="headline" data-pptx-bounds="57 26 795 87"><text x="60" y="90" font-size="68" font-weight="900" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">合同审批，拖了十八天</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="760 670 470 34"><text x="1224" y="694" font-size="22" font-weight="500" fill="#EFE5D0" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">楔子打得越深，拖得越久；虚构示例</text></g>
+</svg>

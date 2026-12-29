@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#EFE5D0"/>
+<g id="pair-diagram" data-pptx-bounds="0 170 1280 550"><path d="M56.2 608.9L158.5 563.4L172.3 594.4L70 640Z" fill="#C9BA9C"/>
+<path d="M106.2 558.9L208.5 513.4L222.3 544.4L120 590ZM715.5 371.8L1171.5 258.1L1186 316.3L730 430Z" fill="#16120E"/>
+<path d="M156.2 508.9L258.5 463.4L272.3 494.4L170 540Z" fill="#C9BA9C"/>
+<path d="M206.2 458.9L308.5 413.4L322.3 444.4L220 490Z" fill="#16120E"/>
+<path d="M256.2 408.9L358.5 363.4L372.3 394.4L270 440Z" fill="#C9BA9C"/>
+<path d="M306.2 358.9L408.5 313.4L422.3 344.4L320 390Z" fill="#16120E"/>
+<path d="M356.2 308.9L458.5 263.4L472.3 294.4L370 340Z" fill="#C9BA9C"/>
+<path d="M406.2 258.9L508.5 213.4L522.3 244.4L420 290Z" fill="#16120E"/>
+<path d="M456.2 208.9L558.5 163.4L572.3 194.4L470 240Z" fill="#C9BA9C"/>
+<path d="M715.5 467.8L1171.5 354.1L1186 412.3L730 526Z" fill="#C8201A"/>
+<path d="M715.5 563.8L1171.5 450.1L1186 508.3L730 622Z" fill="#16120E"/></g>
+<g id="before" data-pptx-bounds="57 47 489 108"><text x="60" y="96" font-size="52" font-weight="900" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">以前，一道等一道</text>
+<text x="62" y="146" font-size="28" font-weight="700" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">九个人，十八天</text></g>
+<g id="after" data-pptx-bounds="697 47 489 108"><text x="700" y="96" font-size="52" font-weight="900" fill="#A8140F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">现在，三道一起走</text>
+<text x="702" y="146" font-size="28" font-weight="700" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">三个人，五天</text></g>
+</svg>

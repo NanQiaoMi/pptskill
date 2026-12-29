@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#EFE5D0"/>
+<g id="numbers-chart" data-pptx-bounds="50 116 620 560"><path d="M95 616L233.6 130L305 616ZM50 616L650 616L650 630L50 630Z" fill="#16120E"/>
+<path d="M395 616L533.6 377.4L605 616Z" fill="#C8201A"/>
+<text x="234" y="672" font-size="28" font-weight="700" fill="#16120E" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">1.1 万人，在首页</text>
+<text x="534" y="672" font-size="28" font-weight="700" fill="#16120E" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">挪进二级菜单</text></g>
+<g id="headline" data-pptx-bounds="57 47 549 67"><text x="60" y="96" font-size="52" font-weight="900" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">入口一挪，矮了一半</text></g>
+<g id="after" data-pptx-bounds="737 142 397 156"><text x="740" y="236" font-size="100" font-weight="900" fill="#A8140F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">5,400</text>
+<text x="1062" y="236" font-size="28" font-weight="700" fill="#A8140F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">人</text>
+<text x="744" y="288" font-size="28" font-weight="700" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">4.8 版挪了入口以后，约数</text></g>
+<g id="why" data-pptx-bounds="741 354 428 78"><text x="744" y="380" font-size="28" font-weight="500" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">当时挪走，是因为首页太挤；</text>
+<text x="744" y="422" font-size="28" font-weight="500" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">下周单独开会谈改版</text></g>
+<g id="rival" data-pptx-bounds="741 468 298 78"><text x="744" y="494" font-size="28" font-weight="500" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">同期竞品也有活动，</text>
+<text x="744" y="536" font-size="28" font-weight="500" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">大家认为影响小一些</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="57 685 312 28"><text x="60" y="706" font-size="22" font-weight="500" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">楔子多高，就有多少人打卡</text></g>
+</svg>

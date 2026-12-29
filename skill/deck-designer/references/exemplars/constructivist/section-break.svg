@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="section" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#EFE5D0"/>
+<g id="back-scene" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M800.6 0L1280 119.5L1280 720L365.5 720L545 0Z" fill="#16120E"/>
+<path d="M947.6 0L790.6 255.2L797.5 442.4L669 720L641.5 720L766 444.8L758.1 253.2L911.9 0Z" fill="#C8201A"/>
+<path d="M630 612L629.6 619.3L628.5 626.6L626.6 633.6L623.9 640.5L620.6 647L616.6 653.1L612 658.8L606.8 664L601.1 668.6L595 672.6L588.5 675.9L581.6 678.6L574.6 680.5L567.3 681.6L560 682L552.7 681.6L545.4 680.5L538.4 678.6L531.5 675.9L525 672.6L518.9 668.6L513.2 664L508 658.8L503.4 653.1L499.4 647L496.1 640.5L493.4 633.6L491.5 626.6L490.4 619.3L490 612L490.4 604.7L491.5 597.4L493.4 590.4L496.1 583.5L499.4 577L503.4 570.9L508 565.2L513.2 560L518.9 555.4L525 551.4L531.5 548.1L538.4 545.4L545.4 543.5L552.7 542.4L560 542L567.3 542.4L574.6 543.5L581.6 545.4L588.5 548.1L595 551.4L601.1 555.4L606.8 560L612 565.2L616.6 570.9L620.6 577L623.9 583.5L626.6 590.4L628.5 597.4L629.6 604.7Z" fill="#C9BA9C"/></g>
+<g id="headline" data-pptx-bounds="57 122 489 254"><text x="60" y="220" font-size="104" font-weight="900" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">先找到，</text>
+<text x="60" y="341" font-size="104" font-weight="900" fill="#A8140F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">那条缝</text></g>
+<g id="subtitle" data-pptx-bounds="63 384 201 78"><text x="66" y="410" font-size="28" font-weight="700" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">再硬的流程，</text>
+<text x="66" y="452" font-size="28" font-weight="700" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">也有一处最松</text></g>
+</svg>

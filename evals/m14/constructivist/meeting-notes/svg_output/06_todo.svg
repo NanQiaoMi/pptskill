@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#EFE5D0"/>
+<g id="people-diagram" data-pptx-bounds="0 130 1280 342"><path d="M87.1 375.4L112 438.6L136.9 375.4L156.4 375.4L156.4 446.4L67.6 446.4L67.6 375.4L87.1 375.4ZM211.1 375.4L236 438.6L260.9 375.4L280.4 375.4L280.4 446.4L191.6 446.4L191.6 375.4L211.1 375.4ZM391.1 375.4L416 438.6L440.9 375.4L460.4 375.4L460.4 446.4L371.6 446.4L371.6 375.4L391.1 375.4ZM515.1 375.4L540 438.6L564.9 375.4L584.4 375.4L584.4 446.4L495.6 446.4L495.6 375.4L515.1 375.4Z" fill="#16120E"/>
+<path d="M84.2 357.6L139.8 357.6L131.3 375.4L112 433.6L92.7 375.4ZM208.2 357.6L263.8 357.6L255.3 375.4L236 433.6L216.7 375.4ZM388.2 357.6L443.8 357.6L435.3 375.4L416 433.6L396.7 375.4ZM512.2 357.6L567.8 357.6L559.3 375.4L540 433.6L520.7 375.4Z" fill="#C8201A"/>
+<path d="M675.6 163.4L764.4 163.4L764.4 234.4L675.6 234.4ZM799.6 163.4L888.4 163.4L888.4 234.4L799.6 234.4ZM675.6 269.4L764.4 269.4L764.4 340.4L675.6 340.4ZM799.6 269.4L888.4 269.4L888.4 340.4L799.6 340.4ZM675.6 375.4L764.4 375.4L764.4 446.4L675.6 446.4ZM979.6 163.4L1068.4 163.4L1068.4 234.4L979.6 234.4ZM1103.6 163.4L1192.4 163.4L1192.4 234.4L1103.6 234.4ZM979.6 269.4L1068.4 269.4L1068.4 340.4L979.6 340.4ZM1103.6 269.4L1192.4 269.4L1192.4 340.4L1103.6 340.4ZM979.6 375.4L1068.4 375.4L1068.4 446.4L979.6 446.4ZM1103.6 375.4L1192.4 375.4L1192.4 446.4L1103.6 446.4Z" fill="#C9BA9C"/></g>
+<g id="headline" data-pptx-bounds="57 53 591 72"><text x="60" y="106" font-size="56" font-weight="900" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">四项待办，一人几块</text></g>
+<g id="item-1" data-pptx-bounds="51 502 266 137"><text x="54" y="536" font-size="36" font-weight="900" fill="#A8140F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">小雯</text>
+<text x="144" y="535" font-size="28" font-weight="700" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">周五前</text>
+<text x="54" y="588" font-size="28" font-weight="500" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">打卡入口回首页，</text>
+<text x="54" y="630" font-size="28" font-weight="500" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">先出两个版本</text></g>
+<g id="item-2" data-pptx-bounds="355 502 233 137"><text x="358" y="536" font-size="36" font-weight="900" fill="#A8140F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">老周</text>
+<text x="448" y="535" font-size="28" font-weight="700" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">周五前</text>
+<text x="358" y="588" font-size="28" font-weight="500" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">修好同步问题，</text>
+<text x="358" y="630" font-size="28" font-weight="500" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">修完发公告</text></g>
+<g id="item-3" data-pptx-bounds="659 502 303 137"><text x="662" y="536" font-size="36" font-weight="900" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">阿杰</text>
+<text x="752" y="535" font-size="28" font-weight="700" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">下周一</text>
+<text x="662" y="588" font-size="28" font-weight="500" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">付费页 A/B 上线，</text>
+<text x="662" y="630" font-size="28" font-weight="500" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">方案 B 价格放第一屏</text></g>
+<g id="item-4" data-pptx-bounds="963 502 201 137"><text x="966" y="536" font-size="36" font-weight="900" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">Mia</text>
+<text x="1046" y="535" font-size="28" font-weight="700" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">下周二</text>
+<text x="966" y="588" font-size="28" font-weight="500" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">约设计开会，</text>
+<text x="966" y="630" font-size="28" font-weight="500" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">专谈首页改版</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="51 673 491 28"><text x="54" y="694" font-size="22" font-weight="500" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">从周三开会那天算起，还有几天，就有几块</text></g>
+</svg>

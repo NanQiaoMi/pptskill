@@ -356,6 +356,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "lightdoors", "box": [...], "focus": 2, "unit": " 万", "items": [{"name": "春天", "value": 12}, …]}   # 2–7 doorways, each exactly as high as its number; daylight comes through "focus", the rest are shut
     {"material": "lightpanes", "box": [...], "count": 30, "lit": 9}   # "count" windows (1–100), the first "lit" open to the sky, the others shut
     {"material": "lightopening", "box": [...], "focus": 3, "items": ["关", "看", "开", "守"]}   # 2–6 steps; the blind is all the way up at "focus", still down after it
+    {"material": "cowedges", "box": [...], "focus": 2, "unit": " 天", "items": [{"name": "招聘", "value": 6}, …]}   # 2–7 wedges standing on their broad end, each exactly as high as its number; "focus" is red
+    {"material": "cosplits", "box": [...], "count": 27, "lit": 9}   # "count" blocks (1–100), the first "lit" split by a wedge, the others whole and pale
+    {"material": "codriving", "box": [...], "focus": 3, "items": ["找", "问", "砍", "并"]}   # 2–6 steps; at "focus" the block comes apart, after it the block is still whole
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -8427,6 +8430,78 @@ def draw_lightopening(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- black blocks and the red wedge that splits them
+
+
+def draw_cowedges(s: Sheet) -> None:
+    """Which is more: a wedge for each number, exactly as high as the number is large."""
+    import constructivist_shapes as co  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "根")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = co.wedges(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except co.ConstructivistError as error:
+        raise TextureError(str(error)) from error
+    co.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_cosplits(s: Sheet) -> None:
+    """How many of them: blocks in rows, those that do not count are whole and pale."""
+    import constructivist_shapes as co  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几块（1–100），lit 是算数的几块，都要是整数")
+    paper = Print()
+    try:
+        co.splits(paper, count, lit, s.box)
+    except co.ConstructivistError as error:
+        raise TextureError(str(error)) from error
+    co.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_codriving(s: Sheet) -> None:
+    """In which order: the same block at every step, the wedge deeper each time."""
+    import constructivist_shapes as co  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = co.driving(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except co.ConstructivistError as error:
+        raise TextureError(str(error)) from error
+    co.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -11563,6 +11638,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "scanbottles": draw_scanbottles, "scanthings": draw_scanthings, "scanbelt": draw_scanbelt,
     "receiptslips": draw_receiptslips, "receiptcount": draw_receiptcount, "receiptprint": draw_receiptprint,
     "lightdoors": draw_lightdoors, "lightpanes": draw_lightpanes, "lightopening": draw_lightopening,
+    "cowedges": draw_cowedges, "cosplits": draw_cosplits, "codriving": draw_codriving,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -11851,6 +11927,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "lightdoors": ("夏天来的人最多", {'focus': 2, 'unit': ' 万', 'box': [70, 40, 1140, 620], 'items': [{'name': '春天', 'value': 12}, {'name': '夏天', 'value': 26}, {'name': '秋天', 'value': 18}, {'name': '冬天', 'value': 9}]}),
     "lightpanes": ("三十天里，9 天亮着灯", {'count': 30, 'lit': 9, 'box': [140, 30, 1000, 660]}),
     "lightopening": ("开到第三步，窗全打开了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['关', '看', '开', '守']}),
+    "cowedges": ("合同审批最拖", {'focus': 2, 'unit': ' 天', 'box': [70, 40, 1140, 620], 'items': [{'name': '招聘', 'value': 6}, {'name': '合同', 'value': 18}, {'name': '采购', 'value': 12}, {'name': '报销', 'value': 8}]}),
+    "cosplits": ("二十七道关，劈开 9 道", {'count': 27, 'lit': 9, 'box': [140, 30, 1000, 660]}),
+    "codriving": ("打到第三步，裂开了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['找', '问', '砍', '并']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [

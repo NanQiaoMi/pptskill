@@ -139,6 +139,7 @@ FLAGSHIP_NAMES = (
     "scanner",
     "receipt",
     "lightroom",
+    "constructivist",
 )
 
 LEGACY_NAMES = (
@@ -1737,6 +1738,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/lightroom.md",
     },
+    "constructivist": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#EFE5D0",
+        "text": "#16120E",
+        "muted": "#4F463A",
+        "accent": "#A8140F",
+        "surface": "#FBF5E6",
+        "border": "#6E6252",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/constructivist.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2504,6 +2519,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "scanner": False,
         "receipt": False,
         "lightroom": False,
+        "constructivist": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,
