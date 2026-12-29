@@ -305,6 +305,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "coinrow", "box": [...], "focus": 1, "unit": " 元", "items": [{"name": "外卖", "value": 420}, …]}   # 2–7 piles of coins on a table, each exactly as high as its number; "focus" is gold, the others silver
     {"material": "coincount", "box": [...], "count": 24, "lit": 16}   # "count" places for a coin (1–100), the first "lit" with a gold coin in it
     {"material": "fillsteps", "box": [...], "focus": 3, "items": ["定", "存", "数", "用"]}   # 2–6 piggy banks, each fuller than the last; a coin falls into the one at "focus", later ones are only shapes
+    {"material": "lamprow", "box": [...], "focus": 4, "unit": " 个", "items": [{"name": "第 1 周", "value": 5}, …]}   # 2–7 sets of lights, each exactly as high as its number (its lamps are only a pattern); "focus" is lit in green
+    {"material": "lampcount", "box": [...], "count": 24, "lit": 15}   # "count" lamps (1–100), the first "lit" green, the others off
+    {"material": "gosteps", "box": [...], "focus": 3, "items": ["看", "排", "放", "记"]}   # 2–6 sets of lights: green before "focus", amber at it, red after it
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -7151,6 +7154,78 @@ def draw_fillsteps(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- traffic lights at a crossing
+
+
+def draw_lamprow(s: Sheet) -> None:
+    """Which is more: a set of lights for each number, exactly as high as the number is large, the one that matters lit."""
+    import lights_shapes as ls  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "个")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = ls.towers(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except ls.LightsError as error:
+        raise TextureError(str(error)) from error
+    ls.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_lampcount(s: Sheet) -> None:
+    """How many of them: lamps on a board, those that count lit in green."""
+    import lights_shapes as ls  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几盏（1–100），lit 是算数的几盏，都要是整数")
+    paper = Print()
+    try:
+        ls.lamps(paper, count, lit, s.box)
+    except ls.LightsError as error:
+        raise TextureError(str(error)) from error
+    ls.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_gosteps(s: Sheet) -> None:
+    """In which order: a set of lights for each step, green where it is done, amber where it is now, red where it is to come."""
+    import lights_shapes as ls  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = ls.crossing(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except ls.LightsError as error:
+        raise TextureError(str(error)) from error
+    ls.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -10270,6 +10345,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "neckrow": draw_neckrow, "birdcount": draw_birdcount, "tallsteps": draw_tallsteps,
     "ballrow": draw_ballrow, "snowmen": draw_snowmen, "rollsteps": draw_rollsteps,
     "coinrow": draw_coinrow, "coincount": draw_coincount, "fillsteps": draw_fillsteps,
+    "lamprow": draw_lamprow, "lampcount": draw_lampcount, "gosteps": draw_gosteps,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -10507,6 +10583,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "coinrow": ("外卖省得最多", {'focus': 1, 'unit': ' 元', 'box': [70, 40, 1140, 620], 'items': [{'name': '外卖', 'value': 420}, {'name': '打车', 'value': 300}, {'name': '订阅', 'value': 240}, {'name': '咖啡', 'value': 180}]}),
     "coincount": ("二十四周，存了 16 周", {'count': 24, 'lit': 16, 'box': [140, 30, 1000, 660]}),
     "fillsteps": ("攒到第三步了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['定个数', '先存', '数一数', '再花']}),
+    "lamprow": ("第四周放行最多", {'focus': 4, 'unit': ' 个', 'box': [70, 40, 1140, 620], 'items': [{'name': '第 1 周', 'value': 5}, {'name': '第 2 周', 'value': 6}, {'name': '第 3 周', 'value': 8}, {'name': '第 4 周', 'value': 12}]}),
+    "lampcount": ("二十四盏，亮了 15 盏", {'count': 24, 'lit': 15, 'box': [140, 30, 1000, 660]}),
+    "gosteps": ("走到第三步了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['看一看', '排个队', '放一个', '记一笔']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
