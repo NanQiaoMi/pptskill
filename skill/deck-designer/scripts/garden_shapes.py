@@ -64,6 +64,9 @@ def tidy(paper: Print) -> None:
     apart = lambda a, b: a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1]  # noqa: E731
     layers: list[tuple[str, list[list[Point]], list[Extent]]] = []
     for color, shapes in paper.layers:
+        if len(color) > 7:  # what lets light through stays where it is
+            layers.append((color, list(shapes), [span([p for q in shapes for p in q])]))
+            continue
         whole = [shapes] if any(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(q, [*q[1:], q[0]])) < 0 for q in shapes) else [[q] for q in shapes]
         for piece in whole:  # an outline with its holes stays together
             extent, home = span([p for q in piece for p in q]), None

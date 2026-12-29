@@ -73,7 +73,8 @@ def between(base: str, color: str, k: float) -> str:
 
 
 class Print:
-    """Flat shapes in the order they are laid down; neighbours of one colour become one shape."""
+    """Flat shapes in the order they are laid down; neighbours of one colour become one shape. A colour with two more digits, as
+    #1F4FB0A0, lets what is under it through."""
 
     def __init__(self) -> None:
         self.layers: list[tuple[str, list[list[Point]]]] = []
@@ -102,7 +103,8 @@ class Print:
         self.layers += [(color, shapes) for (_, color), shapes in sorted(loose.items(), key=lambda q: q[0][0])]
 
     def paths(self) -> list[str]:
-        return [f'<path d="{"".join(path(p) for p in shapes)}" fill="{color}"/>' for color, shapes in self.layers]
+        veil = lambda c: f' fill-opacity="{int(c[7:], 16) / 255:.2f}"' if len(c) == 9 else ""  # noqa: E731
+        return [f'<path d="{"".join(path(p) for p in shapes)}" fill="{color[:7]}"{veil(color)}/>' for color, shapes in self.layers]
 
 
 def coat(paper: Print, box: Box, color: str = DEEP, *, seed: int = 4, rag: float = 18) -> None:
