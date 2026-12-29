@@ -137,6 +137,7 @@ FLAGSHIP_NAMES = (
     "thermal",
     "pointillist",
     "scanner",
+    "receipt",
 )
 
 LEGACY_NAMES = (
@@ -1707,6 +1708,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/scanner.md",
     },
+    "receipt": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#006B47",
+        "text": "#FFFEFA",
+        "muted": "#CDEBDD",
+        "accent": "#FFDE59",
+        "surface": "#005A3B",
+        "border": "#BCE5D2",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/receipt.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2472,6 +2487,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "thermal": False,
         "pointillist": False,
         "scanner": False,
+        "receipt": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,
