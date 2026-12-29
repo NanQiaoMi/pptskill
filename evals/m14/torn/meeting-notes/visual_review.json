@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m38-torn-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-29T14:43:20Z",
+      "reviewer": "agent",
+      "notes": "M38 torn 首轮；作者自评，画的时候按截图和自动检查改过",
+      "input_file": "D:\\2027project\\pptskill\\pptskill\\work\\m38\\torn\\meeting-notes\\validation\\round1.json",
+      "exemplars_used": {
+        "01_cover": "torn/cover-hero",
+        "02_drop": "torn/big-kpi",
+        "03_cause": null,
+        "04_price": "torn/two-column-compare",
+        "05_sync": "torn/big-kpi",
+        "06_todo": null,
+        "07_close": "torn/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题和四张脸同时看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一半，留得开"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "四块纸片不完全对齐，是故意的"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92px 级标题，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "四块四个颜色，字只有黑和深红"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四块正好四件事"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例同一种撕边"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：标题和四张脸同时看到；短板：四块纸片不完全对齐，是故意的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题和四张脸同时看到"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 最大，空白那片接着看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一半"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四片一排对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "196 级大数、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "深红给数，蓝的有脸"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "少一张脸，一眼数得出"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "同一种纸片"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：9% 最大，空白那片接着看到；短板：9% 最大，空白那片接着看到。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 最大，空白那片接着看到"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "5,400 最大，蓝的那条矮一半"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一块"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "名字对着各自那条"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "三段字号相同，层次靠空行"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "现在是蓝的，以前是淡的"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "撕到多高就是多少人"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与别页同一种"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：5,400 最大，蓝的那条矮一半；短板：5,400 最大，蓝的那条矮一半。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "5,400 最大，蓝的那条矮一半"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "第四张最显眼"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上面写字，下面一排"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "上面两栏文字和下面四张不对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "屏数 24px，比说明小一号"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有第四张有颜色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "撕开的地方写着价格"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与别页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "牌子远处看得清"
+            }
+          },
+          "overall_note": "均分 4.75。优势：第四张最显眼；短板：上面两栏文字和下面四张不对齐。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "第四张最显眼"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 和几排苦脸同时看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右边一块，左边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "七张一排，最后一排四张"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "前十张空白，其余是蓝的"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "表情太小，要走近才看清是苦脸"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与别页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：46 和几排苦脸同时看到；短板：表情太小，要走近才看清是苦脸。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 和几排苦脸同时看到"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四组多少不同，没有特别突出的"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "少的旁边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四列各对着自己那组"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、36、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "有颜色的给周五前的两人"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "几张就是几天，数得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "人名清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：少的旁边留得开；短板：四组多少不同，没有特别突出的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四组多少不同，没有特别突出的"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "大笑脸先看到，标题接着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右上、右下都空着"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "文字在右边一列"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "整页换成蓝底，黄字只给后半句"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "和范例结尾画面相同，少了点新意"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面是同一张脸"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：大笑脸先看到，标题接着；短板：和范例结尾画面相同，少了点新意。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "大笑脸先看到，标题接着"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.89,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

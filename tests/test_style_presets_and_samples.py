@@ -132,6 +132,7 @@ FLAGSHIP_NAMES = (
     "coffee",
     "kangaroo",
     "parachute",
+    "torn",
 )
 
 LEGACY_NAMES = (
@@ -1632,6 +1633,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/parachute.md",
     },
+    "torn": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#FFC61A",
+        "text": "#17130F",
+        "muted": "#5A3A08",
+        "accent": "#A3180A",
+        "surface": "#FFE39A",
+        "border": "#7A4E0C",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/torn.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2392,6 +2407,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "coffee": False,
         "kangaroo": False,
         "parachute": False,
+        "torn": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

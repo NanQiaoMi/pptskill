@@ -176,6 +176,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 - `coffee` 漏斗用画材 `coffeefunnel`（2–7 层，一层多宽数就多大），数个数用 `beancount`（留下的是亮的，滤掉的是暗的），走到哪一步用 `poursteps`（2–6 步）；其余用普通图表，平涂。
 - `kangaroo` 比大小用画材 `leaprow`（2–7 只，脚离地多高数就多大），数个数用 `kangaroocount`（有颜色的算数，暗影不算），走到哪一步用 `hopsteps`（2–6 步）；其余用普通图表，平涂。
 - `parachute` 比大小用画材 `cratepiles`（2–7 摞，箱子摞多高数就多大），数个数用 `parachutecount`（有颜色的算数，淡的不算），走到哪一步用 `landsteps`（2–6 步，最后一步落在靶心）；其余用普通图表，平涂。
+- `torn` 比大小用画材 `tornstrips`（2–7 条，撕到多高数就多大），数个数用 `tornscraps`（有脸的算数，空白的不算），走到哪一步用 `tornlayers`（2–6 步，一步比一步撕得深）；其余用普通图表，平涂。
 - `riso-duotone` 每图最多 6 项，重点项印成蓝与珊瑚叠出的深色，其余项印珊瑚网点。
 - `swiss-data` 每张数据页左下角要写来源和口径。
 

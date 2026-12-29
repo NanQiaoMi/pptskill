@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "uncovering": {
+              "type": "number"
+            },
             "landing": {
               "type": "number"
             },
