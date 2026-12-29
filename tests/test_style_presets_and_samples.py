@@ -120,6 +120,7 @@ FLAGSHIP_NAMES = (
     "keys",
     "plug",
     "giraffe",
+    "snowball",
 )
 
 LEGACY_NAMES = (
@@ -1452,6 +1453,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/giraffe.md",
     },
+    "snowball": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#C6E2F6",
+        "text": "#16294A",
+        "muted": "#2C4A6E",
+        "accent": "#C01A36",
+        "surface": "#E2F0FA",
+        "border": "#3F6488",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/snowball.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2200,6 +2215,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "keys": False,
         "plug": False,
         "giraffe": False,
+        "snowball": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

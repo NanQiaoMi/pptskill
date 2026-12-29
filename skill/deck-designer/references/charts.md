@@ -164,6 +164,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 - `keys` 比大小用画材 `keyrow`（2–7 把，钥匙多长数就多大），数个数用 `keycount`（能用的是金色），一步开一把锁用 `locksteps`（2–6 步）；其余用普通图表，平涂。
 - `plug` 比大小用画材 `postrow`（2–7 盏路灯，灯多高数就多大），数个数用 `bulbcount`（亮的和灭的），一步亮一盏用 `lightsteps`（2–6 步）；其余用普通图表，平涂。
 - `giraffe` 比大小用画材 `neckrow`（2–7 只，头顶多高数就多大），数个数用 `birdcount`（蓝的算数），一步长高一截用 `tallsteps`（2–6 步）；其余用普通图表，平涂。
+- `snowball` 比大小用画材 `ballrow`（2–7 个，面多大数就多大），数个数用 `snowmen`（围红围巾的算数），一步大一圈用 `rollsteps`（2–6 步）；其余用普通图表，平涂。
 - `riso-duotone` 每图最多 6 项，重点项印成蓝与珊瑚叠出的深色，其余项印珊瑚网点。
 - `swiss-data` 每张数据页左下角要写来源和口径。
 

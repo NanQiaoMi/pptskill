@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "rollson": {
+              "type": "number"
+            },
             "grewtall": {
               "type": "number"
             },
