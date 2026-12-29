@@ -329,6 +329,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "coffeefunnel", "box": [...], "focus": 4, "unit": " 人", "items": [{"name": "线索", "value": 1000}, …]}   # 2–7 layers, each exactly as wide as its number, darker and darker; "focus" is cream
     {"material": "beancount", "box": [...], "count": 100, "lit": 9}   # "count" beans (1–100), the first "lit" roasted, the others dark
     {"material": "poursteps", "box": [...], "focus": 3, "items": ["磨", "闷", "倒", "等"]}   # 2–6 cups; full up to "focus", where the kettle is pouring, empty after it
+    {"material": "leaprow", "box": [...], "focus": 4, "unit": " 百万", "items": [{"name": "一季度", "value": 1}, …]}   # 2–7 kangaroos, the toes of each exactly as high as its number; only "focus" is in colour
+    {"material": "kangaroocount", "box": [...], "count": 24, "lit": 20}   # "count" kangaroos (1–100), the first "lit" in colour, the others dark silhouettes
+    {"material": "hopsteps", "box": [...], "focus": 3, "items": ["蹲", "蹬", "跃", "落"]}   # 2–6 jumps along the ground; the kangaroo is in the one at "focus"
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -7752,6 +7755,78 @@ def draw_poursteps(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- a kangaroo whose jumps get longer
+
+
+def draw_leaprow(s: Sheet) -> None:
+    """Which is more: a kangaroo in the air for each number, its toes exactly as high above the ground as the number is large."""
+    import kangaroo_shapes as kg  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "只")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = kg.leaps(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except kg.KangarooError as error:
+        raise TextureError(str(error)) from error
+    kg.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_kangaroocount(s: Sheet) -> None:
+    """How many of them: kangaroos in rows, those that do not count are silhouettes."""
+    import kangaroo_shapes as kg  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几只（1–100），lit 是算数的几只，都要是整数")
+    paper = Print()
+    try:
+        kg.mob(paper, count, lit, s.box)
+    except kg.KangarooError as error:
+        raise TextureError(str(error)) from error
+    kg.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_hopsteps(s: Sheet) -> None:
+    """In which order: one jump for each step, the kangaroo in the one that matters."""
+    import kangaroo_shapes as kg  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = kg.bounds(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except kg.KangarooError as error:
+        raise TextureError(str(error)) from error
+    kg.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -10879,6 +10954,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "antpiles": draw_antpiles, "antcount": draw_antcount, "antsteps": draw_antsteps,
     "owlposts": draw_owlposts, "owlcount": draw_owlcount, "moonsteps": draw_moonsteps,
     "coffeefunnel": draw_coffeefunnel, "beancount": draw_beancount, "poursteps": draw_poursteps,
+    "leaprow": draw_leaprow, "kangaroocount": draw_kangaroocount, "hopsteps": draw_hopsteps,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -11140,6 +11216,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "coffeefunnel": ("每滤一层，剩下不到一半", {'focus': 4, 'unit': ' 人', 'box': [70, 40, 1140, 620], 'items': [{'name': '线索', 'value': 1000}, {'name': '聊过', 'value': 420}, {'name': '报价', 'value': 190}, {'name': '成交', 'value': 86}]}),
     "beancount": ("一百颗里留下 9 颗", {'count': 100, 'lit': 9, 'box': [140, 30, 1000, 660]}),
     "poursteps": ("倒到第三杯了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['磨', '闷', '倒', '等']}),
+    "leaprow": ("四季度跳得最高", {'focus': 4, 'unit': ' 百万', 'box': [70, 40, 1140, 620], 'items': [{'name': '一季度', 'value': 1}, {'name': '二季度', 'value': 2}, {'name': '三季度', 'value': 3}, {'name': '四季度', 'value': 4}]}),
+    "kangaroocount": ("二十四个城市，进了 20 个", {'count': 24, 'lit': 20, 'box': [140, 30, 1000, 660]}),
+    "hopsteps": ("跳到第三步了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['蹲', '蹬', '跃', '落']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [

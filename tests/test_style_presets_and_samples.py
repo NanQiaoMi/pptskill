@@ -130,6 +130,7 @@ FLAGSHIP_NAMES = (
     "ants",
     "owl",
     "coffee",
+    "kangaroo",
 )
 
 LEGACY_NAMES = (
@@ -1602,6 +1603,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/coffee.md",
     },
+    "kangaroo": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#226643",
+        "text": "#FFFFFF",
+        "muted": "#D3EBD9",
+        "accent": "#FFE36E",
+        "surface": "#1B5236",
+        "border": "#B9E1C7",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/kangaroo.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2360,6 +2375,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "ants": False,
         "owl": False,
         "coffee": False,
+        "kangaroo": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "leaping": {
+              "type": "number"
+            },
             "filtering": {
               "type": "number"
             },
