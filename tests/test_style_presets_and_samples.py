@@ -124,6 +124,7 @@ FLAGSHIP_NAMES = (
     "piggy",
     "lights",
     "octopus",
+    "magnet",
 )
 
 LEGACY_NAMES = (
@@ -1512,6 +1513,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/octopus.md",
     },
+    "magnet": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#FFC636",
+        "text": "#3B1D08",
+        "muted": "#5E3312",
+        "accent": "#9E0F26",
+        "surface": "#FFE08A",
+        "border": "#7A4A12",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/magnet.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2264,6 +2279,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "piggy": False,
         "lights": False,
         "octopus": False,
+        "magnet": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

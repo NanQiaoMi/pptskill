@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "drawsin": {
+              "type": "number"
+            },
             "manyhands": {
               "type": "number"
             },
