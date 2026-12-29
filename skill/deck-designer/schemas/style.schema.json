@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "wayfinding": {
+              "type": "number"
+            },
             "joining-up": {
               "type": "number"
             },
