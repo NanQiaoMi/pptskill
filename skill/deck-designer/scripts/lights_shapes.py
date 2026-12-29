@@ -119,8 +119,8 @@ def towers(paper, values: Sequence[float], box: Box, *, focus: int | None = None
     if not 2 <= len(values) <= 7 or min(values) <= 0:
         raise LightsError("要 2–7 个大于 0 的数")
     most, step, foot, tall = max(values), w / len(values), y + h - 10, h - 10
-    wide = min(step * .56, 124)
-    if wide < 30 or tall * min(values) / most < wide * .62:
+    wide = min(step * .56, 124, tall * min(values) / most / .62)
+    if wide < 30:
         raise LightsError("灯箱太小，看不清；少放几个、把 box 放大，或者别把相差太多的数放在一起")
     sheets, out, room = [], [], tall - 2.2 * wide * .085
     each = room / max(1, int(room / (wide * .72)))  # the lamps stand as close in every one, so that they can be compared too
