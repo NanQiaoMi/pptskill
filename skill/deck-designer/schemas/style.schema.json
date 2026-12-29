@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "manyhands": {
+              "type": "number"
+            },
             "whogoes": {
               "type": "number"
             },

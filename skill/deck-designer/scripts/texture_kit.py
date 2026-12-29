@@ -308,6 +308,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "lamprow", "box": [...], "focus": 4, "unit": " 个", "items": [{"name": "第 1 周", "value": 5}, …]}   # 2–7 sets of lights, each exactly as high as its number (its lamps are only a pattern); "focus" is lit in green
     {"material": "lampcount", "box": [...], "count": 24, "lit": 15}   # "count" lamps (1–100), the first "lit" green, the others off
     {"material": "gosteps", "box": [...], "focus": 3, "items": ["看", "排", "放", "记"]}   # 2–6 sets of lights: green before "focus", amber at it, red after it
+    {"material": "armrow", "box": [...], "focus": 1, "unit": " 时", "items": [{"name": "客服", "value": 42}, …]}   # 2–7 arms out of the water, each exactly as high as its number; "focus" is coral, the others pale
+    {"material": "pupcount", "box": [...], "count": 24, "lit": 19}   # "count" small octopuses (1–100), the first "lit" coral, the others pale
+    {"material": "holdsteps", "box": [...], "focus": 3, "items": ["列", "分", "接", "放"]}   # 2–6 octopuses, each holding more than the last; those after "focus" are only shapes
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -7226,6 +7229,78 @@ def draw_gosteps(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- an octopus with something in every hand
+
+
+def draw_armrow(s: Sheet) -> None:
+    """Which is more: an arm out of the water for each number, its tip exactly as high as the number is large."""
+    import octopus_shapes as oc  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "只")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = oc.arms(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except oc.OctopusError as error:
+        raise TextureError(str(error)) from error
+    oc.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_pupcount(s: Sheet) -> None:
+    """How many of them: small octopuses in rows, those that count in coral."""
+    import octopus_shapes as oc  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几只（1–100），lit 是算数的几只，都要是整数")
+    paper = Print()
+    try:
+        oc.pups(paper, count, lit, s.box)
+    except oc.OctopusError as error:
+        raise TextureError(str(error)) from error
+    oc.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_holdsteps(s: Sheet) -> None:
+    """In which order: the same octopus for each step, with more in its hands every time and all eight full at the last."""
+    import octopus_shapes as oc  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = oc.juggling(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except oc.OctopusError as error:
+        raise TextureError(str(error)) from error
+    oc.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -10346,6 +10421,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "ballrow": draw_ballrow, "snowmen": draw_snowmen, "rollsteps": draw_rollsteps,
     "coinrow": draw_coinrow, "coincount": draw_coincount, "fillsteps": draw_fillsteps,
     "lamprow": draw_lamprow, "lampcount": draw_lampcount, "gosteps": draw_gosteps,
+    "armrow": draw_armrow, "pupcount": draw_pupcount, "holdsteps": draw_holdsteps,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -10586,6 +10662,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "lamprow": ("第四周放行最多", {'focus': 4, 'unit': ' 个', 'box': [70, 40, 1140, 620], 'items': [{'name': '第 1 周', 'value': 5}, {'name': '第 2 周', 'value': 6}, {'name': '第 3 周', 'value': 8}, {'name': '第 4 周', 'value': 12}]}),
     "lampcount": ("二十四盏，亮了 15 盏", {'count': 24, 'lit': 15, 'box': [140, 30, 1000, 660]}),
     "gosteps": ("走到第三步了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['看一看', '排个队', '放一个', '记一笔']}),
+    "armrow": ("客服最忙", {'focus': 1, 'unit': ' 时', 'box': [70, 40, 1140, 620], 'items': [{'name': '客服', 'value': 42}, {'name': '运营', 'value': 36}, {'name': '设计', 'value': 28}, {'name': '财务', 'value': 18}]}),
+    "pupcount": ("二十四件活，接住 19 件", {'count': 24, 'lit': 19, 'box': [140, 30, 1000, 660]}),
+    "holdsteps": ("接到第三步了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['列出来', '分下去', '接一把', '放下来']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
