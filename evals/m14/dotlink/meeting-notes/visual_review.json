@@ -9,18 +9,18 @@
   "rounds": [
     {
       "round": 1,
-      "timestamp": "2026-12-29T15:35:19Z",
+      "timestamp": "2026-12-29T16:33:35Z",
       "reviewer": "agent",
       "notes": "M38 dotlink 首轮；作者自评，画的时候按截图和自动检查改过",
       "input_file": "D:\\2027project\\pptskill\\pptskill\\work\\m38\\dotlink\\meeting-notes\\validation\\round1.json",
       "exemplars_used": {
-        "01_cover": null,
-        "02_drop": null,
+        "01_cover": "dotlink/cover-hero",
+        "02_drop": "dotlink/big-kpi",
         "03_cause": null,
-        "04_price": null,
-        "05_sync": null,
+        "04_price": "dotlink/two-column-compare",
+        "05_sync": "dotlink/big-kpi",
         "06_todo": null,
-        "07_close": null
+        "07_close": "dotlink/closing-cta"
       },
       "warnings": [],
       "slides": {

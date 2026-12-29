@@ -21,7 +21,7 @@ Point = tuple[float, float]
 Box = tuple[float, float, float, float]
 Ball = tuple[float, float, float]
 
-PAPER, INK, HOT, GREY, FAINT = "#FFFFFF", "#0B0B0D", "#2B1BFF", "#474752", "#B9B9C4"
+PAPER, INK, HOT, GREY, FAINT = "#FEFEFE", "#0B0B0D", "#2B1BFF", "#474752", "#B9B9C4"
 CALM = ((0, 470), (190, 450), (262, 150), (312, 38), (338, 13), (362, 12), (430, 26), (540, 42), (1600, 44))
 
 

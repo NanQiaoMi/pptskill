@@ -1661,7 +1661,7 @@ EXPECTED_FLAGSHIP = {
     "opart": {
         "visual_style": "vintage-poster",
         "mode": "narrative",
-        "bg": "#FFFFFF",
+        "bg": "#FEFEFE",
         "text": "#0B0B0D",
         "muted": "#474752",
         "accent": "#2B1BFF",
@@ -1773,7 +1773,7 @@ EXPECTED_FLAGSHIP = {
     "dotlink": {
         "visual_style": "vintage-poster",
         "mode": "narrative",
-        "bg": "#FFFFFF",
+        "bg": "#FDFEFF",
         "text": "#14161F",
         "muted": "#4A5068",
         "accent": "#1F3DFF",
