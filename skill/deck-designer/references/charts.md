@@ -172,6 +172,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 - `snail` 比大小用画材 `climbrow`（2–7 只，爬多高数就多大），数个数用 `snailcount`（露头的算数，缩回壳里的不算），走到哪一步用 `crawlsteps`（2–6 步）；其余用普通图表，平涂。
 - `chameleon` 比大小用画材 `groundrow`（2–7 块，色块多高数就多大），数个数用 `chameleoncount`（变了色的算数，灰的不算），走到哪一步用 `groundsteps`（2–6 步）；其余用普通图表，平涂。
 - `ants` 比大小用画材 `antpiles`（2–7 摞，摞多高数就多大），数个数用 `antcount`（举着东西的算数，空手的不算），走到哪一步用 `antsteps`（2–6 步）；其余用普通图表，平涂。
+- `owl` 比大小用画材 `owlposts`（2–7 根，木桩多高数就多大），数个数用 `owlcount`（睁眼的算数，睡着的不算），走到哪一步用 `moonsteps`（2–6 步）；其余用普通图表，平涂。
 - `riso-duotone` 每图最多 6 项，重点项印成蓝与珊瑚叠出的深色，其余项印珊瑚网点。
 - `swiss-data` 每张数据页左下角要写来源和口径。
 

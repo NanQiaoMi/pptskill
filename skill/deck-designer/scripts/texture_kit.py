@@ -323,6 +323,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "antpiles", "box": [...], "focus": 3, "unit": " 箱", "items": [{"name": "第一天", "value": 260}, …]}   # 2–7 ants, each holding a pile exactly as high as its number; "focus" holds biscuits, the rest pale slabs
     {"material": "antcount", "box": [...], "count": 40, "lit": 34}   # "count" ants (1–100), the first "lit" carry a crumb, the others have nothing
     {"material": "antsteps", "box": [...], "focus": 3, "items": ["切", "分", "搬", "清"]}   # 2–6 pieces along the ground; ants have picked them up as far as "focus", their hill is at the end
+    {"material": "owlposts", "box": [...], "focus": 3, "unit": " 通", "items": [{"name": "23 点", "value": 6}, …]}   # 2–7 posts, each exactly as high as its number, an owl on each; only the owl at "focus" is awake
+    {"material": "owlcount", "box": [...], "count": 26, "lit": 24}   # "count" owls (1–100), the first "lit" awake, the others asleep
+    {"material": "moonsteps", "box": [...], "focus": 3, "items": ["听", "看", "叫", "记"]}   # 2–6 steps over one branch; the full moon and the owl are at "focus", small moons where it has been, rings where it will be
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -7601,6 +7604,78 @@ def draw_antsteps(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- an owl that is awake while everyone sleeps
+
+
+def draw_owlposts(s: Sheet) -> None:
+    """Which is more: a post for each number, exactly as high as the number is large, with an owl on top."""
+    import owl_shapes as ow  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "只")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = ow.perches(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except ow.OwlError as error:
+        raise TextureError(str(error)) from error
+    ow.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_owlcount(s: Sheet) -> None:
+    """How many of them: owls in rows, those that do not count are asleep."""
+    import owl_shapes as ow  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几只（1–100），lit 是算数的几只，都要是整数")
+    paper = Print()
+    try:
+        ow.owls(paper, count, lit, s.box)
+    except ow.OwlError as error:
+        raise TextureError(str(error)) from error
+    ow.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_moonsteps(s: Sheet) -> None:
+    """In which order: the moon goes over one branch, full behind the owl at the step that matters."""
+    import owl_shapes as ow  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = ow.nightwatch(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except ow.OwlError as error:
+        raise TextureError(str(error)) from error
+    ow.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -10726,6 +10801,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "climbrow": draw_climbrow, "snailcount": draw_snailcount, "crawlsteps": draw_crawlsteps,
     "groundrow": draw_groundrow, "chameleoncount": draw_chameleoncount, "groundsteps": draw_groundsteps,
     "antpiles": draw_antpiles, "antcount": draw_antcount, "antsteps": draw_antsteps,
+    "owlposts": draw_owlposts, "owlcount": draw_owlcount, "moonsteps": draw_moonsteps,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -10981,6 +11057,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "antpiles": ("第三天搬得最多", {'focus': 3, 'unit': ' 箱', 'box': [70, 40, 1140, 620], 'items': [{'name': '第一天', 'value': 260}, {'name': '第二天', 'value': 420}, {'name': '第三天', 'value': 520}]}),
     "antcount": ("四十趟，搬完 34 趟", {'count': 40, 'lit': 34, 'box': [140, 30, 1000, 660]}),
     "antsteps": ("搬到第三步了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['切', '分', '搬', '清']}),
+    "owlposts": ("凌晨三点来电最多", {'focus': 3, 'unit': ' 通', 'box': [70, 40, 1140, 620], 'items': [{'name': '23 点', 'value': 6}, {'name': '1 点', 'value': 9}, {'name': '3 点', 'value': 14}, {'name': '5 点', 'value': 8}]}),
+    "owlcount": ("二十六次，24 次到得及时", {'count': 26, 'lit': 24, 'box': [140, 30, 1000, 660]}),
+    "moonsteps": ("夜班到第三步了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['听', '看', '叫', '记']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
