@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "joining-up": {
+              "type": "number"
+            },
             "brainstorming": {
               "type": "number"
             },

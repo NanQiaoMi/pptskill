@@ -141,6 +141,7 @@ FLAGSHIP_NAMES = (
     "lightroom",
     "constructivist",
     "memphis",
+    "dotlink",
 )
 
 LEGACY_NAMES = (
@@ -1767,6 +1768,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/memphis.md",
     },
+    "dotlink": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#FFFFFF",
+        "text": "#14161F",
+        "muted": "#4A5068",
+        "accent": "#1F3DFF",
+        "surface": "#EDF1FF",
+        "border": "#5F6A8C",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/dotlink.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2536,6 +2551,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "lightroom": False,
         "constructivist": False,
         "memphis": False,
+        "dotlink": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

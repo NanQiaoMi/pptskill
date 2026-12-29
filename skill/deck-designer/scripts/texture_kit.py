@@ -362,6 +362,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "memphistowers", "box": [...], "focus": 2, "unit": " 个", "items": [{"name": "散步", "value": 16}, …]}   # 2–7 crooked blocks, each exactly as high as its number; "focus" is in its pattern, the rest are plain
     {"material": "memphistiles", "box": [...], "count": 40, "lit": 5}   # "count" small blocks (1–100), the first "lit" in their patterns, the others plain and pale
     {"material": "memphisstack", "box": [...], "focus": 3, "items": ["攒", "挑", "搭", "试"]}   # 2–6 steps, one more block on the pile each time up to "focus"; after it one plain block
+    {"material": "linkclimbs", "box": [...], "focus": 2, "unit": " 步", "items": [{"name": "会员日", "value": 13}, …]}   # 2–7 lines of dots, each exactly as high as its number; "focus" is joined in blue with a red dot on top
+    {"material": "linkstars", "box": [...], "count": 24, "lit": 14}   # "count" stars (1–100), the first "lit" joined and blue, the others still ten dots
+    {"material": "linkboat", "box": [...], "focus": 3, "items": ["点", "连", "猜", "涂"]}   # 2–6 steps; the boat is whole and coloured at "focus", nothing but dots after it
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -8577,6 +8580,78 @@ def draw_memphisstack(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- numbered dots and the line that joins them
+
+
+def draw_linkclimbs(s: Sheet) -> None:
+    """Which is more: a line of dots for each number, going up exactly as high as the number is large."""
+    import dotlink_shapes as dk  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "条")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = dk.climbs(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except dk.DotlinkError as error:
+        raise TextureError(str(error)) from error
+    dk.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_linkstars(s: Sheet) -> None:
+    """How many of them: stars in rows, those that do not count are still dots."""
+    import dotlink_shapes as dk  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几颗（1–100），lit 是算数的几颗，都要是整数")
+    paper = Print()
+    try:
+        dk.stars(paper, count, lit, s.box)
+    except dk.DotlinkError as error:
+        raise TextureError(str(error)) from error
+    dk.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_linkboat(s: Sheet) -> None:
+    """In which order: the same picture, joined further at every step."""
+    import dotlink_shapes as dk  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = dk.joining(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except dk.DotlinkError as error:
+        raise TextureError(str(error)) from error
+    dk.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -11715,6 +11790,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "lightdoors": draw_lightdoors, "lightpanes": draw_lightpanes, "lightopening": draw_lightopening,
     "cowedges": draw_cowedges, "cosplits": draw_cosplits, "codriving": draw_codriving,
     "memphistowers": draw_memphistowers, "memphistiles": draw_memphistiles, "memphisstack": draw_memphisstack,
+    "linkclimbs": draw_linkclimbs, "linkstars": draw_linkstars, "linkboat": draw_linkboat,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -12009,6 +12085,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "memphistowers": ("好点子大多是聊出来的", {'focus': 2, 'unit': ' 个', 'box': [70, 40, 1140, 620], 'items': [{'name': '散步', 'value': 16}, {'name': '闲聊', 'value': 46}, {'name': '白板', 'value': 22}, {'name': '开会', 'value': 9}]}),
     "memphistiles": ("四十个点子，留下 5 个", {'count': 40, 'lit': 5, 'box': [140, 30, 1000, 660]}),
     "memphisstack": ("叠到第三块了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['攒', '挑', '搭', '试']}),
+    "linkclimbs": ("小程序走得最远", {'focus': 2, 'unit': ' 步', 'box': [70, 40, 1140, 620], 'items': [{'name': '会员日', 'value': 13}, {'name': '小程序', 'value': 20}, {'name': '新仓库', 'value': 16}, {'name': '海外站', 'value': 10}]}),
+    "linkstars": ("二十四个目标，连成了 14 颗", {'count': 24, 'lit': 14, 'box': [140, 30, 1000, 660]}),
+    "linkboat": ("第三步，看出是条船了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['点', '连', '猜', '涂']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
