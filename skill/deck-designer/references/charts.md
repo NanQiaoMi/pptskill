@@ -160,6 +160,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 - `elevator` 比大小用画材 `shaftrow`（2–7 部电梯，升多高数就多大），数个数用 `buttoncount`（亮着几个、一共几个），讲先后用 `ridesteps`（2–6 步，门一扇扇打开）；其余用普通图表，平涂。
 - `jigsaw` 比大小用画材 `piecerow`（2–7 摞，摞多高数就多大），数个数用 `piececount`（拼上的和空着的），一步拼一块用 `piecesteps`（2–6 步）；其余用普通图表，平涂。
 - `train` 比大小用画材 `cargorow`（2–7 节，货箱摞多高数就多大），数个数用 `wagoncount`（装了货的和空着的），一步挂一节用 `couplesteps`（2–6 步）；其余用普通图表，平涂。
+- `bucket` 比大小用画材 `boardrow`（2–7 块，板多高数就多大，最短的那块标红），数个数用 `pailcount`（装满的和空的），一步补高一截用 `mendsteps`（2–6 步）；其余用普通图表，平涂。
 - `riso-duotone` 每图最多 6 项，重点项印成蓝与珊瑚叠出的深色，其余项印珊瑚网点。
 - `swiss-data` 每张数据页左下角要写来源和口径。
 

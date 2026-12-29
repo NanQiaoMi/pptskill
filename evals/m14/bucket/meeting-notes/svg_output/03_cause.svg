@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#064750"/>
+<g id="numbers-chart" data-pptx-bounds="50 116 620 560"><path d="M50 626L610 626L610 636L50 636Z" fill="#064750"/>
+<path d="M95 130L285 130L285 626L95 626Z" fill="#DE9A57"/>
+<path d="M375 382.5L565 382.5L565 626L375 626Z" fill="#E8453C"/>
+<path d="M269.8 130L285 130L285 626L269.8 626Z" fill="#8A4E22"/>
+<path d="M549.8 382.5L565 382.5L565 626L549.8 626Z" fill="#A92420"/>
+<path d="M95 130L285 130L285 139L95 139Z" fill="#EBC29A"/>
+<path d="M375 382.5L565 382.5L565 391.5L375 391.5Z" fill="#FF8C7A"/>
+<path d="M150 207.1L150.8 208.1L151.1 209.4L151.1 353.2L150.8 354.4L150 355.4L148.8 356L147.6 356L146.4 355.4L145.6 354.4L145.4 353.2L145.4 209.4L145.6 208.1L146.4 207.1L147.6 206.6L148.8 206.6L150 207.1ZM214.6 316.3L215.4 317.2L215.6 318.5L215.6 477.2L215.4 478.4L214.6 479.4L213.4 480L212.2 480L211 479.4L210.2 478.4L209.9 477.2L209.9 318.5L210.2 317.2L211 316.3L212.2 315.7L213.4 315.7L214.6 316.3ZM172.8 504.7L173.6 505.7L173.9 507L173.9 586.3L173.6 587.6L172.8 588.5L171.6 589.1L170.4 589.1L169.2 588.5L168.4 587.6L168.1 586.3L168.1 507L168.4 505.7L169.2 504.7L170.4 504.2L171.6 504.2L172.8 504.7Z" fill="#B0743E"/>
+<path d="M430 419.2L430.8 420.2L431 421.5L431 492.1L430.8 493.3L430 494.3L428.8 494.9L427.6 494.9L426.4 494.3L425.6 493.3L425.4 492.1L425.4 421.5L425.6 420.2L426.4 419.2L427.6 418.7L428.8 418.7L430 419.2ZM494.6 472.8L495.4 473.8L495.6 475L495.6 553L495.4 554.2L494.6 555.2L493.4 555.7L492.2 555.7L491 555.2L490.2 554.2L490 553L490 475L490.2 473.8L491 472.8L492.2 472.3L493.4 472.3L494.6 472.8ZM452.8 565.3L453.6 566.3L453.9 567.6L453.9 606.5L453.6 607.8L452.8 608.7L451.6 609.3L450.4 609.3L449.2 608.7L448.4 607.8L448.1 606.5L448.1 567.6L448.4 566.3L449.2 565.3L450.4 564.8L451.6 564.8L452.8 565.3Z" fill="#B63D2D"/>
+<text x="190" y="666" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">1.1 万人，在首页</text>
+<text x="470" y="666" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">挪进二级菜单</text></g>
+<g id="headline" data-pptx-bounds="57 47 549 67"><text x="60" y="96" font-size="52" font-weight="900" fill="#FFFFFF" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">入口一挪，矮了一半</text></g>
+<g id="after" data-pptx-bounds="737 142 397 156"><text x="740" y="236" font-size="100" font-weight="900" fill="#FFD65C" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">5,400</text>
+<text x="1002" y="236" font-size="28" font-weight="700" fill="#FFD65C" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">人</text>
+<text x="744" y="288" font-size="28" font-weight="700" fill="#FFFFFF" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">4.8 版挪了入口以后，约数</text></g>
+<g id="why" data-pptx-bounds="741 354 428 78"><text x="744" y="380" font-size="28" font-weight="500" fill="#FFFFFF" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">当时挪走，是因为首页太挤；</text>
+<text x="744" y="422" font-size="28" font-weight="500" fill="#FFFFFF" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">下周单独开会谈改版</text></g>
+<g id="rival" data-pptx-bounds="741 468 298 78"><text x="744" y="494" font-size="28" font-weight="500" fill="#FFFFFF" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">同期竞品也有活动，</text>
+<text x="744" y="536" font-size="28" font-weight="500" fill="#FFFFFF" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">大家认为影响小一些</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="57 685 287 28"><text x="60" y="706" font-size="22" font-weight="500" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">板多高，就有多少人打卡</text></g>
+</svg>

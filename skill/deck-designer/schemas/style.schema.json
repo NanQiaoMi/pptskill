@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "shortboard": {
+              "type": "number"
+            },
             "coupling": {
               "type": "number"
             },
