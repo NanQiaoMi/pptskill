@@ -140,6 +140,7 @@ FLAGSHIP_NAMES = (
     "receipt",
     "lightroom",
     "constructivist",
+    "memphis",
 )
 
 LEGACY_NAMES = (
@@ -1752,6 +1753,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/constructivist.md",
     },
+    "memphis": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#FFA9C6",
+        "text": "#15121A",
+        "muted": "#4A1730",
+        "accent": "#3B1E9E",
+        "surface": "#FFE0EB",
+        "border": "#7D274B",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/memphis.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2520,6 +2535,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "receipt": False,
         "lightroom": False,
         "constructivist": False,
+        "memphis": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

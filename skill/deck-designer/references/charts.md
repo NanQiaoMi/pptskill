@@ -184,6 +184,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 - `receipt` 比大小用画材 `receiptslips`（2–7 张，票多长数就多大），数个数用 `receiptcount`（白的算数，淡的不算），走到哪一步用 `receiptprint`（2–6 步，每步多打一行）；其余用普通图表，平涂。
 - `lightroom` 比大小用画材 `lightdoors`（2–7 扇，门多高数就多大），数个数用 `lightpanes`（开着的算数，关着的不算），走到哪一步用 `lightopening`（2–6 步，帘子一步比一步高）；其余用普通图表，平涂。
 - `constructivist` 比大小用画材 `cowedges`（2–7 根，楔子多高数就多大），数个数用 `cosplits`（劈开的算数，整块的不算），走到哪一步用 `codriving`（2–6 步，楔子一步比一步深）；其余用普通图表，平涂。
+- `memphis` 比大小用画材 `memphistowers`（2–7 块，积木多高数就多大），数个数用 `memphistiles`（有花纹的算数，没花纹的不算），走到哪一步用 `memphisstack`（2–6 步，一步叠一块）；其余用普通图表，平涂。
 - `riso-duotone` 每图最多 6 项，重点项印成蓝与珊瑚叠出的深色，其余项印珊瑚网点。
 - `swiss-data` 每张数据页左下角要写来源和口径。
 
