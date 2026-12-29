@@ -502,3 +502,13 @@ work/<deck>/
 
 不可以。发现问题时改 `storyboard.json`、SVG 或 deck-designer 脚本；vendor 升级通过
 替换固定版本完成，任何改动都会触发 attribution guard。
+
+## 11. 授权
+
+免费，可以商用，公开使用时请标注来源。
+
+- 设计模板（风格预设、说明、范例页和样例）：[CC BY 4.0](LICENSE-TEMPLATES)
+- 代码和其余文件：[MIT](LICENSE)
+- 什么时候要标注、怎么写、第三方内容：见 [NOTICE.md](NOTICE.md)
+
+> 模板：deck-designer / NanQiaoMi，https://github.com/NanQiaoMi/pptskill ，CC BY 4.0
