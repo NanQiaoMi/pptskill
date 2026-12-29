@@ -182,6 +182,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 - `pointillist` 比大小用画材 `dottrees`（2–7 棵，树冠上的点数就是数），数个数用 `dotflowers`（有颜色的算数，淡的不算），走到哪一步用 `dotsteps`（2–6 步，点越来越多，最后成形）；其余用普通图表，平涂。
 - `scanner` 比大小用画材 `scanbottles`（2–7 只，瓶子多高数就多大），数个数用 `scanthings`（看得见的算数，淡的不算），走到哪一步用 `scanbelt`（2–6 步，轮到的那只包看得见里面）；其余用普通图表，平涂。
 - `receipt` 比大小用画材 `receiptslips`（2–7 张，票多长数就多大），数个数用 `receiptcount`（白的算数，淡的不算），走到哪一步用 `receiptprint`（2–6 步，每步多打一行）；其余用普通图表，平涂。
+- `lightroom` 比大小用画材 `lightdoors`（2–7 扇，门多高数就多大），数个数用 `lightpanes`（开着的算数，关着的不算），走到哪一步用 `lightopening`（2–6 步，帘子一步比一步高）；其余用普通图表，平涂。
 - `riso-duotone` 每图最多 6 项，重点项印成蓝与珊瑚叠出的深色，其余项印珊瑚网点。
 - `swiss-data` 每张数据页左下角要写来源和口径。
 

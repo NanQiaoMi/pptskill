@@ -138,6 +138,7 @@ FLAGSHIP_NAMES = (
     "pointillist",
     "scanner",
     "receipt",
+    "lightroom",
 )
 
 LEGACY_NAMES = (
@@ -1722,6 +1723,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/receipt.md",
     },
+    "lightroom": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#FFC9AE",
+        "text": "#4B0A2C",
+        "muted": "#6E2440",
+        "accent": "#9C0F3C",
+        "surface": "#FFE7D9",
+        "border": "#8C3A54",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/lightroom.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2488,6 +2503,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "pointillist": False,
         "scanner": False,
         "receipt": False,
+        "lightroom": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,
