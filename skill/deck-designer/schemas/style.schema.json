@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "poweron": {
+              "type": "number"
+            },
             "unlock": {
               "type": "number"
             },
