@@ -1,0 +1,514 @@
+{
+  "schema_version": 1,
+  "deck": "m23-tenon-training",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-26T10:28:26Z",
+      "reviewer": "agent",
+      "notes": "M23 tenon 首轮；作者自评，打分前按截图和自动检查改过第 1、2、5、6、8、9、10 页",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m23/tn/training/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "tenon/cover-hero",
+        "02_incidents": "tenon/data-spotlight",
+        "03_why": "tenon/statement",
+        "04_five": "tenon/process-flow",
+        "05_canary": "tenon/data-spotlight",
+        "06_limits": null,
+        "07_rules": null,
+        "08_small": "tenon/big-kpi",
+        "09_order": null,
+        "10_practice": "tenon/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "红色榫头和标题同时到位"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边大半页是空的"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与副标题左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "76px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只在榫头、边条和一行字"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "没推到底，正是标题说的"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "木头与范例同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处一眼看懂"
+            }
+          },
+          "overall_note": "均分 5.00。优势：红色榫头和标题同时到位；短板：红色榫头和标题同时到位。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红色榫头和标题同时到位"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_incidents": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "62% 最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左边图例和数字之间略紧"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "图例与标题左对齐，销板是斜的"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "190、56、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色给 62% 和八根红销"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "空孔就是跳过的步骤，可以数"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "销板与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处能分清孔和销"
+            }
+          },
+          "overall_note": "均分 4.75。优势：62% 最先看到；短板：左边图例和数字之间略紧。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "62% 最先看到"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_why": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题最大"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "四周很空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只在榫头"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "少一条腿的凳子，不用解释"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "凳子与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题最大；短板：标题最大。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题最大"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_five": {
+          "archetype": "process-flow",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "一根长梁贯穿整页"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "梁上方略空，字挤在下面"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "五组字跟着梁斜下去，不在一条线上"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、36、26px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红色只在四处交接"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "五步就是五段"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "梁与范例一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "26px 的说明后排略小"
+            }
+          },
+          "overall_note": "均分 4.50。优势：一根长梁贯穿整页；短板：梁上方略空，字挤在下面。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "一根长梁贯穿整页"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_canary": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "红色一处比一处少"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "三件之间留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三件同大、同一条线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "64、56、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只在榫头和缝"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "露多少红就差多少流量"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "接口与封面一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：红色一处比一处少；短板：红色一处比一处少。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红色一处比一处少"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_limits": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "大柱子上三道红线先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边行距开阔"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三行左对齐，引线接到柱边"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、44、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只在三道线"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一行对一道线"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "木头与封面一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：大柱子上三道红线先看到；短板：大柱子上三道红线先看到。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "大柱子上三道红线先看到"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_rules": {
+          "archetype": "callout-focus",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "两道闩着、一道空着，差别明显"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "第二栏比旁边少一行"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三栏左边对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、44、26px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只在接口上"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "抽掉横木就是随时可以走"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "木头与封面一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "26px 的说明后排略小"
+            }
+          },
+          "overall_note": "均分 4.75。优势：两道闩着、一道空着，差别明显；短板：第二栏比旁边少一行。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "两道闩着、一道空着，差别明显"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_small": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "红色的 8 最大"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "四周留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "八处排成两行四列"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、56px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色给数字和榫头"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "八处一样，图有点重复"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "接口与封面一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：红色的 8 最大；短板：八处一样，图有点重复。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红色的 8 最大"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_order": {
+          "archetype": "callout-focus",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "红色的“先回滚”最大"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边开阔"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四行字左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "96、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色给三个字和榫头"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "退出来才看得见哪里高了"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面是同一处接口"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：红色的“先回滚”最大；短板：红色的“先回滚”最大。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红色的“先回滚”最大"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "10_practice": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题最亮"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边和上下都空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "深底只用这一次"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "拆开的一组，等人动手"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "斗拱与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题最亮；短板：标题最亮。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题最亮"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 10,
+        "passing_slides": 10,
+        "failing_slides": 0,
+        "deck_avg": 4.89,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

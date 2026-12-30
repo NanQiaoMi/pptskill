@@ -1,0 +1,558 @@
+{
+  "deck": "m17-colossus-launch",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "apple",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "声屿 Aria 让你在喧嚣里听清自己想听的声音。",
+      "content_units": [
+        "u10"
+      ],
+      "fit_reason": "一只耳机大到页面装不下，名字写在它的壳上。",
+      "content": {
+        "headline": "声屿 Aria",
+        "support": [
+          "听清自己想听的声音"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "support"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "support",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "停两秒再开口。只说一句：今天从头到尾，只讲这一只耳机。",
+      "copy": {
+        "headline": "声屿 Aria",
+        "hero": "声屿 Aria",
+        "support": [
+          "听清自己想听的声音"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "声屿 Aria",
+        "feeling": "好奇",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一只耳机大到页面装不下，名字写在它的壳上"
+      }
+    },
+    {
+      "id": "02_commute",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "通勤者每天 72 分钟，车厢噪声 75–85 分贝。",
+      "content_units": [
+        "u02",
+        "u03"
+      ],
+      "fit_reason": "凑到耳塞正面看，七十二个出音孔就是七十二分钟。",
+      "content": {
+        "headline": "每天泡在噪声里",
+        "support": [
+          "分钟，泡在车厢里",
+          "75–85 分贝，像吸尘器"
+        ]
+      },
+      "hierarchy": [
+        "metric",
+        "noise",
+        "headline"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "noise",
+            "role": "secondary"
+          },
+          {
+            "id": "headline",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "请观众回想今天早上的车厢。相当于站在一台吸尘器旁边，一站就是 72 分钟。",
+      "copy": {
+        "headline": "每天泡在噪声里",
+        "hero": "72",
+        "support": [
+          "分钟，泡在车厢里",
+          "75–85 分贝，像吸尘器"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "72",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "凑到耳塞正面看，七十二个出音孔就是七十二分钟"
+      }
+    },
+    {
+      "id": "03_volume",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "58% 的通勤用户习惯把音量开到 70% 以上。",
+      "content_units": [
+        "u04"
+      ],
+      "fit_reason": "一刀切开耳机，黄的那块占整只的 58%。",
+      "content": {
+        "headline": "一半多的人，越开越响",
+        "support": [
+          "习惯把音量开到 70% 以上",
+          "其余的人，没开这么响"
+        ]
+      },
+      "hierarchy": [
+        "share-diagram",
+        "rest-diagram",
+        "headline"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "share-diagram",
+            "role": "hero"
+          },
+          {
+            "id": "rest-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "headline",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "这不是喜欢大声，是被环境逼的。",
+      "copy": {
+        "headline": "一半多的人，越开越响",
+        "hero": "58%",
+        "support": [
+          "习惯把音量开到 70% 以上",
+          "其余的人，没开这么响"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "58%",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一刀切开耳机，黄的那块占整只的 58%"
+      }
+    },
+    {
+      "id": "04_claim",
+      "role": "content",
+      "archetype": "statement",
+      "message": "我们想做一副让你不需要调大音量的耳机。",
+      "content_units": [
+        "u05",
+        "u06"
+      ],
+      "fit_reason": "贴到耳机柄上看，整页只剩安静的奶白。",
+      "content": {
+        "headline": "不需要调大音量",
+        "support": [
+          "我们不想再做一副“更响”的耳机"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "support"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "support",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "全场最慢的一句，说完停三秒。",
+      "copy": {
+        "headline": "不需要调大音量",
+        "hero": "不需要调大音量",
+        "support": [
+          "我们不想再做一副“更响”的耳机"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "不需要调大音量",
+        "feeling": "权威",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "type-art",
+        "job": "贴到耳机柄上看，整页只剩安静的奶白"
+      }
+    },
+    {
+      "id": "05_reveal",
+      "role": "content",
+      "archetype": "diagram-topology",
+      "message": "自适应降噪最高 52 分贝，配合安静音量提醒。",
+      "content_units": [
+        "u07"
+      ],
+      "fit_reason": "一对耳机完整登场，两边的声波到耳塞口就停住。",
+      "content": {
+        "headline": "先挡住噪声，再说音量",
+        "support": [
+          "分贝，最高降噪",
+          "安静音量提醒：过了 70%，先降噪，再建议你调低",
+          "每秒采样环境声 4,800 次"
+        ]
+      },
+      "hierarchy": [
+        "metric",
+        "stem-diagram",
+        "reminder",
+        "headline",
+        "support"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "stem-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "reminder",
+            "role": "supporting"
+          },
+          {
+            "id": "headline",
+            "role": "supporting"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "全场唯一一次完整揭示。52 分贝是地铁场景下的最高降噪深度。耳机外形是示意，正式发布时换成实物。",
+      "copy": {
+        "headline": "先挡住噪声，再说音量",
+        "hero": "52",
+        "support": [
+          "分贝，最高降噪",
+          "安静音量提醒：过了 70%，先降噪，再建议你调低",
+          "每秒采样环境声 4,800 次"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "52",
+        "feeling": "震撼",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一对耳机完整登场，两边的声波到耳塞口就停住"
+      }
+    },
+    {
+      "id": "06_battery",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "单次 11 小时，配合充电盒总计 40 小时。",
+      "content_units": [
+        "u07"
+      ],
+      "fit_reason": "打开的充电盒切成两块，黄的那块正好是四十分之十一。",
+      "content": {
+        "headline": "带上盒子，一共 40 小时",
+        "support": [
+          "小时，单次能听",
+          "充 10 分钟，能听 3 小时"
+        ]
+      },
+      "hierarchy": [
+        "buds-diagram",
+        "case-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "buds-diagram",
+            "role": "hero"
+          },
+          {
+            "id": "case-diagram",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "单次 11 小时是开着降噪测的。",
+      "copy": {
+        "headline": "带上盒子，一共 40 小时",
+        "hero": "11",
+        "support": [
+          "小时，单次能听",
+          "充 10 分钟，能听 3 小时"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "11",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "打开的充电盒切成两块，黄的那块正好是四十分之十一"
+      }
+    },
+    {
+      "id": "07_light",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "单耳 4.6 克，比上一代轻 18%，外壳 65% 是再生塑料。",
+      "content_units": [
+        "u07"
+      ],
+      "fit_reason": "耳机柄切掉一截，切掉的面积就是少掉的 18%。",
+      "content": {
+        "headline": "比上一代，轻了一截",
+        "support": [
+          "克，单耳",
+          "轻 18%，和上一代比",
+          "外壳 65% 是再生塑料"
+        ]
+      },
+      "hierarchy": [
+        "weight-diagram",
+        "less",
+        "headline"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "weight-diagram",
+            "role": "hero"
+          },
+          {
+            "id": "less",
+            "role": "secondary"
+          },
+          {
+            "id": "headline",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "这一截是用面积表示重量，不是真的变短。",
+      "copy": {
+        "headline": "比上一代，轻了一截",
+        "hero": "4.6",
+        "support": [
+          "克，单耳",
+          "轻 18%，和上一代比",
+          "外壳 65% 是再生塑料"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "4.6",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "耳机柄切掉一截，切掉的面积就是少掉的 18%"
+      }
+    },
+    {
+      "id": "08_result",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "200 名通勤者四周，平均收听音量下降 23%。",
+      "content_units": [
+        "u08"
+      ],
+      "fit_reason": "往出音口里看，声音像水位一样退下去 23%。",
+      "content": {
+        "headline": "音量，自己降了下来",
+        "support": [
+          "200 名通勤者内测四周，平均收听音量下降"
+        ]
+      },
+      "hierarchy": [
+        "metric",
+        "headline",
+        "support"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "这是全场最重要的证据。不是我们让他们调低，是他们自己调低的。",
+      "copy": {
+        "headline": "音量，自己降了下来",
+        "hero": "23%",
+        "support": [
+          "200 名通勤者内测四周，平均收听音量下降"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "23%",
+        "feeling": "释然",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "往出音口里看，声音像水位一样退下去 23%"
+      }
+    },
+    {
+      "id": "09_price",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "售价 899 元，首发两周内 799 元，5 月 20 日开售。",
+      "content_units": [
+        "u09",
+        "u10"
+      ],
+      "fit_reason": "又回到封面那只耳机，转过身来，壳上写的是价格。",
+      "content": {
+        "headline": "5 月 20 日",
+        "support": [
+          "799 元，首发两周内",
+          "之后 899 元",
+          "雾白、岩灰、海盐蓝",
+          "官方商城与线下门店开售"
+        ],
+        "cta": "官方商城与线下门店开售"
+      },
+      "hierarchy": [
+        "price",
+        "color-diagram",
+        "headline"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "price",
+            "role": "hero"
+          },
+          {
+            "id": "color-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "headline",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "愿你在城市的喧嚣里，也能听清自己想听的声音。",
+      "copy": {
+        "headline": "5 月 20 日",
+        "hero": "799",
+        "support": [
+          "799 元，首发两周内",
+          "之后 899 元",
+          "雾白、岩灰、海盐蓝",
+          "官方商城与线下门店开售"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "799",
+        "feeling": "温暖",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "又回到封面那只耳机，转过身来，壳上写的是价格"
+      }
+    }
+  ]
+}

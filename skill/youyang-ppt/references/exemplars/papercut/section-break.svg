@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="section" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7B731"/>
+<g id="leaf-diagram" data-pptx-bounds="466 130 700 530"><path d="M467 650.8L515.5 659.4L615.3 665.2L668.5 667.8L741.7 654.6L826.7 626.9L920.5 578L992.1 510.2L1016.4 470.3L1064.5 399.3L1092.5 336.4L1130.9 247.5L1162.9 163.9L1130.7 154L1076.6 152.2L975.7 155.2L925.9 160.4L833.7 181.5L732.4 213L676.1 236.1L643.3 258.1L608.5 289.8L575.3 345L538.1 442.5L521.7 487.1L496.1 549.6L470.7 639.7ZM511.5 613.8L1126 183.7L520.2 626ZM614.8 527.8L661.9 370L646.8 507.3ZM634.5 555.4L799 562.1L664.3 531.7ZM720.6 452.2L757.2 262.6L752.7 431.8ZM740.3 479.9L931.5 506.8L770.1 456.2ZM826.4 376.7L867.7 210.8L858.5 356.2ZM846.1 404.4L1016.4 419.2L875.9 380.7ZM932.2 301.2L981.4 191.1L964.3 280.7ZM951.9 328.8L1072 318.1L981.7 305.1Z" fill="#1F6A4B" fill-rule="evenodd"/></g>
+<g id="number" data-pptx-bounds="72 84 240 60"><text x="72" y="126" font-size="26" font-weight="700" fill="#1B2742">第一部分</text></g>
+<g id="headline" data-pptx-bounds="72 222 380 236"><text x="72" y="312" font-size="88" font-weight="900" fill="#1B2742">树荫</text>
+<text x="72" y="424" font-size="88" font-weight="900" fill="#1B2742">去哪了</text></g>
+</svg>

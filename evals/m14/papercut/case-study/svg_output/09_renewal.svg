@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="ending" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7B731"/>
+<g id="deals-diagram" data-pptx-bounds="616 120 600 470"><path d="M619.3 131.4L796.9 130.4L797 530L624.2 530ZM649.9 181.7L737.8 181.2L737.2 191L651 191ZM649.7 217.6L770 218.6L769.8 227L650.2 227ZM650.7 253.6L756.4 253.5L755.8 263L650.1 263ZM709.4 466.7L770.8 465.4L770.3 475L709.4 475ZM830.7 128.2L1005 127.2L1002.6 530L826.4 530ZM856 181.6L945.1 182.5L944.6 191L856.9 191ZM856.7 218.7L976.8 217.8L976.2 227L856.7 227ZM855.4 254L961 253.9L961.5 263L856 263ZM915.2 466.8L976.6 466.4L976.4 475L915.1 475Z" fill="#1F6A4B" fill-rule="evenodd"/>
+<path d="M1034 132L1184 130L1184 326.8L1116.5 335.8L1052 332.8L1034 332.8ZM1036 357.2L1053.8 354.5L1118.6 351.8L1184.6 336.8L1212 517.9L1063.2 537.3ZM1058.9 181.6L1133.6 179.9L1133.1 189.7L1057.8 189.7ZM1057.3 216L1160.9 215.5L1160.4 224.8L1058.6 224.8ZM1058.1 250.6L1147.5 250.2L1147.5 259.9L1057.7 259.9ZM1128.8 467.7L1178.1 459.7L1181.2 468.5L1130.2 476.3Z" fill="#FBF1DE" fill-rule="evenodd"/></g>
+<g id="headline" data-pptx-bounds="72 84 520 220"><text x="72" y="170" font-size="72" font-weight="900" fill="#1B2742">要走的三家，</text>
+<text x="72" y="268" font-size="72" font-weight="900" fill="#1B2742">两家续约了</text></g>
+<g id="quote" data-pptx-bounds="56 330 536 150"><text x="58" y="376" font-size="28" font-weight="700" fill="#1B2742">“现在新人第一天下午就能上岗”</text>
+<text x="72" y="422" font-size="24" font-weight="500" fill="#1B2742">周岚 · 禾川运营总监</text></g>
+<g id="next" data-pptx-bounds="72 560 520 100"><text x="72" y="600" font-size="28" font-weight="700" fill="#1B2742">下一步</text>
+<text x="72" y="642" font-size="24" font-weight="500" fill="#1B2742">2027 年，把同一套系统接入退货入库</text></g>
+</svg>

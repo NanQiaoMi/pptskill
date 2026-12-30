@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m25-still-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-27T04:34:57Z",
+      "reviewer": "agent",
+      "notes": "M25 still 首轮；作者自评，画的时候按截图和自动检查改过",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m25/wt/still/work/m25/still/case/meeting-notes/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "still/cover-hero",
+        "02_drop": "still/big-kpi",
+        "03_cause": null,
+        "04_price": "still/two-column-compare",
+        "05_sync": "still/big-kpi",
+        "06_todo": null,
+        "07_close": "still/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "红瓶最高也最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上面一大片空墙"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "80px 一行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有一件是红的"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四件东西就是四件事"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "器物与范例同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处一眼看出一排四件"
+            }
+          },
+          "overall_note": "均分 5.00。优势：红瓶最高也最先看到；短板：红瓶最高也最先看到。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红瓶最高也最先看到"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 先看到，再看到最下面一排空位"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "架子排得满，右边不太透气"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "架子上下与文字对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "杯子和木头都很淡，红只给数字"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "一百只空了九只，数得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "木架与范例一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "杯子小，后排只看得出一排少了"
+            }
+          },
+          "overall_note": "均分 4.50。优势：9% 先看到，再看到最下面一排空位；短板：架子排得满，右边不太透气。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 先看到，再看到最下面一排空位"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "5,400 和矮罐一起先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "桌面和墙都空得开"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "右边四行说明浮在半空，和器物不对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "72、56、26px，说明后排略小"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红只给少掉的那件"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "高度就是人数，只剩一半"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "影子方向与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处看得清高矮"
+            }
+          },
+          "overall_note": "均分 4.75。优势：5,400 和矮罐一起先看到；短板：右边四行说明浮在半空，和器物不对齐。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "5,400 和矮罐一起先看到"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "1.8% 和红壶都是红的，分量接近"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左边五行字偏满"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四层架子等距，屏号对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "112、56、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红给转化率和价格所在的那一层"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "第一层留了空位，第四层才是价格；要读屏号才懂"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "木板与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处看得清在最下面一层"
+            }
+          },
+          "overall_note": "均分 4.62。优势：四层架子等距，屏号对齐；短板：1.8% 和红壶都是红的，分量接近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.8% 和红壶都是红的，分量接近"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 最先看到，随后是没盖的壶"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "图文之间留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三段左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给数字"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "盖子比壶口大一圈，扣不上"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "壶与范例同一只"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：46 最先看到，随后是没盖的壶；短板：46 最先看到，随后是没盖的壶。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 最先看到，随后是没盖的壶"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四人并列，没有特别突出的"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "四格之间宽松"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "两行两列对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、44、26px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红给一件和两个最急的日期"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一人一件，讲得通"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "木板与器物和范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "人名与日期清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：四格之间宽松；短板：四人并列，没有特别突出的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四人并列，没有特别突出的"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "窗光和四件东西先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边留白足"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "窗光色只有一块"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "窗光在后面，器物却从左前方受光，细看不合理"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例结尾同一种夜色"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：窗光和四件东西先看到；短板：窗光在后面，器物却从左前方受光，细看不合理。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "窗光和四件东西先看到"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.8,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

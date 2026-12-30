@@ -1,0 +1,729 @@
+{
+  "schema_version": 1,
+  "deck": "m16-stitch-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-25T02:05:57Z",
+      "reviewer": "agent",
+      "notes": "M16 stitch 第一轮；作者自评",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/wt/stitch/work/m16/stitch/notes/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "stitch/cover-hero",
+        "02_dau": "stitch/big-kpi",
+        "03_checkin": null,
+        "04_paying": "stitch/data-spotlight",
+        "05_ab-test": "stitch/two-column-compare",
+        "06_sync": "stitch/data-spotlight",
+        "07_todos": null
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题和外套一左一右，先看到破洞再看到那根线"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左下只有一根走线，空得舒服"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题和副题左对齐，走线随意"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "104 和 28px 两级，副题分两行"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "砖红只在“四个人补”和正在补的那根线"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "破了三处的外套一眼认得出，圈住的洞就是先补的那个"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "洞、走线、针在这页定下意思"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题和外套远看都清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：标题和外套一左一右，先看到破洞再看到那根线；短板：标题和副题左对齐，走线随意。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题和外套一左一右，先看到破洞再看到那根线"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_dau": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 最大，砖红圈是第二眼"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "数字和布之间留了一段，标题离数字偏近"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "二十列五行对齐，布比标题缩进 30px"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "150、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "砖红在 9% 和圈住的洞，说的是同一件事"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "少掉的九针正好是一个洞；洞在藏蓝布上清楚"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "叉和洞的意思同规范"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "叉和数字远看都有分量"
+            }
+          },
+          "overall_note": "均分 4.50。优势：9% 最大，砖红圈是第二眼；短板：数字和布之间留了一段，标题离数字偏近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 最大，砖红圈是第二眼"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_checkin": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "两块布先看到，5,400 其次"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右栏偏窄，下半略空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两块布同高同宽，数字各对各的布，右栏线头没有对齐物"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "64、50、26px 三级，主数字比标题大得不多"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "砖红只给 5,400"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "上半截只剩针眼，少了一半不用算；线头表示猜测，要读字才懂"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "叉、针眼和第 2 页同一套"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚，右栏说明偏小"
+            }
+          },
+          "overall_note": "均分 4.25。优势：叉、针眼和第 2 页同一套；短板：两块布先看到，5,400 其次。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "两块布先看到，5,400 其次"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_paying": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1.8% 最大，张开的口子第二眼"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "数字和标题之间偏紧，布下面松"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两个数字各压在第 1 针和第 30 针上方"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "100、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "砖红只给 1.8%"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "缝到一半的衣缝张着口，差多少看得见，是全套最好的一张图"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "针和线同封面，缝线换成了斜针脚"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远看就是一条没缝完的口子"
+            }
+          },
+          "overall_note": "均分 4.75。优势：1.8% 最大，张开的口子第二眼；短板：数字和标题之间偏紧，布下面松。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.8% 最大，张开的口子第二眼"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_ab-test": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "“两周”最大，两条布同样抢眼"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左右各一条布加一段字，方案 A 上方空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两条布同高，价格一底一顶正好相反"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "130、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "砖红有三处：方案 B、价格、两周，都指向要试的那件事，略多"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "价格补丁位置一上一下，差别直接；布条像页面要靠注脚点明"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "补丁锁边同规范，灰线条是新增元素"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "大字清楚，说明偏小"
+            }
+          },
+          "overall_note": "均分 4.12。优势：130、50、26px 三级；短板：“两周”最大，两条布同样抢眼。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "“两周”最大，两条布同样抢眼"
+          },
+          "page_avg": 4.12,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_sync": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 和满布的洞最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "大小两块布之间留得开"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "洞有意排得不齐，两块布底边没有对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "120、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "砖红只给 46"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "四十六个洞对十个洞，像被虫蛀，数得出来；洞形状偏雷同"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "一个洞一条投诉，和“洞=问题”一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "疏密远看就分得出"
+            }
+          },
+          "overall_note": "均分 4.38。优势：46 和满布的洞最先看到；短板：洞有意排得不齐，两块布底边没有对齐。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 和满布的洞最先看到"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_todos": {
+          "archetype": "summary-takeaways",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四块补丁同样重，没有唯一焦点，这是清单页"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "补丁里外留白均匀，内容是全套最多的一页"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "四块等宽等距，线头和补丁没有一一对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "50、46、26px 三级，标题和日期差不多大"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "砖红在日期和缝线，四处都一样"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "针还连着线就是没做完，线头是没定，两种状态分得清"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "补丁、针、线头都和前面同一意思"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "日期清楚，任务要走近读"
+            }
+          },
+          "overall_note": "均分 4.25。优势：50、46、26px 三级，标题和日期差不多大；短板：四块补丁同样重，没有唯一焦点，这是清单页。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四块补丁同样重，没有唯一焦点，这是清单页"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.45,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    },
+    {
+      "round": 2,
+      "timestamp": "2026-12-25T02:15:03Z",
+      "reviewer": "agent",
+      "notes": "M16 stitch 第一轮；作者自评",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/wt/stitch/work/m16/stitch/notes/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "stitch/cover-hero",
+        "02_dau": "stitch/big-kpi",
+        "03_checkin": null,
+        "04_paying": "stitch/data-spotlight",
+        "05_ab-test": "stitch/two-column-compare",
+        "06_sync": "stitch/data-spotlight",
+        "07_todos": null
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题和外套一左一右，先看到破洞再看到那根线"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左下只有一根走线，空得舒服"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题和副题左对齐，走线随意"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "104 和 28px 两级，副题分两行"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "砖红只在“四个人补”和正在补的那根线"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "破了三处的外套一眼认得出，圈住的洞就是先补的那个"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "洞、走线、针在这页定下意思"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题和外套远看都清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：标题和外套一左一右，先看到破洞再看到那根线；短板：标题和副题左对齐，走线随意。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题和外套一左一右，先看到破洞再看到那根线"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_dau": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 最大，砖红圈是第二眼"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "数字和布之间留了一段，标题离数字偏近"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "二十列五行对齐，布比标题缩进 30px"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "150、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "砖红在 9% 和圈住的洞，说的是同一件事"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "少掉的九针正好是一个洞；洞在藏蓝布上清楚"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "叉和洞的意思同规范"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "叉和数字远看都有分量"
+            }
+          },
+          "overall_note": "均分 4.50。优势：9% 最大，砖红圈是第二眼；短板：数字和布之间留了一段，标题离数字偏近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 最大，砖红圈是第二眼"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_checkin": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "两块布先看到，5,400 其次"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右栏偏窄，下半略空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两块布同高同宽，数字各对各的布，右栏线头没有对齐物"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "64、50、26px 三级，主数字比标题大得不多"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "砖红只给 5,400"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "上半截只剩针眼，少了一半不用算；线头表示猜测，要读字才懂"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "叉、针眼和第 2 页同一套"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚，右栏说明偏小"
+            }
+          },
+          "overall_note": "均分 4.25。优势：叉、针眼和第 2 页同一套；短板：两块布先看到，5,400 其次。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "两块布先看到，5,400 其次"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_paying": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1.8% 最大，张开的口子第二眼"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "数字和标题之间偏紧，布下面松"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两个数字各压在第 1 针和第 30 针上方"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "100、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "砖红只给 1.8%"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "缝到一半的衣缝张着口，差多少看得见，是全套最好的一张图"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "针和线同封面，缝线换成了斜针脚"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远看就是一条没缝完的口子"
+            }
+          },
+          "overall_note": "均分 4.75。优势：1.8% 最大，张开的口子第二眼；短板：数字和标题之间偏紧，布下面松。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.8% 最大，张开的口子第二眼"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_ab-test": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "“两周”最大，两条布同样抢眼"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左右各一条布加一段字，方案 A 上方空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两条布同高，价格一底一顶正好相反"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "130、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "砖红只在要试的那块价格补丁和“两周”上"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "价格补丁位置一上一下，差别直接；布条像页面要靠注脚点明"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "补丁锁边同规范，灰线条是新增元素"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "大字清楚，说明偏小"
+            }
+          },
+          "overall_note": "均分 4.12。优势：130、50、26px 三级；短板：“两周”最大，两条布同样抢眼。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "“两周”最大，两条布同样抢眼"
+          },
+          "page_avg": 4.12,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_sync": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 和满布的洞最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "大小两块布之间留得开"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "洞有意排得不齐，两块布底边没有对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "120、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "砖红只给 46"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "四十六个洞对十个洞，像被虫蛀，数得出来；洞形状偏雷同"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "一个洞一条投诉，和“洞=问题”一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "疏密远看就分得出"
+            }
+          },
+          "overall_note": "均分 4.38。优势：46 和满布的洞最先看到；短板：洞有意排得不齐，两块布底边没有对齐。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 和满布的洞最先看到"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_todos": {
+          "archetype": "summary-takeaways",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四块补丁同样重，没有唯一焦点，这是清单页"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "补丁里外留白均匀，内容是全套最多的一页"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "四块等宽等距，线头和补丁没有一一对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "50、46、26px 三级，标题和日期差不多大"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "砖红在日期和缝线，四处都一样"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "针还连着线就是没做完，线头是没定，两种状态分得清"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "补丁、针、线头都和前面同一意思"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "日期清楚，任务要走近读"
+            }
+          },
+          "overall_note": "均分 4.25。优势：50、46、26px 三级，标题和日期差不多大；短板：四块补丁同样重，没有唯一焦点，这是清单页。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四块补丁同样重，没有唯一焦点，这是清单页"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.45,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0F6152"/>
+<g id="headline" data-pptx-bounds="57 47 721 72"><text x="60" y="100" font-size="56" font-weight="900" fill="#FFF4DC" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">拨到第四颗，才看见价格</text></g>
+<g id="rate" data-pptx-bounds="57 134 364 198"><text x="60" y="228" font-size="100" font-weight="900" fill="#FFD054" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">1.8%</text>
+<text x="64" y="282" font-size="28" font-weight="700" fill="#FFF4DC" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">付费转化率，行业约 3%</text>
+<text x="64" y="322" font-size="28" font-weight="500" fill="#FFF4DC" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">付费会员 2,870 人</text></g>
+<g id="after" data-pptx-bounds="557 170 365 78"><text x="560" y="196" font-size="28" font-weight="900" fill="#FFF4DC" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">方案 B：价格放第一屏</text>
+<text x="560" y="238" font-size="28" font-weight="500" fill="#FFF4DC" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">做 A/B，跑两周，看转化</text></g>
+<g id="before" data-pptx-bounds="557 278 428 36"><text x="560" y="304" font-size="28" font-weight="500" fill="#FFF4DC" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">也有人担心：直接放会吓跑人</text></g>
+<g id="screens-diagram" data-pptx-bounds="0 372 1280 344"><path d="M20 536L1260 536L1260 552L20 552Z" fill="#C9A15C"/>
+<path d="M20 546L1260 546L1260 552L20 552Z" fill="#8E6A33"/>
+<path d="M48 540L62.2 507.5L90.5 463.4L121.2 431L142.4 424L189.6 424L210.8 431L241.5 463.4L269.8 507.5L284 540L269.8 572.5L241.5 616.6L210.8 649L189.6 656L142.4 656L121.2 649L90.5 616.6L62.2 572.5ZM364 540L378.2 507.5L406.5 463.4L437.2 431L458.4 424L505.6 424L526.8 431L557.5 463.4L585.8 507.5L600 540L585.8 572.5L557.5 616.6L526.8 649L505.6 656L458.4 656L437.2 649L406.5 616.6L378.2 572.5ZM680 540L694.2 507.5L722.5 463.4L753.2 431L774.4 424L821.6 424L842.8 431L873.5 463.4L901.8 507.5L916 540L901.8 572.5L873.5 616.6L842.8 649L821.6 656L774.4 656L753.2 649L722.5 616.6L694.2 572.5Z" fill="#E3BE86"/>
+<path d="M276.9 556.2L269.8 572.5L241.5 616.6L210.8 649L189.6 656L142.4 656L121.2 649L90.5 616.6L62.2 572.5L55.1 556.2L276.9 556.2ZM592.9 556.2L585.8 572.5L557.5 616.6L526.8 649L505.6 656L458.4 656L437.2 649L406.5 616.6L378.2 572.5L371.1 556.2L592.9 556.2ZM908.9 556.2L901.8 572.5L873.5 616.6L842.8 649L821.6 656L774.4 656L753.2 649L722.5 616.6L694.2 572.5L687.1 556.2L908.9 556.2Z" fill="#B98B4E"/>
+<path d="M99.9 495.9L103.6 488.7L114.8 476.9L129.2 464.8L142.4 456.5L155.8 453.1L170.9 452.3L183.5 453.6L189.6 456.5L187 461.9L178.2 469.7L166.3 477.8L154.2 484.3L139.7 489.6L122.2 494.3L107.1 497ZM415.9 495.9L419.6 488.7L430.8 476.9L445.2 464.8L458.4 456.5L471.8 453.1L486.9 452.3L499.5 453.6L505.6 456.5L503 461.9L494.2 469.7L482.3 477.8L470.2 484.3L455.7 489.6L438.2 494.3L423.1 497ZM731.9 495.9L735.6 488.7L746.8 476.9L761.2 464.8L774.4 456.5L787.8 453.1L802.9 452.3L815.5 453.6L821.6 456.5L819 461.9L810.2 469.7L798.3 477.8L786.2 484.3L771.7 489.6L754.2 494.3L739.1 497Z" fill="#F8E2BB"/>
+<path d="M996 540L1010.2 507.5L1038.5 463.4L1069.2 431L1090.4 424L1137.6 424L1158.8 431L1189.5 463.4L1217.8 507.5L1232 540L1217.8 572.5L1189.5 616.6L1158.8 649L1137.6 656L1090.4 656L1069.2 649L1038.5 616.6L1010.2 572.5Z" fill="#E8432E"/>
+<path d="M1224.9 556.2L1217.8 572.5L1189.5 616.6L1158.8 649L1137.6 656L1090.4 656L1069.2 649L1038.5 616.6L1010.2 572.5L1003.1 556.2L1224.9 556.2Z" fill="#AE2417"/>
+<path d="M1047.9 495.9L1051.6 488.7L1062.8 476.9L1077.2 464.8L1090.4 456.5L1103.8 453.1L1118.9 452.3L1131.5 453.6L1137.6 456.5L1135 461.9L1126.2 469.7L1114.3 477.8L1102.2 484.3L1087.7 489.6L1070.2 494.3L1055.1 497Z" fill="#FF9A7E"/>
+<path d="M1040 518L1188 518L1188 570L1040 570Z" fill="#FFFFFF"/>
+<path d="M1040 564L1188 564L1188 570L1040 570Z" fill="#083B31"/>
+<text x="1114" y="554" font-size="30" font-weight="900" fill="#8E1C10" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">价格在这</text>
+<text x="166" y="692" font-size="24" font-weight="700" fill="#FFF4DC" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">第 1 屏</text>
+<text x="482" y="692" font-size="24" font-weight="700" fill="#FFF4DC" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">第 2 屏</text>
+<text x="798" y="692" font-size="24" font-weight="700" fill="#FFF4DC" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">第 3 屏</text>
+<text x="1114" y="692" font-size="24" font-weight="700" fill="#FFF4DC" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">第 4 屏</text></g>
+</svg>

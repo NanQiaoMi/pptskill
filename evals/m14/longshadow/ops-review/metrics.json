@@ -1,0 +1,94 @@
+{
+  "metrics_version": 1,
+  "case": "ops-review",
+  "deck": "ops-review",
+  "pipeline_sha": "872e15d",
+  "style": "长影",
+  "structure": {
+    "slide_count": 9,
+    "in_brief_range": true,
+    "storyboard_errors": 0,
+    "distinct_archetypes": 7,
+    "diversity_ratio": 0.78,
+    "diversity_floor_met": true,
+    "max_same_archetype_run": 1,
+    "density_counts": {
+      "anchor": 3,
+      "breathing": 4,
+      "dense": 2
+    },
+    "max_dense_run": 1,
+    "headlines_over_limit": []
+  },
+  "content": {
+    "screen_source": "svg",
+    "must_keep": {
+      "total": 7,
+      "covered": 7,
+      "rate": 1.0,
+      "items": [
+        {
+          "item": "Q3 总营收 1.86 亿元，同比增长 14.2%，目标完成率 90.7%",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 1.0
+        },
+        {
+          "item": "堂食同店销售额同比下降 6.8%",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 1.0
+        },
+        {
+          "item": "外卖占比 34.1%，同比 +31.5%；小程序自提同比 +48.2%",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 1.0
+        },
+        {
+          "item": "末位 38 家直营门店日均 146 杯，合计亏损 1,240 万元",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 1.0
+        },
+        {
+          "item": "30 天复购率从 34% 降到 29%",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 1.0
+        },
+        {
+          "item": "Q4 三项行动：改造 38 家低效门店、两周上新拉复购、重谈外卖佣金",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 0.74
+        },
+        {
+          "item": "需董事会决策：暂停新开直营门店，批准 2,800 万元改造预算",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 1.0
+        }
+      ]
+    },
+    "number_trace": {
+      "total": 40,
+      "traced": 40,
+      "rate": 1.0,
+      "untraced": []
+    },
+    "archetype_fit_flags": []
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 0,
+    "by_code": {}
+  },
+  "visual_review": {
+    "passed": true,
+    "deck_avg": 4.39,
+    "first_round_deck_avg": 4.39,
+    "rounds": 1,
+    "min_dimension_score": 3
+  }
+}

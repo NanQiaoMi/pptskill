@@ -1,0 +1,496 @@
+{
+  "deck": "m25-movement-meeting-notes",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "claude",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "本周产品会：日活下滑，四项行动。",
+      "content_units": [
+        "u03",
+        "u16"
+      ],
+      "fit_reason": "夹板上空着四个孔，四颗螺丝还躺在外面。",
+      "content": {
+        "headline": "走慢了，先拧四颗螺丝",
+        "support": [
+          "周三产品会纪要",
+          "日活下滑与四项行动"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "subtitle"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default",
+        "why": "开场"
+      },
+      "notes": "这周日活掉了，原因找到了，会上定了四项行动。",
+      "copy": {
+        "headline": "走慢了，先拧四颗螺丝",
+        "hero": "四颗螺丝",
+        "support": [
+          "周三产品会纪要",
+          "日活下滑与四项行动"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "四颗螺丝",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "夹板上空着四个孔，四颗螺丝还躺在外面"
+      }
+    },
+    {
+      "id": "02_drop",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "日活 3.2 万，比前一周掉了 9%，主要在安卓。",
+      "content_units": [
+        "u03"
+      ],
+      "fit_reason": "一百个齿的大轮，缺了九个齿。",
+      "content": {
+        "headline": "日活掉了，只剩 3.2 万",
+        "support": [
+          "主要在安卓，iOS 基本持平"
+        ]
+      },
+      "hierarchy": [
+        "number",
+        "headline",
+        "detail",
+        "wheel-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "number",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "detail",
+            "role": "supporting"
+          },
+          {
+            "id": "wheel-diagram",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "先看掉了多少"
+      },
+      "notes": "一齿是前一周的百分之一，缺口就是掉的那部分。",
+      "copy": {
+        "headline": "日活掉了，只剩 3.2 万",
+        "hero": "9%",
+        "support": [
+          "主要在安卓，iOS 基本持平"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "9%",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一百个齿的大轮，缺了九个齿"
+      }
+    },
+    {
+      "id": "03_cause",
+      "role": "content",
+      "archetype": "before-after",
+      "message": "4.8 版把打卡入口挪进二级菜单，打卡人数从 1.1 万降到约 5,400。",
+      "content_units": [
+        "u04",
+        "u05",
+        "u06",
+        "u07"
+      ],
+      "fit_reason": "一只 110 齿的轮，换成了 54 齿的。",
+      "content": {
+        "headline": "打卡入口往里挪，人少了一半",
+        "support": [
+          "1.1 万人：入口在首页",
+          "约 5,400 人：4.8 版挪进二级菜单",
+          "当时挪走，是因为首页太挤；下周单独开会谈改版",
+          "同期竞品也有活动，大家认为影响小一些"
+        ]
+      },
+      "hierarchy": [
+        "after",
+        "headline",
+        "before-diagram",
+        "after-diagram",
+        "before",
+        "detail"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "after",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "before-diagram",
+            "role": "supporting"
+          },
+          {
+            "id": "after-diagram",
+            "role": "supporting"
+          },
+          {
+            "id": "before",
+            "role": "supporting"
+          },
+          {
+            "id": "detail",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "说主要原因"
+      },
+      "notes": "一齿是一百人，挪进去以后轮子小了一半。",
+      "copy": {
+        "headline": "打卡入口往里挪，人少了一半",
+        "hero": "5,400",
+        "support": [
+          "1.1 万人：入口在首页",
+          "约 5,400 人：4.8 版挪进二级菜单",
+          "当时挪走，是因为首页太挤；下周单独开会谈改版",
+          "同期竞品也有活动，大家认为影响小一些"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "5,400",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一只 110 齿的轮，换成了 54 齿的"
+      }
+    },
+    {
+      "id": "04_price",
+      "role": "content",
+      "archetype": "two-column-compare",
+      "message": "价格要划 4 屏才看到；决定做 A/B，方案 B 价格放第一屏，跑两周。",
+      "content_units": [
+        "u08",
+        "u09",
+        "u10",
+        "u11"
+      ],
+      "fit_reason": "价格是第四只轮，要传过前三只才到；方案 B 只有一只。",
+      "content": {
+        "headline": "价格藏在第四屏",
+        "support": [
+          "付费会员 2,870 人，转化率 1.8%，行业平均约 3%",
+          "方案 B：价格放第一屏",
+          "做 A/B，跑两周，看转化再决定",
+          "也有人担心：会吓跑人"
+        ]
+      },
+      "hierarchy": [
+        "rate",
+        "headline",
+        "detail",
+        "before",
+        "after"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "rate",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "detail",
+            "role": "supporting"
+          },
+          {
+            "id": "before",
+            "role": "supporting"
+          },
+          {
+            "id": "after",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "说第二件放错的"
+      },
+      "notes": "现在要划四屏才看见价格，方案 B 放到第一屏，两周后看数。",
+      "copy": {
+        "headline": "价格藏在第四屏",
+        "hero": "1.8%",
+        "support": [
+          "付费会员 2,870 人，转化率 1.8%，行业平均约 3%",
+          "方案 B：价格放第一屏",
+          "做 A/B，跑两周，看转化再决定",
+          "也有人担心：会吓跑人"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "1.8%",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "价格是第四只轮，要传过前三只才到；方案 B 只有一只"
+      }
+    },
+    {
+      "id": "05_sync",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "“无法同步”投诉上周 46 条，平时约 10 条，周五前修好。",
+      "content_units": [
+        "u12"
+      ],
+      "fit_reason": "46 齿和 10 齿的两只轮隔着一道缝，谁也带不动谁。",
+      "content": {
+        "headline": "“无法同步”，两只轮脱开了",
+        "support": [
+          "平时一周约 10 条",
+          "服务器迁移的后遗症，周五前修好"
+        ]
+      },
+      "hierarchy": [
+        "number",
+        "headline",
+        "detail",
+        "wheels-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "number",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "detail",
+            "role": "supporting"
+          },
+          {
+            "id": "wheels-diagram",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "说第三个问题"
+      },
+      "notes": "上周的投诉是平时的四倍多，老周在修。",
+      "copy": {
+        "headline": "“无法同步”，两只轮脱开了",
+        "hero": "46",
+        "support": [
+          "平时一周约 10 条",
+          "服务器迁移的后遗症，周五前修好"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "46",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "46 齿和 10 齿的两只轮隔着一道缝，谁也带不动谁"
+      }
+    },
+    {
+      "id": "06_todo",
+      "role": "content",
+      "archetype": "feature-grid",
+      "message": "四项行动，一人一项。",
+      "content_units": [
+        "u16"
+      ],
+      "fit_reason": "四个空孔，四颗还没拧上的螺丝。",
+      "content": {
+        "headline": "四项待办，等四个人拧上",
+        "support": [
+          "小雯 周五前：打卡入口回首页，先出两个版本",
+          "老周 周五前：修好同步问题，修完发公告",
+          "阿杰 下周一：付费页 A/B 上线，方案 B 价格放第一屏",
+          "Mia 下周二：约设计开会，专谈首页改版"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "item-1",
+        "item-2",
+        "item-3",
+        "item-4"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "item-1",
+            "role": "secondary"
+          },
+          {
+            "id": "item-2",
+            "role": "supporting"
+          },
+          {
+            "id": "item-3",
+            "role": "supporting"
+          },
+          {
+            "id": "item-4",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "分给谁做"
+      },
+      "notes": "四件事按日期排，做完一件拧上一颗。",
+      "copy": {
+        "headline": "四项待办，等四个人拧上",
+        "hero": "四个人",
+        "support": [
+          "小雯 周五前：打卡入口回首页，先出两个版本",
+          "老周 周五前：修好同步问题，修完发公告",
+          "阿杰 下周一：付费页 A/B 上线，方案 B 价格放第一屏",
+          "Mia 下周二：约设计开会，专谈首页改版"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "四个人",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "四个空孔，四颗还没拧上的螺丝"
+      }
+    },
+    {
+      "id": "07_close",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "下周三同一时间，先看这四件。",
+      "content_units": [
+        "u14",
+        "u15",
+        "u16"
+      ],
+      "fit_reason": "合上后盖翻到正面，一圈七格，指针停在周三，四角的螺丝都拧上了。",
+      "content": {
+        "headline": "下周三，再对一次",
+        "support": [
+          "同一时间开会，先看这四件",
+          "Q4 目标日活 4 万，到时再定"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "subtitle"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default",
+        "why": "约下次"
+      },
+      "notes": "下周三看这四颗螺丝拧上没有。",
+      "copy": {
+        "headline": "下周三，再对一次",
+        "hero": "下周三",
+        "support": [
+          "同一时间开会，先看这四件",
+          "Q4 目标日活 4 万，到时再定"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "下周三",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "合上后盖翻到正面，一圈七格，指针停在周三，四角的螺丝都拧上了"
+      }
+    }
+  ]
+}

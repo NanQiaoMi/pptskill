@@ -1,0 +1,182 @@
+{
+  "name": "海浪",
+  "description": "像一套分色套印的海：条纹都收到浪尖，浪头是带墨边的白沫；浪多高数就多大，船吃多深担子就多重，红色只给船和最要紧的那个数。",
+  "preset": "surge",
+  "tier": "flagship",
+  "dna_doc": "references/styles/surge.md",
+  "engine": {
+    "visual_style": "vintage-poster",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#F2E6CC",
+    "text": "#12263F",
+    "muted": "#4C6076",
+    "accent": "#B93226",
+    "surface": "#FAF3E3",
+    "border": "#8DB7C3"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Serif SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 28,
+    "roles": {
+      "display": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.28,
+        "size_px": 84
+      },
+      "heading": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.35,
+        "size_px": 52
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 500,
+        "size_px": 28,
+        "line_height": 1.45
+      },
+      "numeric": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.0,
+        "size_px": 216
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 400,
+        "size_px": 22,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "五层蓝的条纹水、翻卷的浪、勾爪一样的浪沫、一条木色货船；墨蓝细描边，天空空着；不用渐变、投影、圆角卡片",
+  "image_direction": "One single real object or scene from the material as a flat multi-block woodblock-style print, original composition: layered sea in five flat blues (#17355C, #20497A, #3F749A, #8DB7C3, #C5DAD8) with flowing stripes, cream foam (#FAF3E3) with a thin dark blue outline (#12263F), warm paper sky (#F2E6CC), one small accent of vermilion (#B93226), large empty sky, no gradients, no photographic water, no lettering, no seals, no Mount Fuji, not a copy of any famous print, not in the manner of any named artist.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "浪高就是数，从水面量起",
+    "船吃水越深，担子越重",
+    "一箱是一个，漂着的数得清",
+    "条纹都收到浪尖，天空空着",
+    "红色只给船、标签和那一个数"
+  ],
+  "forbidden": [
+    "禁止每一页都画翻卷的大浪，每套最多三页",
+    "禁止浪高、吃水、箱数和标的数对不上",
+    "禁止渐变、滤镜、投影和海面照片",
+    "禁止把字压在浪沫、船和浅蓝的水上",
+    "禁止照抄任何一幅名画，不画富士山，不仿落款印章",
+    "禁止拿海难和伤亡做装饰",
+    "禁止正文小于 28px、注脚小于 22px"
+  ],
+  "motion_language": "claude",
+  "reference_images": [],
+  "kit": {
+    "order": 37,
+    "summary": "分色套印的海：浪多高数就多大，船吃多深担子就多重，适合出海航运、大促旺季、扛过一次冲击的故事",
+    "chart": {
+      "context": "#8DB7C3",
+      "context_line": "#3F749A",
+      "context_ramp": [
+        "#DCE7E1",
+        "#C5DAD8",
+        "#A9CAD0",
+        "#8DB7C3"
+      ],
+      "bar_max": 52.0,
+      "rx": 0.0,
+      "focus_size": 36.0,
+      "line_width": 3.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 1.5,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "circle",
+      "link_width": 3
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: flat multi-block print of a layered striped sea in five blues, cream foam with thin dark outline, warm paper sky, one vermilion accent, no lettering",
+    "recommend": {
+      "polish": -2,
+      "credit": -0.5,
+      "case-study": 0.5,
+      "exec-report": -2,
+      "keynote": 1,
+      "few-numbers": 1,
+      "some-data": 0,
+      "dense-data": -2.5,
+      "formal": -3,
+      "history": -0.5,
+      "mend": -0.5,
+      "culture": -0.5,
+      "growth": -1,
+      "gala": -0.5,
+      "product-launch": 0,
+      "training": -1.5,
+      "tech-talk": -1.5,
+      "pitch": 0,
+      "game": -2,
+      "howto": -2.5,
+      "young": -0.5,
+      "school": -1,
+      "community": -0.5,
+      "people": -0.5,
+      "service": -0.5,
+      "process": -0.5,
+      "method": -0.5,
+      "change": 0.5,
+      "modules": -1.5,
+      "origin": -0.5,
+      "funnel": -0.5,
+      "deviation": -0.5,
+      "nature": -0.5,
+      "single": 0.5,
+      "rhythm": -0.5,
+      "inward": -1.5,
+      "ranking": -0.5,
+      "vessel": -2,
+      "household": -2,
+      "links": -1.5,
+      "tone-reflective": 0,
+      "tone-warm": 0,
+      "tone-dramatic": 1.5,
+      "tone-instructional": -1.5,
+      "tone-rigorous": -1,
+      "quotes": 0,
+      "no-images": 1,
+      "concentration": -0.5,
+      "swell": 6
+    }
+  }
+}

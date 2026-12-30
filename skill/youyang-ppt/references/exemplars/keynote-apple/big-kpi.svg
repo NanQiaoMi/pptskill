@@ -1,0 +1,16 @@
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#F5F5F7" data-pptx-role="background"/>
+  <g id="media" data-pptx-role="decoration" data-pptx-bounds="0 0 541 720">
+    <image href="images/lumen-optics-left.jpg" x="0" y="0" width="540" height="720" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+  <g id="metric" data-pptx-bounds="604 153 676 342">
+    <text x="604" y="392" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="280" font-weight="700" letter-spacing="-14" fill="#0066CC">98.6</text>
+    <text x="620" y="478" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="48" font-weight="700" letter-spacing="-1.2" fill="#1D1D1F">显色指数接近日光</text>
+  </g>
+  <g id="context" data-pptx-bounds="620 509 351 33">
+    <text x="620" y="532" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="26" font-weight="400" fill="#5C5C61">纸是纸的白，苹果是苹果的红</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="620 668 260 23">
+    <text x="620" y="684" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5C5C61">Ra，R1–R15 平均；示例数据</text>
+  </g>
+</svg>

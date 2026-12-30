@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F0ECE2"/>
+<g id="headline" data-pptx-bounds="60 84 840 270"><text x="64" y="184" font-size="96" font-weight="900" fill="#16161A">挪回来可以，</text><text x="64" y="312" font-size="96" font-weight="900" fill="#16161A">首页太挤</text></g>
+<g id="shelf-diagram" data-pptx-bounds="0 400 1280 160"><rect x="0" y="400" width="153" height="160" fill="#1F4E9E"/><rect x="161" y="400" width="153" height="160" fill="#1F4E9E"/><rect x="322" y="400" width="153" height="160" fill="#1F4E9E"/><rect x="483" y="400" width="153" height="160" fill="#1F4E9E"/><rect x="644" y="400" width="153" height="160" fill="#1F4E9E"/><rect x="805" y="400" width="153" height="160" fill="#1F4E9E"/><rect x="966" y="400" width="153" height="160" fill="#1F4E9E"/><rect x="1127" y="400" width="153" height="160" fill="#1F4E9E"/></g>
+<g id="user-diagram" data-pptx-bounds="920 256 156 144"><circle cx="962" cy="330" r="70" fill="#D8321F"/></g>
+<g id="back-floor" data-pptx-role="decoration" data-pptx-bounds="0 560 1280 160"><rect x="0" y="560" width="1280" height="160" fill="#16161A"/></g>
+<g id="support" data-pptx-bounds="60 604 1100 60"><text x="64" y="646" font-size="28" font-weight="500" fill="#F0ECE2">当初挪走就是这个原因，两件事要一起想；首页改版下周单独开会</text></g>
+</svg>

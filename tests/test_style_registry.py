@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "skill" / "deck-designer"
+SKILL = ROOT / "skill" / "youyang-ppt"
 sys.path.insert(0, str(SKILL / "scripts"))
 
 import style_recommend  # noqa: E402
@@ -41,7 +41,7 @@ def _edit(path: Path, change) -> None:
 
 
 def test_order_and_neutral_defaults() -> None:
-    assert style_registry.flagships()[:4] == ("keynote-apple", "editorial-magazine", "swiss-data", "cn-launch-stage")
+    assert style_registry.flagships()[:123] == ("keynote-apple", "editorial-magazine", "swiss-data", "cn-launch-stage", "ink-space", "riso-duotone", "woodcut", "clear-manual", "papercut", "art-deco", "bauhaus", "qinglv", "metro", "pixel", "glass", "comic", "stitch", "botanic", "hanzi", "colossus", "ribbon", "linefield", "typescale", "figureground", "longshadow", "modular", "strata", "balance", "slip", "taper", "paperlight", "guilloche", "starchart", "porcelain", "cutaway", "nacre", "surge", "marble", "tenon", "puppet", "cyanotype", "caisson", "garden", "movement", "neon", "bamboo", "flock", "still", "pool", "alpine", "cake", "matchstick", "terrace", "fan", "deepsea", "bookshelf", "umbrella", "chess", "stamp", "kite", "vinyl", "flapboard", "tangram", "harbor", "lantern", "flask", "steamer", "cabinet", "piano", "honeycomb", "ferris", "gacha", "domino", "billiards", "lighthouse", "zipper", "pencil", "sushi", "hourglass", "archery", "balloon", "blocktower", "dolls", "knit", "parking", "ice", "toothpaste", "abacus", "bowling", "laundry", "suitcase", "eggs", "elevator", "jigsaw", "train", "bucket", "keys", "plug", "giraffe", "snowball", "piggy", "lights", "octopus", "magnet", "snail", "chameleon", "ants", "owl", "coffee", "kangaroo", "parachute", "torn", "opart", "thermal", "pointillist", "scanner", "receipt", "lightroom", "constructivist", "memphis", "dotlink", "maze", "origami")
     for unknown in (None, {}, "", "my-brand", {"preset": "swiss-minimal"}):
         assert style_registry.kit(unknown) == style_registry.NEUTRAL
 
@@ -82,20 +82,22 @@ def test_schema_and_rules_agree_on_the_signals() -> None:
 
 def test_scripts_do_not_name_styles_in_code() -> None:
     """Only the hand-drawn G2 samples and prompt wording may name a flagship."""
-    named = re.compile("|".join(map(re.escape, style_registry.flagships())))
+    pictures = {"pencil", "jigsaw", "coffee"}  # also plain words: the shadow kit drew a pencil, "tangram" knew the topic "jigsaw" and the plants had a "coffee" branch before there were styles of that name
+    names = "|".join(map(re.escape, sorted({*style_registry.flagships()} - pictures)))
+    named = re.compile(rf"""(?<=["',])(?:{names})(?=["',])""")  # as a value or in a list: "pixel" is also a plain word
     found = {p.name for p in (SKILL / "scripts").glob("*.py") if named.search(p.read_text("utf-8"))}
-    assert found <= {"style_samples.py", "engine.py"}
+    assert found <= {"style_samples.py", "engine.py", "stamp_shapes.py"}  # a stamp may show a "lighthouse": a picture, not the style
 
 
 def test_a_new_style_works_without_touching_any_script(tmp_path: Path) -> None:
-    skill = tmp_path / "skill" / "deck-designer"
+    skill = tmp_path / "skill" / "youyang-ppt"
     for part in ("scripts", "schemas", "references/style-presets"):
         shutil.copytree(SKILL / part, skill / part, ignore=shutil.ignore_patterns("__pycache__"))
     data = json.loads((SKILL / "references/style-presets/editorial-magazine.json").read_text("utf-8"))
     data.update(preset=FAKE, name="测试孔版")
     data["palette"]["accent"] = "#0B5FA5"
     data["kit"] = {
-        "order": 99, "summary": "两种油墨叠印，适合社区活动",
+        "order": 9999, "summary": "两种油墨叠印，适合社区活动",
         "chart": {"context": "#AABBCC"}, "diagram": {"marker": "square"},
         "recommend": {"training": 50},
     }

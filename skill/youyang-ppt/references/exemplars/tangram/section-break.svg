@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="section" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F28C6B"/>
+<g id="back-pieces" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M0 0L1280 0L1280 720L0 720Z" fill="#F28C6B"/>
+<path d="M962.7 225.2L783.6 277.8L777.8 267.2L956.9 214.7ZM694.7 270L606.3 300L600.5 289.5L688.9 259.5Z" fill="#1B407E"/>
+<path d="M725.3 88.1L956.9 214.7L777.8 267.2ZM600.5 289.5L570.5 201.1L688.9 259.5Z" fill="#1F4C97"/>
+<path d="M1201.6 531L1020.4 485.9L1014.6 475.4L1195.7 520.4Z" fill="#8C464D"/>
+<path d="M1195.7 520.4L1014.6 475.4L1059.7 294.2Z" fill="#E9573F"/>
+<path d="M804.2 509.9L686.6 569.7L680.7 559.2L798.4 499.3Z" fill="#9499A0"/>
+<path d="M680.7 559.2L620.9 441.5L798.4 499.3Z" fill="#F7EBD3"/>
+<path d="M988.4 518.6L1027.8 603.2L1022 592.6L982.6 508Z" fill="#B08E3F"/>
+<path d="M1027.8 603.2L943.2 642.6L937.4 632L1022 592.6ZM1201.2 156.8L1097.8 238.8L1092 228.3L1195.4 146.2Z" fill="#917B45"/>
+<path d="M898 547.4L982.6 508L1022 592.6L937.4 632ZM1195.4 146.2L1092 228.3L1102.6 135.5Z" fill="#F2B632"/>
+<path d="M917.4 311.1L931.9 403.3L926.1 392.7L911.6 300.5Z" fill="#699A9B"/>
+<path d="M931.9 403.3L854.2 510L848.4 499.5L926.1 392.7Z" fill="#58858F"/>
+<path d="M911.6 300.5L926.1 392.7L848.4 499.5L833.9 407.3Z" fill="#8CC7B5"/></g>
+<g id="headline" data-pptx-bounds="63 152 368 133"><text x="66" y="250" font-size="104" font-weight="900" fill="#16305E" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">先散着</text></g>
+<g id="subtitle" data-pptx-bounds="67 294 298 36"><text x="70" y="320" font-size="28" font-weight="700" fill="#16305E" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">头三个月，各做各的</text></g>
+</svg>

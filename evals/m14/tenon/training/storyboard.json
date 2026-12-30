@@ -1,0 +1,653 @@
+{
+  "deck": "m23-tenon-training",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "claude",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "学完能独立完成一次低风险变更的发布。",
+      "content_units": [
+        "u03",
+        "u02"
+      ],
+      "fit_reason": "一根横木停在柱子前，红色的榫头还没推进去。",
+      "content": {
+        "headline": "推到底以前，先对准",
+        "support": [
+          "安全地发布一次线上变更",
+          "给入职 30 天内的工程师"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "subtitle"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default",
+        "why": "开场"
+      },
+      "notes": "今天学的就是这一下：怎么对准，怎么慢慢推，不对怎么退。",
+      "copy": {
+        "headline": "推到底以前，先对准",
+        "hero": "先对准",
+        "support": [
+          "安全地发布一次线上变更",
+          "给入职 30 天内的工程师"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "先对准",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一根横木停在柱子前，红色的榫头还没推进去"
+      }
+    },
+    {
+      "id": "02_incidents",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "去年 47 次事故，29 次由变更引起，其中 21 次跳过了至少一步。",
+      "content_units": [
+        "u04"
+      ],
+      "fit_reason": "一块四十七个孔的销板，空着的二十一个是跳过的步骤。",
+      "content": {
+        "headline": "去年 47 次事故，29 次由变更引起",
+        "support": [
+          "21 次：跳过了至少一步",
+          "8 次：变更引起，步骤没跳",
+          "18 次：别的原因"
+        ]
+      },
+      "hierarchy": [
+        "number",
+        "headline",
+        "legend",
+        "board-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "number",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "legend",
+            "role": "supporting"
+          },
+          {
+            "id": "board-diagram",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "先看代价"
+      },
+      "notes": "先数空着的孔。它们不是难题，是有人没走流程。",
+      "copy": {
+        "headline": "去年 47 次事故，29 次由变更引起",
+        "hero": "62%",
+        "support": [
+          "21 次：跳过了至少一步",
+          "8 次：变更引起，步骤没跳",
+          "18 次：别的原因"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "62%",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一块四十七个孔的销板，空着的二十一个是跳过的步骤"
+      },
+      "derived": [
+        {
+          "value": "8",
+          "expr": "29 - 21",
+          "from": [
+            "u04"
+          ]
+        },
+        {
+          "value": "18",
+          "expr": "47 - 29",
+          "from": [
+            "u04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03_why",
+      "role": "content",
+      "archetype": "statement",
+      "message": "流程不是为了慢，是让出错时损失可控。",
+      "content_units": [
+        "u05"
+      ],
+      "fit_reason": "一张凳子，前面那条腿没有装。",
+      "content": {
+        "headline": "少一条腿，就坐不稳",
+        "support": [
+          "流程不是为了慢，",
+          "是让出错时损失可控"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "detail"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "detail",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default",
+        "why": "停一下，说为什么"
+      },
+      "notes": "谁都不想多装一条腿，可少了它，坐上去才知道。",
+      "copy": {
+        "headline": "少一条腿，就坐不稳",
+        "hero": "坐不稳",
+        "support": [
+          "流程不是为了慢，",
+          "是让出错时损失可控"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "坐不稳",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一张凳子，前面那条腿没有装"
+      }
+    },
+    {
+      "id": "04_five",
+      "role": "content",
+      "archetype": "process-flow",
+      "message": "发布五步：写变更单、代码审查、预发验证、灰度发布、发布后观察。",
+      "content_units": [
+        "u06"
+      ],
+      "fit_reason": "一根梁分五段，一段咬着一段。",
+      "content": {
+        "headline": "五步，一步接着一步",
+        "support": [
+          "写变更单：写明怎么回滚",
+          "代码审查：至少 1 人批准",
+          "预发验证：回归约 15 分钟",
+          "灰度发布：5%、50%、全量",
+          "发布后观察：守住 2 小时"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "steps-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "steps-diagram",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default",
+        "why": "讲怎么做"
+      },
+      "notes": "变更单还要写清改了什么、影响哪些服务。预发除了自动回归，还要手动走一遍核心路径。",
+      "copy": {
+        "headline": "五步，一步接着一步",
+        "hero": "五步",
+        "support": [
+          "写变更单：写明怎么回滚",
+          "代码审查：至少 1 人批准",
+          "预发验证：回归约 15 分钟",
+          "灰度发布：5%、50%、全量",
+          "发布后观察：守住 2 小时"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "五步",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一根梁分五段，一段咬着一段"
+      }
+    },
+    {
+      "id": "05_canary",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "灰度先 5% 看 30 分钟，再 50% 看 30 分钟，最后全量，守 2 小时。",
+      "content_units": [
+        "u06",
+        "u09"
+      ],
+      "fit_reason": "同一处接口推了三次，红色越来越少。",
+      "content": {
+        "headline": "看满 30 分钟，才往里推",
+        "support": [
+          "5%：看 30 分钟",
+          "50%：再看 30 分钟",
+          "全量：守 2 小时，别下班"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "stage1-diagram",
+        "stage2-diagram",
+        "stage3-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "stage1-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "stage2-diagram",
+            "role": "supporting"
+          },
+          {
+            "id": "stage3-diagram",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "把第四步放大"
+      },
+      "notes": "时间不够就全量，是去年常犯的错。全量后盯住告警面板。",
+      "copy": {
+        "headline": "看满 30 分钟，才往里推",
+        "hero": "30 分钟",
+        "support": [
+          "5%：看 30 分钟",
+          "50%：再看 30 分钟",
+          "全量：守 2 小时，别下班"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "30 分钟",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "同一处接口推了三次，红色越来越少"
+      }
+    },
+    {
+      "id": "06_limits",
+      "role": "content",
+      "archetype": "three-pillar",
+      "message": "错误率 +0.5 个百分点、P99 延迟 +20%、核心转化 −1%，越线就回滚。",
+      "content_units": [
+        "u08"
+      ],
+      "fit_reason": "一根大柱子上刻着三道红线。",
+      "content": {
+        "headline": "越过这道线，就退回来",
+        "support": [
+          "+0.5 个百分点：错误率上升",
+          "+20%：P99 延迟上升",
+          "−1%：核心转化下降"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "limit1",
+        "limit2",
+        "limit3"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "limit1",
+            "role": "secondary"
+          },
+          {
+            "id": "limit2",
+            "role": "supporting"
+          },
+          {
+            "id": "limit3",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "什么时候停"
+      },
+      "notes": "这三个数请记住。核心转化看下单和支付成功率。",
+      "copy": {
+        "headline": "越过这道线，就退回来",
+        "hero": "这道线",
+        "support": [
+          "+0.5 个百分点：错误率上升",
+          "+20%：P99 延迟上升",
+          "−1%：核心转化下降"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "这道线",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一根大柱子上刻着三道红线"
+      }
+    },
+    {
+      "id": "07_rules",
+      "role": "content",
+      "archetype": "callout-focus",
+      "message": "三条红线：周五 16:00 后与节前不发布、窗口内不改库结构、回滚无需批准。",
+      "content_units": [
+        "u07"
+      ],
+      "fit_reason": "三道门，两道插着横木，第三道的横木抽掉了。",
+      "content": {
+        "headline": "三条红线：两道闩着，一道开着",
+        "support": [
+          "周五 16:00 后：不发布，节前一天也不发；紧急修复要值班经理批准",
+          "改库结构：不放在发布窗口里做",
+          "回滚：不需要任何人批准；怀疑有问题，就回滚"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "rule1-diagram",
+        "rule2-diagram",
+        "rule3-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "rule1-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "rule2-diagram",
+            "role": "supporting"
+          },
+          {
+            "id": "rule3-diagram",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "再记三条"
+      },
+      "notes": "前两条是不许，第三条是随时可以。",
+      "copy": {
+        "headline": "三条红线：两道闩着，一道开着",
+        "hero": "开着",
+        "support": [
+          "周五 16:00 后：不发布，节前一天也不发；紧急修复要值班经理批准",
+          "改库结构：不放在发布窗口里做",
+          "回滚：不需要任何人批准；怀疑有问题，就回滚"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "开着",
+        "feeling": "权威",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "三道门，两道插着横木，第三道的横木抽掉了"
+      }
+    },
+    {
+      "id": "08_small",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "去年有 8 次事故来自一行配置改动。",
+      "content_units": [
+        "u09"
+      ],
+      "fit_reason": "八处没对准的接口，一处是一次事故。",
+      "content": {
+        "headline": "只改了一行，就没走预发",
+        "support": [
+          "去年 8 次事故，都来自一行配置改动"
+        ]
+      },
+      "hierarchy": [
+        "number",
+        "headline",
+        "misfit-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "number",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "misfit-diagram",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "最常见的一个错"
+      },
+      "notes": "“改动很小”，是最常听到的理由。",
+      "copy": {
+        "headline": "只改了一行，就没走预发",
+        "hero": "8 次",
+        "support": [
+          "去年 8 次事故，都来自一行配置改动"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "8 次",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "八处没对准的接口，一处是一次事故"
+      }
+    },
+    {
+      "id": "09_order",
+      "role": "content",
+      "archetype": "callout-focus",
+      "message": "正确顺序永远是先回滚，再复盘。",
+      "content_units": [
+        "u09"
+      ],
+      "fit_reason": "榫头退在外面，才看得见它比卯眼高。",
+      "content": {
+        "headline": "先回滚，再复盘",
+        "support": [
+          "先查原因，会耽误回滚",
+          "退出来，再看哪里没对上"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "detail"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "detail",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default",
+        "why": "出了事怎么办"
+      },
+      "notes": "请大家跟我念一遍这六个字。",
+      "copy": {
+        "headline": "先回滚，再复盘",
+        "hero": "先回滚",
+        "support": [
+          "先查原因，会耽误回滚",
+          "退出来，再看哪里没对上"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "先回滚",
+        "feeling": "权威",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "榫头退在外面，才看得见它比卯眼高"
+      }
+    },
+    {
+      "id": "10_practice",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "最后 10 分钟，每人用沙箱发布一次，并故意触发一次回滚。",
+      "content_units": [
+        "u10"
+      ],
+      "fit_reason": "一组拆开的木构，等着人动手装。",
+      "content": {
+        "headline": "自己装一遍，再拆一遍",
+        "support": [
+          "最后 10 分钟，用沙箱发布一次",
+          "再故意触发一次回滚"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "subtitle"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default",
+        "why": "动手收尾"
+      },
+      "notes": "打开沙箱，现在开始。",
+      "copy": {
+        "headline": "自己装一遍，再拆一遍",
+        "hero": "再拆一遍",
+        "support": [
+          "最后 10 分钟，用沙箱发布一次",
+          "再故意触发一次回滚"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "再拆一遍",
+        "feeling": "温暖",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一组拆开的木构，等着人动手装"
+      }
+    }
+  ]
+}

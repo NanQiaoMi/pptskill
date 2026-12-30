@@ -1,0 +1,100 @@
+{
+  "name": "长影",
+  "description": "东西画得小，影子又长又大：影子的长度就是数值，影子的形状说出它将来是什么、背后是什么。",
+  "preset": "longshadow",
+  "tier": "flagship",
+  "dna_doc": "references/styles/longshadow.md",
+  "engine": {
+    "visual_style": "vintage-poster",
+    "mode": "showcase"
+  },
+  "palette": {
+    "bg": "#F6A21A",
+    "text": "#3A1240",
+    "muted": "#3A1240",
+    "accent": "#8CF0D0",
+    "surface": "#FFF3DC",
+    "border": "#3A1240",
+    "accent_text": "#0B4A40"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Sans SC",
+    "display": "Smiley Sans Oblique",
+    "title_weight": 400,
+    "scale": 1.5,
+    "body_px": 28,
+    "roles": {
+      "display": {
+        "family": "Smiley Sans Oblique, Inter",
+        "fallback": "Noto Sans SC, SimHei, sans-serif",
+        "weight": 400,
+        "tracking": 0,
+        "size_px": 128,
+        "line_height": 1.12
+      },
+      "heading": {
+        "family": "Smiley Sans Oblique, Inter",
+        "fallback": "Noto Sans SC, SimHei, sans-serif",
+        "weight": 400,
+        "tracking": 0,
+        "size_px": 60,
+        "line_height": 1.25
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 700,
+        "tracking": 0,
+        "size_px": 28,
+        "line_height": 1.5
+      },
+      "numeric": {
+        "family": "Smiley Sans Oblique, Inter",
+        "fallback": "Noto Sans SC, SimHei, sans-serif",
+        "weight": 400,
+        "tracking": 0,
+        "size_px": 190,
+        "line_height": 1.0
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 500,
+        "tracking": 0,
+        "size_px": 20,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "小而完整的物件站在橙黄地面上，奶白三档平涂；同一个太阳照出又长又大的梅紫影子，一整块平色，边缘干净；同一页的影子只有一个方向，不渐变、不模糊、不描边",
+  "image_direction": "One small complete everyday object that fits the material, seen straight from the front, flat cream shapes (#FFF3DC) with one darker right side (#E8CCA6) and a few thin brown lines (#B47027), crisp edges, no cast shadow, no ground, no gradients, no blur, no texture, no brand, no logo, no text or watermarks, isolated on a fully transparent background.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "物件只占一小角，影子占大半页",
+    "影子的形状和物件不一样：苗的影子是树，兵的影子是王后",
+    "影子多长数值就是多少，影子的头要留在页内",
+    "字住在影子里，薄荷绿只给将来、重点或缺口",
+    "一条贴地的长影横过全页，当时间轴或占比的尺"
+  ],
+  "forbidden": [
+    "禁止同一页有两个光向",
+    "禁止影子渐变、模糊、半透明",
+    "禁止把物件画大：它的高度不超过页高的三成",
+    "禁止表示数值的影子伸出页外",
+    "禁止奶白或薄荷绿的字直接写在橙色地面上",
+    "禁止薄荷绿一页用在两处",
+    "禁止认不出的影子；遮住文字要叫得出名字",
+    "禁止每页都是几根柱子的影子",
+    "禁止正文小于 24px 或图注小于 20px"
+  ],
+  "motion_language": "apple",
+  "reference_images": []
+}

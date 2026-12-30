@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0B5A62"/>
+<g id="back-river" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M1161.366 0L1161.366 720L0 720L0 0Z" fill="#F6EBD2"/></g>
+<g id="headline" data-pptx-bounds="52 71.28 827 71.44"><text x="56" y="120" font-size="52" font-weight="900" fill="#0B5A62">第三季度，河面离对岸还差一成</text></g>
+<g id="number" data-pptx-bounds="40 199.6 936.95 422.8"><text x="44" y="496" font-size="340" font-weight="900" fill="#0B5A62">1.86<tspan font-size="52" dx="24">亿元</tspan></text></g>
+<g id="support" data-pptx-bounds="52 630.76 804.36 49.48"><text x="56" y="664" font-size="34" font-weight="700" fill="#0B5A62">总营收，同比增长 14.2%，完成目标的 90.7%</text></g>
+<g id="target" data-pptx-bounds="1173.97 526.76 94.06 137.48"><text x="1221" y="560" font-size="34" font-weight="700" fill="#F6EBD2" text-anchor="middle">目标<tspan x="1221" dy="44">2.05</tspan><tspan x="1221" dy="44">亿元</tspan></text></g>
+</svg>

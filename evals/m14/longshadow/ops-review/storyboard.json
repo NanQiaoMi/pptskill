@@ -1,0 +1,522 @@
+{
+  "deck": "m18-longshadow-ops-review",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "apple",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "第三季度营收在涨，但涨的是外卖，堂食在退。",
+      "content_units": [
+        "u02",
+        "u03",
+        "u05"
+      ],
+      "fit_reason": "一只外带杯的影子是一辆送餐车：杯子还是那只杯子，生意已经骑车出门了。",
+      "content": {
+        "headline": "外卖在涨，堂食在退",
+        "support": [
+          "青岚咖啡 2026 Q3 经营复盘",
+          "三件事说清，两件事请定"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "sub"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "sub",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "开场只说一句：总数是涨的，但涨在店外。后面每一页都是同一个太阳，小东西是现状，影子是它意味着什么。",
+      "copy": {
+        "headline": "外卖在涨，堂食在退",
+        "hero": "外卖在涨",
+        "support": [
+          "青岚咖啡 2026 Q3 经营复盘",
+          "三件事说清，两件事请定"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "外卖在涨",
+        "feeling": "好奇",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一只外带杯的影子是一辆送餐车：杯子还是那只杯子，生意已经骑车出门了"
+      }
+    },
+    {
+      "id": "02_revenue",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "Q3 总营收 1.86 亿元，同比增长 14.2%，目标完成率 90.7%。",
+      "content_units": [
+        "u02"
+      ],
+      "fit_reason": "杯影的全高就是年初目标，深色到 90.7%，杯盖上那一截薄荷绿是还差的。",
+      "content": {
+        "headline": "涨了 14.2%，只完成目标的 90.7%",
+        "support": [
+          "目标 2.05 亿元",
+          "第三季度总营收"
+        ]
+      },
+      "hierarchy": [
+        "target-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "target-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "同比增长 14.2%，但比年初目标 2.05 亿元少。",
+      "copy": {
+        "headline": "涨了 14.2%，只完成目标的 90.7%",
+        "hero": "1.86",
+        "support": [
+          "目标 2.05 亿元",
+          "第三季度总营收"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "1.86",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "杯影的全高就是年初目标，深色到 90.7%，杯盖上那一截薄荷绿是还差的"
+      }
+    },
+    {
+      "id": "03_channels",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "外卖占比 34.1%，同比 +31.5%；小程序自提同比 +48.2%；堂食同比 −6.8%。",
+      "content_units": [
+        "u05",
+        "u06"
+      ],
+      "fit_reason": "低太阳把一只杯子的影子拉成一整条营收，每段的长短就是占比。",
+      "content": {
+        "headline": "外卖 34.1%，同比 +31.5%",
+        "support": [
+          "第一次过了三分之一；小程序自提涨得更快，堂食在退",
+          "堂食 43.7%",
+          "小程序 18.3%"
+        ]
+      },
+      "hierarchy": [
+        "channels-diagram"
+      ],
+      "density": "dense",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "channels-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "外卖占比首次突破三分之一。企业团购 720 万元，占 3.9%，同比 +3.1%，不展开。",
+      "copy": {
+        "headline": "外卖 34.1%，同比 +31.5%",
+        "hero": "外卖 34.1%",
+        "support": [
+          "第一次过了三分之一；小程序自提涨得更快，堂食在退",
+          "堂食 43.7%",
+          "小程序 18.3%"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "外卖 34.1%",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "低太阳把一只杯子的影子拉成一整条营收，每段的长短就是占比"
+      }
+    },
+    {
+      "id": "04_dine_in",
+      "role": "content",
+      "archetype": "statement",
+      "message": "堂食同店销售额同比下降 6.8%，是本季度最需要正视的问题。",
+      "content_units": [
+        "u03"
+      ],
+      "fit_reason": "空椅子还在原地，影子里的客人已经迈开步子走了。",
+      "content": {
+        "headline": "椅子还在，客人在走",
+        "support": [
+          "堂食同店销售额同比，本季度最该正视的问题"
+        ]
+      },
+      "hierarchy": [
+        "headline"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "停一下。这一页只说一个数。",
+      "copy": {
+        "headline": "椅子还在，客人在走",
+        "hero": "−6.8%",
+        "support": [
+          "堂食同店销售额同比，本季度最该正视的问题"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "−6.8%",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "空椅子还在原地，影子里的客人已经迈开步子走了"
+      }
+    },
+    {
+      "id": "05_stores",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "末位 38 家直营门店日均 146 杯，不到平均 312 杯的一半，合计亏损 1,240 万元。",
+      "content_units": [
+        "u10",
+        "u11"
+      ],
+      "fit_reason": "两间一模一样的小店，影子是两摞咖啡杯：平均的店摞十二只，末位的店不到六只。",
+      "content": {
+        "headline": "末位 38 家直营店，本季合计亏损 1,240 万元",
+        "support": [
+          "末位 38 家 146 杯",
+          "全网平均 312 杯",
+          "38 家里有 29 家在写字楼底商，工作日午后客流断档"
+        ]
+      },
+      "hierarchy": [
+        "stores-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "stores-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "亏损抵消了 31% 的直营利润。两间店画得一样大，差别只在影子。影子里一只杯子代表 26 杯，全网平均 312 杯正好 12 只。",
+      "copy": {
+        "headline": "末位 38 家直营店，本季合计亏损 1,240 万元",
+        "hero": "1,240",
+        "support": [
+          "末位 38 家 146 杯",
+          "全网平均 312 杯",
+          "38 家里有 29 家在写字楼底商，工作日午后客流断档"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "1,240",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "两间一模一样的小店，影子是两摞咖啡杯：平均的店摞十二只，末位的店不到六只"
+      },
+      "derived": [
+        {
+          "value": "26",
+          "expr": "312 / 12",
+          "from": [
+            "u10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06_repeat",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "30 天复购率从 34% 降到 29%，近两年最低，首要原因是新品太少。",
+      "content_units": [
+        "u13",
+        "u14"
+      ],
+      "fit_reason": "杯子的影子是一张集点卡：三十四个洞，这一季丢了五个。",
+      "content": {
+        "headline": "30 天复购率，上季度还是 34%",
+        "support": [
+          "近两年最低；首要原因：新品太少，41% 的人提到"
+        ]
+      },
+      "hierarchy": [
+        "card-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "card-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "另外两个原因：排队时间长 27%，优惠变少 19%。",
+      "copy": {
+        "headline": "30 天复购率，上季度还是 34%",
+        "hero": "29%",
+        "support": [
+          "近两年最低；首要原因：新品太少，41% 的人提到"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "29%",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "杯子的影子是一张集点卡：三十四个洞，这一季丢了五个"
+      }
+    },
+    {
+      "id": "07_action",
+      "role": "content",
+      "archetype": "process-flow",
+      "message": "改造 38 家低效门店：17 家改成自提加外卖，12 家迁址，9 家关闭，预计减亏 600 万元。",
+      "content_units": [
+        "u17"
+      ],
+      "fit_reason": "同一间小店投出三栋楼，一层是一家店。",
+      "content": {
+        "headline": "38 家店，三条路",
+        "support": [
+          "预计第四季度减亏 600 万元",
+          "改成自提 + 外卖 17 家",
+          "迁址 12 家",
+          "关闭 9 家"
+        ]
+      },
+      "hierarchy": [
+        "plan-diagram"
+      ],
+      "density": "dense",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "plan-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "三项行动里的第一项。关闭的 9 家是最后选项。",
+      "copy": {
+        "headline": "38 家店，三条路",
+        "hero": "38 家店，三条路",
+        "support": [
+          "预计第四季度减亏 600 万元",
+          "改成自提 + 外卖 17 家",
+          "迁址 12 家",
+          "关闭 9 家"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "38 家店，三条路",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "同一间小店投出三栋楼，一层是一家店"
+      }
+    },
+    {
+      "id": "08_other",
+      "role": "content",
+      "archetype": "two-column-compare",
+      "message": "会员复购靠两周上新一款季节饮品拉回 33%；与平台重谈外卖佣金，目标降到 15%。",
+      "content_units": [
+        "u17",
+        "u07"
+      ],
+      "fit_reason": "外带杯的影子是一杯新饮品，硬币的影子是一张价签。",
+      "content": {
+        "headline": "两周上新，重谈佣金",
+        "support": [
+          "两周上新，拉回复购",
+          "30 天复购率 29% → 33%",
+          "重谈外卖佣金",
+          "平均 18% → 15%"
+        ]
+      },
+      "hierarchy": [
+        "menu-diagram",
+        "fee-diagram",
+        "menu",
+        "fee"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "menu-diagram",
+            "role": "hero"
+          },
+          {
+            "id": "fee-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "menu",
+            "role": "supporting"
+          },
+          {
+            "id": "fee",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "三项行动里的第二、第三项。同时加大小程序自提满减，引导用户从外卖转到自提。",
+      "copy": {
+        "headline": "两周上新，重谈佣金",
+        "hero": "33%",
+        "support": [
+          "两周上新，拉回复购",
+          "30 天复购率 29% → 33%",
+          "重谈外卖佣金",
+          "平均 18% → 15%"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "33%",
+        "feeling": "权威",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "外带杯的影子是一杯新饮品，硬币的影子是一张价签"
+      }
+    },
+    {
+      "id": "09_decision",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "需董事会决策：暂停新开直营门店，批准 2,800 万元改造预算。",
+      "content_units": [
+        "u18",
+        "u04"
+      ],
+      "fit_reason": "一枚章的影子是一间店：盖下去，店才立得起来。",
+      "content": {
+        "headline": "请董事会定两件事",
+        "support": [
+          "Q4 暂停新开直营门店",
+          "批准门店改造预算"
+        ],
+        "cta": "暂停新开直营门店，批准 2,800 万元改造预算"
+      },
+      "hierarchy": [
+        "headline",
+        "cta",
+        "asks"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "cta",
+            "role": "secondary"
+          },
+          {
+            "id": "asks",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "请逐项表决：第四季度暂停新开直营门店；批准 2,800 万元门店改造预算。",
+      "copy": {
+        "headline": "请董事会定两件事",
+        "hero": "2,800 万元",
+        "support": [
+          "Q4 暂停新开直营门店",
+          "批准门店改造预算"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "2,800 万元",
+        "feeling": "权威",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一枚章的影子是一间店：盖下去，店才立得起来"
+      }
+    }
+  ]
+}

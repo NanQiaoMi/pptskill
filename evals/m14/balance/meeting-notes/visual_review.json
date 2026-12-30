@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m19-balance-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-25T09:25:10Z",
+      "reviewer": "agent",
+      "notes": "M19 balance 首轮；作者自评，打分前按自动检查和截图改过几轮",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/wt/balance/work/m19/balance/meeting-notes/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "balance/cover-hero",
+        "02_users": "balance/big-kpi",
+        "03_cause": "balance/two-column-compare",
+        "04_member": "balance/data-spotlight",
+        "05_test": "balance/two-column-compare",
+        "06_sync": "balance/big-kpi",
+        "07_close": "balance/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "歪着的手机和“断了一根绳”一左一右，先看到歪"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左侧字和右侧手机之间宽松，右下略空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题和说明同一左边线；手机重心在绳子正下方"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "112、44、32px 三级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只有被挪走的那个图标"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "绳断了手机就歪，不看字也懂出了事"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "定下绳子、断口、红色一处的规矩"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处能读"
+            }
+          },
+          "overall_note": "均分 4.75。优势：歪着的手机和“断了一根绳”一左一右，先看到歪；短板：左侧字和右侧手机之间宽松，右下略空。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "歪着的手机和“断了一根绳”一左一右，先看到歪"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_users": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "3.2 万最大，掉下来的红球第二"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "三处各占一角，余地足"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三组字左右各有依靠，但没有共同底线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "132、64、36px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色一处"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "面积是 91 比 9，掉下来就是流失"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "断口画法和封面一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "够大"
+            }
+          },
+          "overall_note": "均分 4.88。优势：3.2 万最大，掉下来的红球第二；短板：三组字左右各有依靠，但没有共同底线。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "3.2 万最大，掉下来的红球第二"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1.1 万和 5,400 两个圆先看到，再读标题"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "标题在两圆之间，下方留白够"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "杆倾斜，两圆高低不同；标题居中"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "110、84、72px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色一处"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "杆往左倒，少了一半一眼可见"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "同一种杆和绳"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "副说明 28px，够读"
+            }
+          },
+          "overall_note": "均分 4.88。优势：1.1 万和 5,400 两个圆先看到，再读标题；短板：杆倾斜，两圆高低不同；标题居中。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.1 万和 5,400 两个圆先看到，再读标题"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_member": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1.8% 最大"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右下和秤杆之间留白多，左下空着"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "秤砣和 1.8% 没有完全同一条线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "230、64、52、44px，级数偏多"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红色一处"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "秤砣停在第 18 颗星，行业在第 30 颗"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "杆秤是另一种挂法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "星点小，读数靠大字"
+            }
+          },
+          "overall_note": "均分 4.62。优势：1.8% 最大；短板：右下和秤杆之间留白多，左下空着。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.8% 最大"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_test": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "两块“价格”最先看到，标题第二"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "两张页面占中，左右各一列字，中下偏满"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "左右对称"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "60、52、28px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红色一处"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "价格一低一高，要测什么很清楚"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "平着的杆表示还没分出轻重"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "说明 28px 后排偏小"
+            }
+          },
+          "overall_note": "均分 4.50。优势：左右对称；短板：两块“价格”最先看到，标题第二。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "两块“价格”最先看到，标题第二"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 最大"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左下是字，右边是球，左上小球"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题、说明、注脚同一左边线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "210、72、64、36px，略多"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色一处"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "球把杆压弯，比平时重得多"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "面积按条数"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "够大"
+            }
+          },
+          "overall_note": "均分 4.88。优势：46 最大；短板：标题、说明、注脚同一左边线。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 最大"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四个名字先看到，再看到标题，标题最大但在底部"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "牌子之间留白均匀，整页偏满"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四牌等宽等距"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84、60、40、32px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "没有红色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "封面的手机放平了，四个人就是四根绳"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "首尾呼应"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "待办 32px，够读"
+            }
+          },
+          "overall_note": "均分 4.75。优势：四牌等宽等距；短板：四个名字先看到，再看到标题，标题最大但在底部。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四个名字先看到，再看到标题，标题最大但在底部"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.75,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

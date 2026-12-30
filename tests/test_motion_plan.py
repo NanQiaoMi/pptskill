@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS_DIR = ROOT / "skill" / "deck-designer" / "scripts"
+SCRIPTS_DIR = ROOT / "skill" / "youyang-ppt" / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
@@ -21,7 +21,7 @@ import motion_plan  # noqa: E402
 import preview_motion  # noqa: E402
 
 STYLE = json.loads((chart_kit.PRESET_DIR / "swiss-data.json").read_text("utf-8"))
-MOTION_DIR = ROOT / "skill/deck-designer/references/motion"
+MOTION_DIR = ROOT / "skill/youyang-ppt/references/motion"
 BRIEF = json.loads((ROOT / "samples/flowos-stage/brief.json").read_text("utf-8")) | {"imagery": "auto"}
 
 

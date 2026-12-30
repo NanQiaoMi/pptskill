@@ -1,0 +1,26 @@
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'PingFang SC', sans-serif">
+  <defs><filter id="paper" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="5" dy="10" stdDeviation="10" flood-color="#3A1020" flood-opacity="0.42"/></filter><filter id="paper-small" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#3A1020" flood-opacity="0.35"/></filter><radialGradient id="lamp" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFE9A6"/><stop offset="0.4" stop-color="#FFC46A" stop-opacity="0.8"/><stop offset="1" stop-color="#FF8A4A" stop-opacity="0"/></radialGradient></defs>
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#FBEFE0" data-pptx-role="background"/>
+  <g id="noise-diagram" data-pptx-bounds="0 262 1280 130">
+    <path d="M0 384.1L27.7 290.7L48.1 346L73.7 291.4L100.6 363.9L127.6 300.9L155 381L177.4 288.2L203.3 355.3L227.5 275.4L247.9 384.6L273.8 273.5L295.2 350.5L322.6 275.4L345.4 350.5L364.9 283.5L385.7 391.7L410.4 304.4L435.9 363.3L465 270.3L488.7 376.9L514.8 275.3L544.5 347.4L566.2 285.1L587.1 374.3L605.3 271.8L629.1 351.6L654.7 299L674.3 369.2L693.1 303.9L721.3 379.5L738.5 276.7L755.7 362L784.5 284.2L805.5 364.1L827.5 307.9L857.5 348.6L880 278.2L902.2 393.1L922.4 267L951 378.2L979.5 292.5L1007.4 384.2L1031.1 291.4L1057.2 365.6L1075.4 278.2L1095.8 369.4L1123 305.7L1140.3 351.9L1165 296.7L1185.3 367.7L1214.3 301.8L1236.7 388.2L1261.6 301.1L1280 330L1280 720L0 720Z" fill="#B14447" filter="url(#paper)"/>
+  </g>
+  <g id="back-soft" data-pptx-role="decoration" data-pptx-bounds="0 446 1280 274">
+    <path d="M0 462L6.2 463.3L14.4 465.3L24.1 467.6L35 470.1L46.5 472.6L58.1 474.7L69.5 476.4L80 477.4L90 477.7L100 477.5L110 477L120 476.1L130 475L140 473.6L150 472.1L160 470.5L170 468.6L180 466.2L190 463.5L200 460.7L210 457.9L220 455.3L230 453.1L240 451.3L250 450L260 448.8L270 447.9L280 447.2L290 446.8L300 446.7L310 447L320 447.6L330 448.8L340 450.5L350 452.6L360 455.1L370 457.6L380 460.2L390 462.6L400 464.7L410 466.7L420 468.8L430 470.9L440 473L450 474.8L460 476.3L470 477.4L480 477.9L490 477.8L500 477.3L510 476.3L520 475L530 473.4L540 471.7L550 469.9L560 468.1L570 466.1L580 463.7L590 461L600 458.2L610 455.5L620 453.1L630 451L640 449.5L650 448.4L660 447.6L670 447.1L680 446.9L690 447L700 447.3L710 448L720 449L730 450.4L740 452.4L750 454.8L760 457.4L770 460.1L780 462.8L790 465.2L800 467.3L810 469.1L820 471L830 472.9L840 474.6L850 476L860 477.1L870 477.8L880 478L890 477.6L900 476.6L910 475.2L920 473.5L930 471.6L940 469.6L950 467.5L960 465.6L970 463.5L980 461.1L990 458.5L1000 455.8L1010 453.3L1020 451.1L1030 449.3L1040 448L1050 447.2L1060 446.9L1070 446.8L1080 447.1L1090 447.6L1100 448.4L1110 449.4L1120 450.7L1130 452.4L1140 454.6L1150 457.1L1160 459.9L1170 462.7L1180 465.4L1190 467.8L1200 469.7L1210.5 471.3L1221.9 472.7L1233.5 473.9L1245 474.9L1255.9 475.7L1265.6 476.4L1273.8 477.1L1280 477.6L1280 720L0 720Z" fill="#EC9670" filter="url(#paper)"/>
+  </g>
+  <g id="back-quiet" data-pptx-role="decoration" data-pptx-bounds="0 584 1280 136">
+    <path d="M0 584L1280 584L1280 720L0 720Z" fill="#F9DCC0" filter="url(#paper)"/>
+  </g>
+  <g id="headline" data-pptx-bounds="64 85 355 162">
+    <text x="64" y="140" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif" font-size="64" font-weight="900" fill="#5A1F33">吵的地方，</text>
+    <text x="64" y="224" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif" font-size="64" font-weight="900" fill="#5A1F33">一层层压平</text>
+  </g>
+  <g id="step-1" data-pptx-bounds="68 399 405 41">
+    <text x="68" y="428" font-family="Inter, 'Noto Sans SC', 'PingFang SC', sans-serif" font-size="34" font-weight="700" fill="#FFF3DC">每秒听 4,800 次环境声</text>
+  </g>
+  <g id="step-2" data-pptx-bounds="68 515 453 41">
+    <text x="68" y="544" font-family="Inter, 'Noto Sans SC', 'PingFang SC', sans-serif" font-size="34" font-weight="700" fill="#5A1F33">地铁里，最高降噪 52 分贝</text>
+  </g>
+  <g id="step-3" data-pptx-bounds="68 621 752 41">
+    <text x="68" y="650" font-family="Inter, 'Noto Sans SC', 'PingFang SC', sans-serif" font-size="34" font-weight="700" fill="#5A1F33">音量过了 70%：先提升降噪，再建议你调低</text>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#A9D34E"/>
+<g id="back-arrow" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M120 0L270 0L0 462.9L0 205.7ZM420 0L570 0L150 720L0 720ZM720 0L870 0L450 720L300 720ZM1020 0L1170 0L750 720L600 720ZM1280 325.7L1050 720L900 720L1280 68.6ZM1280 720L1200 720L1280 582.9Z" fill="#9FCB45"/>
+<path d="M1234.5 519.3L155.1 671L151.5 645L1230.9 493.3ZM401.6 623.1L353.1 669.6L270 705.4L204.7 720L174.3 720L161.7 717.4L169.5 655.7ZM169.5 655.7L145 598.6L170.6 585.1L252.4 580.2L342.1 591.8L401.6 623.1Z" fill="#6FA52E"/>
+<path d="M368.9 546.8L320.4 593.3L237.3 629.1L157.3 647L129 641.1L136.8 579.4Z" fill="#B3221C"/>
+<path d="M136.8 579.4L112.3 522.3L137.9 508.8L219.7 503.9L309.4 515.5L368.9 546.8Z" fill="#E5392C"/>
+<path d="M1147.9 450.5L133.2 593.1L129.6 567.2L1144.2 424.6Z" fill="#7A4A22"/>
+<path d="M1146.5 440.8L131.9 583.4L129.6 567.2L1144.2 424.6Z" fill="#F2D59A"/>
+<path d="M368.9 546.8L317.2 570.7L232.2 592.8L151.7 606.9L124.1 606.6L136.8 579.4Z" fill="#FFFDF4"/>
+<path d="M446.3 549.7L429.1 552.1L425.3 525.1L442.5 522.7ZM408.5 555L391.3 557.4L387.5 530.4L404.8 528Z" fill="#12331C"/>
+<path d="M1148.6 455.9L1104.8 457.7L1100.9 429.6L1143.5 419.2L1200 430Z" fill="#5C6670"/>
+<path d="M1102.9 443.7L1100.9 429.6L1143.5 419.2L1200 430Z" fill="#AEB8C0"/>
+<path d="M139.2 596.7L101.4 602L96.6 567.5L134.4 562.2Z" fill="#7E1512"/></g>
+<g id="headline" data-pptx-bounds="57 80 646 232"><text x="60" y="166" font-size="92" font-weight="900" fill="#12331C" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">偏了不丢人，</text>
+<text x="60" y="280" font-size="92" font-weight="900" fill="#12331C" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">不量才可惜</text></g>
+</svg>

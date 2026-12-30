@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "deck": "m19-starchart-essay",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-25T16:16:56Z",
+      "reviewer": "agent",
+      "notes": "M20 starchart 首轮；作者自评，打分前按自动检查和截图改过几处",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m20/stw/essay/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "starchart/cover-hero",
+        "02_fast": "starchart/section-break",
+        "03_quote": null,
+        "04_second": null,
+        "05_lost": null,
+        "06_good": null,
+        "07_people": "starchart/big-kpi",
+        "08_question": "starchart/statement",
+        "09_close": "starchart/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "橙色那颗星先被看到，标题第二"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各留一片空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题左对齐，暂停键偏在星盘中部"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "76px 两行，副标题 26px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有一颗橙星"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "八颗星连成暂停键"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "星盘、细尘是全套底子"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "副标题 26px，后排略小"
+            }
+          },
+          "overall_note": "均分 4.62。优势：左右各留一片空；短板：橙色那颗星先被看到，标题第二。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "橙色那颗星先被看到，标题第二"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_fast": {
+          "archetype": "section-break",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题与流星一左一右，方向清楚"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左下整块空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "流星左端参差，不对齐任何网格"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "96px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "十道里一道橙"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一道是一年，长度递增"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "流星与范例同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：标题与流星一左一右，方向清楚；短板：流星左端参差，不对齐任何网格。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题与流星一左一右，方向清楚"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_quote": {
+          "archetype": "pull-quote",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "引语先读到，刨子随后"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上下疏密有别"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "刨子偏右下，与引语不同基线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "64px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "橙色在刀把上，没有特别含义"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "刨子和木纹都来自原文，形状要看一眼才认得"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "星座画法一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "引语 64px，后排清楚，说明偏小"
+            }
+          },
+          "overall_note": "均分 4.50。优势：上下疏密有别；短板：引语先读到，刨子随后。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "引语先读到，刨子随后"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_second": {
+          "archetype": "diagram-topology",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "三个橙月亮同等重要，没有主次"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "文字与线之间有一段空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三行等距，月亮同一竖线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "64、44、28、22px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "橙色只在停的那一下"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "半个月亮是停顿，含义由注脚说明"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "月相来自范例"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "注脚偏小"
+            }
+          },
+          "overall_note": "均分 4.62。优势：三行等距，月亮同一竖线；短板：三个橙月亮同等重要，没有主次。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三个橙月亮同等重要，没有主次"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_lost": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "三件并列，螺旋略抢"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "下方留白够"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三栏中心不完全等距"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "64、42、28px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "橙色虚圈很小"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "三种画法各对应一种停顿"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "星点画法一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "说明 28px，后排略吃力"
+            }
+          },
+          "overall_note": "均分 4.25。优势：三种画法各对应一种停顿；短板：三件并列，螺旋略抢。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三件并列，螺旋略抢"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_good": {
+          "archetype": "diagram-topology",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "橙星与半月都抢眼"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上方弧线留了空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三栏间距不等，跟着图走"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "64、42、28px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "橙色只给收不回来的那一步"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一张图讲清三个特征，要配讲解"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "月相与星一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "说明偏小"
+            }
+          },
+          "overall_note": "均分 4.38。优势：64、42、28px；短板：橙星与半月都抢眼。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "橙星与半月都抢眼"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_people": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1,200 最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "星星铺满，数字周围留空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三块星带围着数字，缝隙可见"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "170、56、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "金色数字，全页没有橙色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "真有一千二百颗"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "星点画法一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "数字远处清楚，注脚小"
+            }
+          },
+          "overall_note": "均分 4.62。优势：1,200 最先看到；短板：星星铺满，数字周围留空。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1,200 最先看到"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_question": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "问号与问题互相指"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "四周空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题三行左对齐，问号在右栏中部"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "68px 三行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有问号那一点是橙色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "问号就是这一页的问题"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "星座画法一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处认得出问号"
+            }
+          },
+          "overall_note": "均分 5.00。优势：问号与问题互相指；短板：问号与问题互相指。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "问号与问题互相指"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "结尾引语先读到，再看到人"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "引语四周不画星轨"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "人站在星轨圆心正下方"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有灯是橙色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "站住了星才画得出圆，正是结论"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例同一星轨"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "人影在远处偏小"
+            }
+          },
+          "overall_note": "均分 4.88。优势：结尾引语先读到，再看到人；短板：人影在远处偏小。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "结尾引语先读到，再看到人"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 9,
+        "passing_slides": 9,
+        "failing_slides": 0,
+        "deck_avg": 4.62,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

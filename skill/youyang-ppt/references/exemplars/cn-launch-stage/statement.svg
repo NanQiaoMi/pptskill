@@ -1,0 +1,14 @@
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <defs><radialGradient id="g-glow" cx="40%" cy="66%" r="50%"><stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22"/><stop offset="50%" stop-color="#1D4ED8" stop-opacity="0.08800000000000001"/><stop offset="100%" stop-color="#07090F" stop-opacity="0"/></radialGradient></defs>
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#07090F" data-pptx-role="background"/>
+  <g id="glow" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">
+    <path d="M0 0L1280 0L1280 720L0 720Z" fill="url(#g-glow)"/>
+  </g>
+  <g id="headline" data-pptx-bounds="72 200 942 366">
+    <text x="72" y="330" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="152" font-weight="900" letter-spacing="-4.56" fill="#F8FAFC">把多余的盒子</text>
+    <text x="72" y="512" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="152" font-weight="900" letter-spacing="-4.56" fill="#22D3EE">留在上一代</text>
+  </g>
+  <g id="note" data-pptx-bounds="80 588 327 37">
+    <text x="80" y="614" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="30" font-weight="400" fill="#F8FAFC">整车线束轻了 18 公斤</text>
+  </g>
+</svg>

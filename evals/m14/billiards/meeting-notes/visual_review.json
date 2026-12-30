@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m31-billiards-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-28T08:03:07Z",
+      "reviewer": "agent",
+      "notes": "M31 billiards 首轮；作者自评，画的时候按截图和自动检查改过",
+      "input_file": "D:\\2027project\\pptskill\\pptskill\\work\\m31\\billiards\\meeting-notes\\validation\\round1.json",
+      "exemplars_used": {
+        "01_cover": "billiards/cover-hero",
+        "02_drop": "billiards/big-kpi",
+        "03_cause": null,
+        "04_price": "billiards/two-column-compare",
+        "05_sync": "billiards/big-kpi",
+        "06_todo": null,
+        "07_close": "billiards/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "标题和整张球台分量接近，四颗球都不大"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左下一大块空着，球台出血"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题和说明左对齐，球台靠右"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "96px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "象牙白底，标题后半句深蓝"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四颗球离袋口 2、2、5、6 个点"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例同一张球台，竖过来放"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：左下一大块空着，球台出血；短板：标题和整张球台分量接近，四颗球都不大。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题和整张球台分量接近，四颗球都不大"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 最大，九个空圈紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左边留得开，右边十框离上下页边只有二十来像素，偏挤"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "数、标题、说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "蓝只给 9% 和九个空圈"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "十框一百颗，正好空九个"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例大数字页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：9% 最大，九个空圈紧跟着；短板：左边留得开，右边十框离上下页边只有二十来像素，偏挤。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 最大，九个空圈紧跟着"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "5,400 最大，但右上角那颗黄球也很抢眼"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上下两条路，不挤"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "两颗球从同一条线出发"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "100、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "蓝只给少掉的一条"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "两条路按人数量，下面约一半"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例数据页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：上下两条路，不挤；短板：5,400 最大，但右上角那颗黄球也很抢眼。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "5,400 最大，但右上角那颗黄球也很抢眼"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "1.8% 和上面那条折线接近"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左字右图，信息偏多但分得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "屏数对着各自碰库的地方"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "100、56、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "蓝给转化率、价格和路线"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "上面碰三次库、第四段才进袋，下面一杆直接到"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "两截球台是硬裁出来的，边缘偏生硬"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "价格远处看得清"
+            }
+          },
+          "overall_note": "均分 4.75。优势：左字右图，信息偏多但分得开；短板：1.8% 和上面那条折线接近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.8% 和上面那条折线接近"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 最大，一台黄球紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四段左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "黄球面积大，比强调色还抢"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "中间十颗，四周三十六颗，数得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "素球与范例大数字页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：46 最大，一台黄球紧跟着；短板：中间十颗，四周三十六颗，数得出来。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 最大，一台黄球紧跟着"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四人并列，没有特别突出的"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上图下字，下面留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四列各对着自己那个袋口"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、44、28px，注脚 22px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "近的两件用深蓝，其余深酒红"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四颗球离袋口越远，日子越晚"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "袋口与范例同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "人名与日期清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：上图下字，下面留得开；短板：四人并列，没有特别突出的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四人并列，没有特别突出的"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先看到，再看到四颗球"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上半页右边是球杆架，左边空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题和说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92px，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "整页深胡桃木，标题后半句巧粉蓝"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四根杆收好，槽里正好四颗号码球"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "全册唯一的木墙页，没有台呢，和前六页接得略跳"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：标题先看到，再看到四颗球；短板：全册唯一的木墙页，没有台呢，和前六页接得略跳。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先看到，再看到四颗球"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.86,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

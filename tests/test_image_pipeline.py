@@ -1,4 +1,4 @@
-"""Offline unit tests for skill/deck-designer/scripts/image_pipeline.py."""
+"""Offline unit tests for skill/youyang-ppt/scripts/image_pipeline.py."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ import pytest
 from PIL import Image, ImageStat
 
 SCRIPTS_DIR = (
-    Path(__file__).resolve().parents[1] / "skill" / "deck-designer" / "scripts"
+    Path(__file__).resolve().parents[1] / "skill" / "youyang-ppt" / "scripts"
 )
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
@@ -553,7 +553,7 @@ def test_select_rejects_non_transparent_cutout_candidate(tmp_path: Path) -> None
 # M9-T9: configurable edge_fade, prompt dedup/cutout isolation, 2x JPEG, safe_zone enum
 # ---------------------------------------------------------------------------
 
-PRESETS_DIR = Path(__file__).resolve().parents[1] / "skill" / "deck-designer" / "references" / "style-presets"
+PRESETS_DIR = Path(__file__).resolve().parents[1] / "skill" / "youyang-ppt" / "references" / "style-presets"
 
 
 def _make_custom_deck(tmp_path: Path, preset_name: str, images: list[dict]) -> Path:

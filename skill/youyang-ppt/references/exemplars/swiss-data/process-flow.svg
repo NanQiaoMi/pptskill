@@ -1,0 +1,32 @@
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-role="background"/>
+  <g id="headline" data-pptx-bounds="818 69 399 118">
+    <text x="1216" y="110" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="48" font-weight="700" letter-spacing="-1" fill="#0F0F10">从家门口到工位，</text>
+    <text x="1216" y="170" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="48" font-weight="700" letter-spacing="-1" fill="#0F0F10">五段路</text>
+  </g>
+  <g id="walk-and-wait" data-pptx-bounds="64 104 448 185">
+    <rect x="64" y="104" width="186" height="76" fill="#0F0F10"/>
+    <text x="268" y="156" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="36" font-weight="700" fill="#0F0F10">走到站 6.2</text>
+    <rect x="250" y="212" width="93" height="76" fill="#0F0F10"/>
+    <text x="361" y="264" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="36" font-weight="700" fill="#0F0F10">候车 3.1</text>
+  </g>
+  <g id="ride" data-pptx-bounds="343 320 649 77">
+    <rect x="343" y="320" width="648" height="76" fill="#0F0F10"/>
+    <text x="367" y="372" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="36" font-weight="700" fill="#FFFFFF">乘车 21.6</text>
+  </g>
+  <g id="transfer" data-pptx-bounds="812 428 282 77">
+    <rect x="991" y="428" width="102" height="76" fill="#D92B2B"/>
+    <text x="973" y="480" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="36" font-weight="700" fill="#D92B2B">换乘 3.4</text>
+  </g>
+  <g id="arrive" data-pptx-bounds="841 536 376 77">
+    <rect x="1093" y="536" width="123" height="76" fill="#0F0F10"/>
+    <text x="1075" y="588" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="36" font-weight="700" fill="#0F0F10">走到公司 4.1</text>
+  </g>
+  <g id="total" data-pptx-bounds="56 452 393 201">
+    <text x="56" y="580" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="150" font-weight="700" letter-spacing="-6" fill="#0F0F10">38.4</text>
+    <text x="64" y="640" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="36" font-weight="700" fill="#D92B2B">分钟，换乘最该省</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 672 225 23">
+    <text x="64" y="688" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#52525B">条长按分钟等比；示例数据</text>
+  </g>
+</svg>

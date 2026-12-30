@@ -12,7 +12,7 @@ import pytest
 from PIL import Image
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SKILL_DIR = REPO_ROOT / "skill" / "deck-designer"
+SKILL_DIR = REPO_ROOT / "skill" / "youyang-ppt"
 SCRIPTS_DIR = SKILL_DIR / "scripts"
 EXEMPLARS_ROOT = SKILL_DIR / "references" / "exemplars"
 PRESETS_DIR = SKILL_DIR / "references" / "style-presets"

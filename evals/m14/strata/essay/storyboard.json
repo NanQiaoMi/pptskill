@@ -1,0 +1,507 @@
+{
+  "deck": "m19-strata-essay",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "material",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "好软件应该在该停的地方让人停下来。",
+      "content_units": [
+        "u23"
+      ],
+      "fit_reason": "铁锹往下挖，停在管子上面一点点：再快一下就收不回来了。",
+      "content": {
+        "headline": "慢一点的工具",
+        "support": [
+          "的工具",
+          "好软件，在该停的地方让人停下来",
+          "林澄"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "support",
+        "author"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "support",
+            "role": "secondary"
+          },
+          {
+            "id": "author",
+            "role": "supporting"
+          }
+        ],
+        "transition": "advance"
+      },
+      "notes": "先不解释。请看锹尖和管子之间那一点土，今天讲的就是它。青绿色只表示“该停的地方”。",
+      "copy": {
+        "headline": "慢一点的工具",
+        "hero": "慢一点",
+        "support": [
+          "的工具",
+          "好软件，在该停的地方让人停下来",
+          "林澄"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "慢一点",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "铁锹往下挖，停在管子上面一点点：再快一下就收不回来了"
+      }
+    },
+    {
+      "id": "02_fast",
+      "role": "content",
+      "archetype": "statement",
+      "message": "过去十年，软件只追求快，把每一次停顿都视为流失的信号。",
+      "content_units": [
+        "u03",
+        "u05"
+      ],
+      "fit_reason": "一口笔直的井，十年一路往下放，井壁上没有一处能歇脚。",
+      "content": {
+        "headline": "过去十年，只追一个指标",
+        "support": [
+          "过去十年，只追一个指标",
+          "每一次停顿，",
+          "都当成流失"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "support",
+        "note"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "support",
+            "role": "secondary"
+          },
+          {
+            "id": "note",
+            "role": "supporting"
+          }
+        ],
+        "transition": "advance"
+      },
+      "notes": "更快的加载、更少的点击、一键完成。井壁一刻是一年。",
+      "copy": {
+        "headline": "过去十年，只追一个指标",
+        "hero": "快",
+        "support": [
+          "过去十年，只追一个指标",
+          "每一次停顿，",
+          "都当成流失"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "快",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一口笔直的井，十年一路往下放，井壁上没有一处能歇脚"
+      }
+    },
+    {
+      "id": "03_quote",
+      "role": "content",
+      "archetype": "pull-quote",
+      "message": "老师傅说：工具太顺手的时候，手就不思考了。",
+      "content_units": [
+        "u09",
+        "u08"
+      ],
+      "fit_reason": "刨子从木头上推过去，土层在这一页变成了木纹。",
+      "content": {
+        "headline": "工具太顺手的时候，手就不思考了",
+        "support": [
+          "手就不思考了",
+          "做了三十年家具的老师傅说",
+          "那一点阻力，让他摸得到木纹"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "plane-diagram",
+        "support",
+        "note"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "plane-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          },
+          {
+            "id": "note",
+            "role": "supporting"
+          }
+        ],
+        "transition": "advance"
+      },
+      "notes": "木匠不会抱怨刨子需要用力。正是那一点阻力，让他感觉到木纹的走向。",
+      "copy": {
+        "headline": "工具太顺手的时候，手就不思考了",
+        "hero": "工具太顺手的时候，",
+        "support": [
+          "手就不思考了",
+          "做了三十年家具的老师傅说",
+          "那一点阻力，让他摸得到木纹"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "工具太顺手的时候，",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "刨子从木头上推过去，土层在这一页变成了木纹"
+      }
+    },
+    {
+      "id": "04_cliff",
+      "role": "content",
+      "archetype": "three-pillar",
+      "message": "一键转发、无限滚动、自动补全，各拿走了一次停顿。",
+      "content_units": [
+        "u12",
+        "u13",
+        "u14",
+        "u15"
+      ],
+      "fit_reason": "三级台阶被敲断，只剩断口和坑底的碎块，人站在悬崖边上。",
+      "content": {
+        "headline": "三级台阶，都省掉了",
+        "support": [
+          "都省掉了",
+          "一键转发",
+          "没有人停下来核实",
+          "无限滚动",
+          "翻页这个结束点没了",
+          "自动补全",
+          "措辞也替我们选了"
+        ]
+      },
+      "hierarchy": [
+        "cliff-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "cliff-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "单独看都合理，合在一起，想一想再做的时刻越来越少。",
+      "copy": {
+        "headline": "三级台阶，都省掉了",
+        "hero": "三级台阶，",
+        "support": [
+          "都省掉了",
+          "一键转发",
+          "没有人停下来核实",
+          "无限滚动",
+          "翻页这个结束点没了",
+          "自动补全",
+          "措辞也替我们选了"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "三级台阶，",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "三级台阶被敲断，只剩断口和坑底的碎块，人站在悬崖边上"
+      }
+    },
+    {
+      "id": "05_steps",
+      "role": "content",
+      "archetype": "process-flow",
+      "message": "好的慢有三个特征：只在不可逆动作前出现、提供信息、熟手可跳过而新手不会误跳。",
+      "content_units": [
+        "u18"
+      ],
+      "fit_reason": "同一处悬崖，台阶都在，栏杆只立在最后那道边上。",
+      "content": {
+        "headline": "好的慢，留着三级台阶",
+        "support": [
+          "只在不可逆的动作之前出现",
+          "告诉你后果，不只问“确定”",
+          "熟手能跳过，新手不会误跳",
+          "栏杆立在收不回来的地方"
+        ]
+      },
+      "hierarchy": [
+        "steps-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "steps-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "第一，不是每个动作都拦。第二，给信息。第三，熟练的人可以跳过，但不会被新手意外跳过。",
+      "copy": {
+        "headline": "好的慢，留着三级台阶",
+        "hero": "好的慢，留着三级台阶",
+        "support": [
+          "只在不可逆的动作之前出现",
+          "告诉你后果，不只问“确定”",
+          "熟手能跳过，新手不会误跳",
+          "栏杆立在收不回来的地方"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "好的慢，留着三级台阶",
+        "feeling": "释然",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "同一处悬崖，台阶都在，栏杆只立在最后那道边上"
+      }
+    },
+    {
+      "id": "06_people",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "告诉我这封邮件会发给 1,200 人，比问我“确定发送吗”有用得多。",
+      "content_units": [
+        "u18"
+      ],
+      "fit_reason": "地面上只有一个小按钮，底下正好埋着一千二百个收件人。",
+      "content": {
+        "headline": "这封邮件会发给 1,200 人",
+        "support": [
+          "这封邮件会发给",
+          "人",
+          "发送",
+          "底下一个小人是一个收件人"
+        ]
+      },
+      "hierarchy": [
+        "people-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "people-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "看见他们，手自然会停一下。这就是“提供信息”，不是只问确定发送吗。",
+      "copy": {
+        "headline": "这封邮件会发给 1,200 人",
+        "hero": "1,200",
+        "support": [
+          "这封邮件会发给",
+          "人",
+          "发送",
+          "底下一个小人是一个收件人"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "1,200",
+        "feeling": "震撼",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "地面上只有一个小按钮，底下正好埋着一千二百个收件人"
+      }
+    },
+    {
+      "id": "07_ask",
+      "role": "content",
+      "archetype": "statement",
+      "message": "设计评审时再问一句：这一步省掉之后，用户还有机会改主意吗？",
+      "content_units": [
+        "u20"
+      ],
+      "fit_reason": "梯子最下面几级被拿走了，坑底的人伸手也够不着。",
+      "content": {
+        "headline": "这一步省掉之后，用户还有机会改主意吗？",
+        "support": [
+          "用户还有机会",
+          "改主意吗？",
+          "没有的话，这一步也许不该省"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "support"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "support",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "评审时习惯问“这一步能不能省掉”。请在后面加上这一句。这里停三秒。",
+      "copy": {
+        "headline": "这一步省掉之后，用户还有机会改主意吗？",
+        "hero": "这一步省掉之后，",
+        "support": [
+          "用户还有机会",
+          "改主意吗？",
+          "没有的话，这一步也许不该省"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "这一步省掉之后，",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "梯子最下面几级被拿走了，坑底的人伸手也够不着"
+      }
+    },
+    {
+      "id": "08_measure",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "快是手艺，慢是分寸；好工具让你在该停的地方停下来。",
+      "content_units": [
+        "u22",
+        "u23"
+      ],
+      "fit_reason": "还是封面那个坑：锹已经收起来，坑底和管子之间留着的那层土就是分寸。",
+      "content": {
+        "headline": "快是手艺，慢是分寸",
+        "support": [
+          "快是手艺，",
+          "该停的地方，停下来",
+          "分寸",
+          "留下的这层土，保住了底下那根管子"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "mark",
+        "support",
+        "note"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "mark",
+            "role": "secondary"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          },
+          {
+            "id": "note",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "好工具的价值，不在于让你一直不停，而在于让你在该停的地方停下来。谢谢大家。",
+      "copy": {
+        "headline": "快是手艺，慢是分寸",
+        "hero": "慢是分寸",
+        "support": [
+          "快是手艺，",
+          "该停的地方，停下来",
+          "分寸",
+          "留下的这层土，保住了底下那根管子"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "慢是分寸",
+        "feeling": "释然",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "还是封面那个坑：锹已经收起来，坑底和管子之间留着的那层土就是分寸"
+      }
+    }
+  ]
+}

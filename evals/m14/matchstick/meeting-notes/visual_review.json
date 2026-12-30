@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m26-matchstick-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-27T09:54:25Z",
+      "reviewer": "agent",
+      "notes": "M26 matchstick 首轮；作者自评，画的时候按截图和自动检查改过",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m26/matchstick/meeting-notes/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "matchstick/cover-hero",
+        "02_drop": "matchstick/big-kpi",
+        "03_cause": null,
+        "04_price": "matchstick/two-column-compare",
+        "05_sync": "matchstick/big-kpi",
+        "06_todo": null,
+        "07_close": "matchstick/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "火和“再拨旺”先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "黑里大片空着"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "火光黄给标题后半句和火苗"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一小堆火，对着“火小了”"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "火柴与范例同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处先看到火"
+            }
+          },
+          "overall_note": "均分 5.00。优势：火和“再拨旺”先看到；短板：火和“再拨旺”先看到。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "火和“再拨旺”先看到"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 最大，烧黑的九根在右下角"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上半页空得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与说明左对齐，火柴排成两匣"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "数字压过一切，火柴杆比较细"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "火光黄只给 9%"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一百根里正好烧黑九根，数得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "匣子与范例大数字页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "黑头在一排红头里看得见"
+            }
+          },
+          "overall_note": "均分 4.88。优势：9% 最大，烧黑的九根在右下角；短板：数字压过一切，火柴杆比较细。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 最大，烧黑的九根在右下角"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "大火苗先看到，5,400 紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "两边都有东西，略满"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "左边的标注在火柴下面，右边三段另起一列"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "100、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "火光黄给数和火苗"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "火苗按人数定高，矮的约一半"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例对比页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "高矮远处看得出"
+            }
+          },
+          "overall_note": "均分 4.75。优势：大火苗先看到，5,400 紧跟着；短板：两边都有东西，略满。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "大火苗先看到，5,400 紧跟着"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "1.8% 和红盒子分量接近"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一块，不挤"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三段说明左对齐，屏数标在盒子旁边"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "100、56、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红给第四个盒子，黄给转化率"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四个盒子就是四屏，价格贴在最底下"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "侧面的盒子在范例里没有出现过，但颜色一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "价格标签远处看得清"
+            }
+          },
+          "overall_note": "均分 4.88。优势：左右各一块，不挤；短板：1.8% 和红盒子分量接近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.8% 和红盒子分量接近"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 最大，撒开的火柴紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四段左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "火光黄只给 46"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "十根在匣里，三十六根在地上"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "火柴与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：46 最大，撒开的火柴紧跟着；短板：46 最大，撒开的火柴紧跟着。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 最大，撒开的火柴紧跟着"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "亮着的两根对着最急的两件事"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上图下字，间隔均匀"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四列各对着自己那根火柴"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "56、44、28px，日期与正文只靠颜色分开"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "黄只给亮着的两件"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一人一根，急的已经点着"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例流程页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "人名与日期清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：亮着的两根对着最急的两件事；短板：56、44、28px，日期与正文只靠颜色分开。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "亮着的两根对着最急的两件事"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "大火和标题后半句先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "浅底上空得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与说明右对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给标题后半句"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "还是封面那堆火柴，火烧高了"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例结尾同一白天的底色"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：大火和标题后半句先看到；短板：大火和标题后半句先看到。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "大火和标题后半句先看到"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.91,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

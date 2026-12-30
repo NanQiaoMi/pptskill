@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#1F35E0"/>
+<g id="incidents-diagram" data-pptx-bounds="46 56 1180 664">
+    <text x="46" y="340.6" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="334.8" font-weight="900" fill="#FFFFFF" text-anchor="start">47</text>
+    <text x="531.7" y="229.3" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="36" font-weight="700" fill="#FFFFFF" text-anchor="start">次线上事故</text>
+    <text x="510.1" y="493.5" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="206.6" font-weight="900" fill="#FFFFFF" text-anchor="start">29</text>
+    <text x="822.6" y="429.7" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="36" font-weight="700" fill="#FFFFFF" text-anchor="start">次由变更引起</text>
+    <text x="801" y="604.2" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="149.6" font-weight="900" fill="#FFFFFF" text-anchor="start">21</text>
+    <text x="997" y="561.5" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="36" font-weight="700" fill="#FFFFFF" text-anchor="start">次跳过了流程</text>
+  <text x="60" y="556" font-size="64" font-weight="900" fill="#FFFFFF">62% 的事故<tspan x="60" dy="88">由变更引起</tspan></text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="424 668 804 34"><text x="1224" y="692" font-size="20" font-weight="500" fill="#FFFFFF" text-anchor="end">字号按次数画</text></g>
+</svg>

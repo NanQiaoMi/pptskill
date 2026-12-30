@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m14n8-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-24T15:28:37Z",
+      "reviewer": "agent",
+      "notes": "M14 N8 包豪斯几何首轮；作者自评，打分前按自动检查和截图改过几处",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m14n8-notes/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "bauhaus/cover-hero",
+        "02_dau": "bauhaus/big-kpi",
+        "03_checkin": null,
+        "04_crowded": "bauhaus/statement",
+        "05_paywall": "bauhaus/two-column-compare",
+        "06_sync": "bauhaus/data-spotlight",
+        "07_todo": "bauhaus/process-flow"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "斜标题和井底的红球两处都抢眼，但先后清楚"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "蓝色井壁占右半，略满"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题角度与坡一致，井口左右等宽"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "116px 一行，副题 28px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红蓝黄各一大块"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "球掉在井里就是“藏深了”"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "坡、方、球定下整套语言"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "缩小后标题和球都清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：斜标题和井底的红球两处都抢眼，但先后清楚；短板：蓝色井壁占右半，略满。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "斜标题和井底的红球两处都抢眼，但先后清楚"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_dau": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右侧数字与说明之间略空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "球阵、数字各占一栏，掉下的九颗与阵列间距不同"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "240、52、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有红球和黑字"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "一百颗缺九颗可以数出来，但红色同时表示留下和离开"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "地面与前后页一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "9% 清楚，26px 说明偏小"
+            }
+          },
+          "overall_note": "均分 4.38。优势：9% 最先看到；短板：右侧数字与说明之间略空。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 最先看到"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_checkin": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "两个数字和球堆分量接近，5,400 不够突出"
+            },
+            "whitespace_breathing": {
+              "score": 3,
+              "observation": "左上文字、球堆和墙挤在一起"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三段都站在同一条地面"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "1.1 万与 5,400 字号接近"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红球、蓝墙、黑字"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "墙两边各多少颗等于原文人数"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "球和墙沿用封面的意思"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "小字和注脚远看偏小"
+            }
+          },
+          "overall_note": "均分 4.25。优势：三段都站在同一条地面；短板：左上文字、球堆和墙挤在一起。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "两个数字和球堆分量接近，5,400 不够突出"
+          },
+          "page_avg": 4.25,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_crowded": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "两行大字最先"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "大面积米白，右上略空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "八块等宽铺满"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "96px 两行"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "蓝、红、黑三色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "八块塞满说明太挤，块数是示意"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "同一颗球和方木"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远看仍清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：两行大字最先；短板：大面积米白，右上略空。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "两行大字最先"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_paywall": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "1.8% 与右侧方木高度接近，各占一半注意"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "两列方木之间舒展，左栏上方偏空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "两列等宽、同一地面"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "176、52、36、26px 四级偏多"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "蓝红黑三色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四块等于四屏，方案差别一眼看懂"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "方木换成屏幕，仍是要越过的东西"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "26px 说明偏小"
+            }
+          },
+          "overall_note": "均分 4.38。优势：两列等宽、同一地面；短板：1.8% 与右侧方木高度接近，各占一半注意。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.8% 与右侧方木高度接近，各占一半注意"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_sync": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 在最大的方块里"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左侧留白多，右侧略重"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "同一地面，球都贴住方块"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "240 与 96px 拉开差距"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "三色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "面积按条数算，和范例的面积对比页相近"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与第 3、5 页同一套方木"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "46 和 10 都清楚"
+            }
+          },
+          "overall_note": "均分 4.62。优势：46 在最大的方块里；短板：左侧留白多，右侧略重。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 在最大的方块里"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_todo": {
+          "archetype": "process-flow",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "坡先看到，标题其次，四个人名稍后"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上半舒展，地面里文字略密"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "四列等宽，坡是一条连续的线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "52、26、20px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "黄色到最后一页才大面积回来"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四块拼成坡，正好是四项分工"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面的坡呼应"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "人名清楚，26px 事项偏小"
+            }
+          },
+          "overall_note": "均分 4.38。优势：52、26、20px 三级；短板：坡先看到，标题其次，四个人名稍后。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "坡先看到，标题其次，四个人名稍后"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.5,
+        "min_dimension_score": 3,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

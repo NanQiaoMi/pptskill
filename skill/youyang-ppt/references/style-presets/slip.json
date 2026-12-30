@@ -1,0 +1,173 @@
+{
+  "name": "错位",
+  "description": "一样完整的东西被横着切成几条、推开，推多远就是差多少；合上就是没有偏差。",
+  "preset": "slip",
+  "tier": "flagship",
+  "dna_doc": "references/styles/slip.md",
+  "engine": {
+    "visual_style": "swiss-minimal",
+    "mode": "showcase"
+  },
+  "palette": {
+    "bg": "#C9D1D4",
+    "text": "#11171C",
+    "muted": "#3E484E",
+    "accent": "#FF4B1F",
+    "surface": "#F5F7F6",
+    "border": "#97A3A8",
+    "accent_text": "#A32405"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Sans SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 32,
+    "roles": {
+      "display": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 120,
+        "line_height": 1.2
+      },
+      "heading": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 60,
+        "line_height": 1.2
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "weight": 700,
+        "tracking": 0,
+        "size_px": 32,
+        "line_height": 1.5
+      },
+      "numeric": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 220,
+        "line_height": 1.0
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "weight": 500,
+        "tracking": 0,
+        "size_px": 22,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "一件近黑的实物，几道水平切口，切口宽 6px，每条只左右平移；里面的细节用近白，不描边、不加阴影、不重影",
+  "image_direction": "One single everyday object from the material, seen straight from the front, flat near-black shape (#11171C) with a few near-white details (#F5F7F6), no outlines, no gradients, no shading, no texture, no lettering or logo, isolated on a fully transparent background.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "一件一眼认得出的东西横着切开，推开多少就是差多少",
+    "对齐就是没有偏差，改好以后同一件东西重新合上",
+    "橙红只给错得最远的那一条",
+    "一套里换两三样东西，切口都是平的，条数三到六",
+    "每套留一两页只切一刀或不切"
+  ],
+  "forbidden": [
+    "禁止推开的距离不按数值，示意时要在注脚写明",
+    "禁止故障艺术：色散、噪点、重影一律不用",
+    "禁止斜切、竖切和碎成小块",
+    "禁止橙红出现在两处",
+    "禁止切开后认不出是什么",
+    "禁止渐变、阴影、描边和透明度",
+    "禁止说明小于 28px、读图说明小于 22px"
+  ],
+  "motion_language": "material",
+  "reference_images": [],
+  "kit": {
+    "order": 29,
+    "summary": "一件东西横着切成几条推开，推多远就是差多少，适合延误、偏差、质量问题和前后对比",
+    "chart": {
+      "context": "#3E484E",
+      "context_line": "#3E484E",
+      "context_ramp": [
+        "#11171C",
+        "#3E484E",
+        "#97A3A8",
+        "#F5F7F6"
+      ],
+      "bar_max": 72.0,
+      "rx": 0.0,
+      "focus_size": 36.0,
+      "line_width": 12.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 3.0,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "square",
+      "link_width": 10
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: flat front views of single everyday objects in near-black with near-white details on cool grey, each sliced level into a few strips, one strip in orange-red pushed aside, no shading, no outlines, no text",
+    "recommend": {
+      "deviation": 5,
+      "case-study": 0.8,
+      "some-data": 0.5,
+      "few-numbers": 0.5,
+      "exec-report": 0,
+      "keynote": 0,
+      "tone-reflective": -0.5,
+      "product-launch": -1,
+      "training": -1,
+      "pitch": -0.5,
+      "history": -2,
+      "outlook": -1.5,
+      "change": 0.5,
+      "shares": -2,
+      "process": 0.5,
+      "service": 0.5,
+      "culture": -2,
+      "nature": -2,
+      "gala": -3,
+      "game": -1.5,
+      "howto": -1,
+      "method": -1,
+      "community": -1.5,
+      "people": -1,
+      "single": -0.5,
+      "school": -1,
+      "young": -0.5,
+      "growth": -0.5,
+      "mend": 0,
+      "modules": -1,
+      "formal": -0.5,
+      "dense-data": -1.5,
+      "quotes": -0.5,
+      "reading": -0.5,
+      "tone-warm": -0.5,
+      "tone-dramatic": 0.5,
+      "tone-instructional": -0.5,
+      "tone-rigorous": 0.5,
+      "no-images": 1
+    }
+  }
+}

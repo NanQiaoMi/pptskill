@@ -1,0 +1,37 @@
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-role="background"/>
+  <g id="headline" data-pptx-bounds="700 76 349 140">
+    <text x="700" y="124" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="56" font-weight="700" letter-spacing="-1" fill="#0F0F10">每开一条线，</text>
+    <text x="700" y="196" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="56" font-weight="700" letter-spacing="-1" fill="#0F0F10">下一级台阶</text>
+  </g>
+  <g id="step-2021" data-pptx-bounds="64 92 337 235">
+    <rect x="64" y="196" width="336" height="10" fill="#0F0F10"/>
+    <rect x="390" y="196" width="10" height="130" fill="#0F0F10"/>
+    <text x="64" y="174" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="96" font-weight="700" letter-spacing="-3" fill="#0F0F10">44.6</text>
+    <text x="64" y="248" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="700" fill="#0F0F10">2021</text>
+    <text x="64" y="284" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#52525B">骨干刚建成</text>
+  </g>
+  <g id="step-2023" data-pptx-bounds="400 222 261 224">
+    <rect x="400" y="326" width="260" height="10" fill="#0F0F10"/>
+    <rect x="650" y="326" width="10" height="119.6" fill="#0F0F10"/>
+    <text x="420" y="304" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="96" font-weight="700" letter-spacing="-3" fill="#0F0F10">42.1</text>
+    <text x="400" y="378" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="700" fill="#0F0F10">2023</text>
+    <text x="400" y="414" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#52525B">接驳巴士上线</text>
+  </g>
+  <g id="step-2024" data-pptx-bounds="660 341 309 202">
+    <rect x="660" y="445.6" width="308" height="10" fill="#D92B2B"/>
+    <rect x="958" y="445.6" width="10" height="72.8" fill="#D92B2B"/>
+    <text x="680" y="423.6" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="96" font-weight="700" letter-spacing="-3" fill="#D92B2B">39.8</text>
+    <text x="660" y="497.6" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="700" fill="#D92B2B">2024</text>
+    <text x="660" y="533.6" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#52525B">快线贯通</text>
+  </g>
+  <g id="step-2026" data-pptx-bounds="968 414 312 201">
+    <rect x="968" y="518.4" width="312" height="10" fill="#D92B2B"/>
+    <text x="988" y="496.4" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="96" font-weight="700" letter-spacing="-3" fill="#D92B2B">38.4</text>
+    <text x="968" y="570.4" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="700" fill="#D92B2B">2026</text>
+    <text x="968" y="606.4" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#52525B">同台换乘</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 672 466 23">
+    <text x="64" y="688" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#52525B">单程通勤中位时间，分钟；落差按分钟数等比；示例数据</text>
+  </g>
+</svg>

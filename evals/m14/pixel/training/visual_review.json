@@ -1,0 +1,1113 @@
+{
+  "schema_version": 1,
+  "deck": "m15-pixel-training",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-24T16:42:13Z",
+      "reviewer": "agent",
+      "notes": "M15 pixel 首轮；作者自评，打分前按自动检查和截图改过几处",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/wt/pixel/work/pixel/training/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "pixel/cover-hero",
+        "02_incidents": "pixel/data-spotlight",
+        "03_why": "pixel/statement",
+        "04_five": "pixel/process-flow",
+        "05_review": null,
+        "06_canary": "pixel/data-spotlight",
+        "07_rollback": null,
+        "08_redlines": null,
+        "09_small": "pixel/big-kpi",
+        "10_order": "pixel/statement",
+        "11_practice": "pixel/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题第一眼就看到，小人和旗随后"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右上整片夜空留空，标题和副题之间略紧"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题、副题左对齐，地面贯穿全宽"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "108 和 28px 两级，副题偏小"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "紫、绿、土、黄四种同时出现，靠深底压住"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "旗在身后、坑在身前，正是先存档再往前"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "地面、小人、旗定下整套的画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "缩小后标题和小人都清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：标题第一眼就看到，小人和旗随后；短板：108 和 28px 两级，副题偏小。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题第一眼就看到，小人和旗随后"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_incidents": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "62% 红色最大，最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左下说明和小人之间略空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两堆砖同一条底线，标签左对齐砖堆"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "190、40、26px 三级，26px 说明偏小"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红色同时用在数字和二十一块砖上"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "四十七块可以数，但 62% 和砖的关系要读注脚"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "砖和地面沿用封面画法"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "砖堆远看清楚，说明要走近"
+            }
+          },
+          "overall_note": "均分 4.12。优势：62% 红色最大，最先看到；短板：左下说明和小人之间略空。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "62% 红色最大，最先看到"
+          },
+          "page_avg": 4.12,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_why": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "两行大字占住左上，先读到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "坑和天空都空着，说明离弧线较近"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三块地在同一高度"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "92 和 28px 对比明确，说明略小"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "土色面积大，字只用米白"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "退回上一面旗的弧线把可控画了出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "坑和旗的意思与封面一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "标题远看清楚，说明偏小"
+            }
+          },
+          "overall_note": "均分 4.50。优势：两行大字占住左上，先读到；短板：坑和天空都空着，说明离弧线较近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "两行大字占住左上，先读到"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_five": {
+          "archetype": "process-flow",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "标题不大，先看到的是整段台阶"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "五栏说明挨得较近，页底略空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "五栏文字和五级台阶逐一对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "50、34、24px 三级，24px 是全套最小正文"
+            },
+            "color_restraint": {
+              "score": 3,
+              "observation": "绿、土、黄、紫、米白都有，颜色最多的一页"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "变更单、瓶子、砖、铃铛各说一步，不看字能猜到大半"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "五关的走法和封面一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "步骤名能看清，说明偏小"
+            }
+          },
+          "overall_note": "均分 4.12。优势：变更单、瓶子、砖、铃铛各说一步，不看字能猜到大半；短板：绿、土、黄、紫、米白都有，颜色最多的一页。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题不大，先看到的是整段台阶"
+          },
+          "page_avg": 4.12,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_review": {
+          "archetype": "diagram-topology",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "左右两边都抢眼，靠右侧大标题分主次"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "人物上方到说明之间略空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两边同格宽，但两行标题大小不同"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "50、36、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "黄色只给垫脚砖，很准"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一个人垫一块，两个人垫两块，不用解释"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "小人放大后仍是同一造型"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "小人和砖远看很清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：50、36、26px 三级；短板：左右两边都抢眼，靠右侧大标题分主次。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "左右两边都抢眼，靠右侧大标题分主次"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_canary": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "三个数字同样大，没有唯一主角"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "桥下说明右侧留空，桥面较满"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "数字对着旗，二十列五行整齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "72 和 26px 两级，50% 没有更突出"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "深浅两种绿分三段，第一段和第三段同色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一百块砖按 5、45、50 分段，长短就是比例"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "旗仍是停下来的地方"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "三段和数字远看都清楚"
+            }
+          },
+          "overall_note": "均分 4.38。优势：数字对着旗，二十列五行整齐；短板：三个数字同样大，没有唯一主角。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三个数字同样大，没有唯一主角"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_rollback": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "红色大字是结论，最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "三栏数字、路面、结论叠了三层，偏满"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三栏文字和三处路障大致对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "84、50、26px 三级清楚"
+            },
+            "color_restraint": {
+              "score": 3,
+              "observation": "红色用在大字和三处路障上，偏多"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "冒出来和塌下去好懂，但高低只是示意"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "路面和小人沿用前页"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "三个数字能看清，路障偏小"
+            }
+          },
+          "overall_note": "均分 4.00。优势：红色大字是结论，最先看到；短板：红色用在大字和三处路障上，偏多。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红色大字是结论，最先看到"
+          },
+          "page_avg": 4.0,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_redlines": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "三处场景同等大，靠标题领读"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "第三个场景上方较空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三栏文字对着三处场景，栏宽不等"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "50、36、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红只点在不能碰的两处，深绿退后"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "日历最后一格、数据库底层、回旗的路，各说一条"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "旗和小人意思不变，数据库是新增的东西"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "红格醒目，26px 说明偏小"
+            }
+          },
+          "overall_note": "均分 4.25。优势：日历最后一格、数据库底层、回旗的路，各说一条；短板：三处场景同等大，靠标题领读。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三处场景同等大，靠标题领读"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_small": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "红色 8 单独最大"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右上只有远山和星星，略空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "八个坑等距，数字和说明左对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "220、50、26px 对比强，说明偏小"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红只给 8 和八块砖"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "八个一格宽的小坑，正好说改动再小也会掉下去"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "坑和红砖的意思与全套一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "8 清楚，坑底小砖要细看"
+            }
+          },
+          "overall_note": "均分 4.25。优势：红色 8 单独最大；短板：右上只有远山和星星，略空。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红色 8 单独最大"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "10_order": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "六个大字写在土里，最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "土面整片留给标题"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题左对齐，小人在竖井正中"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "108 和 30px 两级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只剩土色、绿和一块红"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "人往上跳、砖留在坑底，先后次序就在画面里"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "剖面和范例章节页同一画法，像素放大到 16px"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "缩小后仍然清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：六个大字写在土里，最先看到；短板：108 和 30px 两级。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "六个大字写在土里，最先看到"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "11_practice": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题最大，跳起的小人紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右上行动说明和标题之间留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题左对齐，说明右对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "108 和 28px 两级，行动字偏小"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "颜色和封面一样，没有新增"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "两面旗之间跳起来，和封面首尾相接，但没画出回滚"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "同一片地面和远山"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题和小人远看清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：标题最大，跳起的小人紧跟着；短板：右上行动说明和标题之间留得开。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题最大，跳起的小人紧跟着"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 11,
+        "passing_slides": 11,
+        "failing_slides": 0,
+        "deck_avg": 4.39,
+        "min_dimension_score": 3,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    },
+    {
+      "round": 2,
+      "timestamp": "2026-12-24T17:23:52Z",
+      "reviewer": "agent",
+      "notes": "第二轮：重画最弱的几页后作者自评，其余页沿用首轮分数",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/wt/pixel/work/pixel/training/validation/round2.json",
+      "exemplars_used": {
+        "01_cover": "pixel/cover-hero",
+        "02_incidents": "pixel/data-spotlight",
+        "03_why": "pixel/statement",
+        "04_five": "pixel/process-flow",
+        "05_review": null,
+        "06_canary": "pixel/data-spotlight",
+        "07_rollback": null,
+        "08_redlines": null,
+        "09_small": "pixel/big-kpi",
+        "10_order": "pixel/statement",
+        "11_practice": "pixel/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题第一眼就看到，小人和旗随后"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右上整片夜空留空，标题和副题之间略紧"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题、副题左对齐，地面贯穿全宽"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "108 和 28px 两级，副题偏小"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "紫、绿、土、黄四种同时出现，靠深底压住"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "旗在身后、坑在身前，正是先存档再往前"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "地面、小人、旗定下整套的画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "缩小后标题和小人都清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：标题第一眼就看到，小人和旗随后；短板：108 和 28px 两级，副题偏小。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题第一眼就看到，小人和旗随后"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_incidents": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "62% 红色最大，最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左下说明和小人之间略空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两堆砖同一条底线，标签左对齐砖堆"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "190、40、26px 三级，26px 说明偏小"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红色同时用在数字和二十一块砖上"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "四十七块可以数，但 62% 和砖的关系要读注脚"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "砖和地面沿用封面画法"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "砖堆远看清楚，说明要走近"
+            }
+          },
+          "overall_note": "均分 4.12。优势：62% 红色最大，最先看到；短板：左下说明和小人之间略空。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "62% 红色最大，最先看到"
+          },
+          "page_avg": 4.12,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_why": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "两行大字占住左上，先读到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "坑和天空都空着，说明离弧线较近"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三块地在同一高度"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "92 和 28px 对比明确，说明略小"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "土色面积大，字只用米白"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "退回上一面旗的弧线把可控画了出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "坑和旗的意思与封面一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "标题远看清楚，说明偏小"
+            }
+          },
+          "overall_note": "均分 4.50。优势：两行大字占住左上，先读到；短板：坑和天空都空着，说明离弧线较近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "两行大字占住左上，先读到"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_five": {
+          "archetype": "process-flow",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "标题不大，先看到的是整段台阶"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "五栏说明挨得较近，页底略空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "五栏文字和五级台阶逐一对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "50、34、24px 三级，24px 是全套最小正文"
+            },
+            "color_restraint": {
+              "score": 3,
+              "observation": "绿、土、黄、紫、米白都有，颜色最多的一页"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "变更单、瓶子、砖、铃铛各说一步，不看字能猜到大半"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "五关的走法和封面一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "步骤名能看清，说明偏小"
+            }
+          },
+          "overall_note": "均分 4.12。优势：变更单、瓶子、砖、铃铛各说一步，不看字能猜到大半；短板：绿、土、黄、紫、米白都有，颜色最多的一页。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题不大，先看到的是整段台阶"
+          },
+          "page_avg": 4.12,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_review": {
+          "archetype": "diagram-topology",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "左右两边都抢眼，靠右侧大标题分主次"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "人物上方到说明之间略空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两边同格宽，但两行标题大小不同"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "50、36、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "黄色只给垫脚砖，很准"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一个人垫一块，两个人垫两块，不用解释"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "小人放大后仍是同一造型"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "小人和砖远看很清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：50、36、26px 三级；短板：左右两边都抢眼，靠右侧大标题分主次。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "左右两边都抢眼，靠右侧大标题分主次"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_canary": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "5% 单独最大，先放的就是它"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上方文字与小人之间略紧"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "数字、旗和砖列对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "三段三种颜色，黄色只给先放的"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一百块砖按流量数画，分三段过桥"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "旗和砖沿用前面的意思"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "三个数清楚，26px 说明偏小"
+            }
+          },
+          "overall_note": "均分 4.62。优势：5% 单独最大，先放的就是它；短板：上方文字与小人之间略紧。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "5% 单独最大，先放的就是它"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_rollback": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "结论作标题，最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "数字与路面之间舒展"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三栏对着三处路障，第三处坑略偏右"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "72、56、26px 三级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只给三处路障"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "冒出来的是上升，塌下去的是下降；高低为示意"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "路面、砖、小人与前页一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "结论和三个数清楚，说明偏小"
+            }
+          },
+          "overall_note": "均分 4.62。优势：结论作标题，最先看到；短板：数字与路面之间舒展。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "结论作标题，最先看到"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_redlines": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "三处场景同等大，靠标题领读"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "第三个场景上方较空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三栏文字对着三处场景，栏宽不等"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "50、36、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红只点在不能碰的两处，深绿退后"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "日历最后一格、数据库底层、回旗的路，各说一条"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "旗和小人意思不变，数据库是新增的东西"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "红格醒目，26px 说明偏小"
+            }
+          },
+          "overall_note": "均分 4.25。优势：日历最后一格、数据库底层、回旗的路，各说一条；短板：三处场景同等大，靠标题领读。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三处场景同等大，靠标题领读"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_small": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "红色 8 单独最大"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右上只有远山和星星，略空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "八个坑等距，数字和说明左对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "220、50、26px 对比强，说明偏小"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红只给 8 和八块砖"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "八个一格宽的小坑，正好说改动再小也会掉下去"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "坑和红砖的意思与全套一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "8 清楚，坑底小砖要细看"
+            }
+          },
+          "overall_note": "均分 4.25。优势：红色 8 单独最大；短板：右上只有远山和星星，略空。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红色 8 单独最大"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "10_order": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "六个大字写在土里，最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "土面整片留给标题"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题左对齐，小人在竖井正中"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "108 和 30px 两级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只剩土色、绿和一块红"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "人往上跳、砖留在坑底，先后次序就在画面里"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "剖面和范例章节页同一画法，像素放大到 16px"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "缩小后仍然清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：六个大字写在土里，最先看到；短板：108 和 30px 两级。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "六个大字写在土里，最先看到"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "11_practice": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题最大，跳起的小人紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右上行动说明和标题之间留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题左对齐，说明右对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "108 和 28px 两级，行动字偏小"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "颜色和封面一样，没有新增"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "两面旗之间跳起来，和封面首尾相接，但没画出回滚"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "同一片地面和远山"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题和小人远看清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：标题最大，跳起的小人紧跟着；短板：右上行动说明和标题之间留得开。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题最大，跳起的小人紧跟着"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 11,
+        "passing_slides": 11,
+        "failing_slides": 0,
+        "deck_avg": 4.47,
+        "min_dimension_score": 3,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

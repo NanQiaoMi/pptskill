@@ -1,0 +1,13 @@
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="section" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-role="background"/>
+  <g id="section-number" data-pptx-role="decoration" data-pptx-bounds="12 20 470 665">
+    <path d="M18.15 684V587.32L250.18 369.79Q280.07 340.79 300.5 317.28Q320.94 293.77 331.7 271.13Q342.47 248.5 342.47 222.13Q342.47 192.69 329.29 171.6Q316.1 150.5 293.25 139.08Q270.4 127.65 240.96 127.65Q210.63 127.65 187.78 139.96Q164.93 152.26 152.62 175.11Q140.32 197.96 140.32 230.04H12Q12 166.32 41.22 119.08Q70.45 71.84 122.3 46.13Q174.16 20.43 241.83 20.43Q311.27 20.43 363.12 45.25Q414.98 70.08 443.76 113.59Q472.55 157.1 472.55 213.79Q472.55 250.26 458.26 285.86Q443.98 321.45 407.29 365.62Q370.59 409.78 303.36 471.3L204.48 568.86V573.7H481.34V684Z" fill="#D92B2B"/>
+  </g>
+  <g id="headline" data-pptx-bounds="648 372 312 181">
+    <text x="648" y="500" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="150" font-weight="700" letter-spacing="-4" fill="#0F0F10">换乘</text>
+  </g>
+  <g id="hint" data-pptx-bounds="656 560 373 71">
+    <rect x="656" y="560" width="72" height="6" fill="#0F0F10"/>
+    <text x="656" y="620" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="30" font-weight="400" fill="#52525B">省下的时间，都藏在站台上</text>
+  </g>
+</svg>

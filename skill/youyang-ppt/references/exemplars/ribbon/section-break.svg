@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="section" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F8C6D2"/>
+<g id="back-tape" data-pptx-role="decoration" data-pptx-bounds="0 321 1224 344"><path d="M0 321L168 321L286 439L0 439Z" fill="#083F2C"/>
+<path d="M286 439L286 665L168 547L168 321Z" fill="#0B5A3E"/>
+<path d="M168 547L1224 547L1224 665L286 665Z" fill="#083F2C"/>
+<path d="M328 547L332 547L332 587L328 587ZM378 547L382 547L382 569L378 569ZM428 547L432 547L432 587L428 587ZM478 547L482 547L482 569L478 569ZM528 547L532 547L532 587L528 587ZM578 547L582 547L582 569L578 569ZM628 547L632 547L632 587L628 587ZM678 547L682 547L682 569L678 569ZM728 547L732 547L732 587L728 587ZM778 547L782 547L782 569L778 569ZM828 547L832 547L832 587L828 587ZM878 547L882 547L882 569L878 569ZM928 547L932 547L932 587L928 587ZM978 547L982 547L982 569L978 569ZM1028 547L1032 547L1032 587L1028 587ZM1078 547L1082 547L1082 569L1078 569ZM1128 547L1132 547L1132 587L1128 587ZM1178 547L1182 547L1182 569L1178 569Z" fill="#F8C6D2"/></g>
+<g id="scale" data-pptx-bounds="300 622 920 38"><text x="330" y="648" font-size="28" font-weight="900" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="530" y="648" font-size="28" font-weight="900" fill="#FFFFFF" text-anchor="middle">10</text>
+<text x="730" y="648" font-size="28" font-weight="900" fill="#FFFFFF" text-anchor="middle">14</text>
+<text x="930" y="648" font-size="28" font-weight="900" fill="#FFFFFF" text-anchor="middle">18</text>
+<text x="1130" y="648" font-size="28" font-weight="900" fill="#FFFFFF" text-anchor="middle">22</text></g>
+<g id="headline" data-pptx-bounds="382 210 690 206"><text x="386" y="356" font-size="156" font-weight="900" fill="#062A1E">先量一量</text></g>
+<g id="support" data-pptx-bounds="390 420 640 56"><text x="394" y="460" font-size="28" font-weight="700" fill="#062A1E">从起床到睡下，每件事到底占多长</text></g>
+</svg>

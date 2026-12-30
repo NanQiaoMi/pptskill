@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FBF1DE"/>
+<g id="headline" data-pptx-bounds="72 56 1136 88"><text x="72" y="122" font-size="56" font-weight="900" fill="#1B2742">让正确变简单</text></g>
+<g id="shelf-diagram" data-pptx-bounds="0 166 1280 338"><path d="M-10 170L500 176L1290 170L1290 500L700 496L-10 500Z" fill="#1F6A4B"/>
+<path d="M214 176L238 176L296 448L156 448Z" fill="#F7B731"/>
+<path d="M196.6 172.1L255.2 172.1L255.8 188L195.5 188ZM-9.8 448.8L1290.2 448.6L1289.3 462L-10.2 462Z" fill="#1B2742"/>
+<path d="M74.3 363.4L103.9 363.4L104.3 395.3L115.7 394.5L116.1 363.4L145.1 363.4L148 448L72 448ZM120.1 422.7L138 423L138.2 437.1L118.6 437.1ZM307 365.2L339.9 365.2L340.3 397.2L351.7 396.3L352.1 365.2L382.3 365.2L384 448L308 448ZM355.8 422.6L374.1 422.3L374.8 437.1L355.3 437.1Z" fill="#FBF1DE" fill-rule="evenodd"/>
+<path d="M179.4 352.6L219 352.6L219.4 389.1L232.6 388.1L233 352.6L268.6 352.6L270 448L182 448ZM236 419.4L258.9 420.5L258 435.5L236.6 435.5Z" fill="#FBF1DE" fill-rule="evenodd"/>
+<path d="M477 236L500.7 235.4L500.7 448L478.1 448ZM699.9 235.8L721.3 235.6L722.5 448L699.7 448ZM460.9 214L738.3 214.2L737 244L460.8 244Z" fill="#1B2742"/>
+<path d="M588 244L612 244L640 350L560 350Z" fill="#F7B731"/>
+<path d="M541.4 348.7L591 348.7L591.6 386L608.4 385L609 348.7L657.7 348.7L656 448L544 448ZM613.4 417.9L643 419.5L643.8 435.3L612.2 435.3Z" fill="#FBF1DE" fill-rule="evenodd"/>
+<path d="M854.6 356.7L820.7 369.5L805.6 397.8L829.7 406.1L836.6 397.1L838.6 448.1L904.8 447.5L907 395.4L914.7 406.4L938.2 398.7L923.3 369.4L888.7 356L881.3 365.9L862.9 365.6Z" fill="#F7B731"/>
+<path d="M967.8 382L991.2 382L991.5 407.1L1000.5 406.4L1000.8 382L1024.5 382L1026 448L966 448ZM1003.4 428.5L1019.7 428.9L1018.3 439.4L1003.8 439.4ZM1039.9 381.1L1067.2 381.1L1067.5 406.2L1076.5 405.5L1076.8 381.1L1100.3 381.1L1102 448L1042 448ZM1078 427.5L1094 428.8L1094.3 439.4L1080.4 439.4Z" fill="#FBF1DE" fill-rule="evenodd"/>
+<path d="M1158.3 356.2L1124.8 369.2L1109.7 397.3L1134.7 405.6L1141.7 396.9L1141.9 447.9L1208.7 448.2L1211.3 395.9L1217 406.7L1240.6 397.3L1227.3 369L1193 357L1185.2 366.6L1166.9 366.4Z" fill="#1B2742"/></g>
+<g id="step1" data-pptx-bounds="72 530 330 110"><path d="M72 541.5L86.3 540L103.3 538.5L118 538.5L118 587.4L100.5 588.2L84.4 588.5L72 588Z" fill="#1B2742"/>
+<text x="95" y="573" font-size="24" font-weight="900" fill="#FBF1DE" text-anchor="middle">1</text>
+<text x="134" y="576" font-size="36" font-weight="900" fill="#1B2742">按灯取货</text>
+<text x="134" y="618" font-size="24" font-weight="500" fill="#1B2742">不再依赖纸单</text></g>
+<g id="step2" data-pptx-bounds="459 530 330 110"><path d="M459 538.4L473.3 540.5L490.3 539.9L505 541.9L505 589.9L487.5 587.4L471.4 586.8L459 586.8Z" fill="#1B2742"/>
+<text x="482" y="573" font-size="24" font-weight="900" fill="#FBF1DE" text-anchor="middle">2</text>
+<text x="521" y="576" font-size="36" font-weight="900" fill="#1B2742">扫码复核</text>
+<text x="521" y="618" font-size="24" font-weight="500" fill="#1B2742">不符立即报警</text></g>
+<g id="step3" data-pptx-bounds="800 530 416 110"><path d="M800 538.2L814.3 539L831.3 540L846 541L846 589.7L828.5 587L812.4 588L800 587.2Z" fill="#1B2742"/>
+<text x="823" y="573" font-size="24" font-weight="900" fill="#FBF1DE" text-anchor="middle">3</text>
+<text x="862" y="576" font-size="36" font-weight="900" fill="#1B2742">重新分区</text>
+<text x="862" y="618" font-size="24" font-weight="500" fill="#1B2742">同款不同色，隔开两个货位</text></g>
+</svg>

@@ -1,0 +1,814 @@
+[
+ {
+  "deck": "cold-2",
+  "case": "case-study",
+  "verdict": "可以直接用，是最完整的一类：同一个千箱立方体贯穿前后对比，等距线稿统一，橙色只指重点；第 5、7 页稍弱。",
+  "pages": {
+   "01": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 5,
+     "color_restraint": 5,
+     "image_integration": 5,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "深蓝底上千格白色立方体顶部抽出一只橙色箱子，下方留出空位和虚线，直接画出“千分之一”",
+    "worst": "左下说明用灰蓝小字压在深蓝底上，对比偏弱"
+   },
+   "02": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 5,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "橙色 1.2% 与立方体上散落的 12 个橙格相互对应，抽象比例变成能数的箱子",
+    "worst": "立方体底尖在 y=657，已低到与页脚说明同一高度，底部偏紧"
+   },
+   "03": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 5,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "编号 1、2、3 直接标在纸单、工人和相似箱子上，与右侧三条说明一一对应",
+    "worst": "工人整身橙色，与两只橙箱同时抢眼，第一眼不知先看哪一处"
+   },
+   "04": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 5,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 5,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "三幅同角度同线宽的小场景并排，每幅只有要看的那只箱子是橙色",
+    "worst": "三幅图大小相同，没有主次；第一幅的亮灯只是货架边一小块橙色，几乎看不见“亮灯”"
+   },
+   "05": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 3,
+     "color_restraint": 3,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "上排 2 橙 4 白、下排 6 个全橙，推广范围不读字也能看懂",
+    "worst": "下排六座橙色仓库加两条橙线，橙色铺得过多；一、二期标签与图之间空约 170px"
+   },
+   "06": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 5,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "左右两个同样大小的立方体，左边 12 个橙格，右边只剩 1 个，前后差别非常直接",
+    "worst": "0.1% 的百分号右下角离右侧立方体顶部很近，图与字之间偏挤"
+   },
+   "07": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 3,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "大号橙色 46 万元配两端带箭头的尺寸线，340 与 46 的长短差很明显",
+    "worst": "右侧全是细线，没有实体图形，远看很轻，比左侧数字弱很多"
+   },
+   "08": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 5,
+     "color_restraint": 4,
+     "image_integration": 5,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "引号挂在左边线外，三行大字左缘对齐；右侧人手正指向亮灯的橙色箱子",
+    "worst": "左下培训时长的两条尺寸线与引语、插图争位，且没有标明哪条是改造前、哪条是改造后"
+   },
+   "09": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 5,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "三垛货物两橙一白，正好对应三家品牌留下两家，前后叠放也有体积感",
+    "worst": "左侧有四组文字，“先选两座仓库”和“禾川的下一步”两种收尾并列，结束语不够集中"
+   }
+  }
+ },
+ {
+  "deck": "woodcut",
+  "case": "case-study",
+  "verdict": "可以直接用，辨识度最高：刻刀黑白加一点红灯，从封面贯穿到结尾；第 3 页的错单和第 4 页的人像要看说明才懂，宜微调。",
+  "pages": {
+   "01": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 5,
+     "color_restraint": 5,
+     "image_integration": 5,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "满版黑色刻纹货架里，只有一盏红灯照着一只箱子，正好说出“给每个货位点一盏灯”",
+    "worst": "右侧大半格子只有几道短横线，灯下的黑箱子轮廓与白光叠在一起，略难辨认"
+   },
+   "02": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 3,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 3
+    },
+    "best": "六座带刻痕的黑色仓库等宽排满版心，直接说明 6 座仓库",
+    "worst": "标题已写“9 万单”，下面又放大重复一次；右侧两行小字悬在中部，与左侧数字之间空约 600px"
+   },
+   "03": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 3,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "近千个菱形刻痕铺成一整块黑版，把一千单的规模画了出来",
+    "worst": "12 处漏刻只是黑底上的小黑斑，远看几乎找不到；黑块上缘离标题只有约 30px"
+   },
+   "04": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 5,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "三幅同尺寸黑底木刻配三条短标题，纸单、人群、两件相似衣服各说一个原因",
+    "worst": "中间一幅只有 3 个完整人形，其余 7 个是散碎刻痕，不看脚注不知道是临时工"
+   },
+   "05": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 5,
+     "style_consistency": 5,
+     "distance_legibility": 4
+    },
+    "best": "第一幅红灯向下放射刻痕照到箱子，动作和光线都很明确",
+    "worst": "“一期”“二期”两句分别落在前两列图下，像是那两张图的说明，第三列下面空着"
+   },
+   "06": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 3,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "改造后的条用刻痕填充，与实心黑条区分，图表也用上了木刻手法",
+    "worst": "新旧两种条都是黑底，46 万元和 40 分钟的条又短又只有两三道刻痕，要看上方图例才分得清"
+   },
+   "07": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 5,
+     "grid_alignment": 4,
+     "typography_craft": 5,
+     "color_restraint": 5,
+     "image_integration": 5,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "人影站在白色光束里抬手指向红灯，黑白放射刻痕横贯全宽，画面张力全套最强",
+    "worst": "右上两行署名字小，离引语约 200px，与主句联系偏弱；人物手臂末端是生硬的方头"
+   },
+   "08": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 5,
+     "image_integration": 4,
+     "style_consistency": 5,
+     "distance_legibility": 4
+    },
+    "best": "两扇亮着的门对一块关紧的黑门，两家留下、一家离开的意思一看就懂",
+    "worst": "“2 家”与“留下来了”之间隔约 165px，一句话被拆成两块"
+   },
+   "09": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 5,
+     "color_restraint": 5,
+     "image_integration": 5,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "两只箱子沿斜坡推向货架，唯一的空格亮着红灯，正好画出“下一站”",
+    "worst": "斜坡末端在货架竖线外被直直切断，且略低于红灯所在的空格底线，没有真正接上"
+   }
+  }
+ },
+ {
+  "deck": "PR-F",
+  "case": "ops-review",
+  "verdict": "改几处再用：骨架清楚、数字够大，但第 4 页图表标题与 41.0 贴在一起，几处单位离数字太远，结尾也偏平。",
+  "pages": {
+   "01": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "红柱沉在基线下，两根黑柱升起，与左侧“堂食在失血”的标题呼应",
+    "worst": "左侧眉题与标题之间空约 200px，图表标题又比眉题低约 12px，左右顶边没对齐"
+   },
+   "02": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 3,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 5
+    },
+    "best": "1.86 约 150px 高，配全宽黑条和末端粉色缺口，主次清楚",
+    "worst": "“亿元”离 1.86 约 55px，单位像脱开的一块"
+   },
+   "03": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 3,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "红色 34.1% 与图中红色外卖条呼应，“同比”与图表标题在同一行对齐",
+    "worst": "红色同时用在大数字、横条、6,350 和 +31.5% 四处，且条形很粗，右侧偏重"
+   },
+   "04": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 2,
+     "grid_alignment": 3,
+     "typography_craft": 2,
+     "color_restraint": 3,
+     "image_integration": 3,
+     "style_consistency": 4,
+     "distance_legibility": 3
+    },
+    "best": "外卖柱顶部切出一段红色并标“平台佣金 18%”，把少赚的原因画进了柱子",
+    "worst": "“单均价（元）”与下方 41.0 几乎贴在一起，左侧“个百分点”又离 -7 约 65px"
+   },
+   "05": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "412 个小方格里末尾 38 格变红，与左侧 1,240 万元互相印证",
+    "worst": "左侧文字在 y=475 就结束，右侧方格一直排到 y=570，左下留出一块空白"
+   },
+   "06": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 3,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 3,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "红线从 34% 斜落到超大的 29%，跌幅的结果非常醒目",
+    "worst": "29% 右缘离右侧原因栏只有约 30px，两栏挤在一起；右栏细条也偏弱"
+   },
+   "07": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 3,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "红色 +22% 约 150px 高，今年柱子顶上的红段正好表示涨幅",
+    "worst": "+22% 的右缘离灰柱仅约 40px，左边很挤，而右栏 23.1% 下方大片空着"
+   },
+   "08": {
+    "scores": {
+     "focal_hierarchy": 3,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 3,
+     "color_restraint": 3,
+     "image_integration": 3,
+     "style_consistency": 3,
+     "distance_legibility": 3
+    },
+    "best": "三行三列的横线表对齐干净，600 万元是唯一的红色",
+    "worst": "标题放大到贴近上方红短线，约 12px；表底黑线与页脚灰线只隔约 16px，像重影，整页也没有图形"
+   },
+   "09": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 3,
+     "image_integration": 3,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "“今天，请决定两件事”用约 85px 大字，下面两条决定各占一行，读来直接",
+    "worst": "整页只有文字和横线，右侧约三分之一空着，2,800 万元混在同字号的句子里没有突出"
+   }
+  }
+ },
+ {
+  "deck": "cold-2",
+  "case": "ops-review",
+  "verdict": "基本可以直接用：黑白灰红统一，变宽柱图、瀑布图和门店方格都在讲数据；第 2 页信息偏散、第 7 页偏普通表格，修一下更稳。",
+  "pages": {
+   "01": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "右侧 268 个方格里，38 个红格整体下移一截，与灰格断开，一眼看出拖累的门店",
+    "worst": "左侧标题与下方“268 家直营店里”之间空出近 190px，两组字各自成块，联系偏松"
+   },
+   "02": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 3,
+     "typography_craft": 3,
+     "color_restraint": 3,
+     "image_integration": 3,
+     "style_consistency": 3,
+     "distance_legibility": 4
+    },
+    "best": "1.86 亿元的大黑字配全宽进度条，右端红色 9.3% 缺口很醒目",
+    "worst": "右上“Q3 总营收 / 目标完成率”两行小字悬在 x=620，不与右缘或进度条分界对齐，90.7% 还重复出现"
+   },
+   "03": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 5,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 5,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "块宽表示营收占比、块高表示增速，红色堂食块沉到基线以下，与 -6.8% 大红字直接相连",
+    "worst": "右端企业团购块很窄，+3.1% 与标签都宽过色块，挤在最右侧"
+   },
+   "04": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "瀑布图从 41.0 降到 25.9，只有平台佣金 -5.7 一块用红色，降在哪里很清楚",
+    "worst": "左栏在大数字下又叠了两组小字，咖啡豆 +22% 与右侧瀑布图无关，分散注意"
+   },
+   "05": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "右侧整块黑底上，白色 146 与红色短条压着下方灰色长条，不到一半的差距一眼可见",
+    "worst": "左栏 1,240 万元、29 家两组加粗数字与三行标题字号接近，左侧显得偏满"
+   },
+   "06": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "红色斜线从 34% 直接落到放大的 29%，线端与大数字相接",
+    "worst": "右侧三项原因只列数字没有图形，41%/27%/19% 的差距要靠读数"
+   },
+   "07": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 3,
+     "image_integration": 3,
+     "style_consistency": 4,
+     "distance_legibility": 3
+    },
+    "best": "表格线细而齐，Q4 目标列右对齐，“减亏 600 万元”放大成红字，是唯一亮点",
+    "worst": "整页是普通四列表格，没有图形；表格下的补充句夹在表底线和页脚线之间，偏挤"
+   },
+   "08": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 3,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "17、12、9 个方块按每行 6 个排成三组，数量可直接数出来",
+    "worst": "17 个大红方块面积很重，标题线下 36px 又接三条同样的黑线，“减亏 600 万元”塞在右下角"
+   },
+   "09": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "左侧黑底上的 38 个红方格与右侧红色 2,800 万元呼应，预算用在哪很直观",
+    "worst": "决定一只有一行 44px 左右的黑字，决定二带大红数字，两项决定轻重失衡"
+   }
+  }
+ },
+ {
+  "deck": "cold-1",
+  "case": "ops-review",
+  "verdict": "可以用但偏平：对齐和层级稳，第 2、6 页有力；多页都是灰红横条图，几处留白显得没排满，观感接近干净的模板。",
+  "pages": {
+   "01": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "右侧 412 个圆点里末尾 38 个变红，封面就点出问题门店",
+    "worst": "灰点颜色偏深、排得很密，整块与标题争重；左下空着约 160px"
+   },
+   "02": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 5,
+     "color_restraint": 4,
+     "image_integration": 3,
+     "style_consistency": 4,
+     "distance_legibility": 5
+    },
+    "best": "约 100px 的三行黑字“先停开新店，改造 38 家低效门店”占满主位，远看也能读出",
+    "worst": "右侧约 300px 全空，左栏两组小字字号悬殊，整页没有任何图形"
+   },
+   "03": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 3,
+     "image_integration": 3,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "红色 90.7% 与下方红色实际条对应，与灰色目标条的差距可直接比较",
+    "worst": "右上两行小字之间夹一条灰线，间隔约 100px，显得松散，像为填位置而放"
+   },
+   "04": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 3,
+     "color_restraint": 3,
+     "image_integration": 3,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "只有堂食一条是红色，与右侧 -6.8% 大红字连成一条线索",
+    "worst": "红条其实是最长的营收条，旁边却配下滑数字，图形本身看不出在下滑；“同比”列头也低了一行"
+   },
+   "05": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 3,
+     "color_restraint": 3,
+     "image_integration": 3,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "“低 7 个百分点”用红色大字放在右上，先看结论再看下方两条横条",
+    "worst": "标题断成三行，末行只剩“更少”两字；左栏标题与 18% 说明之间空约 180px"
+   },
+   "06": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "左半版黑底托着约 100px 高的白色 1,240 万元，是全套中对比最强的一页",
+    "worst": "右侧图表只占上半部，y=400 到 608 之间全空，左右重心不平衡"
+   },
+   "07": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 3,
+     "color_restraint": 3,
+     "image_integration": 3,
+     "style_consistency": 4,
+     "distance_legibility": 3
+    },
+    "best": "新品太少的红条几乎横贯全页，明显长过另外两条灰条",
+    "worst": "右上 29% 与 41% 红条各占一处，两个红色主角互相分心；从 34% 跌到 29% 只写成小字"
+   },
+   "08": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 3,
+     "color_restraint": 3,
+     "image_integration": 3,
+     "style_consistency": 4,
+     "distance_legibility": 3
+    },
+    "best": "左宽右窄的分栏让红色 600 万元明显大于右侧两个目标",
+    "worst": "左栏 600 上下各空约 80px 且没有图形，整页像指标看板；左右小标题的高度也不一致"
+   },
+   "09": {
+    "scores": {
+     "focal_hierarchy": 3,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 3,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "17、12、9 个方块从同一条左线起排，由黑到浅灰，多少一眼可比",
+    "worst": "三行同样大小，没有主角；数字只有 35px 左右，左侧文字与方块之间空约 150px"
+   },
+   "10": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 3,
+     "image_integration": 3,
+     "style_consistency": 4,
+     "distance_legibility": 3
+    },
+    "best": "左侧约 78px 的三行标题与右侧两条决定分栏清楚，黑线间距相等",
+    "worst": "两条决定下方各留约 100px 空白，左下半边全空；2,800 万元没有放大，结尾平淡"
+   }
+  }
+ },
+ {
+  "deck": "checkpoint",
+  "case": "ops-review",
+  "verdict": "可以直接用：每页有一个很大的主数字或主图，开头黑半版、结尾红半版首尾有力；中段几页同为左数字右图表，略显重复。",
+  "pages": {
+   "01": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "右半版黑底上白柱升高、红色堂食柱沉到基线下，与左侧“增长靠外卖，堂食在失血”一一对应",
+    "worst": "-6.8% 用了偏粉的浅红，与下方柱子的正红不是同一个颜色"
+   },
+   "02": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 5
+    },
+    "best": "1.86 约 150px 高，占住左上，下方全宽黑条末端留出粉色缺口，主次分明",
+    "worst": "右下“还差这一段”略微超出右边线约 3px，且离页脚线只有约 28px"
+   },
+   "03": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "红色 34.1% 与图中唯一的红色外卖条对应，其余条都是灰色",
+    "worst": "“同比”列头比“Q3 营收”低约 40px，单独悬在右上，表头不在一条线上"
+   },
+   "04": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 3,
+     "image_integration": 3,
+     "style_consistency": 4,
+     "distance_legibility": 3
+    },
+    "best": "红色大 7 占住左侧，灰红两柱把 41.0 与 31.6 的差距直接画出来",
+    "worst": "图中只有两根普通柱子，柱间空约 150px，图表单薄，也没有画出左侧提到的 18% 佣金"
+   },
+   "05": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "412 个小方格里末尾 38 格变红，与左侧红色 1,240 万元互相印证",
+    "worst": "左侧数字下只有两行小字，y=480 以下全空，左右两栏底边不齐"
+   },
+   "06": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 5
+    },
+    "best": "红线从 34% 斜落到近百像素高的 29%，跌落的方向和结果一眼看到",
+    "worst": "29% 的百分号右缘离右侧“优惠变少”约 65px，且右侧红条与 41% 再次用红，略微分走注意"
+   },
+   "07": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 3,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "今年柱子顶上单独加一段红色，正好表示 +22% 的涨幅",
+    "worst": "中间柱图没有标题和数值，右栏 23.1% 下方留出约 170px 空白，右下偏空"
+   },
+   "08": {
+    "scores": {
+     "focal_hierarchy": 4,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 4,
+     "color_restraint": 3,
+     "image_integration": 4,
+     "style_consistency": 4,
+     "distance_legibility": 4
+    },
+    "best": "灰底块里红色 600 万元配 38 个分色小方格，右侧两条圆点滑线画出从现状到目标",
+    "worst": "600、33%、15%、两条线段都用红色，强调点有五处，力度被摊薄"
+   },
+   "09": {
+    "scores": {
+     "focal_hierarchy": 5,
+     "whitespace_breathing": 4,
+     "grid_alignment": 4,
+     "typography_craft": 5,
+     "color_restraint": 4,
+     "image_integration": 4,
+     "style_consistency": 5,
+     "distance_legibility": 5
+    },
+    "best": "下方六成画面铺满红色，约 140px 的白字“暂停”“批准”左右并列，要做的决定远看就能读出",
+    "worst": "右侧“批准”下的 2,800 万元只用了 35px 左右的字，关键金额不突出"
+   }
+  }
+ }
+]

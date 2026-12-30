@@ -1,0 +1,181 @@
+{
+  "name": "剖面楼",
+  "description": "把一栋楼竖着切开：一间房是一件事，房间多大就占多少，亮着灯的是重点；夜里讲情绪，白天讲步骤，每间房里都有人在做一件看得懂的事。",
+  "preset": "cutaway",
+  "tier": "flagship",
+  "dna_doc": "references/styles/cutaway.md",
+  "engine": {
+    "visual_style": "vintage-poster",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#1F2B4D",
+    "text": "#FFF6E3",
+    "muted": "#B7BFD8",
+    "accent": "#FFD978",
+    "surface": "#33426F",
+    "border": "#46557F"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Sans SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 28,
+    "roles": {
+      "display": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 900,
+        "size_px": 104,
+        "line_height": 1.25
+      },
+      "heading": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 900,
+        "size_px": 52,
+        "line_height": 1.35
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 500,
+        "size_px": 28,
+        "line_height": 1.4
+      },
+      "numeric": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 900,
+        "size_px": 240,
+        "line_height": 1.0
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 500,
+        "size_px": 22,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "正面切开的楼和房间；几何形平涂，不描边；人物约为房间高度的七成，一人只做一件事；墙是等宽的留缝；不用渐变、投影、透视、圆角卡片",
+  "image_direction": "One building or one room cut open and seen straight on, flat vector illustration, no outlines, deep night blue (#1F2B4D) outside, warm yellow (#FFD978) in the rooms that matter, muted pastel rooms elsewhere, small people about one seventh of the room height doing one clear thing each, furniture as simple geometric shapes, cream walls (#FFF6E3), one brick red roof (#D9573F), generous empty sky, no gradients, no shadows, no perspective, no lettering, no logos, not in the manner of any named illustrator.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "一间房是一件事，家具说明是哪件事",
+    "房间面积就是占比，墙不算面积",
+    "一格是一户，亮灯的数得出来",
+    "夜里只有重点亮灯，白天用来讲步骤",
+    "同一个人、同一只猫在几页里出现"
+  ],
+  "forbidden": [
+    "禁止房间面积和标的数对不上",
+    "禁止每一页都画一整栋楼：每套最多 3 页",
+    "禁止往房间里塞和内容无关的家具",
+    "禁止渐变、投影、透视和描边",
+    "禁止把文字压在人和家具上",
+    "禁止用肤色、发型或性别暗示谁做得好谁做得差",
+    "禁止正文小于 26px、注脚小于 22px"
+  ],
+  "motion_language": "material",
+  "reference_images": [],
+  "kit": {
+    "order": 35,
+    "summary": "一栋切开的楼：一间房是一件事，房间多大就占多少，亮灯的是重点，适合占比、住户与用电、部门分工、一天做了什么",
+    "chart": {
+      "context": "#5B6A9E",
+      "context_line": "#8A97C2",
+      "context_ramp": [
+        "#8A97C2",
+        "#6E7DB0",
+        "#5B6A9E",
+        "#46557F"
+      ],
+      "bar_max": 52.0,
+      "rx": 0.0,
+      "focus_size": 36.0,
+      "line_width": 3.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 1.5,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "square",
+      "link_width": 3
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: flat furniture and people in one cut-open house, no outlines, no shadows, the same brick red, yellow, blue and green",
+    "recommend": {
+      "household": 5.5,
+      "case-study": 0.5,
+      "exec-report": -1.5,
+      "keynote": 0.5,
+      "product-launch": 0,
+      "training": 0.5,
+      "tech-talk": -0.5,
+      "pitch": 0,
+      "few-numbers": 0,
+      "some-data": 0.5,
+      "dense-data": -2,
+      "formal": -4,
+      "history": -0.5,
+      "mend": -0.5,
+      "culture": -1.5,
+      "growth": 0,
+      "gala": -1,
+      "game": -1,
+      "howto": -0.5,
+      "young": 0.5,
+      "school": 0.5,
+      "community": 0.5,
+      "people": 0.5,
+      "service": 0.5,
+      "process": 0,
+      "method": 0,
+      "change": 0.5,
+      "modules": 0.5,
+      "origin": -0.5,
+      "funnel": -1,
+      "deviation": -1,
+      "nature": -1,
+      "single": -0.5,
+      "rhythm": 0,
+      "inward": 0,
+      "ranking": -0.5,
+      "shares": 0.5,
+      "credit": 0,
+      "vessel": -2,
+      "links": -1,
+      "tone-reflective": -0.5,
+      "tone-warm": 1,
+      "tone-dramatic": 0,
+      "tone-instructional": 0.5,
+      "tone-rigorous": -0.5,
+      "quotes": -0.5,
+      "no-images": 1,
+      "concentration": -0.5
+    }
+  }
+}

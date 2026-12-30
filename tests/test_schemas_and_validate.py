@@ -18,8 +18,8 @@ from validate import (
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-VALIDATE_SCRIPT = REPO_ROOT / "skill" / "deck-designer" / "scripts" / "validate.py"
-SCHEMA_DIR = REPO_ROOT / "skill" / "deck-designer" / "schemas"
+VALIDATE_SCRIPT = REPO_ROOT / "skill" / "youyang-ppt" / "scripts" / "validate.py"
+SCHEMA_DIR = REPO_ROOT / "skill" / "youyang-ppt" / "schemas"
 
 
 BASE_BRIEF = {

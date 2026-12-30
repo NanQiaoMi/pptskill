@@ -1,0 +1,188 @@
+{
+  "name": "藻井",
+  "description": "像站在一口藻井底下抬头看：一层套一层往里收，里面的方正好是外面的一半大，正中那朵花就是结论。",
+  "preset": "caisson",
+  "tier": "flagship",
+  "dna_doc": "references/styles/caisson.md",
+  "engine": {
+    "visual_style": "vintage-poster",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#E9D6B4",
+    "text": "#33201B",
+    "muted": "#6A4C36",
+    "accent": "#A33D2A",
+    "surface": "#DFC79D",
+    "border": "#C7A875"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Serif SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 28,
+    "roles": {
+      "display": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.28,
+        "size_px": 92
+      },
+      "heading": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.35,
+        "size_px": 52
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 500,
+        "size_px": 28,
+        "line_height": 1.45
+      },
+      "numeric": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.0,
+        "size_px": 216
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 400,
+        "size_px": 22,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "方套方、转四十五度的井，矿物色平涂加深褐外线；连珠、卷草、垂幔只在边框里走；正中一朵莲花；文字那边是素墙；不用渐变、金箔、圆角卡片",
+  "image_direction": "One single motif from a painted caisson ceiling based on the material, seen straight from below, strictly symmetrical, flat mineral pigments only - azurite blue (#2B6A8C), malachite green (#5BA287, #2F6E5C), red ochre (#A33D2A), earth (#D6B182) - with even dark brown outlines (#33201B), on a plain plaster wall (#E9D6B4), large empty wall around it, no gradients, no gold leaf, no figures, no lettering, not a copy of any real cave, temple or palace ceiling.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "一层套一层往里收",
+    "里面的方是外面的一半大",
+    "正中那朵花就是结论",
+    "一格、一瓣都算一个",
+    "花纹住在边框里，文字那边是素墙"
+  ],
+  "forbidden": [
+    "禁止一页有两朵同样大的主花",
+    "禁止方的面积和标的数对不上",
+    "禁止花纹跑到文字那半边",
+    "禁止渐变、金箔效果和脏旧滤镜",
+    "禁止画佛像和飞天，禁止照抄真实的藻井",
+    "禁止边饰超过两种挤在同一层",
+    "禁止正文小于 26px、注脚小于 22px"
+  ],
+  "motion_language": "claude",
+  "reference_images": [],
+  "kit": {
+    "order": 42,
+    "summary": "一口往里收的藻井：里面的方正好是外面的一半大，正中那朵花就是结论，适合战略聚焦、层层筛选、年度取舍",
+    "chart": {
+      "context": "#245F80",
+      "context_line": "#6A4C36",
+      "context_ramp": [
+        "#D9C49E",
+        "#D6B182",
+        "#8FA79B",
+        "#245F80"
+      ],
+      "bar_max": 48.0,
+      "rx": 0.0,
+      "focus_size": 36.0,
+      "line_width": 3.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 1.5,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "square",
+      "link_width": 3
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: flat painted caisson motifs in azurite, malachite, red ochre and earth with even dark brown outlines, strictly symmetrical, plain plaster wall around, no gold, no figures, no lettering",
+    "recommend": {
+      "polish": -2,
+      "credit": -0.5,
+      "case-study": 0.5,
+      "exec-report": -2,
+      "keynote": 0.5,
+      "few-numbers": 0.5,
+      "some-data": -0.5,
+      "dense-data": -2.5,
+      "formal": -3,
+      "history": -0.5,
+      "mend": -0.5,
+      "culture": 1,
+      "growth": -1,
+      "gala": -0.5,
+      "product-launch": -0.5,
+      "training": -0.5,
+      "tech-talk": -1.5,
+      "pitch": -0.5,
+      "game": -2,
+      "howto": -1.5,
+      "young": -1.5,
+      "school": -1,
+      "community": -1,
+      "people": -0.5,
+      "service": -0.5,
+      "process": -0.5,
+      "method": -0.5,
+      "change": 0.5,
+      "modules": -0.5,
+      "origin": -0.5,
+      "funnel": 0.5,
+      "deviation": -0.5,
+      "nature": -0.5,
+      "single": 0.5,
+      "rhythm": -0.5,
+      "inward": -0.5,
+      "ranking": -0.5,
+      "vessel": -2,
+      "household": -2,
+      "links": 0,
+      "tone-reflective": 0,
+      "tone-warm": 0,
+      "tone-dramatic": 0.5,
+      "tone-instructional": -0.5,
+      "tone-rigorous": -1,
+      "quotes": 0,
+      "no-images": 1,
+      "concentration": 1,
+      "shares": -1,
+      "swell": -2,
+      "bookcraft": -1.5,
+      "joinery": -1.5,
+      "storytelling": -1,
+      "imprint": 0,
+      "converge": 7
+    }
+  }
+}

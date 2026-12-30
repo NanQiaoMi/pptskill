@@ -1,0 +1,153 @@
+{
+  "name": "木刻版画",
+  "description": "黑是没动过的木头，刀走过的地方才亮；整页黑白刀痕，只留一处朱红给最要紧的东西。",
+  "preset": "woodcut",
+  "tier": "flagship",
+  "dna_doc": "references/styles/woodcut.md",
+  "engine": {
+    "visual_style": "vintage-poster",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#F3ECDD",
+    "text": "#1A1714",
+    "muted": "#5C5348",
+    "accent": "#B4281E",
+    "surface": "#E6DAC3",
+    "border": "#CFC2A8"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 84,
+    "margin_y": 72,
+    "gutter": 28,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Sans SC",
+    "display": "Noto Serif SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 24,
+    "roles": {
+      "display": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 900,
+        "tracking": 0.0,
+        "size_px": 112,
+        "line_height": 1.1
+      },
+      "heading": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 900,
+        "tracking": 0.0,
+        "size_px": 60,
+        "line_height": 1.15
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 400,
+        "tracking": 0.0,
+        "size_px": 24,
+        "line_height": 1.5
+      },
+      "numeric": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "SimSun, serif",
+        "weight": 900,
+        "tracking": 0.0,
+        "size_px": 200,
+        "line_height": 1.0
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 400,
+        "tracking": 0.0,
+        "size_px": 20,
+        "line_height": 1.45
+      }
+    }
+  },
+  "shape_language": "大块实黑，用两头尖、中间宽的刀痕刻出亮部；刀痕顺着光、水和木纹的方向走；同色刀痕合并成一个图形，不用描边、渐变、圆角卡片和投影",
+  "image_direction": "Black and white woodcut print of one single subject from the story, solid black areas carved by tapered knife strokes that follow the light, warm paper (#F3ECDD) showing through the cuts, exactly one small vermilion (#B4281E) spot on the most important thing, high contrast, large calm black or paper area, no grey shading, no gradients, no outlines, no paper stains, no fake ageing, no text or watermarks.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "刻出光：整页是黑，光是刀一条条刻出来的，标题就写在光里",
+    "一处朱红：全页只有一点红，留给这一页最要紧的东西",
+    "刻痕计数：一刀代表一个，数得出来",
+    "越刻越亮：同样大小的几幅，刻掉的越来越多，表示一步步变化",
+    "木柱：柱子是没刻的木头，刀痕只在里面走，不动高度"
+  ],
+  "forbidden": [
+    "禁止一页出现两处以上的朱红，禁止用朱红写正文",
+    "禁止灰阶阴影和渐变：深浅只靠刀痕疏密",
+    "禁止做旧污渍、纸纹图片和假木纹照片",
+    "禁止描边、圆角卡片与投影",
+    "禁止没有方向的乱刀铺底；文字下面不走刀痕",
+    "禁止正文小于 24px 或图注小于 18px"
+  ],
+  "motion_language": "claude",
+  "reference_images": [],
+  "kit": {
+    "order": 7,
+    "summary": "黑白刀痕刻出光，一处朱红，适合人物、历史和行业故事",
+    "chart": {
+      "context": "#1A1714",
+      "context_line": "#8C8478",
+      "context_ramp": [
+        "#1A1714",
+        "#5C5348",
+        "#8C8478",
+        "#CFC2A8"
+      ],
+      "bar_max": 88.0,
+      "rx": 0.0,
+      "focus_size": 32.0,
+      "line_width": 5.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 2.0,
+      "max_items": 6,
+      "texture": "carve"
+    },
+    "diagram": {
+      "marker": "square",
+      "link_width": 3
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 1,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: black and white woodcut, one subject per picture, light from one side, tapered knife strokes, plain warm paper",
+    "recommend": {
+      "exec-report": -3,
+      "product-launch": -1,
+      "keynote": 0.5,
+      "case-study": 0.5,
+      "pitch": -2,
+      "tech-talk": -1,
+      "training": -1,
+      "history": 4,
+      "culture": 1.5,
+      "formal": -4,
+      "dense-data": -3,
+      "some-data": -0.5,
+      "few-numbers": 0.5,
+      "quotes": 0.5,
+      "tone-rigorous": -1,
+      "tone-dramatic": 1,
+      "tone-warm": 0.5,
+      "tone-reflective": 0.5,
+      "no-images": 1
+    }
+  }
+}

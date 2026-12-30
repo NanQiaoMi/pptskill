@@ -88,7 +88,7 @@ ppt-master 有两条生成路线：
 
 ```
 pptskill/                               # 我们的仓库（私有）
-├── skill/deck-designer/                # 真正安装到 ~/.claude/skills/ 的部分
+├── skill/youyang-ppt/                # 真正安装到 ~/.claude/skills/ 的部分
 │   ├── SKILL.md                        # 主流程：阶段、审核关、何时读哪份参考
 │   ├── references/
 │   │   ├── interview.md                # 按用途分类的访谈问题

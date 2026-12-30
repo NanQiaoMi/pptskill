@@ -170,13 +170,13 @@ def test_svg_follows_the_authoring_rules(preset, kind):
 
 @pytest.mark.parametrize("preset,kind", CASES)
 def test_only_the_focus_uses_the_accent(preset, kind):
-    accent = PRESETS[preset]["palette"]["accent"].upper()
+    theme = chart_kit.build_theme(PRESETS[preset])
     data = _data(kind)
     names = {data["focus"], *(f"{data['focus']}/{s['name']}" for s in data["series"]),
              *(f"{c}/{data['focus']}" for c in data["categories"])}
     chart = chart_kit.render(data, PRESETS[preset])
     drawn = [e for e in _root(chart.svg).iter() if e.tag.rsplit("}")[-1] in {"rect", "circle"}]
-    accented = {m.name for m, e in zip(chart.marks, drawn) if e.get("fill") in {accent, "url(#chart-accent)"}}
+    accented = {m.name for m, e in zip(chart.marks, drawn) if e.get("fill") in {theme.accent, theme.accent_line, "url(#chart-accent)"}}
     assert accented and accented <= names
 
 
@@ -324,3 +324,24 @@ def test_authoring_brief_points_chart_pages_to_the_toolkit():
     lines = "\n".join(engine._copy_spec_lines({"id": "03_x", "visual": {"carrier": "chart", "job": "看差距"}}))
     assert "chart_kit.py" in lines and "charts/03_x.json" in lines
     assert "chart_kit" not in "\n".join(engine._copy_spec_lines({"id": "03_x", "visual": {"carrier": "table", "job": "x"}}))
+
+
+@pytest.mark.parametrize(
+    ("values", "extra", "ok"),
+    [
+        (["1.1 万", "5,400"], {}, False),
+        (["1.86 亿", "9,000 万"], {}, False),
+        (["11,000", "5,400"], {}, True),
+        (["1.1 万", "0.54 万"], {"axis_min": "0"}, True),
+        (["1.1 万", "0"], {}, True),
+        (["6,350", "3,410"], {"target": {"value": "1 万"}}, False),
+    ],
+)
+def test_mixed_units_are_refused_instead_of_drawn_wrong(values, extra, ok) -> None:
+    raw = {"type": "slope", "categories": ["改版前", "改版后"], "series": [{"name": "打卡", "values": values}], **extra}
+    for use in (chart_kit.load_data, chart_kit.suggest):
+        if ok:
+            use(raw)
+        else:
+            with pytest.raises(chart_kit.ChartError, match="different units"):
+                use(raw)

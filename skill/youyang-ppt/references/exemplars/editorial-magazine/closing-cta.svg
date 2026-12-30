@@ -1,0 +1,35 @@
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="ending" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#F5F0E6" data-pptx-role="background"/>
+
+  <g id="masthead" data-pptx-role="header" data-pptx-bounds="84 44 716 48">
+    <text x="84" y="72" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="600" letter-spacing="1.2" fill="#A63D2F">秋季驻地邀请</text>
+    <rect x="84" y="88" width="716" height="2" fill="#1B1917"/>
+  </g>
+
+  <g id="headline" data-pptx-bounds="84 140 716 204">
+    <text x="84" y="216" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="68" font-weight="600" letter-spacing="-1.0" fill="#1B1917">来青溪住三晚，<tspan x="84" dy="86">亲手做一件器物。</tspan></text>
+    <rect x="84" y="332" width="72" height="3" fill="#A63D2F"/>
+  </g>
+
+  <g id="cta" data-pptx-bounds="84 368 716 108">
+    <text x="84" y="408" font-family="'Source Serif 4', 'Source Han Serif SC', Georgia, serif" font-size="28" font-weight="600" fill="#A63D2F">预约秋季三日手作驻地</text>
+    <text x="84" y="452" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#1B1917">每周五开放柴烧、抄纸与染坊。</text>
+  </g>
+
+  <g id="contact" data-pptx-bounds="84 500 716 96">
+    <rect x="84" y="504" width="716" height="1" fill="#C9BFA9"/>
+    <text x="84" y="544" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#5F584F">studio@qingxi.example<tspan x="84" dy="36">东河街 18 号 · 旧粮仓</tspan></text>
+  </g>
+
+  <g id="media" data-pptx-role="decoration" data-pptx-bounds="844 64 352 536">
+    <image href="images/closing-tea.jpg" x="844" y="64" width="352" height="469" preserveAspectRatio="xMidYMid slice"/>
+    <rect x="844" y="552" width="28" height="1" fill="#A63D2F"/>
+    <text x="884" y="560" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5F584F">图 05 · 粮仓茶席</text>
+  </g>
+
+  <g id="folio" data-pptx-role="footer" data-pptx-bounds="84 628 1112 40">
+    <rect x="84" y="628" width="1112" height="1" fill="#C9BFA9"/>
+    <text x="84" y="658" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5F584F">青溪手工艺合作社 · 2026 秋季刊完</text>
+    <text x="1196" y="658" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5F584F">08 / 08</text>
+  </g>
+</svg>

@@ -19,8 +19,8 @@ import fonts
 import snapshot
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-FONTS_SCRIPT = REPO_ROOT / "skill" / "deck-designer" / "scripts" / "fonts.py"
-FETCH_SCRIPT = REPO_ROOT / "scripts" / "fetch_fonts.sh"
+FONTS_SCRIPT = REPO_ROOT / "skill" / "youyang-ppt" / "scripts" / "fonts.py"
+FETCH_SCRIPT = REPO_ROOT / "scripts" / "fetch_fonts.py"
 LOCK_FILE = REPO_ROOT / "fonts.lock.json"
 
 FIXTURE_CHARS = (
@@ -38,6 +38,7 @@ def build_fixture_ttf(
     weight: int = 400,
     italic: bool = False,
     chars: str = FIXTURE_CHARS,
+    advance: int = 600,
 ) -> Path:
     """Create a tiny valid TrueType (glyf) fixture font offline via fontTools."""
     unique_chars = sorted(set(chars))
@@ -64,7 +65,7 @@ def build_fixture_ttf(
             pen.lineTo((540, 0))
             pen.closePath()
         glyf_table[gname] = pen.glyph()
-        metrics[gname] = (600, 60 if gname != "space" else 0)
+        metrics[gname] = (advance, 60 if gname != "space" else 0)
 
     fb.setupGlyf(glyf_table)
     fb.setupHorizontalMetrics(metrics)
@@ -198,7 +199,7 @@ def test_fonts_lock_json_and_fetch_script_offline(tmp_path: Path):
     # Offline --check against empty directory exits non-zero cleanly
     empty_dir = tmp_path / "empty-fonts"
     proc_fail = subprocess.run(
-        ["bash", str(FETCH_SCRIPT), "--check", "--dir", str(empty_dir)],
+        [sys.executable, str(FETCH_SCRIPT), "--check", "--dir", str(empty_dir)],
         capture_output=True,
         text=True,
         check=False,
@@ -229,7 +230,7 @@ def test_fonts_lock_json_and_fetch_script_offline(tmp_path: Path):
     )
     # Run fetch (idempotent cache hit -> writes OFL.txt without touching network)
     proc_ok = subprocess.run(
-        ["bash", str(FETCH_SCRIPT), "--dir", str(mini_dir), "--lock", str(mini_lock)],
+        [sys.executable, str(FETCH_SCRIPT), "--dir", str(mini_dir), "--lock", str(mini_lock)],
         capture_output=True,
         text=True,
         check=False,
@@ -242,7 +243,7 @@ def test_fonts_lock_json_and_fetch_script_offline(tmp_path: Path):
 
     proc_chk = subprocess.run(
         [
-            "bash",
+            sys.executable,
             str(FETCH_SCRIPT),
             "--check",
             "--dir",
@@ -457,7 +458,7 @@ def test_embed_pptx_structure_rewrites_bundle_and_idempotency(tmp_path: Path):
         minor_latin = theme_root.find(f".//{{{fonts.DML_NS}}}minorFont/{{{fonts.DML_NS}}}latin")
         assert major_ea is not None and major_ea.attrib["typeface"] == "Noto Serif SC"
         assert minor_ea is not None and minor_ea.attrib["typeface"] == "Noto Sans SC"
-        assert major_latin is not None and major_latin.attrib["typeface"] == "Source Serif 4"
+        assert major_latin is not None and major_latin.attrib["typeface"] == "Noto Serif SC"  # draws the figures too
         assert minor_latin is not None and minor_latin.attrib["typeface"] == "Inter"
 
         slide_root = ET.fromstring(zf.read("ppt/slides/slide1.xml"))
@@ -468,7 +469,7 @@ def test_embed_pptx_structure_rewrites_bundle_and_idempotency(tmp_path: Path):
         assert {"Noto Sans SC", "Noto Serif SC"} <= ea_faces
         assert "Segoe UI" not in latin_faces
         assert "Times New Roman" not in latin_faces
-        assert {"Inter", "Source Serif 4"} <= latin_faces
+        assert {"Inter", "Noto Serif SC"} <= latin_faces and "Source Serif 4" not in latin_faces
 
     # Verify --bundle outputs
     bundle_dir = deck / "exports" / "fonts"
@@ -607,10 +608,10 @@ def test_handwritten_and_display_chinese_survive_the_engine(tmp_path: Path):
     pages = {
         "标题": ("+mj-lt", "+mj-ea", "'LXGW WenKai Lite', 'KaiTi', serif", ("LXGW WenKai Lite",) * 2),
         "中粗": ("LXGW WenKai Lite Medium", "KaiTi", "'LXGW WenKai Lite Medium', 'KaiTi'", ("LXGW WenKai Lite Medium",) * 2),
-        "混排": ("Source Serif 4", "KaiTi", "'Source Serif 4', 'LXGW WenKai Lite', 'KaiTi'", ("Source Serif 4", "LXGW WenKai Lite")),
+        "混排": ("Source Serif 4", "KaiTi", "'Source Serif 4', 'LXGW WenKai Lite', 'KaiTi'", ("Noto Serif SC", "LXGW WenKai Lite")),
         "别名": ("得意黑", "SimHei", "'得意黑', 'SimHei'", ("Smiley Sans Oblique",) * 2),
-        "宋体": ("Source Serif 4", "SimSun", "'Source Serif 4', 'Noto Serif SC'", ("Source Serif 4", "Noto Serif SC")),
-        "漏写": ("Source Serif 4", "SimSun", "'Source Serif 4', '得意黑'", ("Source Serif 4", "Noto Serif SC")),
+        "宋体": ("Source Serif 4", "SimSun", "'Source Serif 4', 'Noto Serif SC'", ("Noto Serif SC", "Noto Serif SC")),
+        "漏写": ("Source Serif 4", "SimSun", "'Source Serif 4', '得意黑'", ("Noto Serif SC", "Noto Serif SC")),
     }
     deck = tmp_path / "deck"
     (deck / "svg_output").mkdir(parents=True)
@@ -652,6 +653,56 @@ def test_handwritten_and_display_chinese_survive_the_engine(tmp_path: Path):
     assert len(lost) == 1 and "'SimHei' right after '得意黑'" in lost[0]
 
 
+def test_the_chinese_serif_draws_the_figures_beside_it(tmp_path: Path):
+    """PowerPoint loses embedded faces now and then; Noto Serif SC is on the machine and has the same figures, 1.25 times as wide here."""
+    fdir = tmp_path / "fonts"
+    for face, wide in (("SourceSerif4", 480), ("NotoSerifSC", 600)):
+        name = {"SourceSerif4": "Source Serif 4", "NotoSerifSC": "Noto Serif SC"}[face]
+        for style, weight in (("Regular", 400), ("Bold", 700)):
+            build_fixture_ttf(fdir / f"{face}-{style}.ttf", family_name=name, style_name=style, weight=weight, advance=wide)
+    build_fixture_ttf(fdir / "NotoSerifSC-Black.ttf", family_name="Noto Serif SC Black", weight=900, advance=640)
+    deck = tmp_path / "deck"
+    deck.mkdir()
+    roles = {"heading": {"family": "'Source Serif 4', 'Noto Serif SC'", "weight": 700}, "body": {"family": "'Source Serif 4', 'Noto Serif SC'", "weight": 400}}
+    roles["display"] = {**roles["heading"], "weight": 900}
+    (deck / "style.json").write_text(json.dumps({"type": {"roles": roles}}), encoding="utf-8")
+
+    from pptx import Presentation
+    from pptx.util import Pt
+
+    prs = Presentation()
+    frame = prs.slides.add_slide(prs.slide_layouts[6]).shapes.add_textbox(0, 0, 100, 100).text_frame
+    runs = {"123": ("+mn-lt", False), "45": ("Source Serif 4", False), "演示 12": ("+mn-lt", False), "6": ("+mn-lt", True)}
+    slide = prs.slides[0]
+    for text, bold in (("78", True), ("90", False)):
+        run = slide.shapes.add_textbox(0, 0, 100, 100).text_frame.paragraphs[0].add_run()
+        run.text, run.font.name, run.font.size, run.font.bold = text, "+mn-lt", Pt(100), bold
+    for text, (face, italic) in runs.items():
+        run = frame.add_paragraph().add_run()
+        run.text, run.font.name, run.font.size, run.font.bold, run.font.italic = text, face, Pt(100), True, italic
+    prs.save(str(tmp_path / "raw.pptx"))
+
+    def look(path: Path) -> dict[str, tuple[str, float]]:
+        shapes = Presentation(str(path)).slides[0].shapes
+        for shape, pt, face in ((shapes[1], 75, "Noto Serif SC Black"), (shapes[2], 80, "+mn-lt")):
+            run = shape.text_frame.paragraphs[0].runs[0]
+            assert (run.font.name, run.font.size.pt, run.font.bold) == (face, pt, False)
+            # the room on top makes up for the smaller size, so the figures stay on their line
+            assert shape.text_frame.margin_top == 45720 + round((100 - pt) * 12700 * 0.973)
+        return {r.text: (r.font.name, r.font.size.pt) for p in shapes[0].text_frame.paragraphs for r in p.runs}
+
+    out = tmp_path / "out.pptx"
+    report = fonts.embed_pptx(tmp_path / "raw.pptx", output_pptx=out, deck_dir=deck, fonts_dir=fdir)
+    want = {"123": ("Noto Serif SC Black", 75), "45": ("Noto Serif SC Black", 75), "演示 12": ("+mn-lt", 100), "6": ("Source Serif 4", 100)}
+    assert report["shared_serif_rewrites"] > 0 and look(out) == want
+    with zipfile.ZipFile(out) as zf:
+        theme = ET.fromstring(zf.read("ppt/theme/theme1.xml"))
+    assert {el.get("typeface") for el in theme.iter(f"{{{fonts.DML_NS}}}latin")} == {"Noto Serif SC"}
+    # a finished file may be done again: nothing shrinks twice
+    again = fonts.embed_pptx(out, deck_dir=deck, fonts_dir=fdir)
+    assert again["shared_serif_rewrites"] == 0 and look(out) == want
+
+
 @pytest.mark.parametrize(
     ("stack", "lost"),
     [
@@ -691,7 +742,7 @@ def test_fetch_takes_one_pinned_font_out_of_an_archive(tmp_path: Path):
         }  # fmt: skip
         lock = tmp_path / f"{name}.json"
         lock.write_text(json.dumps({"fonts": [entry]}), encoding="utf-8")
-        command = ["bash", str(FETCH_SCRIPT), "--dir", str(tmp_path / name), "--lock", str(lock)]
+        command = [sys.executable, str(FETCH_SCRIPT), "--dir", str(tmp_path / name), "--lock", str(lock)]
         return subprocess.run(command, capture_output=True, text=True, check=False)
 
     assert fetch("good").returncode == 0
@@ -708,7 +759,7 @@ def test_real_fonts_if_present(tmp_path: Path):
     if not (real_dir / "Inter-Regular.ttf").is_file() or not (
         real_dir / "NotoSansSC-Regular.ttf"
     ).is_file():
-        pytest.skip("real .fonts/ not populated locally (run scripts/fetch_fonts.sh)")
+        pytest.skip("real .fonts/ not populated locally (run scripts/fetch_fonts.py)")
 
     for preset_name, style in (
         ("keynote-apple", {"type": {"latin": "Inter", "cjk": "Noto Sans SC"}}),
@@ -744,3 +795,15 @@ def test_real_fonts_if_present(tmp_path: Path):
     parsed = fonts.verify_eot_payload(eot)
     assert parsed["magic"] == fonts.EOT_MAGIC
     assert parsed["version"] == fonts.EOT_VERSION_22
+
+
+def test_a_prefix_named_only_in_text_survives_font_embedding() -> None:
+    """``Requires="p159"`` names a prefix; written back as ``ns4``, PowerPoint refuses to open the file."""
+    p = "http://schemas.openxmlformats.org/presentationml/2006/main"
+    mc = "http://schemas.openxmlformats.org/markup-compatibility/2006"
+    p159 = "http://schemas.microsoft.com/office/powerpoint/2015/09/main"
+    xml = (
+        f'<p:sld xmlns:p="{p}" xmlns:mc="{mc}" xmlns:p159="{p159}"><mc:AlternateContent><mc:Choice Requires="p159">'
+        "<p159:morph/></mc:Choice></mc:AlternateContent></p:sld>"
+    )
+    assert "xmlns:p159=" in fonts.ET.tostring(fonts._parse(xml.encode()), encoding="unicode")

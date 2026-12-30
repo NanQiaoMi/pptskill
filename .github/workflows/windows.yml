@@ -1,0 +1,52 @@
+name: Windows
+
+# Windows minutes cost twice as much, so this runs only when platform-sensitive files change.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/windows.yml"
+      - ".gitattributes"
+      - "scripts/**"
+      - "skill/youyang-ppt/scripts/host.py"
+      - "skill/youyang-ppt/scripts/snapshot.py"
+      - "tests/test_host.py"
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.11
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.11"
+          enable-cache: true
+
+      - name: Install pinned engine and dependencies
+        run: |
+          uv venv --clear --python 3.11 .venv
+          .venv\Scripts\python.exe scripts\fetch_vendor.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          uv pip install --python .venv\Scripts\python.exe -r vendor\ppt-master\requirements.txt pytest jsonschema fonttools==4.69.1
+
+      - name: Fetch pinned fonts
+        run: .venv\Scripts\python.exe scripts\fetch_fonts.py
+
+      - name: Verify engine integrity and environment
+        run: .venv\Scripts\python.exe skill\youyang-ppt\scripts\engine.py check-env
+
+      - name: Run pytest suite
+        run: .venv\Scripts\python.exe -m pytest -v

@@ -1,18 +1,19 @@
-# deck-designer
+# 有样
 
 > 把文档、笔记或一个主题，做成设计师级、可直接交付的原生 `.pptx`。
 
-`deck-designer` 是一个面向 Claude Code 的演示设计 Skill。它负责访谈、叙事、风格、
+**有样**（Skill 名 `youyang-ppt`）是一个面向 Claude Code 的演示设计 Skill。它负责访谈、叙事、风格、
 分镜、动画编排和终审；读取文档、生成 SVG、写入原生动画与导出 PowerPoint 的“施工”
 交给固定版本的 **ppt-master v6.11.0**。
 
-**当前状态：M0–M11 已完成，M12（内容智能）待用户盲选验收，见 `evals/report.md`；M13（画面表现力）进行中，见 `docs/m13-visual-craft-plan.md`。** 已内置 4 套旗舰风格 DNA（含角色化 OFL 字体阶梯与禁用清单）、本地 OFL 字体拉取/截图加载/PPTX EOT 2.2 子集嵌入、反模板 `deck_lint` 规则、8 维视觉评审闭环（`visual_review.py`）、本地生图与 M8 透明抠图管线，以及全链路集成测试。
+**当前状态：M0–M11 已完成，M12（内容智能）待用户盲选验收，见 `evals/report.md`；M13（画面表现力）进行中，见 `docs/m13-visual-craft-plan.md`。** 已内置 123 套旗舰风格 DNA（含角色化 OFL 字体阶梯与禁用清单）、本地 OFL 字体拉取/截图加载/PPTX EOT 2.2 子集嵌入、反模板 `deck_lint` 规则、8 维视觉评审闭环（`visual_review.py`）、本地生图与 M8 透明抠图管线，以及全链路集成测试。
 
 ---
 
 ## 1. 它是什么
 
 - **内容先行**：先确定每页一个观点，再做版式；不把长文硬塞进模板。
+- **可以穿上品牌**：从旧 PPT 读出颜色、字体和标志，确认后套到任意旗舰风格上；太浅的颜色只用在大块面积，字用同色相的深色
 - **设计可追溯**：`brief.json` → `outline.md` → `style.json` → `storyboard.json`
   是唯一设计源，页面与动画都从这些文件推导。
 - **原生交付**：输出可编辑的 `.pptx`，带讲者备注、原生 `<p:timing>` 动画和
@@ -33,7 +34,7 @@
 用户输入（文档 / 网页 / 主题）
               │
               ▼
-┌──────────────────── deck-designer（设计层）────────────────────┐
+┌───────────────────── youyang-ppt（设计层）─────────────────────┐
 │ ① ingest → ② brief → ③ outline ──[G1]                        │
 │      → ④ style samples ──[G2] → ⑤ storyboard                 │
 │      → ⑥ SVG 画页 → ⑥b 动画编译 + 浏览器预演 ──[G3]          │
@@ -59,8 +60,8 @@
 ### 3.1 前置条件
 
 - Python **3.11**，使用 [uv](https://docs.astral.sh/uv/) 管理虚拟环境
-- Chrome 或 Chromium（G4 截图需要；优先读取 `CHROME_BIN`）
-- macOS / Linux；Windows 尚未作为主要验收平台
+- Chrome 或 Chromium（G4 截图需要；优先读取 `CHROME_BIN`；Windows 上没有 Chrome 时用自带的 Edge）
+- macOS / Linux / Windows 10、11；Windows 支持尚未在真机上完整验收，安装见 3.4
 - 可选：LibreOffice（仅用于 `snapshot.py --pptx` 的兜底渲染）
 
 ### 3.2 拉取固定引擎、创建虚拟环境、安装依赖与开源字体
@@ -74,18 +75,43 @@ uv pip install --python .venv/bin/python --only-binary=:all: \
   -r vendor/ppt-master/requirements.txt pytest jsonschema fonttools
 
 # 拉取 18 个 SIL OFL-1.1 静态 TrueType 字体至 .fonts/ 并校验 SHA-256
-bash scripts/fetch_fonts.sh
-bash scripts/fetch_fonts.sh --check
+python3 scripts/fetch_fonts.py
+python3 scripts/fetch_fonts.py --check
 ```
 
 ### 3.3 自检
 
 ```bash
-.venv/bin/python skill/deck-designer/scripts/engine.py check-env
+.venv/bin/python skill/youyang-ppt/scripts/engine.py check-env
 ```
 
 应当看到 Python 版本、引擎版本 `6.11.0`、`Attribution guard: OK`、Chrome 路径以及 `.fonts/` 本地字体数。
 如果 Chrome 或 `.fonts/` 缺失，截图与字体嵌入会告警并优雅降级，不影响离线测试。
+
+### 3.4 Windows
+
+在 PowerShell 里，从仓库根目录运行。先装好 Git、[uv](https://docs.astral.sh/uv/) 和 Chrome：
+
+```powershell
+uv venv --python 3.11 .venv
+.venv\Scripts\python.exe scripts\fetch_vendor.py
+uv pip install --python .venv\Scripts\python.exe --only-binary=:all: `
+  -r vendor\ppt-master\requirements.txt pytest jsonschema fonttools
+.venv\Scripts\python.exe scripts\fetch_fonts.py
+.venv\Scripts\python.exe skill\youyang-ppt\scripts\engine.py check-env
+```
+
+安装 skill 用目录联接，不需要管理员权限：
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+New-Item -ItemType Junction -Path "$HOME\.claude\skills\youyang-ppt" `
+  -Target "$PWD\skill\youyang-ppt"
+```
+
+- 本文其余命令里的 `.venv/bin/python` 换成 `.venv\Scripts\python.exe`。
+- 仓库放在短路径（如 `D:\dev\pptskill`），避免超出 Windows 的路径长度限制。
+- 跑测试前先设 `$env:PYTHONUTF8 = "1"`，否则测试按系统编码读中文输出会出错。平时使用不需要。
 
 ---
 
@@ -95,19 +121,19 @@ bash scripts/fetch_fonts.sh --check
 
 ```bash
 mkdir -p ~/.claude/skills
-ln -s /abs/path/to/pptskill/skill/deck-designer \
-  ~/.claude/skills/deck-designer
+ln -s /abs/path/to/pptskill/skill/youyang-ppt \
+  ~/.claude/skills/youyang-ppt
 ```
 
 如果目标已存在，先确认并移除旧链接：
 
 ```bash
-ls -l ~/.claude/skills/deck-designer
-rm ~/.claude/skills/deck-designer   # 仅在确认是旧软链时
+ls -l ~/.claude/skills/youyang-ppt
+rm ~/.claude/skills/youyang-ppt   # 仅在确认是旧软链时
 ```
 
 安装后，在 Claude Code 里说“帮我把这份材料做成 PPT”即可触发。**不要**只复制
-`skill/deck-designer` 而丢掉仓库里的 `vendor/ppt-master/`；引擎通过相对路径定位
+`skill/youyang-ppt` 而丢掉仓库里的 `vendor/ppt-master/`；引擎通过相对路径定位
 固定版本。
 
 ---
@@ -118,7 +144,7 @@ rm ~/.claude/skills/deck-designer   # 仅在确认是旧软链时
 
 ```bash
 export REPO_ROOT="/abs/path/to/pptskill"
-export SKILL_DIR="$REPO_ROOT/skill/deck-designer"
+export SKILL_DIR="$REPO_ROOT/skill/youyang-ppt"
 export PY="$REPO_ROOT/.venv/bin/python"
 export DECK="$PWD/work/flowos-launch"
 ```
@@ -129,7 +155,7 @@ export DECK="$PWD/work/flowos-launch"
 | ① | 解析输入 | `$PY "$SKILL_DIR/scripts/engine.py" ingest "$DECK" ./input.md --no-images --json` | `sources/*.md` |
 | ② | 访谈 | 写 `brief.json` 后运行 `$PY "$SKILL_DIR/scripts/validate.py" brief "$DECK/brief.json"` | `brief.json` |
 | ③ / **G1** | 大纲与内容确认 | 写 `outline.md`；逐页审内容，用户确认后才可继续 | `outline.md` |
-| ④ / **G2** | 旗舰风格选择 | `$PY "$SKILL_DIR/scripts/style_samples.py" "$DECK"`（默认从 4 套旗舰选 3 套，每套 3 张样稿）<br>`$PY "$SKILL_DIR/scripts/style_samples.py" "$DECK" --presets editorial-magazine --select editorial-magazine` | `style_samples/index.html`、`style.json` |
+| ④ / **G2** | 旗舰风格选择 | `$PY "$SKILL_DIR/scripts/style_samples.py" "$DECK"`（默认从 123 套旗舰选 3 套，每套 3 张样稿）<br>`$PY "$SKILL_DIR/scripts/style_samples.py" "$DECK" --presets editorial-magazine --select editorial-magazine` | `style_samples/index.html`、`style.json` |
 | ⑤ | 分镜与画页规范 | `$PY "$SKILL_DIR/scripts/validate.py" storyboard "$DECK/storyboard.json"`<br>`$PY "$SKILL_DIR/scripts/engine.py" calibrate "$DECK"`<br>`$PY "$SKILL_DIR/scripts/engine.py" authoring-brief "$DECK"` | `storyboard.json`、`validation/typography_calibration.txt`、`authoring-prompt.md`（含风格 DNA + 范例 SVG + 字体栈 + 反模板清单） |
 | ⑥ | 画页与技术质检 | 先打开匹配范例 PNG → 写 SVG → `$PY "$SKILL_DIR/scripts/engine.py" verify-alignment "$DECK" --json`<br>`$PY "$SKILL_DIR/scripts/engine.py" quality-check "$DECK" --stage final`<br>`$PY "$SKILL_DIR/scripts/engine.py" sync-notes "$DECK"` | `svg_output/*.svg`、`notes/*.md`、`validation/svg_quality_report.json` |
 | ⑥b / **G3** | 动画编译与预演 | `$PY "$SKILL_DIR/scripts/motion_compile.py" "$DECK" --brief "$DECK/brief.json" --style "$DECK/style.json" --json`<br>`$PY "$SKILL_DIR/scripts/engine.py" validate-animations "$DECK"`<br>`$PY "$SKILL_DIR/scripts/preview_motion.py" "$DECK"` | `animations.json`、`preview/index.html` |
@@ -139,18 +165,19 @@ export DECK="$PWD/work/flowos-launch"
 ### 四道门
 
 - **G1 内容**：页数、顺序、每页一句话、删改合并；用户确认后才写最终视觉参数。
-- **G2 风格**：默认从 4 套旗舰风格中选 3 套并排对比（每套 封面 + 数据/KPI + 图文 3 张样稿）；确认后才定稿 `style.json`。
+- **G2 风格**：默认从 123 套旗舰风格中选 3 套并排对比（每套 封面 + 数据/KPI + 图文 3 张样稿）；确认后才定稿 `style.json`。
 - **G3 页面与动画**：看真实 SVG、时间轴、Morph 补间；动画太花/太慢时改
   `storyboard.json` 或动态语言参数，不手改 `animations.json`。
+- **看稿**：`engine.py review <deck>` 把样稿、选稿、动画和检查结果放进一个本地网页，意见一键复制成修改清单，不联网、不上传。
 - **G4 终审**：`quality-check`、`deck_lint` 0 error（审美 warning 须修复或写入 `qa-report.md` 说明）；本地字体截图 → `visual_review.py` 8 维评审 PASS（单页 ≥ 4.0、单项 ≥ 3、整套 ≥ 4.2；最多自动返工 2 轮）；`attribution_guard.py` 退出 0；用户确认。
 
 ---
 
 ## 5.5 旗舰风格、开源字体与视觉评审闭环（M9）
 
-### 4 套旗舰风格 DNA（`tier: "flagship"`）
+### 123 套旗舰风格 DNA（`tier: "flagship"`）
 
-G2 默认从以下 4 套具备完整设计立场（1280×720 网格、5 角色字阶、5 条构图母题、明确禁用清单与图像方向）的旗舰风格中选择（原有 8 套预设保留为 `tier: "legacy"` 兼容）：
+G2 默认从以下 123 套具备完整设计立场（1280×720 网格、5 角色字阶、5 条构图母题、明确禁用清单与图像方向）的旗舰风格中选择（原有 8 套预设保留为 `tier: "legacy"` 兼容）：
 
 | ID | 名称 | 核心设计 DNA | 开源字体配对（OFL-1.1） | 动态语言 |
 |---|---|---|---|---|
@@ -158,12 +185,131 @@ G2 默认从以下 4 套具备完整设计立场（1280×720 网格、5 角色�
 | `editorial-magazine` | 杂志编辑风 | 暖棉纸底、衬线大标题、8+4/5+7 不对称分栏、1px 印刷细线 | `Source Serif 4` / `Noto Serif SC` + `Noto Sans SC` | `claude` |
 | `swiss-data` | 瑞士极简 / 数据新闻 | 严格 12 栏左对齐、黑白+信号红、`rx=0`、直接标注图表与三线表 | `Inter` (`tabular-nums`) + `Noto Sans SC` | `material` |
 | `cn-launch-stage` | 国内大厂发布会 | 深邃曜石舞台、中心大字报、136px 巨数字、受控极光青光效与 3D 透明抠图 | `Noto Sans SC` Heavy + `Inter Display` | `apple` |
+| `ink-space` | 东方留白 | 纸色大留白、右侧竖排标题（导出为可编辑的竖排文本框）、浓淡墨、一枚朱印 | `LXGW WenKai Lite` + `Source Serif 4` | `claude` |
+| `woodcut` | 木刻版画 | 大块实黑里用刀痕刻出光，每页只有一处朱红 | `Noto Serif SC` 黑体字重 + `Inter` / `Noto Sans SC` | `claude` |
+| `clear-manual` | 清晰手册 | 同一件东西拆开、标名、量尺寸，橙色只给该动的那一块 | `Inter` / `Noto Sans SC` | `material` |
+| `papercut` | 剪纸拼贴 | 手剪的大色块，从封面缺一块讲到结尾补上 | `Noto Sans SC` 900 | `material` |
+| `art-deco` | 装饰艺术 | 三十年代戏院：对称、台阶和一束光，标题就是招牌 | `Source Serif 4` + 思源宋体 900 | `apple` |
+| `bauhaus` | 包豪斯几何 | 圆、方、三角各有一个意思，靠滚动、阻挡、切开讲关系 | `Inter` + 思源黑体 900 | `material` |
+| `qinglv` | 青绿长卷 | 石青石绿的重彩山水，山高就是数值，一条水贯穿整套 | `Source Serif 4` + 思源宋体 900 | `claude` |
+| `metro` | 线路图 | 一件事画成一张线路图：线是责任线，换乘是交接，线长就是时间 | `Inter` + 思源黑体 900 | `material` |
+| `pixel` | 像素游戏 | 把一件事画成一关横版闯关：坑有几格、砖有几块都按数字来 | `Inter` + 思源黑体 900 | `material` |
+| `glass` | 彩窗 | 整页是一扇铅条窗：玻璃露出来的面积就是份额，灰的还没做到，琥珀是重点 | `Inter` + 思源黑体 900 | `material` |
+| `comic` | 漫画分镜 | 把一件事画成一页分镜：格子的大小就是时间，格与格之间的空白就是停顿 | `Inter` + 思源黑体 900 | `material` |
+| `stitch` | 十字绣 | 问题是布上的洞，改进是补上去的补丁：一针就是一次，数得出来 | 思源宋体 900 + 霞鹜文楷 | `material` |
+| `botanic` | 植物图谱 | 整套是一株植物标本：根是原因，枯叶是流失，红果是结果；叶子可以数，枝长可以量 | `Source Serif 4` + 思源宋体 900，正文霞鹜文楷 | `material` |
+| `hanzi` | 汉字造像 | 字就是画面：一个“人”字是一个人，标题住在笔画的空处 | Inter + 思源黑体 900 | `apple` |
+| `colossus` | 一物巨像 | 一份只讲一件东西，大到一页装不下；字和数住在它里面，切开、剖开、剩一角都是同一件 | Source Serif 4 + 思源宋体 900 | `apple` |
+| `ribbon` | 折带 | 一条折纸带从第一页折到最后一页：长度就是时间或钱，每道折是一次转变，橙色只给唯一的重点 | `Inter` + 思源黑体 900 | `material` |
+| `linefield` | 线场 | 满页平行细线，平的地方没事，弯起来就是事情：拱多高、抖多大就是数值，字住在线让开的空处 | `Source Serif 4` + 思源宋体 900 | `apple` |
+| `typescale` | 字号 | 整页只有字：字号就是数值，最大的压住页顶，最小的要凑近看，全部能直接改字 | `Inter` + 思源黑体 900 | `apple` |
+| `figureground` | 图底 | 只有薄荷和墨绿两块颜色，一条交界线两边各是一样东西；深色占多少面积，数字就是多少 | `Inter` + 思源黑体 900 | `material` |
+| `longshadow` | 长影 | 小东西拖出又长又大的影子：影子的形状是它的将来，影子的长度就是数值，薄荷绿只给将来、重点或缺口 | 得意黑 + 思源黑体 | `apple` |
+| `modular` | 拼格 | 一张大方格上只用方块、四分之一圆和三角拼出一切：一格就是一份，橙色只给唯一的那一块 | `Inter` + 思源黑体 900 | `material` |
+| `strata` | 地层 | 整页是地面以下的剖面：越往下越早，层厚和井深就是数值，青绿一页只有一处 | 思源宋体 900 | `material` |
+| `balance` | 悬挂 | 所有东西挂在杆上，圆多大就多重，杆平不平是算出来的 | Inter + 思源黑体 900 | `material` |
+| `slip` | 错位 | 一件东西横着切成几条推开，推多远就是差多少，改好以后合上 | Inter + 思源黑体 900 | `material` |
+| `taper` | 宽流 | 一条很宽的河流过整页，河宽就是数值，少掉的拐弯流走，字漂在河面上 | Inter + 思源黑体 900 | `material` |
+| `paperlight` | 纸雕光影 | 一层层彩纸往里挖，每层有真实的纸影，最深处亮着一盏灯；挖掉多大就是有多少 | Source Serif 4 + 思源宋体 900，说明 Inter + 思源黑体 | `material` |
+| `guilloche` | 钞纹细刻 | 像老证券那样全靠细线：团花、织带、刻线实物；一根线是一个单位，线织得越密说明攒得越多 | Source Serif 4 + 思源宋体 900，说明 Inter + 思源黑体 | `claude` |
+| `starchart` | 星图 | 深夜蓝纸上的手绘老星图：一颗星是一个，线是关系，月亮亮着的面积就是比例 | Source Serif 4 + 思源宋体 700，说明 Inter + 思源黑体 | `claude` |
+| `porcelain` | 青花 | 白釉上的蓝：花纹绕着盘、瓶、碗走，一圈花纹的高度就是数，红色只给补过的地方 | Source Serif 4 + 思源宋体 900，说明 Inter + 思源黑体 | `claude` |
+| `cutaway` | 剖面楼 | 把一栋楼切开：一间房是一件事，房间面积就是占比，亮灯的是重点 | Inter + 思源黑体 900 | `material` |
+| `nacre` | 螺钿漆器 | 黑漆底上贴贝壳：一片是一个，磨到哪里亮到哪里，金色只给要强调的 | Source Serif 4 + 思源宋体 900，说明 Inter + 思源黑体 | `claude` |
+| `surge` | 海浪 | 分色套印的海：浪多高数就多大，船吃多深担子就多重，红色只给船和最要紧的数 | Source Serif 4 + 思源宋体 900，说明 Inter + 思源黑体 | `claude` |
+| `marble` | 湖染纸 | 老书的湖染封面：颜色有多少数就有多大，花纹越整齐事情理得越顺 | Source Serif 4 + 思源宋体 900，说明 Inter + 思源黑体 | `claude` |
+| `tenon` | 榫卯 | 拆开的木构：一个部件是一个角色，木头多长数就多大，朱红只涂接口 | Source Serif 4 + 思源宋体 900，说明 Inter + 思源黑体 | `claude` |
+| `puppet` | 皮影 | 一台皮影戏：一个皮影是一个角色，身量多高数就多大，灯亮了颜色才出来 | Source Serif 4 + 思源宋体 900，说明 Inter + 思源黑体 | `claude` |
+| `cyanotype` | 蓝晒 | 一张晒出来的蓝图：压过的地方留白，晒得越久蓝得越深，只有蓝和白 | Source Serif 4 + 思源宋体 900，说明 Inter + 思源黑体 | `claude` |
+| `caisson` | 藻井 | 一口往里收的藻井：里面的方正好是外面的一半大，正中那朵花就是结论 | Source Serif 4 + 思源宋体 900，说明 Inter + 思源黑体 | `claude` |
+| `garden` | 园林 | 白墙上的门洞：门开多大数就多大，门套着门就是一步步走进去 | Source Serif 4 + 思源宋体 900，说明 Inter + 思源黑体 | `claude` |
+| `movement` | 机芯 | 揭开后盖的机芯：一个齿是一个单位，轮带着轮，快几倍由齿数算出来 | Source Serif 4 + 思源宋体 900，说明 Inter + 思源黑体 | `claude` |
+| `neon` | 霓虹 | 夜里的霓虹招牌：亮着的灯管多长数就多大，没做到的是灰玻璃管，一根管走完一整夜 | 标题得意黑，数字与说明 Inter + 思源黑体 | `claude` |
+| `bamboo` | 竹编 | 正在编的竹器：一根篾是一个，一圈是一个，青的是新编的 | Source Serif 4 + 思源宋体 900，说明 Inter + 思源黑体 | `claude` |
+| `flock` | 鸟群 | 傍晚的大天空：画一只就是一只，群有多大数就有多大，雁阵、电线上的燕子都数得出来 | Inter + 思源黑体 900，说明 Inter + 思源黑体 | `claude` |
+| `still` | 静物 | 一张桌子、几件陶器、一束侧光：东西多高数就多大，影子多长就是几点钟 | Source Serif 4 + 思源宋体 900，说明 Inter + 思源黑体 | `claude` |
+| `pool` | 泳池 | 正午的泳池：指尖停在几米数就是几，一个浮标是一个，游过的水是皱的 | Inter + 思源黑体 900，说明 500–700 | `claude` |
+| `alpine` | 雪山 | 老式旅行海报里的雪山：山多高数就多大，缆车停在哪就是走到哪，一棵树是一个 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `cake` | 蛋糕 | 台子上的一个蛋糕：切下几成就是几成，一层多厚数就多大，一根蜡烛是一个 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `matchstick` | 火柴 | 黑暗里的火柴：烧掉多长就是用了多少，火苗多高数就多大，一根火柴是一个 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `terrace` | 梯田 | 一层一层的梯田：一块田是一个，一级多高数就多大，水面多宽就是还剩多少 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `fan` | 折扇 | 一把慢慢打开的折扇：打开多大数就多大，一折是一份，图案顺着折痕拐弯 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `deepsea` | 深海 | 从海面一层层暗到海底：挂多深数就多大，一条鱼是一个，灯照到的才看得见 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `bookshelf` | 书架 | 一架彩色书脊的旧书：一本是一本，多高多厚就是多少，空着的一格就是还差的 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `umbrella` | 雨伞 | 从楼上往下看一条下雨的街：一把伞是一个人，伞面分几份就是占多少，雨量筒里水多高数就多大 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `chess` | 棋局 | 日落时的国际象棋棋盘：一格是一个，棋子走多远数就多大，一枚子是一个角色 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `stamp` | 邮票 | 航空信封和一枚枚邮票：一枚是一件事，盖了戳就是办完了，一条邮票有多长数就多大 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `kite` | 风筝 | 山坡上放风筝：飞多高数就多大，一只小风筝是一个，线始终在手里 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `vinyl` | 唱片 | 七十年代的唱片行：一圈是一首，唱针停在哪就放到哪，一摞多高数就多大 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `flapboard` | 翻牌屏 | 车站的翻牌屏：一字一牌，一行是一班车，亮多长数就多大 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `tangram` | 七巧板 | 同样七块木板拼成不同的样子：切多大就占多少，块数不变，换个拼法 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `harbor` | 港口 | 集装箱码头：一箱是一单，一摞多高数就多大，船一站一站地开 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `lantern` | 灯笼 | 老街夜灯：一盏灯是一家，一串多长数就多大，灭了的灯留在那里 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `flask` | 烧瓶 | 实验台：液面多高数就多大，一支试管是一个，管子连着的就是步骤 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `steamer` | 蒸笼 | 早茶桌：一笼是一份，一摞多高数就多大，冒热气的才是做好的 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `cabinet` | 药柜 | 百子柜：一格是一个，拉开的就是要讲的，一罐多满数就多大 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `piano` | 钢琴 | 一架三角钢琴：一个键是一个，红的是按下的，弦多长数就多大 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `honeycomb` | 蜂巢 | 一框从蜂箱里提出来的巢脾：一格是一个，封了盖的是完结，空格是还差的，蜜多高数就多大 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `ferris` | 摩天轮 | 傍晚的一座摩天轮：一个座舱是一个，转过多少角度就是走了多少，转满一圈是一个周期 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `gacha` | 扭蛋机 | 一台扭蛋机：一颗扭蛋是一个，罐里剩多少就是还有多少，颜色的比例就是占的份 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `domino` | 多米诺 | 一列骨牌：第几张就有几点，谁碰倒谁就是因果，朱红的一张最关键 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `billiards` | 台球 | 灯下的一张台球桌：一颗球是一件事，走多远数就多大，进袋就是办成 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `lighthouse` | 灯塔 | 黄昏海边的一座灯塔：光扫过多大角就是覆盖多少，光多长数就多大，一条船是一个 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `zipper` | 拉链 | 一条缝在牛仔布上的拉链：一对牙是一个，拉头停在第几对就合上了几个，敞着的地方露出珊瑚红里衬 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `pencil` | 铅笔 | 灰白纸上的几支铅笔：剩多长就是还剩多少，用掉一成，刨花转一圈，灰线描的是原来的长度 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `sushi` | 回转寿司 | 墨绿台面上一条回转寿司带：一碟是一个，拿走的地方留一个圈，空碟叠在旁边 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `hourglass` | 沙漏 | 陶粉色墙前一只木架沙漏：一层沙是一份时间，每层一样多，上面剩几层就是还剩几份 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `archery` | 射箭 | 草地上一只草编箭靶：一支箭是一次，离靶心几环就是偏了多少，脱靶的落在草里 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `balloon` | 热气球 | 清晨麦田上一只条纹热气球：扔掉一袋沙，就升高一节；篮上挂几袋，就是还剩几件 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `blocktower` | 叠叠木 | 砖红的墙前一座木块塔：抽掉几根，塔上就空几处，抽出来的摆在旁边 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `dolls` | 套娃 | 粉墙前一套木头套娃：打开一只，里面还有一只，问到打不开为止 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `knit` | 毛线 | 芥末黄底上一片织到一半的毛衣：漏了一针，往下拆几行再补 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `parking` | 停车场 | 柏油地上一片从正上方看的停车场：停满了，就先开走一辆 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `ice` | 冰棍 | 淡紫墙前一根三色冰棍：放着不管就一层层化掉 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `toothpaste` | 牙膏 | 薄荷绿瓷砖墙前一支从尾巴卷起来的牙膏：觉得没了，再挤一挤还有 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `abacus` | 算盘 | 深绿绒面上一把能读数的算盘：拨出来的珠子就是那个数 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `bowling` | 保龄球 | 深蓝幕布前的一条木球道：倒了的瓶是办完的，站着的是没办的 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `laundry` | 晾衣绳 | 浅蓝天空下的一根晾衣绳：滴水的还没好，干了的先收回来 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `suitcase` | 行李箱 | 杏橙底上一只摊开的行李箱：装得下的摆整齐，装不下的留在外面 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `eggs` | 鸡蛋 | 蛋黄色底上一盒鸡蛋，十二个里先孵出来一只小鸡 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `elevator` | 电梯 | 酒红大堂里一部老式黄铜电梯：指针停在几，就是走到了第几步 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `jigsaw` | 拼图 | 钴蓝桌面上一幅快拼完的画：空着几块，就是还差几件 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `train` | 小火车 | 奶油色黄昏里一列小货车：挂上的才算数，没挂上的那节还在后面 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `bucket` | 木桶 | 青绿底上一只有短板的木桶：水面有多高，看最短的那块 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `keys` | 钥匙 | 正红底上一把打开的金色挂锁：插着的那把对了，别的都试过 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `plug` | 插线板 | 深紫底上一块插线板连着一盏台灯：插头插上，那一头才亮 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `giraffe` | 长颈鹿 | 粉底上一只长颈鹿站在尺子旁边：半年长高了一截，刻度上读得出来 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `snowball` | 雪球 | 浅蓝天色下一只企鹅推着雪球下坡：越滚越大，身后的沟越来越宽 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `piggy` | 存钱罐 | 薄荷绿底上一只粉色存钱罐：肚子上开一扇窗，攒了几成看得见 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `lights` | 红绿灯 | 傍晚的路口立着一组红绿灯：绿的先走，红的排队等 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `octopus` | 章鱼 | 青蓝的海底一只珊瑚色章鱼：八只手，一手一件事 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `magnet` | 磁铁 | 明黄底上一块红色马蹄形磁铁：还没碰到，回形针就自己飞过来了 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `snail` | 蜗牛 | 浅紫底上一只蜗牛沿着树枝往前爬：身后亮着的，就是走完的那一段 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `chameleon` | 变色龙 | 奶油底上几条大色块，一只变色龙站到哪块，身上就是哪块的颜色 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `ants` | 蚂蚁 | 暖橙底上一队蚂蚁，各举一小块碎饼干，合起来抬走一整块 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `owl` | 猫头鹰 | 墨绿的夜里一轮大月亮，房子都黑着灯，一只猫头鹰睁着眼 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `coffee` | 手冲咖啡 | 深咖啡底上一把手冲壶慢慢倒水，滤过滤纸，一滴滴落进玻璃壶 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `kangaroo` | 袋鼠 | 草绿底上一只袋鼠跳在半空，身后几道弧线，一道比一道长 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `parachute` | 降落伞 | 珊瑚粉底上一顶蓝黄白的降落伞，挂着木箱慢慢落向靶心 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `torn` | 撕海报 | 明黄海报被横着撕开，毛边露出白色纸芯，底下是另一张表情 | Inter + 思源黑体 900，说明思源黑体 700 | `claude` |
+| `opart` | 视幻 | 黑白格子铺满一页，被盯住的那一格鼓成一颗纯蓝的球 | Inter + 思源黑体 900，说明思源黑体 700 | `claude` |
+| `thermal` | 热成像 | 深紫的冷墙上两只还热着的手印，颜色一圈圈从紫到黄 | Inter + 思源黑体 900，说明思源黑体 700 | `claude` |
+| `pointillist` | 点彩 | 一页海、落日和红帆船，全是互不相叠的纯色圆点拼出来的 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `scanner` | 安检机 | 一只箱子过安检机，里面的伞、水瓶、钥匙叠在一起也看得清 | Inter + 思源黑体 900，说明思源黑体 700 | `claude` |
+| `receipt` | 小票 | 翠绿台面上一张长长的收银小票，标题就是票面上最大的两行 | Inter + 思源黑体 900，说明思源黑体 700 | `claude` |
+| `lightroom` | 光室 | 一间空屋，墙上开一个口子，进来的光把整面墙染成桃色和玫红 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `constructivist` | 构成 | 一根红楔从中间打进斜放的黑块，把它劈成两半 | Inter + 思源黑体 900，说明思源黑体 700 | `claude` |
+| `memphis` | 孟菲斯 | 一块歪着的黄桌板，被五条花纹各不相同的腿稳稳顶住 | 得意黑 400 + Inter，说明思源黑体 700 | `claude` |
+| `dotlink` | 连线画 | 六十二个带号码的点，刚连到一半，已经看得出是头大象 | Inter + 思源黑体 900，说明思源黑体 700 | `claude` |
+| `maze` | 迷宫 | 一座圆形的真迷宫，一条红线拐了一百多道弯，走到了正中间 | Inter + 思源黑体 900，说明思源黑体 700 | `claude` |
+| `origami` | 折纸 | 一张还带着折痕的方纸上，停着一只红色纸鹤 | Source Serif 4 + 思源宋体 900，说明思源宋体 700 | `claude` |
+| `riso-duotone` | 孔版双色 | 米色纸上蓝、珊瑚两种油墨，叠印出的深色就是重点；网点、大块几何形 | `Smiley Sans`（得意黑）+ `Inter` / `Noto Sans SC` | `material` |
 
 `engine.py authoring-brief` 会自动把所选风格的完整 DNA 文档、角色精确单引号 `font-family` 栈、对应 `archetype` 范例页（`references/exemplars/<style_id>/<archetype>.{svg,png,md}`）以及反模板清单注入 `authoring-prompt.md`。
 
 ### 开源字体拉取、截图加载与 PPTX 嵌入
 
-- **一次拉取**：`bash scripts/fetch_fonts.sh` 按 `fonts.lock.json` 下载并校验 18 个静态 TrueType (`.ttf`, `glyf`) 字体至 `.fonts/`（`.gitignore` 忽略，不提交入 Git）；`--check` 可离线核验。
+- **一次拉取**：`python3 scripts/fetch_fonts.py` 按 `fonts.lock.json` 下载并校验 18 个静态 TrueType (`.ttf`, `glyf`) 字体至 `.fonts/`（`.gitignore` 忽略，不提交入 Git）；`--check` 可离线核验。
 - **无头截图加载**：`snapshot.py` 自动扫描 `.fonts/` 向临时 HTML 注入 `@font-face`（`file://`），无需操作系统安装字体；对含数字/空格的字体名（如 `'Source Serif 4'`）强制单引号包裹防止 Chromium 静默丢弃。
 - **PPTX 默认嵌入与随包**：`engine.py export` 导出后默认调用 `fonts.embed_pptx()`，自动回写只读引擎替换掉的 `Microsoft YaHei` / `SimSun` 主题与页面字体，并按全 deck 实际字符子集化封装为 W3C EOT 2.2（`.fntdata`）内嵌进 `.pptx`（传 `--no-embed-fonts` 跳过；Keynote 或深度中文编辑场景传 `--bundle-fonts` 额外输出 `exports/fonts/` 含完整 TTF + `OFL.txt` + `安装字体说明.md`）。`.fonts/` 缺失时优雅跳过不报错。
 
@@ -182,7 +328,7 @@ G2 默认从以下 4 套具备完整设计立场（1280×720 网格、5 角色�
 
 ```text
 pptskill/
-├── skill/deck-designer/                 # 可软链到 ~/.claude/skills/
+├── skill/youyang-ppt/                 # 可软链到 ~/.claude/skills/
 │   ├── SKILL.md                         # 主流程：阶段、审核关、按需加载表
 │   ├── schemas/                         # brief/style/storyboard/motion 契约
 │   ├── scripts/
@@ -205,13 +351,13 @@ pptskill/
 │   │   ├── qa-checklist.md
 │   │   ├── visual-review.md             # 8 维锚点与反打分膨胀规则
 │   │   ├── motion/{apple,material,claude}.json
-│   │   ├── styles/*.md                  # 4 套旗舰风格 DNA 文档
-│   │   ├── style-presets/*.json         # 4 套旗舰 + 8 套 legacy 预设
+│   │   ├── styles/*.md                  # 123 套旗舰风格 DNA 文档
+│   │   ├── style-presets/*.json         # 123 套旗舰 + 8 套 legacy 预设
 │   │   └── exemplars/<style>/<arch>.*   # 旗舰风格参考范例库（SVG/PNG/MD）
 │   └── ...
 ├── scripts/
 │   ├── fetch_vendor.py                  # 拉取与校验只读引擎
-│   └── fetch_fonts.sh                   # 拉取与校验 18 个本地 OFL 静态 TTF
+│   └── fetch_fonts.py                   # 拉取与校验 18 个本地 OFL 静态 TTF
 ├── fonts.lock.json                      # 开源字体锁定与 SHA-256 清单
 ├── vendor/ppt-master/                   # v6.11.0，只读，禁止修改
 ├── samples/
@@ -242,6 +388,7 @@ work/<deck>/
 ├── svg_output/*.svg
 ├── notes/*.md
 ├── exports/*.pptx
+├── review/index.html              # engine.py review：看稿、对比、写意见并复制修改清单
 ├── preview/index.html
 ├── snapshots/contact_sheet.png
 ├── validation/deck_lint.json
@@ -321,9 +468,9 @@ work/<deck>/
 `.env.example` 已提供本地 OpenAI 兼容生图网关模板（默认 `http://localhost:8000/v1` + `gpt-image-2` + 2 候选择优）。常用命令：
 
 ```bash
-.venv/bin/python skill/deck-designer/scripts/image_pipeline.py plan "$DECK" --json
-.venv/bin/python skill/deck-designer/scripts/image_pipeline.py generate "$DECK" --candidates 2 --json
-.venv/bin/python skill/deck-designer/scripts/image_pipeline.py select "$DECK" --choice <id>=<1|2> --update-storyboard --json
+.venv/bin/python skill/youyang-ppt/scripts/image_pipeline.py plan "$DECK" --json
+.venv/bin/python skill/youyang-ppt/scripts/image_pipeline.py generate "$DECK" --candidates 2 --json
+.venv/bin/python skill/youyang-ppt/scripts/image_pipeline.py select "$DECK" --choice <id>=<1|2> --update-storyboard --json
 ```
 
 `vendor/ppt-master/` 继续保持未修改的只读依赖。
@@ -348,10 +495,20 @@ work/<deck>/
 
 **软链后引擎找不到 `vendor/ppt-master`**
 
-确认软链指向仓库内的 `skill/deck-designer`，而不是只复制出来的子目录；也可以设置
+确认软链指向仓库内的 `skill/youyang-ppt`，而不是只复制出来的子目录；也可以设置
 `PPT_MASTER_DIR=/abs/path/to/pptskill/vendor/ppt-master`。
 
 **可以修改 `vendor/ppt-master` 吗？**
 
-不可以。发现问题时改 `storyboard.json`、SVG 或 deck-designer 脚本；vendor 升级通过
+不可以。发现问题时改 `storyboard.json`、SVG 或 youyang-ppt 脚本；vendor 升级通过
 替换固定版本完成，任何改动都会触发 attribution guard。
+
+## 11. 授权
+
+免费，可以商用，公开使用时请标注来源。
+
+- 设计模板（风格预设、说明、范例页和样例）：[CC BY 4.0](LICENSE-TEMPLATES)
+- 代码和其余文件：[MIT](LICENSE)
+- 什么时候要标注、怎么写、第三方内容：见 [NOTICE.md](NOTICE.md)
+
+> 模板：有样 / NanQiaoMi，https://github.com/NanQiaoMi/pptskill ，CC BY 4.0

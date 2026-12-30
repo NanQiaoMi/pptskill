@@ -1,0 +1,177 @@
+{
+  "name": "钞纹细刻",
+  "description": "像老式证券和邮票那样，全靠细线：团花、织带和刻线画出的实物，线的疏密粗细就是明暗，线的根数就是数量。",
+  "preset": "guilloche",
+  "tier": "flagship",
+  "dna_doc": "references/styles/guilloche.md",
+  "engine": {
+    "visual_style": "vintage-poster",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#F1F2E8",
+    "text": "#17463B",
+    "muted": "#356D5C",
+    "accent": "#A63A2A",
+    "surface": "#E3E8DA",
+    "border": "#9DB8AB"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Serif SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 28,
+    "roles": {
+      "display": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.25,
+        "size_px": 112
+      },
+      "heading": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.25,
+        "size_px": 60
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 500,
+        "size_px": 28,
+        "line_height": 1.5
+      },
+      "numeric": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.0,
+        "size_px": 240
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 400,
+        "size_px": 22,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "只用线：团花和织带是一根根不断开的细线，实物用随明暗变粗变细的刻线画；不用色块、不用阴影、不用圆角卡片",
+  "image_direction": "Fine steel engraving of one single real object from the material, drawn only with parallel lines that swell in the dark and taper to nothing in the light, deep green ink (#17463B) on pale paper (#F1F2E8), light from the upper left, large empty paper around it, no grey tones, no cross-hatched background, no people's faces, no lettering, no banknote, seal or currency, no watermarks, not in the manner of any named artist.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "一根线是一个单位：线织进来，带子就变宽",
+    "实物只用刻线，暗处线粗，亮处线断",
+    "团花只当一个重点，一页最多一枚大的",
+    "红线一页只有一处，就是这页要说的那一个",
+    "淡彩底纹很浅，只在封面、观点、结尾出现"
+  ],
+  "forbidden": [
+    "禁止仿真钞的版式：不写面额、行名、编号，不画国徽、头像和印章",
+    "禁止用团花填满每一页的空白",
+    "禁止线细过 0.9px 或密到糊成一片",
+    "禁止把正文压在深色线纹上",
+    "禁止渐变色块、阴影和圆角卡片",
+    "禁止线的根数和标的数对不上",
+    "禁止正文小于 22px、注脚和读图说明小于 22px"
+  ],
+  "motion_language": "claude",
+  "reference_images": [],
+  "kit": {
+    "order": 32,
+    "summary": "全靠细线：团花、织带和刻线实物，适合信用与口碑、银行保险、百年老店、长期积累、客户案例",
+    "chart": {
+      "context": "#9DB8AB",
+      "context_line": "#356D5C",
+      "context_ramp": [
+        "#17463B",
+        "#356D5C",
+        "#9DB8AB",
+        "#C9D6CB"
+      ],
+      "bar_max": 48.0,
+      "rx": 0.0,
+      "focus_size": 36.0,
+      "line_width": 3.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 1.5,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "circle",
+      "link_width": 2
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: fine steel engravings of single objects in one deep green ink on the same pale paper, light from the upper left, only swelling and tapering parallel lines, no grey tones, no lettering",
+    "recommend": {
+      "credit": 5,
+      "case-study": 1,
+      "exec-report": -1.5,
+      "keynote": 0.5,
+      "few-numbers": 0.5,
+      "some-data": 0.5,
+      "dense-data": -2.5,
+      "formal": -1.5,
+      "history": 1,
+      "mend": 0.5,
+      "culture": 0.5,
+      "growth": 0.5,
+      "gala": -1,
+      "product-launch": -1,
+      "training": -1.5,
+      "tech-talk": -1.5,
+      "pitch": 0,
+      "game": -3,
+      "howto": -2.5,
+      "young": -2,
+      "school": -2,
+      "community": -0.5,
+      "people": -0.5,
+      "service": -0.5,
+      "process": -1,
+      "method": -1,
+      "change": -1,
+      "modules": -1,
+      "origin": -1,
+      "funnel": -1.5,
+      "deviation": -1,
+      "nature": -0.5,
+      "single": -1,
+      "rhythm": -1,
+      "inward": -1,
+      "ranking": -1,
+      "tone-reflective": 0.5,
+      "tone-warm": 0,
+      "tone-dramatic": -0.5,
+      "tone-instructional": -1,
+      "tone-rigorous": 1,
+      "quotes": 0,
+      "no-images": 1,
+      "concentration": -0.5
+    }
+  }
+}

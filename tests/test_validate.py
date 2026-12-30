@@ -9,7 +9,7 @@ import pytest
 from validate import validate_data, validate_file
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-PRESET_DIR = REPO_ROOT / "skill" / "deck-designer" / "references" / "style-presets"
+PRESET_DIR = REPO_ROOT / "skill" / "youyang-ppt" / "references" / "style-presets"
 
 
 def _load_preset(name: str) -> dict:

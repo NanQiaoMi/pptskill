@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="cover" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F6F5F0"/>
+<g id="back-route" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M830 270L981.7 421.7Q1010 450 1010 490L1010 590" fill="none" stroke="#F0B400" stroke-width="26"/><path d="M-20 610L350 610Q420 610 469.5 560.5L710.5 319.5Q760 270 830 270L1300 270" fill="none" stroke="#D62A2A" stroke-width="60"/><circle cx="200" cy="610" r="46" fill="#FFFFFF" stroke="#1A1C20" stroke-width="14"/><circle cx="1130" cy="270" r="52" fill="#FFFFFF" stroke="#1A1C20" stroke-width="16"/><circle cx="1010" cy="590" r="24" fill="#FFFFFF" stroke="#1A1C20" stroke-width="8"/></g>
+<g id="headline" data-pptx-bounds="60 50 570 284"><text x="64" y="164" font-size="104" font-weight="900" fill="#1A1C20">一千单，<tspan x="64" dy="128">只错一单</tspan></text></g>
+<g id="subtitle" data-pptx-bounds="60 340 460 96"><text x="68" y="376" font-size="28" font-weight="700" fill="#1A1C20">禾川物流怎样把拣货错误率<tspan x="68" dy="42">降到千分之一</tspan></text></g>
+<g id="start" data-pptx-bounds="130 500 140 50"><text x="200" y="536" font-size="28" font-weight="900" fill="#1A1C20" text-anchor="middle">拣货</text></g>
+<g id="end" data-pptx-bounds="1060 156 140 50"><text x="1130" y="192" font-size="28" font-weight="900" fill="#1A1C20" text-anchor="middle">出库</text></g>
+<g id="wrong" data-pptx-bounds="1050 562 190 50"><text x="1054" y="600" font-size="28" font-weight="900" fill="#1A1C20">走错的一单</text></g>
+</svg>

@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m28-vinyl-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-27T16:44:44Z",
+      "reviewer": "agent",
+      "notes": "M28 vinyl 首轮；作者自评，画的时候按截图和自动检查改过",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m26/vinyl/meeting-notes/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "vinyl/cover-hero",
+        "02_drop": "vinyl/big-kpi",
+        "03_cause": null,
+        "04_price": "vinyl/two-column-compare",
+        "05_sync": "vinyl/big-kpi",
+        "06_todo": null,
+        "07_close": "vinyl/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先看到，再看到划痕"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边空得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题和说明左对齐，唱片在右"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "96px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "青绿底，标题后半句是黄的"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "唱片上一道划痕，唱针停在另一边"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "彩带与范例封面同一个弯"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题先看到，再看到划痕；短板：标题先看到，再看到划痕。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先看到，再看到划痕"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 最大，空着的九格紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "数、标题、说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "砖红只给 9%，封套颜色多但都小"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "一百张里正好九张空着，都在最后"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "封套图案与待办页同一组"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "图案远处看成一片，数字清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：9% 最大，空着的九格紧跟着；短板：一百张里正好九张空着，都在最后。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 最大，空着的九格紧跟着"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "5,400 最大，彩色一摞紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一块，不挤"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "图下字对着各自那摞"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "100、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "彩色只给少掉的一摞"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "两摞按人数定高，右边正好约一半"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例数据页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：5,400 最大，彩色一摞紧跟着；短板：5,400 最大，彩色一摞紧跟着。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "5,400 最大，彩色一摞紧跟着"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "1.8% 和黄的一圈分量接近"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一块，不挤"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "说明左对齐，屏数各引一条线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "100、56、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "黄只给第四圈，砖红给它的名字"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四圈就是四屏，价格在最里面"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与画材同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "价格远处看得清"
+            }
+          },
+          "overall_note": "均分 4.88。优势：左右各一块，不挤；短板：1.8% 和黄的一圈分量接近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.8% 和黄的一圈分量接近"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 最大，带划痕的紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四段左对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红划痕只给多出来的"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "十张好的，三十六张划花的，数得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "划痕与封面呼应"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：46 最大，带划痕的紧跟着；短板：216、52、28px。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 最大，带划痕的紧跟着"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四人并列，没有特别突出的"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上图下字，下面留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四列各对着自己那张"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、44、28px，日期与正文只靠颜色分开"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "四张封套颜色不同，都来自同一组"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四张图案都不一样"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "画法与范例流程页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "人名与日期清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：上图下字，下面留得开；短板：四人并列，没有特别突出的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四人并列，没有特别突出的"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先看到，再看到四张唱片"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上边空得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题在左，说明在右"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84px，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "明黄底，彩虹换成米白收口"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四张唱片正好是四件事"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例结尾同一种黄底"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题先看到，再看到四张唱片；短板：标题先看到，再看到四张唱片。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先看到，再看到四张唱片"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.93,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

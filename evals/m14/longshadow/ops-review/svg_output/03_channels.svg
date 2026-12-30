@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Smiley Sans Oblique', Inter, 'Noto Sans SC', SimHei, sans-serif" font-weight="400">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F6A21A"/>
+<g id="channels-diagram" data-pptx-bounds="62 67 1218 574"><path d="M120.2 331.3L177.3 331.3L177.3 494.7L120.2 494.7Z" fill="#3A1240" fill-rule="evenodd"/>
+    <path d="M176.3 331.3L214.1 331.3L214.1 494.7L176.3 494.7Z" fill="#3A1240" fill-rule="evenodd"/>
+    <path d="M219.1 331.3L668 331.3L668 494.7L219.1 494.7Z" fill="#3A1240" fill-rule="evenodd"/>
+    <text x="234.6" y="428.8" font-family="'Smiley Sans Oblique', 'Inter', 'Noto Sans SC', 'SimHei', sans-serif" font-size="44" font-weight="400" fill="#FFF3DC" text-anchor="start">堂食 43.7%</text>
+    <text x="220.6" y="560.8" font-family="'Smiley Sans Oblique', 'Inter', 'Noto Sans SC', 'SimHei', sans-serif" font-size="35.2" font-weight="400" fill="#3A1240" text-anchor="start">同店 −6.8%</text>
+    <path d="M673 331.3L1022.9 331.3L1022.9 494.7L673 494.7Z" fill="#8CF0D0" fill-rule="evenodd"/>
+    <text x="688.5" y="428.8" font-family="'Smiley Sans Oblique', 'Inter', 'Noto Sans SC', 'SimHei', sans-serif" font-size="44" font-weight="400" fill="#3A1240" text-anchor="start">外卖 34.1%</text>
+    <text x="674.5" y="560.8" font-family="'Smiley Sans Oblique', 'Inter', 'Noto Sans SC', 'SimHei', sans-serif" font-size="35.2" font-weight="400" fill="#3A1240" text-anchor="start">同比 +31.5%</text>
+    <path d="M1027.9 331.3L1128.6 331.3L1140 331.3L1140 318L1170.4 318L1170.4 333.2L1216 338.9L1216 487.1L1170.4 492.8L1170.4 508L1140 508L1140 494.7L1128.6 494.7L1027.9 494.7Z" fill="#3A1240" fill-rule="evenodd" data-sun="176.3 413.0 1216.0 413.0"/>
+    <text x="1043.4" y="428.8" font-family="'Smiley Sans Oblique', 'Inter', 'Noto Sans SC', 'SimHei', sans-serif" font-size="44" font-weight="400" fill="#FFF3DC" text-anchor="start">18.3%</text>
+    <text x="1029.4" y="560.8" font-family="'Smiley Sans Oblique', 'Inter', 'Noto Sans SC', 'SimHei', sans-serif" font-size="35.2" font-weight="400" fill="#3A1240" text-anchor="start">小程序 +48.2%</text>
+    <path d="M83.5 494.7L156.8 494.7L170.2 314L70.1 314L83.5 494.7Z" fill="#FFF3DC" fill-rule="evenodd"/>
+    <path d="M134.8 494.7L156.8 494.7L170.2 314L142.2 314L134.8 494.7Z" fill="#E8CCA6" fill-rule="evenodd"/>
+    <path d="M77.2 436.1L163.2 436.1L167.6 372.6L72.8 372.6L77.2 436.1Z" fill="#B47027" fill-rule="evenodd"/>
+    <path d="M64 309.1L176.3 309.1L176.3 292L166.6 292L162.9 270L77.4 270L73.8 292L64 292L64 309.1Z" fill="#FFF3DC" fill-rule="evenodd"/>
+    <path d="M142.2 309.1L176.3 309.1L176.3 292L166.6 292L162.9 270L139.7 270L142.2 309.1Z" fill="#E8CCA6" fill-rule="evenodd"/>
+    <path d="M70.1 315.4L170.2 315.4L170.2 308.6L70.1 308.6L70.1 315.4Z" fill="#E8CCA6" fill-rule="evenodd"/><text x="64" y="150" font-size="92" fill="#3A1240">外卖 34.1%，同比 +31.5%</text><text x="64" y="226" font-size="36" fill="#3A1240">第一次过了三分之一；小程序自提涨得更快，堂食在退</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="60 668 805 33"><text x="64" y="690" font-size="20" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-weight="500" fill="#3A1240">影子全长是营收 18,600 万元；最前一小段是企业团购，3.9%</text></g>
+</svg>

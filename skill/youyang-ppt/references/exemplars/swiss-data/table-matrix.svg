@@ -1,0 +1,71 @@
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-role="background"/>
+
+  <g id="headline" data-pptx-bounds="64 48 1152 104">
+    <rect x="64" y="48" width="48" height="4" fill="#D92B2B"/>
+    <text x="64" y="112" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="44" font-weight="700" letter-spacing="-0.6" fill="#0F0F10">四条主干通勤廊道实测效率对照</text>
+    <rect x="64" y="140" width="1152" height="2" fill="#0F0F10"/>
+  </g>
+
+  <g id="table" data-pptx-bounds="64 180 1152 344">
+    <!-- Three-line Swiss publication table: top 2px rule, header band (#F4F4F5, rx=0), 1px rule, bottom 2px rule -->
+    <rect x="64" y="184" width="1152" height="2" fill="#0F0F10"/>
+    <rect x="64" y="186" width="1152" height="48" fill="#F4F4F5"/>
+    <text x="80" y="218" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">通勤廊道</text>
+    <text x="640" y="218" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">平均时耗（分）</text>
+    <text x="920" y="218" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">早高峰准点率</text>
+    <text x="1200" y="218" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">五年时耗变化</text>
+    <rect x="64" y="234" width="1152" height="1" fill="#0F0F10"/>
+
+    <!-- Row 1 (Focal highlight row: crisp 4px red edge marker, no extra box) -->
+    <rect x="64" y="246" width="4" height="48" fill="#D92B2B"/>
+    <text x="80" y="272" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">城东新港快线</text>
+    <text x="640" y="272" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#D92B2B">31.4</text>
+    <text x="920" y="272" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">98.2%</text>
+    <text x="1200" y="272" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#D92B2B">-11.8 分</text>
+    <rect x="514.4" y="290" width="125.6" height="6" fill="#D92B2B"/>
+    <rect x="723.6" y="290" width="196.4" height="6" fill="#0F0F10"/>
+    <rect x="1011.2" y="290" width="188.8" height="6" fill="#D92B2B"/>
+    <rect x="64" y="306" width="1152" height="1" fill="#D4D4D8"/>
+
+    <!-- Row 2 -->
+    <text x="80" y="344" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#0F0F10">南湖科创专线</text>
+    <text x="640" y="344" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="500" fill="#0F0F10">36.8</text>
+    <text x="920" y="344" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="500" fill="#0F0F10">95.4%</text>
+    <text x="1200" y="344" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="500" fill="#0F0F10">-6.4 分</text>
+    <rect x="492.8" y="362" width="147.2" height="6" fill="#A1A1AA"/>
+    <rect x="729.2" y="362" width="190.8" height="6" fill="#A1A1AA"/>
+    <rect x="1097.6" y="362" width="102.4" height="6" fill="#A1A1AA"/>
+    <rect x="64" y="378" width="1152" height="1" fill="#D4D4D8"/>
+
+    <!-- Row 3 -->
+    <text x="80" y="416" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#0F0F10">中心商务环线</text>
+    <text x="640" y="416" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="500" fill="#0F0F10">38.9</text>
+    <text x="920" y="416" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="500" fill="#0F0F10">93.1%</text>
+    <text x="1200" y="416" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="500" fill="#52525B">-4.1 分</text>
+    <rect x="484.4" y="434" width="155.6" height="6" fill="#A1A1AA"/>
+    <rect x="733.8" y="434" width="186.2" height="6" fill="#A1A1AA"/>
+    <rect x="1134.4" y="434" width="65.6" height="6" fill="#A1A1AA"/>
+    <rect x="64" y="450" width="1152" height="1" fill="#D4D4D8"/>
+
+    <!-- Row 4 -->
+    <text x="80" y="488" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#52525B">西山干线走廊</text>
+    <text x="640" y="488" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="500" fill="#52525B">44.6</text>
+    <text x="920" y="488" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="500" fill="#52525B">87.5%</text>
+    <text x="1200" y="488" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="500" fill="#52525B">-1.9 分</text>
+    <rect x="461.6" y="506" width="178.4" height="6" fill="#A1A1AA"/>
+    <rect x="745" y="506" width="175" height="6" fill="#A1A1AA"/>
+    <rect x="1169.6" y="506" width="30.4" height="6" fill="#A1A1AA"/>
+    <rect x="64" y="522" width="1152" height="2" fill="#0F0F10"/>
+  </g>
+
+  <g id="note" data-pptx-bounds="64 544 1152 44">
+    <text x="64" y="574" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#52525B">城东新港廊道通过「大站快车 + 同台换乘」，将单程时耗压低至全城均值以下 18%。</text>
+  </g>
+
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 608 1152 52">
+    <rect x="64" y="608" width="1152" height="1" fill="#D4D4D8"/>
+    <text x="64" y="644" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#52525B">口径：2026 Q1 工作日 07:30—09:00 实测，准点率按到站延误 ≤ 3 分钟计；细条从 0 量起，同列同刻度（示例数据）</text>
+    <text x="1216" y="644" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="600" fill="#52525B">05 / 08</text>
+  </g>
+</svg>

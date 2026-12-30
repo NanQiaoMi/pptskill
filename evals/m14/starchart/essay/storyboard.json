@@ -1,0 +1,601 @@
+{
+  "deck": "m19-starchart-essay",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "claude",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "好软件应该在该停的地方让人停下来。",
+      "content_units": [
+        "u23"
+      ],
+      "fit_reason": "八颗星连成一个暂停键。",
+      "content": {
+        "headline": "慢一点的工具",
+        "support": [
+          "好软件应该在该停的地方",
+          "让人停下来"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "subtitle"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "星图上本来没有这个星座，是我们今天连出来的：一个暂停键。",
+      "copy": {
+        "headline": "慢一点的工具",
+        "hero": "慢一点的工具",
+        "support": [
+          "好软件应该在该停的地方",
+          "让人停下来"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "慢一点的工具",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "八颗星连成一个暂停键"
+      }
+    },
+    {
+      "id": "02_fast",
+      "role": "section",
+      "archetype": "section-break",
+      "message": "过去十年，软件只追求快。",
+      "content_units": [
+        "u03",
+        "u04",
+        "u05"
+      ],
+      "fit_reason": "十道流星，一道比一道长，最后一道是橙色的。",
+      "content": {
+        "headline": "十年，只追一个快",
+        "support": [
+          "一道流星是一年，越来越长"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "meteors-diagram",
+        "support"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "meteors-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          }
+        ],
+        "transition": "section"
+      },
+      "notes": "更快的加载、更少的点击、一键完成。每一次停顿都被当成流失。",
+      "copy": {
+        "headline": "十年，只追一个快",
+        "hero": "快",
+        "support": [
+          "一道流星是一年，越来越长"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "快",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "十道流星，一道比一道长，最后一道是橙色的"
+      }
+    },
+    {
+      "id": "03_quote",
+      "role": "content",
+      "archetype": "pull-quote",
+      "message": "老师傅说：工具太顺手的时候，手就不思考了。",
+      "content_units": [
+        "u07",
+        "u08",
+        "u09"
+      ],
+      "fit_reason": "星星连成一把刨子，推在木纹上。",
+      "content": {
+        "headline": "“工具太顺手的时候，手就不思考了”",
+        "support": [
+          "一位做了三十年家具的老师傅"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "plane-diagram",
+        "support"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "plane-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "木匠不会抱怨刨子要用力。那一点阻力，让他感觉到木纹的走向。",
+      "copy": {
+        "headline": "“工具太顺手的时候，手就不思考了”",
+        "hero": "手就不思考了",
+        "support": [
+          "一位做了三十年家具的老师傅"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "手就不思考了",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "星星连成一把刨子，推在木纹上"
+      }
+    },
+    {
+      "id": "04_second",
+      "role": "content",
+      "archetype": "diagram-topology",
+      "message": "撤回倒计时、确认框、代码审查，都是有意留下的停顿。",
+      "content_units": [
+        "u10",
+        "u11"
+      ],
+      "fit_reason": "三条路，都在到达那颗星之前停在半个月亮上。",
+      "content": {
+        "headline": "动手之前，多想一秒",
+        "support": [
+          "发送之前：留几秒，还能撤回",
+          "删除之前：先问一句",
+          "提交之前：请人看一眼"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "pauses-diagram",
+        "row-1",
+        "row-2",
+        "row-3"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "pauses-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "row-1",
+            "role": "supporting"
+          },
+          {
+            "id": "row-2",
+            "role": "supporting"
+          },
+          {
+            "id": "row-3",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "这三样我们天天在用。它们不是为了效率，是让人在收不回来之前多想一秒。",
+      "copy": {
+        "headline": "动手之前，多想一秒",
+        "hero": "多想一秒",
+        "support": [
+          "发送之前：留几秒，还能撤回",
+          "删除之前：先问一句",
+          "提交之前：请人看一眼"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "多想一秒",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "三条路，都在到达那颗星之前停在半个月亮上"
+      }
+    },
+    {
+      "id": "05_lost",
+      "role": "content",
+      "archetype": "three-pillar",
+      "message": "一键转发、无限滚动、自动补全，各拿走了一次停顿。",
+      "content_units": [
+        "u12",
+        "u13",
+        "u14",
+        "u15"
+      ],
+      "fit_reason": "一颗散成七颗；一圈一圈转不出来；后四颗已经替你描好了。",
+      "content": {
+        "headline": "我们消灭了三种停顿",
+        "support": [
+          "一键转发：没人停下来核实",
+          "无限滚动：不知道何时离开",
+          "自动补全：替你选好了词"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "lost-diagram",
+        "point-1",
+        "point-2",
+        "point-3"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "lost-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "point-1",
+            "role": "supporting"
+          },
+          {
+            "id": "point-2",
+            "role": "supporting"
+          },
+          {
+            "id": "point-3",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "单独看都合理。合在一起，想一想再做的时刻越来越少。",
+      "copy": {
+        "headline": "我们消灭了三种停顿",
+        "hero": "三种停顿",
+        "support": [
+          "一键转发：没人停下来核实",
+          "无限滚动：不知道何时离开",
+          "自动补全：替你选好了词"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "三种停顿",
+        "feeling": "好奇",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一颗散成七颗；一圈一圈转不出来；后四颗已经替你描好了"
+      }
+    },
+    {
+      "id": "06_good",
+      "role": "content",
+      "archetype": "diagram-topology",
+      "message": "好的慢只在不可逆动作前出现，提供信息，熟手可跳过、新手不会误跳。",
+      "content_units": [
+        "u16",
+        "u17",
+        "u18"
+      ],
+      "fit_reason": "一条路走到半个月亮，熟手从上面绕过去，前面是收不回来的那颗星。",
+      "content": {
+        "headline": "好的慢，有三个特征",
+        "support": [
+          "熟手跳得过，新手不会误跳",
+          "把后果告诉你，不只问“确定吗”",
+          "只拦这一步：做了就收不回来的"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "road-diagram",
+        "point-1",
+        "point-2",
+        "point-3"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "road-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "point-1",
+            "role": "supporting"
+          },
+          {
+            "id": "point-2",
+            "role": "supporting"
+          },
+          {
+            "id": "point-3",
+            "role": "supporting"
+          }
+        ],
+        "transition": "section"
+      },
+      "notes": "从右往左看。只在收不回来的动作前停；停下来告诉你后果；熟手可以绕过去，新手不会误跳。",
+      "copy": {
+        "headline": "好的慢，有三个特征",
+        "hero": "三个特征",
+        "support": [
+          "熟手跳得过，新手不会误跳",
+          "把后果告诉你，不只问“确定吗”",
+          "只拦这一步：做了就收不回来的"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "三个特征",
+        "feeling": "释然",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一条路走到半个月亮，熟手从上面绕过去，前面是收不回来的那颗星"
+      }
+    },
+    {
+      "id": "07_people",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "告诉我这封邮件会发给 1,200 人，比问“确定吗”有用。",
+      "content_units": [
+        "u18"
+      ],
+      "fit_reason": "一千二百颗星，一颗是一个人。",
+      "content": {
+        "headline": "会收到这封邮件",
+        "support": [
+          "告诉我这个，比问“确定吗”有用",
+          "一颗星是一个人，一共一千二百颗"
+        ]
+      },
+      "hierarchy": [
+        "number",
+        "top-diagram",
+        "people-diagram",
+        "low-diagram",
+        "headline",
+        "support"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "number",
+            "role": "hero"
+          },
+          {
+            "id": "top-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "people-diagram",
+            "role": "supporting"
+          },
+          {
+            "id": "low-diagram",
+            "role": "supporting"
+          },
+          {
+            "id": "headline",
+            "role": "supporting"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "“确定发送吗？”谁都会点确定。换成这一句，手就会停一下。",
+      "copy": {
+        "headline": "会收到这封邮件",
+        "hero": "1,200 人",
+        "support": [
+          "告诉我这个，比问“确定吗”有用",
+          "一颗星是一个人，一共一千二百颗"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "1,200 人",
+        "feeling": "震撼",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一千二百颗星，一颗是一个人"
+      }
+    },
+    {
+      "id": "08_question",
+      "role": "content",
+      "archetype": "statement",
+      "message": "这一步省掉之后，用户还有机会改主意吗？",
+      "content_units": [
+        "u20"
+      ],
+      "fit_reason": "星星连成一个问号，最下面那一点是橙色的。",
+      "content": {
+        "headline": "这一步省掉之后，用户还有机会改主意吗？",
+        "support": [
+          "没有，那就别省"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "question-diagram",
+        "support"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "question-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "设计评审总问能不能省掉。请再加这一问。如果答案是没有，这一步也许就不该省。",
+      "copy": {
+        "headline": "这一步省掉之后，用户还有机会改主意吗？",
+        "hero": "改主意吗？",
+        "support": [
+          "没有，那就别省"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "改主意吗？",
+        "feeling": "好奇",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "星星连成一个问号，最下面那一点是橙色的"
+      }
+    },
+    {
+      "id": "09_close",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "快是手艺，慢是分寸。",
+      "content_units": [
+        "u22",
+        "u23"
+      ],
+      "fit_reason": "一个人提着灯站住不动，满天的星在他头上转成圈。",
+      "content": {
+        "headline": "快是手艺，慢是分寸",
+        "support": [
+          "站住了，才看得见星星在转"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "support"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "support",
+            "role": "secondary"
+          }
+        ],
+        "transition": "section"
+      },
+      "notes": "拍过星轨的人都知道，相机得先站住，星星才画得出圆。",
+      "copy": {
+        "headline": "快是手艺，慢是分寸",
+        "hero": "慢是分寸",
+        "support": [
+          "站住了，才看得见星星在转"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "慢是分寸",
+        "feeling": "释然",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一个人提着灯站住不动，满天的星在他头上转成圈"
+      }
+    }
+  ]
+}

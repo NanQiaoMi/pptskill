@@ -1,0 +1,82 @@
+{
+  "metrics_version": 1,
+  "case": "essay",
+  "deck": "m14n2-essay",
+  "pipeline_sha": "0418e8f",
+  "style": "东方留白",
+  "structure": {
+    "slide_count": 8,
+    "in_brief_range": true,
+    "storyboard_errors": 0,
+    "distinct_archetypes": 7,
+    "diversity_ratio": 0.88,
+    "diversity_floor_met": true,
+    "max_same_archetype_run": 1,
+    "density_counts": {
+      "anchor": 4,
+      "breathing": 4,
+      "dense": 0
+    },
+    "max_dense_run": 0,
+    "headlines_over_limit": []
+  },
+  "content": {
+    "screen_source": "svg",
+    "must_keep": {
+      "total": 5,
+      "covered": 5,
+      "rate": 1.0,
+      "items": [
+        {
+          "item": "核心观点：好软件应该在该停的地方让人停下来",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 0.83
+        },
+        {
+          "item": "引语：工具太顺手的时候，手就不思考了",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 1.0
+        },
+        {
+          "item": "好的慢的三个特征：只在不可逆动作前出现、提供信息而非只问确定、熟手可跳过新手不会误跳",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 0.63
+        },
+        {
+          "item": "给设计者的问题：这一步省掉之后，用户还有机会改主意吗？",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 0.81
+        },
+        {
+          "item": "结尾引语：快是手艺，慢是分寸",
+          "covered": true,
+          "missing_numbers": [],
+          "text_overlap": 0.89
+        }
+      ]
+    },
+    "number_trace": {
+      "total": 1,
+      "traced": 1,
+      "rate": 1.0,
+      "untraced": []
+    },
+    "archetype_fit_flags": []
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 0,
+    "by_code": {}
+  },
+  "visual_review": {
+    "passed": true,
+    "deck_avg": 4.52,
+    "first_round_deck_avg": 4.48,
+    "rounds": 2,
+    "min_dimension_score": 3
+  }
+}

@@ -1,0 +1,26 @@
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <defs><radialGradient id="g-glow" cx="86%" cy="40%" r="46%"><stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22"/><stop offset="50%" stop-color="#1D4ED8" stop-opacity="0.08800000000000001"/><stop offset="100%" stop-color="#07090F" stop-opacity="0"/></radialGradient><linearGradient id="g-col" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#A5F3FC" stop-opacity="1"/><stop offset="30%" stop-color="#22D3EE" stop-opacity="1"/><stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.75"/></linearGradient></defs>
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#07090F" data-pptx-role="background"/>
+  <g id="glow" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">
+    <path d="M0 0L1280 0L1280 720L0 720Z" fill="url(#g-glow)"/>
+  </g>
+  <g id="metric" data-pptx-bounds="68 132 636 347">
+    <text x="68" y="330" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="232" font-weight="900" letter-spacing="-9" fill="#F8FAFC">4.2×</text>
+    <text x="80" y="420" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="48" font-weight="700" fill="#F8FAFC">路口算得过来了</text>
+    <text x="80" y="470" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#94A3B8">十二路视频一起进，一帧不丢</text>
+  </g>
+  <g id="columns" data-pptx-bounds="724 77 475 588">
+    <rect x="724" y="559.84" width="130" height="60.16" fill="#334155"/>
+    <text x="789" y="539.84" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="48" font-weight="900" letter-spacing="-1" fill="#F8FAFC">128</text>
+    <text x="789" y="656" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="600" fill="#F8FAFC">传统域控</text>
+    <rect x="894" y="505.32" width="130" height="114.68" fill="#475569"/>
+    <text x="959" y="485.32" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="48" font-weight="900" letter-spacing="-1" fill="#F8FAFC">244</text>
+    <text x="959" y="656" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="600" fill="#F8FAFC">星衡 X2</text>
+    <rect x="1064" y="138.72" width="130" height="481.28" fill="url(#g-col)"/>
+    <text x="1129" y="118.72" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="48" font-weight="900" letter-spacing="-1" fill="#22D3EE">1024</text>
+    <text x="1129" y="656" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="600" fill="#22D3EE">星衡 X3</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="80 668 362 23">
+    <text x="80" y="684" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#94A3B8">复杂路口端到端吞吐，TOPS；示例数据</text>
+  </g>
+</svg>

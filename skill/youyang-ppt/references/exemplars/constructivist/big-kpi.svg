@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#EFE5D0"/>
+<g id="back-scene" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M606.4 89.8L773.6 89.8L773.6 223.6L606.4 223.6ZM1046.4 89.8L1213.6 89.8L1213.6 223.6L1046.4 223.6ZM606.4 309.8L773.6 309.8L773.6 443.6L606.4 443.6ZM826.4 309.8L993.6 309.8L993.6 443.6L826.4 443.6ZM826.4 529.8L993.6 529.8L993.6 663.6L826.4 663.6ZM1046.4 529.8L1213.6 529.8L1213.6 663.6L1046.4 663.6Z" fill="#C9BA9C"/>
+<path d="M866.2 89.8L910 204.5L953.8 89.8L993.6 89.8L993.6 223.6L826.4 223.6L826.4 89.8L866.2 89.8ZM1086.2 309.8L1130 424.5L1173.8 309.8L1213.6 309.8L1213.6 443.6L1046.4 443.6L1046.4 309.8L1086.2 309.8ZM646.2 529.8L690 644.5L733.8 529.8L773.6 529.8L773.6 663.6L606.4 663.6L606.4 529.8L646.2 529.8Z" fill="#16120E"/>
+<path d="M857.6 56.4L962.4 56.4L948.1 89.8L910 199.5L871.9 89.8ZM1077.6 276.4L1182.4 276.4L1168.1 309.8L1130 419.5L1091.9 309.8ZM637.6 496.4L742.4 496.4L728.1 529.8L690 639.5L651.9 529.8Z" fill="#C8201A"/></g>
+<g id="number" data-pptx-bounds="45 107 240 276"><text x="48" y="310" font-size="216" font-weight="900" fill="#A8140F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">3</text>
+<text x="222" y="310" font-size="52" font-weight="900" fill="#A8140F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">道</text></g>
+<g id="headline" data-pptx-bounds="57 401 308 127"><text x="60" y="450" font-size="52" font-weight="900" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">九道审批，</text>
+<text x="60" y="510" font-size="52" font-weight="900" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">只留三道</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="59 679 593 28"><text x="62" y="700" font-size="22" font-weight="500" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">一块是一道审批，劈开的是留下来重做的；虚构示例</text></g>
+</svg>

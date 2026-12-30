@@ -1,0 +1,30 @@
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <defs><radialGradient id="g-spot" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFE9B8" stop-opacity="1"/><stop offset="100%" stop-color="#FFE9B8" stop-opacity="0"/></radialGradient></defs>
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#0B0B0D" data-pptx-role="background"/>
+  <g id="headline" data-pptx-bounds="100 85 859 78">
+    <text x="100" y="140" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="64" font-weight="700" letter-spacing="-1.6" fill="#FFFFFF">一个亮点，走三步变成一片光</text>
+  </g>
+  <g id="rays" data-pptx-role="decoration" data-pptx-bounds="230 250 771 231">
+    <path d="M230 365L560 250M230 365L560 266.43M230 365L560 282.86M230 365L560 299.29M230 365L560 315.71M230 365L560 332.14M230 365L560 348.57M230 365L560 365M230 365L560 381.43M230 365L560 397.86M230 365L560 414.29M230 365L560 430.71M230 365L560 447.14M230 365L560 463.57M230 365L560 480" fill="none" stroke="#FFE9B8" stroke-width="2" stroke-opacity="0.7"/>
+    <path d="M604 250L1000 250M604 266.43L1000 266.43M604 282.86L1000 282.86M604 299.29L1000 299.29M604 315.71L1000 315.71M604 332.14L1000 332.14M604 348.57L1000 348.57M604 365L1000 365M604 381.43L1000 381.43M604 397.86L1000 397.86M604 414.29L1000 414.29M604 430.71L1000 430.71M604 447.14L1000 447.14M604 463.57L1000 463.57M604 480L1000 480" fill="none" stroke="#FFE9B8" stroke-width="2" stroke-opacity="0.7"/>
+  </g>
+  <g id="step-1" data-pptx-bounds="167 307 126 320">
+    <circle cx="230" cy="365" r="58" fill="url(#g-spot)"/>
+    <circle cx="230" cy="365" r="16" fill="#FFFFFF"/>
+    <text x="230" y="574" text-anchor="middle" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="40" font-weight="700" letter-spacing="-1" fill="#FFFFFF">点亮</text>
+    <text x="230" y="618" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#C9C9CE">十二颗灯珠</text>
+  </g>
+  <g id="step-2" data-pptx-bounds="513 236 126 391">
+    <path d="M560 236L604 245.2L560 254.43L604 263.63L560 272.86L604 282.06L560 291.29L604 300.49L560 309.72L604 318.92L560 328.15L604 337.35L560 346.58L604 355.78L560 365.01L604 374.21L560 383.44L604 392.64L560 401.87L604 411.07L560 420.3L604 429.5L560 438.73L604 447.93L560 457.16L604 466.36L560 475.59L604 484.79L560 494.02L548 494L548 236Z" fill="#8EC5FF"/>
+    <text x="576" y="574" text-anchor="middle" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="40" font-weight="700" letter-spacing="-1" fill="#FFFFFF">掰直</text>
+    <text x="576" y="618" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#C9C9CE">双层微棱镜</text>
+  </g>
+  <g id="step-3" data-pptx-bounds="934 236 152 391">
+    <rect x="1000" y="236" width="20" height="258" fill="#FFE9B8"/>
+    <text x="1010" y="574" text-anchor="middle" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="40" font-weight="700" letter-spacing="-1" fill="#FFFFFF">铺开</text>
+    <text x="1010" y="618" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#C9C9CE">落在整张桌面</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="100 668 77 23">
+    <text x="100" y="684" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#A1A1AA">光路示意</text>
+  </g>
+</svg>

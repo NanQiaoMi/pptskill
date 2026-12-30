@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="cover" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#1F4C97"/>
+<g id="back-cat" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M0 0L1280 0L1280 720L0 720Z" fill="#1F4C97"/>
+<path d="M0 618L1280 618L1280 720L0 720Z" fill="#183C7A"/>
+<path d="M802 622L1195 622L1345 686.5L952 686.5Z" fill="#122F63"/>
+<path d="M803.1 246.8L803.1 632.9L794.4 617L794.4 231Z" fill="#B07067"/>
+<path d="M803.1 632.9L610 439.8L601.3 424L794.4 617ZM199.2 475.7L136.8 538.1L134 532.9L196.4 470.5ZM136.8 538.1L74.4 475.7L71.6 470.5L134 532.9Z" fill="#916465"/>
+<path d="M794.4 231L794.4 617L601.3 424ZM71.6 470.5L196.4 470.5L134 532.9Z" fill="#F28C6B"/>
+<path d="M1195.8 636.2L809.7 636.2L801 620.4L1187 620.4ZM135.7 539.1L73.3 601.5L70.5 596.4L132.9 534Z" fill="#8C464D"/>
+<path d="M801 620.4L994 427.3L1187 620.4ZM70.5 471.6L132.9 534L70.5 596.4Z" fill="#E9573F"/>
+<path d="M998 442.2L807 633.2L798.3 617.3L989.3 426.3ZM200.1 602.4L138.3 602.4L135.5 597.2L197.2 597.2Z" fill="#917B45"/>
+<path d="M798.3 426.3L989.3 426.3L798.3 617.3ZM197.2 597.2L135.5 597.2L197.2 535.5Z" fill="#F2B632"/>
+<path d="M801.2 241.8L705.7 337.3L697 321.5L792.5 226ZM705.7 337.3L610.2 241.8L601.5 226L697 321.5Z" fill="#9499A0"/>
+<path d="M601.5 226L697 130.5L792.5 226L697 321.5Z" fill="#F7EBD3"/>
+<path d="M702.4 142.8L608.4 236.9L599.6 221.1L693.7 127Z" fill="#917B45"/>
+<path d="M599.6 221.1L599.6 33L693.7 127Z" fill="#F2B632"/>
+<path d="M803.1 236.9L709 142.8L700.3 127L794.4 221.1Z" fill="#8C464D"/>
+<path d="M803.1 48.8L803.1 236.9L794.4 221.1L794.4 33Z" fill="#AA4B48"/>
+<path d="M794.4 221.1L700.3 127L794.4 33Z" fill="#E9573F"/>
+<path d="M1199 441.6L1199 632.6L1190.2 616.7L1190.2 425.8Z" fill="#699A9B"/>
+<path d="M1199 632.6L1103.5 537.1L1094.8 521.2L1190.2 616.7Z" fill="#58858F"/>
+<path d="M1094.8 521.2L1094.8 330.3L1190.2 425.8L1190.2 616.7Z" fill="#8CC7B5"/>
+<path d="M200.1 540.6L200.1 602.4L197.2 597.2L197.2 535.5Z" fill="#B08E3F"/>
+<path d="M199.7 539.1L168.8 570L166 564.9L196.9 534ZM168.8 570L137.9 539.1L135.1 534L166 564.9Z" fill="#9499A0"/>
+<path d="M135.1 534L166 503.1L196.9 534L166 564.9Z" fill="#F7EBD3"/>
+<path d="M200.3 476.7L200.3 537.5L197.5 532.4L197.5 471.6Z" fill="#B08E3F"/>
+<path d="M200.3 537.5L169.9 507.1L167.1 502L197.5 532.4Z" fill="#917B45"/>
+<path d="M197.5 471.6L197.5 532.4L167.1 502Z" fill="#F2B632"/>
+<path d="M167.2 570.6L106.4 570.6L103.6 565.5L164.4 565.5Z" fill="#8C464D"/>
+<path d="M134 535.1L164.4 565.5L103.6 565.5Z" fill="#E9573F"/>
+<path d="M167.1 571.7L136.3 602.6L133.4 597.4L164.3 566.6ZM136.3 602.6L74.5 602.6L71.7 597.4L133.4 597.4Z" fill="#58858F"/>
+<path d="M71.7 597.4L102.6 566.6L164.3 566.6L133.4 597.4Z" fill="#8CC7B5"/></g>
+<g id="headline" data-pptx-bounds="53 92 489 255"><text x="56" y="190" font-size="104" font-weight="900" fill="#F7EBD3" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">拼起来，</text>
+<text x="56" y="312" font-size="104" font-weight="900" fill="#F2B632" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">才像样</text></g>
+<g id="subtitle" data-pptx-bounds="59 354 284 38"><text x="62" y="382" font-size="30" font-weight="700" fill="#F7EBD3" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">七个小组的第一年</text></g>
+</svg>

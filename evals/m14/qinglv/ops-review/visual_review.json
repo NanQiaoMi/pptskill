@@ -1,0 +1,921 @@
+{
+  "schema_version": 1,
+  "deck": "m15-qinglan",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-24T16:21:46Z",
+      "reviewer": "agent",
+      "notes": "M15 青绿长卷首轮；作者自评，打分前按自动检查和截图改过几处",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m15/ops/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "qinglv/cover-hero",
+        "02_revenue": "qinglv/big-kpi",
+        "03_channels": "qinglv/data-spotlight",
+        "04_stores": "qinglv/big-kpi",
+        "05_repeat": "qinglv/data-spotlight",
+        "06_cost": "qinglv/two-column-compare",
+        "07_plan38": "qinglv/process-flow",
+        "08_two": "qinglv/two-column-compare",
+        "09_decision": "qinglv/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "两行大标题先到，青山随后"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左上留出整块素底"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题与秃山左缘没有对齐，秃山山顶离标题偏近"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "96px 两行，副题 28px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "近白的河面和素底接近，层次偏淡"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "秃山对青山，正好是“在涨”和“在掉”"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "山、水的意思从这一页定下"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "缩小后标题和两座山都清楚"
+            }
+          },
+          "overall_note": "均分 4.62。优势：两行大标题先到，青山随后；短板：标题与秃山左缘没有对齐，秃山山顶离标题偏近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "两行大标题先到，青山随后"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_revenue": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1.86 最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左栏与山之间舒展"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "目标线左端没有和任何一栏对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "156、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "一座山五种颜色，仍以石青为重点"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "山顶离线的距离等于没完成的部分"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "水带与封面呼应"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "1.86 清楚，26px 说明偏小"
+            }
+          },
+          "overall_note": "均分 4.62。优势：1.86 最先看到；短板：目标线左端没有和任何一栏对齐。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.86 最先看到"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_channels": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "34.1% 与最高的秃山争先"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左侧四座山较密，右上舒展"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "四座山不等距地相互遮挡，标签仍居中"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "96、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "赭石只给下降的堂食"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "山高等于营收，秃山一眼看出在掉"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与第 2 页同一种山"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "两行 26px 标签远看偏小"
+            }
+          },
+          "overall_note": "均分 4.38。优势：96、50、26px 三级；短板：34.1% 与最高的秃山争先。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "34.1% 与最高的秃山争先"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_stores": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1,240 最先"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上方数字与下方小山之间略空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "线与山列左右对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "128、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 3,
+              "observation": "整页只有赭石，重点色缺席，偏闷"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "三十八座小山都够不到平均线"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "秃山沿用前一页的意思"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字和线远看仍清楚"
+            }
+          },
+          "overall_note": "均分 4.38。优势：1,240 最先；短板：整页只有赭石，重点色缺席，偏闷。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1,240 最先"
+          },
+          "page_avg": 4.38,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_repeat": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "29% 最大，但蓝色河面更抢眼"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上下两排字与河面之间略紧"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三个原因等距，但没有延伸到右缘"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "96、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "大面积石青偏重"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "河面右侧变窄不到两成，要看数字才确定"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "河的意思不变"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "百分比清楚，说明偏小"
+            }
+          },
+          "overall_note": "均分 4.12。优势：河的意思不变；短板：29% 最大，但蓝色河面更抢眼。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "29% 最大，但蓝色河面更抢眼"
+          },
+          "page_avg": 4.12,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_cost": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "+22% 最先"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右栏比左栏轻，右上偏空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两栏文字对齐，小山没有和两栏对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "150、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "赭石对青绿"
+            },
+            "image_integration": {
+              "score": 3,
+              "observation": "山只是说好坏，没有画出数值"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "山水与前后一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "+22% 清楚，右侧偏小"
+            }
+          },
+          "overall_note": "均分 4.12。优势：+22% 最先；短板：山只是说好坏，没有画出数值。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "+22% 最先"
+          },
+          "page_avg": 4.12,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_plan38": {
+          "archetype": "process-flow",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "600 与小山列先后稍近"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右上空出一块"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三段文字对齐各自那段小山"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "96、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "青绿两段区分略弱"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "三十八座山变成两段绿和一段空地，数得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与第 4 页前后对照"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "26px 说明远看偏小"
+            }
+          },
+          "overall_note": "均分 4.38。优势：三段文字对齐各自那段小山；短板：600 与小山列先后稍近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "600 与小山列先后稍近"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_two": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "29 → 33% 最先"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右侧两条水较满"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两组上下同一左缘，山脚与文字不齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "96、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "清水蓝、浑水褐，意思清楚"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "水宽按同一比例，变化幅度小"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与第 5 页同一条河"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "26px 说明偏小"
+            }
+          },
+          "overall_note": "均分 4.25。优势：29 → 33% 最先；短板：右侧两条水较满。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "29 → 33% 最先"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_decision": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题一眼看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "文字与山各占一边"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与两件事同一左缘"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84 与 28px 两级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "蓝、绿、赭各一大块，河面略重"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "秃山全绿、河面变宽，回扣封面"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面同一组山"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "两件事 28px，远看偏小"
+            }
+          },
+          "overall_note": "均分 4.75。优势：标题一眼看到；短板：蓝、绿、赭各一大块，河面略重。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题一眼看到"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 9,
+        "passing_slides": 9,
+        "failing_slides": 0,
+        "deck_avg": 4.4,
+        "min_dimension_score": 3,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    },
+    {
+      "round": 2,
+      "timestamp": "2026-12-24T17:23:53Z",
+      "reviewer": "agent",
+      "notes": "第二轮：重画最弱的几页后作者自评，其余页沿用首轮分数",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m15/ops/validation/round2.json",
+      "exemplars_used": {
+        "01_cover": "qinglv/cover-hero",
+        "02_revenue": "qinglv/big-kpi",
+        "03_channels": "qinglv/data-spotlight",
+        "04_stores": "qinglv/big-kpi",
+        "05_repeat": "qinglv/data-spotlight",
+        "06_cost": "qinglv/two-column-compare",
+        "07_plan38": "qinglv/process-flow",
+        "08_two": "qinglv/two-column-compare",
+        "09_decision": "qinglv/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "两行大标题先到，青山随后"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左上留出整块素底"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题与秃山左缘没有对齐，秃山山顶离标题偏近"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "96px 两行，副题 28px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "近白的河面和素底接近，层次偏淡"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "秃山对青山，正好是“在涨”和“在掉”"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "山、水的意思从这一页定下"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "缩小后标题和两座山都清楚"
+            }
+          },
+          "overall_note": "均分 4.62。优势：两行大标题先到，青山随后；短板：标题与秃山左缘没有对齐，秃山山顶离标题偏近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "两行大标题先到，青山随后"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_revenue": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1.86 最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左栏与山之间舒展"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "目标线左端没有和任何一栏对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "156、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "一座山五种颜色，仍以石青为重点"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "山顶离线的距离等于没完成的部分"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "水带与封面呼应"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "1.86 清楚，26px 说明偏小"
+            }
+          },
+          "overall_note": "均分 4.62。优势：1.86 最先看到；短板：目标线左端没有和任何一栏对齐。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.86 最先看到"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_channels": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "34.1% 与最高的秃山争先"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左侧四座山较密，右上舒展"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "四座山不等距地相互遮挡，标签仍居中"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "96、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "赭石只给下降的堂食"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "山高等于营收，秃山一眼看出在掉"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与第 2 页同一种山"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "两行 26px 标签远看偏小"
+            }
+          },
+          "overall_note": "均分 4.38。优势：96、50、26px 三级；短板：34.1% 与最高的秃山争先。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "34.1% 与最高的秃山争先"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_stores": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1,240 最先"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上方数字与下方小山之间略空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "线与山列左右对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "128、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 3,
+              "observation": "整页只有赭石，重点色缺席，偏闷"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "三十八座小山都够不到平均线"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "秃山沿用前一页的意思"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字和线远看仍清楚"
+            }
+          },
+          "overall_note": "均分 4.38。优势：1,240 最先；短板：整页只有赭石，重点色缺席，偏闷。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1,240 最先"
+          },
+          "page_avg": 4.38,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_repeat": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "29% 最大，蓝色河面仍抢眼"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上下两排字与河面之间略紧"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三个原因等距，但没有延伸到右缘"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "96、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "大面积石青偏重"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "右侧露出河床，少掉多少一眼可见"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "河的意思不变，浊色仍是不好的那部分"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "百分比清楚，说明偏小"
+            }
+          },
+          "overall_note": "均分 4.25。优势：右侧露出河床，少掉多少一眼可见；短板：29% 最大，蓝色河面仍抢眼。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "29% 最大，蓝色河面仍抢眼"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_cost": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "+22% 最先"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右栏比左栏轻，右上偏空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "两组山各在自己那栏文字下面"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "150、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "赭石只给更贵的一头"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四座山按数值画，豆价涨、人力降都看得出"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与前面的山同一规则"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "+22% 清楚，山名偏小"
+            }
+          },
+          "overall_note": "均分 4.62。优势：+22% 最先；短板：右栏比左栏轻，右上偏空。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "+22% 最先"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_plan38": {
+          "archetype": "process-flow",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "600 与小山列先后稍近"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右上空出一块"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三段文字对齐各自那段小山"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "96、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "青绿两段区分略弱"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "三十八座山变成两段绿和一段空地，数得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与第 4 页前后对照"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "26px 说明远看偏小"
+            }
+          },
+          "overall_note": "均分 4.38。优势：三段文字对齐各自那段小山；短板：600 与小山列先后稍近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "600 与小山列先后稍近"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_two": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "29 → 33% 最先"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右侧两条水较满"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两组上下同一左缘，山脚与文字不齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "96、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "清水蓝、浑水褐，意思清楚"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "水宽按同一比例，变化幅度小"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与第 5 页同一条河"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "26px 说明偏小"
+            }
+          },
+          "overall_note": "均分 4.25。优势：29 → 33% 最先；短板：右侧两条水较满。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "29 → 33% 最先"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_decision": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题一眼看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "文字与山各占一边"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与两件事同一左缘"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84 与 28px 两级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "蓝、绿、赭各一大块，河面略重"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "秃山全绿、河面变宽，回扣封面"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面同一组山"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "两件事 28px，远看偏小"
+            }
+          },
+          "overall_note": "均分 4.75。优势：标题一眼看到；短板：蓝、绿、赭各一大块，河面略重。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题一眼看到"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 9,
+        "passing_slides": 9,
+        "failing_slides": 0,
+        "deck_avg": 4.47,
+        "min_dimension_score": 3,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

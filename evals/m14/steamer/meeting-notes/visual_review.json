@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m30-steamer-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-27T18:18:33Z",
+      "reviewer": "agent",
+      "notes": "M30 steamer 首轮；作者自评，画的时候按截图和自动检查改过",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m26/steamer/meeting-notes/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "steamer/cover-hero",
+        "02_drop": "steamer/big-kpi",
+        "03_cause": null,
+        "04_price": "steamer/two-column-compare",
+        "05_sync": "steamer/big-kpi",
+        "06_todo": null,
+        "07_close": "steamer/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先看到，再看到冒汽的一摞"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左上空得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题和说明左对齐，蒸笼在右"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "96px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "墨绿底，标题后半句是蛋黄"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一摞热着，两摞盖着盖、凉了"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例封面同一面墙、同一张桌"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题先看到，再看到冒汽的一摞；短板：标题先看到，再看到冒汽的一摞。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先看到，再看到冒汽的一摞"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 最大，空着的九笼紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "数、标题、说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "蛋黄只给 9%，点心颜色多但都小"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "一百笼里正好空九笼，都在最后"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例大数字页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "小笼远处看成一片，数字清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：9% 最大，空着的九笼紧跟着；短板：一百笼里正好空九笼，都在最后。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 最大，空着的九笼紧跟着"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "5,400 最大，热的一摞紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一块，不挤"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "图下字对着各自那摞"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "100、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "竹黄只给少掉的一摞"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "两摞按人数定高，右边正好约一半"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例数据页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：5,400 最大，热的一摞紧跟着；短板：5,400 最大，热的一摞紧跟着。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "5,400 最大，热的一摞紧跟着"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "1.8% 和最底下的热蒸笼分量接近"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一块，不挤"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "说明左对齐，屏数对着各自那笼"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "100、56、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "竹黄只给第四笼"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四笼摞着，价格压在最下面"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "蒸笼与别页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "价格远处看得清"
+            }
+          },
+          "overall_note": "均分 4.88。优势：左右各一块，不挤；短板：1.8% 和最底下的热蒸笼分量接近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.8% 和最底下的热蒸笼分量接近"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 最大，空了的一片紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四段左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "有颜色的只有上面一排"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "十笼有点心，三十六笼空着，数得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与大数字页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：46 最大，空了的一片紧跟着；短板：46 最大，空了的一片紧跟着。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 最大，空了的一片紧跟着"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四人并列，没有特别突出的"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上图下字，下面留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四列各对着自己那笼"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、44、28px，日期与正文只靠颜色分开"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "四笼四种点心"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "同一张桌上四笼，都冒着汽"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "都是范例里有的点心"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "人名与日期清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：上图下字，下面留得开；短板：四人并列，没有特别突出的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四人并列，没有特别突出的"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先看到，再看到四笼"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上边空得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题在左，说明在右"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84px，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "整页蛋黄，深褐字"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "桌上正好四笼，对应四件事"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例结尾同一种蛋黄底"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题先看到，再看到四笼；短板：标题先看到，再看到四笼。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先看到，再看到四笼"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.95,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

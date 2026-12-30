@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="cover" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F8C6D2"/>
+<g id="back-24" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M0 179L579 179L461 61L0 61Z" fill="#0B5A3E"/><path d="M461 61L461 419L579 301L579 179Z" fill="#083F2C"/><path d="M579 301L209 301L91 419L461 419Z" fill="#0B5A3E"/><path d="M91 419L91 541L209 659L209 301Z" fill="#083F2C"/><path d="M209 659L700 659L700 541L91 541Z" fill="#0B5A3E"/><path d="M731 0L731 321L849 439L849 0Z" fill="#0B5A3E"/><path d="M849 439L1280 439L1280 321L731 321Z" fill="#083F2C"/><path d="M1001 110L1001 720L1119 720L1119 110Z" fill="#F2592C"/></g>
+<g id="headline" data-pptx-bounds="56 192 400 98"><text x="60" y="267" font-size="76" font-weight="900" fill="#062A1E">把一天折开</text></g>
+<g id="subtitle" data-pptx-bounds="224 442 470 76"><text x="228" y="492" font-size="38" font-weight="900" fill="#062A1E">多折一道，多出一小时</text></g>
+</svg>

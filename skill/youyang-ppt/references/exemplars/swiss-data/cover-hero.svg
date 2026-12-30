@@ -1,0 +1,19 @@
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="cover" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-role="background"/>
+  <g id="media" data-pptx-role="decoration" data-pptx-bounds="760 0 520 720">
+    <image href="images/cover-transit.jpg" x="760" y="0" width="520" height="720" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+  <g id="signal" data-pptx-role="decoration" data-pptx-bounds="64 64 73 13">
+    <rect x="64" y="64" width="72" height="12" fill="#D92B2B"/>
+  </g>
+  <g id="headline" data-pptx-bounds="58 200 472 342">
+    <text x="58" y="330" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="152" font-weight="700" letter-spacing="-4" fill="#0F0F10">通勤</text>
+    <text x="58" y="488" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="152" font-weight="700" letter-spacing="-4" fill="#0F0F10">快了吗</text>
+  </g>
+  <g id="subtitle" data-pptx-bounds="64 548 291 34">
+    <text x="64" y="572" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="28" font-weight="400" fill="#52525B">四座都市圈，五年实测</text>
+  </g>
+  <g id="meta" data-pptx-bounds="64 635 317 30">
+    <text x="64" y="656" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="700" fill="#0F0F10">城市通勤结构报告　2026</text>
+  </g>
+</svg>

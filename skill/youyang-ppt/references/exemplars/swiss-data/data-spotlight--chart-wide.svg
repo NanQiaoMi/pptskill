@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <g id="headline" data-pptx-bounds="64 48 760 84">
+    <rect x="64" y="56" width="48" height="6" fill="#D92B2B"/>
+    <text x="64" y="112" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="44" font-weight="700" letter-spacing="-0.6" fill="#0F0F10">五年二十一个季度，通勤一路变短</text>
+  </g>
+  <g id="insight" data-pptx-bounds="64 144 760 48">
+    <text x="64" y="176" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#52525B">两次明显下台阶，都发生在新线开通的那个季度</text>
+  </g>
+  <g id="metric" data-pptx-bounds="860 48 356 160">
+    <text x="1216" y="168" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="96" font-weight="700" letter-spacing="-2" fill="#D92B2B">−6.2<tspan font-size="44" dx="8" letter-spacing="0">分</tspan></text>
+  </g>
+  <g id="chart" data-pptx-bounds="64 232 1152 384">
+    <line x1="64" y1="568.0" x2="1104" y2="568.0" stroke="#0F0F10" stroke-width="2"/>
+    <line x1="64" y1="422.0" x2="1104" y2="422.0" stroke="#D4D4D8" stroke-width="1"/>
+    <line x1="64" y1="276.0" x2="1104" y2="276.0" stroke="#D4D4D8" stroke-width="1"/>
+    <text x="1216" y="430.0" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#52525B">40 分</text>
+    <text x="1216" y="284.0" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#52525B">44 分</text>
+    <line x1="480.0" y1="355.3499999999999" x2="480.0" y2="568" stroke="#D92B2B" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <line x1="688.0" y1="439.30000000000007" x2="688.0" y2="568" stroke="#D92B2B" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <polyline points="64.0,254.1 116.0,257.8 168.0,272.3 220.0,268.7 272.0,283.3 324.0,290.6 376.0,308.8 428.0,316.2 480.0,345.3 532.0,341.7 584.0,356.3 636.0,374.6 688.0,429.3 740.0,425.7 792.0,436.6 844.0,440.2 896.0,451.2 948.0,458.5 1000.0,462.2 1052.0,473.1 1104.0,480.4" fill="none" stroke="#0F0F10" stroke-width="4"/>
+    <circle cx="480.0" cy="345.3" r="8" fill="#D92B2B"/>
+    <circle cx="688.0" cy="429.3" r="8" fill="#D92B2B"/>
+    <circle cx="1104.0" cy="480.4" r="8" fill="#D92B2B"/>
+    <text x="496.0" y="331.3499999999999" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">微循环接驳上线</text>
+    <text x="704.0" y="415.30000000000007" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#0F0F10">快线贯通</text>
+    <text x="1216" y="488.40000000000003" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="700" fill="#D92B2B">38.4 分</text>
+    <text x="64.0" y="598" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#52525B">2021</text>
+    <text x="480.0" y="598" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#52525B">2023</text>
+    <text x="688.0" y="598" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#52525B">2024</text>
+    <text x="1104.0" y="598" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="22" font-weight="400" fill="#52525B">2026</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 624 1152 32">
+    <line x1="64" y1="624" x2="1216" y2="624" stroke="#D4D4D8" stroke-width="1"/>
+    <text x="64" y="650" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#52525B">口径：季度单程通勤中位时耗，纵轴自 36 分起（示例数据）</text>
+    <text x="1216" y="650" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#52525B">10 / 12</text>
+  </g>
+</svg>

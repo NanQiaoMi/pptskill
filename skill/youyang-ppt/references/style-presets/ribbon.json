@@ -1,0 +1,168 @@
+{
+  "name": "折带",
+  "description": "一条折纸带从第一页折到最后一页：带子的长度就是时间、钱或步骤，每一道折是一次转变，重点只有一段橙色。",
+  "preset": "ribbon",
+  "tier": "flagship",
+  "dna_doc": "references/styles/ribbon.md",
+  "engine": {
+    "visual_style": "paper-cut",
+    "mode": "showcase"
+  },
+  "palette": {
+    "bg": "#F8C6D2",
+    "text": "#062A1E",
+    "muted": "#062A1E",
+    "accent": "#F2592C",
+    "surface": "#FFFFFF",
+    "border": "#D9909F",
+    "accent_text": "#973111"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Sans SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 28,
+    "roles": {
+      "display": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 100,
+        "line_height": 1.2
+      },
+      "heading": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 50,
+        "line_height": 1.2
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 700,
+        "tracking": 0,
+        "size_px": 28,
+        "line_height": 1.5
+      },
+      "numeric": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 150,
+        "line_height": 1.0
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 500,
+        "tracking": 0,
+        "size_px": 20,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "一条等宽的纸带，尖角对折，后一段压在前一段上；正面绿、反面深绿，每折一次翻一面；两头平直剪断或冲出页边。平涂，不渐变",
+  "image_direction": "One continuous flat paper ribbon of even width, folded sharply at every turn so the next stretch lies on top of the last, front side green (#0B5A3E), reverse side dark green (#083F2C), at most one stretch in orange (#F2592C), on a plain pink ground (#F8C6D2), straight cut ends, seen exactly from above, no bows, no gift wrapping, no curls, no shading, no text or watermarks.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "带子从上一页右边出去，从下一页左边同色同高进来",
+    "一段多长就是多少：中心线长度严格按数值",
+    "带子折成一个大数字，字住在数字的空当里",
+    "折回来的那一段压在上面：掉头、回收、撤回",
+    "特写：带子宽到占半页，标题直接印在带子上"
+  ],
+  "forbidden": [
+    "禁止渐变、阴影、描边和纸张纹理",
+    "禁止圆角转弯、蝴蝶结和礼品丝带",
+    "禁止一份里橙色有两个意思",
+    "禁止在橙底上写白字，橙底只写墨色",
+    "禁止量数的带子长度和数值对不上",
+    "禁止每页都是横条加白字",
+    "禁止正文小于 24px 或图注小于 20px"
+  ],
+  "motion_language": "material",
+  "reference_images": [],
+  "kit": {
+    "order": 21,
+    "summary": "一条折纸带从头折到尾，长度就是时间或钱，一道折是一次转变，适合时间去向、改版复盘、分步计划和前后对比",
+    "chart": {
+      "context": "#0B5A3E",
+      "context_line": "#0B5A3E",
+      "context_ramp": [
+        "#0B5A3E",
+        "#083F2C",
+        "#E79AAC",
+        "#FFFFFF"
+      ],
+      "bar_max": 60.0,
+      "rx": 0.0,
+      "focus_size": 36.0,
+      "line_width": 14.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 2.0,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "square",
+      "link_width": 14
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: plain pink ground, one flat folded paper ribbon of even width, green front, dark green back, one orange stretch, sharp folds, straight cut ends, no text",
+    "recommend": {
+      "change": 5,
+      "process": 2,
+      "service": 1,
+      "case-study": 1,
+      "keynote": 1,
+      "training": 0.5,
+      "product-launch": 0.5,
+      "exec-report": -1.5,
+      "pitch": 0,
+      "tech-talk": 0,
+      "method": 0.5,
+      "young": 0.5,
+      "school": -0.5,
+      "shares": 1.5,
+      "culture": -2,
+      "history": -1,
+      "nature": -2,
+      "gala": -1,
+      "game": -1.5,
+      "howto": -1,
+      "community": -0.5,
+      "growth": -1,
+      "mend": -0.5,
+      "formal": -5,
+      "dense-data": -2,
+      "some-data": 0.5,
+      "few-numbers": 0,
+      "quotes": -1,
+      "tone-reflective": -1.5,
+      "tone-warm": 0,
+      "tone-dramatic": 1,
+      "tone-instructional": 0.5,
+      "tone-rigorous": -0.5,
+      "no-images": 1
+    }
+  }
+}

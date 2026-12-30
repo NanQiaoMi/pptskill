@@ -107,7 +107,7 @@ def fetch_vendor(
 
         request = urllib.request.Request(
             tarball_url,
-            headers={"User-Agent": "deck-designer-fetch-vendor/1.0"},
+            headers={"User-Agent": "youyang-ppt-fetch-vendor/1.0"},
         )
         with urllib.request.urlopen(request, timeout=180) as response:
             with tar_path.open("wb") as out_file:

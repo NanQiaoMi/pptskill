@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#701845"/>
+<g id="numbers-chart" data-pptx-bounds="0 116 1280 604"><path d="M60 630L1220 630L1220 640L60 640Z" fill="#A87820"/>
+<path d="M130 212L280 212L280 630L130 630ZM420 366L570 366L570 630L420 630ZM710 445.2L860 445.2L860 630L710 630ZM1000 520L1150 520L1150 630L1000 630Z" fill="#E3B04B"/>
+<path d="M136 218L274 218L274 630L136 630ZM426 372L564 372L564 630L426 630ZM716 451.2L854 451.2L854 630L716 630ZM1006 526L1144 526L1144 630L1006 630Z" fill="#3A0A22"/>
+<path d="M136 553L274 553L274 557L136 557ZM136 478L274 478L274 482L136 482ZM136 403L274 403L274 407L136 407ZM426 553L564 553L564 557L426 557Z" fill="#A87820"/>
+<path d="M130 212L280 212L280 369.5L130 369.5Z" fill="#D32A3C"/>
+<path d="M420 366L570 366L570 523.5L420 523.5ZM710 445.2L860 445.2L860 602.7L710 602.7ZM1000 520L1150 520L1150 630L1000 630Z" fill="#E3B04B"/>
+<path d="M261.2 234.1L262.2 234.2L263 234.6L263.7 235.3L264.1 236.1L264.2 237.1L264.2 350.8L264.1 351.7L263.7 352.5L263 353.2L262.2 353.6L261.2 353.8L148.8 353.8L147.8 353.6L147 353.2L146.3 352.5L145.9 351.7L145.8 350.8L145.8 237.1L145.9 236.1L146.3 235.3L147 234.6L147.8 234.2L148.8 234.1Z" fill="#FFF0CF"/>
+<path d="M551.2 388L552.2 388.2L553 388.6L553.7 389.3L554.1 390.1L554.2 391L554.2 504.8L554.1 505.7L553.7 506.5L553 507.2L552.2 507.6L551.2 507.8L438.8 507.8L437.8 507.6L437 507.2L436.3 506.5L435.9 505.7L435.8 504.8L435.8 391L435.9 390.1L436.3 389.3L437 388.6L437.8 388.2L438.8 388ZM841.2 467.2L842.2 467.4L843 467.8L843.7 468.5L844.1 469.3L844.2 470.2L844.2 584L844.1 584.9L843.7 585.7L843 586.4L842.2 586.8L841.2 587L728.8 587L727.8 586.8L727 586.4L726.3 585.7L725.9 584.9L725.8 584L725.8 470.2L725.9 469.3L726.3 468.5L727 467.8L727.8 467.4L728.8 467.2ZM1136 535.4L1136.9 535.5L1137.8 536L1138.4 536.6L1138.9 537.5L1139 538.4L1139 616L1138.9 616.9L1138.4 617.8L1137.8 618.4L1136.9 618.9L1136 619L1014 619L1013.1 618.9L1012.2 618.4L1011.6 617.8L1011.1 616.9L1011 616L1011 538.4L1011.1 537.5L1011.6 536.6L1012.2 536L1013.1 535.5L1014 535.4Z" fill="#C9902F"/>
+<path d="M203.5 234.1L206.5 234.1L206.5 353.8L203.5 353.8Z" fill="#A87820"/>
+<path d="M493.5 388L496.5 388L496.5 507.8L493.5 507.8ZM783.5 467.2L786.5 467.2L786.5 587L783.5 587ZM1073.5 535.4L1076.5 535.4L1076.5 619L1073.5 619Z" fill="#7E560F"/>
+<text x="205" y="196" font-size="68" font-weight="900" fill="#FFCB57" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">95 秒</text>
+<text x="495" y="350" font-size="50" font-weight="900" fill="#FFF3DC" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">60 秒</text>
+<text x="785" y="429" font-size="50" font-weight="900" fill="#FFF3DC" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">42 秒</text>
+<text x="1075" y="504" font-size="50" font-weight="900" fill="#FFF3DC" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">25 秒</text>
+<text x="205" y="674" font-size="28" font-weight="700" fill="#FFF3DC" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">早上</text>
+<text x="495" y="674" font-size="28" font-weight="700" fill="#FFF3DC" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">中午</text>
+<text x="785" y="674" font-size="28" font-weight="700" fill="#FFF3DC" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">下午</text>
+<text x="1075" y="674" font-size="28" font-weight="700" fill="#FFF3DC" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">晚上</text></g>
+<g id="headline" data-pptx-bounds="57 47 473 67"><text x="60" y="96" font-size="52" font-weight="900" fill="#FFF3DC" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">早上，要等 95 秒</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="57 689 414 28"><text x="60" y="710" font-size="22" font-weight="500" fill="#FFF3DC" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">电梯升多高，就要等多久；虚构示例</text></g>
+</svg>

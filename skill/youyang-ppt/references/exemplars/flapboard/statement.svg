@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#1F2224"/>
+<g id="back-hall" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M0 0L1280 0L1280 720L0 720Z" fill="#1F2224"/></g>
+<g id="falling-flap" data-pptx-bounds="836 116 368 480"><path d="M860 143.5L1180 143.5L1180 593.5L860 593.5Z" fill="#0B0C0D"/>
+<path d="M860 130L1180 130L1180 355L860 355Z" fill="#2F3437"/>
+<path d="M860 355L1180 355L1180 580L860 580Z" fill="#25292B"/>
+<path d="M860 323.5L864 323.5L864 386.5L860 386.5ZM1176 323.5L1180 323.5L1180 386.5L1176 386.5Z" fill="#0B0C0D"/>
+<path d="M888.8 355L889.5 341.3L891.7 327.7L895.2 314.5L900.1 301.6L906.4 289.4L913.9 277.9L922.5 267.2L932.2 257.5L942.9 248.9L954.4 241.4L966.6 235.1L979.5 230.2L992.7 226.7L1006.3 224.5L1020 223.8L1033.7 224.5L1047.3 226.7L1060.5 230.2L1073.4 235.1L1085.6 241.4L1097.1 248.9L1107.8 257.5L1117.5 267.2L1126.1 277.9L1133.6 289.4L1139.9 301.6L1144.8 314.5L1148.3 327.7L1150.5 341.3L1151.2 355Z" fill="#F5B82E"/>
+<path d="M1151.2 355L1150.5 368.7L1148.3 382.3L1144.8 395.5L1139.9 408.4L1133.6 420.6L1126.1 432.1L1117.5 442.8L1107.8 452.5L1097.1 461.1L1085.6 468.6L1073.4 474.9L1060.5 479.8L1047.3 483.3L1033.7 485.5L1020 486.2L1006.3 485.5L992.7 483.3L979.5 479.8L966.6 474.9L954.4 468.6L942.9 461.1L932.2 452.5L922.5 442.8L913.9 432.1L906.4 420.6L900.1 408.4L895.2 395.5L891.7 382.3L889.5 368.7L888.8 355Z" fill="#F4ECDA"/>
+<path d="M860 355L1180 355L1197.6 422.5L842.4 422.5Z" fill="#484C4F"/>
+<path d="M1151.2 355L1151.2 359.1L1149.7 363.2L1146.7 367.2L1142.3 371L1136.5 374.7L1129.3 378.1L1120.8 381.3L1111.1 384.3L1100.2 386.8L1088.4 389.1L1075.8 391L1062.5 392.4L1048.6 393.5L1034.4 394.1L1020 394.4L1005.6 394.1L991.4 393.5L977.5 392.4L964.2 391L951.6 389.1L939.8 386.8L928.9 384.3L919.2 381.3L910.7 378.1L903.5 374.7L897.7 371L893.3 367.2L890.3 363.2L888.8 359.1L888.8 355Z" fill="#F5B82E"/>
+<path d="M842.4 422.5L1197.6 422.5L1197.6 429.5L842.4 429.5ZM860 353L1180 353L1180 357L860 357Z" fill="#0B0C0D"/></g>
+<g id="headline" data-pptx-bounds="57 221 493 220"><text x="60" y="300" font-size="84" font-weight="900" fill="#F4ECDA" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">可以晚点，</text>
+<text x="60" y="412" font-size="84" font-weight="900" fill="#F4ECDA" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">不能不说</text></g>
+<g id="detail" data-pptx-bounds="61 452 331 36"><text x="64" y="478" font-size="28" font-weight="700" fill="#F4ECDA" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">改了时间，当天就翻牌</text></g>
+</svg>

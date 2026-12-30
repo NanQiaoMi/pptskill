@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m35-bucket-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-29T05:13:07Z",
+      "reviewer": "agent",
+      "notes": "M35 bucket 首轮；作者自评，画的时候按截图和自动检查改过",
+      "input_file": "D:\\2027project\\pptskill\\pptskill\\work\\m35\\bucket\\meeting-notes\\validation\\round1.json",
+      "exemplars_used": {
+        "01_cover": "bucket/cover-hero",
+        "02_drop": "bucket/big-kpi",
+        "03_cause": null,
+        "04_price": "bucket/two-column-compare",
+        "05_sync": "bucket/big-kpi",
+        "06_todo": null,
+        "07_close": "bucket/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先看到，再看到红的短板"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左上写字，木桶在右"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "桶正对着，木板斜放"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "暖黄给后半句，红给短板"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四块板正好四件事"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例同一只桶"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题先看到，再看到红的短板；短板：标题先看到，再看到红的短板。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先看到，再看到红的短板"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 最大，空桶接着看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一半"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四只一排对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "196 级大数、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "暖黄给数，满的是木色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "空了一桶，要靠注脚说明是十一分之一"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "同一种小桶"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：9% 最大，空桶接着看到；短板：空了一桶，要靠注脚说明是十一分之一。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 最大，空桶接着看到"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "5,400 最大，红的那块矮一半"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一块"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "名字对着各自那块"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "右边三段字号相同，层次靠空行"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红是现在，木色是以前"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "板高就是人数，看得出一半"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与别页同一种木板"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：5,400 最大，红的那块矮一半；短板：5,400 最大，红的那块矮一半。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "5,400 最大，红的那块矮一半"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "第四块红的最显眼"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上面写字，下面一排"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "上面两栏文字和下面四块不对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "屏数 24px，比说明小一号"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红给第四块，暖黄给 1.8%"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "牌子贴在板上，看得懂"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与别页同一种"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "牌子远处看得清"
+            }
+          },
+          "overall_note": "均分 4.88。优势：第四块红的最显眼；短板：上面两栏文字和下面四块不对齐。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "第四块红的最显眼"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 和一片红水滴同时看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右边一块，左边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "八滴一排，最后一排六滴"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "前十滴浅蓝，其余红"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "红水滴容易想到血，注脚写明是投诉"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "颜色与别页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：46 和一片红水滴同时看到；短板：红水滴容易想到血，注脚写明是投诉。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 和一片红水滴同时看到"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四叠高低不同，没有特别突出的"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "矮的上面留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四列各对着自己那叠"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、36、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红给周五前的两人"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "几块就是几天，数得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "人名清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：矮的上面留得开；短板：四叠高低不同，没有特别突出的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四叠高低不同，没有特别突出的"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题在右，木桶在左"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右上、右下都空着"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "文字在垂直中间"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "暖黄给后半句"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "和范例结尾构图相同，少了点新意"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面同一只桶"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：标题在右，木桶在左；短板：和范例结尾构图相同，少了点新意。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题在右，木桶在左"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.91,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "name": "地层",
+  "description": "整页是地面以下的剖面：越往下越早，层有多厚、井有多深就是数值；字压在土层里，全套只有一处青绿。",
+  "preset": "strata",
+  "tier": "flagship",
+  "dna_doc": "references/styles/strata.md",
+  "engine": {
+    "visual_style": "vintage-poster",
+    "mode": "showcase"
+  },
+  "palette": {
+    "bg": "#F0B489",
+    "text": "#170503",
+    "muted": "#532010",
+    "accent": "#35D9C0",
+    "surface": "#FFEBD6",
+    "border": "#AC4D27",
+    "accent_text": "#0B4F47"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Serif SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 34,
+    "roles": {
+      "display": {
+        "family": "Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 152,
+        "line_height": 1.2
+      },
+      "heading": {
+        "family": "Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 60,
+        "line_height": 1.2
+      },
+      "body": {
+        "family": "Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 700,
+        "tracking": 0,
+        "size_px": 34,
+        "line_height": 1.5
+      },
+      "numeric": {
+        "family": "Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 226,
+        "line_height": 1.0
+      },
+      "caption": {
+        "family": "Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 500,
+        "tracking": 0,
+        "size_px": 22,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "土层由浅到深五档平涂，上下两条直边互相平行，全套一个坡度；井、梯子、坑道是最深的一色；埋着的东西有歪有斜，被土压住一角；不描边",
+  "image_direction": "One single everyday object that has been lying in the ground for years, flat shapes in pale sand (#F0B489) and dark brown (#532010), slightly tilted, seen straight from the side, no outlines, no gradients, no shading, no texture, no lettering or logo, isolated on a fully transparent background.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "一口井把几层串起来，读的人跟着往下走",
+    "梯子一级就是一个单位，深度数得出来",
+    "大标题一行占一层，长在土里",
+    "上一页的坑底就是下一页的地面，翻页像往下挖",
+    "埋着的东西就是证据，歪着，被压住一角"
+  ],
+  "forbidden": [
+    "禁止把层画成波浪或远山",
+    "禁止厚度和数值对不上，禁止同一页用两种比例",
+    "禁止五条等宽色带配五行字",
+    "禁止青绿一页用在两处",
+    "禁止渐变、纹理、阴影和描边",
+    "禁止埋进说不出来历的装饰物",
+    "禁止表示数值的井和层伸出页外",
+    "禁止说明小于 28px、读图说明小于 22px"
+  ],
+  "motion_language": "material",
+  "reference_images": [],
+  "kit": {
+    "order": 27,
+    "summary": "整页是地下剖面，越深越早，层厚和井深就是数值，适合来历、根因、复盘、技术债和观点长文",
+    "chart": {
+      "context": "#83351A",
+      "context_line": "#83351A",
+      "context_ramp": [
+        "#83351A",
+        "#DA8650",
+        "#532010",
+        "#FFEBD6"
+      ],
+      "bar_max": 72.0,
+      "rx": 0.0,
+      "focus_size": 36.0,
+      "line_width": 12.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 3.0,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "square",
+      "link_width": 10
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: flat side view of the ground, straight parallel layers from pale sand to very dark brown, objects lying tilted inside the layers, no shading, no outlines, no text",
+    "recommend": {
+      "origin": 5,
+      "tone-reflective": 1,
+      "keynote": 1,
+      "case-study": 0.5,
+      "tech-talk": 0.5,
+      "exec-report": -0.5,
+      "product-launch": -1.5,
+      "training": 0,
+      "pitch": -1,
+      "history": 0.5,
+      "outlook": -3,
+      "change": -0.5,
+      "shares": -1,
+      "process": -1,
+      "service": -1,
+      "culture": -1.5,
+      "nature": -1.5,
+      "gala": -3,
+      "game": -1.5,
+      "howto": -2,
+      "method": 0,
+      "community": -1,
+      "people": -1,
+      "single": -1,
+      "school": -0.5,
+      "young": -0.5,
+      "growth": -1,
+      "mend": -0.5,
+      "modules": -1,
+      "formal": -4,
+      "dense-data": -2,
+      "some-data": 0,
+      "few-numbers": 0.5,
+      "quotes": 0,
+      "reading": 0,
+      "tone-warm": -0.5,
+      "tone-dramatic": 0.5,
+      "tone-instructional": 0,
+      "tone-rigorous": 0,
+      "no-images": 1
+    }
+  }
+}

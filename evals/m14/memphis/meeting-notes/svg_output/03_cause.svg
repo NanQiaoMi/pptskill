@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFA9C6"/>
+<g id="numbers-chart" data-pptx-bounds="50 116 620 560"><path d="M586.5 618L597.8 399.6L407.8 382.5L424.9 370.5L614.9 387.6L603.5 606L586.5 618ZM50 618L650 618L650 630L50 630Z" fill="#15121A"/>
+<path d="M292.1 135.1L303.6 606L286.5 618L275 147.1L85.1 164.2L102.2 152.2L292.1 135.1Z" fill="#E0739B"/>
+<path d="M407.8 382.5L597.8 399.6L586.5 618L396.5 618Z" fill="#FFFFFF"/>
+<path d="M85.1 164.2L275 147.1L286.5 618L96.4 618Z" fill="#F78FB2"/>
+<path d="M587.2 602.9L405.9 421.6L406.9 402L588.2 583.4L587.2 602.9ZM589.3 563.8L407.9 382.5L430.5 384.5L590.3 544.3L589.3 563.8ZM404 460.8L405 441.2L581.8 618L561.2 618L404 460.8ZM402.1 500L403.1 480.4L540.7 618L520.1 618L402.1 500ZM591.3 524.8L453.1 386.6L475.6 388.6L592.3 505.2L591.3 524.8ZM400.2 539.2L401.2 519.6L499.6 618L479 618L400.2 539.2ZM593.3 485.7L498.2 390.6L520.8 392.6L594.3 466.2L593.3 485.7ZM398.4 578.4L399.3 558.8L458.5 618L437.9 618L398.4 578.4ZM595.4 446.6L543.4 394.7L566 396.7L596.4 427.1L595.4 446.6ZM396.5 617.6L397.4 598L417.4 618L396.8 618L396.5 617.6ZM597.4 407.6L588.5 398.7L597.8 399.6L597.4 407.6Z" fill="#15121A"/>
+<text x="180" y="670" font-size="28" font-weight="700" fill="#15121A" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">1.1 万人，在首页</text>
+<text x="503" y="670" font-size="28" font-weight="700" fill="#15121A" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">挪进二级菜单</text></g>
+<g id="headline" data-pptx-bounds="57 47 549 67"><text x="60" y="96" font-size="52" font-weight="400" fill="#15121A" font-family="'Smiley Sans Oblique', 'Noto Sans SC', sans-serif">入口一挪，矮了一半</text></g>
+<g id="after" data-pptx-bounds="737 142 397 156"><text x="740" y="236" font-size="100" font-weight="400" fill="#3B1E9E" font-family="'Smiley Sans Oblique', 'Noto Sans SC', sans-serif">5,400<tspan font-size="28"> 人</tspan></text>
+<text x="744" y="288" font-size="28" font-weight="700" fill="#15121A" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">4.8 版挪了入口以后，约数</text></g>
+<g id="why" data-pptx-bounds="741 354 428 78"><text x="744" y="380" font-size="28" font-weight="500" fill="#15121A" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">当时挪走，是因为首页太挤；</text>
+<text x="744" y="422" font-size="28" font-weight="500" fill="#15121A" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">下周单独开会谈改版</text></g>
+<g id="rival" data-pptx-bounds="741 468 298 78"><text x="744" y="494" font-size="28" font-weight="500" fill="#15121A" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">同期竞品也有活动，</text>
+<text x="744" y="536" font-size="28" font-weight="500" fill="#15121A" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">大家认为影响小一些</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="57 685 312 28"><text x="60" y="706" font-size="22" font-weight="500" fill="#15121A" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">积木多高，就有多少人打卡</text></g>
+</svg>

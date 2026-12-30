@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <defs>
+    <radialGradient id="num" cx="70%" cy="48%" r="42%"><stop offset="0%" stop-color="#22D3EE" stop-opacity="0.2"/><stop offset="55%" stop-color="#1D4ED8" stop-opacity="0.07"/><stop offset="100%" stop-color="#07090F" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#07090F"/>
+  <g id="stage-light" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">
+    <rect x="0" y="0" width="1280" height="720" fill="url(#num)"/>
+  </g>
+  <g id="label" data-pptx-bounds="80 152 340 144">
+    <rect x="80" y="156" width="64" height="4" fill="#22D3EE"/>
+    <text x="80" y="214" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="48" font-weight="900" letter-spacing="-0.6" fill="#F8FAFC">百公里智驾<tspan x="80" dy="62">少用一半多电</tspan></text>
+  </g>
+  <g id="context" data-pptx-bounds="80 372 340 200">
+    <text x="80" y="396" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#94A3B8">上一代 115 W</text>
+    <rect x="80" y="412" width="340" height="20" fill="#475569"/>
+    <text x="80" y="482" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="700" fill="#F8FAFC">星衡 X3  48 W</text>
+    <rect x="80" y="498" width="142" height="20" fill="#22D3EE"/>
+  </g>
+  <g id="metric" data-pptx-bounds="460 144 748 428">
+    <text x="1200" y="460" text-anchor="end" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="300" font-weight="900" letter-spacing="-12" fill="#22D3EE">58%</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="80 624 1120 32">
+    <text x="80" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#94A3B8">整机平均功耗 · 城市领航工况 · 示例数据</text>
+    <text x="1200" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#94A3B8">11 / 12</text>
+  </g>
+</svg>

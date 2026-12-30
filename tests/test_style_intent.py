@@ -24,7 +24,7 @@ EVALS = ROOT / "evals" / "cases"
 BASELINE_STYLE = {
     "ops-review": "swiss-data",
     "essay": "editorial-magazine",
-    "training": "keynote-apple",
+    "training": "clear-manual",  # keynote-apple until M14 added a style made for training
     "launch": "cn-launch-stage",
     "case-study": "editorial-magazine",
     "meeting-notes": "swiss-data",
@@ -75,7 +75,7 @@ def test_rules_only_reference_flagships() -> None:
 
 
 def test_recommend_md_matches_rule_table() -> None:
-    doc = (ROOT / "skill/deck-designer/references/style-presets/recommend.md").read_text(encoding="utf-8")
+    doc = (ROOT / "skill/youyang-ppt/references/style-presets/recommend.md").read_text(encoding="utf-8")
     assert style_recommend.weight_table() in doc
 
 
@@ -86,7 +86,7 @@ def test_style_samples_default_to_recommended_top3(tmp_path: Path) -> None:
     assert slugs[0] == "editorial-magazine" and len(slugs) == 3
     assert [c["recommendation"]["rank"] for c in result["candidates"]] == [1, 2, 3]
     manifest = json.loads((deck / "style_samples" / "candidates.json").read_text(encoding="utf-8"))
-    assert len(manifest["recommendation"]) == 4
+    assert len(manifest["recommendation"]) == len(style_recommend.FLAGSHIPS)
     html = (deck / "style_samples" / "index.html").read_text(encoding="utf-8")
     assert "★ 按内容推荐" in html and "引语占比" in html
 
@@ -161,10 +161,10 @@ def test_authoring_brief_lists_intent_and_means() -> None:
 
 
 def test_every_feeling_has_means_and_is_documented() -> None:
-    schema = json.loads((ROOT / "skill/deck-designer/schemas/storyboard.schema.json").read_text(encoding="utf-8"))
+    schema = json.loads((ROOT / "skill/youyang-ppt/schemas/storyboard.schema.json").read_text(encoding="utf-8"))
     feelings = schema["$defs"]["slide"]["properties"]["design_intent"]["properties"]["feeling"]["enum"]
     assert set(feelings) == set(engine.FEELING_MEANS)
-    rules = (ROOT / "skill/deck-designer/references/design-rules.md").read_text(encoding="utf-8")
+    rules = (ROOT / "skill/youyang-ppt/references/design-rules.md").read_text(encoding="utf-8")
     for feeling, means in engine.FEELING_MEANS.items():
         assert f"| {feeling} | {means} |" in rules
 

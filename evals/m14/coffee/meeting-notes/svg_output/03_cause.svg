@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#5F3224"/>
+<g id="numbers-chart" data-pptx-bounds="50 116 620 560"><path d="M256.4 190L260.1 190.6L263.5 192.3L266.1 194.9L267.8 198.3L268.4 202L268.4 612L267.8 615.7L266.1 619.1L263.5 621.7L260.1 623.4L256.4 624L123.6 624L119.9 623.4L116.5 621.7L113.9 619.1L112.2 615.7L111.6 612L111.6 202L112.2 198.3L113.9 194.9L116.5 192.3L119.9 190.6L123.6 190ZM536.4 190L540.1 190.6L543.5 192.3L546.1 194.9L547.8 198.3L548.4 202L548.4 612L547.8 615.7L546.1 619.1L543.5 621.7L540.1 623.4L536.4 624L403.6 624L399.9 623.4L396.5 621.7L393.9 619.1L392.2 615.7L391.6 612L391.6 202L392.2 198.3L393.9 194.9L396.5 192.3L399.9 190.6L403.6 190Z" fill="#744232"/>
+<path d="M123.6 624L119.9 623.4L116.5 621.7L113.9 619.1L112.2 615.7L111.6 612L111.6 233.4L268.4 233.4L268.4 612L267.8 615.7L266.1 619.1L263.5 621.7L260.1 623.4L256.4 624L123.6 624Z" fill="#A77F6A"/>
+<path d="M403.6 624L399.9 623.4L396.5 621.7L393.9 619.1L392.2 615.7L391.6 612L391.6 432.3L548.4 432.3L548.4 612L547.8 615.7L546.1 619.1L543.5 621.7L540.1 623.4L536.4 624L403.6 624Z" fill="#F7B267"/>
+<path d="M240.2 624L240.2 233.4L268.4 233.4L268.4 612L267.8 615.7L266.1 619.1L263.5 621.7L260.1 623.4L256.4 624L240.2 624Z" fill="#8E6856"/>
+<path d="M520.2 624L520.2 432.3L548.4 432.3L548.4 612L547.8 615.7L546.1 619.1L543.5 621.7L540.1 623.4L536.4 624L520.2 624Z" fill="#D98B3F"/>
+<path d="M137.4 245.4L138.6 245.6L139.7 246.2L140.6 247L141.2 248.2L141.4 249.4L141.4 436.7L141.2 437.9L140.6 439.1L139.7 439.9L138.6 440.5L137.4 440.7L134.4 440.7L133.2 440.5L132.1 439.9L131.2 439.1L130.6 437.9L130.4 436.7L130.4 249.4L130.6 248.2L131.2 247L132.1 246.2L133.2 245.6L134.4 245.4Z" fill="#F2DCCB"/>
+<path d="M417.4 444.3L418.6 444.4L419.7 445L420.6 445.9L421.2 447L421.4 448.3L421.4 536.1L421.2 537.4L420.6 538.5L419.7 539.4L418.6 539.9L417.4 540.1L414.4 540.1L413.2 539.9L412.1 539.4L411.2 538.5L410.6 537.4L410.4 536.1L410.4 448.3L410.6 447L411.2 445.9L412.1 445L413.2 444.4L414.4 444.3Z" fill="#FFF6E6"/>
+<path d="M606 624L607.2 624.2L608.4 624.8L609.2 625.6L609.8 626.8L610 628L610 630L609.8 631.2L609.2 632.4L608.4 633.2L607.2 633.8L606 634L54 634L52.8 633.8L51.6 633.2L50.8 632.4L50.2 631.2L50 630L50 628L50.2 626.8L50.8 625.6L51.6 624.8L52.8 624.2L54 624Z" fill="#8F5A3C"/>
+<text x="190" y="670" font-size="28" font-weight="700" fill="#FFF6E6" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">1.1 万人，在首页</text>
+<text x="470" y="670" font-size="28" font-weight="700" fill="#FFF6E6" text-anchor="middle" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">挪进二级菜单</text></g>
+<g id="headline" data-pptx-bounds="57 47 549 67"><text x="60" y="96" font-size="52" font-weight="900" fill="#FFF6E6" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">入口一挪，只剩半杯</text></g>
+<g id="after" data-pptx-bounds="737 142 397 156"><text x="740" y="236" font-size="100" font-weight="900" fill="#FFC98A" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">5,400</text>
+<text x="1002" y="236" font-size="28" font-weight="700" fill="#FFC98A" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">人</text>
+<text x="744" y="288" font-size="28" font-weight="700" fill="#FFF6E6" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">4.8 版挪了入口以后，约数</text></g>
+<g id="why" data-pptx-bounds="741 354 428 78"><text x="744" y="380" font-size="28" font-weight="500" fill="#FFF6E6" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">当时挪走，是因为首页太挤；</text>
+<text x="744" y="422" font-size="28" font-weight="500" fill="#FFF6E6" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">下周单独开会谈改版</text></g>
+<g id="rival" data-pptx-bounds="741 468 298 78"><text x="744" y="494" font-size="28" font-weight="500" fill="#FFF6E6" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">同期竞品也有活动，</text>
+<text x="744" y="536" font-size="28" font-weight="500" fill="#FFF6E6" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">大家认为影响小一些</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="57 685 312 28"><text x="60" y="706" font-size="22" font-weight="500" fill="#FFF6E6" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">倒了多高，就有多少人打卡</text></g>
+</svg>

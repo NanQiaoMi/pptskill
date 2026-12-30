@@ -1,0 +1,921 @@
+{
+  "schema_version": 1,
+  "deck": "m17-linefield-case-study",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-25T05:17:32Z",
+      "reviewer": "agent",
+      "notes": "M17 线场首轮；作者自评，打分前按自动检查和截图改过几处",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/wt/linefield/work/m17/linefield/deck/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "linefield/cover-hero",
+        "02_errors": "linefield/big-kpi",
+        "03_causes": null,
+        "04_fixes": "linefield/process-flow",
+        "05_rollout": "linefield/big-kpi",
+        "06_result": "linefield/data-spotlight",
+        "07_cost": "linefield/big-kpi",
+        "08_first-day": null,
+        "09_next": "linefield/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题住在唯一一条弯线里，先看到弯再读到字"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上半页留白，下半页平线满铺，一松一紧"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题跟着拱居中，右侧四行右对齐到边距"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92px 标题配 28px 说明，两级分明"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有弯的那条是砖红"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "满页平线衬一条弯线，把千分之一直接画出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "平线、弯线、让开的字，就是这套的语言"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "缩小后红拱和标题都清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：标题住在唯一一条弯线里，先看到弯再读到字；短板：标题跟着拱居中，右侧四行右对齐到边距。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "满页平线衬一条弯线，把千分之一直接画出来"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_errors": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1.2% 最大，十二个鼓包是第二眼"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "字周围的线整片让开，深色空处干净"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三行字左对齐，鼓包位置是随机散开"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "主数字与 28px 说明拉得开，两行说明偏长"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "深紫底只用一种浅色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "鼓包正好十二个，对应每千单十二单；要讲出来才会去数"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "和范例里的深色反转页同一画法"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "数字清楚，被挤紧的细线在后排会连成一片灰"
+            }
+          },
+          "overall_note": "均分 4.50。优势：1.2% 最大，十二个鼓包是第二眼；短板：三行字左对齐，鼓包位置是随机散开。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "鼓包正好十二个，对应每千单十二单；要讲出来才会去数"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_causes": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "标题在底部，三组并列，眼睛要走一圈"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "三段之间留得开，右上略散"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三组分别居中、靠左、靠右，没有共用的线"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "60、40、28px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红线只有一条，指向最容易拿错的那种货"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "断、抖、贴近各说一个原因，断线那组略抽象"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "同样粗细的线，但没有铺满页"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "小标题 40px 看得清，抖线远看偏细"
+            }
+          },
+          "overall_note": "均分 4.00。优势：标题在底部，三组并列，眼睛要走一圈；短板：标题在底部，三组并列，眼睛要走一圈。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "断、抖、贴近各说一个原因，断线那组略抽象"
+          },
+          "page_avg": 4.0,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_fixes": {
+          "archetype": "process-flow",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "中间的线束是主角，标题较小、压在线束下面"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "四块字各有让开的空处，标题离线束偏近"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "左右两块同一高度，中间两块居中"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "52、40、28px，级差不大"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "全页只用深紫，没有重点色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "从乱到平、收束、分开，一条线讲完三步"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "满页线场，和结果页是一对"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "线束在后排会变成一块灰，字都清楚"
+            }
+          },
+          "overall_note": "均分 4.12。优势：从乱到平、收束、分开，一条线讲完三步；短板：中间的线束是主角，标题较小、压在线束下面。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "从乱到平、收束、分开，一条线讲完三步"
+          },
+          "page_avg": 4.12,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_rollout": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "10 最大，标题也大，两者有些争"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "拱里拱外都空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两组数字各在拱的正中，标题靠左边距"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "190、96、28px 三级，单位压在同一基线"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只用深紫"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "线数是仓库数，拱宽是周数，两件事一张图"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "拱的画法和封面一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "六条线远看也数得出"
+            }
+          },
+          "overall_note": "均分 4.50。优势：190、96、28px 三级，单位压在同一基线；短板：10 最大，标题也大，两者有些争。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "线数是仓库数，拱宽是周数，两件事一张图"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_result": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "红色 0.1% 是绝对主角"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "字周围让开，左边密右边松"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "1.2% 和 0.1% 没有共用基线，有意错开"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "240、84、28px 拉开层次"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红只给结果数字"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "抖动幅度严格按 1.2 比 0.1，不看注脚也懂"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "画材 calm 的画法放大到满页"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "左乱右平一眼能看出来"
+            }
+          },
+          "overall_note": "均分 4.62。优势：红色 0.1% 是绝对主角；短板：1.2% 和 0.1% 没有共用基线，有意错开。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "抖动幅度严格按 1.2 比 0.1，不看注脚也懂"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_cost": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "340 先读到，但它是旧数字，46 偏小"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "坑里和右上都有空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "340 在坑底居中，标题右对齐，46 居中在小坑上"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "170、72、28px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有最上面那条线是红的"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "压得多深就是多少钱，重量感直观"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "和封面同一条红线"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "大小两个坑远看分得清"
+            }
+          },
+          "overall_note": "均分 4.62。优势：坑里和右上都有空；短板：340 先读到，但它是旧数字，46 偏小。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "压得多深就是多少钱，重量感直观"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_first-day": {
+          "archetype": "pull-quote",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "引语最大，拱把它罩住"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "四周安静，上方留白偏多"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "引语居中，两个标签各贴自己的拱"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "72px 引语配 28px，两级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "深紫底一种浅色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "拱宽就是培训时长，道理要看注脚才明白"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "深色反转页，线数少，是安静页"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "引语清楚，注脚偏小"
+            }
+          },
+          "overall_note": "均分 4.38。优势：引语最大，拱把它罩住；短板：四周安静，上方留白偏多。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "拱宽就是培训时长，道理要看注脚才明白"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_next": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "红线冲出页面先抢眼，再到标题"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右上和左上都空，下方平线托住"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题和下一步共用左边线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "60px 和 28px 两级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红线给了没回来的那一家，不是给成果"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "两条落回来、一条走掉，讲得诚实"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "收在封面同样的平线上"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "三条粗线远看清楚"
+            }
+          },
+          "overall_note": "均分 4.62。优势：右上和左上都空，下方平线托住；短板：红线冲出页面先抢眼，再到标题。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "两条落回来、一条走掉，讲得诚实"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 9,
+        "passing_slides": 9,
+        "failing_slides": 0,
+        "deck_avg": 4.47,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    },
+    {
+      "round": 2,
+      "timestamp": "2026-12-25T05:34:26Z",
+      "reviewer": "agent",
+      "notes": "M17 线场首轮；作者自评，打分前按自动检查和截图改过几处",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/wt/linefield/work/m17/linefield/deck/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "linefield/cover-hero",
+        "02_errors": "linefield/big-kpi",
+        "03_causes": null,
+        "04_fixes": "linefield/process-flow",
+        "05_rollout": "linefield/big-kpi",
+        "06_result": "linefield/data-spotlight",
+        "07_cost": "linefield/big-kpi",
+        "08_first-day": null,
+        "09_next": "linefield/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题住在唯一一条弯线里，先看到弯再读到字"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上半页留白，下半页平线满铺，一松一紧"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题跟着拱居中，右侧四行右对齐到边距"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92px 标题配 28px 说明，两级分明"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有弯的那条是砖红"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "满页平线衬一条弯线，把千分之一直接画出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "平线、弯线、让开的字，就是这套的语言"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "缩小后红拱和标题都清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：标题住在唯一一条弯线里，先看到弯再读到字；短板：标题跟着拱居中，右侧四行右对齐到边距。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "满页平线衬一条弯线，把千分之一直接画出来"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_errors": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1.2% 最大，十二个鼓包是第二眼"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "字周围的线整片让开，深色空处干净"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三行字左对齐，鼓包位置是随机散开"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "主数字与 28px 说明拉得开，两行说明偏长"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "深紫底只用一种浅色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "鼓包正好十二个，对应每千单十二单；要讲出来才会去数"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "和范例里的深色反转页同一画法"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "数字清楚，被挤紧的细线在后排会连成一片灰"
+            }
+          },
+          "overall_note": "均分 4.50。优势：1.2% 最大，十二个鼓包是第二眼；短板：三行字左对齐，鼓包位置是随机散开。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "鼓包正好十二个，对应每千单十二单；要讲出来才会去数"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_causes": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "标题在底部，三组并列，眼睛要走一圈"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "三段之间留得开，右上略散"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三组分别居中、靠左、靠右，没有共用的线"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "60、40、28px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红线只有一条，指向最容易拿错的那种货"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "断、抖、贴近各说一个原因，断线那组略抽象"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "同样粗细的线，但没有铺满页"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "小标题 40px 看得清，抖线远看偏细"
+            }
+          },
+          "overall_note": "均分 4.00。优势：标题在底部，三组并列，眼睛要走一圈；短板：标题在底部，三组并列，眼睛要走一圈。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "断、抖、贴近各说一个原因，断线那组略抽象"
+          },
+          "page_avg": 4.0,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_fixes": {
+          "archetype": "process-flow",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "中间的线束是主角，标题较小、压在线束下面"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "四块字各有让开的空处，标题离线束偏近"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "左右两块同一高度，中间两块居中"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "52、40、28px，级差不大"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "全页只用深紫，没有重点色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "从乱到平、收束、分开，一条线讲完三步"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "满页线场，和结果页是一对"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "线束在后排会变成一块灰，字都清楚"
+            }
+          },
+          "overall_note": "均分 4.12。优势：从乱到平、收束、分开，一条线讲完三步；短板：中间的线束是主角，标题较小、压在线束下面。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "从乱到平、收束、分开，一条线讲完三步"
+          },
+          "page_avg": 4.12,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_rollout": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "10 最大，标题也大，两者有些争"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "拱里拱外都空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两组数字各在拱的正中，标题靠左边距"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "190、96、28px 三级，单位压在同一基线"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只用深紫"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "线数是仓库数，拱宽是周数，两件事一张图"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "拱的画法和封面一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "六条线远看也数得出"
+            }
+          },
+          "overall_note": "均分 4.50。优势：190、96、28px 三级，单位压在同一基线；短板：10 最大，标题也大，两者有些争。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "线数是仓库数，拱宽是周数，两件事一张图"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_result": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "红色 0.1% 是绝对主角"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "字周围让开，左边密右边松"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "1.2% 和 0.1% 没有共用基线，有意错开"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "240、84、28px 拉开层次"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红只给结果数字"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "抖动幅度严格按 1.2 比 0.1，不看注脚也懂"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "画材 calm 的画法放大到满页"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "左乱右平一眼能看出来"
+            }
+          },
+          "overall_note": "均分 4.62。优势：红色 0.1% 是绝对主角；短板：1.2% 和 0.1% 没有共用基线，有意错开。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "抖动幅度严格按 1.2 比 0.1，不看注脚也懂"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_cost": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "340 先读到，但它是旧数字，46 偏小"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "坑里和右上都有空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "340 在坑底居中，标题右对齐，46 居中在小坑上"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "170、72、28px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有最上面那条线是红的"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "压得多深就是多少钱，重量感直观"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "和封面同一条红线"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "大小两个坑远看分得清"
+            }
+          },
+          "overall_note": "均分 4.62。优势：坑里和右上都有空；短板：340 先读到，但它是旧数字，46 偏小。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "压得多深就是多少钱，重量感直观"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_first-day": {
+          "archetype": "pull-quote",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "引语最大，拱把它罩住"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "四周安静，上方留白偏多"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "引语居中，两个标签各贴自己的拱"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "72px 引语配 28px，两级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "深紫底一种浅色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "拱宽就是培训时长，道理要看注脚才明白"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "深色反转页，线数少，是安静页"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "引语清楚，注脚偏小"
+            }
+          },
+          "overall_note": "均分 4.38。优势：引语最大，拱把它罩住；短板：四周安静，上方留白偏多。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "拱宽就是培训时长，道理要看注脚才明白"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_next": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "红线冲出页面先抢眼，再到标题"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右上和左上都空，下方平线托住"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题和下一步共用左边线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "60px 和 28px 两级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红线给了没回来的那一家，不是给成果"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "两条落回来、一条走掉，讲得诚实"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "收在封面同样的平线上"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "三条粗线远看清楚"
+            }
+          },
+          "overall_note": "均分 4.62。优势：右上和左上都空，下方平线托住；短板：红线冲出页面先抢眼，再到标题。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "两条落回来、一条走掉，讲得诚实"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 9,
+        "passing_slides": 9,
+        "failing_slides": 0,
+        "deck_avg": 4.47,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

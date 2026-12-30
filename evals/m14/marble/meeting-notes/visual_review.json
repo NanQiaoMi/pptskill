@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m22-marble-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-26T09:10:21Z",
+      "reviewer": "agent",
+      "notes": "M22 marble 首轮；作者自评，打分前按截图和自动检查改过第 1 到 5 页",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m22/mn/meeting-notes/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "marble/cover-hero",
+        "02_drop": "marble/big-kpi",
+        "03_entry": null,
+        "04_price": "marble/two-column-compare",
+        "05_sync": "marble/data-spotlight",
+        "06_todo": null,
+        "07_close": "marble/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "书名签先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右边花纹里有大块留白"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与副标题在签内居中"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "76px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只在副标题和花纹里"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "左边散、右边齐，说的就是梳理"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "花纹与范例同一做法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处一眼看出两种状态"
+            }
+          },
+          "overall_note": "均分 5.00。优势：书名签先看到；短板：书名签先看到。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "书名签先看到"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "红色的 9 最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上半页很空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、64、30px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只给缺掉的部分"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "空出来的正好是一成不到"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "人字纹与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：红色的 9 最先看到；短板：红色的 9 最先看到。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红色的 9 最先看到"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_entry": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "大花先看到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "两朵花中间很空，标题下略挤"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题左对齐，花下的字居中"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、44、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只给变少的那个数"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "面积按人数画"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "花与范例一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "花下说明后排略小"
+            }
+          },
+          "overall_note": "均分 4.62。优势：大花先看到；短板：两朵花中间很空，标题下略挤。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "大花先看到"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "两个红标签的位置最醒目"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左下角空着，注脚离图略近"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "两排八格对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、40、26px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只给价格和方案 B"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一张是一屏，标签从第四张到第一张"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "小样与范例一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "左边说明后排略小"
+            }
+          },
+          "overall_note": "均分 4.75。优势：两个红标签的位置最醒目；短板：左下角空着，注脚离图略近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "两个红标签的位置最醒目"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 最大"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "两池之间留开"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "左边十滴排得不如右边齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "120、56、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "靛蓝底上赭黄只强调 46"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一滴是一条，可以数"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "整套里唯一的深底"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：46 最大；短板：左边十滴排得不如右边齐。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 最大"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "四个名字最醒目"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "四列略满"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四本同宽同高"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、40、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只给日子"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一人一本，花纹各不相同"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "书脊与封面一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "任务说明后排略小"
+            }
+          },
+          "overall_note": "均分 4.75。优势：四个名字最醒目；短板：四列略满。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四个名字最醒目"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题最大"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边开阔"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与两行说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "88、30px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "皮面只用这一次"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一本合上的会议本"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "花纹与封面右半一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题最大；短板：标题最大。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题最大"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.86,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

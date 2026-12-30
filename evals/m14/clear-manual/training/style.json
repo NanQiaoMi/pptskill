@@ -1,0 +1,95 @@
+{
+ "name": "清晰手册",
+ "description": "像一本画得明白的说明书：把东西拆开、标上名字、量好尺寸；整页深蓝线稿，橙色只给现在该动的那一块。",
+ "preset": "clear-manual",
+ "tier": "flagship",
+ "dna_doc": "references/styles/clear-manual.md",
+ "engine": {
+  "visual_style": "blueprint",
+  "mode": "instructional"
+ },
+ "palette": {
+  "bg": "#F2F6F7",
+  "text": "#12324A",
+  "muted": "#4A6678",
+  "accent": "#F2581B",
+  "surface": "#DDE8ED",
+  "border": "#B7CBD6"
+ },
+ "grid": {
+  "columns": 12,
+  "margin_x": 64,
+  "margin_y": 56,
+  "gutter": 24,
+  "baseline": 8
+ },
+ "type": {
+  "latin": "Inter",
+  "cjk": "Noto Sans SC",
+  "title_weight": 700,
+  "scale": 1.35,
+  "body_px": 24,
+  "roles": {
+   "display": {
+    "family": "Inter, Noto Sans SC",
+    "fallback": "Microsoft YaHei, sans-serif",
+    "weight": 700,
+    "tracking": 0.0,
+    "size_px": 76,
+    "line_height": 1.3
+   },
+   "heading": {
+    "family": "Inter, Noto Sans SC",
+    "fallback": "Microsoft YaHei, sans-serif",
+    "weight": 700,
+    "tracking": 0.0,
+    "size_px": 56,
+    "line_height": 1.2
+   },
+   "body": {
+    "family": "Inter, Noto Sans SC",
+    "fallback": "Microsoft YaHei, sans-serif",
+    "weight": 400,
+    "tracking": 0.0,
+    "size_px": 24,
+    "line_height": 1.5
+   },
+   "numeric": {
+    "family": "Inter, Noto Sans SC",
+    "fallback": "Microsoft YaHei, sans-serif",
+    "weight": 700,
+    "tracking": 0.0,
+    "size_px": 200,
+    "line_height": 1.0
+   },
+   "caption": {
+    "family": "Inter, Noto Sans SC",
+    "fallback": "Microsoft YaHei, sans-serif",
+    "weight": 400,
+    "tracking": 0.0,
+    "size_px": 20,
+    "line_height": 1.4
+   }
+  }
+ },
+ "shape_language": "等轴测线稿：同一件东西用同一个立体模型，2px 深蓝描边，上、左、右三个面深浅固定；引线、尺寸线、虚线路线各有一种画法；不用投影、渐变和圆角卡片",
+ "image_direction": "Clean isometric technical illustration of one single real object from the material, taken apart along its own axes, uniform 2px deep navy (#12324A) outlines, three flat tones per solid (white, pale blue-grey #DDE8ED, blue-grey #B7CBD6), exactly one part in orange (#F2581B): the one to act on now, pale cool background (#F2F6F7), no perspective, no shadows, no gradients, no hands, no texture, no text or watermarks.",
+ "image_edge_fade": false,
+ "signature_moves": [
+  "拆开：一件东西沿自己的轴拆成零件，虚线是装回去的路",
+  "点亮一块：整页只有现在该动的那个零件是橙色",
+  "尺寸线图表：用标注长度的画法标注年数、分钟和份额",
+  "同一个视角走完几步：背景的东西不动，只有这一步的零件在动",
+  "摊开清点：所有零件按大小排在地上，数得清"
+ ],
+ "forbidden": [
+  "禁止用橙色做装饰或强调文字：它只指该动的那一块",
+  "禁止透视、投影、渐变和玻璃质感",
+  "禁止同一件东西在不同页换视角或换比例画法",
+  "禁止引线交叉，禁止编号和正文对不上",
+  "禁止蓝图网格、齿轮、扳手等套路装饰",
+  "禁止正文小于 22px 或图注小于 20px"
+ ],
+ "motion_language": "material",
+ "reference_images": []
+}

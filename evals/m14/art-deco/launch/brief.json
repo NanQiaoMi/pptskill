@@ -1,0 +1,31 @@
+{
+  "title": "声屿 Aria 发布会",
+  "purpose": "product-launch",
+  "audience": "媒体、数码博主与现场消费者",
+  "duration_min": 8,
+  "slide_count": {
+    "min": 7,
+    "max": 9
+  },
+  "tone": "有张力、少解释、温暖",
+  "must_keep": [
+    "通勤者每天 72 分钟，车厢噪声 75–85 分贝",
+    "58% 的通勤用户习惯把音量开到 70% 以上",
+    "主张：一副让你不需要调大音量的耳机",
+    "自适应降噪最高 52 分贝；安静音量提醒",
+    "续航 11 小时 / 总计 40 小时，单耳 4.6 克",
+    "内测 200 人四周，平均收听音量下降 23%",
+    "售价 899 元，首发 799 元，5 月 20 日开售"
+  ],
+  "brand": {
+    "colors": [],
+    "fonts": [],
+    "logo": null
+  },
+  "delivery": {
+    "mode": "presenter",
+    "software": "PowerPoint 365"
+  },
+  "language": "zh-CN",
+  "notes": "发布会主屏，暗场；全场只一次产品揭示。"
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#E8ECE7"/>
+<g id="headline" data-pptx-bounds="57 47 461 72"><text x="60" y="100" font-size="56" font-weight="900" fill="#1E2A33" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">一张纸，折四回</text></g>
+<g id="steps-diagram" data-pptx-bounds="0 130 1280 410"><path d="M215.9 268.1L314.2 268.1L314.2 366.4L314.2 464.7L215.9 464.7L117.5 464.7L117.5 366.4ZM513.9 268.1L612.2 366.4L612.2 464.7L513.9 464.7L415.5 464.7L415.5 366.4ZM1011.5 268.1L1109.9 268.1L1208.2 268.1L1208.2 366.4L1208.2 464.7L1109.9 464.7L1011.5 464.7L1011.5 366.4Z" fill="#CBD5CF"/>
+<path d="M209 261.2L307.3 261.2L307.3 359.5L307.3 457.9L209 457.9L110.7 457.9L110.7 359.5ZM507 261.2L605.3 359.5L605.3 457.9L507 457.9L408.7 457.9L408.7 359.5ZM1004.7 261.2L1103 261.2L1201.3 261.2L1201.3 359.5L1201.3 457.9L1103 457.9L1004.7 457.9L1004.7 359.5Z" fill="#FBFCF9"/>
+<path d="M110.7 359.5L209 261.2L209 359.5ZM408.7 359.5L507 261.2L507 359.5Z" fill="#C5D0CA"/>
+<path d="M507 261.2L605.3 359.5L507 359.5Z" fill="#A3B3AC"/>
+<path d="M774.5 342L864.7 223.6L844.1 365.3L901.6 340.1L921.9 373.4L884.5 349.6L839.8 374.2L836 378.2L805 384.1L801.5 381L703.7 389.2L766.6 350.3L766.9 350L698.5 266.6L774.5 342Z" fill="#C72C1E"/>
+<path d="M816.1 337.3L774 342.7L864.7 223.6Z" fill="#F26843"/>
+<path d="M833.6 358.6L816.1 337.3L864.7 223.6ZM843.4 370.5L833.6 358.6L864.7 223.6Z" fill="#DC4329"/>
+<path d="M778.3 345.7L794.1 373L698.5 266.6Z" fill="#B5261F"/>
+<path d="M698.5 266.6L778.3 345.7L772.3 341.9Z" fill="#D73C26"/>
+<path d="M698.5 266.6L794.1 373L770.3 354Z" fill="#C42B1E"/>
+<path d="M772.3 341.9L770.3 354L698.5 266.6Z" fill="#9D1F20"/>
+<path d="M805 384.1L774 342.7L843.4 370.5Z" fill="#8A1920"/>
+<path d="M805 338.9L766.6 350.3L774 342.7Z" fill="#FD936F"/>
+<path d="M805 384.1L766.6 350.3L836 378.2Z" fill="#62111D"/>
+<path d="M805 338.9L774 342.7L816.1 337.3Z" fill="#FE9773"/>
+<path d="M805 338.9L816.1 337.3L843.4 370.5Z" fill="#DB4128"/>
+<path d="M793.9 360.2L766.6 350.3L805 338.9Z" fill="#F26843"/>
+<path d="M843.4 370.5L836 378.2L805 338.9Z" fill="#C72C1E"/>
+<path d="M836 378.2L793.9 360.2L805 338.9Z" fill="#B5261F"/>
+<path d="M839.7 370.4L815.9 381.8L901.6 340.1Z" fill="#5A0F1C"/>
+<path d="M831.7 378.7L815.9 381.8L901.6 340.1Z" fill="#F87F5B"/>
+<path d="M901.6 340.1L839.7 370.4L837.7 368.2Z" fill="#5A0F1C"/>
+<path d="M901.6 340.1L831.7 378.7L837.7 368.2Z" fill="#EE5B36"/>
+<path d="M703.7 389.2L766.6 350.3L793.9 360.2Z" fill="#FB8B67"/>
+<path d="M703.7 389.2L820.8 371.7L836 378.2ZM703.7 389.2L793.9 360.2L820.8 371.7Z" fill="#ED5934"/>
+<path d="M901.6 340.1L921.9 373.4L885.1 347.8Z" fill="#75151E"/>
+<path d="M901.6 340.1L921.9 373.4L883.8 349.1Z" fill="#74141E"/>
+<path d="M1101.6 359.5L1004 261.9L1005.4 260.5L1103 358.1L1200.6 260.5L1202 261.9L1104.4 359.5L1202 457.2L1200.6 458.6L1103 360.9L1005.4 458.6L1004 457.2L1101.6 359.5Z" fill="#AEBDB6"/></g>
+<g id="step-1" data-pptx-bounds="61 551 233 114"><text x="64" y="604" font-size="56" font-weight="900" fill="#1E2A33" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">压</text>
+<text x="64" y="656" font-size="28" font-weight="700" fill="#1E2A33" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">找准要改的地方</text></g>
+<g id="step-2" data-pptx-bounds="359 551 136 114"><text x="362" y="604" font-size="56" font-weight="900" fill="#1E2A33" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">折</text>
+<text x="362" y="656" font-size="28" font-weight="700" fill="#1E2A33" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">只折一道</text></g>
+<g id="step-3" data-pptx-bounds="657 551 201 114"><text x="660" y="604" font-size="56" font-weight="900" fill="#B8231A" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">飞</text>
+<text x="660" y="656" font-size="28" font-weight="700" fill="#1E2A33" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">拿出去试一次</text></g>
+<g id="step-4" data-pptx-bounds="955 551 168 114"><text x="958" y="604" font-size="56" font-weight="900" fill="#1E2A33" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">教</text>
+<text x="958" y="656" font-size="28" font-weight="700" fill="#1E2A33" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">教给下一组</text></g>
+</svg>

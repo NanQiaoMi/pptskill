@@ -1,0 +1,710 @@
+{
+ "deck": "m14n5-case",
+ "canvas": "ppt169",
+ "language": "zh-CN",
+ "motion_language": "material",
+ "slides": [
+  {
+   "id": "01_cover",
+   "role": "cover",
+   "archetype": "cover-hero",
+   "message": "学完能独立完成一次低风险变更发布。",
+   "content_units": [
+    "u02",
+    "u03"
+   ],
+   "fit_reason": "封面页。",
+   "content": {
+    "headline": "发布，一次只换一块",
+    "support": [
+     "如何安全地发布一次线上变更",
+     "新员工培训 · 入职 30 天内"
+    ]
+   },
+   "hierarchy": [
+    "headline",
+    "system-diagram",
+    "subtitle"
+   ],
+   "density": "anchor",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "headline",
+      "role": "hero"
+     },
+     {
+      "id": "system-diagram",
+      "role": "secondary"
+     },
+     {
+      "id": "subtitle",
+      "role": "supporting"
+     }
+    ],
+    "transition": "none"
+   },
+   "notes": "说明今天的学习目标。",
+   "design_intent": {
+    "focal": "一次只换一块",
+    "feeling": "专注",
+    "reading_path": "hero→media→support",
+    "whitespace": "balanced"
+   },
+   "copy": {
+    "headline": "发布，一次只换一块",
+    "hero": "一次只换一块",
+    "support": [
+     "如何安全地发布一次线上变更",
+     "新员工培训 · 入职 30 天内"
+    ],
+    "emphasis": []
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "二十七块积木拼成的系统，只抽出一块"
+   }
+  },
+  {
+   "id": "02_why",
+   "role": "content",
+   "archetype": "big-kpi",
+   "message": "去年 47 次线上事故中 29 次由变更引起，其中 21 次跳过了流程。",
+   "content_units": [
+    "u04"
+   ],
+   "fit_reason": "核心单元带一个占比，数字当主角。",
+   "content": {
+    "headline": "事故大多是自己改出来的",
+    "support": [
+     "去年 47 次线上事故，29 次由变更引起",
+     "其中 21 次跳过了流程"
+    ]
+   },
+   "hierarchy": [
+    "metric",
+    "incidents-diagram",
+    "headline"
+   ],
+   "density": "anchor",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "metric",
+      "role": "hero"
+     },
+     {
+      "id": "incidents-diagram",
+      "role": "secondary"
+     },
+     {
+      "id": "headline",
+      "role": "supporting"
+     },
+     {
+      "id": "support",
+      "role": "supporting"
+     }
+    ],
+    "transition": "default"
+   },
+   "notes": "数字说明流程的价值。",
+   "copy": {
+    "headline": "事故大多是自己改出来的",
+    "hero": "62%",
+    "support": [
+     "去年 47 次线上事故，29 次由变更引起",
+     "其中 21 次跳过了流程"
+    ],
+    "emphasis": []
+   },
+   "design_intent": {
+    "focal": "62%",
+    "feeling": "震撼",
+    "reading_path": "hero→media→support",
+    "whitespace": "balanced"
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "47 块积木是 47 次事故，跳过流程的 21 块又高又橙"
+   }
+  },
+  {
+   "id": "03_principle",
+   "role": "content",
+   "archetype": "statement",
+   "message": "流程是为了让出错时损失可控。",
+   "content_units": [
+    "u05"
+   ],
+   "fit_reason": "一句判断，承接上一页的压力。",
+   "content": {
+    "headline": "让损失可控",
+    "support": [
+     "流程不是为了慢"
+    ]
+   },
+   "hierarchy": [
+    "headline",
+    "system1-diagram",
+    "case1"
+   ],
+   "density": "anchor",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "headline",
+      "role": "hero"
+     },
+     {
+      "id": "system1-diagram",
+      "role": "secondary"
+     },
+     {
+      "id": "case1",
+      "role": "supporting"
+     },
+     {
+      "id": "system2-diagram",
+      "role": "supporting"
+     },
+     {
+      "id": "case2",
+      "role": "supporting"
+     },
+     {
+      "id": "support",
+      "role": "supporting"
+     }
+    ],
+    "transition": "default"
+   },
+   "notes": "过渡到五步法。",
+   "copy": {
+    "headline": "让损失可控",
+    "hero": "让损失可控",
+    "support": [
+     "流程不是为了慢"
+    ],
+    "emphasis": []
+   },
+   "design_intent": {
+    "focal": "让损失可控",
+    "feeling": "释然",
+    "reading_path": "hero→media→support",
+    "whitespace": "balanced"
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "同一个系统，一边全橙，一边只有一块橙"
+   }
+  },
+  {
+   "id": "04_five_steps",
+   "role": "content",
+   "archetype": "process-flow",
+   "message": "每次发布都走五步：变更单、审查、预发、灰度、观察。",
+   "content_units": [
+    "u06"
+   ],
+   "fit_reason": "五个有先后的步骤，必须在一页里看到全景；风格虽不偏好流程图，教学需要优先。",
+   "content": {
+    "headline": "发布五步，一步都不少",
+    "support": [
+     "写变更单",
+     "代码审查",
+     "预发验证",
+     "灰度发布",
+     "发布后观察"
+    ]
+   },
+   "hierarchy": [
+    "headline",
+    "gates-diagram"
+   ],
+   "density": "dense",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "headline",
+      "role": "hero"
+     },
+     {
+      "id": "gates-diagram",
+      "role": "secondary"
+     }
+    ],
+    "transition": "default"
+   },
+   "notes": "先给全景，再展开关键步骤。",
+   "copy": {
+    "headline": "发布五步，一步都不少",
+    "hero": "一步都不少",
+    "support": [
+     "写变更单",
+     "代码审查",
+     "预发验证",
+     "灰度发布",
+     "发布后观察"
+    ],
+    "emphasis": []
+   },
+   "design_intent": {
+    "focal": "一步都不少",
+    "feeling": "专注",
+    "reading_path": "hero→media→support",
+    "whitespace": "balanced"
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "一块积木要依次穿过五道门"
+   }
+  },
+  {
+   "id": "05_canary",
+   "role": "content",
+   "archetype": "timeline",
+   "message": "灰度按 5% 观察 30 分钟、50% 再观察 30 分钟、最后全量。",
+   "content_units": [
+    "u06"
+   ],
+   "fit_reason": "三段流量按时间推进，时间线比流程图更能表达\"等\"。",
+   "content": {
+    "headline": "先放一点，等满了，再放",
+    "support": [
+     "30 分钟",
+     "30 分钟",
+     "2 小时，盯住告警"
+    ]
+   },
+   "hierarchy": [
+    "headline",
+    "floor1-diagram",
+    "share1"
+   ],
+   "density": "breathing",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "headline",
+      "role": "hero"
+     },
+     {
+      "id": "floor1-diagram",
+      "role": "secondary"
+     },
+     {
+      "id": "share1",
+      "role": "supporting"
+     },
+     {
+      "id": "floor2-diagram",
+      "role": "supporting"
+     },
+     {
+      "id": "share2",
+      "role": "supporting"
+     },
+     {
+      "id": "floor3-diagram",
+      "role": "supporting"
+     },
+     {
+      "id": "share3",
+      "role": "supporting"
+     },
+     {
+      "id": "time-chart",
+      "role": "supporting"
+     }
+    ],
+    "transition": "default"
+   },
+   "notes": "观察时间不够就全量，是常见错误。",
+   "copy": {
+    "headline": "先放一点，等满了，再放",
+    "hero": "先放一点，等满了，再放",
+    "support": [
+     "30 分钟",
+     "30 分钟",
+     "2 小时，盯住告警"
+    ],
+    "emphasis": []
+   },
+   "design_intent": {
+    "focal": "先放一点，等满了，再放",
+    "feeling": "冷静",
+    "reading_path": "hero→media→support",
+    "whitespace": "balanced"
+   },
+   "visual": {
+    "carrier": "chart",
+    "job": "一百格流量，橙色从 5 格到 50 格到铺满；时间画成等比例的线段"
+   }
+  },
+  {
+   "id": "06_thresholds",
+   "role": "content",
+   "archetype": "data-spotlight",
+   "message": "错误率、P99 延迟、核心转化任一超过阈值即回滚。",
+   "content_units": [
+    "u08"
+   ],
+   "fit_reason": "三个阈值都是数字，错误率最先看，当主角。",
+   "content": {
+    "headline": "越过一条线，就回滚",
+    "support": [
+     "错误率 +0.5 个百分点",
+     "P99 延迟 +20%",
+     "核心转化 −1%"
+    ]
+   },
+   "hierarchy": [
+    "headline",
+    "limits-diagram",
+    "limits"
+   ],
+   "density": "breathing",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "headline",
+      "role": "hero"
+     },
+     {
+      "id": "limits-diagram",
+      "role": "secondary"
+     },
+     {
+      "id": "limits",
+      "role": "supporting"
+     }
+    ],
+    "transition": "default"
+   },
+   "notes": "阈值贴在工位。",
+   "copy": {
+    "headline": "越过一条线，就回滚",
+    "hero": "越过一条线，就回滚",
+    "support": [
+     "错误率 +0.5 个百分点",
+     "P99 延迟 +20%",
+     "核心转化 −1%"
+    ],
+    "emphasis": []
+   },
+   "design_intent": {
+    "focal": "越过一条线，就回滚",
+    "feeling": "紧张",
+    "reading_path": "hero→media→support",
+    "whitespace": "balanced"
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "虚线是发布前的水平，橙色那截越过去了"
+   }
+  },
+  {
+   "id": "07_rollback_first",
+   "role": "content",
+   "archetype": "callout-focus",
+   "message": "正确顺序永远是先回滚、再复盘。",
+   "content_units": [
+    "u09"
+   ],
+   "fit_reason": "从上一页的列表里抽出最重要的一条单独成页。",
+   "content": {
+    "headline": "先回滚，再复盘",
+    "support": [
+     "怀疑有问题，就回滚"
+    ]
+   },
+   "hierarchy": [
+    "headline",
+    "rollback-diagram",
+    "step1"
+   ],
+   "density": "anchor",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "headline",
+      "role": "hero"
+     },
+     {
+      "id": "rollback-diagram",
+      "role": "secondary"
+     },
+     {
+      "id": "step1",
+      "role": "supporting"
+     },
+     {
+      "id": "review-diagram",
+      "role": "supporting"
+     },
+     {
+      "id": "step2",
+      "role": "supporting"
+     },
+     {
+      "id": "support",
+      "role": "supporting"
+     }
+    ],
+    "transition": "default"
+   },
+   "notes": "全场最重要的一句话。",
+   "copy": {
+    "headline": "先回滚，再复盘",
+    "hero": "先回滚",
+    "support": [
+     "怀疑有问题，就回滚"
+    ],
+    "emphasis": []
+   },
+   "design_intent": {
+    "focal": "先回滚",
+    "feeling": "权威",
+    "reading_path": "hero→media→support",
+    "whitespace": "balanced"
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "先把这一块抽出来，再拆开看"
+   }
+  },
+  {
+   "id": "08_red_lines",
+   "role": "content",
+   "archetype": "three-pillar",
+   "message": "周五与节前不发布、窗口内不改库结构、回滚无需批准。",
+   "content_units": [
+    "u07"
+   ],
+   "fit_reason": "恰好三条并列规则。",
+   "content": {
+    "headline": "两处别碰，一处别等",
+    "support": [
+     "周五 16:00 以后",
+     "数据库结构",
+     "回滚不用等任何人批准"
+    ]
+   },
+   "hierarchy": [
+    "headline",
+    "rule1-diagram",
+    "rule1"
+   ],
+   "density": "breathing",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "headline",
+      "role": "hero"
+     },
+     {
+      "id": "rule1-diagram",
+      "role": "secondary"
+     },
+     {
+      "id": "rule1",
+      "role": "supporting"
+     },
+     {
+      "id": "rule2-diagram",
+      "role": "supporting"
+     },
+     {
+      "id": "rule2",
+      "role": "supporting"
+     },
+     {
+      "id": "rule3-diagram",
+      "role": "supporting"
+     },
+     {
+      "id": "rule3",
+      "role": "supporting"
+     }
+    ],
+    "transition": "default"
+   },
+   "notes": "紧急修复例外需值班经理批准。",
+   "copy": {
+    "headline": "两处别碰，一处别等",
+    "hero": "两处别碰，一处别等",
+    "support": [
+     "周五 16:00 以后",
+     "数据库结构",
+     "回滚不用等任何人批准"
+    ],
+    "emphasis": []
+   },
+   "design_intent": {
+    "focal": "两处别碰，一处别等",
+    "feeling": "紧张",
+    "reading_path": "hero→media→support",
+    "whitespace": "balanced"
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "周五最后三分之一、整叠数据库是橙的；回滚的门没人守"
+   }
+  },
+  {
+   "id": "09_mistakes",
+   "role": "content",
+   "archetype": "summary-takeaways",
+   "message": "别因改动小跳过预发、别缩短灰度观察、别先查因后回滚。",
+   "content_units": [
+    "u09"
+   ],
+   "fit_reason": "三条要点带一句证据，清单最好记。",
+   "content": {
+    "headline": "三次偷懒，三种事故",
+    "support": [
+     "改动小，就跳过预发",
+     "没等满，就全量",
+     "先查原因，再回滚"
+    ]
+   },
+   "hierarchy": [
+    "headline",
+    "mistake1-diagram",
+    "mistake1"
+   ],
+   "density": "breathing",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "headline",
+      "role": "hero"
+     },
+     {
+      "id": "mistake1-diagram",
+      "role": "secondary"
+     },
+     {
+      "id": "mistake1",
+      "role": "supporting"
+     },
+     {
+      "id": "mistake2-diagram",
+      "role": "supporting"
+     },
+     {
+      "id": "mistake2",
+      "role": "supporting"
+     },
+     {
+      "id": "mistake3-diagram",
+      "role": "supporting"
+     },
+     {
+      "id": "mistake3",
+      "role": "supporting"
+     }
+    ],
+    "transition": "default"
+   },
+   "notes": "用去年真实事故举例。",
+   "copy": {
+    "headline": "三次偷懒，三种事故",
+    "hero": "三次偷懒，三种事故",
+    "support": [
+     "改动小，就跳过预发",
+     "没等满，就全量",
+     "先查原因，再回滚"
+    ],
+    "emphasis": []
+   },
+   "design_intent": {
+    "focal": "三次偷懒，三种事故",
+    "feeling": "冷静",
+    "reading_path": "hero→media→support",
+    "whitespace": "balanced"
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "很小的一块、少了中间一档、橙色蔓延"
+   }
+  },
+  {
+   "id": "10_practice",
+   "role": "ending",
+   "archetype": "closing-cta",
+   "message": "用最后 10 分钟在沙箱完成一次发布并触发一次回滚。",
+   "content_units": [
+    "u10"
+   ],
+   "fit_reason": "结尾页。",
+   "content": {
+    "headline": "现在，动手发布一次",
+    "support": [
+     "最后 10 分钟，在沙箱里练",
+     "完成一次完整发布",
+     "再故意触发一次回滚"
+    ]
+   },
+   "hierarchy": [
+    "headline",
+    "system-diagram",
+    "action"
+   ],
+   "density": "anchor",
+   "images": [],
+   "motion": {
+    "units": [
+     {
+      "id": "headline",
+      "role": "hero"
+     },
+     {
+      "id": "system-diagram",
+      "role": "secondary"
+     },
+     {
+      "id": "action",
+      "role": "supporting"
+     },
+     {
+      "id": "subtitle",
+      "role": "supporting"
+     }
+    ],
+    "transition": "default"
+   },
+   "notes": "助教巡场。",
+   "design_intent": {
+    "focal": "动手发布一次",
+    "feeling": "好奇",
+    "reading_path": "hero→media→support",
+    "whitespace": "balanced"
+   },
+   "copy": {
+    "headline": "现在，动手发布一次",
+    "hero": "动手发布一次",
+    "support": [
+     "最后 10 分钟，在沙箱里练",
+     "完成一次完整发布",
+     "再故意触发一次回滚"
+    ],
+    "emphasis": []
+   },
+   "visual": {
+    "carrier": "diagram",
+    "job": "封面抽出来的那一块装回去了"
+   }
+  }
+ ]
+}

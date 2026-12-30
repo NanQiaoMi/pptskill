@@ -1,0 +1,35 @@
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="ending" font-family="Inter, 'Noto Sans SC', 'PingFang SC', sans-serif">
+  <defs><filter id="paper" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="5" dy="10" stdDeviation="10" flood-color="#3A1020" flood-opacity="0.42"/></filter><filter id="paper-small" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#3A1020" flood-opacity="0.35"/></filter><radialGradient id="lamp" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFE9A6"/><stop offset="0.4" stop-color="#FFC46A" stop-opacity="0.8"/><stop offset="1" stop-color="#FF8A4A" stop-opacity="0"/></radialGradient></defs>
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#FBEFE0" data-pptx-role="background"/>
+  <g id="back-light" data-pptx-role="decoration" data-pptx-bounds="704 112 421 497">
+    <rect x="758" y="112" width="312" height="482" fill="#FFD98C"/>
+    <circle cx="914" cy="398" r="210" fill="url(#lamp)"/>
+  </g>
+  <g id="back-shelf" data-pptx-role="decoration" data-pptx-bounds="760 268 309 279">
+    <rect x="760" y="338" width="308" height="8" fill="#D96A52"/>
+    <rect x="760" y="438" width="308" height="8" fill="#D96A52"/>
+    <rect x="760" y="538" width="308" height="8" fill="#D96A52"/>
+    <path d="M780 272L802 272L802 338L780 338ZM871 278L889 278L889 338L871 338ZM954 280L978 280L978 338L954 338ZM836 368L862 368L862 438L836 438ZM929 374L945 374L945 438L929 438ZM1016 382L1038 382L1038 438L1016 438ZM898 490L920 490L920 538L898 538ZM987 468L1007 468L1007 538L987 538Z" fill="#B14447"/>
+    <path d="M811 284L827 284L827 338L811 338ZM898 290L920 290L920 338L898 338ZM987 268L1007 268L1007 338L987 338ZM780 372L802 372L802 438L780 438ZM954 380L978 380L978 438L954 438ZM836 468L862 468L862 538L836 538ZM929 474L945 474L945 538L929 538ZM1016 482L1038 482L1038 538L1016 538Z" fill="#7A2B40"/>
+    <path d="M836 268L862 268L862 338L836 338ZM1016 282L1038 282L1038 338L1016 338ZM811 384L827 384L827 438L811 438ZM898 390L920 390L920 438L898 438ZM987 368L1007 368L1007 438L987 438ZM780 472L802 472L802 538L780 538ZM871 478L889 478L889 538L871 538ZM954 480L978 480L978 538L954 538Z" fill="#EC9670"/>
+  </g>
+  <g id="back-wall" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720">
+    <path d="M0 0L1280 0L1280 720L0 720ZM764 588L764 268A150 150 0 0 1 1064 268L1064 588Z" fill="#FBEFE0" fill-rule="evenodd" filter="url(#paper)"/>
+    <path d="M676 447L659.6 498L666.8 481L651.8 532L663.8 515L643.9 566L660.8 549L636.1 600L671.3 600L671.3 659.5L680.7 659.5L680.7 600L715.9 600L691.2 549L708.1 566L688.2 515L700.2 532L685.2 481L692.4 498L676 447ZM1164 379L1139.8 454L1150.5 429L1128.3 504L1146.1 479L1116.8 554L1141.7 529L1105.3 604L1157.1 604L1157.1 691.5L1170.9 691.5L1170.9 604L1222.7 604L1186.3 529L1211.2 554L1181.9 479L1199.7 504L1177.5 429L1188.2 454L1164 379ZM1226 455L1209.6 506L1216.8 489L1201.8 540L1213.8 523L1193.9 574L1210.8 557L1186.1 608L1221.3 608L1221.3 667.5L1230.7 667.5L1230.7 608L1265.9 608L1241.2 557L1258.1 574L1238.2 523L1250.2 540L1235.2 489L1242.4 506L1226 455ZM1262 513L1251.4 546L1256 535L1246.3 568L1254.1 557L1241.3 590L1252.2 579L1236.2 612L1259 612L1259 650.5L1265 650.5L1265 612L1287.8 612L1271.8 579L1282.7 590L1269.9 557L1277.7 568L1268 535L1272.6 546L1262 513Z" fill="#F5BE98" filter="url(#paper-small)"/>
+  </g>
+  <g id="back-ground" data-pptx-role="decoration" data-pptx-bounds="0 134 1280 586">
+    <rect x="0" y="588" width="1280" height="132" fill="#F9DCC0"/>
+    <path d="M764 588L1064 588L1004 720L524 720Z" fill="#FFD98C"/>
+    <path d="M1064 588L1064 268C1084 208 1114 148 1168 134L1168 622Z" fill="#B14447" filter="url(#paper)"/>
+    <circle cx="1148" cy="392" r="8" fill="#FFC46A"/>
+  </g>
+  <g id="headline" data-pptx-bounds="64 66 566 316">
+    <text x="64" y="176" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif" font-size="128" font-weight="900" fill="#5A1F33">今晚，</text>
+    <text x="64" y="336" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif" font-size="128" font-weight="900" fill="#5A1F33">留一盏灯</text>
+  </g>
+  <g id="actions" data-pptx-bounds="68 408 233 140">
+    <text x="68" y="436" font-family="Inter, 'Noto Sans SC', 'PingFang SC', sans-serif" font-size="32" font-weight="700" fill="#5A1F33">值一个晚班</text>
+    <text x="68" y="486" font-family="Inter, 'Noto Sans SC', 'PingFang SC', sans-serif" font-size="32" font-weight="700" fill="#5A1F33">带来一本旧书</text>
+    <text x="68" y="536" font-family="Inter, 'Noto Sans SC', 'PingFang SC', sans-serif" font-size="32" font-weight="700" fill="#5A1F33">领一个孩子进门</text>
+  </g>
+</svg>

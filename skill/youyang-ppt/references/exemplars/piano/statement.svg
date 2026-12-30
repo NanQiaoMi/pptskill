@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F6EBDD"/>
+<g id="back-beat" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M0 0L1280 0L1280 720L0 720Z" fill="#F6EBDD"/>
+<path d="M0 632L1280 632L1280 720L0 720Z" fill="#17161A"/>
+<path d="M0 632L1280 632L1280 637L0 637Z" fill="#46434B"/>
+<path d="M947.1 221.3L1072.9 221.3L1150.6 606.1L869.4 606.1Z" fill="#A3542F"/>
+<path d="M1035.9 221.3L1072.9 221.3L1150.6 606.1L1054.4 606.1Z" fill="#7E3D20"/>
+<path d="M969.3 254.6L1050.7 254.6L1095.1 524.7L924.9 524.7Z" fill="#FAF3E4"/>
+<path d="M995.2 480.3L1024.8 480.3L1024.8 484.7L995.2 484.7ZM986 443.3L1034 443.3L1034 447.7L986 447.7ZM995.2 406.3L1024.8 406.3L1024.8 410.7L995.2 410.7ZM986 369.3L1034 369.3L1034 373.7L986 373.7ZM995.2 332.3L1024.8 332.3L1024.8 336.7L995.2 336.7ZM986 295.3L1034 295.3L1034 299.7L986 299.7Z" fill="#B9AD9C"/>
+<path d="M1005.6 515.8L1114.2 208.8L1122.9 211.9L1014.4 518.8Z" fill="#17161A"/>
+<path d="M1059.2 295.1L1111.5 313.6L1088.5 356.4L1050.1 342.9Z" fill="#D8402B"/>
+<path d="M854.6 602.4L1165.4 602.4L1165.4 632L854.6 632Z" fill="#5E2C16"/></g>
+<g id="headline" data-pptx-bounds="57 221 591 220"><text x="60" y="300" font-size="84" font-weight="900" fill="#17161A" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">快慢不要紧，</text>
+<text x="60" y="412" font-size="84" font-weight="900" fill="#17161A" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">要在一个拍上</text></g>
+<g id="detail" data-pptx-bounds="61 452 526 36"><text x="64" y="478" font-size="28" font-weight="700" fill="#17161A" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">每天早上十分钟，对一对今天的拍子</text></g>
+</svg>

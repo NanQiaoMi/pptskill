@@ -1,0 +1,184 @@
+{
+  "name": "湖染纸",
+  "description": "像一本老书的湖染封面：颜色滴在水面上，再用耙子和梳子走出花纹；颜色有多少数就有多大，花纹越整齐事情理得越顺，字只写在书名签和素纸上。",
+  "preset": "marble",
+  "tier": "flagship",
+  "dna_doc": "references/styles/marble.md",
+  "engine": {
+    "visual_style": "vintage-poster",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#F3EAD8",
+    "text": "#17264A",
+    "muted": "#565C6C",
+    "accent": "#B8352A",
+    "surface": "#FBF5E8",
+    "border": "#C9BB9C"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Serif SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 28,
+    "roles": {
+      "display": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.28,
+        "size_px": 96
+      },
+      "heading": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.35,
+        "size_px": 52
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 500,
+        "size_px": 28,
+        "line_height": 1.45
+      },
+      "numeric": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.0,
+        "size_px": 216
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 400,
+        "size_px": 22,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "滴色、人字纹、扇贝纹、漩涡，六种颜色平涂；皮书脊、包角、烫金线和书名签；内容页是素纸；不用渐变、投影、圆角卡片",
+  "image_direction": "One single real object from the material built from flat marbled paper: colours floated on water and combed, six flat inks only - indigo (#17264A), vermilion (#B8352A), ochre (#DE9C3C), teal (#2A7478), cream (#F6EDDC) and pale blue (#8FB4BE) - with crisp edges, on plain warm paper (#F3EAD8), dark red leather (#6B2A22) with thin gold lines only where a book has it, large empty paper around it, no gradients, no gloss, no lettering, not a copy of any historical sheet, not in the manner of any named marbler.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "颜色的面积就是占比，梳过也不变",
+    "梳到哪里，齐到哪里",
+    "一张小样是一个",
+    "字压在花纸上必须垫书名签",
+    "皮面铺满只留给结尾"
+  ],
+  "forbidden": [
+    "禁止把字直接压在花纹上",
+    "禁止颜色面积和标的占比对不上",
+    "禁止渐变、滤镜和扫描的花纸",
+    "禁止一页放两张大花纸，前后对比除外",
+    "禁止整套只用一种花纹，也禁止每页都用",
+    "禁止照抄馆藏湖染纸或任何一位师傅的图样",
+    "禁止正文小于 26px、注脚小于 22px"
+  ],
+  "motion_language": "claude",
+  "reference_images": [],
+  "kit": {
+    "order": 38,
+    "summary": "湖染书封：颜色有多少数就有多大，花纹越整齐事情理得越顺，适合讲构成占比、从乱到有序、书籍出版与文创",
+    "chart": {
+      "context": "#8FB4BE",
+      "context_line": "#2A7478",
+      "context_ramp": [
+        "#DCE6E2",
+        "#C3D6D8",
+        "#A9C5CB",
+        "#8FB4BE"
+      ],
+      "bar_max": 48.0,
+      "rx": 0.0,
+      "focus_size": 36.0,
+      "line_width": 3.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 1.5,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "circle",
+      "link_width": 3
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: flat marbled paper in six inks, combed patterns with crisp edges, plain warm paper around it, dark red leather and thin gold lines only on books, no lettering",
+    "recommend": {
+      "polish": -2,
+      "credit": -0.5,
+      "case-study": 0,
+      "exec-report": -2,
+      "keynote": 1,
+      "few-numbers": 1,
+      "some-data": -0.5,
+      "dense-data": -2.5,
+      "formal": -3,
+      "history": -0.5,
+      "mend": -0.5,
+      "culture": 0.5,
+      "growth": -1,
+      "gala": -0.5,
+      "product-launch": -0.5,
+      "training": -1.5,
+      "tech-talk": -1.5,
+      "pitch": -0.5,
+      "game": -2,
+      "howto": -2.5,
+      "young": -0.5,
+      "school": -1,
+      "community": -0.5,
+      "people": -0.5,
+      "service": -0.5,
+      "process": -0.5,
+      "method": 0,
+      "change": 0.5,
+      "modules": -1.5,
+      "origin": -0.5,
+      "funnel": -0.5,
+      "deviation": -0.5,
+      "nature": -0.5,
+      "single": 0,
+      "rhythm": -0.5,
+      "inward": -0.5,
+      "ranking": -0.5,
+      "vessel": -2,
+      "household": -2,
+      "links": -1.5,
+      "tone-reflective": 0.5,
+      "tone-warm": 0.5,
+      "tone-dramatic": -0.5,
+      "tone-instructional": -1.5,
+      "tone-rigorous": -1,
+      "quotes": 0,
+      "no-images": 1,
+      "concentration": 0.5,
+      "shares": 0.5,
+      "swell": -2,
+      "bookcraft": 6
+    }
+  }
+}

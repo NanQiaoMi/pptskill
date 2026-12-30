@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F2F6F7" />
+<g id="headline" data-pptx-bounds="64 56 1152 96"><text x="64" y="122" font-size="56" font-weight="700" fill="#12324A">越过一条线，就回滚</text></g>
+<g id="limits-diagram" data-pptx-bounds="64 180 1152 340"><path d="M180 305.5L1216 305.5" fill="none" stroke="#12324A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7" />
+<text x="64" y="313.5" font-size="24" font-weight="400" fill="#12324A">发布以前</text>
+<path d="M300 386.5L393.5 440.5L300 494.5L206.5 440.5ZM300 274L354.6 305.5L300 337L245.4 305.5ZM680 386.5L773.5 440.5L680 494.5L586.5 440.5ZM680 274L734.6 305.5L680 337L625.4 305.5ZM1060 386.5L1153.5 440.5L1060 494.5L966.5 440.5ZM1060 350.5L1114.6 382L1060 413.5L1005.4 382Z" fill="#FFFFFF" stroke="#12324A" stroke-width="1.8" stroke-linejoin="round" />
+<path d="M393.5 454L300 508L300 494.5L393.5 440.5ZM354.6 440.5L300 472L300 337L354.6 305.5ZM773.5 454L680 508L680 494.5L773.5 440.5ZM734.6 440.5L680 472L680 337L734.6 305.5ZM1153.5 454L1060 508L1060 494.5L1153.5 440.5ZM1114.6 440.5L1060 472L1060 413.5L1114.6 382Z" fill="#B7CBD6" stroke="#12324A" stroke-width="1.8" stroke-linejoin="round" />
+<path d="M206.5 454L300 508L300 494.5L206.5 440.5ZM245.4 440.5L300 472L300 337L245.4 305.5ZM586.5 454L680 508L680 494.5L586.5 440.5ZM625.4 440.5L680 472L680 337L625.4 305.5ZM966.5 454L1060 508L1060 494.5L966.5 440.5ZM1005.4 440.5L1060 472L1060 413.5L1005.4 382Z" fill="#DDE8ED" stroke="#12324A" stroke-width="1.8" stroke-linejoin="round" />
+<path d="M300 238L354.6 269.5L300 301L245.4 269.5ZM680 238L734.6 269.5L680 301L625.4 269.5ZM1060 314.5L1114.6 346L1060 377.5L1005.4 346Z" fill="#FF8A55" stroke="#12324A" stroke-width="1.8" stroke-linejoin="round" />
+<path d="M354.6 305.5L300 337L300 301L354.6 269.5ZM734.6 305.5L680 337L680 301L734.6 269.5ZM1114.6 382L1060 413.5L1060 377.5L1114.6 346Z" fill="#C4400C" stroke="#12324A" stroke-width="1.8" stroke-linejoin="round" />
+<path d="M245.4 305.5L300 337L300 301L245.4 269.5ZM625.4 305.5L680 337L680 301L625.4 269.5ZM1005.4 382L1060 413.5L1060 377.5L1005.4 346Z" fill="#F2581B" stroke="#12324A" stroke-width="1.8" stroke-linejoin="round" />
+<path d="M428 339.5L428 286.5M808 339.5L808 286.5M1188 271.5L1188 324.5" fill="none" stroke="#F2581B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M428 271.5L437.3 286.5L418.7 286.5ZM808 271.5L817.3 286.5L798.7 286.5ZM1188 339.5L1178.7 324.5L1197.3 324.5Z" fill="#F2581B" /></g>
+<g id="limits" data-pptx-bounds="64 532 1152 104" fill="#12324A" font-weight="700" text-anchor="middle"><text x="300" y="562" font-size="24">错误率</text>
+<text x="300" y="620" font-size="44">+0.5 个百分点</text>
+<text x="680" y="562" font-size="24">P99 延迟</text>
+<text x="680" y="620" font-size="44">+20%</text>
+<text x="1060" y="562" font-size="24">核心转化</text>
+<text x="1060" y="620" font-size="44">−1%</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="64 660 1152 32"><text x="64" y="682" font-size="20" font-weight="400" fill="#12324A">错误率、P99 延迟看上升，核心转化（下单、支付成功率）看下降；图为示意，不按比例</text></g>
+</svg>

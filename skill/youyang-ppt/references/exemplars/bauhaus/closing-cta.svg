@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="ending" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F0ECE2"/>
+<g id="back-slope" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M0 120L960 500L1280 500L1280 720L0 720Z" fill="#F2B81B"/><circle cx="1128" cy="368" r="132" fill="#D8321F"/></g>
+<g id="headline" data-pptx-bounds="40 196 800 444"><g transform="rotate(21.6 56 300)"><text x="56" y="300" font-size="124" font-weight="900" fill="#16161A" letter-spacing="2">轮到你推一把</text></g></g>
+<g id="todo1" data-pptx-bounds="800 48 420 46"><text x="804" y="82" font-size="28" font-weight="700" fill="#16161A">挑一个停了最久的想法</text></g>
+<g id="todo2" data-pptx-bounds="800 96 420 46"><text x="804" y="130" font-size="28" font-weight="700" fill="#16161A">找出挡住它的那道工序</text></g>
+<g id="todo3" data-pptx-bounds="800 144 420 46"><text x="804" y="178" font-size="28" font-weight="700" fill="#16161A">拆成两次，每次十分钟</text></g>
+<g id="subtitle" data-pptx-bounds="760 646 460 50"><text x="1216" y="680" font-size="28" font-weight="700" fill="#16161A" text-anchor="end">下周三之前，推出第一颗</text></g>
+</svg>

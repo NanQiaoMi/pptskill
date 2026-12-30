@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m25-flock-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-27T04:34:13Z",
+      "reviewer": "agent",
+      "notes": "M25 flock 首轮；作者自评，画的时候按截图和自动检查改过",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m25/wt/flock/work/m25/flock/fc/meeting-notes/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "flock/cover-hero",
+        "02_drop": "flock/big-kpi",
+        "03_cause": null,
+        "04_price": "flock/two-column-compare",
+        "05_sync": "flock/big-kpi",
+        "06_todo": null,
+        "07_close": "flock/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "红色的后半句和落单的三只先看到，再看到雁阵"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边和中间都留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给标题后半句和掉队的三只"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "掉了队，要叫回来，一看就懂"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "雁阵与范例流程页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处一眼看出人字"
+            }
+          },
+          "overall_note": "均分 5.00。优势：红色的后半句和落单的三只先看到，再看到雁阵；短板：红色的后半句和落单的三只先看到，再看到雁阵。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红色的后半句和落单的三只先看到，再看到雁阵"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 先看到，再看到群边掉下来的红鸟"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右之间留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三段左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给数字和掉队的九只"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一百只里掉了九只，数得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "群与地面和范例一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "一百只后排数不清，要靠注脚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：9% 先看到，再看到群边掉下来的红鸟；短板：一百只后排数不清，要靠注脚。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 先看到，再看到群边掉下来的红鸟"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "5,400 先看到，两群一大一小"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上面和两边都空得开"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "右边四行说明浮在半空，和两群不对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "72、56、26px，说明后排略小"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红只给少掉的那个数"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一只一百人，群小了一半"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "砖窑和小屋与范例一致，但和打卡没有关系"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处看得清大小"
+            }
+          },
+          "overall_note": "均分 4.75。优势：5,400 先看到，两群一大一小；短板：右边四行说明浮在半空，和两群不对齐。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "5,400 先看到，两群一大一小"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "1.8% 最大，红的却是方案 B，两头都抢"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左边三段字偏满"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四根线等距，字和线没有逐行对上"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "88、56、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给方案 B 和它的位置"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "第四根线才是价格，第一根是方案 B 的位置，要读注脚"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "电线与范例同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处看得清哪根线上有红鸟"
+            }
+          },
+          "overall_note": "均分 4.62。优势：四根线等距，字和线没有逐行对上；短板：1.8% 最大，红的却是方案 B，两头都抢。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.8% 最大，红的却是方案 B，两头都抢"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 最先看到，随后是一片散开的红鸟"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "图文之间留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三段左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给数字和散掉的三十六只"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "上面还排着队，下面全散了，意思直接"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "雁与范例同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：46 最先看到，随后是一片散开的红鸟；短板：46 最先看到，随后是一片散开的红鸟。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 最先看到，随后是一片散开的红鸟"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四人并列，没有特别突出的"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "四格之间宽松"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "两行两列对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、44、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给最急的两个日期"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "四只雁只分得出是四项，和各自的事对应不紧"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例章节页的大雁同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "人名与日期清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：四格之间宽松；短板：四人并列，没有特别突出的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四人并列，没有特别突出的"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "夜色里的浅色鸟群先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边留白足"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有标题后半句是暖色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "散开的又聚成一群，接得上封面"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例结尾同一种夜色"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：夜色里的浅色鸟群先看到；短板：夜色里的浅色鸟群先看到。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "夜色里的浅色鸟群先看到"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.86,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

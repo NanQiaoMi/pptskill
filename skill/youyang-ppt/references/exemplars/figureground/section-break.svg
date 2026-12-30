@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="section" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#9FE0C5"/>
+<g id="back-picture" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><rect x="0" y="0" width="1280" height="720" fill="#0C2A24"/><path d="M868 340L992 340L1100 720L760 720Z" fill="#9FE0C5"/><path d="M758 232C758 137 835 60 930 60C1025 60 1102 137 1102 232C1102 327 1025 404 930 404C835 404 758 327 758 232Z" fill="#9FE0C5"/></g>
+<g id="headline" data-pptx-bounds="56 290 640 190"><text x="60" y="424" font-size="150" font-weight="900" fill="#9FE0C5">先找对人</text></g>
+<g id="sub" data-pptx-bounds="60 480.5 600 42"><text x="68" y="506" font-size="30" font-weight="700" fill="#9FE0C5">开锁容易，合伙的人难找</text></g>
+</svg>

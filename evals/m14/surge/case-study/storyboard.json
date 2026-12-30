@@ -1,0 +1,636 @@
+{
+  "deck": "m19-surge-case-study",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "claude",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "旺季又要来了，禾川把拣货错误率降到了千分之一。",
+      "content_units": [
+        "u01"
+      ],
+      "fit_reason": "一道大浪从左边压过来，货船正迎上去。",
+      "content": {
+        "headline": "旺季那道浪，又要来了",
+        "support": [
+          "禾川物流怎样把错误率降到千分之一"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "subtitle"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default",
+        "why": "开场"
+      },
+      "notes": "每年双十一都是一道浪。今天讲一家仓库怎么扛过去的。",
+      "copy": {
+        "headline": "旺季那道浪，又要来了",
+        "hero": "又要来了",
+        "support": [
+          "禾川物流怎样把错误率降到千分之一"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "又要来了",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一道大浪从左边压过来，货船正迎上去"
+      }
+    },
+    {
+      "id": "02_fleet",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "禾川运营 6 座仓库、18 万平方米，日均出库 9 万单。",
+      "content_units": [
+        "u02"
+      ],
+      "fit_reason": "六条货船排成一队，一条是一座仓库。",
+      "content": {
+        "headline": "一天从这里出库 9 万单",
+        "support": [
+          "6 座仓库，18 万平方米",
+          "120 余家电商品牌；一条船是一座仓"
+        ]
+      },
+      "hierarchy": [
+        "number",
+        "fleet-diagram",
+        "headline",
+        "support"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "number",
+            "role": "hero"
+          },
+          {
+            "id": "fleet-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "headline",
+            "role": "supporting"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "浪先放一边，看看这支船队"
+      },
+      "notes": "先对照一下规模，看和你们像不像。",
+      "copy": {
+        "headline": "一天从这里出库 9 万单",
+        "hero": "9 万单",
+        "support": [
+          "6 座仓库，18 万平方米",
+          "120 余家电商品牌；一条船是一座仓"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "9 万单",
+        "feeling": "权威",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "六条货船排成一队，一条是一座仓库"
+      }
+    },
+    {
+      "id": "03_leaving",
+      "role": "content",
+      "archetype": "callout-focus",
+      "message": "双十一错误率 1.2%，退换货成本超过 340 万元，3 家品牌提出终止合作。",
+      "content_units": [
+        "u03",
+        "u04"
+      ],
+      "fit_reason": "天黑下来，三条船掉头开走。",
+      "content": {
+        "headline": "3 家品牌，提出终止合作",
+        "support": [
+          "340 万元，那一季的退换货成本，还不止",
+          "双十一，每 1,000 单错发 12 单"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "leaving-diagram",
+        "cost",
+        "note"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "leaving-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "cost",
+            "role": "supporting"
+          },
+          {
+            "id": "note",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "天黑下来，说代价"
+      },
+      "notes": "钱是一方面，更疼的是三家品牌要走。错误率 1.2%，就是一千单里错十二单。",
+      "copy": {
+        "headline": "3 家品牌，提出终止合作",
+        "hero": "终止合作",
+        "support": [
+          "340 万元，那一季的退换货成本，还不止",
+          "双十一，每 1,000 单错发 12 单"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "终止合作",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "天黑下来，三条船掉头开走"
+      }
+    },
+    {
+      "id": "04_leaks",
+      "role": "content",
+      "archetype": "three-pillar",
+      "message": "三个根源：纸质拣货单、临时工占比超 60%、相似 SKU 相邻。",
+      "content_units": [
+        "u07",
+        "u06"
+      ],
+      "fit_reason": "船底三个洞，货从洞里漏出去。",
+      "content": {
+        "headline": "错发的货，从三处漏出去",
+        "support": [
+          "纸质拣货单：靠记忆找库位",
+          "临时工超过 60%：培训只有半天",
+          "相似 SKU 相邻：同款不同色，极易拿错"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "hull-diagram",
+        "item1",
+        "item2",
+        "item3"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "hull-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "item1",
+            "role": "supporting"
+          },
+          {
+            "id": "item2",
+            "role": "supporting"
+          },
+          {
+            "id": "item3",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "停下来看船底"
+      },
+      "notes": "平时漏一点看不出来，旺季一起漏。",
+      "copy": {
+        "headline": "错发的货，从三处漏出去",
+        "hero": "三处漏出去",
+        "support": [
+          "纸质拣货单：靠记忆找库位",
+          "临时工超过 60%：培训只有半天",
+          "相似 SKU 相邻：同款不同色，极易拿错"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "三处漏出去",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "船底三个洞，货从洞里漏出去"
+      }
+    },
+    {
+      "id": "05_patched",
+      "role": "content",
+      "archetype": "three-pillar",
+      "message": "灯光拣选、扫码复核、相似 SKU 分区；一期 2 座仓库 6 周，二期全部 6 座 10 周。",
+      "content_units": [
+        "u09",
+        "u10",
+        "u08"
+      ],
+      "fit_reason": "还是那条船，三个洞钉上了红色的补板。",
+      "content": {
+        "headline": "三处漏洞，一处一处补上",
+        "support": [
+          "灯光拣选：库位亮灯，按灯取货",
+          "扫码复核：SKU 不符，立即报警",
+          "相似 SKU 分区：至少隔开两个货位",
+          "一期 2 座仓库，6 周；二期推广到全部 6 座，10 周"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "hull-diagram",
+        "item1",
+        "item2",
+        "item3",
+        "phases"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "hull-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "item1",
+            "role": "supporting"
+          },
+          {
+            "id": "item2",
+            "role": "supporting"
+          },
+          {
+            "id": "item3",
+            "role": "supporting"
+          },
+          {
+            "id": "phases",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "同一条船，补上了"
+      },
+      "notes": "一处对一处。先在两座仓试了六周，再推到全部。",
+      "copy": {
+        "headline": "三处漏洞，一处一处补上",
+        "hero": "一处一处补上",
+        "support": [
+          "灯光拣选：库位亮灯，按灯取货",
+          "扫码复核：SKU 不符，立即报警",
+          "相似 SKU 分区：至少隔开两个货位",
+          "一期 2 座仓库，6 周；二期推广到全部 6 座，10 周"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "一处一处补上",
+        "feeling": "释然",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "还是那条船，三个洞钉上了红色的补板"
+      }
+    },
+    {
+      "id": "06_adrift",
+      "role": "content",
+      "archetype": "two-column-compare",
+      "message": "拣货错误率 1.2% → 0.1%。",
+      "content_units": [
+        "u11"
+      ],
+      "fit_reason": "左边海里漂着十二箱，右边只漂着一箱。",
+      "content": {
+        "headline": "每 1,000 单，从错 12 单到错 1 单",
+        "support": [
+          "改造前 1.2%",
+          "改造后 0.1%",
+          "2026 年 6–9 月，对比上年同期"
+        ]
+      },
+      "hierarchy": [
+        "after",
+        "headline",
+        "before",
+        "before-diagram",
+        "after-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "after",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "before",
+            "role": "supporting"
+          },
+          {
+            "id": "before-diagram",
+            "role": "supporting"
+          },
+          {
+            "id": "after-diagram",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "回到海面，数一数"
+      },
+      "notes": "左边十二箱，右边一箱，都可以数。",
+      "copy": {
+        "headline": "每 1,000 单，从错 12 单到错 1 单",
+        "hero": "0.1%",
+        "support": [
+          "改造前 1.2%",
+          "改造后 0.1%",
+          "2026 年 6–9 月，对比上年同期"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "0.1%",
+        "feeling": "释然",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "左边海里漂着十二箱，右边只漂着一箱"
+      },
+      "derived": [
+        {
+          "value": "1",
+          "expr": "1000 * 0.1 / 100",
+          "from": [
+            "u11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "07_waves",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "人均每小时 85 → 132 件，培训 4 小时 → 40 分钟，退换货成本 340 万 → 46 万。",
+      "content_units": [
+        "u11"
+      ],
+      "fit_reason": "两道浪同一把尺：340 和 46。",
+      "content": {
+        "headline": "退换货成本，从一道大浪变成一道小浪",
+        "support": [
+          "340 万元 → 46 万元，季度退换货成本",
+          "85 → 132 件，人均每小时拣货",
+          "4 小时 → 40 分钟，新人上岗培训"
+        ]
+      },
+      "hierarchy": [
+        "after",
+        "big-diagram",
+        "small-diagram",
+        "headline",
+        "before",
+        "gains"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "after",
+            "role": "hero"
+          },
+          {
+            "id": "big-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "small-diagram",
+            "role": "supporting"
+          },
+          {
+            "id": "headline",
+            "role": "supporting"
+          },
+          {
+            "id": "before",
+            "role": "supporting"
+          },
+          {
+            "id": "gains",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "把省下的钱画成浪"
+      },
+      "notes": "两道浪是按同一把尺画的。快了，也省了，可以套进你们自己的数去算。",
+      "copy": {
+        "headline": "退换货成本，从一道大浪变成一道小浪",
+        "hero": "46 万元",
+        "support": [
+          "340 万元 → 46 万元，季度退换货成本",
+          "85 → 132 件，人均每小时拣货",
+          "4 小时 → 40 分钟，新人上岗培训"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "46 万元",
+        "feeling": "震撼",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "两道浪同一把尺：340 和 46"
+      }
+    },
+    {
+      "id": "08_quote",
+      "role": "content",
+      "archetype": "pull-quote",
+      "message": "周岚：现在新人第一天下午就能上岗。",
+      "content_units": [
+        "u12"
+      ],
+      "fit_reason": "风平浪静，一船货稳稳开着。",
+      "content": {
+        "headline": "现在新人第一天下午就能上岗",
+        "support": [
+          "周岚，禾川物流运营总监"
+        ]
+      },
+      "hierarchy": [
+        "quote",
+        "boat-diagram",
+        "speaker"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "quote",
+            "role": "hero"
+          },
+          {
+            "id": "boat-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "speaker",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default",
+        "why": "风停了，听人说一句"
+      },
+      "notes": "这句话请慢一点讲。旺季招临时工，最怕的就是教不会。",
+      "copy": {
+        "headline": "现在新人第一天下午就能上岗",
+        "hero": "下午就能上岗",
+        "support": [
+          "周岚，禾川物流运营总监"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "下午就能上岗",
+        "feeling": "温暖",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "风平浪静，一船货稳稳开着"
+      }
+    },
+    {
+      "id": "09_closing",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "3 家欲终止合作的品牌中 2 家已续约；2027 年接入退货入库。",
+      "content_units": [
+        "u13",
+        "u14"
+      ],
+      "fit_reason": "两条船靠了岸，第三条还在天边。",
+      "content": {
+        "headline": "三家要走，两家留下",
+        "support": [
+          "两家已续约，靠了岸；一家还在远处",
+          "2027 年，把同一套系统接入退货入库流程"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "subtitle"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default",
+        "why": "靠岸收尾"
+      },
+      "notes": "三家里两家留下来了。下一步是退货入库，也欢迎带着你们的数来聊。",
+      "copy": {
+        "headline": "三家要走，两家留下",
+        "hero": "两家留下",
+        "support": [
+          "两家已续约，靠了岸；一家还在远处",
+          "2027 年，把同一套系统接入退货入库流程"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "两家留下",
+        "feeling": "温暖",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "两条船靠了岸，第三条还在天边"
+      }
+    }
+  ]
+}

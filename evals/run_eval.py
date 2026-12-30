@@ -36,7 +36,7 @@ from typing import Any, Iterable
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CASES_DIR = REPO_ROOT / "evals" / "cases"
-SCRIPTS_DIR = REPO_ROOT / "skill" / "deck-designer" / "scripts"
+SCRIPTS_DIR = REPO_ROOT / "skill" / "youyang-ppt" / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
@@ -52,7 +52,7 @@ FROZEN_OPTIONAL = (
     "validation/deck_lint.json",
 )
 
-_NUMBER_RE = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s*(%|％)?")
+_NUMBER_RE = re.compile(r"(?<![A-Za-z0-9_.])(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s*(%|％)?")
 _PAGE_NUMBER_RE = re.compile(r"\b\d{1,2}\s*/\s*\d{1,2}\b")
 _CJK_RE = re.compile(r"[㐀-䶿一-鿿]")
 _OUTLINE_PAGE_RE = re.compile(r"^##\s+(\d+)\s+(.+?)(?:\s*[｜|]\s*(anchor|breathing|dense))?\s*$")
@@ -695,4 +695,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    import host
+
+    host.use_utf8_stdio()
     raise SystemExit(main())

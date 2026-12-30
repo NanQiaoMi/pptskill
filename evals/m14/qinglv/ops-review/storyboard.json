@@ -1,0 +1,635 @@
+{
+  "deck": "m15-qinglan",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "claude",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "营收在增长，但最大的堂食渠道在下滑。",
+      "content_units": [
+        "u01",
+        "u03"
+      ],
+      "fit_reason": "一座青山在长高，旁边赭石色的山还秃着。",
+      "content": {
+        "headline": "营收在涨，堂食在掉",
+        "support": [
+          "青岚咖啡 · 2026 年第三季度经营复盘"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "kicker"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "kicker",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "先给结论：总量增长，结构有问题。",
+      "copy": {
+        "headline": "营收在涨，堂食在掉",
+        "hero": "营收在涨，堂食在掉",
+        "support": [
+          "青岚咖啡 · 2026 年第三季度经营复盘"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "营收在涨，堂食在掉",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一座青山在长高，旁边赭石色的山还秃着"
+      }
+    },
+    {
+      "id": "02_revenue",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "第三季度营收 1.86 亿元，同比增长 14.2%，完成目标的 90.7%。",
+      "content_units": [
+        "u02"
+      ],
+      "fit_reason": "山顶离目标线还差一截，差的就是没完成的那部分。",
+      "content": {
+        "headline": "营收 1.86 亿元，离目标差一成",
+        "support": [
+          "第三季度总营收，同比增长 14.2%",
+          "目标完成率 90.7%",
+          "目标 2.05 亿元"
+        ]
+      },
+      "hierarchy": [
+        "metric",
+        "headline",
+        "target-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "target-diagram",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "原文另有一处写同比 12.5%，与正文 14.2% 不一致，这里用 14.2%，请财务确认。",
+      "copy": {
+        "headline": "营收 1.86 亿元，离目标差一成",
+        "hero": "1.86",
+        "support": [
+          "第三季度总营收，同比增长 14.2%",
+          "目标完成率 90.7%",
+          "目标 2.05 亿元"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "1.86",
+        "feeling": "权威",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "山顶离目标线还差一截，差的就是没完成的那部分"
+      }
+    },
+    {
+      "id": "03_channels",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "堂食仍最大但同比下降，外卖和小程序自提快速增长。",
+      "content_units": [
+        "u05",
+        "u06"
+      ],
+      "fit_reason": "四条渠道是四座山，最高的那座秃了。",
+      "content": {
+        "headline": "最大的渠道在掉，涨的是外卖和小程序",
+        "support": [
+          "外卖占比，首次过三分之一"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "channels-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "channels-diagram",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "堂食 8,120 万元，下降 6.8%；外卖 6,350 万元，增长 31.5%。外卖毛利率比堂食低 7 个百分点。",
+      "copy": {
+        "headline": "最大的渠道在掉，涨的是外卖和小程序",
+        "hero": "34.1%",
+        "support": [
+          "外卖占比，首次过三分之一"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "34.1%",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "四条渠道是四座山，最高的那座秃了"
+      }
+    },
+    {
+      "id": "04_stores",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "末位 38 家直营店日均 146 杯，不到全网平均的一半，合计亏损 1,240 万元。",
+      "content_units": [
+        "u10",
+        "u11"
+      ],
+      "fit_reason": "三十八座秃山，没有一座够得到平均线的一半。",
+      "content": {
+        "headline": "末位 38 家店，一天只卖 146 杯",
+        "support": [
+          "万元，这 38 家合计亏损",
+          "全网平均 312 杯",
+          "全部是直营店，29 家开在写字楼底商，工作日午后客流断档"
+        ]
+      },
+      "hierarchy": [
+        "loss",
+        "headline",
+        "stores-diagram",
+        "support"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "loss",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "stores-diagram",
+            "role": "supporting"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "这些亏损抵消了一部分增长。",
+      "copy": {
+        "headline": "末位 38 家店，一天只卖 146 杯",
+        "hero": "1,240",
+        "support": [
+          "万元，这 38 家合计亏损",
+          "全网平均 312 杯",
+          "全部是直营店，29 家开在写字楼底商，工作日午后客流断档"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "1,240",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "三十八座秃山，没有一座够得到平均线的一半"
+      }
+    },
+    {
+      "id": "05_repeat",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "30 天复购率从 34% 降到 29%，首要原因是新品太少。",
+      "content_units": [
+        "u13",
+        "u14"
+      ],
+      "fit_reason": "回头客是一条河，流到右边变窄，露出干掉的河床。",
+      "content": {
+        "headline": "回头客少了，三成四降到两成九",
+        "support": [
+          "34%",
+          "上季度 30 天复购率",
+          "本季度，近两年最低",
+          "41% 说新品太少",
+          "27% 说排队时间长",
+          "19% 说优惠变少"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "from",
+        "to",
+        "repeat-diagram",
+        "reason1",
+        "reason2",
+        "reason3"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "from",
+            "role": "secondary"
+          },
+          {
+            "id": "to",
+            "role": "supporting"
+          },
+          {
+            "id": "repeat-diagram",
+            "role": "supporting"
+          },
+          {
+            "id": "reason1",
+            "role": "supporting"
+          },
+          {
+            "id": "reason2",
+            "role": "supporting"
+          },
+          {
+            "id": "reason3",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "调研原因按提到的比例排。",
+      "copy": {
+        "headline": "回头客少了，三成四降到两成九",
+        "hero": "29%",
+        "support": [
+          "34%",
+          "上季度 30 天复购率",
+          "本季度，近两年最低",
+          "41% 说新品太少",
+          "27% 说排队时间长",
+          "19% 说优惠变少"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "29%",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "回头客是一条河，流到右边变窄，露出干掉的河床"
+      }
+    },
+    {
+      "id": "06_cost",
+      "role": "content",
+      "archetype": "two-column-compare",
+      "message": "咖啡豆涨价 22%，人力成本占比降到 23.1%。",
+      "content_units": [
+        "u15",
+        "u16"
+      ],
+      "fit_reason": "山高就是成本：左边今年更高、更秃，右边现在矮下来、变绿。",
+      "content": {
+        "headline": "豆子贵了，人力省回来一点",
+        "support": [
+          "咖啡豆采购单价，同比",
+          "每杯原料成本多 1.3 元",
+          "24.5% → 23.1%",
+          "人力成本占营收的比例",
+          "排班系统上线以后降下来的"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "beans",
+        "labour",
+        "cost-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "beans",
+            "role": "secondary"
+          },
+          {
+            "id": "labour",
+            "role": "supporting"
+          },
+          {
+            "id": "cost-diagram",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "成本一涨一降，单列一页。",
+      "copy": {
+        "headline": "豆子贵了，人力省回来一点",
+        "hero": "+22%",
+        "support": [
+          "咖啡豆采购单价，同比",
+          "每杯原料成本多 1.3 元",
+          "24.5% → 23.1%",
+          "人力成本占营收的比例",
+          "排班系统上线以后降下来的"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "+22%",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "山高就是成本：左边今年更高、更秃，右边现在矮下来、变绿"
+      }
+    },
+    {
+      "id": "07_plan38",
+      "role": "content",
+      "archetype": "process-flow",
+      "message": "38 家店：17 家改小店型，12 家迁址，9 家关闭，预计第四季度减亏 600 万元。",
+      "content_units": [
+        "u17"
+      ],
+      "fit_reason": "刚才的三十八座秃山，二十九座长出绿色，九座成了空地。",
+      "content": {
+        "headline": "三项行动，先改造 38 家低效门店",
+        "support": [
+          "万元",
+          "第四季度预计减亏",
+          "17 家 改成“自提 + 外卖”小店",
+          "12 家 换个地方重开",
+          "9 家 关掉"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "plan-diagram",
+        "go1",
+        "go2",
+        "go3",
+        "support"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "plan-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "go1",
+            "role": "supporting"
+          },
+          {
+            "id": "go2",
+            "role": "supporting"
+          },
+          {
+            "id": "go3",
+            "role": "supporting"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "先讲这 38 家怎么处理。",
+      "copy": {
+        "headline": "三项行动，先改造 38 家低效门店",
+        "hero": "600",
+        "support": [
+          "万元",
+          "第四季度预计减亏",
+          "17 家 改成“自提 + 外卖”小店",
+          "12 家 换个地方重开",
+          "9 家 关掉"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "600",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "刚才的三十八座秃山，二十九座长出绿色，九座成了空地"
+      }
+    },
+    {
+      "id": "08_two",
+      "role": "content",
+      "archetype": "two-column-compare",
+      "message": "复购率目标回到 33%，外卖佣金率从 18% 谈到 15%。",
+      "content_units": [
+        "u17",
+        "u07"
+      ],
+      "fit_reason": "回头客的清水要变宽，佣金的浑水要变窄。",
+      "content": {
+        "headline": "另外两项：上新拉复购，重谈外卖佣金",
+        "support": [
+          "30 天复购率，目标",
+          "每两周上新一款季节饮品",
+          "18 → 15%",
+          "外卖平台佣金率，目标",
+          "与两家平台重谈，引导用户改自提"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "repeat",
+        "repeat-diagram",
+        "fee",
+        "fee-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "repeat",
+            "role": "secondary"
+          },
+          {
+            "id": "repeat-diagram",
+            "role": "supporting"
+          },
+          {
+            "id": "fee",
+            "role": "supporting"
+          },
+          {
+            "id": "fee-diagram",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "同一比例画，方便比较。",
+      "copy": {
+        "headline": "另外两项：上新拉复购，重谈外卖佣金",
+        "hero": "29 → 33%",
+        "support": [
+          "30 天复购率，目标",
+          "每两周上新一款季节饮品",
+          "18 → 15%",
+          "外卖平台佣金率，目标",
+          "与两家平台重谈，引导用户改自提"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "29 → 33%",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "回头客的清水要变宽，佣金的浑水要变窄"
+      }
+    },
+    {
+      "id": "09_decision",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "请董事会批准暂停新开直营门店与 2,800 万元改造预算。",
+      "content_units": [
+        "u18",
+        "u04"
+      ],
+      "fit_reason": "秃山都绿了，河面变宽变清。",
+      "content": {
+        "headline": "请董事会定两件事",
+        "support": [
+          "第四季度暂停新开直营门店",
+          "批准 2,800 万元门店改造预算"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "ask1",
+        "ask2"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "ask1",
+            "role": "secondary"
+          },
+          {
+            "id": "ask2",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "停下来等讨论。",
+      "copy": {
+        "headline": "请董事会定两件事",
+        "hero": "请董事会定两件事",
+        "support": [
+          "第四季度暂停新开直营门店",
+          "批准 2,800 万元门店改造预算"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "请董事会定两件事",
+        "feeling": "权威",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "秃山都绿了，河面变宽变清"
+      }
+    }
+  ]
+}

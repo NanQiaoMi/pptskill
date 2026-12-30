@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://youyang-ppt.local/schemas/brief.schema.json",
+  "title": "Deck Designer Brief",
+  "description": "Interview result that fixes audience, constraints, delivery, and language before narrative design.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "purpose",
+    "audience",
+    "duration_min",
+    "slide_count",
+    "tone",
+    "must_keep",
+    "brand",
+    "delivery",
+    "language"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "notes": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "audience": {
+      "type": "string",
+      "minLength": 1
+    },
+    "duration_min": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "slide_count": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max"],
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "tone": {
+      "type": "string",
+      "minLength": 1
+    },
+    "must_keep": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["colors", "fonts", "logo"],
+      "properties": {
+        "colors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#[0-9A-F]{6}$"
+          }
+        },
+        "fonts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "logo": {
+          "type": ["string", "null"]
+        },
+        "logo_reverse": {
+          "type": ["string", "null"],
+          "description": "The light version of the logo, for dark pages"
+        }
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "software"],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["presenter", "reading", "self-running", "video"]
+        },
+        "software": {
+          "type": "string",
+          "minLength": 1,
+          "examples": [
+            "PowerPoint 365",
+            "PowerPoint 2019+",
+            "Keynote",
+            "WPS",
+            "Other"
+          ]
+        },
+        "venue": {
+          "type": "string",
+          "enum": ["screen", "room", "hall"],
+          "description": "Where the audience reads it: screen = own laptop (default), room = projected in a meeting room, hall = a large hall. room and hall raise the smallest type size that deck_lint accepts."
+        }
+      }
+    },
+    "imagery": {
+      "type": "string",
+      "enum": ["auto", "photo-only", "none"],
+      "description": "The user's choice about generated images: auto = photos and transparent assets where they help; photo-only = no decorative cutouts; none = vector only. Setting it turns on the asset lint rules."
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+      "examples": ["zh-CN", "en-US"]
+    }
+  }
+}

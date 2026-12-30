@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Source Serif 4', 'Noto Serif SC', 'SimSun', serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0F3B34"/>
+<g id="headline" data-pptx-bounds="140 48 1000 80"><text x="641.5" y="104" font-size="54" font-weight="900" fill="#F6EAD0" text-anchor="middle" letter-spacing="3">钱多半花在看不见的地方</text></g>
+<g id="back-ground" data-pptx-role="decoration" data-pptx-bounds="0 334 1280 386"><path d="M0 334L1280 334L1280 720L0 720Z" fill="#082621"/>
+<path d="M0 331L1280 331L1280 337L0 337Z" fill="#F6EAD0"/></g>
+<g id="above-diagram" data-pptx-bounds="430 156 420 174"><path d="M440 291.2L840 291.2L840 334L440 334ZM490 248.5L790 248.5L790 334L490 334ZM540 205.8L740 205.8L740 334L540 334ZM590 163L690 163L690 334L590 334Z" fill="#558C7B"/>
+<path d="M617 175L620 175L620 331L617 331ZM660 175L663 175L663 331L660 331ZM563 217.8L566 217.8L566 331L563 331ZM714 217.8L717 217.8L717 331L714 331ZM513 260.5L516 260.5L516 331L513 331ZM764 260.5L767 260.5L767 331L764 331ZM465 303.2L468 303.2L468 331L465 331ZM812 303.2L815 303.2L815 331L812 331Z" fill="#0F3B34"/></g>
+<g id="below-diagram" data-pptx-bounds="430 338 420 278"><path d="M440 334L840 334L840 403.8L440 403.8ZM490 334L790 334L790 473.5L490 473.5ZM540 334L740 334L740 543.2L540 543.2ZM590 334L690 334L690 613L590 613Z" fill="#DDB25A"/>
+<path d="M617 337L620 337L620 601L617 601ZM660 337L663 337L663 601L660 601ZM563 337L566 337L566 531.2L563 531.2ZM714 337L717 337L717 531.2L714 531.2ZM513 337L516 337L516 461.5L513 461.5ZM764 337L767 337L767 461.5L764 461.5ZM465 337L468 337L468 391.8L465 391.8ZM812 337L815 337L815 391.8L812 391.8Z" fill="#082621"/></g>
+<g id="above" data-pptx-bounds="80 180 344 146"><text x="84" y="252" font-size="80" font-weight="900" fill="#F6EAD0">1,900<tspan font-size="26" dx="10">万元</tspan></text>
+<text x="84" y="304" font-size="26" font-weight="700" fill="#F6EAD0">幕布、座椅和外墙</text></g>
+<g id="below" data-pptx-bounds="872 374 350 146"><text x="876" y="446" font-size="80" font-weight="900" fill="#F6EAD0">3,100<tspan font-size="26" dx="10">万元</tspan></text>
+<text x="876" y="498" font-size="26" font-weight="700" fill="#F6EAD0">消防、管线和地基</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="140 672 1000 32"><text x="640" y="694" font-size="20" font-weight="700" fill="#F6EAD0" text-anchor="middle">地上地下两段的高度按金额画；虚构示例</text></g>
+</svg>

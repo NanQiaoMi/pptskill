@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "deck": "m19-surge-case-study",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-26T08:29:10Z",
+      "reviewer": "agent",
+      "notes": "M22 surge 首轮；作者自评，打分前按截图和自动检查改过第 1、2、3、6、7、8 页",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m22/wn/case-study/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "surge/cover-hero",
+        "02_fleet": "surge/big-kpi",
+        "03_leaving": null,
+        "04_leaks": null,
+        "05_patched": null,
+        "06_adrift": "surge/two-column-compare",
+        "07_waves": "surge/data-spotlight",
+        "08_quote": null,
+        "09_closing": "surge/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "大浪和标题同时到位"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右边天空和浪窝都空着"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与副标题左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "80px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只在船上"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "浪尖停在标题旁边，说的就是旺季"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "浪、船与范例同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处一眼看出是浪"
+            }
+          },
+          "overall_note": "均分 5.00。优势：大浪和标题同时到位；短板：大浪和标题同时到位。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "大浪和标题同时到位"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_fleet": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "红色的 9 最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上半页空，船队在下面"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "数字在左、说明在右，两块左边没有共用的线"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "200、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只给数字和船"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "六条船就是六座仓库"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "条纹与封面一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：红色的 9 最先看到；短板：上半页空，船队在下面。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红色的 9 最先看到"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_leaving": {
+          "archetype": "callout-focus",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "“提出终止合作”最大"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左下和右上都空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三段文字左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92、64、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "整套里最暗的一页"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "三条船越走越小"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "海面与封面一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：“提出终止合作”最大；短板：“提出终止合作”最大。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "“提出终止合作”最大"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_leaks": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "船底三个洞最醒目"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "天空空着"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "船不在正中，三栏字居中"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、40、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只描洞口"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "货从洞里漏出去，一个洞对一个原因"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与对比页同一条船"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：船底三个洞最醒目；短板：船不在正中，三栏字居中。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "船底三个洞最醒目"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_patched": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "三块红板最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "底部四行字略满"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "船不在正中，三栏字居中"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、40、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只给补板"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "还是那条船，三处都补上了"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与上一页完全对应"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "底部的分期说明后排略小"
+            }
+          },
+          "overall_note": "均分 4.62。优势：三块红板最先看到；短板：底部四行字略满。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三块红板最先看到"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_adrift": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "0.1% 最大"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右边的海几乎全空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "左右两半同起点、同大小"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "116、88、56px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只给改造后"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "十二箱对一箱，可以数"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "箱子与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：0.1% 最大；短板：0.1% 最大。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "0.1% 最大"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_waves": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "大浪和 46 万元先看到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右上两组数和标题之间略紧"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "数字对着各自的浪"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "64、48、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只给提速那一项"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "两道浪同一把尺"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "浪与封面一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "小浪在远处很小，这正是要说的"
+            }
+          },
+          "overall_note": "均分 4.75。优势：大浪和 46 万元先看到；短板：右上两组数和标题之间略紧。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "大浪和 46 万元先看到"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_quote": {
+          "archetype": "pull-quote",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "引语最大"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "中间留白够"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "两行引语与署名左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "76px 两行，署名 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只在船和署名"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "风平浪静，船稳稳开着"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "船与封面一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：引语最大；短板：引语最大。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "引语最大"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_closing": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题最大"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "天空开阔"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与两行说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "88、30、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "朝霞只用这一次"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "两条船靠岸，一条还在天边"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "船与前面一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题最大；短板：标题最大。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题最大"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 9,
+        "passing_slides": 9,
+        "failing_slides": 0,
+        "deck_avg": 4.89,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

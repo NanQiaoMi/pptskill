@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F8C6D2"/>
+<g id="day-diagram" data-pptx-bounds="20 24 1240 640">
+    <path d="M386.6 208.8L1141.1 208.8L1051.1 118.8L386.6 118.8Z" fill="#0B5A3E"/>
+    <path d="M1051.1 118.8L1051.1 310.2L1141.1 220.2L1141.1 208.8Z" fill="#083F2C"/>
+    <path d="M1141.1 220.2L228.9 220.2L138.9 310.2L1051.1 310.2Z" fill="#0B5A3E"/>
+    <path d="M138.9 310.2L138.9 321.5L228.9 411.5L228.9 220.2Z" fill="#083F2C"/>
+    <path d="M228.9 411.5L634.3 411.5L544.3 321.5L138.9 321.5Z" fill="#0B5A3E"/>
+    <path d="M544.3 321.5L544.3 569.2L634.3 569.2L634.3 411.5Z" fill="#F2592C"/>
+    <text x="718.8" y="176" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="34" font-weight="900" fill="#FFFFFF" text-anchor="middle">睡觉 7 小时</text>
+    <text x="1157.1" y="226.7" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="34" font-weight="900" fill="#062A1E" text-anchor="start">路上 1</text>
+    <text x="640" y="277.4" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="34" font-weight="900" fill="#FFFFFF" text-anchor="middle">上班 9 小时</text>
+    <text x="122.9" y="328.1" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="34" font-weight="900" fill="#062A1E" text-anchor="end">路上 1</text>
+    <text x="386.6" y="378.7" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="34" font-weight="900" fill="#FFFFFF" text-anchor="middle">看手机 4 小时</text>
+  <text x="1216" y="560" font-size="64" font-weight="900" fill="#062A1E" text-anchor="end">一天折到最后，</text><text x="1216" y="640" font-size="64" font-weight="900" fill="#062A1E" text-anchor="end">自己只剩两小时</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="60 670 560 34"><text x="64" y="694" font-size="20" font-weight="500" fill="#062A1E">带子长度按小时画，合计 24 小时；虚构示例</text></g>
+</svg>

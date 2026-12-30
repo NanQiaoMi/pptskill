@@ -1,0 +1,34 @@
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'PingFang SC', sans-serif">
+  <defs><filter id="paper" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="5" dy="10" stdDeviation="10" flood-color="#3A1020" flood-opacity="0.42"/></filter><filter id="paper-small" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#3A1020" flood-opacity="0.35"/></filter><radialGradient id="lamp" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFE9A6"/><stop offset="0.4" stop-color="#FFC46A" stop-opacity="0.8"/><stop offset="1" stop-color="#FF8A4A" stop-opacity="0"/></radialGradient></defs>
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#FBEFE0" data-pptx-role="background"/>
+  <g id="back-glow" data-pptx-role="decoration" data-pptx-bounds="516 138 601 582">
+    <circle cx="816" cy="438" r="300" fill="url(#lamp)"/>
+  </g>
+  <g id="back-book" data-pptx-role="decoration" data-pptx-bounds="364 268 897 425">
+    <path d="M364 668L432 542L1192 542L1260 668L832 692L792 692Z" fill="#B14447" filter="url(#paper)"/>
+    <path d="M812.0 661.0C742.0 615.0 582.0 609.0 394.0 653.0L456.0 537.0C582.0 495.0 742.0 501.0 812.0 549.0Z" fill="#EC9670" filter="url(#paper-small)"/>
+    <path d="M812.0 661.0C882.0 615.0 1042.0 609.0 1230.0 653.0L1168.0 537.0C1042.0 495.0 882.0 501.0 812.0 549.0Z" fill="#EC9670" filter="url(#paper-small)"/>
+    <path d="M812.0 650.0C742.0 604.0 582.0 598.0 390.0 642.0L452.0 526.0C582.0 484.0 742.0 490.0 812.0 538.0Z" fill="#F5BE98" filter="url(#paper-small)"/>
+    <path d="M812.0 650.0C882.0 604.0 1042.0 598.0 1234.0 642.0L1172.0 526.0C1042.0 484.0 882.0 490.0 812.0 538.0Z" fill="#F5BE98" filter="url(#paper-small)"/>
+    <path d="M812.0 639.0C742.0 593.0 582.0 587.0 386.0 631.0L448.0 515.0C582.0 473.0 742.0 479.0 812.0 527.0Z" fill="#F9DCC0" filter="url(#paper-small)"/>
+    <path d="M812.0 639.0C882.0 593.0 1042.0 587.0 1238.0 631.0L1176.0 515.0C1042.0 473.0 882.0 479.0 812.0 527.0Z" fill="#F9DCC0" filter="url(#paper-small)"/>
+    <path d="M812.0 628.0C742.0 582.0 582.0 576.0 382.0 620.0L444.0 504.0C582.0 462.0 742.0 468.0 812.0 516.0Z" fill="#FFF3DC" filter="url(#paper-small)"/>
+    <path d="M812.0 628.0C882.0 582.0 1042.0 576.0 1242.0 620.0L1180.0 504.0C1042.0 462.0 882.0 468.0 812.0 516.0Z" fill="#FFF3DC" filter="url(#paper-small)"/>
+    <path d="M616 304L597.1 362.8L605.4 343.2L588.1 402L602 382.4L579 441.2L598.5 421.6L570 480.4L610.6 480.4L610.6 549L621.4 549L621.4 480.4L662 480.4L633.5 421.6L653 441.2L630 382.4L643.9 402L626.6 343.2L634.9 362.8L616 304ZM562 384L549.4 423L555 410L543.5 449L552.7 436L537.5 475L550.4 462L531.5 501L558.4 501L558.4 546.5L565.6 546.5L565.6 501L592.5 501L573.6 462L586.5 475L571.3 436L580.5 449L569 410L574.6 423L562 384ZM1008 268L985.6 337.6L995.4 314.4L974.9 384L991.4 360.8L964.2 430.4L987.3 407.2L953.6 476.8L1001.6 476.8L1001.6 558L1014.4 558L1014.4 476.8L1062.4 476.8L1028.7 407.2L1051.8 430.4L1024.6 360.8L1041.1 384L1020.6 314.4L1030.4 337.6L1008 268ZM1074 360L1059.5 405L1065.9 390L1052.6 435L1063.2 420L1045.7 465L1060.6 450L1038.8 495L1069.9 495L1069.9 547.5L1078.1 547.5L1078.1 495L1109.2 495L1087.4 450L1102.3 465L1084.8 420L1095.4 435L1082.1 390L1088.5 405L1074 360Z" fill="#D96A52" filter="url(#paper-small)"/>
+    <path d="M692 388L679.6 426.4L685.1 413.6L673.7 452L682.8 439.2L667.9 477.6L680.6 464.8L662 503.2L688.5 503.2L688.5 548L695.5 548L695.5 503.2L722 503.2L703.4 464.8L716.1 477.6L701.2 439.2L710.3 452L698.9 413.6L704.4 426.4L692 388ZM940 380L926.5 422L932.4 408L920 450L930 436L913.6 478L927.5 464L907.2 506L936.1 506L936.1 555L943.9 555L943.9 506L972.8 506L952.5 464L966.4 478L950 436L960 450L947.6 408L953.5 422L940 380ZM1128 446L1118.7 474.8L1122.8 465.2L1114.3 494L1121.1 484.4L1109.9 513.2L1119.4 503.6L1105.5 532.4L1125.4 532.4L1125.4 566L1130.6 566L1130.6 532.4L1150.5 532.4L1136.6 503.6L1146.1 513.2L1134.9 484.4L1141.7 494L1133.2 465.2L1137.3 474.8L1128 446ZM502 452L493.1 479.6L497 470.4L488.9 498L495.4 488.8L484.6 516.4L493.8 507.2L480.4 534.8L499.5 534.8L499.5 567L504.5 567L504.5 534.8L523.6 534.8L510.2 507.2L519.4 516.4L508.6 488.8L515.1 498L507 470.4L510.9 479.6L502 452Z" fill="#B14447" filter="url(#paper-small)"/>
+    <path d="M849.2 368.8L867.8 368.8L867.8 421.5L849.2 421.5Z" fill="#FFF3DC"/>
+    <path d="M743.8 433.9L880.2 433.9L880.2 536.2L743.8 536.2Z" fill="#FFF3DC" filter="url(#paper-small)"/>
+    <path d="M719 440.1L812 362.6L905 440.1Z" fill="#D96A52" filter="url(#paper-small)"/>
+    <path d="M765.5 458.7L805.8 458.7L805.8 495.9L765.5 495.9ZM827.5 461.8L861.6 461.8L861.6 536.2L827.5 536.2Z" fill="#FFB648"/>
+    <path d="M784.1 458.7L787.2 458.7L787.2 495.9L784.1 495.9ZM765.5 475.8L805.8 475.8L805.8 478.9L765.5 478.9Z" fill="#FFF3DC"/>
+    <path d="M716 574L486 572L486 576L716 578ZM698 596L462 594L462 598L698 600ZM908 574L1138 572L1138 576L908 578ZM926 596L1162 594L1162 598L926 600Z" fill="#EC9670"/>
+  </g>
+  <g id="headline" data-pptx-bounds="64 67 768 286">
+    <text x="64" y="166" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif" font-size="116" font-weight="900" fill="#5A1F33">旧书不怕旧，</text>
+    <text x="64" y="312" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif" font-size="116" font-weight="900" fill="#5A1F33">怕没人翻</text>
+  </g>
+  <g id="support" data-pptx-bounds="68 366 219 81">
+    <text x="68" y="392" font-family="Inter, 'Noto Sans SC', 'PingFang SC', sans-serif" font-size="30" font-weight="500" fill="#5A1F33">三百本，</text>
+    <text x="68" y="436" font-family="Inter, 'Noto Sans SC', 'PingFang SC', sans-serif" font-size="30" font-weight="500" fill="#5A1F33">六户人家凑来的</text>
+  </g>
+</svg>

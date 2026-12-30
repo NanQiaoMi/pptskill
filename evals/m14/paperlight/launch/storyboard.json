@@ -1,0 +1,569 @@
+{
+  "deck": "m19-paperlight-launch",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "material",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "声屿 Aria 让人在城市的喧嚣里也能安静下来。",
+      "content_units": [
+        "u10"
+      ],
+      "fit_reason": "六层城市的剪影围着一个闭着眼的人，外面越深越吵，里面越亮越静。",
+      "content": {
+        "headline": "不用再大声",
+        "support": [
+          "声屿 Aria 降噪耳机发布会"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "subtitle"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "先不说参数。看中间这个人：外面整座城都在响，她把眼睛闭上了。",
+      "copy": {
+        "headline": "不用再大声",
+        "hero": "不用再大声",
+        "support": [
+          "声屿 Aria 降噪耳机发布会"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "不用再大声",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "六层城市的剪影围着一个闭着眼的人，外面越深越吵，里面越亮越静"
+      }
+    },
+    {
+      "id": "02_commute",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "通勤者每天在车厢里 72 分钟，噪声 75–85 分贝。",
+      "content_units": [
+        "u02",
+        "u03"
+      ],
+      "fit_reason": "一列车从一层层隧道里迎面开来。",
+      "content": {
+        "headline": "每天在车厢里",
+        "support": [
+          "噪声 75–85 分贝",
+          "像站在一台吸尘器旁边"
+        ]
+      },
+      "hierarchy": [
+        "metric",
+        "headline",
+        "support"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "每天平均 72 分钟在地铁和公交上，车厢里普遍 75 到 85 分贝，相当于站在一台吸尘器旁边。",
+      "copy": {
+        "headline": "每天在车厢里",
+        "hero": "72 分钟",
+        "support": [
+          "噪声 75–85 分贝",
+          "像站在一台吸尘器旁边"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "72 分钟",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一列车从一层层隧道里迎面开来"
+      }
+    },
+    {
+      "id": "03_volume",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "58% 的通勤用户习惯把音量开到 70% 以上。",
+      "content_units": [
+        "u04"
+      ],
+      "fit_reason": "三栋楼正好一百扇窗，亮着 58 扇。",
+      "content": {
+        "headline": "的通勤用户习惯把音量开到 70% 以上",
+        "support": [
+          "一扇窗是一百位通勤用户里的一位，亮着 58 扇"
+        ]
+      },
+      "hierarchy": [
+        "metric",
+        "windows-diagram",
+        "headline"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "windows-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "headline",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "太吵了怎么办？调大。我们问过，58% 的人习惯开到 70% 以上。",
+      "copy": {
+        "headline": "的通勤用户习惯把音量开到 70% 以上",
+        "hero": "58%",
+        "support": [
+          "一扇窗是一百位通勤用户里的一位，亮着 58 扇"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "58%",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "三栋楼正好一百扇窗，亮着 58 扇"
+      }
+    },
+    {
+      "id": "04_claim",
+      "role": "content",
+      "archetype": "statement",
+      "message": "我们想做一副让你不需要调大音量的耳机。",
+      "content_units": [
+        "u05",
+        "u06"
+      ],
+      "fit_reason": "深色的纸只剩三层，耳机在光里第一次出现。",
+      "content": {
+        "headline": "一副让你不需要调大音量的耳机",
+        "support": [
+          "声屿 Aria"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "subtitle"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "我们不想再做一副更响的耳机。我们做的是这一副：让你不需要调大音量。",
+      "copy": {
+        "headline": "一副让你不需要调大音量的耳机",
+        "hero": "不需要调大",
+        "support": [
+          "声屿 Aria"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "不需要调大",
+        "feeling": "震撼",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "深色的纸只剩三层，耳机在光里第一次出现"
+      }
+    },
+    {
+      "id": "05_quiet",
+      "role": "content",
+      "archetype": "process-flow",
+      "message": "自适应降噪最高 52 分贝，嘈杂时先提升降噪，再提醒调低音量。",
+      "content_units": [
+        "u07"
+      ],
+      "fit_reason": "三层纸的上沿从锯齿变成缓坡，再变成一条直线。",
+      "content": {
+        "headline": "吵的地方，一层层压平",
+        "support": [
+          "每秒听 4,800 次环境声",
+          "地铁里，最高降噪 52 分贝",
+          "音量过了 70%：先提升降噪，再建议你调低"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "noise-diagram",
+        "step-1",
+        "step-2",
+        "step-3"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "noise-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "step-1",
+            "role": "supporting"
+          },
+          {
+            "id": "step-2",
+            "role": "supporting"
+          },
+          {
+            "id": "step-3",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "最上面这层是地铁的声音；每秒采样 4,800 次，最高降 52 分贝。还想调大？它先把降噪再提一档，然后才劝你调低。",
+      "copy": {
+        "headline": "吵的地方，一层层压平",
+        "hero": "一层层压平",
+        "support": [
+          "每秒听 4,800 次环境声",
+          "地铁里，最高降噪 52 分贝",
+          "音量过了 70%：先提升降噪，再建议你调低"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "一层层压平",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "三层纸的上沿从锯齿变成缓坡，再变成一条直线"
+      }
+    },
+    {
+      "id": "06_battery",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "单次 11 小时，配合充电盒总计 40 小时，单耳 4.6 克。",
+      "content_units": [
+        "u07"
+      ],
+      "fit_reason": "充电盒上开着四十扇小窗，最亮的 11 扇是单次。",
+      "content": {
+        "headline": "连充电盒一共能听，单次 11 小时",
+        "support": [
+          "一扇窗是一小时，最亮的 11 扇是一次",
+          "充 10 分钟，可用 3 小时",
+          "单耳 4.6 克，比上一代轻 18%"
+        ]
+      },
+      "hierarchy": [
+        "metric",
+        "windows-diagram",
+        "headline",
+        "support"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "windows-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "headline",
+            "role": "supporting"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "开着降噪单次 11 小时，加上盒子 40 小时。忘了充也没事，10 分钟管 3 小时。单耳 4.6 克。",
+      "copy": {
+        "headline": "连充电盒一共能听，单次 11 小时",
+        "hero": "40 小时",
+        "support": [
+          "一扇窗是一小时，最亮的 11 扇是一次",
+          "充 10 分钟，可用 3 小时",
+          "单耳 4.6 克，比上一代轻 18%"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "40 小时",
+        "feeling": "释然",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "充电盒上开着四十扇小窗，最亮的 11 扇是单次"
+      }
+    },
+    {
+      "id": "07_result",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "200 名通勤者连续使用四周，平均收听音量下降 23%。",
+      "content_units": [
+        "u08"
+      ],
+      "fit_reason": "两道门：外面是用之前的音量，里面是四周以后，差的一圈就是 23%。",
+      "content": {
+        "headline": "音量自己降下来了",
+        "support": [
+          "200 名通勤者，连续用四周",
+          "平均收听音量",
+          "门洞面积按音量等比：外面一圈是降下来的 23%"
+        ]
+      },
+      "hierarchy": [
+        "metric",
+        "doors-diagram",
+        "headline",
+        "support"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "doors-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "headline",
+            "role": "supporting"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "没有人要求他们调低。200 个人用了四周，平均音量自己下降了 23%。",
+      "copy": {
+        "headline": "音量自己降下来了",
+        "hero": "−23%",
+        "support": [
+          "200 名通勤者，连续用四周",
+          "平均收听音量",
+          "门洞面积按音量等比：外面一圈是降下来的 23%"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "−23%",
+        "feeling": "权威",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "两道门：外面是用之前的音量，里面是四周以后，差的一圈就是 23%"
+      }
+    },
+    {
+      "id": "08_price",
+      "role": "content",
+      "archetype": "three-pillar",
+      "message": "5 月 20 日开售，售价 899 元，首发两周内 799 元。",
+      "content_units": [
+        "u09"
+      ],
+      "fit_reason": "三扇亮着的门里各站着一个颜色。",
+      "content": {
+        "headline": "5 月 20 日开售",
+        "support": [
+          "首发两周内，之后 899 元",
+          "官方商城与线下门店",
+          "雾白、岩灰、海盐蓝"
+        ]
+      },
+      "hierarchy": [
+        "metric",
+        "doors-diagram",
+        "headline",
+        "support"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "doors-diagram",
+            "role": "secondary"
+          },
+          {
+            "id": "headline",
+            "role": "supporting"
+          },
+          {
+            "id": "support",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "三种颜色：雾白、岩灰、海盐蓝。899 元，首发两周 799 元，5 月 20 日官方商城和线下门店同时开售。",
+      "copy": {
+        "headline": "5 月 20 日开售",
+        "hero": "799 元",
+        "support": [
+          "首发两周内，之后 899 元",
+          "官方商城与线下门店",
+          "雾白、岩灰、海盐蓝"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "799 元",
+        "feeling": "好奇",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "三扇亮着的门里各站着一个颜色"
+      }
+    },
+    {
+      "id": "09_close",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "愿你在城市的喧嚣里，也能听清自己想听的声音。",
+      "content_units": [
+        "u10"
+      ],
+      "fit_reason": "和封面同一个人，深色的纸不见了，整页都亮着。",
+      "content": {
+        "headline": "愿你在喧嚣里，也能听清想听的声音",
+        "support": [
+          "声屿 Aria"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "subtitle"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "还是她，还是这座城。愿你在喧嚣里，也能听清自己想听的声音。",
+      "copy": {
+        "headline": "愿你在喧嚣里，也能听清想听的声音",
+        "hero": "也能听清",
+        "support": [
+          "声屿 Aria"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "也能听清",
+        "feeling": "温暖",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "和封面同一个人，深色的纸不见了，整页都亮着"
+      }
+    }
+  ]
+}

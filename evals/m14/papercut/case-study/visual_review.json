@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "deck": "m14n6-case",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-24T09:44:20Z",
+      "reviewer": "agent",
+      "notes": "M14 N6 剪纸拼贴首轮；作者自评，打分前按自动检查和截图改过几处",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m14n6-case/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "papercut/cover-hero",
+        "02_problem": "papercut/data-spotlight",
+        "03_cost": "papercut/big-kpi",
+        "04_causes": null,
+        "05_solution": "papercut/process-flow",
+        "06_rollout": "papercut/big-kpi",
+        "07_result": "papercut/data-spotlight",
+        "08_gains": null,
+        "09_renewal": "papercut/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "一只红箱子第一眼就看到，标题随后"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左侧大片绿，箱子不挤"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "文字齐左，箱堆居右，落在同一条地面上"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "88px 两行断句自然，字形普通"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红只给发错的那一只，绿黄两色面积都大"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一堆里只错一件，就是标题说的事"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "箱子定下整套的主角"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "缩小后标题和红箱子都清楚"
+            }
+          },
+          "overall_note": "均分 4.62。优势：一只红箱子第一眼就看到，标题随后；短板：文字齐左，箱堆居右，落在同一条地面上。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "一只红箱子第一眼就看到，标题随后"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_problem": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "数字最大，十二个红格要找一下"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "数字与方格之间略近"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "方格四十列对齐页边"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "150px 数字、56px 标题、26px 说明"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红只给错单"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一千格里可以逐个数出十二个"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "剪纸边缘一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "红格在远处偏小"
+            }
+          },
+          "overall_note": "均分 4.50。优势：方格四十列对齐页边；短板：数字最大，十二个红格要找一下。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "数字最大，十二个红格要找一下"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cost": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "340 最先，三份剪开的协议随后"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左下留白大，右侧偏满"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三份等宽，最右一张斜出栏线"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "190px 数字，说明只有 26px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有一种黄，剪口没有用红强调"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "剪开的协议就是要终止的合作"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "纸张画法一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字和剪口都清楚"
+            }
+          },
+          "overall_note": "均分 4.38。优势：340 最先，三份剪开的协议随后；短板：左下留白大，右侧偏满。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "340 最先，三份剪开的协议随后"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_causes": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "三幅并列，红衣服略抢眼，没有单一重点"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "底部留白比顶部大"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三列等宽"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "36 与 24px 两级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红是容易拿错的那件"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "单子和衣服清楚，十人里六个深色要看文字才懂"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "三张黄纸同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "主文字远看清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：三列等宽；短板：三幅并列，红衣服略抢眼，没有单一重点。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三幅并列，红衣服略抢眼，没有单一重点"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_solution": {
+          "archetype": "process-flow",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "灯照的箱子和扫码门都抢眼"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上半满幅，下方文字留白够"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三步间距随画面，不等宽"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "36 与 24px 两级，编号清楚"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "绿底上只有灯光是黄"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一条货架讲完三件事，与上一页一一对应"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "与封面同一种箱子"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "24px 说明偏小"
+            }
+          },
+          "overall_note": "均分 4.38。优势：绿底上只有灯光是黄；短板：灯照的箱子和扫码门都抢眼。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "灯照的箱子和扫码门都抢眼"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_rollout": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "六座绿仓库先看到，数字随后"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "仓库与纸条之间偏紧"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "纸条满栏，数字单独一列"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "数字、标题、说明三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "绿是已换的，注脚写明"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "两座变六座一看就懂，纸条按周数剪"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "仓库与箱子同一剪法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "纸条里的周数偏小"
+            }
+          },
+          "overall_note": "均分 4.25。优势：两座变六座一看就懂，纸条按周数剪；短板：六座绿仓库先看到，数字随后。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "六座绿仓库先看到，数字随后"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_result": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "0.1% 和唯一的红格先后清楚"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "方格靠左，数字四周留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "与第 2 页左右对调，栏线一致"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "150px 数字层级干脆"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "满版绿只剩一格红"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "和第 2 页同一张图，差别自己说话"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "前后呼应"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "绿色一片和数字远看清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：0.1% 和唯一的红格先后清楚；短板：满版绿只剩一格红。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "0.1% 和唯一的红格先后清楚"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_gains": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "三组同等分量，标题统领"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "图上方偏空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三组等距，底边同一条线"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "数值前小后大，方向清楚"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "黄是之前、绿是之后，注脚写明"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "高度按数值剪，但只是柱子"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "比前几页更像普通图表"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字远看清楚"
+            }
+          },
+          "overall_note": "均分 4.38。优势：三组等距，底边同一条线；短板：三组同等分量，标题统领。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三组同等分量，标题统领"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_renewal": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "72px 标题最先，两份完整的协议随后"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左下三段文字之间距离不一"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三份协议底边对不齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "72、28、24px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "黄底、绿协议，层次清楚"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "剪开的三份里两份变完整，接回第 3 页"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "首尾都是满版色纸"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题与图清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：72px 标题最先，两份完整的协议随后；短板：左下三段文字之间距离不一。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "72px 标题最先，两份完整的协议随后"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 9,
+        "passing_slides": 9,
+        "failing_slides": 0,
+        "deck_avg": 4.49,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

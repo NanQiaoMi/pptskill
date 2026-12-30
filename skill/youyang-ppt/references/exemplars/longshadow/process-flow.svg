@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Smiley Sans Oblique', Inter, 'Noto Sans SC', SimHei, sans-serif" font-weight="400">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F6A21A"/>
+<g id="weeks-diagram" data-pptx-bounds="64 87 1155 570"><path d="M88.9 290L114.8 290L114.8 462L88.9 462Z" fill="#3A1240" fill-rule="evenodd"/>
+    <path d="M113.8 276L295 276L295 476L113.8 476Z" fill="#3A1240" fill-rule="evenodd"/>
+    <text x="131.8" y="397.6" font-family="'Smiley Sans Oblique', 'Inter', 'Noto Sans SC', 'SimHei', sans-serif" font-size="60" font-weight="400" fill="#FFF3DC" text-anchor="start">2 周</text>
+    <text x="117.8" y="548" font-family="'Smiley Sans Oblique', 'Inter', 'Noto Sans SC', 'SimHei', sans-serif" font-size="48" font-weight="400" fill="#3A1240" text-anchor="start">列提纲</text>
+    <path d="M300 276L662.4 276L662.4 476L300 476Z" fill="#3A1240" fill-rule="evenodd"/>
+    <text x="315.5" y="397.6" font-family="'Smiley Sans Oblique', 'Inter', 'Noto Sans SC', 'SimHei', sans-serif" font-size="60" font-weight="400" fill="#FFF3DC" text-anchor="start">4 周</text>
+    <text x="301.5" y="548" font-family="'Smiley Sans Oblique', 'Inter', 'Noto Sans SC', 'SimHei', sans-serif" font-size="48" font-weight="400" fill="#3A1240" text-anchor="start">写初稿</text>
+    <path d="M667.4 276L986 276L1216 376L1216 376L986 476L667.4 476ZM1139 342.5L1144 344.7L1144 407.3L1139 409.5Z" fill="#8CF0D0" fill-rule="evenodd" data-sun="113.8 376.0 1216.0 376.0"/>
+    <text x="682.9" y="397.6" font-family="'Smiley Sans Oblique', 'Inter', 'Noto Sans SC', 'SimHei', sans-serif" font-size="60" font-weight="400" fill="#3A1240" text-anchor="start">6 周</text>
+    <text x="668.9" y="548" font-family="'Smiley Sans Oblique', 'Inter', 'Noto Sans SC', 'SimHei', sans-serif" font-size="48" font-weight="400" fill="#3A1240" text-anchor="start">改到成书</text>
+    <path d="M64 462L90.8 462L90.8 285.7L64 285.7L64 462Z" fill="#FFF3DC" fill-rule="evenodd"/>
+    <path d="M90.8 462L113.8 462L113.8 285.7L90.8 285.7L90.8 462Z" fill="#E8CCA6" fill-rule="evenodd"/>
+    <path d="M64 462L113.8 462L113.8 450.5L64 450.5L64 462Z" fill="#B47027" fill-rule="evenodd"/>
+    <path d="M64 285.7L113.8 285.7L88.9 232L64 285.7Z" fill="#FFF3DC" fill-rule="evenodd"/>
+    <path d="M80.1 251.2L97.7 251.2L88.9 232L80.1 251.2Z" fill="#B47027" fill-rule="evenodd"/><text x="1216" y="170" font-size="92" fill="#3A1240" text-anchor="end">一支铅笔，写到头</text><text x="1216" y="244" font-size="36" fill="#3A1240" text-anchor="end">十二周写完一本小册子</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="60 668 565 33"><text x="64" y="690" font-size="20" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-weight="500" fill="#3A1240">影子长度按周数画；虚构示例</text></g>
+</svg>

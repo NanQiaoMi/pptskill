@@ -1,0 +1,175 @@
+{
+  "name": "悬挂",
+  "description": "所有东西都挂在杆上，圆有多大就有多重，杆平不平是算出来的；一眼看出谁重、谁一断全垮、谁和谁平衡。",
+  "preset": "balance",
+  "tier": "flagship",
+  "dna_doc": "references/styles/balance.md",
+  "engine": {
+    "visual_style": "swiss-minimal",
+    "mode": "showcase"
+  },
+  "palette": {
+    "bg": "#8FC9EA",
+    "text": "#13233F",
+    "muted": "#2B4469",
+    "accent": "#C92012",
+    "surface": "#FFF6E4",
+    "border": "#7299B0",
+    "accent_text": "#9E1408"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Sans SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 32,
+    "roles": {
+      "display": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 100,
+        "line_height": 1.2
+      },
+      "heading": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 60,
+        "line_height": 1.2
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "weight": 700,
+        "tracking": 0,
+        "size_px": 32,
+        "line_height": 1.5
+      },
+      "numeric": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "size_px": 240,
+        "line_height": 1.0
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "weight": 500,
+        "tracking": 0,
+        "size_px": 22,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "大块留白里悬着几样东西：细绳、直杆、平涂的圆和牌子；绳子断口散成三股，不描边、不加阴影",
+  "image_direction": "One single everyday object from the material, seen straight from the front as if hanging still, flat navy shape (#13233F) with cream details (#FFF6E4), no rope, no outlines, no gradients, no shading, no texture, no lettering or logo, isolated on a fully transparent background.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "圆的面积就是重量，支点按重量 × 距离算出来",
+    "杆只有三种状态：平着、倒向重的一边、断了一根绳",
+    "字写在挂着的圆和牌子里",
+    "每页换一种挂法：一根杆、杆秤、压弯、剪断、两层杆",
+    "正红只给决定平不平的那一样"
+  ],
+  "forbidden": [
+    "禁止支点凭感觉摆，平着的杆两边力矩必须相等",
+    "禁止画成天平图标、秤盘或法庭天平",
+    "禁止临摹任何现成的动态雕塑",
+    "禁止表示数值的圆出页",
+    "禁止正红出现在两样东西上",
+    "禁止渐变、阴影、描边和透明度",
+    "禁止绳子长短冒充数值，要在注脚说明",
+    "禁止说明小于 28px、读图说明小于 22px"
+  ],
+  "motion_language": "material",
+  "reference_images": [],
+  "kit": {
+    "order": 28,
+    "summary": "几样东西挂在杆上，圆多大就多重，杆平不平是算出来的，适合取舍、集中度、风险和分工",
+    "chart": {
+      "context": "#2B4469",
+      "context_line": "#2B4469",
+      "context_ramp": [
+        "#13233F",
+        "#2B4469",
+        "#FFF6E4",
+        "#D3EAF7"
+      ],
+      "bar_max": 72.0,
+      "rx": 0.0,
+      "focus_size": 36.0,
+      "line_width": 12.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 3.0,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "circle",
+      "link_width": 10
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: flat single objects hanging in open sky blue, navy and cream shapes on thin ropes and straight beams, one red piece, no shading, no outlines, no text",
+    "recommend": {
+      "concentration": 5,
+      "tradeoff": 0.8,
+      "exec-report": 0.3,
+      "some-data": 0.5,
+      "few-numbers": 0.5,
+      "case-study": 0,
+      "keynote": 0,
+      "tone-reflective": 0,
+      "product-launch": -1.5,
+      "training": -1,
+      "pitch": 0,
+      "history": -2,
+      "outlook": 0.3,
+      "change": 0,
+      "shares": 0.3,
+      "process": -1.5,
+      "service": 0,
+      "culture": -1.5,
+      "nature": -1,
+      "gala": -3,
+      "game": -1.5,
+      "howto": -2,
+      "method": -1,
+      "community": -1,
+      "people": -0.5,
+      "single": -1,
+      "school": -0.5,
+      "young": -0.5,
+      "growth": 0,
+      "mend": 0,
+      "modules": -0.5,
+      "formal": -0.5,
+      "dense-data": -1.5,
+      "quotes": -0.5,
+      "reading": -0.5,
+      "tone-warm": 0,
+      "tone-dramatic": 0,
+      "tone-instructional": -0.5,
+      "tone-rigorous": 0.3,
+      "no-images": 1
+    }
+  }
+}

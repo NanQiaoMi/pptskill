@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F0ECE2"/>
+<g id="headline" data-pptx-bounds="60 44 1160 76"><text x="64" y="100" font-size="52" font-weight="900" fill="#16161A">划四屏才看到价格，转化只有 1.8%</text></g>
+<g id="back-floor" data-pptx-role="decoration" data-pptx-bounds="0 600 1280 120"><rect x="0" y="600" width="1280" height="120" fill="#16161A"/></g>
+<g id="metric" data-pptx-bounds="60 236 520 230"><text x="64" y="400" font-size="176" font-weight="900" fill="#16161A">1.8%</text><text x="70" y="452" font-size="26" font-weight="700" fill="#16161A">付费转化率，行业平均大概 3%</text></g>
+<g id="support" data-pptx-bounds="60 500 520 60"><text x="70" y="540" font-size="26" font-weight="500" fill="#16161A">付费会员 2,870 人</text></g>
+<g id="now-diagram" data-pptx-bounds="650 150 240 506"><rect x="660" y="246" width="220" height="84" fill="#1F4E9E"/><rect x="660" y="336" width="220" height="84" fill="#1F4E9E"/><rect x="660" y="426" width="220" height="84" fill="#1F4E9E"/><rect x="660" y="516" width="220" height="84" fill="#1F4E9E"/><circle cx="770" cy="202" r="44" fill="#D8321F"/><text x="770" y="572" font-size="36" font-weight="900" fill="#F0ECE2" text-anchor="middle">价格</text><text x="770" y="646" font-size="26" font-weight="700" fill="#F0ECE2" text-anchor="middle">现在：第四屏</text></g>
+<g id="planb-diagram" data-pptx-bounds="970 150 240 506"><rect x="980" y="516" width="220" height="84" fill="#1F4E9E"/><circle cx="1090" cy="472" r="44" fill="#D8321F"/><text x="1090" y="572" font-size="36" font-weight="900" fill="#F0ECE2" text-anchor="middle">价格</text><text x="1090" y="646" font-size="26" font-weight="700" fill="#F0ECE2" text-anchor="middle">方案 B：第一屏</text></g>
+<g id="plan" data-pptx-bounds="60 616 560 42"><text x="64" y="646" font-size="26" font-weight="700" fill="#F0ECE2">付费页做 A/B，跑两周，看转化</text></g>
+</svg>

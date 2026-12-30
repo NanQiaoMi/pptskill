@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "deck": "m19-nacre-essay",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-26T04:51:45Z",
+      "reviewer": "agent",
+      "notes": "M22 nacre 首轮；作者自评，打分前按截图和自动检查改过第 2、3、6 页",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m22/cn/essay/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "nacre/cover-hero",
+        "02_speed": "nacre/statement",
+        "03_craftsman": null,
+        "04_friction": null,
+        "05_lost": null,
+        "06_traits": null,
+        "07_recipients": "nacre/big-kpi",
+        "08_question": "nacre/statement",
+        "09_closing": "nacre/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题和刨花一起到位"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边和天空都空着"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题左对齐，台面贯穿"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "96px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "贝色只在刨花和小菱形上"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "刨花发光，说明光来自阻力"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "刨子与结尾是同一把"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处一眼看出是刨子"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题和刨花一起到位；短板：标题和刨花一起到位。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题和刨花一起到位"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_speed": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "金色的“快”先读到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右侧翅膀很满，上下都出血"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "整只鸟颜色偏多"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "雨燕和拉长的碎光就是快"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "羽毛画法与范例的鹤一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：金色的“快”先读到；短板：右侧翅膀很满，上下都出血。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "金色的“快”先读到"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_craftsman": {
+          "archetype": "pull-quote",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "两行引语最大"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上三分之一全空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "木纹是曲线，署名没有和引语对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "68px 两行，署名 26px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "颜色顺着木纹慢慢变"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "木结让纹路绕开，正是那点阻力"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "贝带与刨花同一画法"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "署名在远处偏小"
+            }
+          },
+          "overall_note": "均分 4.75。优势：两行引语最大；短板：木纹是曲线，署名没有和引语对齐。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "两行引语最大"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_friction": {
+          "archetype": "callout-focus",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先到，三样东西并列"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "三样东西之间空得不一样"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三件的左边没有统一"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、44、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "金色只给在倒数的、盖子和放大镜"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "三样都是用过的东西"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "桶和卡片同一种贝片"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "24px 的底部说明后排吃力"
+            }
+          },
+          "overall_note": "均分 4.62。优势：标题先到，三样东西并列；短板：三样东西之间空得不一样。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先到，三样东西并列"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_lost": {
+          "archetype": "callout-focus",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "亮着的手机最醒目"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右之间留白够"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三条同左边、同行距"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "60、44、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "亮的只在屏幕里"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "上下还有翻不完的卡片"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "卡片与放大镜页同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：亮着的手机最醒目；短板：亮着的手机最醒目。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "亮着的手机最醒目"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_traits": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "金色的环最醒目"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "贝片和文字之间留白够"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三栏等宽，右侧四分之一空着"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、40、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "金色只给环和第一条"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "环扣在掉下去之前"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "菱形与刨子上的一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：金色的环最醒目；短板：三栏等宽，右侧四分之一空着。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "金色的环最醒目"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_recipients": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1,200 最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左栏上下都空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "数字与标题左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "184、52、48px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "颜色只斜着变一次"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一千二百片数得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与画材样张一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "单片很小，远处看是一整块"
+            }
+          },
+          "overall_note": "均分 4.88。优势：1,200 最先看到；短板：单片很小，远处看是一整块。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1,200 最先看到"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_question": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "最后一行金色先读到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "中间空出一大块"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三行左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "72px 三行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "枯枝很暗，花很亮"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一边枯一边开，就是还有没有机会"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "花与盒子上的一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：最后一行金色先读到；短板：最后一行金色先读到。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "最后一行金色先读到"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_closing": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题最大"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左下空着"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题左对齐，台面贯穿"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "96px 两行，说明 30px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "朱漆只用这一次"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "刨子停在盒子上"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面同一把刨子"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题最大；短板：标题最大。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题最大"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 9,
+        "passing_slides": 9,
+        "failing_slides": 0,
+        "deck_avg": 4.88,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,418 @@
+{
+  "schema_version": 1,
+  "deck": "m14n7-launch",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-24T14:54:03Z",
+      "reviewer": "agent",
+      "notes": "M14 N7 装饰艺术首轮；作者自评，打分前按自动检查和截图改过几处",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m14n7-launch/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "art-deco/cover-hero",
+        "02_commute": "art-deco/big-kpi",
+        "03_volume": "art-deco/data-spotlight",
+        "04_claim": "art-deco/statement",
+        "05_reveal": "art-deco/data-spotlight",
+        "06_battery": "art-deco/big-kpi",
+        "07_result": "art-deco/data-spotlight",
+        "08_price": "art-deco/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "面板上的标题第一眼就看到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "收音机两侧留给光，机身下半略满"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "全部以中轴对称"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "104px 标题，中西文大小相配"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "三种绿加金与象牙白，用色偏多"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "收音机就是产品的前身，标题长在面板上"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "旋钮和台阶定下整套的画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "缩小后仍是一台收音机"
+            }
+          },
+          "overall_note": "均分 4.75。优势：面板上的标题第一眼就看到；短板：收音机两侧留给光，机身下半略满。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "面板上的标题第一眼就看到"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_commute": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "72 在圆心，最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "放射圈居中，四周匀称"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "左右两段说明等高等宽"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "132、40、28、26px 四级偏多"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "一种金，但面积很大"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "一根一分钟，靠注脚才知道"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与第 7 页的刻度圈同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字远看清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：72 在圆心，最先看到；短板：放射圈居中，四周匀称。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "72 在圆心，最先看到"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_volume": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "58% 最大，但旋钮阵也抢眼"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "上下两段之间偏紧"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "二十列五行，左右对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "数字与 26px 说明差距过大"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有金和灰绿两色"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "一百个旋钮五十八个转过头，比人像图贴题"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "旋钮沿用封面的画法"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "26px 说明远看偏小"
+            }
+          },
+          "overall_note": "均分 4.25。优势：二十列五行，左右对齐；短板：58% 最大，但旋钮阵也抢眼。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "58% 最大，但旋钮阵也抢眼"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_claim": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "六个大字最先，旋钮随后"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "主体与四周留白最充足"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "严格居中"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "88px 加字距，像招牌"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "金色只到三成，其余暗着"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "指针停在低处，就是这句话的意思"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "同一只旋钮放大"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "缩小后字和旋钮都清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：六个大字最先，旋钮随后；短板：金色只到三成，其余暗着。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "六个大字最先，旋钮随后"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_reveal": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "一对耳机站在光里，焦点明确"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "台上宽松，台口文字略挤"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "左右对称，数字和说明分两栏"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "54、88、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "酒红幕布只在这一页铺开"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "产品真的登台，揭示感成立"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "幕布与放射光是这套的招牌画面"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "耳机轮廓远看可认"
+            }
+          },
+          "overall_note": "均分 4.62。优势：一对耳机站在光里，焦点明确；短板：台上宽松，台口文字略挤。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "一对耳机站在光里，焦点明确"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_battery": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "40 最大，但塔更抢眼"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "四组数字围着塔，信息偏多"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "左右两列对齐，右列比左列略低调"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "128、54、26px 三级清楚"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "金色给单次续航，与主数字 40 不是同一重点"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "四十层可以逐层数，像楼不像电池"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "台阶塔与封面呼应"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "26px 说明偏小"
+            }
+          },
+          "overall_note": "均分 4.12。优势：台阶塔与封面呼应；短板：40 最大，但塔更抢眼。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "40 最大，但塔更抢眼"
+          },
+          "page_avg": 4.12,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_result": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "−23% 在旋钮正中"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "旋钮四周匀称，注脚略远"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "左右两段说明等高"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "96px 数字在圆面里偏下，稍有不稳"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "暗下去的刻度退到灰绿"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一百格暗掉二十三格，和第 4 页是同一只旋钮"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "首尾一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字和缺口都清楚"
+            }
+          },
+          "overall_note": "均分 4.62。优势：−23% 在旋钮正中；短板：旋钮四周匀称，注脚略远。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "−23% 在旋钮正中"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_price": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "价格写在招牌上，最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "门内旋钮贴近页底"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三扇门等宽等距"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "108、50、26px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "金、酒红、象牙白都占大面积，偏热闹"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "三只调低的旋钮收住主题，但三扇门的图一样"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "招牌与灯泡是这套的结尾画面"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "价格和日期远看清楚"
+            }
+          },
+          "overall_note": "均分 4.50。优势：价格写在招牌上，最先看到；短板：门内旋钮贴近页底。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "价格写在招牌上，最先看到"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 8,
+        "passing_slides": 8,
+        "failing_slides": 0,
+        "deck_avg": 4.53,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

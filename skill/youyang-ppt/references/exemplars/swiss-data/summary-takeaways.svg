@@ -1,0 +1,29 @@
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="ending" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-role="background"/>
+  <g id="headline" data-pptx-bounds="64 63 485 64">
+    <text x="64" y="108" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="52" font-weight="700" letter-spacing="-1" fill="#0F0F10">三个判断，一件急事</text>
+  </g>
+  <g id="point-1" data-pptx-bounds="64 150 1153 122">
+    <rect x="64" y="150" width="1152" height="4" fill="#0F0F10"/>
+    <text x="64" y="208" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="40" font-weight="700" fill="#0F0F10">快线优先于密线</text>
+    <text x="64" y="250" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#52525B">城东新港快线，五年降幅最大</text>
+    <text x="1216" y="242" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="84" font-weight="700" letter-spacing="-3" fill="#0F0F10">−11.8 分</text>
+  </g>
+  <g id="point-2" data-pptx-bounds="64 282 1153 122">
+    <rect x="64" y="282" width="1152" height="4" fill="#0F0F10"/>
+    <text x="64" y="340" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="40" font-weight="700" fill="#0F0F10">换乘决定上限</text>
+    <text x="64" y="382" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#52525B">换乘越短，坐轨道的人越多</text>
+    <text x="1216" y="374" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="84" font-weight="700" letter-spacing="-3" fill="#0F0F10">3 分钟</text>
+  </g>
+  <g id="point-3" data-pptx-bounds="64 414 1153 122">
+    <rect x="64" y="414" width="1152" height="4" fill="#0F0F10"/>
+    <text x="64" y="472" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="40" font-weight="700" fill="#0F0F10">先补西山</text>
+    <text x="64" y="514" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#52525B">四条廊道里准点率最低</text>
+    <text x="1216" y="506" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="84" font-weight="700" letter-spacing="-3" fill="#D92B2B">87.5%</text>
+  </g>
+  <g id="action" data-pptx-bounds="0 560 1280 160">
+    <rect x="0" y="560" width="1280" height="160" fill="#D92B2B"/>
+    <text x="64" y="656" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="52" font-weight="700" letter-spacing="-1" fill="#FFFFFF">七月，先开西山潮汐道</text>
+    <text x="1216" y="656" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="26" font-weight="700" fill="#FFFFFF">运营处牵头</text>
+  </g>
+</svg>

@@ -12,7 +12,7 @@ from PIL import Image
 import visual_review
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = REPO_ROOT / "skill" / "deck-designer" / "scripts" / "visual_review.py"
+SCRIPT = REPO_ROOT / "skill" / "youyang-ppt" / "scripts" / "visual_review.py"
 
 BASE_STYLE = {
     "name": "暖色编辑",

@@ -1,0 +1,664 @@
+{
+  "deck": "m15-metro-case",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "material",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "禾川物流把拣货错误率降到千分之一。",
+      "content_units": [
+        "u11"
+      ],
+      "fit_reason": "粗红线一路开到出库，只分出一条细黄线走错。",
+      "content": {
+        "headline": "一千单，只错一单",
+        "support": [
+          "禾川物流怎样把拣货错误率降到千分之一"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "subtitle",
+        "start",
+        "end",
+        "wrong"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          },
+          {
+            "id": "start",
+            "role": "supporting"
+          },
+          {
+            "id": "end",
+            "role": "supporting"
+          },
+          {
+            "id": "wrong",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "先给结果。红线是货该走的路，黄线是走错的，后面一直这样用。",
+      "copy": {
+        "headline": "一千单，只错一单",
+        "hero": "只错一单",
+        "support": [
+          "禾川物流怎样把拣货错误率降到千分之一"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "只错一单",
+        "feeling": "好奇",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "粗红线一路开到出库，只分出一条细黄线走错"
+      }
+    },
+    {
+      "id": "02_scale",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "禾川运营 6 座仓库、18 万平方米，日均出库 9 万单。",
+      "content_units": [
+        "u02"
+      ],
+      "fit_reason": "六座仓库是环线上的六个站，九万单围在中间。",
+      "content": {
+        "headline": "六座仓库，一天送出九万单",
+        "support": [
+          "日均出库",
+          "18 万平方米",
+          "120 余家电商品牌"
+        ]
+      },
+      "hierarchy": [
+        "loop-diagram",
+        "headline",
+        "area",
+        "clients"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "loop-diagram",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "area",
+            "role": "supporting"
+          },
+          {
+            "id": "clients",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "让听众对照自己的规模。",
+      "copy": {
+        "headline": "六座仓库，一天送出九万单",
+        "hero": "9 万单",
+        "support": [
+          "日均出库",
+          "18 万平方米",
+          "120 余家电商品牌"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "9 万单",
+        "feeling": "冷静",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "六座仓库是环线上的六个站，九万单围在中间"
+      }
+    },
+    {
+      "id": "03_errors",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "双十一错误率 1.2%，当季退换货成本超过 340 万元，3 家品牌提出终止合作。",
+      "content_units": [
+        "u03",
+        "u04"
+      ],
+      "fit_reason": "主线上分出十二条黄线，一条是一单错发的货。",
+      "content": {
+        "headline": "每一千单，有十二单走错站",
+        "support": [
+          "2025 年双十一的拣货错误率",
+          "340 万元，当季退换货成本超过这个数",
+          "3 家品牌提出终止合作"
+        ]
+      },
+      "hierarchy": [
+        "metric",
+        "headline",
+        "errors-diagram",
+        "cost",
+        "clients"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "errors-diagram",
+            "role": "supporting"
+          },
+          {
+            "id": "cost",
+            "role": "supporting"
+          },
+          {
+            "id": "clients",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "周岚回忆：那段时间每天早上第一件事就是看投诉群，整个团队都在救火。",
+      "copy": {
+        "headline": "每一千单，有十二单走错站",
+        "hero": "1.2%",
+        "support": [
+          "2025 年双十一的拣货错误率",
+          "340 万元，当季退换货成本超过这个数",
+          "3 家品牌提出终止合作"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "1.2%",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "主线上分出十二条黄线，一条是一单错发的货"
+      }
+    },
+    {
+      "id": "04_causes",
+      "role": "content",
+      "archetype": "three-pillar",
+      "message": "纸质拣货单、临时工占比超 60%、相似 SKU 相邻，三处都容易拿错。",
+      "content_units": [
+        "u06",
+        "u07"
+      ],
+      "fit_reason": "同一条拣货路上，先是没有指引，再是生手，最后两个站挨在一起。",
+      "content": {
+        "headline": "三个路口，谁来都容易走错",
+        "support": [
+          "纸质拣货单｜靠记忆找库位",
+          "临时工超过 60%｜旺季才来，培训只有半天",
+          "相似 SKU 相邻｜同款不同色，极易拿错",
+          "该拿的",
+          "拿错的"
+        ]
+      },
+      "hierarchy": [
+        "route-diagram",
+        "headline",
+        "cause1",
+        "cause2",
+        "cause3"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "route-diagram",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "cause1",
+            "role": "supporting"
+          },
+          {
+            "id": "cause2",
+            "role": "supporting"
+          },
+          {
+            "id": "cause3",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "强调错在路标，不在人。",
+      "copy": {
+        "headline": "三个路口，谁来都容易走错",
+        "hero": "三个路口",
+        "support": [
+          "纸质拣货单｜靠记忆找库位",
+          "临时工超过 60%｜旺季才来，培训只有半天",
+          "相似 SKU 相邻｜同款不同色，极易拿错",
+          "该拿的",
+          "拿错的"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "三个路口",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "同一条拣货路上，先是没有指引，再是生手，最后两个站挨在一起"
+      }
+    },
+    {
+      "id": "05_fixes",
+      "role": "content",
+      "archetype": "process-flow",
+      "message": "按灯取货、扫码复核、相似 SKU 分区，逐一修好三个路口。",
+      "content_units": [
+        "u08",
+        "u09"
+      ],
+      "fit_reason": "虚线变成一路亮灯的实线，中间立一道复核站，两个相似的站隔开两格。",
+      "content": {
+        "headline": "三个路口，各修一处",
+        "support": [
+          "灯光拣选｜库位亮灯，不再看纸单",
+          "扫码复核｜SKU 不符，立即报警",
+          "相似 SKU 分区｜中间至少隔两个货位"
+        ]
+      },
+      "hierarchy": [
+        "route-diagram",
+        "headline",
+        "fix1",
+        "fix2",
+        "fix3"
+      ],
+      "density": "dense",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "route-diagram",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "fix1",
+            "role": "supporting"
+          },
+          {
+            "id": "fix2",
+            "role": "supporting"
+          },
+          {
+            "id": "fix3",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "和前一页逐一对上：灯、扫码、分区。",
+      "copy": {
+        "headline": "三个路口，各修一处",
+        "hero": "各修一处",
+        "support": [
+          "灯光拣选｜库位亮灯，不再看纸单",
+          "扫码复核｜SKU 不符，立即报警",
+          "相似 SKU 分区｜中间至少隔两个货位"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "各修一处",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "虚线变成一路亮灯的实线，中间立一道复核站，两个相似的站隔开两格"
+      }
+    },
+    {
+      "id": "06_rollout",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "一期 2 座仓库 6 周，二期推广到全部 6 座 10 周。",
+      "content_units": [
+        "u10"
+      ],
+      "fit_reason": "一条线是一座仓库，先通两条，六周后六条一起往前走。",
+      "content": {
+        "headline": "先通两座，再通全部六座",
+        "support": [
+          "一期：2 座仓库，6 周",
+          "二期：推广到全部 6 座，10 周"
+        ]
+      },
+      "hierarchy": [
+        "rollout-diagram",
+        "headline",
+        "phase1",
+        "phase2"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "rollout-diagram",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "phase1",
+            "role": "supporting"
+          },
+          {
+            "id": "phase2",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "客户最关心要停工多久，这里按两期讲清楚。",
+      "copy": {
+        "headline": "先通两座，再通全部六座",
+        "hero": "全部六座",
+        "support": [
+          "一期：2 座仓库，6 周",
+          "二期：推广到全部 6 座，10 周"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "全部六座",
+        "feeling": "权威",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一条线是一座仓库，先通两条，六周后六条一起往前走"
+      }
+    },
+    {
+      "id": "07_results",
+      "role": "content",
+      "archetype": "before-after",
+      "message": "错误率 1.2% 降到 0.1%，人均每小时 85 到 132 件，成本 340 万到 46 万元。",
+      "content_units": [
+        "u11"
+      ],
+      "fit_reason": "十二条走错的路，十一条退成虚线，只剩一条。",
+      "content": {
+        "headline": "错误率降到原来的十二分之一",
+        "support": [
+          "拣货错误率，改造前 1.2%",
+          "人均每小时拣货 132 件，原来 85 件",
+          "季度退换货成本 46 万元，原来 340 万元"
+        ]
+      },
+      "hierarchy": [
+        "metric",
+        "headline",
+        "left-diagram",
+        "speed-diagram",
+        "cost-diagram"
+      ],
+      "density": "dense",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "metric",
+            "role": "hero"
+          },
+          {
+            "id": "headline",
+            "role": "secondary"
+          },
+          {
+            "id": "left-diagram",
+            "role": "supporting"
+          },
+          {
+            "id": "speed-diagram",
+            "role": "supporting"
+          },
+          {
+            "id": "cost-diagram",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "数据为 2026 年 6–9 月对比上年同期。",
+      "copy": {
+        "headline": "错误率降到原来的十二分之一",
+        "hero": "0.1%",
+        "support": [
+          "拣货错误率，改造前 1.2%",
+          "人均每小时拣货 132 件，原来 85 件",
+          "季度退换货成本 46 万元，原来 340 万元"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "0.1%",
+        "feeling": "释然",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "十二条走错的路，十一条退成虚线，只剩一条"
+      }
+    },
+    {
+      "id": "08_first_day",
+      "role": "content",
+      "archetype": "pull-quote",
+      "message": "新人培训从 4 小时缩短到 40 分钟，第一天下午就能上岗。",
+      "content_units": [
+        "u11",
+        "u12"
+      ],
+      "fit_reason": "培训是一段路，红线走完四十分钟就到站，后面三个多小时不用再走。",
+      "content": {
+        "headline": "“现在新人第一天下午就能上岗。”",
+        "support": [
+          "周岚，禾川运营总监：错误率反而比老员工以前还低",
+          "40 分钟，培训结束",
+          "原来要 4 小时"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "who",
+        "training-diagram",
+        "metric",
+        "before"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "who",
+            "role": "secondary"
+          },
+          {
+            "id": "training-diagram",
+            "role": "supporting"
+          },
+          {
+            "id": "metric",
+            "role": "supporting"
+          },
+          {
+            "id": "before",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "停顿，让客户的话自己说服人。",
+      "copy": {
+        "headline": "“现在新人第一天下午就能上岗。”",
+        "hero": "现在新人第一天下午",
+        "support": [
+          "周岚，禾川运营总监：错误率反而比老员工以前还低",
+          "40 分钟，培训结束",
+          "原来要 4 小时"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "现在新人第一天下午",
+        "feeling": "温暖",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "培训是一段路，红线走完四十分钟就到站，后面三个多小时不用再走"
+      }
+    },
+    {
+      "id": "09_next",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "3 家欲终止合作的品牌中 2 家已续约；2027 年把系统接入退货入库。",
+      "content_units": [
+        "u13",
+        "u14"
+      ],
+      "fit_reason": "三条要走的蓝线有两条并回主线，主线往前是一段还没铺好的路。",
+      "content": {
+        "headline": "下一站，退货入库",
+        "support": [
+          "2027 年，接入同一套系统",
+          "2 家已续约",
+          "此前有 3 家品牌提出终止合作"
+        ],
+        "cta": "说说你的仓库里最容易走错的路口"
+      },
+      "hierarchy": [
+        "headline",
+        "subtitle",
+        "now",
+        "next",
+        "brands",
+        "renewed"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "subtitle",
+            "role": "secondary"
+          },
+          {
+            "id": "now",
+            "role": "supporting"
+          },
+          {
+            "id": "next",
+            "role": "supporting"
+          },
+          {
+            "id": "brands",
+            "role": "supporting"
+          },
+          {
+            "id": "renewed",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "只说已续约的 2 家，不夸大。请客户说说自己仓库里最容易走错的路口。",
+      "copy": {
+        "headline": "下一站，退货入库",
+        "hero": "下一站，退货入库",
+        "support": [
+          "2027 年，接入同一套系统",
+          "2 家已续约",
+          "此前有 3 家品牌提出终止合作"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "下一站",
+        "feeling": "好奇",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "三条要走的蓝线有两条并回主线，主线往前是一段还没铺好的路"
+      }
+    }
+  ]
+}

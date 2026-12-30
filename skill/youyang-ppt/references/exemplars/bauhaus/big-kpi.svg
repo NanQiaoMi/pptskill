@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F0ECE2"/>
+<g id="headline" data-pptx-bounds="60 44 1160 76"><text x="64" y="100" font-size="52" font-weight="900" fill="#16161A">十四天里，十一天在等</text></g>
+<g id="wait-diagram" data-pptx-bounds="64 196 848 424">
+    <path d="M488 620L819.5 355.6L832.7 373.2L845.1 391.3L856.4 410.1L866.8 429.5L876.1 449.3L884.4 469.6L891.7 490.4L897.9 511.4L902.9 532.8L906.9 554.4L909.7 576.2L911.4 598.1L912 620Z" fill="#F2B81B"/>
+    <path d="M488 620L64 620L64.6 598.2L66.2 576.5L69 554.8L72.9 533.4L77.9 512.2L84 491.2L91.2 470.6L99.4 450.4L108.6 430.7L118.8 411.4L130 392.7L142.2 374.6L155.3 357.2L169.2 340.4L184 324.4L199.6 309.2L216 294.8L233 281.2L250.8 268.6L269.2 256.8L288.1 246.1L307.6 236.3L327.6 227.5L348 219.8L368.7 213.1L389.8 207.5L411.1 203L432.7 199.6L454.3 197.3L476.1 196.2L497.9 196.1L519.7 197.2L541.4 199.4L562.9 202.7L584.3 207.1L605.4 212.6L626.2 219.1L646.6 226.8L666.6 235.4L686.1 245.1L705.1 255.8L723.6 267.5L741.4 280L758.5 293.5L774.9 307.8L790.6 323L805.5 339L819.5 355.6Z" fill="#1F4E9E"/>
+  <text x="330" y="470" font-size="52" font-weight="900" fill="#F0ECE2">等评审</text><text x="740" y="566" font-size="26" font-weight="900" fill="#16161A">动手</text></g>
+<g id="metric" data-pptx-bounds="960 336 260 218"><text x="964" y="490" font-size="176" font-weight="900" fill="#16161A">11<tspan font-size="26" dx="8">天</tspan></text></g>
+<g id="support" data-pptx-bounds="960 558 260 56"><text x="968" y="594" font-size="26" font-weight="700" fill="#16161A">花在等评审上</text></g>
+<g id="back-floor" data-pptx-role="decoration" data-pptx-bounds="0 620 1280 100"><rect x="0" y="620" width="1280" height="100" fill="#16161A"/></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="60 664 740 36"><text x="64" y="690" font-size="20" font-weight="500" fill="#F0ECE2">半圆是十四天，按天数切开；虚构示例</text></g>
+</svg>

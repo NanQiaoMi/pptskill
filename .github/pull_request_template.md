@@ -10,7 +10,7 @@
 
 - [ ] `python3 scripts/fetch_vendor.py --check`
 - [ ] `.venv/bin/python vendor/ppt-master/scripts/attribution_guard.py`
-- [ ] `.venv/bin/python skill/deck-designer/scripts/engine.py check-env`
+- [ ] `.venv/bin/python skill/youyang-ppt/scripts/engine.py check-env`
 - [ ] `.venv/bin/pytest -v`
 
 ## 风险评估与回滚方式

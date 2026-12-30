@@ -1,0 +1,514 @@
+{
+  "schema_version": 1,
+  "deck": "m19-cutaway-training",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-26T04:00:16Z",
+      "reviewer": "agent",
+      "notes": "M22 cutaway 首轮；作者自评，打分前按截图和自动检查改过第 5、6、7 页",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m22/cw/training/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "cutaway/cover-hero",
+        "02_incidents": "cutaway/data-spotlight",
+        "03_why": "cutaway/statement",
+        "04_five": "cutaway/process-flow",
+        "05_canary": "cutaway/data-spotlight",
+        "06_thresholds": null,
+        "07_redlines": null,
+        "08_small": "cutaway/big-kpi",
+        "09_order": null,
+        "10_practice": "cutaway/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先读到，再看到黄色的梯子"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边和天空都空着"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题左对齐，楼靠右"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "100px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "黄色给了标题第二行、亮灯房间和梯子"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "防火梯就是回滚"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "楼与范例同一画法"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "远处看梯子偏细"
+            }
+          },
+          "overall_note": "均分 4.88。优势：标题先读到，再看到黄色的梯子；短板：远处看梯子偏细。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先读到，再看到黄色的梯子"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_incidents": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "62% 最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左栏空出一半"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "六层八格等宽"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "180、48、28、22px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "红和黄两种格子要靠注脚分清"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四十七格数得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "格子与范例的亮灯楼一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "注脚 22px，后排略小"
+            }
+          },
+          "overall_note": "均分 4.75。优势：62% 最先看到；短板：红和黄两种格子要靠注脚分清。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "62% 最先看到"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_why": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "两行标题最大"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "标题区完全空"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "火和沙发没有共用的间距"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84px 两行"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红黄只在火上"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一扇门说清了损失可控"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面同一套人和家具"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处也能看懂"
+            }
+          },
+          "overall_note": "均分 4.88。优势：两行标题最大；短板：火和沙发没有共用的间距。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "两行标题最大"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_five": {
+          "archetype": "process-flow",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "五步并列，没有单一重点"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "五间房较满"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "五栏等宽"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "34 与 22px，说明偏小"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "最后一间亮灯"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "每间只有一个人在做这一步"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "一层楼与范例流程页一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "说明 22px，后排吃力"
+            }
+          },
+          "overall_note": "均分 4.50。优势：五栏等宽；短板：五步并列，没有单一重点。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "五步并列，没有单一重点"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_canary": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "第三栋全亮，一眼看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "楼之间留白够"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三栋等宽同底线"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "68、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "越往右越亮"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "亮 1、10、20 户与百分比一致"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "同一栋楼"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "一户里的人很小，靠颜色分辨"
+            }
+          },
+          "overall_note": "均分 4.88。优势：第三栋全亮，一眼看到；短板：一户里的人很小，靠颜色分辨。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "第三栋全亮，一眼看到"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_thresholds": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "三个大数字和表同时到位"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左栏上下留空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三间等高"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84、60、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只在越线那一段"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "扳闸刀对应回滚"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "房间与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：三个大数字和表同时到位；短板：三个大数字和表同时到位。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三个大数字和表同时到位"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_redlines": {
+          "archetype": "callout-focus",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "亮着的门最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "门间距一致"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三栏等宽"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "52、32、26px，说明行数较多"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "封条、绿牌、黄门，颜色稍多"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "两关一开就是三条红线"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "门的画法首次出现"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.62。优势：亮着的门最先看到；短板：52、32、26px，说明行数较多。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "亮着的门最先看到"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_small": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "8 最大"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左栏空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "数字与标题左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "240、48、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "右边一整块浅橙"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "开关比人高，说明小改动影响大"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "人和梯子与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：8 最大；短板：8 最大。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "8 最大"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_order": {
+          "archetype": "callout-focus",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "先回滚是黄色，先读到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左栏空"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "两层等高"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "亮的那层是先做的"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "楼上灭火、楼下开会，顺序清楚"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与第 3 页同一场火"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：先回滚是黄色，先读到；短板：先回滚是黄色，先读到。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "先回滚是黄色，先读到"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "10_practice": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题最大"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "天空空着"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题左对齐，桌子靠右"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "104px 两行，说明 30px"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "清晨底色只用一次"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "桌上是封面那栋楼的模型，梯子也在"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "首尾呼应"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：标题最大；短板：清晨底色只用一次。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题最大"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 10,
+        "passing_slides": 10,
+        "failing_slides": 0,
+        "deck_avg": 4.84,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

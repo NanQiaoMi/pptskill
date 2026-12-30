@@ -1,0 +1,10 @@
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#0B0B0D" data-pptx-role="background"/>
+  <g id="headline" data-pptx-bounds="92 203 917 360">
+    <text x="92" y="330" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="148" font-weight="700" letter-spacing="-3.7" fill="#FFFFFF">把刺眼的光，</text>
+    <text x="92" y="510" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="148" font-weight="700" letter-spacing="-3.7" fill="#FFE9B8">留给过去</text>
+  </g>
+  <g id="note" data-pptx-bounds="100 588 522 34">
+    <text x="100" y="612" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="28" font-weight="400" fill="#C9C9CE">双层微棱镜，把一个亮点摊成一整面柔光</text>
+  </g>
+</svg>

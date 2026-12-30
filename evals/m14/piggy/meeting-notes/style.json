@@ -1,0 +1,189 @@
+{
+  "name": "存钱罐",
+  "description": "一只看得见肚子的存钱罐：攒了几成，窗口里就装到哪。",
+  "preset": "piggy",
+  "tier": "flagship",
+  "dna_doc": "references/styles/piggy.md",
+  "engine": {
+    "visual_style": "vintage-poster",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#8FDCC2",
+    "text": "#0F3B34",
+    "muted": "#1A5042",
+    "accent": "#A3123F",
+    "surface": "#C4EFE0",
+    "border": "#1C6052"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Source Serif 4",
+    "cjk": "Noto Serif SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 28,
+    "roles": {
+      "display": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.28,
+        "size_px": 104
+      },
+      "heading": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.35,
+        "size_px": 52
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 500,
+        "size_px": 28,
+        "line_height": 1.45
+      },
+      "numeric": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.0,
+        "size_px": 216
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 400,
+        "size_px": 22,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "薄荷绿背景，深绿桌面上一只粉色的小猪存钱罐，肚子上有一扇圆窗，看得见里面装到六成的金币，一枚金币正从上面落进去，旁边一小摞硬币；左上角空着；平涂；不用渐变、照片质感、模糊阴影、描边",
+  "image_direction": "Flat vector illustration of a pink piggy bank with a round window in its belly showing gold coins filled to sixty percent, one coin falling into the slot, a small stack of coins beside it on a dark green table, mint green background, upper left empty for text, no gradients, no photo texture, no outlines, no lettering.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "攒了几成，窗口里就装到哪",
+    "硬币摞多高，数就有多大",
+    "一枚硬币只代表一样东西",
+    "硬币上不写面值和币种",
+    "深红只给最要紧的一处字"
+  ],
+  "forbidden": [
+    "禁止窗口里装的和说的比例对不上",
+    "禁止画真实的钞票、硬币图案和币种符号",
+    "禁止一面讲亏损一面满屏金币",
+    "禁止渐变、照片质感、模糊阴影和描边",
+    "禁止满页硬币当底纹",
+    "禁止正文小于 26px、注脚小于 22px"
+  ],
+  "motion_language": "claude",
+  "reference_images": [],
+  "kit": {
+    "order": 101,
+    "summary": "一只看得见肚子的小猪存钱罐：适合讲省钱、攒钱、预算、离目标还差几成",
+    "chart": {
+      "context": "#5FBFA2",
+      "context_line": "#1A5042",
+      "context_ramp": [
+        "#E9F9F3",
+        "#B5E8D6",
+        "#5FBFA2",
+        "#0F3B34"
+      ],
+      "bar_max": 48.0,
+      "rx": 0.0,
+      "focus_size": 36.0,
+      "line_width": 3.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 1.5,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "circle",
+      "link_width": 3
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: a pink piggy bank with a round window, plain gold coins, a dark green table, mint green background, no lettering",
+    "recommend": {
+      "polish": -2,
+      "credit": -0.5,
+      "case-study": 0.5,
+      "exec-report": -2,
+      "keynote": 0.5,
+      "few-numbers": 0.5,
+      "some-data": -0.5,
+      "dense-data": -2.5,
+      "formal": -3,
+      "history": -0.5,
+      "mend": -0.5,
+      "culture": -1,
+      "growth": -0.5,
+      "gala": -0.5,
+      "product-launch": -0.5,
+      "training": 0.5,
+      "tech-talk": -1.5,
+      "pitch": -0.5,
+      "game": -2,
+      "howto": -0.5,
+      "young": 0.5,
+      "school": -0.5,
+      "community": 0,
+      "people": 0,
+      "service": 0,
+      "process": 0,
+      "method": -0.5,
+      "change": 0,
+      "modules": -0.5,
+      "origin": -1,
+      "funnel": -0.5,
+      "deviation": -0.5,
+      "nature": -0.5,
+      "single": -0.5,
+      "rhythm": -0.5,
+      "inward": -0.5,
+      "ranking": -0.5,
+      "vessel": -2,
+      "household": 0.5,
+      "links": 0,
+      "tone-reflective": -0.5,
+      "tone-warm": 0.5,
+      "tone-dramatic": -0.5,
+      "tone-instructional": -0.5,
+      "tone-rigorous": -1,
+      "quotes": 0,
+      "no-images": 1,
+      "concentration": -0.5,
+      "shares": -1,
+      "swell": -2,
+      "bookcraft": -1.5,
+      "joinery": -1.5,
+      "storytelling": -1,
+      "imprint": -1,
+      "converge": -2,
+      "approach": -1.5,
+      "savesup": 6
+    }
+  }
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F2F6F7"/>
+<g id="metric" data-pptx-bounds="56 56 336 402"><text x="56" y="342" font-size="330" font-weight="700" fill="#F2581B">9</text>
+<text x="272" y="342" font-size="56" font-weight="700" fill="#12324A">分钟</text></g>
+<g id="headline" data-pptx-bounds="452 170 400 190"><text x="452" y="236" font-size="56" font-weight="700" fill="#12324A">换好一块座面</text>
+<text x="452" y="290" font-size="24" font-weight="400" fill="#12324A">第一次修的人，照着手册做</text></g>
+<g id="seat-diagram" data-pptx-bounds="860 160 284 300"><path d="M1000.0 320.0L1129.9 383.0L1000.0 446.0L870.1 383.0ZM1000.0 340.2L1088.3 383.0L1000.0 425.8L911.7 383.0Z" fill="none" stroke="#12324A" stroke-width="3" stroke-linejoin="round"/><path d="M1109.1 269.0L1109.1 379.0" fill="none" stroke="#12324A" stroke-width="3" stroke-dasharray="8 7"/><path d="M1000.0 321.9L1000.0 431.9" fill="none" stroke="#12324A" stroke-width="3" stroke-dasharray="8 7"/><path d="M890.9 269.0L890.9 379.0" fill="none" stroke="#12324A" stroke-width="3" stroke-dasharray="8 7"/><path d="M1000.0 180.0L1129.9 243.0L1000.0 306.0L870.1 243.0ZM870.1 243.0L1000.0 306.0L1000.0 328.0L870.1 265.0ZM1000.0 306.0L1129.9 243.0L1129.9 265.0L1000.0 328.0Z" fill="#FFFFFF" stroke="#12324A" stroke-width="3" stroke-linejoin="round"/></g>
+<g id="minutes-chart" data-pptx-bounds="56 460 1168 140"><path d="M64 483L64 517M320 483L320 517M74 500L164 500M220 500L310 500M320 483L320 517M448 483L448 517M330 500L358 500M410 500L438 500M448 483L448 517M704 483L704 517M458 500L548 500M604 500L694 500M704 483L704 517M1216 483L1216 517M714 500L932 500M988 500L1206 500" fill="none" stroke="#12324A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 500L77 495L77 505ZM320 500L307 495L307 505ZM320 500L333 495L333 505ZM448 500L435 495L435 505ZM448 500L461 495L461 505ZM704 500L691 495L691 505ZM704 500L717 495L717 505ZM1216 500L1203 495L1203 505Z" fill="#12324A"/>
+<text x="192" y="511" font-size="30" font-weight="700" fill="#12324A" text-anchor="middle">2</text>
+<circle cx="158" cy="562" r="18" fill="#12324A"/><text x="158" y="569.9" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="186" y="571" font-size="26" font-weight="500" fill="#12324A">拧下</text>
+<text x="384" y="511" font-size="30" font-weight="700" fill="#12324A" text-anchor="middle">1</text>
+<circle cx="350" cy="562" r="18" fill="#12324A"/><text x="350" y="569.9" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="378" y="571" font-size="26" font-weight="500" fill="#12324A">抬走</text>
+<text x="576" y="511" font-size="30" font-weight="700" fill="#12324A" text-anchor="middle">2</text>
+<circle cx="542" cy="562" r="18" fill="#12324A"/><text x="542" y="569.9" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="570" y="571" font-size="26" font-weight="500" fill="#12324A">放上</text>
+<text x="960" y="511" font-size="30" font-weight="700" fill="#12324A" text-anchor="middle">4</text>
+<circle cx="926" cy="562" r="18" fill="#12324A"/><text x="926" y="569.9" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="954" y="571" font-size="26" font-weight="500" fill="#12324A">拧紧</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="64 660 1152 32"><text x="64" y="682" font-size="20" font-weight="400" fill="#12324A">单位：分钟；十二位没修过家具的人试做（虚构数据）</text></g>
+</svg>

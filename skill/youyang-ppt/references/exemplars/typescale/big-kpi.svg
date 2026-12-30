@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#1F35E0"/>
+<g id="after-diagram" data-pptx-bounds="0 0 1280 466"><text x="38" y="327" font-size="384" font-weight="900" fill="#FFE11A">实习生</text><text x="62" y="430" font-size="36" font-weight="700" fill="#FFFFFF">第八周 18 分钟</text></g>
+<g id="before-diagram" data-pptx-bounds="56 540 500 100"><text x="60" y="612" font-size="64" font-weight="900" fill="#FFFFFF">实习生</text><text x="276" y="612" font-size="36" font-weight="700" fill="#FFFFFF">第一周 3 分钟</text></g>
+<g id="headline" data-pptx-bounds="760 466 468 190"><text x="1224" y="528" font-size="72" font-weight="900" fill="#FFFFFF" text-anchor="end">有人先问一句<tspan x="1224" dy="100">声音变成六倍</tspan></text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="424 668 804 34"><text x="1224" y="692" font-size="20" font-weight="500" fill="#FFFFFF" text-anchor="end">字号按发言分钟画；虚构示例</text></g>
+</svg>

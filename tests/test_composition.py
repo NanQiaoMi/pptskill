@@ -20,9 +20,9 @@ import visual_review
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-REFS = ROOT / "skill" / "deck-designer" / "references"
+REFS = ROOT / "skill" / "youyang-ppt" / "references"
 EXEMPLARS = REFS / "exemplars"
-STYLES = ("keynote-apple", "editorial-magazine", "swiss-data", "cn-launch-stage")
+STYLES = ("keynote-apple", "editorial-magazine", "swiss-data", "cn-launch-stage", "ink-space", "riso-duotone", "woodcut", "clear-manual", "papercut", "art-deco", "bauhaus", "qinglv", "metro", "pixel", "glass", "comic", "stitch", "botanic", "hanzi", "colossus", "ribbon", "linefield", "typescale", "figureground", "longshadow", "modular", "strata", "balance", "slip", "taper", "paperlight", "guilloche", "starchart", "porcelain", "cutaway", "nacre", "surge", "marble", "tenon", "puppet", "cyanotype", "caisson", "garden", "movement", "neon", "bamboo", "flock", "still", "pool", "alpine", "cake", "matchstick", "terrace", "fan", "deepsea", "bookshelf", "umbrella", "chess", "stamp", "kite", "vinyl", "flapboard", "tangram", "harbor", "lantern", "flask", "steamer", "cabinet", "piano", "honeycomb", "ferris", "gacha", "domino", "billiards", "lighthouse", "zipper", "pencil", "sushi", "hourglass", "archery", "balloon", "blocktower", "dolls", "knit", "parking", "ice", "toothpaste", "abacus", "bowling", "laundry", "suitcase", "eggs", "elevator", "jigsaw", "train", "bucket", "keys", "plug", "giraffe", "snowball", "piggy", "lights", "octopus", "magnet", "snail", "chameleon", "ants", "owl", "coffee", "kangaroo", "parachute", "torn", "opart", "thermal", "pointillist", "scanner", "receipt", "lightroom", "constructivist", "memphis", "dotlink", "maze", "origami")
 ALL = [(a, c) for a, options in composition.CATALOG.items() for c in options]
 NEW_PAGES = {
     "keynote-apple": ["three-pillar--lead", "two-column-compare--tilted", "big-kpi--bottom-number", "data-spotlight--chart-left"],
@@ -41,7 +41,7 @@ def _unit(shape: str, weight: str = "support", items: list[str] | None = None, n
 
 
 def test_every_archetype_has_three_or_four_really_different_compositions() -> None:
-    schema = json.loads((ROOT / "skill/deck-designer/schemas/storyboard.schema.json").read_text(encoding="utf-8"))
+    schema = json.loads((ROOT / "skill/youyang-ppt/schemas/storyboard.schema.json").read_text(encoding="utf-8"))
     known = set(schema["$defs"]["slide"]["properties"]["archetype"]["enum"])
     for archetype, options in composition.CATALOG.items():
         assert archetype in known
@@ -68,6 +68,9 @@ def test_content_decides_the_composition() -> None:
     even = [_unit("parallel", items=["快", "稳", "省"])]
     assert pick("three-pillar", *even) == "columns"
     assert pick("three-pillar", _unit("parallel", "core"), _unit("parallel"), _unit("parallel")) == "lead"
+    mixed = [_unit("trend", numbers=2), _unit("causal", numbers=3), _unit("definition")]
+    assert pick("three-pillar", *mixed) == "lead"
+    assert composition.crowding_advice("big-kpi", mixed) and not composition.crowding_advice("big-kpi", mixed[1:])
     assert pick("three-pillar", _unit("sequence", items=["一", "二", "三"])) == "steps"
     assert pick("three-pillar", _unit("parallel", items=["每一条都有一句完整的说明文字需要读"] * 3)) == "rows"
     assert pick("data-spotlight", _unit("trend", numbers=8)) == "chart-wide"
@@ -192,7 +195,7 @@ def _build(tmp_path: Path, style: str) -> Path:
     return deck
 
 
-@pytest.mark.parametrize("style", STYLES)
+@pytest.mark.parametrize("style", NEW_PAGES)
 def test_new_exemplars_are_complete_and_lint_clean(style: str, tmp_path: Path) -> None:
     for name in NEW_PAGES[style]:
         archetype, _, comp = name.partition("--")

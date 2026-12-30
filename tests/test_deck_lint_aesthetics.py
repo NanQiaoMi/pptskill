@@ -915,7 +915,7 @@ def test_content_vertical_balance_accepts_balanced_three_pillar(tmp_path: Path) 
     assert _by_code(deck_lint.lint_deck(deck), "CONTENT_VERTICAL_BALANCE") == []
 
 
-EXEMPLARS_DIR = REPO_ROOT / "skill" / "deck-designer" / "references" / "exemplars"
+EXEMPLARS_DIR = REPO_ROOT / "skill" / "youyang-ppt" / "references" / "exemplars"
 
 
 @pytest.mark.parametrize(

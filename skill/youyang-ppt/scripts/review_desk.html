@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; frame-src 'self' file:; style-src 'unsafe-inline'; script-src 'sha256-__SCRIPT_HASH__'; base-uri 'none'; form-action 'none'">
+<title>看稿</title>
+<style>
+:root { color-scheme: light; --ground: #e9eaec; --panel: #f7f7f8; --ink: #1c1d20; --soft: #5c5f66; --line: #d0d2d6; --act: #1f4fc4; --on-act: #fff; --bad: #b3261e; --warn: #8a5a00; --pick: #dfe6f8; }
+:root[data-theme="dark"] { color-scheme: dark; --ground: #141517; --panel: #1e1f22; --ink: #ececee; --soft: #a3a6ad; --line: #383a3f; --act: #9db7ff; --on-act: #10131c; --bad: #ff9c92; --warn: #f0c060; --pick: #2b3450; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto auto 1fr; background: var(--ground); color: var(--ink); font: 15px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+button, select, textarea { font: inherit; color: inherit; }
+button { min-height: 36px; padding: 5px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); cursor: pointer; }
+button:hover { border-color: var(--soft); }
+button:disabled { opacity: .4; cursor: default; }
+button[aria-pressed="true"], button[aria-selected="true"] { background: var(--pick); border-color: var(--act); }
+button.main { background: var(--act); border-color: var(--act); color: var(--on-act); font-weight: 600; }
+:focus-visible { outline: 3px solid var(--act); outline-offset: 2px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+h1 { flex: 1 1 200px; margin: 0; font-size: 17px; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.set { display: flex; gap: 6px; }
+#notices { display: flex; flex-wrap: wrap; gap: 2px 24px; margin: 0; padding: 6px 16px; list-style: none; font-size: 14px; background: var(--panel); border-bottom: 1px solid var(--line); color: var(--warn); }
+main { min-height: 0; }
+#pages { height: 100%; display: grid; grid-template-columns: 188px minmax(0, 1fr) 340px; }
+#rail { margin: 0; padding: 12px; list-style: none; overflow: auto; border-right: 1px solid var(--line); }
+#rail li + li { margin-top: 10px; }
+#rail button { position: relative; display: block; width: 100%; padding: 4px; text-align: left; }
+#rail img, #rail .blank { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--line); }
+#rail span { display: flex; justify-content: space-between; gap: 6px; padding: 2px 2px 0; font-size: 13px; font-variant-numeric: tabular-nums; }
+#rail i { margin-right: auto; font-style: normal; color: var(--act); }
+#rail .bad { color: var(--bad); }
+#rail .warn { color: var(--warn); }
+#stage { min-width: 0; min-height: 0; display: grid; grid-template-rows: auto 1fr auto; gap: 12px; padding: 14px 20px; }
+#stage h2 { margin: 0; font-size: 18px; line-height: 1.4; }
+#stage h2 span { margin-right: 10px; color: var(--soft); font-weight: 400; font-variant-numeric: tabular-nums; }
+#view { min-height: 0; display: grid; place-items: center; container-type: size; }
+.frame { position: relative; width: min(100cqw, 177.78cqh); aspect-ratio: 16 / 9; background: var(--line); }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.frame p { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--soft); }
+#view.pair { grid-template-columns: 1fr 1fr; gap: 12px; }
+#view.pair .frame { width: min(100%, 177.78cqh); }
+#view figure { width: 100%; margin: 0; display: grid; justify-items: center; gap: 6px; }
+.slide-over .top { clip-path: inset(0 0 0 var(--cut)); }
+.slide-over::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--cut); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 0 1px #000; }
+.slide-over input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.slide-over:focus-within { outline: 3px solid var(--act); outline-offset: 2px; }
+#tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#tools select { min-height: 36px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+#tools .grow { flex: 1; }
+aside { overflow: auto; padding: 16px; background: var(--panel); border-left: 1px solid var(--line); }
+aside section + section { margin-top: 22px; }
+aside h3 { margin: 0 0 8px; font-size: 15px; }
+textarea { display: block; width: 100%; min-height: 110px; padding: 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--ground); resize: vertical; }
+.hint { margin: 6px 0 0; color: var(--soft); font-size: 13px; }
+.plain { margin: 0; padding: 0; list-style: none; }
+.plain li + li { margin-top: 12px; }
+.plain p { margin: 2px 0 0; color: var(--soft); font-size: 13px; overflow-wrap: anywhere; }
+.plain button { min-height: 30px; padding: 2px 10px; margin-top: 6px; font-size: 13px; }
+.bad b { color: var(--bad); }
+.warn b { color: var(--warn); }
+.drafts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.drafts button { padding: 4px; text-align: left; }
+.drafts img { display: block; width: 100%; aspect-ratio: 16 / 9; }
+.drafts span { display: block; padding: 2px; font-size: 13px; }
+dl { display: grid; grid-template-columns: auto auto 1fr; gap: 6px 10px; margin: 0; font-size: 13px; }
+dt { white-space: nowrap; } dd { margin: 0; color: var(--soft); } dd.n { color: var(--ink); font-weight: 600; }
+.inner { height: 100%; display: grid; grid-template-rows: auto 1fr; }
+.inner > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 16px; }
+.inner > div p { flex-basis: 100%; margin: 0; color: var(--soft); font-size: 13px; }
+iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+dialog { width: min(720px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); }
+dialog::backdrop { background: rgb(0 0 0 / .5); }
+dialog h2 { margin: 0 0 12px; font-size: 19px; }
+dialog label { display: block; margin: 0 0 6px; }
+dialog #text { min-height: 260px; margin-top: 14px; font: 14px/1.6 ui-monospace, Menlo, "PingFang SC", monospace; }
+dialog .set { flex-wrap: wrap; align-items: center; margin-top: 14px; }
+@media (max-width: 900px) {
+  body { height: auto; min-height: 100vh; }
+  #pages { height: auto; grid-template-columns: minmax(0, 1fr); }
+  #rail { display: flex; gap: 8px; border-right: 0; border-bottom: 1px solid var(--line); }
+  #rail li { flex: 0 0 124px; } #rail li + li { margin-top: 0; }
+  #stage { padding: 14px 16px; grid-template-rows: auto auto auto; }
+  #view { container-type: inline-size; } .frame, #view.pair .frame { width: 100%; }
+  #view.pair { grid-template-columns: 1fr; }
+  aside { border-left: 0; border-top: 1px solid var(--line); }
+  .inner { height: 80vh; }
+  button, #tools select, .plain button { min-height: 44px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <div class="set" role="tablist" aria-label="看什么" id="tabs"></div>
+  <button id="theme" type="button">深色</button>
+  <button id="open-list" type="button" class="main">修改清单</button>
+</header>
+<ul id="notices" hidden></ul>
+<main>
+  <div id="pages" role="tabpanel" hidden>
+    <ol id="rail" aria-label="所有页面"></ol>
+    <section id="stage">
+      <h2 id="heading" aria-live="polite"></h2>
+      <div id="view"></div>
+      <div id="tools">
+        <button id="prev" type="button" title="上一页（左方向键）">上一页</button>
+        <button id="next" type="button" title="下一页（右方向键）">下一页</button>
+        <span class="grow"></span>
+        <span class="set" id="compare" hidden>
+          <button type="button" data-mode="one">只看一张</button>
+          <button type="button" data-mode="pair">并排</button>
+          <button type="button" data-mode="over">滑动</button>
+        </span>
+        <select id="left" aria-label="左边看哪一稿"></select>
+        <select id="right" aria-label="右边看哪一稿"></select>
+      </div>
+    </section>
+    <aside>
+      <section>
+        <h3><label for="note">这一页要改什么</label></h3>
+        <textarea id="note" placeholder="直接写，例如：数字再大一点"></textarea>
+        <p class="hint" id="note-hint"></p>
+      </section>
+      <section id="drafts-box"><h3>选一稿</h3><div class="drafts" id="drafts"></div></section>
+      <section><h3>检查出的问题</h3><ul class="plain" id="findings"></ul></section>
+      <section id="score-box"><h3 id="score-title"></h3><dl id="score"></dl></section>
+      <section id="speech-box"><h3>讲稿</h3><p class="hint" id="speech"></p></section>
+    </aside>
+  </div>
+  <div id="styles" role="tabpanel" class="inner" hidden><div id="style-tools"></div></div>
+  <div id="motion" role="tabpanel" class="inner" hidden><div><p>这里播放的是上次生成的动画预演，切到动画时会停在正在看的那一页。</p></div></div>
+</main>
+<dialog id="list" aria-labelledby="list-title">
+  <h2 id="list-title">修改清单</h2>
+  <label for="whole">对整套的意见</label>
+  <textarea id="whole" placeholder="没有就留空"></textarea>
+  <textarea id="text" readonly aria-label="清单内容"></textarea>
+  <p class="hint">意见只存在这台电脑的这个浏览器里，没有上传。复制后再关闭，然后粘贴给 Claude。</p>
+  <div class="set">
+    <button id="copy" type="button" class="main">复制清单</button>
+    <button id="clear" type="button">清空意见</button>
+    <button id="close" type="button">返回</button>
+    <span id="copied" role="status"></span>
+  </div>
+</dialog>
+<script type="application/json" id="data">__DESK_DATA__</script>
+<script>
+(() => {
+  "use strict";
+  // Every word from the deck goes in through textContent, never as HTML.
+  const $ = (id) => document.getElementById(id);
+  const DATA = JSON.parse($("data").textContent);
+  const SLIDES = DATA.slides;
+  const make = (tag, props = {}, ...children) => {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children);
+    return node;
+  };
+  const full = (key) => `shots/${key}.png`;
+  const small = (key) => `shots/${key}-s.jpg`;
+
+  // ---------------------------------------------------------------- notes, kept in this browser only
+  const KEY = `deck-review:${DATA.key}`;
+  let canSave = true;
+  let notes = { whole: "", pages: {}, style: "" };
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved && typeof saved === "object") notes = { whole: String(saved.whole || ""), pages: saved.pages || {}, style: String(saved.style || "") };
+  } catch { canSave = false; }
+  const save = () => {
+    try { localStorage.setItem(KEY, JSON.stringify(notes)); canSave = true; } catch { canSave = false; }
+    showCount();
+  };
+  const noteOf = (slide) => notes.pages[slide.id] || { text: "", pick: "", shot: "" };
+  const setNote = (slide, change) => {
+    const next = { ...noteOf(slide), ...change, shot: slide.now || "" };
+    if (next.text.trim() || next.pick) notes.pages[slide.id] = next; else delete notes.pages[slide.id];
+    save();
+    mark(slide);
+  };
+  for (const slide of SLIDES) {  // a draft that has been chosen since is no longer a choice
+    const note = notes.pages[slide.id];
+    if (note && note.pick && !slide.drafts.some((d) => d.letter === note.pick)) note.pick = "";
+    if (note && !note.pick && !String(note.text || "").trim()) delete notes.pages[slide.id];
+  }
+  const count = () => SLIDES.filter((s) => notes.pages[s.id]).length + (notes.whole.trim() ? 1 : 0) + (notes.style ? 1 : 0);
+  const showCount = () => { $("open-list").textContent = count() ? `修改清单（${count()}）` : "修改清单"; };
+
+  const listText = () => {
+    const lines = [`# 修改清单：${DATA.title}`, ""];
+    const chosen = DATA.styles && DATA.styles.candidates.find((c) => c.slug === notes.style);
+    if (chosen) lines.push(`- 风格选：${chosen.name}（${chosen.slug}）`, "");
+    if (notes.whole.trim()) lines.push("## 整套", "", notes.whole.trim(), "");
+    for (const slide of SLIDES) {
+      const note = notes.pages[slide.id];
+      if (!note) continue;
+      lines.push(`## 第 ${slide.number} 页 ${slide.title}（${slide.id}）`, "");
+      const draft = slide.drafts.find((d) => d.letter === note.pick);
+      if (draft) lines.push(`- 选 ${draft.letter} 稿：${draft.name}`);
+      if (note.text.trim()) lines.push(note.text.trim());
+      if (note.text.trim() && note.shot && note.shot !== slide.now) lines.push("（这条是对着上一版写的）");
+      lines.push("");
+    }
+    return count() ? lines.join("\n").trimEnd() + "\n" : "还没有写意见。";
+  };
+
+  // ---------------------------------------------------------------- pages
+  let at = 0;
+  let mode = "one";
+  let sides = ["now", "now"];
+  const items = [];
+  const versions = (slide) => [
+    ...(slide.now ? [{ id: "now", name: "现在", shot: slide.now }] : []),
+    ...(slide.before ? [{ id: "before", name: "上一版", shot: slide.before }] : []),
+    ...slide.drafts.map((d) => ({ id: d.letter, name: `${d.letter} 稿 ${d.name}`, shot: d.shot })),
+  ];
+
+  const picture = (version, slide, className = "") =>
+    make("img", { src: full(version.shot), alt: `第 ${slide.number} 页，${version.name}`, className, decoding: "async", draggable: false });
+
+  function mark(slide) {
+    const item = items[slide.number - 1];
+    item.flag.textContent = notes.pages[slide.id] ? "有意见" : "";
+  }
+
+  function buildRail() {
+    for (const slide of SLIDES) {
+      const flag = make("i");
+      const errors = slide.findings.filter((f) => f.severity === "error").length;
+      const problems = make("b", { className: errors ? "bad" : "warn", textContent: slide.findings.length ? `${slide.findings.length} 个问题` : "" });
+      const cover = slide.now || (slide.drafts[0] && slide.drafts[0].shot);
+      const button = make("button", { type: "button", title: slide.title },
+        cover ? make("img", { src: small(cover), alt: "", loading: "lazy" }) : make("div", { className: "blank" }),
+        make("span", {}, String(slide.number), flag, problems));
+      button.setAttribute("aria-label", `第 ${slide.number} 页，${slide.title}`);
+      button.addEventListener("click", () => go(slide.number - 1));
+      items.push({ button, flag });
+      $("rail").append(make("li", {}, button));
+      mark(slide);
+    }
+  }
+
+  function options(select, list, value) {
+    select.replaceChildren(...list.map((v) => make("option", { value: v.id, textContent: v.name })));
+    select.value = value;
+  }
+
+  function drawView() {
+    const slide = SLIDES[at];
+    const list = versions(slide);
+    const find = (id) => list.find((v) => v.id === id) || list[0];
+    const view = $("view");
+    const shown = list.length > 1 ? mode : "one";
+    view.className = shown === "pair" ? "pair" : "";
+    $("compare").hidden = list.length < 2;
+    for (const button of $("compare").children) button.setAttribute("aria-pressed", String(button.dataset.mode === shown));
+    $("left").hidden = list.length < 2;
+    $("right").hidden = shown === "one";
+    if (!list.length) {
+      view.replaceChildren(make("div", { className: "frame" }, make("p", { textContent: "这一页还没有画" })));
+      return;
+    }
+    const [one, two] = sides.map(find);
+    options($("left"), list, one.id);
+    options($("right"), list, two.id);
+    if (shown === "one") {
+      view.replaceChildren(make("div", { className: "frame" }, picture(one, slide)));
+    } else if (shown === "pair") {
+      view.replaceChildren(...[one, two].map((v) => make("figure", {}, make("div", { className: "frame" }, picture(v, slide)), make("figcaption", { textContent: v.name }))));
+    } else {
+      const range = make("input", { type: "range", min: 0, max: 100, value: 50 });
+      range.setAttribute("aria-label", `左边 ${one.name}，右边 ${two.name}，左右拖动比较`);
+      const frame = make("div", { className: "frame slide-over" }, picture(one, slide), picture(two, slide, "top"), range);
+      frame.style.setProperty("--cut", "50%");
+      range.addEventListener("input", () => frame.style.setProperty("--cut", `${range.value}%`));
+      view.replaceChildren(frame);
+    }
+  }
+
+  function noteHint(slide) {
+    const note = noteOf(slide);
+    if (!canSave) return "这个浏览器不让保存，关闭页面意见就没了，请先复制。";
+    if (note.text.trim() && note.shot && note.shot !== slide.now) return "这条是对着上一版写的，改过后可以删掉。";
+    return "自动存在这个浏览器里。";
+  }
+
+  function problem(slide, finding) {
+    const add = make("button", { type: "button", textContent: "写进意见" });
+    add.addEventListener("click", () => {
+      const text = noteOf(slide).text.trim();
+      if (!text.includes(finding.title)) setNote(slide, { text: `${text ? `${text}\n` : ""}修掉：${finding.title}` });
+      $("note").value = noteOf(slide).text;
+      $("note-hint").textContent = noteHint(slide);
+    });
+    return make("li", { className: finding.severity === "error" ? "bad" : "warn" },
+      make("b", { textContent: `${finding.severity === "error" ? "必须改" : "建议改"}：${finding.title}` }), make("p", { textContent: finding.detail }), add);
+  }
+
+  function drawPanel() {
+    const slide = SLIDES[at];
+    const note = noteOf(slide);
+    $("note").value = note.text;
+    $("note-hint").textContent = noteHint(slide);
+    $("drafts-box").hidden = !slide.drafts.length;
+    $("drafts").replaceChildren(...slide.drafts.map((draft) => {
+      const button = make("button", { type: "button", title: draft.why }, make("img", { src: small(draft.shot), alt: "" }), make("span", { textContent: `${draft.letter} ${draft.name}` }));
+      button.setAttribute("aria-pressed", String(note.pick === draft.letter));
+      button.addEventListener("click", () => {
+        setNote(slide, { pick: noteOf(slide).pick === draft.letter ? "" : draft.letter });
+        sides[0] = draft.letter;
+        drawView();
+        drawPanel();
+        $("drafts").children[slide.drafts.indexOf(draft)].focus();
+      });
+      return button;
+    }));
+    $("findings").replaceChildren(...(slide.findings.length
+      ? slide.findings.map((f) => problem(slide, f))
+      : [make("li", { textContent: DATA.checked ? "没有发现问题" : "还没有运行检查" })]));
+    $("score-box").hidden = !slide.score;
+    if (slide.score) {
+      $("score-title").textContent = `自评 ${slide.score.average ?? "–"} / 5`;
+      $("score").replaceChildren(...slide.score.items.flatMap((i) => [make("dt", { textContent: i.name }), make("dd", { className: "n", textContent: i.score ?? "–" }), make("dd", { textContent: i.why })]));
+    }
+    $("speech-box").hidden = !slide.speech;
+    $("speech").textContent = slide.speech;
+  }
+
+  function go(index) {
+    if (index < 0 || index >= SLIDES.length) return;
+    items[at].button.removeAttribute("aria-current");
+    items[at].button.setAttribute("aria-pressed", "false");
+    at = index;
+    const slide = SLIDES[at];
+    const list = versions(slide);
+    const first = list[0] ? list[0].id : "now";
+    sides = list.some((v) => v.id === "before") ? ["before", first] : [first, list[1] ? list[1].id : first];
+    if (mode === "one") sides[0] = first;
+    items[at].button.setAttribute("aria-current", "page");
+    items[at].button.setAttribute("aria-pressed", "true");
+    items[at].button.scrollIntoView({ block: "nearest", inline: "nearest" });
+    $("heading").replaceChildren(make("span", { textContent: `${slide.number} / ${SLIDES.length}` }), slide.title);
+    $("prev").disabled = at === 0;
+    $("next").disabled = at === SLIDES.length - 1;
+    drawView();
+    drawPanel();
+    history.replaceState(null, "", `#${encodeURIComponent(slide.id)}`);
+    for (const near of [SLIDES[at + 1], SLIDES[at - 1]]) if (near && near.now) new Image().src = full(near.now);
+  }
+
+  // ---------------------------------------------------------------- tabs
+  const views = [
+    ...(SLIDES.length ? [["pages", "页面"]] : []),
+    ...(DATA.styles ? [["styles", "风格"]] : []),
+    ...(DATA.motion ? [["motion", "动画"]] : []),
+  ];
+  let open = "";
+  function frame(host, src, title) {
+    let node = host.querySelector("iframe");
+    if (!node) { node = make("iframe", { title }); host.append(node); }
+    if (node.getAttribute("src") !== src) node.setAttribute("src", src);
+  }
+  function show(name) {
+    open = name;
+    for (const [id] of views) {
+      $(id).hidden = id !== name;
+      $(`tab-${id}`).setAttribute("aria-selected", String(id === name));
+    }
+    if (name === "styles") frame($("styles"), DATA.styles.page, "风格样稿");
+    if (name === "motion") frame($("motion"), DATA.motion + (SLIDES.length ? `#slide-card-${encodeURIComponent(SLIDES[at].id)}` : ""), "动画预演");
+  }
+  function drawStyles() {
+    const current = DATA.styles.candidates.find((c) => c.slug === (notes.style || DATA.styles.chosen));
+    const extra = current ? [current.why, ...current.notes].filter(Boolean) : [];
+    $("style-tools").replaceChildren(...DATA.styles.candidates.map((c) => {
+      const button = make("button", { type: "button", textContent: c.slug === DATA.styles.chosen ? `${c.name}（已选定）` : `选${c.name}` });
+      button.setAttribute("aria-pressed", String(notes.style === c.slug));
+      button.addEventListener("click", () => { notes.style = notes.style === c.slug ? "" : c.slug; save(); drawStyles(); });
+      return button;
+    }), ...extra.map((t) => make("p", { textContent: t })));
+  }
+
+  // ---------------------------------------------------------------- start
+  document.title = `看稿 · ${DATA.title}`;
+  $("title").textContent = DATA.title;
+  const said = [...DATA.notices, ...DATA.findings.map((f) => `整套：${f.title}。${f.detail}`)];
+  $("notices").hidden = !said.length;
+  $("notices").append(...said.map((t) => make("li", { textContent: t })));
+  for (const [id, name] of views) {
+    const tab = make("button", { type: "button", id: `tab-${id}`, textContent: name });
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", id);
+    tab.addEventListener("click", () => show(id));
+    $("tabs").append(tab);
+  }
+  $("tabs").hidden = views.length < 2;
+  if (SLIDES.length) {
+    buildRail();
+    const wanted = decodeURIComponent(location.hash.slice(1));
+    go(Math.max(0, SLIDES.findIndex((s) => s.id === wanted)));
+  }
+  if (DATA.styles) drawStyles();
+  show(views[0][0]);
+  showCount();
+
+  $("prev").addEventListener("click", () => go(at - 1));
+  $("next").addEventListener("click", () => go(at + 1));
+  $("note").addEventListener("input", () => { setNote(SLIDES[at], { text: $("note").value }); $("note-hint").textContent = noteHint(SLIDES[at]); });
+  $("compare").addEventListener("click", (event) => {
+    const next = event.target.dataset.mode;
+    if (!next) return;
+    const list = versions(SLIDES[at]);
+    if (mode === "one" && next !== "one") {  // the old version on the left; otherwise what is shown now, next to another
+      if (sides[0] === "now" && list.some((v) => v.id === "before")) sides = ["before", "now"];
+      else if (sides[0] === sides[1]) sides[1] = list.find((v) => v.id !== sides[0]).id;
+    }
+    mode = next;
+    drawView();
+  });
+  $("left").addEventListener("change", () => { sides[0] = $("left").value; drawView(); $("left").focus(); });
+  $("right").addEventListener("change", () => { sides[1] = $("right").value; drawView(); $("right").focus(); });
+
+  document.addEventListener("keydown", (event) => {
+    if (open !== "pages" || $("list").open || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.target.matches("textarea, select, input")) {
+      if (event.key === "Escape") event.target.blur();
+      return;
+    }
+    const step = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[event.key];
+    if (step) go(at + step);
+    else if (event.key === "Home") go(0);
+    else if (event.key === "End") go(SLIDES.length - 1);
+    else if (event.key === "n") $("note").focus();
+    else return;
+    event.preventDefault();
+  });
+
+  const root = document.documentElement;
+  const setTheme = (dark) => { root.dataset.theme = dark ? "dark" : "light"; $("theme").textContent = dark ? "浅色" : "深色"; };
+  let theme = null;
+  try { theme = localStorage.getItem("deck-review:theme"); } catch { /* keep the system's */ }
+  setTheme(theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+  $("theme").addEventListener("click", () => {
+    const dark = root.dataset.theme !== "dark";
+    setTheme(dark);
+    try { localStorage.setItem("deck-review:theme", dark ? "dark" : "light"); } catch { /* only for this visit */ }
+  });
+
+  const refresh = () => { $("text").value = listText(); $("copy").disabled = $("clear").disabled = !count(); };
+  $("open-list").addEventListener("click", () => { $("whole").value = notes.whole; $("copied").textContent = ""; refresh(); $("list").showModal(); });
+  $("whole").addEventListener("input", () => { notes.whole = $("whole").value; save(); refresh(); });
+  $("close").addEventListener("click", () => $("list").close());
+  $("copy").addEventListener("click", async () => {
+    let done = false;
+    try { await navigator.clipboard.writeText($("text").value); done = true; } catch {
+      $("text").select();
+      done = document.execCommand("copy");
+    }
+    $("copied").textContent = done ? "已复制，可以粘贴给 Claude 了" : "浏览器不让复制，请在上面的框里手动全选复制";
+  });
+  let sure = 0;
+  $("clear").addEventListener("click", () => {
+    if (Date.now() - sure > 4000) { sure = Date.now(); $("copied").textContent = "再点一次，清空所有意见"; return; }
+    sure = 0;
+    notes = { whole: "", pages: {}, style: "" };
+    save();
+    $("whole").value = "";
+    $("copied").textContent = "已清空";
+    SLIDES.forEach(mark);
+    if (SLIDES.length) drawPanel();
+    if (DATA.styles) drawStyles();
+    refresh();
+  });
+})();
+</script>
+</body>
+</html>

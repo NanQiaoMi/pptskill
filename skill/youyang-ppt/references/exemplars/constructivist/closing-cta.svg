@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="ending" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#EFE5D0"/>
+<g id="back-scene" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M510.5 0L339.5 720L292.5 720L157.5 0Z" fill="#C8201A"/>
+<path d="M0 124.4L134.3 105.5L289.7 720L42.9 720L0 414.6ZM610.2 0L543.7 720L369.6 720L543.2 0Z" fill="#16120E"/></g>
+<g id="headline" data-pptx-bounds="687 202 489 254"><text x="690" y="300" font-size="104" font-weight="900" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">下一块，</text>
+<text x="690" y="421" font-size="104" font-weight="900" fill="#A8140F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">接着劈</text></g>
+<g id="subtitle" data-pptx-bounds="693 460 233 36"><text x="696" y="486" font-size="28" font-weight="700" fill="#16120E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">报销还要走八天</text></g>
+</svg>

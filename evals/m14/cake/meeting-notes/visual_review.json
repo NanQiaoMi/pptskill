@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m26-cake-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-27T09:40:11Z",
+      "reviewer": "agent",
+      "notes": "M26 cake 首轮；作者自评，画的时候按截图和自动检查改过",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m26/cake/meeting-notes/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "cake/cover-hero",
+        "02_drop": "cake/big-kpi",
+        "03_cause": null,
+        "04_price": "cake/two-column-compare",
+        "05_sync": "cake/big-kpi",
+        "06_todo": null,
+        "07_close": "cake/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "缺口和“补回来”先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "墙和桌面空得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与说明右对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给标题后半句和草莓"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "蛋糕缺了一块，看得见夹层，对着标题"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "蛋糕和台子与范例同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处一眼认得出是蛋糕"
+            }
+          },
+          "overall_note": "均分 5.00。优势：缺口和“补回来”先看到；短板：缺口和“补回来”先看到。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "缺口和“补回来”先看到"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 最大，右边的缺口紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "数、标题、说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红只给 9%"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "切掉的正好是百分之九，不靠说明也看得懂"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例封面同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "缺口远处看得见"
+            }
+          },
+          "overall_note": "均分 5.00。优势：9% 最大，右边的缺口紧跟着；短板：9% 最大，右边的缺口紧跟着。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 最大，右边的缺口紧跟着"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "5,400 最大，是文字里唯一的红"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右半页三段字，略满"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三段说明分在两列，没有对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84、56、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红给少掉的那个数"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "两个一样粗的蛋糕，矮的约一半，按人数画"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "蛋糕与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：5,400 最大，是文字里唯一的红；短板：右半页三段字，略满。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "5,400 最大，是文字里唯一的红"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "1.8% 和红的那层分量接近"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一块，不挤"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三段说明左对齐，四屏标在每层旁边"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "100、56、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红给转化率和第四层"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四层就是四屏，价格压在最底下"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "平面的夹层与圆蛋糕画法不同，但颜色一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "屏数远处看得清"
+            }
+          },
+          "overall_note": "均分 4.88。优势：左右各一块，不挤；短板：1.8% 和红的那层分量接近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "1.8% 和红的那层分量接近"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "46 最大，撒开的草莓紧跟着"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四段左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "草莓多，红的面积比别页大，但都很小"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "十颗在盘里，三十六颗在桌上，数得出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "盘子与范例观点页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：46 最大，撒开的草莓紧跟着；短板：46 最大，撒开的草莓紧跟着。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "46 最大，撒开的草莓紧跟着"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四人并列，没有特别突出的"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上图下字，下面留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四列各对着自己那只盘子"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "56、44、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红给最急的两个日期，四种口味四种颜色偏热闹"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一人一块，对着四件事"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "四块蛋糕与范例结尾同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "人名与日期清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：上图下字，下面留得开；短板：四人并列，没有特别突出的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四人并列，没有特别突出的"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题和四点烛光先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "黑暗里大片是空的"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与说明右对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "没有用红，烛光黄给标题后半句"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "蛋糕补完整了，四根蜡烛对着四件事"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例结尾同一夜色"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题和四点烛光先看到；短板：标题和四点烛光先看到。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题和四点烛光先看到"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.91,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "name": "青花",
+  "description": "像一柜子老瓷器：白釉底上只有蓝，蓝分三层浓淡，一笔有粗有细；花纹一圈圈绕着器物走，花纹带的高度就是数，红色只给补过的地方和最近的一代。",
+  "preset": "porcelain",
+  "tier": "flagship",
+  "dna_doc": "references/styles/porcelain.md",
+  "engine": {
+    "visual_style": "vintage-poster",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#F1F4F3",
+    "text": "#1B3987",
+    "muted": "#46649F",
+    "accent": "#C2402C",
+    "surface": "#DFE8F4",
+    "border": "#B4C8E8"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Serif SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 28,
+    "roles": {
+      "display": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.25,
+        "size_px": 112
+      },
+      "heading": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.25,
+        "size_px": 60
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 500,
+        "size_px": 28,
+        "line_height": 1.5
+      },
+      "numeric": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.0,
+        "size_px": 240
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 400,
+        "size_px": 22,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "盘、瓶、碗这类真器物，花纹带绕着器身走；笔画起收细、中间饱；蓝色分浓、中、淡三层平涂，花瓣之间留白缝；不用渐变、不用光晕、不用圆角卡片",
+  "image_direction": "One single real porcelain vessel from the material, painted flat in underglaze cobalt blue in three strengths (#1B3987, #5478C0, #B4C8E8) on clean white glaze (#FCFDFC), brush lines that swell in the middle and taper at both ends, bare white gaps between petals, one small spot of iron red (#C2402C), plain pale background (#F1F4F3), no photo gloss, no reflections, no dragons, no lettering, no seal marks, no watermarks, not a copy of any museum piece, not in the manner of any named artist.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "每页一件不同的器物，画什么来自材料",
+    "花纹带的高度就是数，从下往上叠",
+    "一片海水纹算一个，数得出来",
+    "红色只给补过的地方或最近的那一个",
+    "花瓣之间留白缝，蓝色分三层浓淡"
+  ],
+  "forbidden": [
+    "禁止每一页都画圆盘子",
+    "禁止龙凤、祥云、福寿字这类和材料无关的吉祥图案",
+    "禁止照抄任何一件馆藏瓷器",
+    "禁止渐变、釉光反射和投影滤镜",
+    "禁止把正文压在花纹上",
+    "禁止花纹带的高度和标的数对不上",
+    "禁止正文小于 28px、注脚和读图说明小于 22px"
+  ],
+  "motion_language": "claude",
+  "reference_images": [],
+  "kit": {
+    "order": 34,
+    "summary": "白釉上的蓝：花纹绕着器物走，带子的高度就是数，适合瓷器与器物、家族与代际、文物修复、有年头的东西",
+    "chart": {
+      "context": "#B4C8E8",
+      "context_line": "#5478C0",
+      "context_ramp": [
+        "#1B3987",
+        "#5478C0",
+        "#8FA9DA",
+        "#B4C8E8"
+      ],
+      "bar_max": 48.0,
+      "rx": 0.0,
+      "focus_size": 36.0,
+      "line_width": 3.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 1.5,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "circle",
+      "link_width": 2
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: flat cobalt blue in three strengths on white glaze, swelling brush lines, bare gaps between petals, one spot of iron red, no gloss, no lettering",
+    "recommend": {
+      "vessel": 5.5,
+      "credit": -0.5,
+      "case-study": 0,
+      "exec-report": -2,
+      "keynote": 1,
+      "few-numbers": 0.5,
+      "some-data": 0,
+      "dense-data": -2.5,
+      "formal": -2.5,
+      "history": 1,
+      "mend": 1,
+      "culture": 1,
+      "growth": 0,
+      "gala": -1,
+      "product-launch": -1,
+      "training": -1.5,
+      "tech-talk": -1.5,
+      "pitch": 0,
+      "game": -3,
+      "howto": -2.5,
+      "young": -2,
+      "school": -2,
+      "community": -0.5,
+      "people": -0.5,
+      "service": -0.5,
+      "process": -1,
+      "method": -1,
+      "change": -1,
+      "modules": -1,
+      "origin": 0,
+      "funnel": -1.5,
+      "deviation": -1,
+      "nature": 0,
+      "single": -1,
+      "rhythm": -1,
+      "inward": -1,
+      "ranking": -1,
+      "tone-reflective": 0.5,
+      "tone-warm": 1,
+      "tone-dramatic": -0.5,
+      "tone-instructional": -1,
+      "tone-rigorous": -1,
+      "quotes": 0,
+      "no-images": 1,
+      "concentration": -0.5,
+      "links": -1
+    }
+  }
+}

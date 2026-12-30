@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#9FE0C5"/>
+<g id="back-picture" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M0 0 156.1 0 1280 632.2V720H1223.9L0 31.5Z" fill="#0C2A24"/><path d="M-0 688.5 1223.9 0H1280V87.8L156.1 720H0L-0 688.5Z" fill="#0C2A24"/></g>
+<g id="headline" data-pptx-bounds="420 90 540 90"><text x="690" y="158" font-size="56" font-weight="900" fill="#0C2A24" text-anchor="middle">双十一，拣错了</text></g>
+<g id="metric" data-pptx-bounds="56 280 380 188"><text x="64" y="412" font-size="150" font-weight="900" fill="#A3200C">1.2<tspan font-size="56">%</tspan></text></g>
+<g id="rate" data-pptx-bounds="450 540 480 120"><text x="690" y="602" font-size="56" font-weight="900" fill="#0C2A24" text-anchor="middle">1,000 单错 12 单</text><text x="690" y="644" font-size="28" font-weight="700" fill="#0C2A24" text-anchor="middle">整个团队都在救火</text></g>
+<g id="cost" data-pptx-bounds="900 276 330 170"><text x="1216" y="336" font-size="56" font-weight="900" fill="#0C2A24" text-anchor="end">340 万元</text><text x="1214" y="384" font-size="28" font-weight="700" fill="#0C2A24" text-anchor="end">一季的退换货成本</text><text x="1214" y="426" font-size="28" font-weight="700" fill="#0C2A24" text-anchor="end">3 家品牌提出终止合作</text></g>
+</svg>

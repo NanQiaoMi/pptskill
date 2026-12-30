@@ -12,10 +12,12 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "skill" / "deck-designer"
+SKILL = ROOT / "skill" / "youyang-ppt"
 sys.path.insert(0, str(SKILL / "scripts"))
 
 import chart_kit  # noqa: E402
+import fonts  # noqa: E402
+import glyph_shapes  # noqa: E402
 import style_registry  # noqa: E402
 import texture_kit as tk  # noqa: E402
 
@@ -37,7 +39,10 @@ def _render(material: str, style: dict = STYLE, **extra) -> ET.Element:
     return ET.fromstring(tk.render({"material": material, **tk.SPECIMENS[material][1], **extra}, style))
 
 
-@pytest.mark.parametrize("material", tk.MATERIALS)
+NEEDS_FONTS = pytest.mark.skipif(not (fonts.default_fonts_dir() / glyph_shapes.FONT).is_file(), reason="open fonts not fetched")
+
+
+@pytest.mark.parametrize("material", [pytest.param(m, marks=NEEDS_FONTS) if m.startswith("glyph_") else m for m in tk.MATERIALS])
 def test_material_is_repeatable_and_stays_in_its_box(material: str) -> None:
     raw = {"material": material, **tk.SPECIMENS[material][1]}
     for style in STYLES.values():

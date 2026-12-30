@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F4F1E6"/>
+<g id="back-bottle" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M0 0L1280 0L1280 720L0 720Z" fill="#F4F1E6"/>
+<path d="M0 640L1280 640L1280 720L0 720Z" fill="#D9D3BF"/>
+<path d="M0 640L1280 640L1280 646L0 646Z" fill="#C4BCA3"/>
+<path d="M975 241L1045 241L1045 332L1104.5 395L1115 423L1115 622.5L1101 640L919 640L905 622.5L905 423L915.5 395L975 332Z" fill="#A9C9C2"/>
+<path d="M987.2 241L1032.8 241L1032.8 337.2L1092.2 402L1101 426.5L1101 619L1092.2 626L927.8 626L919 619L919 426.5L927.8 402L987.2 337.2Z" fill="#F6FBF8"/>
+<path d="M1101 433.5L1101 619L1092.2 626L927.8 626L919 619L919 433.5Z" fill="#8FA3AB"/>
+<path d="M1101 433.5L1101 619L1092.2 626L1053.7 626L1053.7 433.5Z" fill="#7C919B"/>
+<path d="M1101 433.5L1101 449.2L919 449.2L919 433.5Z" fill="#BECACE"/>
+<path d="M962.8 223.5L1057.2 223.5L1057.2 246.2L962.8 246.2Z" fill="#A9C9C2"/>
+<path d="M944 470L1076 470L1076 572L944 572Z" fill="#FFFDF6"/>
+<path d="M944 470L1076 470L1076 486L944 486Z" fill="#EE6A50"/>
+<path d="M960 504L1060 504L1060 509L960 509ZM960 524L1044 524L1044 529L960 529ZM960 544L1020 544L1020 549L960 549Z" fill="#B9B3A2"/>
+<path d="M976 206L1044 206L1044 248L976 248Z" fill="#B98352"/>
+<path d="M976 206L1044 206L1044 214L976 214Z" fill="#CE9C6C"/></g>
+<g id="headline" data-pptx-bounds="57 221 591 220"><text x="60" y="300" font-size="84" font-weight="900" fill="#16324A" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">失败的那瓶，</text>
+<text x="60" y="412" font-size="84" font-weight="900" fill="#16324A" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">也贴上标签</text></g>
+<g id="detail" data-pptx-bounds="61 452 461 36"><text x="64" y="478" font-size="28" font-weight="700" fill="#16324A" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">知道哪条路不通，也算走了一步</text></g>
+</svg>

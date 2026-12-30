@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="ending" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#1F35E0"/>
+<g id="wall-diagram" data-pptx-bounds="56 48 1224 560">
+    <text x="56" y="246.6" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="230.9" font-weight="900" fill="#FFFFFF" text-anchor="start">自己走一遍</text>
+    <text x="56" y="409.8" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="144.3" font-weight="900" fill="#FFFFFF" text-anchor="start">沙箱里完整发一次</text>
+    <text x="56" y="550.6" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="128.3" font-weight="900" fill="#FFE11A" text-anchor="start">再故意触发一次回滚</text>
+  </g>
+<g id="when" data-pptx-bounds="56 620 600 60"><text x="60" y="664" font-size="36" font-weight="700" fill="#FFFFFF">培训最后 10 分钟</text></g>
+</svg>

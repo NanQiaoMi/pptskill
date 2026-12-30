@@ -94,7 +94,7 @@ def test_check_slide_skips_non_content_and_honours_fit_reason() -> None:
 
 
 def test_every_fit_entry_is_a_schema_archetype() -> None:
-    schema = json.loads((ROOT / "skill/deck-designer/schemas/storyboard.schema.json").read_text(encoding="utf-8"))
+    schema = json.loads((ROOT / "skill/youyang-ppt/schemas/storyboard.schema.json").read_text(encoding="utf-8"))
     allowed = set(schema["$defs"]["slide"]["properties"]["archetype"]["enum"])
     named = set(archetype_fit.FITS)
     for options in (*archetype_fit.PRIMARY.values(), *archetype_fit.ROLE_DEFAULTS.values()):
@@ -103,14 +103,14 @@ def test_every_fit_entry_is_a_schema_archetype() -> None:
 
 
 def test_dna_preferences_parse_all_flagship_styles(tmp_path: Path) -> None:
-    for name in ("keynote-apple", "editorial-magazine", "swiss-data", "cn-launch-stage"):
+    for name in ("keynote-apple", "editorial-magazine", "swiss-data", "cn-launch-stage", "ink-space", "riso-duotone", "woodcut", "clear-manual", "papercut", "art-deco", "bauhaus", "qinglv", "metro", "pixel", "glass", "comic", "stitch", "botanic", "hanzi", "colossus", "ribbon", "linefield", "typescale", "figureground", "longshadow", "modular", "strata", "balance", "slip", "taper", "paperlight", "guilloche", "starchart", "porcelain", "cutaway", "nacre", "surge", "marble", "tenon", "puppet", "cyanotype", "caisson", "garden", "movement", "neon", "bamboo", "flock", "still", "pool", "alpine", "cake", "matchstick", "terrace", "fan", "deepsea", "bookshelf", "umbrella", "chess", "stamp", "kite", "vinyl", "flapboard", "tangram", "harbor", "lantern", "flask", "steamer", "cabinet", "piano", "honeycomb", "ferris", "gacha", "domino", "billiards", "lighthouse", "zipper", "pencil", "sushi", "hourglass", "archery", "balloon", "blocktower", "dolls", "knit", "parking", "ice", "toothpaste", "abacus", "bowling", "laundry", "suitcase", "eggs", "elevator", "jigsaw", "train", "bucket", "keys", "plug", "giraffe", "snowball", "piggy", "lights", "octopus", "magnet", "snail", "chameleon", "ants", "owl", "coffee", "kangaroo", "parachute", "torn", "opart", "thermal", "pointillist", "scanner", "receipt", "lightroom", "constructivist", "memphis", "dotlink", "maze", "origami"):
         style = json.loads(
-            (ROOT / f"skill/deck-designer/references/style-presets/{name}.json").read_text(encoding="utf-8")
+            (ROOT / f"skill/youyang-ppt/references/style-presets/{name}.json").read_text(encoding="utf-8")
         )
         prefs = archetype_fit.dna_preferences(style, tmp_path)
         assert prefs["首选"] and prefs["避用"], name
         assert not prefs["首选"] & prefs["避用"], name
-    swiss = json.loads((ROOT / "skill/deck-designer/references/style-presets/swiss-data.json").read_text(encoding="utf-8"))
+    swiss = json.loads((ROOT / "skill/youyang-ppt/references/style-presets/swiss-data.json").read_text(encoding="utf-8"))
     prefs = archetype_fit.dna_preferences(swiss, tmp_path)
     assert "data-spotlight" in prefs["首选"] and "pull-quote" in prefs["避用"]
 
@@ -130,7 +130,7 @@ def _eval_deck(tmp_path: Path, case: str, refs: dict[str, str], style: str | Non
         lines += [f"## {index} 页{index}｜breathing", "", f"- 角色：{role}", f"- 内容单元：{units}", ""]
     (deck / "outline.md").write_text("\n".join(lines), encoding="utf-8")
     if style:
-        preset = (ROOT / f"skill/deck-designer/references/style-presets/{style}.json").read_text(encoding="utf-8")
+        preset = (ROOT / f"skill/youyang-ppt/references/style-presets/{style}.json").read_text(encoding="utf-8")
         (deck / "style.json").write_text(preset, encoding="utf-8")
     return deck
 

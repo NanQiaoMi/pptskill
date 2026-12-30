@@ -12,7 +12,7 @@ import pytest
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS_DIR = ROOT / "skill" / "deck-designer" / "scripts"
+SCRIPTS_DIR = ROOT / "skill" / "youyang-ppt" / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
@@ -37,7 +37,7 @@ def _slide(slide_id: str, archetype: str, **extra) -> dict:
 def _deck(tmp_path: Path, slides: list[dict], *, preset: str = "cn-launch-stage", imagery: str | None = "auto") -> Path:
     deck = tmp_path / "deck"
     (deck / "svg_output").mkdir(parents=True)
-    style = json.loads((ROOT / f"skill/deck-designer/references/style-presets/{preset}.json").read_text("utf-8"))
+    style = json.loads((ROOT / f"skill/youyang-ppt/references/style-presets/{preset}.json").read_text("utf-8"))
     brief = json.loads((ROOT / "samples/flowos-stage/brief.json").read_text("utf-8"))
     brief.update(title="FlowOS 发布", must_keep=["外卖增长 31.5%"], language="zh-CN")
     brief.pop("imagery", None)

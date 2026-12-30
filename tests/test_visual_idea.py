@@ -157,6 +157,10 @@ def _codes(deck: Path) -> list[str]:
 
 
 def test_cover_without_an_idea_is_noticed_only_when_the_deck_uses_ideas(deck):
+    board = _board(deck)  # the sample has ideas of its own: start from a deck without any
+    for slide in board["slides"]:
+        (slide.get("design_intent") or {}).pop("visual_idea", None)
+    (deck / "storyboard.json").write_text(json.dumps(board, ensure_ascii=False), encoding="utf-8")
     assert "IDEA_MISSING" not in _codes(deck)
     _give_idea(deck, 2)
     assert _codes(deck).count("IDEA_MISSING") == 1

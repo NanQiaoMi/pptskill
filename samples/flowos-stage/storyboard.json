@@ -61,7 +61,13 @@
         "focal": "FlowOS 2027",
         "feeling": "好奇",
         "reading_path": "headline→subtitle",
-        "whitespace": "generous"
+        "whitespace": "generous",
+        "visual_idea": {
+          "meaning": "断开的创造流重新接成一条",
+          "image": "几座黑色桥拱被一条起伏的青色光带连成整体",
+          "why": "桥拱是分散的工具，贯穿的光带是同一条可追溯的工作流",
+          "source_unit": "u02"
+        }
       },
       "visual": {
         "carrier": "image",
@@ -657,7 +663,13 @@
         "focal": "从 12 人试点开始，四周看见协作变化",
         "feeling": "好奇",
         "reading_path": "headline→cta",
-        "whitespace": "generous"
+        "whitespace": "generous",
+        "visual_idea": {
+          "meaning": "从小处开始，最后连成一体",
+          "image": "一条首尾相接的闭合环带",
+          "why": "环带没有断口，对应试点之后协作连在一起",
+          "source_unit": "u21"
+        }
       },
       "visual": {
         "carrier": "image",

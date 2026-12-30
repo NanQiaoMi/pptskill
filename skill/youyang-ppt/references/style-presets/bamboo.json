@@ -1,0 +1,190 @@
+{
+  "name": "竹编",
+  "description": "像一只正在编的竹器：一根篾就是一个，编进去的才算数；青的是新编的，黄的是编好的。",
+  "preset": "bamboo",
+  "tier": "flagship",
+  "dna_doc": "references/styles/bamboo.md",
+  "engine": {
+    "visual_style": "vintage-poster",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#E6EBDD",
+    "text": "#1D2F28",
+    "muted": "#50625A",
+    "accent": "#2F6B2C",
+    "surface": "#D6DECB",
+    "border": "#A9B79E"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Serif SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 28,
+    "roles": {
+      "display": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.28,
+        "size_px": 92
+      },
+      "heading": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.35,
+        "size_px": 52
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 500,
+        "size_px": 28,
+        "line_height": 1.45
+      },
+      "numeric": {
+        "family": "Source Serif 4, Noto Serif SC",
+        "fallback": "Songti SC, SimSun, serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.0,
+        "size_px": 216
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 400,
+        "size_px": 22,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "竹篾编成的器物：提篮、圆匾、编片、六角孔的筛子；一压一挑，压进去的地方变暗，口沿用乌篾扎；淡竹白的底，大块留白；不用渐变、圆角卡片、图标",
+  "image_direction": "One single piece of hand-woven bamboo ware from the material, flat shapes only - dry straw-yellow strips (#C9A052, #EACB85), a few fresh green ones (#5C8A34, #8DB955), dark bound edges (#4A2E1C) - every strip goes over one and under the next, on plain pale bamboo green (#E6EBDD), large empty ground around it, no gradients, no glow, no lettering, not a copy of any real maker's work or museum piece.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "一根篾就是一个，数得出来",
+    "一圈是一个，篮子编多高数就多大",
+    "青的是新编的，黄的是编好的",
+    "没编进去的篾散在外面",
+    "竹青只给最要紧的一个数和新编的篾"
+  ],
+  "forbidden": [
+    "禁止篾的根数、圈数、孔数和标的数对不上",
+    "禁止上下压错：编法只由 over 决定",
+    "禁止字压在编纹上",
+    "禁止用编纹当底纹铺满内容页",
+    "禁止渐变、投影滤镜和做旧",
+    "禁止照抄真实匠人的作品或馆藏竹器",
+    "禁止正文小于 26px、注脚小于 22px"
+  ],
+  "motion_language": "claude",
+  "reference_images": [],
+  "kit": {
+    "order": 46,
+    "summary": "正在编的竹器：一根篾是一个，一圈是一个，青的是新编的，适合社区互助、合作社、手工艺与一起凑成一件事",
+    "chart": {
+      "context": "#A67C35",
+      "context_line": "#50625A",
+      "context_ramp": [
+        "#DCE2CC",
+        "#E3CB92",
+        "#C9A052",
+        "#82601F"
+      ],
+      "bar_max": 48.0,
+      "rx": 0.0,
+      "focus_size": 36.0,
+      "line_width": 3.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 1.5,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "circle",
+      "link_width": 3
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: flat hand-woven bamboo ware, dry yellow strips with a few fresh green ones, dark bound edges, pale bamboo-green ground, large empty space, no lettering",
+    "recommend": {
+      "polish": -2,
+      "credit": -0.5,
+      "case-study": 0.5,
+      "exec-report": -2,
+      "keynote": 0.5,
+      "few-numbers": 0,
+      "some-data": 0,
+      "dense-data": -2.5,
+      "formal": -3,
+      "history": -0.5,
+      "mend": 0.5,
+      "culture": 1,
+      "growth": -0.5,
+      "gala": -0.5,
+      "product-launch": -0.5,
+      "training": -0.5,
+      "tech-talk": -1.5,
+      "pitch": -0.5,
+      "game": -2,
+      "howto": -1.5,
+      "young": -1.5,
+      "school": -1,
+      "community": 1,
+      "people": 0,
+      "service": -0.5,
+      "process": -0.5,
+      "method": -0.5,
+      "change": -0.5,
+      "modules": -0.5,
+      "origin": -1,
+      "funnel": -0.5,
+      "deviation": -0.5,
+      "nature": 0,
+      "single": -0.5,
+      "rhythm": -0.5,
+      "inward": -1,
+      "ranking": -0.5,
+      "vessel": -2,
+      "household": -1,
+      "links": 0,
+      "tone-reflective": 0.5,
+      "tone-warm": 0.5,
+      "tone-dramatic": -0.5,
+      "tone-instructional": -0.5,
+      "tone-rigorous": -1,
+      "quotes": 0,
+      "no-images": 1,
+      "concentration": -0.5,
+      "shares": 0.5,
+      "swell": -2,
+      "bookcraft": -1.5,
+      "joinery": -1,
+      "storytelling": -1,
+      "imprint": -1,
+      "converge": -2,
+      "approach": -2,
+      "pledge": 6
+    }
+  }
+}

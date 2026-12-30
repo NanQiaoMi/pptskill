@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F5F5F7"/>
+  <g id="headline" data-pptx-bounds="100 80 1080 88">
+    <text x="100" y="136" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="48" font-weight="700" letter-spacing="-0.8" fill="#1D1D1F">三处细节，换来一束好光。</text>
+  </g>
+  <g id="p1" data-pptx-bounds="100 208 624 384">
+    <image href="images/lumen-prism.jpg" x="100" y="208" width="624" height="384" preserveAspectRatio="xMidYMid slice"/>
+    <text x="140" y="274" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="36" font-weight="700" fill="#1D1D1F">双层微棱镜</text>
+    <text x="140" y="326" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">点光变面光，<tspan x="140" dy="38">灯下没有</tspan><tspan x="140" dy="38">刺眼的亮点</tspan></text>
+  </g>
+  <g id="p2" data-pptx-bounds="764 208 416 168">
+    <line x1="764" y1="212" x2="1180" y2="212" stroke="#D2D2D7" stroke-width="1"/>
+    <rect x="764" y="210" width="64" height="3" fill="#0066CC"/>
+    <text x="764" y="274" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="36" font-weight="700" fill="#1D1D1F">无级触控</text>
+    <text x="764" y="320" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">指尖轻滑，亮度<tspan x="764" dy="36">从 1% 到 100%</tspan></text>
+  </g>
+  <g id="p3" data-pptx-bounds="764 412 416 180">
+    <line x1="764" y1="416" x2="1180" y2="416" stroke="#D2D2D7" stroke-width="1"/>
+    <text x="764" y="478" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="36" font-weight="700" fill="#1D1D1F">整铝机身</text>
+    <text x="764" y="524" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="400" fill="#5C5C61">一次铣削成型，<tspan x="764" dy="36">整机只有 680 g</tspan></text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="100 624 1080 32">
+    <text x="100" y="646" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5C5C61">Lumen S1 · 示例数据</text>
+    <text x="1180" y="646" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#5C5C61">09 / 12</text>
+  </g>
+</svg>

@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 SCRIPTS_DIR = (
-    Path(__file__).resolve().parents[1] / "skill" / "deck-designer" / "scripts"
+    Path(__file__).resolve().parents[1] / "skill" / "youyang-ppt" / "scripts"
 )
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))

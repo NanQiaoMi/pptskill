@@ -1,0 +1,46 @@
+<svg lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="content" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <rect id="bg" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-role="background"/>
+  <g id="metric" data-pptx-bounds="50 74 1168 429">
+    <text x="50" y="384" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="336" font-weight="700" letter-spacing="-14" fill="#0F0F10">38.4</text>
+    <text x="800" y="384" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="44" font-weight="700" fill="#0F0F10">分</text>
+    <text x="912" y="112" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="44" font-weight="700" fill="#0F0F10">单程通勤，</text>
+    <text x="912" y="168" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="44" font-weight="700" fill="#0F0F10">五年短了</text>
+    <text x="912" y="224" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="44" font-weight="700" fill="#D92B2B">6.2 分</text>
+    <rect x="668.8" y="404" width="446.4" height="44" fill="#D92B2B"/>
+    <text x="1099.2" y="435" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">2021 年 44.6</text>
+    <rect x="64" y="448" width="1152" height="4" fill="#0F0F10"/>
+    <rect x="63" y="452" width="2" height="12" fill="#0F0F10"/>
+    <rect x="207" y="452" width="2" height="12" fill="#0F0F10"/>
+    <rect x="351" y="452" width="2" height="12" fill="#0F0F10"/>
+    <rect x="495" y="452" width="2" height="12" fill="#0F0F10"/>
+    <rect x="639" y="452" width="2" height="12" fill="#0F0F10"/>
+    <rect x="783" y="452" width="2" height="12" fill="#0F0F10"/>
+    <rect x="927" y="452" width="2" height="12" fill="#0F0F10"/>
+    <rect x="1071" y="452" width="2" height="12" fill="#0F0F10"/>
+    <rect x="1215" y="452" width="2" height="12" fill="#0F0F10"/>
+    <text x="208" y="488" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="500" fill="#52525B">32</text>
+    <text x="352" y="488" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="500" fill="#52525B">34</text>
+    <text x="496" y="488" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="500" fill="#52525B">36</text>
+    <text x="640" y="488" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="500" fill="#52525B">38</text>
+    <text x="784" y="488" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="500" fill="#52525B">40</text>
+    <text x="928" y="488" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="500" fill="#52525B">42</text>
+    <text x="1072" y="488" text-anchor="middle" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="500" fill="#52525B">44</text>
+  </g>
+  <g id="regions" data-pptx-bounds="64 518 980 138">
+    <rect x="64" y="530" width="367.2" height="2" fill="#D4D4D8"/>
+    <circle cx="431.2" cy="531" r="9" fill="#D92B2B"/>
+    <text x="451.2" y="539" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="700" fill="#D92B2B">华东 35.1</text>
+    <rect x="64" y="566" width="547.2" height="2" fill="#D4D4D8"/>
+    <circle cx="611.2" cy="567" r="9" fill="#0F0F10"/>
+    <text x="631.2" y="575" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="700" fill="#0F0F10">西川 37.6</text>
+    <rect x="64" y="602" width="662.4" height="2" fill="#D4D4D8"/>
+    <circle cx="726.4" cy="603" r="9" fill="#0F0F10"/>
+    <text x="746.4" y="611" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="700" fill="#0F0F10">南岭 39.2</text>
+    <rect x="64" y="638" width="842.4" height="2" fill="#D4D4D8"/>
+    <circle cx="906.4" cy="639" r="9" fill="#0F0F10"/>
+    <text x="926.4" y="647" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="700" fill="#0F0F10">北原 41.7</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 672 188 23">
+    <text x="64" y="688" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#52525B">工作日高峰；示例数据</text>
+  </g>
+</svg>

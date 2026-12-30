@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="cover" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#D8EE3C"/>
+<g id="back-gong" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M1099.2 0L1099.2 79L176.3 79L176.3 0ZM111 636.7L1167.9 636.7L1167.9 720L111 720Z" fill="#12130F"/><rect x="535.8" y="70" width="191.2" height="160" fill="#12130F"/><rect x="535.8" y="500" width="191.2" height="150" fill="#12130F"/></g>
+<g id="headline" data-pptx-bounds="252 296 776 164"><text x="640" y="410" font-size="120" font-weight="900" fill="#12130F" text-anchor="middle"><tspan fill="#C3001F">慢</tspan>一点的工具</text></g>
+<g id="subtitle" data-pptx-bounds="112 536 380 90"><text x="116" y="568" font-size="28" font-weight="700" fill="#12130F">好软件，会在该停的地方<tspan x="116" dy="42">让你停下来</tspan></text></g>
+</svg>

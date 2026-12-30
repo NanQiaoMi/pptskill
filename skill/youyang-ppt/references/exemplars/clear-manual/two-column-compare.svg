@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F2F6F7"/>
+<g id="headline" data-pptx-bounds="64 56 1152 96"><text x="64" y="122" font-size="56" font-weight="700" fill="#12324A">坏的是同一块，扔掉的不一样</text></g>
+<g id="chair1-diagram" data-pptx-bounds="64 184 246 412"><path d="M200.4 462L189.9 468.1L189.9 208.1L200.4 202ZM292 409.1L285.7 412.8L285.7 393.1L292 389.5ZM292 351.7L286.2 355L286.2 336.9L292 333.6ZM292 318.4L286.2 321.8L286.2 303.6L292 300.3ZM292 285.2L286.2 288.5L286.2 270.4L292 267ZM305.1 522.5L294.6 528.6L294.6 268.6L305.1 262.5Z" fill="#C4400C" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M179.4 462L189.9 468.1L189.9 208.1L179.4 202ZM191.5 358.3L285.7 412.8L285.7 393.1L191.5 338.7ZM93 406.1L99.3 409.7L99.3 390.1L93 386.5ZM79.9 519.5L90.4 525.5L90.4 395.5L79.9 389.5ZM192 300.6L286.2 355L286.2 336.9L192 282.5ZM192 267.3L286.2 321.8L286.2 303.6L192 249.2ZM192 234.1L286.2 288.5L286.2 270.4L192 216ZM196.7 466L203 469.6L203 450L196.7 446.3Z" fill="#F2581B" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M189.9 196L200.4 202L189.9 208.1L179.4 202ZM197.7 335.1L292 389.5L285.7 393.1L191.5 338.7ZM182 335.1L188.3 338.7L99.3 390.1L93 386.5ZM197.7 279.1L292 333.6L286.2 336.9L192 282.5ZM197.7 245.9L292 300.3L286.2 303.6L192 249.2ZM197.7 212.6L292 267L286.2 270.4L192 216ZM294.6 256.5L305.1 262.5L294.6 268.6L284.1 262.5Z" fill="#FF8A55" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M188.3 358.3L99.3 409.7L99.3 390.1L188.3 338.7ZM100.9 519.5L90.4 525.5L90.4 395.5L100.9 389.5ZM193.5 466L187.3 469.6L187.3 450L193.5 446.3Z" fill="#C4400C" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M93 415.2L187.3 469.6L187.3 450L93 395.5ZM284.1 522.5L294.6 528.6L294.6 268.6L284.1 262.5ZM184.6 580L195.1 586L195.1 456L184.6 450Z" fill="#F2581B" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M90.4 383.4L100.9 389.5L90.4 395.5L79.9 389.5ZM99.3 391.9L193.5 446.3L187.3 450L93 395.5ZM285.7 394.9L292 398.6L203 450L196.7 446.3Z" fill="#FF8A55" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M292 418.2L203 469.6L203 450L292 398.6ZM205.6 580L195.1 586L195.1 456L205.6 450Z" fill="#C4400C" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M195.1 443.9L205.6 450L195.1 456L184.6 450ZM175 319.8L298 390.8L192 452.1L68.9 381Z" fill="#FF8A55" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M298 401.1L192 462.3L192 452.1L298 390.8Z" fill="#C4400C" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M68.9 391.3L192 462.3L192 452.1L68.9 381Z" fill="#F2581B" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/></g>
+<g id="case1" data-pptx-bounds="376 232 236 340"><text x="380" y="262" font-size="24" font-weight="500" fill="#12324A">粘死的椅子</text>
+<text x="374" y="440" font-size="170" font-weight="700" fill="#12324A">12</text>
+<text x="380" y="496" font-size="24" font-weight="500" fill="#12324A">个零件一起扔</text></g>
+<g id="chair2-diagram" data-pptx-bounds="652 184 246 412"><path d="M788.4 462L777.9 468.1L777.9 208.1L788.4 202ZM880 409.1L873.7 412.8L873.7 393.1L880 389.5ZM880 351.7L874.2 355L874.2 336.9L880 333.6ZM880 318.4L874.2 321.8L874.2 303.6L880 300.3ZM880 285.2L874.2 288.5L874.2 270.4L880 267ZM893.1 522.5L882.6 528.6L882.6 268.6L893.1 262.5Z" fill="#B7CBD6" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M767.4 462L777.9 468.1L777.9 208.1L767.4 202ZM779.5 358.3L873.7 412.8L873.7 393.1L779.5 338.7ZM681 406.1L687.3 409.7L687.3 390.1L681 386.5ZM667.9 519.5L678.4 525.5L678.4 395.5L667.9 389.5ZM780 300.6L874.2 355L874.2 336.9L780 282.5ZM780 267.3L874.2 321.8L874.2 303.6L780 249.2ZM780 234.1L874.2 288.5L874.2 270.4L780 216ZM784.7 466L791 469.6L791 450L784.7 446.3Z" fill="#DDE8ED" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M777.9 196L788.4 202L777.9 208.1L767.4 202ZM785.7 335.1L880 389.5L873.7 393.1L779.5 338.7ZM770 335.1L776.3 338.7L687.3 390.1L681 386.5ZM785.7 279.1L880 333.6L874.2 336.9L780 282.5ZM785.7 245.9L880 300.3L874.2 303.6L780 249.2ZM785.7 212.6L880 267L874.2 270.4L780 216ZM882.6 256.5L893.1 262.5L882.6 268.6L872.1 262.5Z" fill="#FFFFFF" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M776.3 358.3L687.3 409.7L687.3 390.1L776.3 338.7ZM688.9 519.5L678.4 525.5L678.4 395.5L688.9 389.5ZM781.5 466L775.3 469.6L775.3 450L781.5 446.3Z" fill="#B7CBD6" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M681 415.2L775.3 469.6L775.3 450L681 395.5ZM872.1 522.5L882.6 528.6L882.6 268.6L872.1 262.5ZM772.6 580L783.1 586L783.1 456L772.6 450Z" fill="#DDE8ED" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M678.4 383.4L688.9 389.5L678.4 395.5L667.9 389.5ZM687.3 391.9L781.5 446.3L775.3 450L681 395.5ZM873.7 394.9L880 398.6L791 450L784.7 446.3Z" fill="#FFFFFF" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M880 418.2L791 469.6L791 450L880 398.6ZM793.6 580L783.1 586L783.1 456L793.6 450Z" fill="#B7CBD6" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M783.1 443.9L793.6 450L783.1 456L772.6 450Z" fill="#FFFFFF" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M763 319.8L886 390.8L780 452.1L656.9 381Z" fill="#FF8A55" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M886 401.1L780 462.3L780 452.1L886 390.8Z" fill="#C4400C" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M656.9 391.3L780 462.3L780 452.1L656.9 381Z" fill="#F2581B" stroke="#12324A" stroke-width="2" stroke-linejoin="round"/></g>
+<g id="case2" data-pptx-bounds="964 232 236 340"><text x="968" y="262" font-size="24" font-weight="500" fill="#12324A">拧上的椅子</text>
+<text x="962" y="440" font-size="170" font-weight="700" fill="#12324A">1</text>
+<text x="968" y="496" font-size="24" font-weight="500" fill="#12324A">个零件换掉，</text>
+<text x="968" y="532" font-size="24" font-weight="500" fill="#12324A">其余留着</text></g>
+<g id="divider" data-pptx-bounds="616 200 4 400"><path d="M618 204L618 596" fill="none" stroke="#B7CBD6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="64 660 1152 32"><text x="64" y="682" font-size="20" font-weight="400" fill="#12324A">橙色是要扔掉的部分</text></g>
+</svg>

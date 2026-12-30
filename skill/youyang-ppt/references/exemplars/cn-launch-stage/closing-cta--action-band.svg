@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="ending" font-family="'Inter', 'Source Han Sans SC', sans-serif">
+  <defs>
+    <radialGradient id="dawn" cx="50%" cy="100%" r="60%"><stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22"/><stop offset="55%" stop-color="#1D4ED8" stop-opacity="0.07"/><stop offset="100%" stop-color="#07090F" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#07090F"/>
+  <g id="stage-light" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 472">
+    <rect x="0" y="0" width="1280" height="472" fill="url(#dawn)"/>
+  </g>
+  <g id="headline" data-pptx-bounds="80 96 1120 296">
+    <text x="80" y="212" font-family="'Inter Display', 'Source Han Sans SC', sans-serif" font-size="112" font-weight="900" letter-spacing="-2.4" fill="#F8FAFC">下一代智驾，<tspan x="80" dy="132">从你的车开始</tspan></text>
+  </g>
+  <g id="band" data-pptx-role="decoration" data-pptx-bounds="0 472 1280 248">
+    <rect x="0" y="472" width="1280" height="248" fill="#22D3EE"/>
+  </g>
+  <g id="cta" data-pptx-bounds="80 512 700 124">
+    <text x="80" y="570" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="48" font-weight="900" letter-spacing="-0.6" fill="#07090F">预约量产平台技术对接 ›</text>
+    <text x="80" y="620" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="500" fill="#07090F">两周内安排工程师上门评估</text>
+  </g>
+  <g id="contact" data-pptx-bounds="840 512 360 124">
+    <text x="1200" y="570" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="700" fill="#07090F">xingheng-auto.example</text>
+    <text x="1200" y="620" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="24" font-weight="500" fill="#07090F">2026 Q4 正式量产交付</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="80 652 1120 32">
+    <text x="80" y="674" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#07090F">星衡智能科技 · 示例发布会演示稿</text>
+    <text x="1200" y="674" text-anchor="end" font-family="'Inter', 'Source Han Sans SC', sans-serif" font-size="18" font-weight="500" fill="#07090F">12 / 12</text>
+  </g>
+</svg>

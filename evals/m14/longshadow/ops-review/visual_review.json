@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "deck": "m18-longshadow-ops-review",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-25T06:54:50Z",
+      "reviewer": "agent",
+      "notes": "M18 longshadow 第二稿；作者自评，第 4、5、8 页按主会话意见重画后重新打分，其余六页沿用首稿分数",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/wt/longshadow/work/m18/longshadow/ops-review/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "longshadow/cover-hero",
+        "02_revenue": "longshadow/big-kpi",
+        "03_channels": "longshadow/data-spotlight",
+        "04_dine_in": "longshadow/statement",
+        "05_stores": "longshadow/data-spotlight",
+        "06_repeat": "longshadow/big-kpi",
+        "07_action": "longshadow/process-flow",
+        "08_other": "longshadow/two-column-compare",
+        "09_decision": "longshadow/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "箱子上的两行大字最先看到，再看到车和杯子"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右上整片空着，左下车轮和杯子偏挤"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题随箱子斜边错开，说明靠右边距"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "86 和 28px 两级，差得开"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有橙、梅紫和奶白，没有用薄荷绿"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "外带杯的影子是送餐车，画面就是标题那句话"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "立下小物件、大影子、一个太阳的规矩"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题和车形远看都清楚"
+            }
+          },
+          "overall_note": "均分 4.62。优势：箱子上的两行大字最先看到，再看到车和杯子；短板：右上整片空着，左下车轮和杯子偏挤。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "外带杯的影子是送餐车，画面就是标题那句话"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_revenue": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1.86 在杯影正中，最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右侧中段空，右上两行和杯盖略近"
+            },
+            "grid_alignment": {
+              "score": 3,
+              "observation": "右上的目标靠左、右下标题靠右，两组不在一条线上"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "136、68、28px；亿元放在数字下面，略小"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "薄荷绿只给还差的那一截"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "杯影到顶就是目标，缺口一眼可见"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "同一只杯子接着上一页"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "主数字清楚，缺口靠说明才知道是多少"
+            }
+          },
+          "overall_note": "均分 4.25。优势：1.86 在杯影正中，最先看到；短板：右上的目标靠左、右下标题靠右，两组不在一条线上。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "杯影到顶就是目标，缺口一眼可见"
+          },
+          "page_avg": 4.25,
+          "min_score": 3,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_channels": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题里的 34.1% 和薄荷绿那段互相指认"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "下方到注脚留了一段空，条带上下均匀"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "各段文字对齐段首，标题靠左边距"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "92、44、36px，级差略小"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "薄荷绿只给外卖"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "杯子的长影就是整条营收；杯盖让末段形状稍复杂"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "换成贴地影，仍是一个太阳"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "占比清楚；最前面的团购那段要看注脚"
+            }
+          },
+          "overall_note": "均分 4.25。优势：标题里的 34.1% 和薄荷绿那段互相指认；短板：下方到注脚留了一段空，条带上下均匀。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "杯子的长影就是整条营收；杯盖让末段形状稍复杂"
+          },
+          "page_avg": 4.25,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_dine_in": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "−6.8% 占满右半页，没有别的数"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "人影和数字之间留空，手离减号约 25px，稍近"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "三行都靠右边距，人影和椅子在左"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "216、68、28px 三级"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "只有三色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "椅子留在原地，影子里的人迈开步子往外走，一眼认得出；人影是连续的一笔，后脚的鞋偏大"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "安静的一页，和前后拉开"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字和人影后排都看得清"
+            }
+          },
+          "overall_note": "均分 4.50。优势：−6.8% 占满右半页，没有别的数；短板：三行都靠右边距，人影和椅子在左。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "椅子留在原地，影子里的人迈开步子往外走，一眼认得出；人影是连续的一笔，后脚的鞋偏大"
+          },
+          "page_avg": 4.5,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_stores": {
+          "archetype": "data-spotlight",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "1,240 明显最大，再看到两摞杯子"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "两摞杯子之间和右侧文字之间都有空，左下店名与注脚略挤"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "右侧四行靠右，左侧数字和店名对着各自那一摞"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "180、36、28px 三级，万元偏小"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "没有用薄荷绿，克制"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "店的影子是一摞咖啡杯，高矮就是一天卖多少杯，画面来自材料"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "和第 7 页同一间店，一格一格数得出来"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "1,240 和两摞高矮清楚，杯数标签 36px 要细看"
+            }
+          },
+          "overall_note": "均分 4.38。优势：1,240 明显最大，再看到两摞杯子；短板：两摞杯子之间和右侧文字之间都有空，左下店名与注脚略挤。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "店的影子是一摞咖啡杯，高矮就是一天卖多少杯，画面来自材料"
+          },
+          "page_avg": 4.38,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_repeat": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "29% 最大，再看到卡片"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "卡片占满左侧，与右侧数字刚好拉开"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "右侧文字靠右，圆洞行列整齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "200、60、28px 三级"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "薄荷绿只给丢掉的五个"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "集点卡少了五个洞，数得出来；杯子和卡的关系要想一下"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "影子里少一块的画法和第 2 页呼应"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "29% 和五个绿点远看清楚"
+            }
+          },
+          "overall_note": "均分 4.62。优势：29% 最大，再看到卡片；短板：卡片占满左侧，与右侧数字刚好拉开。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "集点卡少了五个洞，数得出来；杯子和卡的关系要想一下"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_action": {
+          "archetype": "process-flow",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "三栋楼和标题分量接近"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右上到右下成一条斜向空白，舒服"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题与减亏两行靠右，店名居中对齐店"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "76、56、40、34px，层级偏密"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "薄荷绿只给改店型那一栋"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "一层是一家店，数得出来；仍是柱影"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "和第 5 页同一间店"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "家数清楚，层数后排数不清但有数字"
+            }
+          },
+          "overall_note": "均分 4.12。优势：和第 5 页同一间店；短板：三栋楼和标题分量接近。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "一层是一家店，数得出来；仍是柱影"
+          },
+          "page_avg": 4.12,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_other": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "33% 用薄荷绿且略大，先读到；15% 紧随其后"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "两边均匀，影子上端离页边近"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "两组说明各自左对齐"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "118、108、44、24px，级差合适，最小一级偏小"
+            },
+            "color_restraint": {
+              "score": 4,
+              "observation": "薄荷绿只给 33%"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "外带杯变新饮品、硬币变价签，都来自材料；价签的绳子像吸管"
+            },
+            "style_consistency": {
+              "score": 4,
+              "observation": "两件物、两个影、一个太阳"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "大数清楚，24px 的变化说明要细看"
+            }
+          },
+          "overall_note": "均分 4.12。优势：外带杯变新饮品、硬币变价签，都来自材料；价签的绳子像吸管；短板：33% 用薄荷绿且略大，先读到；15% 紧随其后。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "外带杯变新饮品、硬币变价签，都来自材料；价签的绳子像吸管"
+          },
+          "page_avg": 4.12,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_decision": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "2,800 万元在招牌上，最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "四角都有内容，但店面中间透气"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "标题靠左、两条决定靠右边距"
+            },
+            "typography_craft": {
+              "score": 4,
+              "observation": "104、68、28px，两条决定偏小"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "薄荷绿只给要批的钱"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "盖章的影子是一间店，正是要董事会做的事"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "和封面的影子一样大，首尾呼应"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "金额和店形远看清楚"
+            }
+          },
+          "overall_note": "均分 4.62。优势：2,800 万元在招牌上，最先看到；短板：四角都有内容，但店面中间透气。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "盖章的影子是一间店，正是要董事会做的事"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 9,
+        "passing_slides": 9,
+        "failing_slides": 0,
+        "deck_avg": 4.39,
+        "min_dimension_score": 3,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

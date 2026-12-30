@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "deck": "m23-puppet-essay",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-26T11:00:35Z",
+      "reviewer": "agent",
+      "notes": "M23 puppet 首轮；作者自评，打分前按截图和自动检查改过第 2、3、4、5、6、7、9 页",
+      "input_file": "/Users/maomaodexiaomaomao/Projects/pptskill/work/m23/pp/essay/validation/round1.json",
+      "exemplars_used": {
+        "01_cover": "puppet/cover-hero",
+        "02_speed": "puppet/statement",
+        "03_craftsman": null,
+        "04_pauses": null,
+        "05_lost": null,
+        "06_traits": null,
+        "07_recipients": "puppet/big-kpi",
+        "08_question": "puppet/statement",
+        "09_closing": "puppet/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "老师傅的脸和刀先看到，再到标题"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边三分之一只有字"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与副标题左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "96px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只给“的工具”"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "慢的人先出场，正是全文的立场"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例同一画法"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处一眼看懂"
+            }
+          },
+          "overall_note": "均分 5.00。优势：老师傅的脸和刀先看到，再到标题；短板：老师傅的脸和刀先看到，再到标题。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "老师傅的脸和刀先看到，再到标题"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_speed": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "最前面的公鸡最清楚"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "右边影子叠得密，有点挤"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "76、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "影子只是同色变淡"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "三道影子就是快；影子重叠处略乱"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "公鸡与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：最前面的公鸡最清楚；短板：右边影子叠得密，有点挤。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "最前面的公鸡最清楚"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_craftsman": {
+          "archetype": "pull-quote",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "灯光里的老师傅和引语左右呼应"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "四周全暗"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "两行字左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "64、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有橙黄和暖白"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "还没停手就先停下看他"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面同一位"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：灯光里的老师傅和引语左右呼应；短板：灯光里的老师傅和引语左右呼应。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "灯光里的老师傅和引语左右呼应"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_pauses": {
+          "archetype": "callout-focus",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "三盏亮灯最先看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "灯笼之间留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三栏左边对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、44、26px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只在灯笼上"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "三盏一样，靠文字区分"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "灯笼与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：三盏亮灯最先看到；短板：三盏一样，靠文字区分。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三盏亮灯最先看到"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_lost": {
+          "archetype": "three-pillar",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "三盏掉下来的灯占住下半页"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "暗场很静"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "灯笼中心和文字左边略错开"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、44、26px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "只有暗红和橙黄"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "和上一页对着看，意思立刻出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "灯笼与上一页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处看得清"
+            }
+          },
+          "overall_note": "均分 4.88。优势：三盏掉下来的灯占住下半页；短板：灯笼中心和文字左边略错开。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三盏掉下来的灯占住下半页"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_traits": {
+          "archetype": "callout-focus",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "三行分量接近，没有特别突出的一行"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "左边三幅小图略密"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "三行文字左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、44、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只在小图里"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "三幅小图各讲一条，不用解释"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "角色与别页一致"
+            },
+            "distance_legibility": {
+              "score": 4,
+              "observation": "人头在后排看着偏小"
+            }
+          },
+          "overall_note": "均分 4.62。优势：三行文字左对齐；短板：三行分量接近，没有特别突出的一行。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "三行分量接近，没有特别突出的一行"
+          },
+          "page_avg": 4.62,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_recipients": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "红色的 1,200 最大"
+            },
+            "whitespace_breathing": {
+              "score": 4,
+              "observation": "人头铺满下半页，是有意的"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "数字与人群左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "180、44、22px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只给数字"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "一千二百个人头真的画出来"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "人头与第 6 页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字远处清楚，人头成片"
+            }
+          },
+          "overall_note": "均分 4.88。优势：红色的 1,200 最大；短板：人头铺满下半页，是有意的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红色的 1,200 最大"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "08_question": {
+          "archetype": "statement",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "红色的问句和断口上的小鸡"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上半页开阔"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "68、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红色只给问句"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "台子断了一截，正是没机会改主意"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "小鸡与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：红色的问句和断口上的小鸡；短板：红色的问句和断口上的小鸡。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红色的问句和断口上的小鸡"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "09_closing": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题最亮，灯笼其次"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边只有字"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "标题与说明左对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "84、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红底只用这一次"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "灯提到小鸡面前，收住全文"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "老师傅与封面同一位"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题最亮，灯笼其次；短板：标题最亮，灯笼其次。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题最亮，灯笼其次"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 9,
+        "passing_slides": 9,
+        "failing_slides": 0,
+        "deck_avg": 4.89,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

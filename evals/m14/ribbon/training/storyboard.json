@@ -1,0 +1,569 @@
+{
+  "deck": "m17-ribbon-training",
+  "canvas": "ppt169",
+  "language": "zh-CN",
+  "motion_language": "material",
+  "slides": [
+    {
+      "id": "01_cover",
+      "role": "cover",
+      "archetype": "cover-hero",
+      "message": "学完能独立完成一次低风险变更的发布：先想好怎么退，再往前发。",
+      "content_units": [
+        "u03",
+        "u02"
+      ],
+      "fit_reason": "带子往前走，先折回来一段，再往前走。",
+      "content": {
+        "headline": "先想好怎么退",
+        "support": [
+          "再往前发",
+          "如何安全地发布一次线上变更",
+          "新员工培训"
+        ]
+      },
+      "hierarchy": [
+        "headline"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "开场问：谁已经自己发过线上？深色那一段就是退路，后面每次看到深色，都是停下来或者往回走。",
+      "copy": {
+        "headline": "先想好怎么退",
+        "hero": "先想好怎么退",
+        "support": [
+          "再往前发",
+          "如何安全地发布一次线上变更",
+          "新员工培训"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "先想好怎么退",
+        "feeling": "好奇",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "带子往前走，先折回来一段，再往前走"
+      }
+    },
+    {
+      "id": "02_incidents",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "去年 47 次线上事故中 29 次（62%）由变更引起，其中 21 次跳过了流程。",
+      "content_units": [
+        "u04"
+      ],
+      "fit_reason": "四十七次事故连成一条带子，橙色那一截是跳过流程的二十一次。",
+      "content": {
+        "headline": "去年 47 次线上事故，29 次由变更引起",
+        "support": [
+          "29 次里，21 次跳过了流程"
+        ]
+      },
+      "hierarchy": [
+        "incidents-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "incidents-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "停一下，让大家看橙色有多长。跳过的可能只是一步。",
+      "copy": {
+        "headline": "去年 47 次线上事故，29 次由变更引起",
+        "hero": "62%",
+        "support": [
+          "29 次里，21 次跳过了流程"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "62%",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "四十七次事故连成一条带子，橙色那一截是跳过流程的二十一次"
+      },
+      "derived": [
+        {
+          "value": "18",
+          "expr": "47 - 29",
+          "from": [
+            "u04"
+          ]
+        },
+        {
+          "value": "8",
+          "expr": "29 - 21",
+          "from": [
+            "u04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03_why",
+      "role": "content",
+      "archetype": "statement",
+      "message": "流程不是为了慢，而是为了让出错时损失可控。",
+      "content_units": [
+        "u05"
+      ],
+      "fit_reason": "左边的带子一路掉出页面，右边的刚往下就被折住、接着往前走。",
+      "content": {
+        "headline": "流程不是为了慢，是让损失可控",
+        "support": [
+          "有流程，接得住",
+          "没有流程，一路掉到底"
+        ]
+      },
+      "hierarchy": [
+        "headline",
+        "with",
+        "without"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "with",
+            "role": "secondary"
+          },
+          {
+            "id": "without",
+            "role": "supporting"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "掉多深只是示意。流程不能保证不出错，只保证掉得不深。",
+      "copy": {
+        "headline": "流程不是为了慢，是让损失可控",
+        "hero": "是让损失可控",
+        "support": [
+          "有流程，接得住",
+          "没有流程，一路掉到底"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "是让损失可控",
+        "feeling": "释然",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "左边的带子一路掉出页面，右边的刚往下就被折住、接着往前走"
+      }
+    },
+    {
+      "id": "04_five",
+      "role": "content",
+      "archetype": "process-flow",
+      "message": "发布五步法：写变更单、代码审查、预发验证、灰度发布、发布后观察。",
+      "content_units": [
+        "u06"
+      ],
+      "fit_reason": "一条带子折四道，五段就是五步。",
+      "content": {
+        "headline": "发布五步法，一步接一步",
+        "support": [
+          "写变更单",
+          "代码审查",
+          "预发验证",
+          "灰度发布",
+          "发布后观察",
+          "没有回滚方案的变更单，不会被批准"
+        ]
+      },
+      "hierarchy": [
+        "steps-diagram"
+      ],
+      "density": "dense",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "steps-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "advance"
+      },
+      "notes": "变更单写三样：改了什么、影响哪些服务、如何回滚。审查至少 1 名同组工程师；涉及支付、鉴权、数据迁移要 2 名，其中 1 名是模块负责人。预发回归约 15 分钟。全量后 2 小时内不要下班。",
+      "copy": {
+        "headline": "发布五步法，一步接一步",
+        "hero": "发布五步法，一步接一步",
+        "support": [
+          "写变更单",
+          "代码审查",
+          "预发验证",
+          "灰度发布",
+          "发布后观察",
+          "没有回滚方案的变更单，不会被批准"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "发布五步法，一步接一步",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一条带子折四道，五段就是五步"
+      }
+    },
+    {
+      "id": "05_canary",
+      "role": "content",
+      "archetype": "data-spotlight",
+      "message": "灰度节奏：5% 观察 30 分钟，50% 观察 30 分钟，再全量。",
+      "content_units": [
+        "u06",
+        "u09"
+      ],
+      "fit_reason": "带子从左往右走到哪儿，就是放了多少流量；每往上折一道，就停下来看三十分钟。",
+      "content": {
+        "headline": "看满 30 分钟，才往前放",
+        "support": [
+          "50%",
+          "全量",
+          "看 30 分钟"
+        ]
+      },
+      "hierarchy": [
+        "canary-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "canary-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "advance"
+      },
+      "notes": "页面从左到右是 0 到 100% 的流量。观察时间不够就全量，是常见错误。",
+      "copy": {
+        "headline": "看满 30 分钟，才往前放",
+        "hero": "5%",
+        "support": [
+          "50%",
+          "全量",
+          "看 30 分钟"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "5%",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "带子从左往右走到哪儿，就是放了多少流量；每往上折一道，就停下来看三十分钟"
+      }
+    },
+    {
+      "id": "06_thresholds",
+      "role": "content",
+      "archetype": "three-pillar",
+      "message": "错误率 +0.5 个百分点、P99 延迟 +20%、核心转化 -1%，任何一条越线就回滚。",
+      "content_units": [
+        "u08"
+      ],
+      "fit_reason": "带子碰到橙色的线就掉头，从下面原路回去。",
+      "content": {
+        "headline": "有一条越线，马上掉头回滚",
+        "support": [
+          "错误率 +0.5 个百分点",
+          "P99 延迟 +20%",
+          "核心转化 −1%"
+        ]
+      },
+      "hierarchy": [
+        "turn-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "turn-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "都是和发布前比。核心转化看下单和支付成功率。",
+      "copy": {
+        "headline": "有一条越线，马上掉头回滚",
+        "hero": "+0.5",
+        "support": [
+          "错误率 +0.5 个百分点",
+          "P99 延迟 +20%",
+          "核心转化 −1%"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "+0.5",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "带子碰到橙色的线就掉头，从下面原路回去"
+      }
+    },
+    {
+      "id": "07_redlines",
+      "role": "content",
+      "archetype": "three-pillar",
+      "message": "三条红线：周五 16:00 后与节前不发布、窗口内不改库结构、回滚无需批准。",
+      "content_units": [
+        "u07"
+      ],
+      "fit_reason": "前两段是橙色，走不得；最后一段是绿色，直接走出页面。",
+      "content": {
+        "headline": "三条红线",
+        "support": [
+          "周五 16:00 后与节前，不发布",
+          "窗口内，不改库结构",
+          "回滚，无需批准"
+        ]
+      },
+      "hierarchy": [
+        "rules-diagram"
+      ],
+      "density": "dense",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "rules-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "节前指节假日前一天。紧急修复除外，需要值班经理批准。",
+      "copy": {
+        "headline": "三条红线",
+        "hero": "三条红线",
+        "support": [
+          "周五 16:00 后与节前，不发布",
+          "窗口内，不改库结构",
+          "回滚，无需批准"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "三条红线",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "前两段是橙色，走不得；最后一段是绿色，直接走出页面"
+      }
+    },
+    {
+      "id": "08_small",
+      "role": "content",
+      "archetype": "big-kpi",
+      "message": "去年有 8 次事故来自一行配置改动，起因是以为改动很小就跳过预发。",
+      "content_units": [
+        "u09"
+      ],
+      "fit_reason": "带子折成一个 8，中间那一横就是那一行配置。",
+      "content": {
+        "headline": "8 次事故，来自一行配置",
+        "support": [
+          "以为改动很小，就跳过了预发"
+        ]
+      },
+      "hierarchy": [
+        "eight-diagram"
+      ],
+      "density": "breathing",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "eight-diagram",
+            "role": "hero"
+          }
+        ],
+        "transition": "advance"
+      },
+      "notes": "拿掉中间那一横，8 就变回 0。一行配置也要走预发。",
+      "copy": {
+        "headline": "8 次事故，来自一行配置",
+        "hero": "8 次事故",
+        "support": [
+          "以为改动很小，就跳过了预发"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "8 次事故",
+        "feeling": "紧张",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "带子折成一个 8，中间那一横就是那一行配置"
+      }
+    },
+    {
+      "id": "09_order",
+      "role": "content",
+      "archetype": "callout-focus",
+      "message": "正确顺序永远是：先回滚，再复盘。",
+      "content_units": [
+        "u09"
+      ],
+      "fit_reason": "一条占满半页的带子先往回走，折过来才轮到复盘。",
+      "content": {
+        "headline": "先回滚，再复盘",
+        "support": [
+          "再复盘",
+          "出了问题先查原因，只会耽误回滚"
+        ]
+      },
+      "hierarchy": [
+        "headline"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          }
+        ],
+        "transition": "default"
+      },
+      "notes": "先止血再查因。请全班一起念一遍。",
+      "copy": {
+        "headline": "先回滚，再复盘",
+        "hero": "先回滚",
+        "support": [
+          "再复盘",
+          "出了问题先查原因，只会耽误回滚"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "先回滚",
+        "feeling": "专注",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "一条占满半页的带子先往回走，折过来才轮到复盘"
+      }
+    },
+    {
+      "id": "10_practice",
+      "role": "ending",
+      "archetype": "closing-cta",
+      "message": "最后 10 分钟，每人在沙箱里完成一次完整发布，并故意触发一次回滚。",
+      "content_units": [
+        "u10"
+      ],
+      "fit_reason": "上一页的深色带子接进来，在这里折过去，重新往上走。",
+      "content": {
+        "headline": "现在，自己走一遍",
+        "support": [
+          "10 分钟",
+          "在沙箱里完成一次完整发布，再故意触发一次回滚"
+        ],
+        "cta": "在沙箱里完成一次发布和一次回滚"
+      },
+      "hierarchy": [
+        "headline",
+        "time",
+        "cta"
+      ],
+      "density": "anchor",
+      "images": [],
+      "motion": {
+        "units": [
+          {
+            "id": "headline",
+            "role": "hero"
+          },
+          {
+            "id": "time",
+            "role": "secondary"
+          },
+          {
+            "id": "cta",
+            "role": "supporting"
+          }
+        ],
+        "transition": "advance"
+      },
+      "notes": "先发一次，再退一次，两样都做过才算会。",
+      "copy": {
+        "headline": "现在，自己走一遍",
+        "hero": "现在，自己走一遍",
+        "support": [
+          "10 分钟",
+          "在沙箱里完成一次完整发布，再故意触发一次回滚"
+        ],
+        "emphasis": []
+      },
+      "design_intent": {
+        "focal": "现在，自己走一遍",
+        "feeling": "温暖",
+        "reading_path": "hero→media→support",
+        "whitespace": "balanced"
+      },
+      "visual": {
+        "carrier": "diagram",
+        "job": "上一页的深色带子接进来，在这里折过去，重新往上走"
+      }
+    }
+  ]
+}

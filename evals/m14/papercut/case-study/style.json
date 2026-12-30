@@ -1,0 +1,155 @@
+{
+  "name": "剪纸拼贴",
+  "description": "像用剪刀剪出来的大色块：先在材料里找到那件“缺的、剪开的、拼上的”东西，用它讲完整套；数字按长度和面积剪准。",
+  "preset": "papercut",
+  "tier": "flagship",
+  "dna_doc": "references/styles/papercut.md",
+  "engine": {
+    "visual_style": "paper-cut",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#FBF1DE",
+    "text": "#1B2742",
+    "muted": "#1B2742",
+    "accent": "#E2452C",
+    "surface": "#F7B731",
+    "border": "#1F6A4B"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 72,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Noto Sans SC",
+    "cjk": "Noto Sans SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 24,
+    "roles": {
+      "display": {
+        "family": "Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0.0,
+        "size_px": 88,
+        "line_height": 1.2
+      },
+      "heading": {
+        "family": "Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0.0,
+        "size_px": 56,
+        "line_height": 1.2
+      },
+      "body": {
+        "family": "Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 500,
+        "tracking": 0.0,
+        "size_px": 24,
+        "line_height": 1.5
+      },
+      "numeric": {
+        "family": "Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0.0,
+        "size_px": 224,
+        "line_height": 1.0
+      },
+      "caption": {
+        "family": "Noto Sans SC",
+        "fallback": "Microsoft YaHei, sans-serif",
+        "weight": 500,
+        "tracking": 0.0,
+        "size_px": 20,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "手剪的大色块：短而直的剪刀边，长短不一；剪掉的洞和留下的纸一样重要；不描边，不用投影、渐变、纸纹和圆角卡片",
+  "image_direction": "Flat cut-paper collage of one single real thing from the material, made of a few large hand-cut shapes with short straight scissor snips, details cut out as holes instead of drawn, exactly five flat colours: cream (#FBF1DE), warm yellow (#F7B731), tomato red (#E2452C), deep green (#1F6A4B), ink navy (#1B2742), no outlines, no shadows, no gradients, no paper texture, no facial features, no text or watermarks, not in the manner of any named artist.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "缺一块：把“少了什么”从主体上真的剪掉",
+    "一条纸剪几段：每段长度就是数值",
+    "补上去：剪掉的那块分成几件事，面积等于各自的份量",
+    "一张大纸压住半页，文字直接写在纸上",
+    "同一件东西贯穿全套，封面缺、结尾满"
+  ],
+  "forbidden": [
+    "禁止投影、渐变、描边和纸张纹理",
+    "禁止锯齿边和随机抖动：每一刀都是短直线",
+    "禁止五色以外的颜色，禁止红绿两块直接相邻表达好坏",
+    "禁止没有含义的叶子、圆点和碎纸片",
+    "禁止复刻任何现成的剪纸作品",
+    "禁止正文小于 22px 或图注小于 20px"
+  ],
+  "motion_language": "material",
+  "reference_images": [],
+  "kit": {
+    "order": 9,
+    "summary": "五种颜色的手剪大色块，缺口、长度和面积都说明问题，适合教育、公益和品牌故事",
+    "chart": {
+      "focus": "text",
+      "context": "#F7B731",
+      "context_line": "#1F6A4B",
+      "context_ramp": [
+        "#1F6A4B",
+        "#8FB39F",
+        "#F7B731",
+        "#FBDC9A"
+      ],
+      "bar_max": 64.0,
+      "rx": 0.0,
+      "focus_size": 32.0,
+      "line_width": 6.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 2.0,
+      "max_items": 6,
+      "texture": "scissor"
+    },
+    "diagram": {
+      "marker": "square",
+      "link_width": 3
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: flat cut-paper shapes, same five colours, short straight scissor edges, holes instead of drawn details, no shadows, no outlines",
+    "recommend": {
+      "community": 3,
+      "school": 4,
+      "young": 2.5,
+      "case-study": 1,
+      "training": 0.5,
+      "product-launch": 0.5,
+      "keynote": 0.5,
+      "exec-report": -3,
+      "pitch": -3,
+      "tech-talk": -1.5,
+      "formal": -4,
+      "dense-data": -3,
+      "some-data": -0.5,
+      "few-numbers": 0.5,
+      "tone-warm": 2,
+      "tone-reflective": -1,
+      "tone-rigorous": -1.5,
+      "history": -1,
+      "culture": 0.5,
+      "howto": -1,
+      "no-images": 1
+    }
+  }
+}
