@@ -77,7 +77,7 @@ description: 把文档、笔记、网页链接或一个主题，做成设计师�
 ### 3.1 定位 skill 与仓库
 
 ```bash
-SKILL_DIR="/path/to/pptskill/skill/youyang-ppt"
+SKILL_DIR="/path/to/youyang-ppt/skill/youyang-ppt"
 REPO_ROOT="$(cd "$SKILL_DIR/../.." && pwd)"
 PY="$REPO_ROOT/.venv/bin/python"
 [ -x "$PY" ] || PY="$REPO_ROOT/.venv/Scripts/python.exe"   # Windows（Git Bash）

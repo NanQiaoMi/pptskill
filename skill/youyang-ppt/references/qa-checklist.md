@@ -20,7 +20,7 @@ G4 是交付前的最后一道人工审核关。它不是“再跑一遍报错�
 把 `SKILL_DIR` 指向软链目标或仓库内的 `skill/youyang-ppt`。
 
 ```bash
-REPO_ROOT="/path/to/pptskill"
+REPO_ROOT="/path/to/youyang-ppt"
 SKILL_DIR="$REPO_ROOT/skill/youyang-ppt"
 PY="$REPO_ROOT/.venv/bin/python"
 DECK="$REPO_ROOT/work/<deck>"
