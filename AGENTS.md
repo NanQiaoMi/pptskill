@@ -1,4 +1,4 @@
-# AGENTS.md — `pptskill` / 有样（`youyang-ppt`）仓库地图
+# AGENTS.md — 有样（`youyang-ppt`）仓库地图
 
 ## 1. 项目定位
 

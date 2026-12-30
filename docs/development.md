@@ -53,7 +53,7 @@ Windows 上把命令里的 `.venv/bin/python` 换成 `.venv\Scripts\python.exe`�
 先设置路径变量：
 
 ```bash
-export REPO_ROOT="/abs/path/to/pptskill"
+export REPO_ROOT="/abs/path/to/youyang-ppt"
 export SKILL_DIR="$REPO_ROOT/skill/youyang-ppt"
 export PY="$REPO_ROOT/.venv/bin/python"
 export DECK="$PWD/work/flowos-launch"
@@ -237,7 +237,7 @@ G2 默认从以下 123 套具备完整设计立场（1280×720 网格、5 角色
 ## 目录结构
 
 ```text
-pptskill/
+youyang-ppt/
 ├── skill/youyang-ppt/                 # 可软链到 ~/.claude/skills/
 │   ├── SKILL.md                         # 主流程：阶段、审核关、按需加载表
 │   ├── schemas/                         # brief/style/storyboard/motion 契约
@@ -406,7 +406,7 @@ work/<deck>/
 **软链后引擎找不到 `vendor/ppt-master`**
 
 确认软链指向仓库内的 `skill/youyang-ppt`，而不是只复制出来的子目录；也可以设置
-`PPT_MASTER_DIR=/abs/path/to/pptskill/vendor/ppt-master`。
+`PPT_MASTER_DIR=/abs/path/to/youyang-ppt/vendor/ppt-master`。
 
 **可以修改 `vendor/ppt-master` 吗？**
 

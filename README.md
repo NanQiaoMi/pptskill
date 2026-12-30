@@ -46,7 +46,7 @@
 打开 Claude Code，把这句话发给它：
 
 ```text
-帮我安装 https://github.com/NanQiaoMi/pptskill ，照着项目首页「自己动手装」的步骤来，装完运行自检给我看结果。
+帮我安装 https://github.com/NanQiaoMi/youyang-ppt ，照着项目首页「自己动手装」的步骤来，装完运行自检给我看结果。
 ```
 
 ### 自己动手装
@@ -54,8 +54,8 @@
 **Windows**，在 PowerShell 里依次运行。先进到你想放它的文件夹，路径短一点，比如 `D:\dev`：
 
 ```powershell
-git clone --depth 1 https://github.com/NanQiaoMi/pptskill.git
-cd pptskill
+git clone --depth 1 https://github.com/NanQiaoMi/youyang-ppt.git
+cd youyang-ppt
 uv venv --python 3.11 .venv
 .venv\Scripts\python.exe scripts\fetch_vendor.py
 uv pip install --python .venv\Scripts\python.exe --only-binary=:all: -r vendor\ppt-master\requirements.txt jsonschema fonttools
@@ -68,8 +68,8 @@ New-Item -ItemType Junction -Path "$HOME\.claude\skills\youyang-ppt" -Target "$P
 **macOS / Linux**：
 
 ```bash
-git clone --depth 1 https://github.com/NanQiaoMi/pptskill.git
-cd pptskill
+git clone --depth 1 https://github.com/NanQiaoMi/youyang-ppt.git
+cd youyang-ppt
 uv venv --python 3.11 .venv
 .venv/bin/python scripts/fetch_vendor.py
 uv pip install --python .venv/bin/python --only-binary=:all: -r vendor/ppt-master/requirements.txt jsonschema fonttools
@@ -79,7 +79,7 @@ ln -s "$PWD/skill/youyang-ppt" ~/.claude/skills/youyang-ppt
 .venv/bin/python skill/youyang-ppt/scripts/engine.py check-env
 ```
 
-最后一条是自检，看到 `RESULT: OK` 就是装好了。装完别移动或删掉 `pptskill` 文件夹，Claude Code 用的就是它。
+最后一条是自检，看到 `RESULT: OK` 就是装好了。装完别移动或删掉 `youyang-ppt` 文件夹，Claude Code 用的就是它。
 
 - 我们从零装过一遍，花了四五分钟，时间长短主要看网速。
 - 下载要连 GitHub、Python 软件源和 Google 字体。卡在哪一步，换个网络重跑那一条就行。
@@ -130,7 +130,7 @@ ln -s "$PWD/skill/youyang-ppt" ~/.claude/skills/youyang-ppt
 
 免费，可以商用，公开使用时请标注来源。照抄这句就行：
 
-> 模板：有样 / NanQiaoMi，https://github.com/NanQiaoMi/pptskill ，CC BY 4.0
+> 模板：有样 / NanQiaoMi，https://github.com/NanQiaoMi/youyang-ppt ，CC BY 4.0
 
 - 设计模板（风格预设、说明、范例页和样例）：[CC BY 4.0](LICENSE-TEMPLATES)
 - 代码和其余文件：[MIT](LICENSE)
