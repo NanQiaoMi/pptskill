@@ -2,7 +2,7 @@
 
 这里保存 `youyang-ppt` 的全部风格预设，分为两层：
 
-1. **旗舰风格（`tier: "flagship"`，124 套）**：具备完整设计系统（风格 DNA 文档 `references/styles/<id>.md`、1280×720 网格、`type.roles` 角色字号阶梯、标志性构图母题与明确禁用清单）。**G2 默认从旗舰 124 套中选择候选**，每套在对比页展示 **封面 + 数据/KPI 页 + 图文页** 3 张样稿。
+1. **旗舰风格（`tier: "flagship"`，125 套）**：具备完整设计系统（风格 DNA 文档 `references/styles/<id>.md`、1280×720 网格、`type.roles` 角色字号阶梯、标志性构图母题与明确禁用清单）。**G2 默认从旗舰 125 套中选择候选**，每套在对比页展示 **封面 + 数据/KPI 页 + 图文页** 3 张样稿。
 2. **经典兼容预设（`tier: "legacy"`，8 套）**：保留用于向后兼容与历史样例回归；如显式指定仍可生成 2 张样稿并落盘为 `style.json`。
 
 风格不是简单换色板，而是一套有明确设计立场的网格、字排、图像与禁用规则系统。选择前先完成 `outline.md`，否则样稿会漂亮但没有内容。
@@ -136,6 +136,7 @@
 | `maze.json` | 迷宫 | `references/styles/maze.md` | `vintage-poster` / `narrative` | `claude` | Inter + 思源黑体 900 | 流程太绕、排查路径、办事指南、讲怎么找到办法；不主动推荐给只有结论、没有过程的汇报 |
 | `origami.json` | 折纸 | `references/styles/origami.md` | `vintage-poster` / `narrative` | `claude` | Source Serif 4 + 思源宋体 900 | 同样的资源换个做法、转型、手艺、一步步成形；不主动推荐给数据很密的报告 |
 | `impossible.json` | 矛盾空间 | `references/styles/impossible.md` | `vintage-poster` / `narrative` | `claude` | Inter + 思源黑体 900 | 取舍、自相矛盾的要求、绕回原地的流程、项目三角；不主动推荐给报喜和抒情的场合 |
+| `kaleido.json` | 万花筒 | `references/styles/kaleido.md` | `vintage-poster` / `narrative` | `claude` | Source Serif 4 + 思源宋体 900 | 换个问法、同一份资料的另一种看法、旧功能重新组合、访谈发现；不主动推荐给要冷静严谨的场合 |
 | `riso-duotone.json` | 孔版双色 | `references/styles/riso-duotone.md` | `zine` / `narrative` | `material` | 得意黑 + Inter / 思源黑体 | 社区活动、市集、公益、校园、年轻品牌；不主动推荐给董事会、财务、合规与数据密集的汇报 |
 
 ### 气质速查（给用户介绍候选时用）
@@ -265,6 +266,7 @@
 | `maze` | 迷宫：弯再多，也有出口 | Inter + 思源黑体 900 | `claude` |
 | `origami` | 折纸：还是那张纸，已经会飞了 | Source Serif 4 + 思源宋体 900 | `claude` |
 | `impossible` | 矛盾空间：三样都要，图上才有 | Inter + 思源黑体 900 | `claude` |
+| `kaleido` | 万花筒：同一把碎片，转一下就开花 | Source Serif 4 + 思源宋体 900 | `claude` |
 | `riso-duotone` | 孔版双色：两种油墨叠印、网点、大块几何形，重叠处就是重点 | 得意黑（标题、数字）+ Inter / 思源黑体 | `material` |
 
 ---
@@ -284,7 +286,7 @@
 
 ---
 
-## 3. 怎么选 G2 候选（默认从旗舰 124 套选 3 套）
+## 3. 怎么选 G2 候选（默认从旗舰 125 套选 3 套）
 
 G2 默认只给 3 个差异显著的候选，避免把选择变成逛画廊。`style_samples.py` 不传 `--presets` 时默认生成：
 
@@ -292,7 +294,7 @@ G2 默认只给 3 个差异显著的候选，避免把选择变成逛画廊。`s
 keynote-apple, editorial-magazine, swiss-data
 ```
 
-（发布会 / 硬件 / 强舞台场景可把其中一个替换为 `cn-launch-stage`，或一次展示全部 124 套旗舰）。推荐选型逻辑：
+（发布会 / 硬件 / 强舞台场景可把其中一个替换为 `cn-launch-stage`，或一次展示全部 125 套旗舰）。推荐选型逻辑：
 
 1. **稳妥主选**：最贴合 `brief.purpose` 与内容密度的一套——例如数据复盘选 `swiss-data`，深度观点/品牌故事选 `editorial-magazine`，旗舰发布选 `cn-launch-stage` 或 `keynote-apple`。
 2. **表达型备选**：拉开叙事气质的第二套——例如从 `editorial-magazine` 与 `keynote-apple` 之间对比「温润纸媒」与「画廊极简」。
@@ -371,11 +373,11 @@ python skill/youyang-ppt/scripts/validate.py style my-style.json
 python skill/youyang-ppt/scripts/style_samples.py work/my-deck
 ```
 
-或显式指定全部 124 套旗舰 / 自定义组合：
+或显式指定全部 125 套旗舰 / 自定义组合：
 
 ```bash
 python skill/youyang-ppt/scripts/style_samples.py work/my-deck \
-  --presets keynote-apple,editorial-magazine,swiss-data,cn-launch-stage,ink-space,riso-duotone,woodcut,clear-manual,papercut,art-deco,bauhaus,qinglv,metro,pixel,glass,comic,stitch,botanic,hanzi,colossus,ribbon,linefield,typescale,figureground,longshadow,modular,strata,balance,slip,taper,paperlight,guilloche,starchart,porcelain,cutaway,nacre,surge,marble,tenon,puppet,cyanotype,caisson,garden,movement,neon,bamboo,flock,still,pool,alpine,cake,matchstick,terrace,fan,deepsea,bookshelf,umbrella,chess,stamp,kite,vinyl,flapboard,tangram,harbor,lantern,flask,steamer,cabinet,piano,honeycomb,ferris,gacha,domino,billiards,lighthouse,zipper,pencil,sushi,hourglass,archery,balloon,blocktower,dolls,knit,parking,ice,toothpaste,abacus,bowling,laundry,suitcase,eggs,elevator,jigsaw,train,bucket,keys,plug,giraffe,snowball,piggy,lights,octopus,magnet,snail,chameleon,ants,owl,coffee,kangaroo,parachute,torn,opart,thermal,pointillist,scanner,receipt,lightroom,constructivist,memphis,dotlink,maze,origami,impossible
+  --presets keynote-apple,editorial-magazine,swiss-data,cn-launch-stage,ink-space,riso-duotone,woodcut,clear-manual,papercut,art-deco,bauhaus,qinglv,metro,pixel,glass,comic,stitch,botanic,hanzi,colossus,ribbon,linefield,typescale,figureground,longshadow,modular,strata,balance,slip,taper,paperlight,guilloche,starchart,porcelain,cutaway,nacre,surge,marble,tenon,puppet,cyanotype,caisson,garden,movement,neon,bamboo,flock,still,pool,alpine,cake,matchstick,terrace,fan,deepsea,bookshelf,umbrella,chess,stamp,kite,vinyl,flapboard,tangram,harbor,lantern,flask,steamer,cabinet,piano,honeycomb,ferris,gacha,domino,billiards,lighthouse,zipper,pencil,sushi,hourglass,archery,balloon,blocktower,dolls,knit,parking,ice,toothpaste,abacus,bowling,laundry,suitcase,eggs,elevator,jigsaw,train,bucket,keys,plug,giraffe,snowball,piggy,lights,octopus,magnet,snail,chameleon,ants,owl,coffee,kangaroo,parachute,torn,opart,thermal,pointillist,scanner,receipt,lightroom,constructivist,memphis,dotlink,maze,origami,impossible,kaleido
 ```
 
 浏览器打开 `work/my-deck/style_samples/index.html`（或用 `snapshot.py` 渲染 PNG 联系表查看）。确认后落盘：

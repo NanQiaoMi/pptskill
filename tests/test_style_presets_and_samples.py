@@ -145,6 +145,7 @@ FLAGSHIP_NAMES = (
     "maze",
     "origami",
     "impossible",
+    "kaleido",
 )
 
 LEGACY_NAMES = (
@@ -1827,6 +1828,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/impossible.md",
     },
+    "kaleido": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#2A1050",
+        "text": "#FFF3DC",
+        "muted": "#D6C6F0",
+        "accent": "#FFC23C",
+        "surface": "#3D1D6B",
+        "border": "#A48BD0",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/kaleido.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2600,6 +2615,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "maze": False,
         "origami": False,
         "impossible": False,
+        "kaleido": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,
