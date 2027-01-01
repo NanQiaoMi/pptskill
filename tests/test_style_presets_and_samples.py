@@ -146,6 +146,7 @@ FLAGSHIP_NAMES = (
     "origami",
     "impossible",
     "kaleido",
+    "popups",
 )
 
 LEGACY_NAMES = (
@@ -1842,6 +1843,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/kaleido.md",
     },
+    "popups": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#00716A",
+        "text": "#FFFFFF",
+        "muted": "#E6F5F2",
+        "accent": "#FFF27A",
+        "surface": "#005A54",
+        "border": "#CFEFEA",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/popups.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2616,6 +2631,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "origami": False,
         "impossible": False,
         "kaleido": False,
+        "popups": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

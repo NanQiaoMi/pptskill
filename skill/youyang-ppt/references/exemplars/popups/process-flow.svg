@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#00716A"/>
+<g id="headline" data-pptx-bounds="57 47 396 72"><text x="60" y="100" font-size="56" font-weight="900" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">关窗，分四步</text></g>
+<g id="steps-diagram" data-pptx-bounds="0 140 1280 400"><path d="M57.9 219.2L320.1 219.2L320.1 444.8L57.9 444.8ZM355.9 219.2L618.1 219.2L618.1 444.8L355.9 444.8ZM951.9 219.2L1214.1 219.2L1214.1 444.8L951.9 444.8Z" fill="#0B5F59"/>
+<path d="M60.4 221.7L317.6 221.7L317.6 442.3L60.4 442.3ZM358.4 221.7L615.6 221.7L615.6 442.3L358.4 442.3ZM954.4 221.7L1211.6 221.7L1211.6 442.3L954.4 442.3Z" fill="#2C8A83"/>
+<path d="M65.9 227.2L312.1 227.2L312.1 253.5L65.9 253.5ZM81.5 295.9L202.1 295.9L202.1 305.1L81.5 305.1ZM363.9 227.2L610.1 227.2L610.1 253.5L363.9 253.5ZM379.5 295.9L500.1 295.9L500.1 305.1L379.5 305.1ZM959.9 227.2L1206.1 227.2L1206.1 253.5L959.9 253.5ZM975.5 295.9L1096.1 295.9L1096.1 305.1L975.5 305.1Z" fill="#15605A"/>
+<path d="M288.9 230.2L309.1 230.2L309.1 250.5L288.9 250.5ZM586.9 230.2L607.1 230.2L607.1 250.5L586.9 250.5ZM1182.9 230.2L1203.1 230.2L1203.1 250.5L1182.9 250.5Z" fill="#2C8A83"/>
+<path d="M299 238.2L302.8 234.4L304.9 236.6L301.2 240.3L304.9 244.1L302.8 246.3L299 242.5L295.2 246.3L293.1 244.1L296.9 240.3L293.1 236.6L295.2 234.4L299 238.2ZM81.5 336.5L296.5 336.5L296.5 375.8L81.5 375.8ZM597 238.2L600.8 234.4L602.9 236.6L599.2 240.3L602.9 244.1L600.8 246.3L597 242.5L593.2 246.3L591.1 244.1L594.9 240.3L591.1 236.6L593.2 234.4L597 238.2ZM379.5 336.5L594.5 336.5L594.5 375.8L379.5 375.8ZM1193 238.2L1196.8 234.4L1198.9 236.6L1195.2 240.3L1198.9 244.1L1196.8 246.3L1193 242.5L1189.2 246.3L1187.1 244.1L1190.9 240.3L1187.1 236.6L1189.2 234.4L1193 238.2ZM975.5 336.5L1190.5 336.5L1190.5 375.8L975.5 375.8Z" fill="#0B5F59"/>
+<path d="M84.5 339.5L293.5 339.5L293.5 372.8L84.5 372.8ZM382.5 339.5L591.5 339.5L591.5 372.8L382.5 372.8ZM978.5 339.5L1187.5 339.5L1187.5 372.8L978.5 372.8Z" fill="#2C8A83"/>
+<path d="M111.4 368.8L89 368.8L89 343.5L111.4 343.5L111.4 368.8ZM136.7 368.8L114.4 368.8L114.4 343.5L136.7 343.5L136.7 368.8ZM409.4 368.8L387 368.8L387 343.5L409.4 343.5L409.4 368.8ZM434.7 368.8L412.4 368.8L412.4 343.5L434.7 343.5L434.7 368.8ZM485.5 368.8L463.1 368.8L463.1 343.5L485.5 343.5L485.5 368.8ZM460.1 368.8L437.7 368.8L437.7 343.5L460.1 343.5L460.1 368.8Z" fill="#0B5F59"/>
+<path d="M653.9 219.2L916.1 219.2L916.1 444.8L653.9 444.8Z" fill="#14120F"/>
+<path d="M656.4 221.7L913.6 221.7L913.6 442.3L656.4 442.3Z" fill="#D6D3CE"/>
+<path d="M913.6 221.7L913.6 224.7L659.4 224.7L659.4 442.3L656.4 442.3L656.4 221.7L913.6 221.7Z" fill="#FFFFFF"/>
+<path d="M661.9 227.2L908.1 227.2L908.1 253.5L661.9 253.5Z" fill="#1733B8"/>
+<path d="M884.9 230.2L905.1 230.2L905.1 250.5L884.9 250.5Z" fill="#D6D3CE"/>
+<path d="M895 238.2L898.8 234.4L900.9 236.6L897.2 240.3L900.9 244.1L898.8 246.3L895 242.5L891.2 246.3L889.1 244.1L892.9 240.3L889.1 236.6L891.2 234.4L895 238.2Z" fill="#14120F"/>
+<path d="M677.5 336.5L892.5 336.5L892.5 375.8L677.5 375.8ZM677.5 295.9L798.1 295.9L798.1 305.1L677.5 305.1Z" fill="#77736D"/>
+<path d="M680.5 339.5L889.5 339.5L889.5 372.8L680.5 372.8Z" fill="#FFFFFF"/>
+<path d="M758.1 368.8L735.7 368.8L735.7 343.5L758.1 343.5L758.1 368.8ZM834.3 368.8L811.9 368.8L811.9 343.5L834.3 343.5L834.3 368.8ZM707.4 368.8L685 368.8L685 343.5L707.4 343.5L707.4 368.8ZM732.7 368.8L710.4 368.8L710.4 343.5L732.7 343.5L732.7 368.8ZM783.5 368.8L761.1 368.8L761.1 343.5L783.5 343.5L783.5 368.8ZM808.9 368.8L786.5 368.8L786.5 343.5L808.9 343.5L808.9 368.8Z" fill="#1733B8"/></g>
+<g id="step-1" data-pptx-bounds="61 551 201 114"><text x="64" y="604" font-size="56" font-weight="900" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">数</text>
+<text x="64" y="656" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">今天开了几个</text></g>
+<g id="step-2" data-pptx-bounds="359 551 233 114"><text x="362" y="604" font-size="56" font-weight="900" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">关</text>
+<text x="362" y="656" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">三天没看的全关</text></g>
+<g id="step-3" data-pptx-bounds="657 551 266 114"><text x="660" y="604" font-size="56" font-weight="900" fill="#FFF27A" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">静</text>
+<text x="660" y="656" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">群消息改成定时看</text></g>
+<g id="step-4" data-pptx-bounds="955 551 233 114"><text x="958" y="604" font-size="56" font-weight="900" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">留</text>
+<text x="958" y="656" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">只留手上这一个</text></g>
+</svg>

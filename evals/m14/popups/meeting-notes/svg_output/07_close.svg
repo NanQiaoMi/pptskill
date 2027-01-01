@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="ending" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#00716A"/>
+<g id="back-scene" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M110 130L600 130L600 550L110 550Z" fill="#14120F"/>
+<path d="M112.5 132.5L597.5 132.5L597.5 547.5L112.5 547.5Z" fill="#D6D3CE"/>
+<path d="M597.5 132.5L597.5 135.5L115.5 135.5L115.5 547.5L112.5 547.5L112.5 132.5L597.5 132.5Z" fill="#FFFFFF"/>
+<path d="M118 138L592 138L592 180L118 180Z" fill="#1733B8"/>
+<path d="M553 141L589 141L589 177L553 177Z" fill="#D6D3CE"/>
+<path d="M571 155.2L577.7 148.5L581.5 152.3L574.8 159L581.5 165.7L577.7 169.5L571 162.8L564.3 169.5L560.5 165.7L567.2 159L560.5 152.3L564.3 148.5L571 155.2ZM160 222L198 222L198 260L160 260ZM160 294L198 294L198 332L160 332ZM160 366L198 366L198 404L160 404ZM160 438L198 438L198 476L160 476Z" fill="#14120F"/>
+<path d="M163 225L195 225L195 257L163 257ZM163 297L195 297L195 329L163 329ZM163 369L195 369L195 401L163 401ZM163 441L195 441L195 473L163 473Z" fill="#FFFFFF"/>
+<path d="M222 234L522 234L522 248L222 248ZM222 306L462 306L462 320L222 320ZM222 378L502 378L502 392L222 392ZM222 450L432 450L432 464L222 464Z" fill="#77736D"/></g>
+<g id="headline" data-pptx-bounds="687 164 433 225"><text x="690" y="250" font-size="92" font-weight="900" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">下周三，</text>
+<text x="690" y="357" font-size="92" font-weight="900" fill="#FFF27A" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">挨个打勾</text></g>
+<g id="subtitle" data-pptx-bounds="691 393 424 78"><text x="694" y="419" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">同一时间开会，先看这四件</text>
+<text x="694" y="461" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">Q4 目标日活 4 万，到时再定</text></g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#00716A"/>
+<g id="back-scene" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M690 80L1224 80L1224 480L690 480Z" fill="#14120F"/>
+<path d="M692.5 82.5L1221.5 82.5L1221.5 477.5L692.5 477.5Z" fill="#D6D3CE"/>
+<path d="M1221.5 82.5L1221.5 85.5L695.5 85.5L695.5 477.5L692.5 477.5L692.5 82.5L1221.5 82.5Z" fill="#FFFFFF"/>
+<path d="M698 88L1216 88L1216 148L698 148Z" fill="#D9301A"/>
+<path d="M1159 91L1213 91L1213 145L1159 145Z" fill="#D6D3CE"/>
+<path d="M1186 112.3L1196.1 102.2L1201.8 107.9L1191.7 118L1201.8 128.1L1196.1 133.8L1186 123.7L1175.9 133.8L1170.2 128.1L1180.3 118L1170.2 107.9L1175.9 102.2L1186 112.3ZM1280 411.8L1280 444.7L1225.5 444.7L1271.7 550.3L1218.9 573.4L1172.7 461.2L1110 520.6L1110 250Z" fill="#14120F"/>
+<path d="M1271.7 426.5L1199.1 426.5L1248.6 540.4L1227.2 550.3L1177.7 433.1L1126.5 481L1126.5 289.6Z" fill="#FFFFFF"/></g>
+<g id="headline" data-pptx-bounds="57 214 540 225"><text x="60" y="300" font-size="92" font-weight="900" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">没有一条，</text>
+<text x="60" y="407" font-size="92" font-weight="900" fill="#FFF27A" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">非得现在回</text></g>
+<g id="subtitle" data-pptx-bounds="61 443 331 36"><text x="64" y="469" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">真着急的，会打电话来</text></g>
+</svg>

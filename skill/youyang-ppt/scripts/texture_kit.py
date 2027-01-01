@@ -377,6 +377,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "kaleidoflowers", "box": [...], "focus": 4, "unit": " 种", "items": [{"name": "满意吗", "value": 4}, …]}   # 2–7 flowers on one line, the room each takes is exactly as large as its number; "focus" is in colour
     {"material": "kaleidocount", "box": [...], "count": 30, "lit": 24}   # "count" flowers (1–100), the first "lit" in colour, the others dark
     {"material": "kaleidoopen", "box": [...], "focus": 3, "items": ["记", "换", "试", "留"]}   # 2–6 steps, three petals more at each; in colour at "focus", only a dark disc after it
+    {"material": "popupstacks", "box": [...], "focus": 1, "unit": " 次", "items": [{"name": "群消息", "value": 21}, …]}   # 2–7 piles of windows, each exactly as high as its number; "focus" has red title bars
+    {"material": "popupcount", "box": [...], "count": 60, "lit": 23}   # "count" windows (1–100), the first "lit" open, the others dimmed
+    {"material": "popuploading", "box": [...], "focus": 3, "items": ["数", "关", "静", "留"]}   # 2–6 windows, the bar fuller at each; bright at "focus", dimmed before and after it
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -8952,6 +8955,78 @@ def draw_kaleidoopen(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- an old computer screen: every window wants something from you
+
+
+def draw_popupstacks(s: Sheet) -> None:
+    """Which is more: a pile of windows for each number, exactly as high as the number is large."""
+    import popups_shapes as pp  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "摞")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = pp.stacks(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except pp.PopupError as error:
+        raise TextureError(str(error)) from error
+    pp.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_popupcount(s: Sheet) -> None:
+    """How many of them: small windows in rows, those that do not count are dimmed."""
+    import popups_shapes as pp  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几个（1–100），lit 是算数的几个，都要是整数")
+    paper = Print()
+    try:
+        pp.windows(paper, count, lit, s.box)
+    except pp.PopupError as error:
+        raise TextureError(str(error)) from error
+    pp.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_popuploading(s: Sheet) -> None:
+    """In which order: the same window at every step, its bar a little fuller each time."""
+    import popups_shapes as pp  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = pp.loading(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except pp.PopupError as error:
+        raise TextureError(str(error)) from error
+    pp.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -12095,6 +12170,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "foldstrips": draw_foldstrips, "foldplanes": draw_foldplanes, "foldsteps": draw_foldsteps,
     "impossiblepillars": draw_impossiblepillars, "impossiblecount": draw_impossiblecount, "impossiblestairs": draw_impossiblestairs,
     "kaleidoflowers": draw_kaleidoflowers, "kaleidocount": draw_kaleidocount, "kaleidoopen": draw_kaleidoopen,
+    "popupstacks": draw_popupstacks, "popupcount": draw_popupcount, "popuploading": draw_popuploading,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -12404,6 +12480,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "kaleidoflowers": ("换个问法，答案多出二十种", {'focus': 4, 'unit': ' 种', 'box': [70, 40, 1140, 620], 'items': [{'name': '满意吗', 'value': 4}, {'name': '打几分', 'value': 6}, {'name': '哪里不好', 'value': 9}, {'name': '用给我看', 'value': 24}]}),
     "kaleidocount": ("三十位客户，24 位说了新东西", {'count': 30, 'lit': 24, 'box': [140, 30, 1000, 660]}),
     "kaleidoopen": ("开到第三步了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['记', '换', '试', '留']}),
+    "popupstacks": ("一天被打断 41 次，群消息占一半", {'focus': 1, 'unit': ' 次', 'box': [70, 40, 1140, 620], 'items': [{'name': '群消息', 'value': 21}, {'name': '邮件', 'value': 8}, {'name': '弹窗', 'value': 6}, {'name': '电话', 'value': 4}]}),
+    "popupcount": ("被打断一次，23 分钟才回来", {'count': 60, 'lit': 23, 'box': [140, 30, 1000, 660]}),
+    "popuploading": ("走到第三步了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['数', '关', '静', '留']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [

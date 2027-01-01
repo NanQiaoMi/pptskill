@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#00716A"/>
+<g id="headline" data-pptx-bounds="57 47 721 72"><text x="60" y="100" font-size="56" font-weight="900" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">点开第四个，才看见价格</text></g>
+<g id="rate" data-pptx-bounds="57 134 364 198"><text x="60" y="228" font-size="100" font-weight="900" fill="#FFF27A" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">1.8%</text>
+<text x="64" y="282" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">付费转化率，行业约 3%</text>
+<text x="64" y="322" font-size="28" font-weight="500" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">付费会员 2,870 人</text></g>
+<g id="after" data-pptx-bounds="557 170 365 78"><text x="560" y="196" font-size="28" font-weight="900" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">方案 B：价格放第一屏</text>
+<text x="560" y="238" font-size="28" font-weight="500" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">做 A/B，跑两周，看转化</text></g>
+<g id="before" data-pptx-bounds="557 278 428 36"><text x="560" y="304" font-size="28" font-weight="500" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">也有人担心：直接放会吓跑人</text></g>
+<g id="screens-diagram" data-pptx-bounds="0 372 1280 344"><path d="M36 430L296 430L296 654L36 654ZM352 430L612 430L612 654L352 654ZM668 430L928 430L928 654L668 654Z" fill="#0B5F59"/>
+<path d="M38.5 432.5L293.5 432.5L293.5 651.5L38.5 651.5ZM354.5 432.5L609.5 432.5L609.5 651.5L354.5 651.5ZM670.5 432.5L925.5 432.5L925.5 651.5L670.5 651.5Z" fill="#2C8A83"/>
+<path d="M44 438L288 438L288 468L44 468ZM360 438L604 438L604 468L360 468ZM676 438L920 438L920 468L676 468Z" fill="#15605A"/>
+<path d="M261 441L285 441L285 465L261 465ZM577 441L601 441L601 465L577 465ZM893 441L917 441L917 465L893 465Z" fill="#2C8A83"/>
+<path d="M273 450.5L277.5 446L280 448.5L275.5 453L280 457.5L277.5 460L273 455.5L268.5 460L266 457.5L270.5 453L266 448.5L268.5 446L273 450.5ZM62 574L270 574L270 614L62 614ZM589 450.5L593.5 446L596 448.5L591.5 453L596 457.5L593.5 460L589 455.5L584.5 460L582 457.5L586.5 453L582 448.5L584.5 446L589 450.5ZM378 574L586 574L586 614L378 614ZM905 450.5L909.5 446L912 448.5L907.5 453L912 457.5L909.5 460L905 455.5L900.5 460L898 457.5L902.5 453L898 448.5L900.5 446L905 450.5ZM694 574L902 574L902 614L694 614Z" fill="#0B5F59"/>
+<path d="M65 577L267 577L267 611L65 611ZM381 577L583 577L583 611L381 611ZM697 577L899 577L899 611L697 611Z" fill="#2C8A83"/>
+<path d="M91 607L69.5 607L69.5 581L91 581L91 607ZM115.5 607L94 607L94 581L115.5 581L115.5 607ZM407 607L385.5 607L385.5 581L407 581L407 607ZM431.5 607L410 607L410 581L431.5 581L431.5 607ZM456 607L434.5 607L434.5 581L456 581L456 607ZM480.5 607L459 607L459 581L480.5 581L480.5 607ZM723 607L701.5 607L701.5 581L723 581L723 607ZM747.5 607L726 607L726 581L747.5 581L747.5 607ZM772 607L750.5 607L750.5 581L772 581L772 607ZM796.5 607L775 607L775 581L796.5 581L796.5 607ZM821 607L799.5 607L799.5 581L821 581L821 607ZM845.5 607L824 607L824 581L845.5 581L845.5 607Z" fill="#0B5F59"/>
+<path d="M984 430L1244 430L1244 654L984 654Z" fill="#14120F"/>
+<path d="M986.5 432.5L1241.5 432.5L1241.5 651.5L986.5 651.5Z" fill="#D6D3CE"/>
+<path d="M1241.5 432.5L1241.5 435.5L989.5 435.5L989.5 651.5L986.5 651.5L986.5 432.5L1241.5 432.5Z" fill="#FFFFFF"/>
+<path d="M992 438L1236 438L1236 468L992 468Z" fill="#1733B8"/>
+<path d="M1209 441L1233 441L1233 465L1209 465Z" fill="#D6D3CE"/>
+<path d="M1221 450.5L1225.5 446L1228 448.5L1223.5 453L1228 457.5L1225.5 460L1221 455.5L1216.5 460L1214 457.5L1218.5 453L1214 448.5L1216.5 446L1221 450.5Z" fill="#14120F"/>
+<path d="M1010 574L1218 574L1218 614L1010 614Z" fill="#77736D"/>
+<path d="M1013 577L1215 577L1215 611L1013 611Z" fill="#FFFFFF"/>
+<path d="M1039 607L1017.5 607L1017.5 581L1039 581L1039 607ZM1063.5 607L1042 607L1042 581L1063.5 581L1063.5 607ZM1088 607L1066.5 607L1066.5 581L1088 581L1088 607ZM1112.5 607L1091 607L1091 581L1112.5 581L1112.5 607ZM1137 607L1115.5 607L1115.5 581L1137 581L1137 607ZM1161.5 607L1140 607L1140 581L1161.5 581L1161.5 607ZM1186 607L1164.5 607L1164.5 581L1186 581L1186 607ZM1210.5 607L1189 607L1189 581L1210.5 581L1210.5 607Z" fill="#1733B8"/>
+<text x="1114" y="536" font-size="30" font-weight="900" fill="#A81F0C" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">价格在这</text>
+<text x="166" y="690" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">第 1 屏</text>
+<text x="482" y="690" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">第 2 屏</text>
+<text x="798" y="690" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">第 3 屏</text>
+<text x="1114" y="690" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">第 4 屏</text></g>
+</svg>

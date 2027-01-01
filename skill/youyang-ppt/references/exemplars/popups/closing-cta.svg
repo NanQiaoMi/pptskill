@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="ending" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#00716A"/>
+<g id="back-scene" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M130 150L590 150L590 480L130 480Z" fill="#14120F"/>
+<path d="M132.5 152.5L587.5 152.5L587.5 477.5L132.5 477.5Z" fill="#D6D3CE"/>
+<path d="M587.5 152.5L587.5 155.5L135.5 155.5L135.5 477.5L132.5 477.5L132.5 152.5L587.5 152.5Z" fill="#FFFFFF"/>
+<path d="M138 158L582 158L582 198L138 198Z" fill="#1733B8"/>
+<path d="M545 161L579 161L579 195L545 195Z" fill="#D6D3CE"/>
+<path d="M562 174.4L568.4 168L572 171.6L565.6 178L572 184.4L568.4 188L562 181.6L555.6 188L552 184.4L558.4 178L552 171.6L555.6 168L562 174.4ZM290 394L430 394L430 448L290 448Z" fill="#14120F"/>
+<path d="M170 300L550 300L550 358L170 358Z" fill="#77736D"/>
+<path d="M173 303L547 303L547 355L173 355Z" fill="#FFFFFF"/>
+<path d="M321.7 351L287.9 351L287.9 307L321.7 307L321.7 351ZM432.1 351L398.3 351L398.3 307L432.1 307L432.1 351ZM505.7 351L471.9 351L471.9 307L505.7 307L505.7 351ZM211.3 351L177.5 351L177.5 307L211.3 307L211.3 351ZM248.1 351L214.3 351L214.3 307L248.1 307L248.1 351ZM284.9 351L251.1 351L251.1 307L284.9 307L284.9 351ZM358.5 351L324.7 351L324.7 307L358.5 307L358.5 351ZM395.3 351L361.5 351L361.5 307L395.3 307L395.3 351ZM468.9 351L435.1 351L435.1 307L468.9 307L468.9 351ZM542.5 351L508.7 351L508.7 307L542.5 307L542.5 351Z" fill="#1733B8"/>
+<path d="M292 396L428 396L428 446L292 446Z" fill="#FFF27A"/>
+<path d="M428 396L428 446L292 446L292 442L424 442L424 396L428 396Z" fill="#77736D"/>
+<path d="M424 396L424 399L295 399L295 442L292 442L292 396L424 396Z" fill="#FFFFFF"/></g>
+<g id="done" data-pptx-bounds="218 234 284 207"><text x="360" y="262" font-size="30" font-weight="900" fill="#14120F" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">今天的事，做完了</text>
+<text x="360" y="431" font-size="28" font-weight="900" fill="#14120F" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">好</text></g>
+<g id="headline" data-pptx-bounds="687 184 433 225"><text x="690" y="270" font-size="92" font-weight="900" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">明天，</text>
+<text x="690" y="377" font-size="92" font-weight="900" fill="#FFF27A" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">只开一个</text></g>
+<g id="subtitle" data-pptx-bounds="693 424 331 36"><text x="696" y="450" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">上午两小时，谁也别弹</text></g>
+</svg>
