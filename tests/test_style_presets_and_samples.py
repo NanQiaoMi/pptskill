@@ -144,6 +144,7 @@ FLAGSHIP_NAMES = (
     "dotlink",
     "maze",
     "origami",
+    "impossible",
 )
 
 LEGACY_NAMES = (
@@ -1812,6 +1813,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/origami.md",
     },
+    "impossible": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#F6C9B4",
+        "text": "#1D2B5E",
+        "muted": "#4A3A5E",
+        "accent": "#9E2214",
+        "surface": "#FFF4E2",
+        "border": "#774A4E",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/impossible.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2584,6 +2599,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "dotlink": False,
         "maze": False,
         "origami": False,
+        "impossible": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

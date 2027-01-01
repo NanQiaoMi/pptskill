@@ -371,6 +371,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "foldstrips", "box": [...], "focus": 2, "unit": " 步", "items": [{"name": "采购", "value": 8}, …]}   # 2–7 folded strips, each exactly as high as its number; "focus" is red paper, the rest white
     {"material": "foldplanes", "box": [...], "count": 28, "lit": 16}   # "count" sheets (1–100), the first "lit" folded into red planes, the others still flat
     {"material": "foldsteps", "box": [...], "focus": 3, "items": ["压", "折", "飞", "教"]}   # 2–6 steps; at "focus" it is a crane, after it the sheet is still flat
+    {"material": "impossiblepillars", "box": [...], "focus": 4, "unit": " 小时", "items": [{"name": "不催", "value": 10}, …]}   # 2–7 pillars, each exactly as high as its number; "focus" is orange red
+    {"material": "impossiblecount", "box": [...], "count": 36, "lit": 29}   # "count" triangles (1–100), the first "lit" in colour, the others pale
+    {"material": "impossiblestairs", "box": [...], "focus": 3, "items": ["列", "排", "放", "说"]}   # 2–6 blocks, one step higher each; the ball at "focus", pale after it
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -8802,6 +8805,78 @@ def draw_foldsteps(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- things that look right and cannot be: a triangle of three beams, pillars with one rail, a stair
+
+
+def draw_impossiblepillars(s: Sheet) -> None:
+    """Which is more: a pillar for each number, exactly as high, with one rail that runs in front of one and behind the next."""
+    import impossible_shapes as im  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "个")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = im.pillars(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except im.ImpossibleError as error:
+        raise TextureError(str(error)) from error
+    im.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_impossiblecount(s: Sheet) -> None:
+    """How many of them: small impossible triangles in rows, those that do not count are pale."""
+    import impossible_shapes as im  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几个（1–100），lit 是算数的几个，都要是整数")
+    paper = Print()
+    try:
+        im.tribars(paper, count, lit, s.box)
+    except im.ImpossibleError as error:
+        raise TextureError(str(error)) from error
+    im.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_impossiblestairs(s: Sheet) -> None:
+    """In which order: a block for every step, each one higher than the last, a ball on the one that matters."""
+    import impossible_shapes as im  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = im.stairs(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except im.ImpossibleError as error:
+        raise TextureError(str(error)) from error
+    im.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -11943,6 +12018,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "linkclimbs": draw_linkclimbs, "linkstars": draw_linkstars, "linkboat": draw_linkboat,
     "mazetowers": draw_mazetowers, "mazeknots": draw_mazeknots, "mazewalk": draw_mazewalk,
     "foldstrips": draw_foldstrips, "foldplanes": draw_foldplanes, "foldsteps": draw_foldsteps,
+    "impossiblepillars": draw_impossiblepillars, "impossiblecount": draw_impossiblecount, "impossiblestairs": draw_impossiblestairs,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -12246,6 +12322,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "foldstrips": ("报销折得最多", {'focus': 2, 'unit': ' 步', 'box': [70, 40, 1140, 620], 'items': [{'name': '采购', 'value': 8}, {'name': '报销', 'value': 12}, {'name': '用章', 'value': 6}, {'name': '请假', 'value': 3}]}),
     "foldplanes": ("二十八张纸，飞起来 16 架", {'count': 28, 'lit': 16, 'box': [140, 30, 1000, 660]}),
     "foldsteps": ("第三步，成了一只鹤", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['压', '折', '飞', '教']}),
+    "impossiblepillars": ("催得越急，返工越久", {'focus': 4, 'unit': ' 小时', 'box': [70, 40, 1140, 620], 'items': [{'name': '不催', 'value': 10}, {'name': '催一次', 'value': 14}, {'name': '催三次', 'value': 32}, {'name': '天天催', 'value': 48}]}),
+    "impossiblecount": ("三十六个项目，29 个超了期", {'count': 36, 'lit': 29, 'box': [140, 30, 1000, 660]}),
+    "impossiblestairs": ("走到第三级了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['列', '排', '放', '说']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [

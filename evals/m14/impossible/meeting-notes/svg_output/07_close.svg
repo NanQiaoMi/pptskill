@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="ending" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F6C9B4"/>
+<g id="back-scene" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M58 529L120 560L120 640L58 609ZM190 439L252 470L252 640L190 609ZM322 349L384 380L384 640L322 609Z" fill="#1D2B5E"/>
+<path d="M120 560L182 529L182 609L120 640ZM252 470L314 439L314 609L252 640ZM384 380L446 349L446 609L384 640Z" fill="#5D6796"/>
+<path d="M120 498L182 529L120 560L58 529ZM252 408L314 439L252 470L190 439ZM384 318L446 349L384 380L322 349Z" fill="#FFF4E2"/>
+<path d="M454 259L516 290L516 640L454 609Z" fill="#E4523B"/>
+<path d="M516 290L578 259L578 609L516 640Z" fill="#AB3E2C"/>
+<path d="M516 228L578 259L516 290L454 259Z" fill="#FFF4E2"/>
+<path d="M546 237L545.6 241.7L544.5 246.3L542.7 250.6L540.3 254.6L537.2 258.2L533.6 261.3L529.6 263.7L525.3 265.5L520.7 266.6L516 267L511.3 266.6L506.7 265.5L502.4 263.7L498.4 261.3L494.8 258.2L491.7 254.6L489.3 250.6L487.5 246.3L486.4 241.7L486 237L486.4 232.3L487.5 227.7L489.3 223.4L491.7 219.4L494.8 215.8L498.4 212.7L502.4 210.3L506.7 208.5L511.3 207.4L516 207L520.7 207.4L525.3 208.5L529.6 210.3L533.6 212.7L537.2 215.8L540.3 219.4L542.7 223.4L544.5 227.7L545.6 232.3Z" fill="#101A40"/>
+<path d="M538.4 235.6L537.4 240.1L535.6 244.3L533.2 248.3L530.2 251.8L526.7 254.8L522.7 257.2L518.5 259L514 260L509.4 260.4L504.8 260L500.3 259L496.1 257.2L492.1 254.8L491.5 254.3L489.3 250.6L487.5 246.3L486.4 241.7L486 237L486.4 232.3L487.5 227.7L489.3 223.4L491.7 219.4L494.8 215.8L498.4 212.7L502.4 210.3L506.7 208.5L511.3 207.4L516 207L520.7 207.4L525.3 208.5L529.6 210.3L530.9 211.1L533.2 213.7L535.6 217.7L537.4 221.9L538.4 226.4L538.8 231L538.4 235.6Z" fill="#1D2B5E"/></g>
+<g id="headline" data-pptx-bounds="687 164 540 225"><text x="690" y="250" font-size="92" font-weight="900" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">下周三，</text>
+<text x="690" y="357" font-size="92" font-weight="900" fill="#9E2214" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">站上这一级</text></g>
+<g id="subtitle" data-pptx-bounds="691 393 424 78"><text x="694" y="419" font-size="28" font-weight="700" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">同一时间开会，先看这四件</text>
+<text x="694" y="461" font-size="28" font-weight="700" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">Q4 目标日活 4 万，到时再定</text></g>
+</svg>

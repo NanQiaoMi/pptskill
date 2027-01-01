@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="section" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F6C9B4"/>
+<g id="back-scene" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M600 566.5L1280 566.5L1280 585.5L600 585.5Z" fill="#FFFFFF"/>
+<path d="M600 585.5L1280 585.5L1280 600.5L600 600.5Z" fill="#8F7480"/>
+<path d="M686 385L760 422L760 720L696 720L686 715ZM1086 465L1160 502L1160 720L1096 720L1086 715Z" fill="#1D2B5E"/>
+<path d="M760 720L760 422L834 385L834 715L824 720ZM1160 720L1160 502L1234 465L1234 715L1224 720Z" fill="#5D6796"/>
+<path d="M760 348L834 385L760 422L686 385ZM1160 428L1234 465L1160 502L1086 465Z" fill="#FFF4E2"/>
+<path d="M886 195L960 232L960 720L896 720L886 715Z" fill="#E4523B"/>
+<path d="M960 720L960 232L1034 195L1034 715L1024 720Z" fill="#AB3E2C"/>
+<path d="M960 158L1034 195L960 232L886 195Z" fill="#FFF4E2"/>
+<path d="M685 566.5L835 566.5L835 585.5L685 585.5ZM1085 566.5L1235 566.5L1235 585.5L1085 585.5Z" fill="#FFFFFF"/>
+<path d="M685 585.5L835 585.5L835 600.5L685 600.5ZM1085 585.5L1235 585.5L1235 600.5L1085 600.5Z" fill="#8F7480"/></g>
+<g id="headline" data-pptx-bounds="57 126 470 244"><text x="60" y="220" font-size="100" font-weight="900" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">先想好，</text>
+<text x="60" y="336" font-size="100" font-weight="900" fill="#9E2214" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">放下哪样</text></g>
+<g id="subtitle" data-pptx-bounds="63 374 266 78"><text x="66" y="400" font-size="28" font-weight="700" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">三根柱子一根梁，</text>
+<text x="66" y="442" font-size="28" font-weight="700" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">总有一处接不上</text></g>
+</svg>

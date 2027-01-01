@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F6C9B4"/>
+<g id="headline" data-pptx-bounds="57 47 721 72"><text x="60" y="100" font-size="56" font-weight="900" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">爬到第四级，才看见价格</text></g>
+<g id="rate" data-pptx-bounds="57 134 364 198"><text x="60" y="228" font-size="100" font-weight="900" fill="#9E2214" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">1.8%</text>
+<text x="64" y="282" font-size="28" font-weight="700" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">付费转化率，行业约 3%</text>
+<text x="64" y="322" font-size="28" font-weight="500" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">付费会员 2,870 人</text></g>
+<g id="after" data-pptx-bounds="557 170 365 78"><text x="560" y="196" font-size="28" font-weight="900" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">方案 B：价格放第一屏</text>
+<text x="560" y="238" font-size="28" font-weight="500" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">做 A/B，跑两周，看转化</text></g>
+<g id="before" data-pptx-bounds="557 278 428 36"><text x="560" y="304" font-size="28" font-weight="500" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">也有人担心：直接放会吓跑人</text></g>
+<g id="screens-diagram" data-pptx-bounds="0 372 1280 344"><path d="M82 594L166 636L166 676L82 634ZM398 572L482 614L482 676L398 634ZM714 550L798 592L798 676L714 634Z" fill="#DD9E83"/>
+<path d="M166 636L250 594L250 634L166 676ZM482 614L566 572L566 634L482 676ZM798 592L882 550L882 634L798 676Z" fill="#EBB39A"/>
+<path d="M166 552L250 594L166 636L82 594ZM482 530L566 572L482 614L398 572ZM798 508L882 550L798 592L714 550Z" fill="#FBDDCD"/>
+<path d="M1030 528L1114 570L1114 676L1030 634Z" fill="#E4523B"/>
+<path d="M1114 570L1198 528L1198 634L1114 676Z" fill="#AB3E2C"/>
+<path d="M1114 486L1198 528L1114 570L1030 528Z" fill="#FFF4E2"/>
+<text x="1114" y="468" font-size="30" font-weight="900" fill="#9E2214" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">价格在这</text>
+<text x="166" y="712" font-size="24" font-weight="700" fill="#1D2B5E" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">第 1 屏</text>
+<text x="482" y="712" font-size="24" font-weight="700" fill="#1D2B5E" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">第 2 屏</text>
+<text x="798" y="712" font-size="24" font-weight="700" fill="#1D2B5E" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">第 3 屏</text>
+<text x="1114" y="712" font-size="24" font-weight="700" fill="#1D2B5E" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">第 4 屏</text></g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="cover" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F6C9B4"/>
+<g id="back-scene" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M640 327.6L487.4 591.9L972.1 591.9L927.2 669.6L352.8 669.6L397.7 591.9L595.1 249.9L640 327.6Z" fill="#1D2B5E"/>
+<path d="M307.9 591.9L550.3 172.2L595.1 94.5L837.4 514.2L747.7 514.2L595.1 249.9L352.8 669.6L307.9 591.9Z" fill="#E4523B"/>
+<path d="M927.2 514.2L972.1 591.9L487.4 591.9L532.3 514.2L837.4 514.2L595.1 94.5L684.9 94.5L927.2 514.2Z" fill="#FFF4E2"/></g>
+<g id="headline" data-pptx-bounds="57 80 1166 118"><text x="60" y="166" font-size="92" font-weight="900" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">三样都要，</text>
+<text x="1220" y="166" font-size="92" font-weight="900" fill="#9E2214" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">图上才有</text></g>
+<g id="subtitle" data-pptx-bounds="61 204 298 78"><text x="64" y="230" font-size="28" font-weight="700" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">又快、又好、又省，</text>
+<text x="64" y="272" font-size="28" font-weight="700" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">先放下一样</text></g>
+<g id="words" data-pptx-bounds="447 349 387 322"><text x="482" y="402" font-size="56" font-weight="900" fill="#FFF4E2" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">快</text>
+<text x="798" y="402" font-size="56" font-weight="900" fill="#1D2B5E" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">好</text>
+<text x="640" y="652" font-size="56" font-weight="900" fill="#FFF4E2" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">省</text></g>
+</svg>

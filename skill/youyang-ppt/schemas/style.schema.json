@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "either-or": {
+              "type": "number"
+            },
             "refolding": {
               "type": "number"
             },

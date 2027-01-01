@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="ending" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F6C9B4"/>
+<g id="back-scene" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M330 325.1L201.3 548L610.1 548L572.2 613.5L87.8 613.5L125.6 548L292.2 259.6L330 325.1Z" fill="#1D2B5E"/>
+<path d="M49.9 548L254.3 194L292.2 128.5L496.5 482.4L420.8 482.4L292.2 259.6L87.8 613.5L49.9 548Z" fill="#E4523B"/>
+<path d="M572.2 482.4L610.1 548L201.3 548L239.2 482.4L496.5 482.4L292.2 128.5L367.8 128.5L572.2 482.4Z" fill="#EBB39A"/></g>
+<g id="headline" data-pptx-bounds="687 164 540 225"><text x="690" y="250" font-size="92" font-weight="900" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">放下一样，</text>
+<text x="690" y="357" font-size="92" font-weight="900" fill="#9E2214" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">就立得住</text></g>
+<g id="subtitle" data-pptx-bounds="693 404 331 36"><text x="696" y="430" font-size="28" font-weight="700" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">下一个项目，先定两样</text></g>
+</svg>

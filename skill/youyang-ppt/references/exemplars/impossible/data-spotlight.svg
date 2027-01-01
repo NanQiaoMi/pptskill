@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F6C9B4"/>
+<g id="headline" data-pptx-bounds="57 65 470 195"><text x="60" y="140" font-size="80" font-weight="900" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">催得越急，</text>
+<text x="60" y="233" font-size="80" font-weight="900" fill="#9E2214" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">返工越久</text></g>
+<g id="numbers-chart" data-pptx-bounds="50 300 590 380"><path d="M56 541.5L677 541.5L677 554.9L56 554.9Z" fill="#FFFFFF"/>
+<path d="M56 554.9L677 554.9L677 565.5L56 565.5Z" fill="#8F7480"/>
+<path d="M84 499L142 528L142 614L84 585ZM298 464.6L356 493.6L356 614L298 585ZM512 404.4L570 433.4L570 614L512 585Z" fill="#1D2B5E"/>
+<path d="M142 528L200 499L200 585L142 614ZM356 493.6L414 464.6L414 585L356 614ZM570 433.4L628 404.4L628 585L570 614Z" fill="#5D6796"/>
+<path d="M142 470L200 499L142 528L84 499ZM356 435.6L414 464.6L356 493.6L298 464.6ZM570 375.4L628 404.4L570 433.4L512 404.4Z" fill="#FFF4E2"/>
+<path d="M83 541.5L201 541.5L201 554.9L83 554.9ZM511 541.5L629 541.5L629 554.9L511 554.9Z" fill="#FFFFFF"/>
+<path d="M83 554.9L201 554.9L201 565.5L83 565.5ZM511 554.9L629 554.9L629 565.5L511 565.5Z" fill="#8F7480"/>
+<text x="142" y="454" font-size="50" font-weight="900" fill="#1D2B5E" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">10</text>
+<text x="142" y="658" font-size="28" font-weight="700" fill="#1D2B5E" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">不催</text>
+<text x="356" y="420" font-size="50" font-weight="900" fill="#1D2B5E" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">14</text>
+<text x="356" y="658" font-size="28" font-weight="700" fill="#1D2B5E" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">催一次</text>
+<text x="570" y="359" font-size="50" font-weight="900" fill="#1D2B5E" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">21</text>
+<text x="570" y="658" font-size="28" font-weight="700" fill="#1D2B5E" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">催两次</text></g>
+<g id="peak-chart" data-pptx-bounds="680 80 430 600"><path d="M677 541.5L1112 541.5L1112 554.9L677 554.9Z" fill="#FFFFFF"/>
+<path d="M677 554.9L1112 554.9L1112 565.5L677 565.5Z" fill="#8F7480"/>
+<path d="M726 309.8L784 338.8L784 614L726 585Z" fill="#1D2B5E"/>
+<path d="M784 338.8L842 309.8L842 585L784 614Z" fill="#5D6796"/>
+<path d="M784 280.8L842 309.8L784 338.8L726 309.8Z" fill="#FFF4E2"/>
+<path d="M940 172.2L998 201.2L998 614L940 585Z" fill="#E4523B"/>
+<path d="M998 201.2L1056 172.2L1056 585L998 614Z" fill="#AB3E2C"/>
+<path d="M998 143.2L1056 172.2L998 201.2L940 172.2Z" fill="#FFF4E2"/>
+<path d="M939 541.5L1057 541.5L1057 554.9L939 554.9Z" fill="#FFFFFF"/>
+<path d="M939 554.9L1057 554.9L1057 565.5L939 565.5Z" fill="#8F7480"/>
+<text x="784" y="265" font-size="50" font-weight="900" fill="#1D2B5E" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">32</text>
+<text x="784" y="658" font-size="28" font-weight="700" fill="#1D2B5E" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">催三次</text>
+<text x="998" y="127" font-size="68" font-weight="900" fill="#9E2214" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">48</text>
+<text x="998" y="658" font-size="28" font-weight="700" fill="#1D2B5E" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">天天催</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="57 683 670 28"><text x="60" y="704" font-size="22" font-weight="500" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">同一个需求返工了几小时，横梁的高度约是半天；虚构示例</text></g>
+</svg>
