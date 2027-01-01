@@ -191,6 +191,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 - `impossible` 比大小用画材 `impossiblepillars`（2–7 个，柱子多高数就多大，一根横梁从一根前面、下一根后面穿过去），数个数用 `impossiblecount`（有颜色的算数，淡的不算），走到哪一步用 `impossiblestairs`（2–6 步，每步高一级）；其余用普通图表，平涂。
 - `kaleido` 比大小用画材 `kaleidoflowers`（2–7 朵，花占多大地方数就多大），数个数用 `kaleidocount`（有颜色的算数，暗的不算），走到哪一步用 `kaleidoopen`（2–6 步，每步多开三瓣）；其余用普通图表，平涂。
 - `popups` 比大小用画材 `popupstacks`（2–7 摞，窗口摞多高数就多大），数个数用 `popupcount`（亮的算数，暗的不算），走到哪一步用 `popuploading`（2–6 步，进度条一步比一步满）；其余用普通图表，平涂。
+- `doubleexp` 比大小用画材 `headhorizons`（2–7 个，头像里的地平线多高数就多大），数个数用 `headcount`（里面有风景的算数，空的不算），走到哪一步用 `headfilling`（2–6 步，每步多一重山）；其余用普通图表，平涂。
 - `riso-duotone` 每图最多 6 项，重点项印成蓝与珊瑚叠出的深色，其余项印珊瑚网点。
 - `swiss-data` 每张数据页左下角要写来源和口径。
 

@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "walking-in-their-shoes": {
+              "type": "number"
+            },
             "interrupting": {
               "type": "number"
             },
