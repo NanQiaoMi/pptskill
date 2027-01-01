@@ -71,7 +71,7 @@ def test_a_falling_window_bounces_off_the_floor() -> None:
     assert len(spots) == 40 and max(y for _, y in spots) == 400 and [round(a[0] - b[0]) for a, b in zip(spots, spots[1:])] == [30] * 39
 
 
-@pytest.mark.parametrize("values", [(1, 2, 3, 4), (11000, 5400), (3, 5, 2, 4, 3, 6, 2), (70, 64)])
+@pytest.mark.parametrize("values", [(1, 2, 3, 4), (11000, 5400), (3, 5, 2, 4, 3, 6, 2), (70, 64), (21, 22, 100)])
 def test_each_pile_is_as_high_as_its_number(values: tuple[float, ...]) -> None:
     paper = Print()
     spots = pp.stacks(paper, values, (40, 100, 1200, 520), focus=1)

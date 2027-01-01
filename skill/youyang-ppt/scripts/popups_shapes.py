@@ -116,7 +116,10 @@ def stacks(paper, values: Sequence[float], box: Box, *, focus: int | None = None
     for i, v in enumerate(values, 1):
         sheet, mid, high = Print(), x + step * (i - .5), h * v / most
         front = min(high, wide * .5)
-        pile(sheet, mid - wide / 2, foot - high, foot - front, wide, max(0, round((high - front) / 17)), RED if i == focus else BLUE)
+        behind = round((high - front) / 17)
+        if not behind:  # no room for another title bar: the front window takes the rest, so that the height still is the number
+            front = high
+        pile(sheet, mid - wide / 2, foot - high, foot - front, wide, behind, RED if i == focus else BLUE)
         window(sheet, mid - wide / 2, foot - front, wide, front, RED if i == focus else BLUE, high=min(20, wide * .13))
         sheets.append(sheet)
         out.append((mid, foot - high))
