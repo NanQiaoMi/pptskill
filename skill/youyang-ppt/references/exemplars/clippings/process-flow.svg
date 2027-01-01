@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#B3121D"/>
+<g id="headline" data-pptx-bounds="57 47 396 72"><text x="60" y="100" font-size="56" font-weight="900" fill="#FFFAEE" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">贴墙，分四步</text></g>
+<g id="steps-diagram" data-pptx-bounds="0 130 1280 420"><path d="M69.8 185L308.2 185L308.2 495L69.8 495ZM367.8 185L606.2 185L606.2 495L367.8 495ZM963.8 185L1202.2 185L1202.2 495L963.8 495Z" fill="#CC4A50"/>
+<path d="M78 221.6L135.6 217.5L179.8 214.8L181.3 266.4L183.6 315.4L121.2 319L88.3 327.7ZM376 221.6L433.6 217.5L477.8 214.8L479.3 266.4L481.6 315.4L419.2 319L386.3 327.7ZM493.3 222.2L530.5 221.5L590.3 222L594.5 262.5L588.8 322.3L536.6 319.1L486.2 318.8Z" fill="#A8333B"/>
+<path d="M162.2 250.2L162.2 264.3L106.1 264.3L106.1 250.2L162.2 250.2ZM146.2 278.3L146.2 287.3L106.1 287.3L106.1 278.3L146.2 278.3ZM460.2 250.2L460.2 264.3L404.1 264.3L404.1 250.2L460.2 250.2ZM444.2 278.3L444.2 287.3L404.1 287.3L404.1 278.3L444.2 278.3ZM569.9 250.2L569.9 264.3L513.8 264.3L513.8 250.2L569.9 250.2ZM553.8 278.3L553.8 287.3L513.8 287.3L513.8 278.3L553.8 278.3Z" fill="#CC4A50"/>
+<path d="M670.8 495L904.2 495L904.2 191.5L909.2 191.5L909.2 501.5L670.8 501.5L670.8 495Z" fill="#7A0A12"/>
+<path d="M665.8 185L904.2 185L904.2 495L665.8 495Z" fill="#FFFAEE"/>
+<path d="M674 221.6L731.6 217.5L775.8 214.8L777.3 266.4L779.6 315.4L717.2 319L684.3 327.7Z" fill="#FFB91C"/>
+<path d="M758.2 250.2L758.2 264.3L702.1 264.3L702.1 250.2L758.2 250.2ZM742.2 278.3L742.2 287.3L702.1 287.3L702.1 278.3L742.2 278.3Z" fill="#151312"/>
+<path d="M791.3 222.2L828.5 221.5L888.3 222L892.5 262.5L886.8 322.3L834.6 319.1L784.2 318.8Z" fill="#1C8FC7"/>
+<path d="M867.9 250.2L867.9 264.3L811.8 264.3L811.8 250.2L867.9 250.2ZM851.8 278.3L851.8 287.3L811.8 287.3L811.8 278.3L851.8 278.3Z" fill="#151312"/>
+<path d="M682.2 355.5L718.1 360.9L778.1 361.9L783.7 395.6L778.3 463.9L709.1 458.3L679.3 457Z" fill="#F7A8BE"/>
+<path d="M758.2 389.7L758.2 403.7L702.1 403.7L702.1 389.7L758.2 389.7ZM742.2 417.7L742.2 426.8L702.1 426.8L702.1 417.7L742.2 417.7Z" fill="#151312"/></g>
+<g id="step-1" data-pptx-bounds="61 551 201 114"><text x="64" y="604" font-size="56" font-weight="900" fill="#FFFAEE" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">剪</text>
+<text x="64" y="656" font-size="28" font-weight="700" fill="#FFFAEE" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">原话一句不改</text></g>
+<g id="step-2" data-pptx-bounds="359 551 201 114"><text x="362" y="604" font-size="56" font-weight="900" fill="#FFFAEE" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">贴</text>
+<text x="362" y="656" font-size="28" font-weight="700" fill="#FFFAEE" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">一样的贴一起</text></g>
+<g id="step-3" data-pptx-bounds="657 551 201 114"><text x="660" y="604" font-size="56" font-weight="900" fill="#FFE14D" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">读</text>
+<text x="660" y="656" font-size="28" font-weight="700" fill="#FFFAEE" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">开会先念三句</text></g>
+<g id="step-4" data-pptx-bounds="955 551 201 114"><text x="958" y="604" font-size="56" font-weight="900" fill="#FFFAEE" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">改</text>
+<text x="958" y="656" font-size="28" font-weight="700" fill="#FFFAEE" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">改完再贴新的</text></g>
+</svg>
