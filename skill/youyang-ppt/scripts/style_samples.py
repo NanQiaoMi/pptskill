@@ -12546,7 +12546,7 @@ def _flagship_disco_cover(style: dict[str, Any], sample: SampleContent) -> str:
     below = first + step * (len(title) - 1) + size * 0.34 + 42
     paper = Print()
     page = di.Trimmed(paper)
-    for turn, color in ((16, di.PINK), (54, di.VIOLET), (100, di.CYAN), (140, di.PINK), (215, di.VIOLET), (292, di.CYAN), (329, di.YELLOW)):
+    for turn, color in ((16, di.PINK), (54, di.VIOLET), (100, di.CYAN), (140, di.PINK), (252, di.VIOLET), (292, di.CYAN), (329, di.YELLOW)):
         di.beam(page, 920, 372, turn, 5, 1500, color)
     di.ball(page, 920, 372, 250, rows=17, top=-10)
     di.put(page, di.spark(810, 250, 70), di.WHITE)

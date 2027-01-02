@@ -126,7 +126,7 @@ def flag(paper, x: float, foot: float, high: float, color: str = YELLOW) -> None
 
 def heights(paper, values: Sequence[float], box: Box, *, focus: int | None = None, rows: int = 7) -> list[Point]:
     """A tower for each number, and the track carried over them exactly as high as the number is large; the tower that matters is
-    yellow. Returns the middle of each and where the rail passes."""
+    yellow. Returns the middle of each and how high the rail gets close by, so that a number above it has room."""
     x, y, w, h = box
     if not 2 <= len(values) <= rows or min(values) <= 0:
         raise RideError(f"要 2–{rows} 个大于 0 的数")
@@ -152,9 +152,11 @@ def heights(paper, values: Sequence[float], box: Box, *, focus: int | None = Non
     for i, ((a, b), (c, d)) in enumerate(zip(out, out[1:])):
         for t in (k / 10 for k in range(10)):
             line.append((a + (c - a) * t, (2 * t**3 - 3 * t**2 + 1) * b + (t**3 - 2 * t**2 + t) * slope[i] + (3 * t**2 - 2 * t**3) * d + (t**3 - t**2) * slope[i + 1]))
-    _rails(Trimmed(paper, (x, y, w, h)), [*line, out[-1], (x + w, out[-1][1])], gap)
+    line += [out[-1], (x + w, out[-1][1])]
+    _rails(Trimmed(paper, (x, y, w, h)), line, gap)
     put(paper, rect(x, foot, w, 8), GRASS)
-    return out
+    near = min(step * .42, 56)
+    return [(a, min([b, *(q[1] for q in line if abs(q[0] - a) <= near)])) for a, b in out]
 
 
 def _rails(paper, path: Sequence[Point], gap: float, color: str = RED) -> None:

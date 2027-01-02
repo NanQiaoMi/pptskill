@@ -156,7 +156,7 @@ def pots(paper, x: float, y: float, w: float, colors: Sequence[str] = (RED, BLUE
 
 def painted(paper, values: Sequence[float], box: Box, *, focus: int | None = None, most: float | None = None) -> list[Point]:
     """A face for each number, all of one size, painted from the chin up exactly as far as the number is large; the one that matters is
-    red. Returns the middle of each and where its paint ends."""
+    red. Returns the middle of each and the upper edge of the face, where a number has room."""
     x, y, w, h = box
     if not 2 <= len(values) <= 7 or min(values) <= 0:
         raise OperaError("要 2–7 个大于 0 的数")
@@ -170,7 +170,8 @@ def painted(paper, values: Sequence[float], box: Box, *, focus: int | None = Non
     for i, v in enumerate(values, 1):
         sheet, mid = Print(), x + step * (i - .5)
         color = RED if i == focus else others[(i - 1) % len(others)]
-        out.append((mid, visage(sheet, mid, y + h - tall * .52, tall, color, high=v / full, patterns=(i % 2, i % 2))))
+        visage(sheet, mid, y + h - tall * .52, tall, color, high=v / full, patterns=(i % 2, i % 2))
+        out.append((mid, y + h - tall * 1.04))
         sheets.append(sheet)
     side_by_side(paper, sheets)
     return out

@@ -72,8 +72,15 @@ def test_each_face_is_painted_as_far_as_its_number(values: tuple[float, ...]) ->
     spots = op.painted(paper, values, (40, 100, 1200, 520), focus=1)
     x0, y0, x1, y1 = _bounds(_shapes(paper))
     assert x0 >= 39 and x1 <= 1241 and y0 >= 99 and y1 <= 621
-    chins = {round(top + v / max(values) * (spots[values.index(max(values))][1] - top) / (v / max(values) - 1), 1) for (_, top), v in zip(spots, values) if v != max(values)}
-    assert max(chins) - min(chins) <= 0.3
+    assert len({top for _, top in spots}) == 1
+
+
+def test_the_paint_follows_the_numbers(monkeypatch) -> None:
+    highs = []
+    monkeypatch.setattr(op, "visage", lambda *rest, high, **more: highs.append(high))
+    op.painted(Print(), (3, 6, 2), (40, 100, 1200, 520), focus=2)
+    op.painted(Print(), (30, 60), (40, 100, 1200, 520), most=100)
+    assert highs == pytest.approx([0.5, 1, 1 / 3, 0.3, 0.6])
 
 
 @pytest.mark.parametrize("count, lit, across", [(30, 26, 5), (1, 0, None), (1, 1, None), (100, 100, None), (9, 4, None), (46, 10, 7)])

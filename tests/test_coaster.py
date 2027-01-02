@@ -74,11 +74,12 @@ def test_the_rail_is_as_high_as_each_number(values: tuple[float, ...], monkeypat
     spots = co.heights(paper, values, (40, 100, 1200, 520), focus=1)
     x0, y0, x1, y1 = _bounds(_shapes(paper))
     assert x0 >= 39.9 and x1 <= 1240.1 and y0 >= 99.9 and y1 <= 620.1
-    full = (612 - min(top for _, top in spots)) / max(values)
+    rail = dict(lines[0])
+    full = (612 - min(rail.values())) / max(values)
     for (mid, top), v in zip(spots, values):
-        assert (mid, top) in lines[0] and 612 - top == pytest.approx(full * v)
-    highs = [b for _, b in lines[0]]
-    assert min(highs) == pytest.approx(min(t for _, t in spots)) and max(highs) == pytest.approx(max(t for _, t in spots))
+        assert 612 - rail[mid] == pytest.approx(full * v) and top <= rail[mid]
+        assert all(b >= top for a, b in lines[0] if abs(a - mid) <= 30)
+    assert max(rail.values()) == pytest.approx(612 - full * min(values))
 
 
 @pytest.mark.parametrize("count, lit, across", [(30, 26, 5), (1, 0, None), (1, 1, None), (100, 100, None), (9, 4, None), (46, 10, 7)])

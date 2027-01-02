@@ -9,18 +9,18 @@
   "rounds": [
     {
       "round": 1,
-      "timestamp": "2027-01-02T09:00:03Z",
+      "timestamp": "2027-01-02T09:25:40Z",
       "reviewer": "agent",
       "notes": "M41 coaster 首轮；作者自评，画的时候按截图和自动检查改过",
       "input_file": "D:\\2027project\\pptskill\\pptskill\\work\\m41\\coaster\\meeting-notes\\validation\\round1.json",
       "exemplars_used": {
-        "01_cover": null,
-        "02_drop": null,
+        "01_cover": "coaster/cover-hero",
+        "02_drop": "coaster/big-kpi",
         "03_cause": null,
-        "04_price": null,
-        "05_sync": null,
+        "04_price": "coaster/two-column-compare",
+        "05_sync": "coaster/big-kpi",
         "06_todo": null,
-        "07_close": null
+        "07_close": "coaster/closing-cta"
       },
       "warnings": [],
       "slides": {
