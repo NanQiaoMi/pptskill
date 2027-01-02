@@ -389,6 +389,24 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "explodedlayers", "box": [...], "focus": 1, "unit": " 元", "items": [{"name": "房租", "value": 12}, …]}   # 2–7 layers from top to bottom, each exactly as thick as its number; "focus" is red
     {"material": "burgercount", "box": [...], "count": 38, "lit": 3}   # "count" burgers (1–100), the first "lit" in colour, the others faded
     {"material": "burgerbuilding", "box": [...], "focus": 3, "items": ["拆", "标", "比", "砍"]}   # 2–6 steps, one layer more at each; in colour at "focus", only a plate after it
+    {"material": "blackoutbars", "box": [...], "focus": 1, "unit": " 字", "items": [{"name": "方案", "value": 3000}, …]}   # 2–7 columns of crossed out text, each exactly as high as its number; "focus" is yellow
+    {"material": "blackoutpages", "box": [...], "count": 40, "lit": 3}   # "count" pages (1–100), the first "lit" yellow and readable, the others crossed out
+    {"material": "blackoutdrafts", "box": [...], "focus": 3, "items": ["通读", "划掉", "留下", "念"]}   # 2–6 pages, more crossed out at each; what is left is yellow at "focus", empty after it
+    {"material": "cluestrips", "box": [...], "focus": 1, "unit": " 次", "items": [{"name": "交接班", "value": 19}, …]}   # 2–7 strips of paper, each exactly as long as its number; "focus" is yellow
+    {"material": "cluepins", "box": [...], "count": 31, "lit": 19}   # "count" pins (1–100), the first "lit" red and strung together, the others faded into the cork
+    {"material": "cluetrail", "box": [...], "focus": 3, "items": ["摆", "标", "拉", "去"]}   # 2–6 snapshots, the red string has reached "focus", whose rim is yellow; the ones after it are faded
+    {"material": "tarotcards", "box": [...], "focus": 1, "unit": " 成", "items": [{"name": "老客户", "value": 9}, …]}   # 2–7 cards, each pulled up exactly as high as its number; "focus" shows its face
+    {"material": "tarotcount", "box": [...], "count": 10, "lit": 7}   # "count" cards (1–100), the first "lit" face up, the others face down
+    {"material": "tarotspread", "box": [...], "focus": 3, "items": ["摊开", "估", "翻", "再洗"]}   # 2–6 cards, turned over as far as "focus", which lies a little higher; face down after it
+    {"material": "scratchpiles", "box": [...], "focus": 1, "unit": " 条", "items": [{"name": "跟着干", "value": 34}, …]}   # 2–7 stacks of scratches, each exactly as high as its number; "focus" shows all the colours
+    {"material": "scratchcount", "box": [...], "count": 30, "lit": 3}   # "count" patches (1–100), the first "lit" scratched through to the colour, the others grey
+    {"material": "scratchsteps", "box": [...], "focus": 3, "items": ["问事", "问难处", "问办法", "去看看"]}   # 2–6 round windows, each scratched further than the last; in colour at "focus", only an outline after it
+    {"material": "pipetowers", "box": [...], "focus": 1, "unit": " 人", "items": [{"name": "填资料", "value": 41}, …]}   # 2–7 standing pipes on one main, each exactly as high as its number; "focus" is red
+    {"material": "dropcount", "box": [...], "count": 100, "lit": 41}   # "count" drops (1–100), the first "lit" blue, the others faded
+    {"material": "pipesteps", "box": [...], "focus": 3, "items": ["关阀", "听", "换", "开闸"]}   # 2–6 joints on one pipe, blue as far as "focus", which has a red wheel; dry after it
+    {"material": "greekcolumns", "box": [...], "focus": 1, "unit": " 家", "items": [{"name": "第一年", "value": 12}, …]}   # 2–7 fluted columns, each exactly as high as its number; "focus" is red
+    {"material": "runnercount", "box": [...], "count": 12, "lit": 3}   # "count" runners (1–100), the first "lit" black, the others faded
+    {"material": "torchrelay", "box": [...], "focus": 3, "items": ["定配速", "跑", "交棒", "再跑"]}   # 2–6 runners on a track, the torch in the hand of "focus"; the ones before and after it are faded
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -9260,6 +9278,438 @@ def draw_burgerbuilding(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- a page crossed out with a fat marker until only the message is left
+
+
+def draw_blackoutbars(s: Sheet) -> None:
+    """Which is more: a column of crossed out text for each number, exactly as high as the number is large."""
+    import blackout_shapes as bo  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "栏")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = bo.columns(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except bo.BlackoutError as error:
+        raise TextureError(str(error)) from error
+    bo.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_blackoutpages(s: Sheet) -> None:
+    """How many of them: pages in rows, those that do not count are crossed out."""
+    import blackout_shapes as bo  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几页（1–100），lit 是算数的几页，都要是整数")
+    paper = Print()
+    try:
+        bo.sheets(paper, count, lit, s.box)
+    except bo.BlackoutError as error:
+        raise TextureError(str(error)) from error
+    bo.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_blackoutdrafts(s: Sheet) -> None:
+    """In which order: the same page at every step, more of it crossed out each time."""
+    import blackout_shapes as bo  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = bo.drafts(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except bo.BlackoutError as error:
+        raise TextureError(str(error)) from error
+    bo.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
+# ---------------------------------------------------------------- snapshots pinned to a cork board, red string from each to the one thing they share
+
+
+def draw_cluestrips(s: Sheet) -> None:
+    """Which is more: a strip of paper for each number, exactly as long as the number is large."""
+    import clueboard_shapes as cb  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "条")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = cb.strips(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except cb.ClueError as error:
+        raise TextureError(str(error)) from error
+    cb.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_cluepins(s: Sheet) -> None:
+    """How many of them: pins in rows, one red string through those that count."""
+    import clueboard_shapes as cb  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几颗（1–100），lit 是算数的几颗，都要是整数")
+    paper = Print()
+    try:
+        cb.pins(paper, count, lit, s.box)
+    except cb.ClueError as error:
+        raise TextureError(str(error)) from error
+    cb.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_cluetrail(s: Sheet) -> None:
+    """In which order: a snapshot for every step, the string has got as far as the one that matters."""
+    import clueboard_shapes as cb  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = cb.trail(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except cb.ClueError as error:
+        raise TextureError(str(error)) from error
+    cb.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
+# ---------------------------------------------------------------- a hand of cards, and the one that is turned over shows a sun with a face
+
+
+def draw_tarotcards(s: Sheet) -> None:
+    """Which is more: a card for each number, pulled up out of the table exactly as far as the number is large."""
+    import tarot_shapes as ta  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "张")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = ta.risen(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except ta.TarotError as error:
+        raise TextureError(str(error)) from error
+    ta.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_tarotcount(s: Sheet) -> None:
+    """How many of them: small cards in rows, those that do not count lie face down."""
+    import tarot_shapes as ta  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几张（1–100），lit 是算数的几张，都要是整数")
+    paper = Print()
+    try:
+        ta.dealt(paper, count, lit, s.box)
+    except ta.TarotError as error:
+        raise TextureError(str(error)) from error
+    ta.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_tarotspread(s: Sheet) -> None:
+    """In which order: one card for every step, turned over as far as the one that matters."""
+    import tarot_shapes as ta  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = ta.spread(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except ta.TarotError as error:
+        raise TextureError(str(error)) from error
+    ta.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
+# ---------------------------------------------------------------- black wax with a rainbow under it, scratched free stroke by stroke
+
+
+def draw_scratchpiles(s: Sheet) -> None:
+    """Which is more: scratches stacked for each number, exactly as high as the number is large."""
+    import scratch_shapes as sc  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "堆")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = sc.piles(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except sc.ScratchError as error:
+        raise TextureError(str(error)) from error
+    sc.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_scratchcount(s: Sheet) -> None:
+    """How many of them: round patches in rows, those that do not count stay grey."""
+    import scratch_shapes as sc  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几块（1–100），lit 是算数的几块，都要是整数")
+    paper = Print()
+    try:
+        sc.rubs(paper, count, lit, s.box)
+    except sc.ScratchError as error:
+        raise TextureError(str(error)) from error
+    sc.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_scratchsteps(s: Sheet) -> None:
+    """In which order: a round window scratched free a little further at every step."""
+    import scratch_shapes as sc  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = sc.opening(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except sc.ScratchError as error:
+        raise TextureError(str(error)) from error
+    sc.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
+# ---------------------------------------------------------------- thick pipes on a yellow wall, and the one joint that drips
+
+
+def draw_pipetowers(s: Sheet) -> None:
+    """Which is more: a pipe for each number standing on one main, exactly as high as the number is large."""
+    import pipes_shapes as pi  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "根")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = pi.risers(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except pi.PipeError as error:
+        raise TextureError(str(error)) from error
+    pi.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_dropcount(s: Sheet) -> None:
+    """How many of them: drops in rows, those that do not count are only dents in the wall."""
+    import pipes_shapes as pi  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几滴（1–100），lit 是算数的几滴，都要是整数")
+    paper = Print()
+    try:
+        pi.drops(paper, count, lit, s.box)
+    except pi.PipeError as error:
+        raise TextureError(str(error)) from error
+    pi.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_pipesteps(s: Sheet) -> None:
+    """In which order: one pipe with a joint for every step, the water has got as far as the one that matters."""
+    import pipes_shapes as pi  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = pi.mains(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except pi.PipeError as error:
+        raise TextureError(str(error)) from error
+    pi.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
+# ---------------------------------------------------------------- black runners on terracotta, one behind the other round the jar
+
+
+def draw_greekcolumns(s: Sheet) -> None:
+    """Which is more: a fluted column for each number, exactly as high as the number is large."""
+    import amphora_shapes as am  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "根")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = am.pillars(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except am.AmphoraError as error:
+        raise TextureError(str(error)) from error
+    am.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_runnercount(s: Sheet) -> None:
+    """How many of them: small runners in rows, those that do not count have faded."""
+    import amphora_shapes as am  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几个（1–100），lit 是算数的几个，都要是整数")
+    paper = Print()
+    try:
+        am.runners(paper, count, lit, s.box)
+    except am.AmphoraError as error:
+        raise TextureError(str(error)) from error
+    am.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_torchrelay(s: Sheet) -> None:
+    """In which order: one runner for every step, the torch has got to the one that matters."""
+    import amphora_shapes as am  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = am.relay(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except am.AmphoraError as error:
+        raise TextureError(str(error)) from error
+    am.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -12407,6 +12857,12 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "headhorizons": draw_headhorizons, "headcount": draw_headcount, "headfilling": draw_headfilling,
     "clipsizes": draw_clipsizes, "cutoutcount": draw_cutoutcount, "clippasting": draw_clippasting,
     "explodedlayers": draw_explodedlayers, "burgercount": draw_burgercount, "burgerbuilding": draw_burgerbuilding,
+    "blackoutbars": draw_blackoutbars, "blackoutpages": draw_blackoutpages, "blackoutdrafts": draw_blackoutdrafts,
+    "cluestrips": draw_cluestrips, "cluepins": draw_cluepins, "cluetrail": draw_cluetrail,
+    "tarotcards": draw_tarotcards, "tarotcount": draw_tarotcount, "tarotspread": draw_tarotspread,
+    "scratchpiles": draw_scratchpiles, "scratchcount": draw_scratchcount, "scratchsteps": draw_scratchsteps,
+    "pipetowers": draw_pipetowers, "dropcount": draw_dropcount, "pipesteps": draw_pipesteps,
+    "greekcolumns": draw_greekcolumns, "runnercount": draw_runnercount, "torchrelay": draw_torchrelay,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -12728,6 +13184,24 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "explodedlayers": ("一个汉堡里，房租最厚", {'focus': 1, 'unit': ' 元', 'box': [70, 40, 1140, 620], 'items': [{'name': '房租', 'value': 12}, {'name': '人工', 'value': 10}, {'name': '食材', 'value': 9}, {'name': '包装', 'value': 4}]}),
     "burgercount": ("每卖三十八个，只有 3 个是赚的", {'count': 38, 'lit': 3, 'box': [140, 30, 1000, 660]}),
     "burgerbuilding": ("叠到第三层了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['拆', '标', '比', '砍']}),
+    "blackoutbars": ("四份材料里，方案写得最长", {'focus': 1, 'unit': ' 字', 'box': [70, 40, 1140, 620], 'items': [{'name': '方案', 'value': 3000}, {'name': '周报', 'value': 1200}, {'name': '纪要', 'value': 900}, {'name': '邮件', 'value': 600}]}),
+    "blackoutpages": ("四十页的报告，看完的只有 3 页", {'count': 40, 'lit': 3, 'box': [140, 30, 1000, 660]}),
+    "blackoutdrafts": ("改到第三遍了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['通读', '划掉', '留下', '念']}),
+    "cluestrips": ("延误大多出在交接班", {'focus': 1, 'unit': ' 次', 'box': [70, 40, 1140, 620], 'items': [{'name': '交接班', 'value': 19}, {'name': '装车', 'value': 5}, {'name': '天气', 'value': 3}, {'name': '堵车', 'value': 2}]}),
+    "cluepins": ("三十一次延误，19 次出在交接班", {'count': 31, 'lit': 19, 'box': [140, 30, 1000, 660]}),
+    "cluetrail": ("查到第三步了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['摆', '标', '拉', '去']}),
+    "tarotcards": ("四件事里，老客户最有把握", {'focus': 1, 'unit': ' 成', 'box': [70, 40, 1140, 620], 'items': [{'name': '老客户', 'value': 9}, {'name': '新店', 'value': 7}, {'name': '改版', 'value': 6}, {'name': '海外', 'value': 4}]}),
+    "tarotcount": ("去年翻了十张，说中了 7 张", {'count': 10, 'lit': 7, 'box': [140, 30, 1000, 660]}),
+    "tarotspread": ("翻到第三张了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['摊开', '估', '翻', '再洗']}),
+    "scratchpiles": ("跟着干一天，问出来的最多", {'focus': 1, 'unit': ' 条', 'box': [70, 40, 1140, 620], 'items': [{'name': '跟着干', 'value': 34}, {'name': '见面聊', 'value': 19}, {'name': '打电话', 'value': 11}, {'name': '发问卷', 'value': 6}]}),
+    "scratchcount": ("三十位受访者，只有 3 个说了实话", {'count': 30, 'lit': 3, 'box': [140, 30, 1000, 660]}),
+    "scratchsteps": ("刮到第三层了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['问事', '问难处', '问办法', '去看看']}),
+    "pipetowers": ("填资料这一步，漏得最多", {'focus': 1, 'unit': ' 人', 'box': [70, 40, 1140, 620], 'items': [{'name': '填资料', 'value': 41}, {'name': '注册', 'value': 12}, {'name': '付款', 'value': 9}, {'name': '到店', 'value': 5}]}),
+    "dropcount": ("一百个人里，41 个漏在填资料", {'count': 100, 'lit': 41, 'box': [140, 30, 1000, 660]}),
+    "pipesteps": ("水到第三节了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['关阀', '听', '换', '开闸']}),
+    "greekcolumns": ("十二家起跑，一年比一年少", {'focus': 1, 'unit': ' 家', 'box': [70, 40, 1140, 620], 'items': [{'name': '第一年', 'value': 12}, {'name': '第二年', 'value': 9}, {'name': '第三年', 'value': 5}, {'name': '第五年', 'value': 3}]}),
+    "runnercount": ("开张十二家，跑满五年的 3 家", {'count': 12, 'lit': 3, 'box': [140, 30, 1000, 660]}),
+    "torchrelay": ("火把到第三棒了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['定配速', '跑', '交棒', '再跑']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [

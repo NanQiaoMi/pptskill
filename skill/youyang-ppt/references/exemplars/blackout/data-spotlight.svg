@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F4F1E8"/>
+<g id="numbers-chart" data-pptx-bounds="60 270 1190 400"><path d="M190 286L248.8 286L248.8 340L190 340ZM190 362L212.1 362L212.1 416L190 416ZM190 438L204.7 438L204.7 492L190 492ZM190 514L207.1 514L207.1 568L190 568ZM190 590L202.2 590L202.2 644L190 644Z" fill="#FFD62E"/>
+<path d="M528.6 340.7L427.2 340.6L428.7 287.9L528.6 283.4L630.5 286.5L628.7 340L528.6 340.7ZM809 288.6L868 286.1L924.5 282.9L927.4 339L868 338.7L814.2 340.6L809 288.6ZM251.4 286.5L306.1 288.1L359.8 284.3L355.4 339.2L306.1 338.1L254.9 338.9L251.4 286.5ZM639.8 289.3L691.1 285.3L745.4 289L743.6 338.9L691.1 338L642.1 337.6L639.8 289.3ZM776.7 339.7L751.4 339L751.6 289.3L776.7 284.1L800.1 287.6L800.2 337.5L776.7 339.7ZM368.8 288.9L391.7 287.5L415.2 286.3L414.6 341.5L391.7 337.8L365.3 343.1L368.8 288.9ZM220.7 358.8L320.6 364.9L421.7 360L422.4 416L320.6 414.1L217.4 419.4L220.7 358.8ZM457.9 417.6L432.6 417.4L430 362.8L457.9 359.4L486.1 358.8L484.3 415.7L457.9 417.6ZM287.6 489.7L211 489.7L208.2 439.2L287.6 436.7L365.6 436.9L362.4 489L287.6 489.7ZM391.9 492.7L371.2 490.8L375.3 435.1L391.9 437.1L410.8 440.3L409.7 489.5L391.9 492.7ZM269.8 516.8L305 515.5L336.1 515.8L337.9 568.7L305 566.4L271.7 567.6L269.8 516.8ZM238.8 568.8L211.3 566.1L214.3 515.9L238.8 515.4L264.3 516.5L261.7 564.7L238.8 568.8ZM207.1 592.7L248.1 593.3L290.2 589.7L285.3 641.8L248.1 641.2L205.6 641.6L207.1 592.7Z" fill="#15130F"/>
+<text x="72" y="326" font-size="34" font-weight="900" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">方案</text>
+<text x="947" y="328" font-size="40" font-weight="900" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">240</text>
+<text x="1037" y="326" font-size="26" font-weight="500" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">留自 3000 字</text>
+<text x="72" y="402" font-size="34" font-weight="900" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">周报</text>
+<text x="506" y="404" font-size="40" font-weight="900" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">90</text>
+<text x="570" y="402" font-size="26" font-weight="500" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">留自 1200 字</text>
+<text x="72" y="478" font-size="34" font-weight="900" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">纪要</text>
+<text x="432" y="480" font-size="40" font-weight="900" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">60</text>
+<text x="496" y="478" font-size="26" font-weight="500" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">留自 900 字</text>
+<text x="72" y="554" font-size="34" font-weight="900" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">邮件</text>
+<text x="359" y="556" font-size="40" font-weight="900" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">70</text>
+<text x="423" y="554" font-size="26" font-weight="500" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">留自 600 字</text>
+<text x="72" y="630" font-size="34" font-weight="900" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">通知</text>
+<text x="310" y="632" font-size="40" font-weight="900" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">50</text>
+<text x="374" y="630" font-size="26" font-weight="500" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">留自 400 字</text></g>
+<g id="headline" data-pptx-bounds="57 52 708 166"><text x="60" y="116" font-size="68" font-weight="900" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">五份材料 6100 字，</text>
+<text x="60" y="195" font-size="68" font-weight="900" fill="#C2210F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">有用的只有 510</text></g>
+<g id="footer" data-pptx-role="footer" data-pptx-bounds="59 679 644 28"><text x="62" y="700" font-size="22" font-weight="500" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">黄的是留下的字，黑的是删掉的，长短按字数；虚构示例</text></g>
+</svg>

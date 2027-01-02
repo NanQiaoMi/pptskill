@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="ending" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F4F1E8"/>
+<g id="back-scene" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M115 80L545 80L545 640L115 640Z" fill="#8D8879"/>
+<path d="M122.7 87.7L537.3 87.7L537.3 632.3L122.7 632.3Z" fill="#FFFFFF"/>
+<path d="M510.6 192L149.4 192L149.4 136L510.6 136L510.6 192ZM490 343.2L149.4 343.2L149.4 287.2L490 287.2L490 343.2ZM407.4 418.8L149.4 418.8L149.4 362.8L407.4 362.8L407.4 418.8ZM355.8 570L149.4 570L149.4 514L355.8 514L355.8 570Z" fill="#FFD62E"/>
+<path d="M467.6 491.6L158 491.6L158 438.4L467.6 438.4L467.6 491.6ZM440.1 264.8L158 264.8L158 211.6L440.1 211.6L440.1 264.8ZM502 175.2L158 175.2L158 155.6L502 155.6L502 175.2ZM481.4 326.4L158 326.4L158 306.8L481.4 306.8L481.4 326.4ZM398.8 402L158 402L158 382.4L398.8 382.4L398.8 402ZM347.2 553.2L158 553.2L158 533.6L347.2 533.6L347.2 553.2Z" fill="#15130F"/></g>
+<g id="headline" data-pptx-bounds="687 164 540 225"><text x="690" y="250" font-size="92" font-weight="900" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">下周三，</text>
+<text x="690" y="357" font-size="92" font-weight="900" fill="#C2210F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">四行都划掉</text></g>
+<g id="subtitle" data-pptx-bounds="691 393 424 78"><text x="694" y="419" font-size="28" font-weight="700" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">同一时间开会，先看这四件</text>
+<text x="694" y="461" font-size="28" font-weight="700" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">Q4 目标日活 4 万，到时再定</text></g>
+</svg>

@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "deck": "m40-clueboard-meeting-notes",
+  "thresholds": {
+    "page_avg_min": 4.0,
+    "dimension_min": 3,
+    "deck_avg_min": 4.2
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2027-01-02T06:57:00Z",
+      "reviewer": "agent",
+      "notes": "M40 clueboard 首轮；作者自评，画的时候按截图和自动检查改过",
+      "input_file": "D:\\2027project\\pptskill\\pptskill\\work\\m40\\clueboard\\meeting-notes\\validation\\round1.json",
+      "exemplars_used": {
+        "01_cover": "clueboard/cover-hero",
+        "02_drop": "clueboard/big-kpi",
+        "03_cause": null,
+        "04_price": "clueboard/two-column-compare",
+        "05_sync": "clueboard/big-kpi",
+        "06_todo": null,
+        "07_close": "clueboard/closing-cta"
+      },
+      "warnings": [],
+      "slides": {
+        "01_cover": {
+          "archetype": "cover-hero",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "标题先看到，再看到四张照片"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左边留得开，右边四张围着一颗钉"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四张大小一样，微微歪"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "线是亮红，标题是深红"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "四张照片正好四件事，拴在一处"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例同一种照片"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：标题先看到，再看到四张照片；短板：标题先看到，再看到四张照片。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "标题先看到，再看到四张照片"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "02_drop": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "9% 最大，淡的那颗接着看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一半"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四个一排对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "196 级大数、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "深红给数"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "图钉和日活没什么关系，要读注脚"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "同一种图钉"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 4.88。优势：9% 最大，淡的那颗接着看到；短板：图钉和日活没什么关系，要读注脚。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "9% 最大，淡的那颗接着看到"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "03_cause": {
+          "archetype": "before-after",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "5,400 最大，黄的那条短一半"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "左右各一块"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "名字对着各自那条"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "三段字号相同，层次靠空行"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "现在是黄的，以前是白的"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "多长就是多少人"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与别页同一种"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "数字清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：5,400 最大，黄的那条短一半；短板：5,400 最大，黄的那条短一半。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "5,400 最大，黄的那条短一半"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "04_price": {
+          "archetype": "two-column-compare",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "第四张最显眼"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "上面写字，下面一排"
+            },
+            "grid_alignment": {
+              "score": 4,
+              "observation": "上面两栏文字和下面四张不对齐"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "屏数 24px，比说明小一号"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "前三张褪色，只有第四张有颜色"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "第四张手机亮了才看见价格"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与别页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "标题远处看得清"
+            }
+          },
+          "overall_note": "均分 4.88。优势：第四张最显眼；短板：上面两栏文字和下面四张不对齐。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "第四张最显眼"
+          },
+          "page_avg": 4.88,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "05_sync": {
+          "archetype": "big-kpi",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "红钉一大片先看到，46 稍后"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右边一块，左边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "七个一排，最后一排四个"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "216、52、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "前十颗淡的，其余红"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "图钉和投诉的关系要靠注脚"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与别页一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：右边一块，左边留得开；短板：红钉一大片先看到，46 稍后。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "红钉一大片先看到，46 稍后"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "06_todo": {
+          "archetype": "feature-grid",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 4,
+              "observation": "四组多少不同，没有特别突出的"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "少的旁边留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "四列各对着自己那组"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "56、36、28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "红的给周五前的两人"
+            },
+            "image_integration": {
+              "score": 4,
+              "observation": "几颗钉是几天，要读注脚"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与范例一致"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "人名清楚"
+            }
+          },
+          "overall_note": "均分 4.75。优势：少的旁边留得开；短板：四组多少不同，没有特别突出的。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "四组多少不同，没有特别突出的"
+          },
+          "page_avg": 4.75,
+          "min_score": 4,
+          "passed": true,
+          "fail_reasons": []
+        },
+        "07_close": {
+          "archetype": "closing-cta",
+          "scores": {
+            "focal_hierarchy": {
+              "score": 5,
+              "observation": "大钟和标题同时看到"
+            },
+            "whitespace_breathing": {
+              "score": 5,
+              "observation": "右下留得开"
+            },
+            "grid_alignment": {
+              "score": 5,
+              "observation": "照片居左，红线从左上进来"
+            },
+            "typography_craft": {
+              "score": 5,
+              "observation": "92px 两行，说明 28px"
+            },
+            "color_restraint": {
+              "score": 5,
+              "observation": "黄边框给这张，深红给后半句"
+            },
+            "image_integration": {
+              "score": 5,
+              "observation": "钟说的就是下周三那个时间"
+            },
+            "style_consistency": {
+              "score": 5,
+              "observation": "与封面同一种照片"
+            },
+            "distance_legibility": {
+              "score": 5,
+              "observation": "远处清楚"
+            }
+          },
+          "overall_note": "均分 5.00。优势：大钟和标题同时看到；短板：大钟和标题同时看到。",
+          "rework": [],
+          "intent": {
+            "met": true,
+            "observation": "大钟和标题同时看到"
+          },
+          "page_avg": 5.0,
+          "min_score": 5,
+          "passed": true,
+          "fail_reasons": []
+        }
+      },
+      "summary": {
+        "status": "PASS",
+        "passed": true,
+        "slide_count": 7,
+        "passing_slides": 7,
+        "failing_slides": 0,
+        "deck_avg": 4.89,
+        "min_dimension_score": 4,
+        "reasons": [],
+        "failing_by_layer": {}
+      }
+    }
+  ]
+}

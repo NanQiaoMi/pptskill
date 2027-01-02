@@ -576,6 +576,24 @@
             "approach": {
               "type": "number"
             },
+            "long-run": {
+              "type": "number"
+            },
+            "finding-the-leak": {
+              "type": "number"
+            },
+            "digging-deeper": {
+              "type": "number"
+            },
+            "placing-bets": {
+              "type": "number"
+            },
+            "root-cause": {
+              "type": "number"
+            },
+            "cutting-down": {
+              "type": "number"
+            },
             "taking-apart": {
               "type": "number"
             },
