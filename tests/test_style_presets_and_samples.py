@@ -156,6 +156,7 @@ FLAGSHIP_NAMES = (
     "scratch",
     "pipes",
     "amphora",
+    "opera",
 )
 
 LEGACY_NAMES = (
@@ -1992,6 +1993,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/amphora.md",
     },
+    "opera": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#F6EAD3",
+        "text": "#17120F",
+        "muted": "#57493B",
+        "accent": "#A8121C",
+        "surface": "#FFFBF2",
+        "border": "#7A5F45",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/opera.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2776,6 +2791,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "scratch": False,
         "pipes": False,
         "amphora": False,
+        "opera": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

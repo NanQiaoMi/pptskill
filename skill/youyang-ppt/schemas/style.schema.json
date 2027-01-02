@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "other-side": {
+              "type": "number"
+            },
             "long-run": {
               "type": "number"
             },

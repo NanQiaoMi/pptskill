@@ -407,6 +407,9 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "greekcolumns", "box": [...], "focus": 1, "unit": " 家", "items": [{"name": "第一年", "value": 12}, …]}   # 2–7 fluted columns, each exactly as high as its number; "focus" is red
     {"material": "runnercount", "box": [...], "count": 12, "lit": 3}   # "count" runners (1–100), the first "lit" black, the others faded
     {"material": "torchrelay", "box": [...], "focus": 3, "items": ["定配速", "跑", "交棒", "再跑"]}   # 2–6 runners on a track, the torch in the hand of "focus"; the ones before and after it are faded
+    {"material": "facepaint", "box": [...], "focus": 1, "unit": " 成", "items": [{"name": "客服", "value": 9}, …]}   # 2–7 faces of one size, painted from the chin up; "focus" is red
+    {"material": "facecount", "box": [...], "count": 12, "lit": 4}   # "count" faces (1–100), the first "lit" painted, the others bare
+    {"material": "facesteps", "box": [...], "focus": 3, "items": ["听完", "看眼神", "照着说", "换班"]}   # 2–6 faces, painted further up to "focus", which is red; bare after it
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -9710,6 +9713,78 @@ def draw_torchrelay(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- a painted stage face split down the middle, red on one side and blue on the other
+
+
+def draw_facepaint(s: Sheet) -> None:
+    """Which is more: a face for each number, painted from the chin up exactly as far as the number is large."""
+    import opera_shapes as op  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "张")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = op.painted(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except op.OperaError as error:
+        raise TextureError(str(error)) from error
+    op.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_facecount(s: Sheet) -> None:
+    """How many of them: small faces in rows, those that do not count are still bare."""
+    import opera_shapes as op  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几张（1–100），lit 是算数的几张，都要是整数")
+    paper = Print()
+    try:
+        op.troupe(paper, count, lit, s.box)
+    except op.OperaError as error:
+        raise TextureError(str(error)) from error
+    op.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_facesteps(s: Sheet) -> None:
+    """In which order: one face for every step, painted a little further each time."""
+    import opera_shapes as op  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = op.makeup(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except op.OperaError as error:
+        raise TextureError(str(error)) from error
+    op.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -12863,6 +12938,7 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "scratchpiles": draw_scratchpiles, "scratchcount": draw_scratchcount, "scratchsteps": draw_scratchsteps,
     "pipetowers": draw_pipetowers, "dropcount": draw_dropcount, "pipesteps": draw_pipesteps,
     "greekcolumns": draw_greekcolumns, "runnercount": draw_runnercount, "torchrelay": draw_torchrelay,
+    "facepaint": draw_facepaint, "facecount": draw_facecount, "facesteps": draw_facesteps,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -13202,6 +13278,9 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "greekcolumns": ("十二家起跑，一年比一年少", {'focus': 1, 'unit': ' 家', 'box': [70, 40, 1140, 620], 'items': [{'name': '第一年', 'value': 12}, {'name': '第二年', 'value': 9}, {'name': '第三年', 'value': 5}, {'name': '第五年', 'value': 3}]}),
     "runnercount": ("开张十二家，跑满五年的 3 家", {'count': 12, 'lit': 3, 'box': [140, 30, 1000, 660]}),
     "torchrelay": ("火把到第三棒了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['定配速', '跑', '交棒', '再跑']}),
+    "facepaint": ("四个岗位里，客服最满意", {'focus': 1, 'unit': ' 成', 'box': [70, 40, 1140, 620], 'items': [{'name': '客服', 'value': 9}, {'name': '产品', 'value': 7}, {'name': '财务', 'value': 6}, {'name': '仓库', 'value': 3}]}),
+    "facecount": ("十二位主管，只有 4 位去过仓库", {'count': 12, 'lit': 4, 'box': [140, 30, 1000, 660]}),
+    "facesteps": ("画到第三张了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['听完', '看眼神', '照着说', '换班']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [
