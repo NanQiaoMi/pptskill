@@ -177,7 +177,7 @@ def risen(paper, values: Sequence[float], box: Box, *, focus: int | None = None)
         edge = max(3, wide * .05)
         put(inner, rect(mid - wide / 2, foot - high, wide, high + r * 3, r), CREAM if i == focus else GOLD)
         put(inner, rect(mid - wide / 2 + edge, foot - high + edge, wide - 2 * edge, high + r * 3, r * .6), WINE if i == focus else VIOLET)
-        if i == focus and high > wide * .95:
+        if i == focus and high > wide * .9:
             sun(inner, mid, foot - high + wide * .5, wide * .17)
         elif i != focus:
             small = wide * .19
