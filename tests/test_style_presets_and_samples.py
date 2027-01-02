@@ -160,6 +160,7 @@ FLAGSHIP_NAMES = (
     "treering",
     "coaster",
     "butterflies",
+    "rocket",
 )
 
 LEGACY_NAMES = (
@@ -2052,6 +2053,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/butterflies.md",
     },
+    "rocket": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#FF9A52",
+        "text": "#2A1A3E",
+        "muted": "#4A2C46",
+        "accent": "#820D2B",
+        "surface": "#FFF1D6",
+        "border": "#6B3038",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/rocket.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2840,6 +2855,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "treering": False,
         "coaster": False,
         "butterflies": False,
+        "rocket": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

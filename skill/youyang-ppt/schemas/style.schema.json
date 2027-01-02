@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "lift-off": {
+              "type": "number"
+            },
             "sorting-kinds": {
               "type": "number"
             },
