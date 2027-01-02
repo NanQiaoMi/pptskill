@@ -32,6 +32,15 @@ jobs:
       - name: Fetch pinned vendor/ppt-master
         run: python3 scripts/fetch_vendor.py --check || python3 scripts/fetch_vendor.py
 
+      - name: Cache pinned OFL fonts
+        uses: actions/cache@v4
+        with:
+          path: .fonts
+          key: ofl-fonts-${{ hashFiles('fonts.lock.json') }}
+
+      - name: Fetch pinned OFL fonts
+        run: python3 scripts/fetch_fonts.py
+
       - name: Install Python 3.11 dependencies
         run: |
           uv venv --clear --python 3.11 .venv
