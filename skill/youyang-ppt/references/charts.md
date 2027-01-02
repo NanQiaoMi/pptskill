@@ -198,6 +198,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 - `clueboard` 比大小用画材 `cluestrips`（2–7 张纸条，多长数就多大），数个数用 `cluepins`（红钉算数，褪进软木的不算），走到哪一步用 `cluetrail`（2–6 步，红线拉到第几张照片）；其余用普通图表，平涂。
 - `tarot` 比大小用画材 `tarotcards`（2–7 张牌从桌边抽出来，多高数就多大），数个数用 `tarotcount`（翻开的算数，扣着的不算），走到哪一步用 `tarotspread`（2–6 步，翻到第几张）；其余用普通图表，平涂。
 - `scratch` 比大小用画材 `scratchpiles`（2–7 堆刮痕，多高数就多大），数个数用 `scratchcount`（刮出颜色的算数，灰的不算），走到哪一步用 `scratchsteps`（2–6 步，圆窗一步比一步刮得多）；其余用普通图表，平涂。
+- `pipes` 比大小用画材 `pipetowers`（2–7 根立着的水管，多高数就多大），数个数用 `dropcount`（蓝的算数，淡的不算），走到哪一步用 `pipesteps`（2–6 步，水流到第几节接口）；其余用普通图表，平涂。
 - `riso-duotone` 每图最多 6 项，重点项印成蓝与珊瑚叠出的深色，其余项印珊瑚网点。
 - `swiss-data` 每张数据页左下角要写来源和口径。
 

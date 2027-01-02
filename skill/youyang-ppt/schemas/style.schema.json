@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "finding-the-leak": {
+              "type": "number"
+            },
             "digging-deeper": {
               "type": "number"
             },
