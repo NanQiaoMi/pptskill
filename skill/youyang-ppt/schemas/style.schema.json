@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "long-run": {
+              "type": "number"
+            },
             "finding-the-leak": {
               "type": "number"
             },
