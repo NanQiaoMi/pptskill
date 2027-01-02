@@ -407,6 +407,24 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "greekcolumns", "box": [...], "focus": 1, "unit": " 家", "items": [{"name": "第一年", "value": 12}, …]}   # 2–7 fluted columns, each exactly as high as its number; "focus" is red
     {"material": "runnercount", "box": [...], "count": 12, "lit": 3}   # "count" runners (1–100), the first "lit" black, the others faded
     {"material": "torchrelay", "box": [...], "focus": 3, "items": ["定配速", "跑", "交棒", "再跑"]}   # 2–6 runners on a track, the torch in the hand of "focus"; the ones before and after it are faded
+    {"material": "facepaint", "box": [...], "focus": 1, "unit": " 成", "items": [{"name": "客服", "value": 9}, …]}   # 2–7 faces of one size, painted from the chin up; "focus" is red
+    {"material": "facecount", "box": [...], "count": 12, "lit": 4}   # "count" faces (1–100), the first "lit" painted, the others bare
+    {"material": "facesteps", "box": [...], "focus": 3, "items": ["听完", "看眼神", "照着说", "换班"]}   # 2–6 faces, painted further up to "focus", which is red; bare after it
+    {"material": "treestumps", "box": [...], "focus": 1, "unit": " 家", "items": [{"name": "城南店", "value": 9}, …]}   # 2–7 trunks, each cut as high as its number; "focus" glows
+    {"material": "treecount", "box": [...], "count": 12, "lit": 7}   # "count" logs (1–100), the first "lit" of wood, the others a faint mark
+    {"material": "treegrow", "box": [...], "focus": 3, "items": ["扎根", "抽条", "分枝", "成材"]}   # 2–6 cuts, one ring more each time as far as "focus", whose newest ring glows; only an outline after it
+    {"material": "coasterheights", "box": [...], "focus": 4, "unit": " 万", "items": [{"name": "一季度", "value": 5}, …]}   # 2–7 towers, the rail passes exactly as high as each number; the tower of "focus" is yellow
+    {"material": "coastercount", "box": [...], "count": 12, "lit": 8}   # "count" cars (1–100), somebody in the first "lit", the others empty
+    {"material": "coasterride", "box": [...], "focus": 3, "items": ["爬坡", "冲下去", "翻上来", "进站"]}   # 2–6 hills, the car on top of "focus"; the track after it is pale
+    {"material": "butterflycases", "box": [...], "focus": 1, "unit": " 位", "items": [{"name": "老客", "value": 9}, …]}   # 2–7 cases, each as high as its number; the butterfly of "focus" is orange
+    {"material": "butterflycount", "box": [...], "count": 20, "lit": 6}   # "count" butterflies (1–100), the first "lit" in colour, the others a pale shape
+    {"material": "butterflygrow", "box": [...], "focus": 3, "items": ["看见", "喂养", "等一等", "飞起来"]}   # 2–6 steps from egg to butterfly; pale after "focus"
+    {"material": "rocketlaunch", "box": [...], "focus": 3, "unit": " 万", "items": [{"name": "一月", "value": 4}, …]}   # 2–7 rockets, each as high as its number; "focus" leaves yellow smoke
+    {"material": "rocketcount", "box": [...], "count": 10, "lit": 3}   # "count" rockets (1–100), the first "lit" with their engines on, the others pale
+    {"material": "rocketvoyage", "box": [...], "focus": 3, "items": ["点火", "甩空壳", "变轨", "入轨"]}   # 2–6 planets with a dotted way between them, the rocket on "focus"; pale after it
+    {"material": "discocolumns", "box": [...], "focus": 1, "unit": " 人", "items": [{"name": "销售", "value": 9}, …]}   # 2–7 columns of lit tiles, each as high as its number; "focus" is yellow
+    {"material": "discocount", "box": [...], "count": 20, "lit": 9}   # "count" balls (1–100), the first "lit" catch the light, the others dark
+    {"material": "discolamps", "box": [...], "focus": 3, "items": ["开灯", "点名", "上台", "跳舞"]}   # 2–6 lamps on a bar, lit up to "focus", which is yellow; dark after it
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -9710,6 +9728,438 @@ def draw_torchrelay(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- a painted stage face split down the middle, red on one side and blue on the other
+
+
+def draw_facepaint(s: Sheet) -> None:
+    """Which is more: a face for each number, painted from the chin up exactly as far as the number is large."""
+    import opera_shapes as op  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "张")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = op.painted(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except op.OperaError as error:
+        raise TextureError(str(error)) from error
+    op.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_facecount(s: Sheet) -> None:
+    """How many of them: small faces in rows, those that do not count are still bare."""
+    import opera_shapes as op  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几张（1–100），lit 是算数的几张，都要是整数")
+    paper = Print()
+    try:
+        op.troupe(paper, count, lit, s.box)
+    except op.OperaError as error:
+        raise TextureError(str(error)) from error
+    op.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_facesteps(s: Sheet) -> None:
+    """In which order: one face for every step, painted a little further each time."""
+    import opera_shapes as op  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = op.makeup(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except op.OperaError as error:
+        raise TextureError(str(error)) from error
+    op.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
+# ---------------------------------------------------------------- an old tree cut across, one ring for every year, wide in the good ones and narrow in the bad
+
+
+def draw_treestumps(s: Sheet) -> None:
+    """Which is more: a trunk for each number, cut exactly as high as the number is large."""
+    import treering_shapes as tr  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "截")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = tr.stumps(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except tr.TreeError as error:
+        raise TextureError(str(error)) from error
+    tr.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_treecount(s: Sheet) -> None:
+    """How many of them: small logs in rows, those that do not count are only a faint mark."""
+    import treering_shapes as tr  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几截（1–100），lit 是算数的几截，都要是整数")
+    paper = Print()
+    try:
+        tr.logs(paper, count, lit, s.box)
+    except tr.TreeError as error:
+        raise TextureError(str(error)) from error
+    tr.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_treegrow(s: Sheet) -> None:
+    """In which order: one cut for every step, with one ring more each time."""
+    import treering_shapes as tr  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = tr.grown(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except tr.TreeError as error:
+        raise TextureError(str(error)) from error
+    tr.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
+# ---------------------------------------------------------------- a red roller coaster whose track is the curve of the year, and a car full of people with their hands up
+
+
+def draw_coasterheights(s: Sheet) -> None:
+    """Which is more: a tower for each number, and the track carried over them exactly as high as the number is large."""
+    import coaster_shapes as co  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "座")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = co.heights(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except co.RideError as error:
+        raise TextureError(str(error)) from error
+    co.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_coastercount(s: Sheet) -> None:
+    """How many of them: small cars in rows, those that do not count are empty."""
+    import coaster_shapes as co  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几节（1–100），lit 是算数的几节，都要是整数")
+    paper = Print()
+    try:
+        co.seats(paper, count, lit, s.box)
+    except co.RideError as error:
+        raise TextureError(str(error)) from error
+    co.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_coasterride(s: Sheet) -> None:
+    """In which order: one hill for every step, and the car on top of the one that matters."""
+    import coaster_shapes as co  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = co.ride(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except co.RideError as error:
+        raise TextureError(str(error)) from error
+    co.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
+# ---------------------------------------------------------------- butterflies of six colours pinned in a wooden case, one kind to a colour
+
+
+def draw_butterflycases(s: Sheet) -> None:
+    """Which is more: a wooden case for each number, exactly as high as the number is large, with one butterfly in it."""
+    import butterflies_shapes as sp  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "只")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = sp.cases(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except sp.ButterflyError as error:
+        raise TextureError(str(error)) from error
+    sp.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_butterflycount(s: Sheet) -> None:
+    """How many of them: small butterflies in rows, those that do not count are only a pale shape."""
+    import butterflies_shapes as sp  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几只（1–100），lit 是算数的几只，都要是整数")
+    paper = Print()
+    try:
+        sp.pinned(paper, count, lit, s.box)
+    except sp.ButterflyError as error:
+        raise TextureError(str(error)) from error
+    sp.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_butterflygrow(s: Sheet) -> None:
+    """In which order: from the egg to the butterfly, one shape for every step."""
+    import butterflies_shapes as sp  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = sp.stages(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except sp.ButterflyError as error:
+        raise TextureError(str(error)) from error
+    sp.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
+# ---------------------------------------------------------------- a cream rocket from an old poster that drops its two empty stages and flies on
+
+
+def draw_rocketlaunch(s: Sheet) -> None:
+    """Which is more: a rocket for each number, its nose exactly as high above the ground as the number is large."""
+    import rocket_shapes as ro  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "枚")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = ro.launches(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except ro.LaunchError as error:
+        raise TextureError(str(error)) from error
+    ro.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_rocketcount(s: Sheet) -> None:
+    """How many of them: small rockets in rows, those that do not count are pale."""
+    import rocket_shapes as ro  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几枚（1–100），lit 是算数的几枚，都要是整数")
+    paper = Print()
+    try:
+        ro.fleet(paper, count, lit, s.box)
+    except ro.LaunchError as error:
+        raise TextureError(str(error)) from error
+    ro.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_rocketvoyage(s: Sheet) -> None:
+    """In which order: a planet for every step, and the rocket on the one it has come to."""
+    import rocket_shapes as ro  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = ro.voyage(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except ro.LaunchError as error:
+        raise TextureError(str(error)) from error
+    ro.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
+# ---------------------------------------------------------------- a big mirror ball in a purple room, every little mirror catching some light
+
+
+def draw_discocolumns(s: Sheet) -> None:
+    """Which is more: lights that climb for each number, exactly as high as the number is large."""
+    import disco_shapes as di  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "颗")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = di.columns(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except di.PartyError as error:
+        raise TextureError(str(error)) from error
+    di.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_discocount(s: Sheet) -> None:
+    """How many of them: small mirror balls in rows, those that do not count are dark."""
+    import disco_shapes as di  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几颗（1–100），lit 是算数的几颗，都要是整数")
+    paper = Print()
+    try:
+        di.balls(paper, count, lit, s.box)
+    except di.PartyError as error:
+        raise TextureError(str(error)) from error
+    di.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_discolamps(s: Sheet) -> None:
+    """In which order: a stage lamp for every step, lit as far as the one that matters."""
+    import disco_shapes as di  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = di.lamps(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except di.PartyError as error:
+        raise TextureError(str(error)) from error
+    di.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -12863,6 +13313,12 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "scratchpiles": draw_scratchpiles, "scratchcount": draw_scratchcount, "scratchsteps": draw_scratchsteps,
     "pipetowers": draw_pipetowers, "dropcount": draw_dropcount, "pipesteps": draw_pipesteps,
     "greekcolumns": draw_greekcolumns, "runnercount": draw_runnercount, "torchrelay": draw_torchrelay,
+    "facepaint": draw_facepaint, "facecount": draw_facecount, "facesteps": draw_facesteps,
+    "treestumps": draw_treestumps, "treecount": draw_treecount, "treegrow": draw_treegrow,
+    "coasterheights": draw_coasterheights, "coastercount": draw_coastercount, "coasterride": draw_coasterride,
+    "butterflycases": draw_butterflycases, "butterflycount": draw_butterflycount, "butterflygrow": draw_butterflygrow,
+    "rocketlaunch": draw_rocketlaunch, "rocketcount": draw_rocketcount, "rocketvoyage": draw_rocketvoyage,
+    "discocolumns": draw_discocolumns, "discocount": draw_discocount, "discolamps": draw_discolamps,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -13202,6 +13658,24 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "greekcolumns": ("十二家起跑，一年比一年少", {'focus': 1, 'unit': ' 家', 'box': [70, 40, 1140, 620], 'items': [{'name': '第一年', 'value': 12}, {'name': '第二年', 'value': 9}, {'name': '第三年', 'value': 5}, {'name': '第五年', 'value': 3}]}),
     "runnercount": ("开张十二家，跑满五年的 3 家", {'count': 12, 'lit': 3, 'box': [140, 30, 1000, 660]}),
     "torchrelay": ("火把到第三棒了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['定配速', '跑', '交棒', '再跑']}),
+    "facepaint": ("四个岗位里，客服最满意", {'focus': 1, 'unit': ' 成', 'box': [70, 40, 1140, 620], 'items': [{'name': '客服', 'value': 9}, {'name': '产品', 'value': 7}, {'name': '财务', 'value': 6}, {'name': '仓库', 'value': 3}]}),
+    "facecount": ("十二位主管，只有 4 位去过仓库", {'count': 12, 'lit': 4, 'box': [140, 30, 1000, 660]}),
+    "facesteps": ("画到第三张了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['听完', '看眼神', '照着说', '换班']}),
+    "treestumps": ("四家店里，城南店卖得最多", {'focus': 1, 'unit': ' 家', 'box': [70, 40, 1140, 620], 'items': [{'name': '城南店', 'value': 9}, {'name': '总店', 'value': 7}, {'name': '河边店', 'value': 6}, {'name': '新区店', 'value': 4}]}),
+    "treecount": ("开了十二年，7 年是赚钱的", {'count': 12, 'lit': 7, 'box': [140, 30, 1000, 660]}),
+    "treegrow": ("长到第三圈了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['扎根', '抽条', '分枝', '成材']}),
+    "coasterheights": ("二季度跌下去，四季度冲到顶", {'focus': 4, 'unit': ' 万', 'box': [70, 40, 1140, 620], 'items': [{'name': '一季度', 'value': 5}, {'name': '二季度', 'value': 3}, {'name': '三季度', 'value': 6}, {'name': '四季度', 'value': 9}]}),
+    "coastercount": ("十二节车，8 节坐满了", {'count': 12, 'lit': 8, 'box': [140, 30, 1000, 660]}),
+    "coasterride": ("开到第三个坡顶了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['爬坡', '冲下去', '翻上来', '进站']}),
+    "butterflycases": ("四种客户里，老客最多", {'focus': 1, 'unit': ' 位', 'box': [70, 40, 1140, 620], 'items': [{'name': '老客', 'value': 9}, {'name': '等打折', 'value': 7}, {'name': '路过', 'value': 5}, {'name': '带朋友', 'value': 3}]}),
+    "butterflycount": ("二十位客户，6 位月月都来", {'count': 20, 'lit': 6, 'box': [140, 30, 1000, 660]}),
+    "butterflygrow": ("已经结成蛹了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['看见', '喂养', '等一等', '飞起来']}),
+    "rocketlaunch": ("四次发布，六月飞得最高", {'focus': 3, 'unit': ' 万', 'box': [70, 40, 1140, 620], 'items': [{'name': '一月', 'value': 4}, {'name': '三月', 'value': 5}, {'name': '六月', 'value': 9}, {'name': '九月', 'value': 6}]}),
+    "rocketcount": ("试飞十次，3 次进了轨道", {'count': 10, 'lit': 3, 'box': [140, 30, 1000, 660]}),
+    "rocketvoyage": ("飞到第三颗星了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['点火', '甩空壳', '变轨', '入轨']}),
+    "discocolumns": ("四个部门里，销售来得最多", {'focus': 1, 'unit': ' 人', 'box': [70, 40, 1140, 620], 'items': [{'name': '销售', 'value': 9}, {'name': '产品', 'value': 7}, {'name': '客服', 'value': 6}, {'name': '仓库', 'value': 4}]}),
+    "discocount": ("二十个奖，9 个给了新人", {'count': 20, 'lit': 9, 'box': [140, 30, 1000, 660]}),
+    "discolamps": ("第三盏灯亮了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['开灯', '点名', '上台', '跳舞']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [

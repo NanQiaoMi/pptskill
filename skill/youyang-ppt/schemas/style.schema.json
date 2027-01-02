@@ -576,6 +576,24 @@
             "approach": {
               "type": "number"
             },
+            "party-night": {
+              "type": "number"
+            },
+            "lift-off": {
+              "type": "number"
+            },
+            "sorting-kinds": {
+              "type": "number"
+            },
+            "ups-and-downs": {
+              "type": "number"
+            },
+            "year-by-year": {
+              "type": "number"
+            },
+            "other-side": {
+              "type": "number"
+            },
             "long-run": {
               "type": "number"
             },

@@ -122,7 +122,7 @@ SVG 1.1 没有自动换行引擎，所有多行文本都依赖作者通过 `<tsp
 
 ---
 
-## 5. 一百三十五套旗舰风格字体配对表与 SVG `font-family` 写法
+## 5. 一百四十一套旗舰风格字体配对表与 SVG `font-family` 写法
 
 > **极其重要的 CSS/SVG 语法规则（Wave 0 实测踩坑结论）**：
 > 凡是字体家族名包含**空格或数字**（尤其是 **`'Source Serif 4'`**），在 SVG `font-family` 属性中**必须使用单引号包裹**！
@@ -267,6 +267,12 @@ SVG 1.1 没有自动换行引擎，所有多行文本都依赖作者通过 `<tsp
 | **`scratch`** | 刮画：黑底上用白和亮黄的粗黑体 | `'Inter', 'Noto Sans SC', sans-serif` | `'Inter', 'Noto Sans SC', sans-serif` | `'Inter', 'Noto Sans SC', sans-serif` | 标题、数字 `900`；说明 `500–700`；注脚用黑体 `400` |
 | **`pipes`** | 水管：明黄底上用黑和深红的粗黑体 | `'Inter', 'Noto Sans SC', sans-serif` | `'Inter', 'Noto Sans SC', sans-serif` | `'Inter', 'Noto Sans SC', sans-serif` | 标题、数字 `900`；说明 `500–700`；注脚用黑体 `400` |
 | **`amphora`** | 希腊陶瓶：陶土橙底上用黑和深红的粗宋体 | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | 标题、数字 `900`；说明 `500–700`；注脚用黑体 `400` |
+| **`opera`** | 脸谱：米黄底上用墨黑和深红的粗宋体 | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | 标题、数字 `900`；说明 `500–700`；注脚用黑体 `400` |
+| **`treering`** | 年轮：深森林绿底上用米黄和珊瑚橙的粗宋体 | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | 标题、数字 `900`；说明 `500–700`；注脚用黑体 `400` |
+| **`coaster`** | 过山车：浅天蓝底上用深蓝和深红的粗黑体 | `'Inter', 'Noto Sans SC', sans-serif` | `'Inter', 'Noto Sans SC', sans-serif` | `'Inter', 'Noto Sans SC', sans-serif` | 标题、数字 `900`；说明 `500–700`；注脚用黑体 `400` |
+| **`butterflies`** | 蝴蝶标本：米色亚麻底上用墨黑和砖红的粗宋体 | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | `'Source Serif 4', 'Noto Serif SC', serif` | 标题、数字 `900`；说明 `500–700`；注脚用黑体 `400` |
+| **`rocket`** | 火箭：暖橙底上用深紫和酒红的粗黑体 | `'Inter', 'Noto Sans SC', sans-serif` | `'Inter', 'Noto Sans SC', sans-serif` | `'Inter', 'Noto Sans SC', sans-serif` | 标题、数字 `900`；说明 `500–700`；注脚用黑体 `400` |
+| **`disco`** | 迪斯科球：深紫底上用白和亮黄的粗黑体 | `'Inter', 'Noto Sans SC', sans-serif` | `'Inter', 'Noto Sans SC', sans-serif` | `'Inter', 'Noto Sans SC', sans-serif` | 标题、数字 `900`；说明 `500–700`；注脚用黑体 `400` |
 | **`riso-duotone`** | 孔版双色：两墨叠印、网点、窄斜大标题 | `'Smiley Sans Oblique', 'Noto Sans SC', 'SimHei', sans-serif` | `'Inter', 'Noto Sans SC', 'Microsoft YaHei', sans-serif` | `'Smiley Sans Oblique', 'Noto Sans SC', sans-serif` | 得意黑一律 `400`；正文 `400`，标签可 `500`–`700` |
 
 > **光学尺寸提示**：若在自定义实验中使用 `Source Serif 4 Display`，仅限 ≥ 36px 的大标题；`< 28px` 的正文与图注一律使用正文版 `'Source Serif 4'` 或无衬线 `'Inter', 'Noto Sans SC'`，避免小号高对比衬线笔画过细发虚。

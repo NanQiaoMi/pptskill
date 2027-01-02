@@ -12205,6 +12205,397 @@ def _flagship_amphora_media(style: dict[str, Any], sample: SampleContent) -> str
     return _svg_document(style, sample, "content", "\n".join(parts))
 
 
+def _flagship_opera_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import opera_shapes as op  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    for size, rows in ((100, 2), (84, 2), (62, 3), (50, 4), (40, 6), (32, 8)):
+        title = _wrap_text(sample.title, 500, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 500, size, max_lines=rows)
+    step, subtitle = size * 1.18, _wrap_text(sample.subtitle, 500, 28, max_lines=2)
+    first = 50 + size * 0.86
+    below = first + step * (len(title) - 1) + size * 0.34 + 42
+    paper = Print()
+    page = op.Trimmed(paper)
+    op.visage(page, 930, 370, 640, op.RED, op.BLUE, patterns=(0, 1))
+    for x, y, color in ((640, 170, op.RED), (614, 270, op.GOLD), (1220, 170, op.BLUE), (1246, 270, op.GREEN)):
+        op.put(page, op.oval(x, y, 34), op.INK)
+        op.put(page, op.oval(x, y, 30), color)
+    op.tidy(paper)
+    parts = [
+        _group("back-art", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 530, step * (len(title) - 1) + size * 1.34), _text_lines(60, first, size, op.INK, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 30, 530, 40 * len(subtitle) + 4), _text_lines(62, below, 28, op.INK, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_opera_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "The further the paint, the larger the number. Sample figures" if english else "油彩画到多高，数就多大；示例数据，仅用于比较风格"
+    names = ('Ops', 'Product', 'Market', 'Support') if english else ('运营', '产品', '市场', '客服')
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 46
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 2), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="facepaint", id="numbers-diagram", box=[110, top + 6, 1060, 644 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (5, 4, 3, 2))]),
+        _group("footer", (56, 666, 900, 36), _text(60, 692, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_opera_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import opera_shapes as op  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 150 if len(title) == 1 else 222
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row = Print(), (690 - top) / 3
+    for i in range(len(points)):
+        foot = top + row * (i + 1) - 22
+        size = min(150, row - 20)
+        op.small(paper, 200, foot - size / 2, size, on=i == 0)
+        paper.rect(56, foot, 1164, 3, p["border"])
+    op.tidy(paper)
+    parts.append(_group("back-things", (52, top - 6, 1172, 700 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 840, 32, max_lines=2)
+        first = top + row * (i + 0.5) + 6 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (368, first - 36, 846, 44 * len(lines) + 6), _text_lines(372, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_treering_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import treering_shapes as tr  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    for size, rows in ((100, 2), (84, 2), (62, 3), (50, 4), (40, 6), (32, 8)):
+        title = _wrap_text(sample.title, 440, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 440, size, max_lines=rows)
+    step, subtitle = size * 1.18, _wrap_text(sample.subtitle, 440, 28, max_lines=2)
+    first = 50 + size * 0.86
+    below = first + step * (len(title) - 1) + size * 0.34 + 42
+    paper = Print()
+    page = tr.Trimmed(paper)
+    tr.slab(page, 960, 380, 400, (20, 13, 17, 24, 9, 7, 15, 28, 22, 11, 6, 6, 14, 26, 31, 18, 12, 24), focus=15, cracks=((-.62, .16), (2.3, .4), (1.1, .55)))
+    tr.tidy(paper)
+    parts = [
+        _group("back-art", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 470, step * (len(title) - 1) + size * 1.34), _text_lines(60, first, size, tr.CREAM, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 30, 470, 40 * len(subtitle) + 4), _text_lines(62, below, 28, tr.CREAM, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_treering_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "The higher the trunk, the larger the number. Sample figures" if english else "木桩多高，数就多大；示例数据，仅用于比较风格"
+    names = ('Ops', 'Product', 'Market', 'Support') if english else ('运营', '产品', '市场', '客服')
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 46
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 2), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="treestumps", id="numbers-diagram", box=[110, top + 6, 1060, 644 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (5, 4, 3, 2))]),
+        _group("footer", (56, 666, 900, 36), _text(60, 692, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_treering_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import treering_shapes as tr  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 150 if len(title) == 1 else 222
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row = Print(), (690 - top) / 3
+    for i in range(len(points)):
+        foot = top + row * (i + 1) - 22
+        size = min(150, row - 20)
+        tr.small(paper, 200, foot - size / 2, size / 2, on=i == 0)
+        paper.rect(56, foot, 1164, 3, p["border"])
+    tr.tidy(paper)
+    parts.append(_group("back-things", (52, top - 6, 1172, 700 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 840, 32, max_lines=2)
+        first = top + row * (i + 0.5) + 6 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (368, first - 36, 846, 44 * len(lines) + 6), _text_lines(372, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_coaster_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import coaster_shapes as co  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    for size, rows in ((100, 2), (84, 2), (62, 3), (50, 4), (40, 6), (32, 8)):
+        title = _wrap_text(sample.title, 520, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 520, size, max_lines=rows)
+    step, subtitle = size * 1.18, _wrap_text(sample.subtitle, 520, 28, max_lines=2)
+    first = 50 + size * 0.86
+    below = first + step * (len(title) - 1) + size * 0.34 + 42
+    paper = Print()
+    page = co.Trimmed(paper)
+    line = [(-60, 660), (200, 664), (420, 620), (600, 420), (740, 230), (860, 180), (980, 250), (1080, 430), (1180, 560), (1340, 600)]
+    path = co.track(co.Print(), line)
+    for x in range(520, 1260, 92):
+        co.pylon(page, x, min(q[1] for q in path if abs(q[0] - x) < 16) + 24, 720)
+    co.track(page, line)
+    co.carriages(page, path, co.length([q for q in path if q[0] <= 990]), 4)
+    co.tidy(paper)
+    parts = [
+        _group("back-art", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 550, step * (len(title) - 1) + size * 1.34), _text_lines(60, first, size, co.INK, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 30, 550, 40 * len(subtitle) + 4), _text_lines(62, below, 28, co.INK, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_coaster_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "The higher the track, the larger the number. Sample figures" if english else "轨道多高，数就多大；示例数据，仅用于比较风格"
+    names = ('Ops', 'Product', 'Market', 'Support') if english else ('运营', '产品', '市场', '客服')
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 46
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 2), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="coasterheights", id="numbers-diagram", box=[110, top + 6, 1060, 644 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (5, 4, 3, 2))]),
+        _group("footer", (56, 666, 900, 36), _text(60, 692, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_coaster_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import coaster_shapes as co  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 150 if len(title) == 1 else 222
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row = Print(), (690 - top) / 3
+    for i in range(len(points)):
+        foot = top + row * (i + 1) - 22
+        size = min(150, row - 20)
+        co.small(paper, 200, foot - size * .5, size * .74, 0, on=i == 0)
+        paper.rect(56, foot, 1164, 3, p["border"])
+    co.tidy(paper)
+    parts.append(_group("back-things", (52, top - 6, 1172, 700 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 840, 32, max_lines=2)
+        first = top + row * (i + 0.5) + 6 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (368, first - 36, 846, 44 * len(lines) + 6), _text_lines(372, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_butterflies_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import butterflies_shapes as sp  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    for size, rows in ((100, 2), (84, 2), (62, 3), (50, 4), (40, 6), (32, 8)):
+        title = _wrap_text(sample.title, 400, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 400, size, max_lines=rows)
+    step, subtitle = size * 1.18, _wrap_text(sample.subtitle, 400, 28, max_lines=2)
+    first = 50 + size * 0.86
+    below = first + step * (len(title) - 1) + size * 0.34 + 42
+    paper = Print()
+    page = sp.Trimmed(paper)
+    sp.case(page, 520, 46, 720, 628)
+    sp.butterfly(page, 780, 310, 430, turn=-3)
+    for x, y, kind in ((1110, 170, 'orange'), (1110, 360, 'green'), (680, 560, 'pink'), (900, 560, 'lemon'), (1110, 560, 'violet')):
+        sp.butterfly(page, x, y, 180, kind)
+    sp.tidy(paper)
+    parts = [
+        _group("back-art", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 430, step * (len(title) - 1) + size * 1.34), _text_lines(60, first, size, sp.INK, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 30, 430, 40 * len(subtitle) + 4), _text_lines(62, below, 28, sp.INK, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_butterflies_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "The higher the case, the larger the number. Sample figures" if english else "盒子多高，数就多大；示例数据，仅用于比较风格"
+    names = ('Ops', 'Product', 'Market', 'Support') if english else ('运营', '产品', '市场', '客服')
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 46
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 2), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="butterflycases", id="numbers-diagram", box=[110, top + 6, 1060, 644 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (5, 4, 3, 2))]),
+        _group("footer", (56, 666, 900, 36), _text(60, 692, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_butterflies_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import butterflies_shapes as sp  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 150 if len(title) == 1 else 222
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row = Print(), (690 - top) / 3
+    for i in range(len(points)):
+        foot = top + row * (i + 1) - 22
+        size = min(150, row - 20)
+        sp.small(paper, 200, foot - size * .4, size, on=i == 0)
+        paper.rect(56, foot, 1164, 3, p["border"])
+    sp.tidy(paper)
+    parts.append(_group("back-things", (52, top - 6, 1172, 700 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 840, 32, max_lines=2)
+        first = top + row * (i + 0.5) + 6 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (368, first - 36, 846, 44 * len(lines) + 6), _text_lines(372, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_rocket_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import rocket_shapes as ro  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    for size, rows in ((100, 2), (84, 2), (62, 3), (50, 4), (40, 6), (32, 8)):
+        title = _wrap_text(sample.title, 500, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 500, size, max_lines=rows)
+    step, subtitle = size * 1.18, _wrap_text(sample.subtitle, 500, 28, max_lines=2)
+    first = 50 + size * 0.86
+    below = first + step * (len(title) - 1) + size * 0.34 + 42
+    paper = Print()
+    page = ro.Trimmed(paper)
+    ro.put(page, ro.oval(1080, 840, 430, sides=80), ro.FAR)
+    ro.dust(page, (600, 0, 680, 480), 18, 5)
+    ro.planet(page, 740, 120, 46)
+    ro.ship(page, 1000, 230, 1.05, 32, fire=160)
+    ro.stage(page, 720, 500, .84, 58)
+    ro.stage(page, 520, 600, .9, 104, ro.PLUM)
+    ro.tidy(paper)
+    parts = [
+        _group("back-art", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 530, step * (len(title) - 1) + size * 1.34), _text_lines(60, first, size, ro.INK, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 30, 530, 40 * len(subtitle) + 4), _text_lines(62, below, 28, ro.INK, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_rocket_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "The higher the rocket, the larger the number. Sample figures" if english else "火箭飞多高，数就多大；示例数据，仅用于比较风格"
+    names = ('Ops', 'Product', 'Market', 'Support') if english else ('运营', '产品', '市场', '客服')
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 46
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 2), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="rocketlaunch", id="numbers-diagram", box=[110, top + 6, 1060, 644 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (5, 4, 3, 2))]),
+        _group("footer", (56, 666, 900, 36), _text(60, 692, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_rocket_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import rocket_shapes as ro  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 150 if len(title) == 1 else 222
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row = Print(), (690 - top) / 3
+    for i in range(len(points)):
+        foot = top + row * (i + 1) - 22
+        size = min(160, row - 20)
+        ro.small(paper, 200, foot - size / 2, size, on=i == 0)
+        paper.rect(56, foot, 1164, 3, p["border"])
+    ro.tidy(paper)
+    parts.append(_group("back-things", (52, top - 6, 1172, 700 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 840, 32, max_lines=2)
+        first = top + row * (i + 0.5) + 6 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (368, first - 36, 846, 44 * len(lines) + 6), _text_lines(372, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_disco_cover(style: dict[str, Any], sample: SampleContent) -> str:
+    import disco_shapes as di  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    for size, rows in ((100, 2), (84, 2), (62, 3), (50, 4), (40, 6), (32, 8)):
+        title = _wrap_text(sample.title, 520, size, max_lines=9)
+        if len(title) <= rows and "…" not in "".join(title) and (len(title) == 1 or len(title[-1]) > 1):
+            break
+    else:
+        title = _wrap_text(sample.title, 520, size, max_lines=rows)
+    step, subtitle = size * 1.18, _wrap_text(sample.subtitle, 520, 28, max_lines=2)
+    first = 50 + size * 0.86
+    below = first + step * (len(title) - 1) + size * 0.34 + 42
+    paper = Print()
+    page = di.Trimmed(paper)
+    for turn, color in ((16, di.PINK), (54, di.VIOLET), (100, di.CYAN), (140, di.PINK), (252, di.VIOLET), (292, di.CYAN), (329, di.YELLOW)):
+        di.beam(page, 920, 372, turn, 5, 1500, color)
+    di.ball(page, 920, 372, 250, rows=17, top=-10)
+    di.put(page, di.spark(810, 250, 70), di.WHITE)
+    di.tidy(paper)
+    parts = [
+        _group("back-art", (0, 0, 1280, 720), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'),
+        _group("headline", (52, first - size, 550, step * (len(title) - 1) + size * 1.34), _text_lines(60, first, size, di.WHITE, title, line_step=step, weight=900, font_family=_role_font_stack(style, "display"))),
+        _group("subtitle", (52, below - 30, 550, 40 * len(subtitle) + 4), _text_lines(62, below, 28, di.WHITE, subtitle, line_step=40, weight=700, font_family=_role_font_stack(style, "body"))),
+    ]
+    return _svg_document(style, sample, "cover", "\n".join(parts))
+
+
+def _flagship_disco_data(style: dict[str, Any], sample: SampleContent) -> str:
+    p, english = _palette(style), _is_english(sample.language)
+    note = "The higher the lights, the larger the number. Sample figures" if english else "灯柱爬多高，数就多大；示例数据，仅用于比较风格"
+    names = ('Ops', 'Product', 'Market', 'Support') if english else ('运营', '产品', '市场', '客服')
+    title = _wrap_text(sample.points[0] or sample.content_heading, 1130, 52, max_lines=2)
+    top = 70 * len(title) + 46
+    parts = [
+        _group("headline", (56, 44, 1168, 70 * len(title) + 2), _text_lines(60, 98, 52, p["text"], title, line_step=70, weight=900, font_family=_role_font_stack(style, "heading"))),
+        _ink_material(style, material="discocolumns", id="numbers-diagram", box=[110, top + 6, 1060, 644 - top], focus=4, items=[{"name": n, "value": v} for n, v in zip(names, (5, 4, 3, 2))]),
+        _group("footer", (56, 666, 900, 36), _text(60, 692, 22, p["text"], note, weight=400, font_family=_role_font_stack(style, "caption")), extra_attrs='data-pptx-role="footer"'),
+    ]
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
+def _flagship_disco_media(style: dict[str, Any], sample: SampleContent) -> str:
+    import disco_shapes as di  # noqa: PLC0415 - only this style draws with it
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    p, points = _palette(style), [text for text in sample.points if text][:3] or [sample.content_heading]
+    title = _wrap_text(sample.content_heading, 1130, 56, max_lines=2)
+    top = 150 if len(title) == 1 else 222
+    parts = [_group("headline", (56, 44, 1168, 74 * len(title) + 12), _text_lines(60, 102, 56, p["text"], title, line_step=74, weight=900, font_family=_role_font_stack(style, "heading")))]
+    paper, row = Print(), (690 - top) / 3
+    for i in range(len(points)):
+        foot = top + row * (i + 1) - 22
+        size = min(150, row - 20)
+        di.small(paper, 200, foot - size / 2, size / 2, on=i == 0)
+        paper.rect(56, foot, 1164, 3, p["border"])
+    di.tidy(paper)
+    parts.append(_group("back-things", (52, top - 6, 1172, 700 - top), "\n".join(paper.paths()), extra_attrs='data-pptx-role="decoration"'))
+    for i, text in enumerate(points):
+        lines = _wrap_text(text, 840, 32, max_lines=2)
+        first = top + row * (i + 0.5) + 6 - 22 * (len(lines) - 1)
+        parts.append(_group(f"point-{i + 1}", (368, first - 36, 846, 44 * len(lines) + 6), _text_lines(372, first, 32, p["text"], lines, line_step=44, weight=700, font_family=_role_font_stack(style, "body"))))
+    return _svg_document(style, sample, "content", "\n".join(parts))
+
+
 _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "keynote-apple": (_flagship_apple_cover, _flagship_apple_data, _flagship_apple_media),
     "editorial-magazine": (_flagship_editorial_cover, _flagship_editorial_data, _flagship_editorial_media),
@@ -12341,6 +12732,12 @@ _FLAGSHIP_BUILDERS: dict[str, tuple[Any, Any, Any]] = {
     "scratch": (_flagship_scratch_cover, _flagship_scratch_data, _flagship_scratch_media),
     "pipes": (_flagship_pipes_cover, _flagship_pipes_data, _flagship_pipes_media),
     "amphora": (_flagship_amphora_cover, _flagship_amphora_data, _flagship_amphora_media),
+    "opera": (_flagship_opera_cover, _flagship_opera_data, _flagship_opera_media),
+    "treering": (_flagship_treering_cover, _flagship_treering_data, _flagship_treering_media),
+    "coaster": (_flagship_coaster_cover, _flagship_coaster_data, _flagship_coaster_media),
+    "butterflies": (_flagship_butterflies_cover, _flagship_butterflies_data, _flagship_butterflies_media),
+    "rocket": (_flagship_rocket_cover, _flagship_rocket_data, _flagship_rocket_media),
+    "disco": (_flagship_disco_cover, _flagship_disco_data, _flagship_disco_media),
 }
 
 _FLAGSHIP_BY_VISUAL_STYLE: dict[str, str] = {
