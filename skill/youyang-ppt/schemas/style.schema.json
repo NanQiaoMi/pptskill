@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "year-by-year": {
+              "type": "number"
+            },
             "other-side": {
               "type": "number"
             },

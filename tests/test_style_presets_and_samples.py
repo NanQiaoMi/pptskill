@@ -157,6 +157,7 @@ FLAGSHIP_NAMES = (
     "pipes",
     "amphora",
     "opera",
+    "treering",
 )
 
 LEGACY_NAMES = (
@@ -2007,6 +2008,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/opera.md",
     },
+    "treering": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#163A2E",
+        "text": "#F6E4BF",
+        "muted": "#CBD6B8",
+        "accent": "#FF9F78",
+        "surface": "#1F4B3C",
+        "border": "#C9B88F",
+        "latin": "Source Serif 4",
+        "cjk": "Noto Serif SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/treering.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2792,6 +2807,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "pipes": False,
         "amphora": False,
         "opera": False,
+        "treering": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,
