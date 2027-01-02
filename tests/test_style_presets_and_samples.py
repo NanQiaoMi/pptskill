@@ -151,6 +151,7 @@ FLAGSHIP_NAMES = (
     "clippings",
     "exploded",
     "blackout",
+    "clueboard",
 )
 
 LEGACY_NAMES = (
@@ -1917,6 +1918,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/blackout.md",
     },
+    "clueboard": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#EAC48F",
+        "text": "#1E1A17",
+        "muted": "#4E3D2A",
+        "accent": "#9C0F1A",
+        "surface": "#FBF2DE",
+        "border": "#684B26",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/clueboard.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2696,6 +2711,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "clippings": False,
         "exploded": False,
         "blackout": False,
+        "clueboard": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "root-cause": {
+              "type": "number"
+            },
             "cutting-down": {
               "type": "number"
             },
