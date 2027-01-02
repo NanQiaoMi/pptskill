@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#2A1050"/>
+<g id="back-scene" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M866 192.2L827.5 164.3L820.5 118.9L858 145.3ZM1243.4 109.3L1194.3 112.2L1164.1 75.4L1211.5 71.9ZM761.4 248.6L718.1 225.7L710.4 179L752.7 200.4ZM825.4 655.3L776.7 656.6L746.6 620.2L793.8 618.2Z" fill="#FF4E6A"/>
+<path d="M979.5 103.3L1025 90.3L1065.4 111.7L1021.6 124.9ZM1148.4 195.6L1159 243.5L1127.8 279.4L1116.7 233.1ZM777.9 295.1L826.2 296L855.8 332.1L809.2 332ZM1168.3 577.7L1205.4 548.5L1250.9 553L1215.4 581.8Z" fill="#FF9A2E"/>
+<path d="M974.5 325.6L943.6 289.9L945.7 244.3L976 278.4ZM872.2 443.4L827.1 429.8L804 390.7L847.7 403.2ZM715.3 613.8L669.9 603.3L642.3 567.8L686.3 577.3Z" fill="#18B7A0"/>
+<path d="M688.4 326.1L710.9 366.8L703.4 411.1L681.1 372.1ZM1145.1 495.6L1097.5 504.6L1061.6 474.4L1107.5 465ZM739.5 488L772.8 521.9L772.2 567.8L739.6 535.5Z" fill="#FFF3DC"/>
+<path d="M661.1 104L708.6 101.6L742.4 132.7L696.5 135.6ZM680 509.9L669.9 464.2L691.1 424.4L701.4 468.3ZM1231.5 352.6L1182.5 352.6L1154.1 314.7L1201.5 313.9Z" fill="#6A5AF0"/>
+<path d="M942.1 566.8L896.4 578.9L856.4 557L900.3 544.6ZM1088.8 653.3L1117.6 613.8L1165 612.9L1137.7 651.6ZM1048.9 318.9L1093.5 338.1L1106.1 383.4L1062.7 365.5Z" fill="#FF8FB8"/>
+<path d="M979 603.6L1023.4 621.3L1040.4 664.2L997.3 647.7ZM944.2 423.9L940.9 470.9L908 502.2L910.5 456.8ZM1243.2 481.8L1194.6 477.8L1168.6 438.5L1215.7 441.5Z" fill="#0E7BD6"/></g>
+<g id="headline" data-pptx-bounds="57 214 540 225"><text x="60" y="300" font-size="92" font-weight="900" fill="#FFF3DC" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">碎片没换，</text>
+<text x="60" y="407" font-size="92" font-weight="900" fill="#FFC23C" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">换的是角度</text></g>
+<g id="subtitle" data-pptx-bounds="61 443 396 36"><text x="64" y="469" font-size="28" font-weight="700" fill="#FFF3DC" font-family="'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif">资料还是那一份，再看一遍</text></g>
+</svg>

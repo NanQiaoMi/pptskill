@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="section" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#00716A"/>
+<g id="back-scene" data-pptx-role="decoration" data-pptx-bounds="0 0 1280 720"><path d="M660 110L1280 110L1280 630L660 630Z" fill="#14120F"/>
+<path d="M662.5 112.5L1280 112.5L1280 627.5L662.5 627.5Z" fill="#D6D3CE"/>
+<path d="M1280 115.5L665.5 115.5L665.5 627.5L662.5 627.5L662.5 112.5L1280 112.5Z" fill="#FFFFFF"/>
+<path d="M668 118L1280 118L1280 170L668 170Z" fill="#D9301A"/>
+<path d="M994.8 238.7L1144.8 504.9L1144.6 505L1145.3 505.8L1146.9 513.2L1145.3 520.6L1140.5 526.5L1133.7 529.8L1129.9 529.8L1129.9 530.2L830.1 530.2L830.1 529.8L826.3 529.8L819.5 526.5L814.7 520.6L813.1 513.2L814.7 505.8L815.4 505L815.2 504.9L965.2 238.7L965.4 238.8L969.4 233.7L976.2 230.4L983.8 230.4L990.6 233.7L994.6 238.8L994.8 238.7Z" fill="#14120F"/>
+<path d="M987.4 253L1127.4 501.5L1127.3 501.6L1127.6 502L1128.4 505.7L1127.6 509.4L1125.2 512.3L1121.8 514L1119.9 514L1119.9 514.2L840.1 514.2L840.1 514L838.2 514L834.8 512.3L832.4 509.4L831.6 505.7L832.4 502L832.7 501.6L832.6 501.5L972.6 253L972.7 253.1L974.7 250.6L978.1 248.9L981.9 248.9L985.3 250.6L987.3 253.1L987.4 253Z" fill="#FFD02E"/>
+<path d="M1000.4 328.6L990.2 440.8L969.8 440.8L959.6 328.6L1000.4 328.6ZM998.5 481.1L997.8 484L996.7 486.7L995.1 489.2L993.2 491.4L991 493.3L988.5 494.9L985.8 496L982.9 496.7L980 496.9L977.1 496.7L974.2 496L971.5 494.9L969 493.3L966.8 491.4L964.9 489.2L963.3 486.7L962.2 484L961.5 481.1L961.3 478.2L961.5 475.3L962.2 472.4L963.3 469.7L964.9 467.2L966.8 465L969 463.1L971.5 461.5L974.2 460.4L977.1 459.7L980 459.5L982.9 459.7L985.8 460.4L988.5 461.5L991 463.1L993.2 465L995.1 467.2L996.7 469.7L997.8 472.4L998.5 475.3L998.7 478.2L998.5 481.1Z" fill="#14120F"/></g>
+<g id="headline" data-pptx-bounds="57 156 470 244"><text x="60" y="250" font-size="100" font-weight="900" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">先数数，</text>
+<text x="60" y="366" font-size="100" font-weight="900" fill="#FFF27A" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">开了几个</text></g>
+<g id="subtitle" data-pptx-bounds="63 404 201 78"><text x="66" y="430" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">每一个都说，</text>
+<text x="66" y="472" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">自己最要紧</text></g>
+</svg>

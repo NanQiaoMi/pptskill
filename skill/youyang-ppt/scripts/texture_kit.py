@@ -371,6 +371,24 @@ Data JSON (``id`` is ``texture-diagram`` or ends in ``-diagram``; ``box`` is [x,
     {"material": "foldstrips", "box": [...], "focus": 2, "unit": " 步", "items": [{"name": "采购", "value": 8}, …]}   # 2–7 folded strips, each exactly as high as its number; "focus" is red paper, the rest white
     {"material": "foldplanes", "box": [...], "count": 28, "lit": 16}   # "count" sheets (1–100), the first "lit" folded into red planes, the others still flat
     {"material": "foldsteps", "box": [...], "focus": 3, "items": ["压", "折", "飞", "教"]}   # 2–6 steps; at "focus" it is a crane, after it the sheet is still flat
+    {"material": "impossiblepillars", "box": [...], "focus": 4, "unit": " 小时", "items": [{"name": "不催", "value": 10}, …]}   # 2–7 pillars, each exactly as high as its number; "focus" is orange red
+    {"material": "impossiblecount", "box": [...], "count": 36, "lit": 29}   # "count" triangles (1–100), the first "lit" in colour, the others pale
+    {"material": "impossiblestairs", "box": [...], "focus": 3, "items": ["列", "排", "放", "说"]}   # 2–6 blocks, one step higher each; the ball at "focus", pale after it
+    {"material": "kaleidoflowers", "box": [...], "focus": 4, "unit": " 种", "items": [{"name": "满意吗", "value": 4}, …]}   # 2–7 flowers on one line, the room each takes is exactly as large as its number; "focus" is in colour
+    {"material": "kaleidocount", "box": [...], "count": 30, "lit": 24}   # "count" flowers (1–100), the first "lit" in colour, the others dark
+    {"material": "kaleidoopen", "box": [...], "focus": 3, "items": ["记", "换", "试", "留"]}   # 2–6 steps, three petals more at each; in colour at "focus", only a dark disc after it
+    {"material": "popupstacks", "box": [...], "focus": 1, "unit": " 次", "items": [{"name": "群消息", "value": 21}, …]}   # 2–7 piles of windows, each exactly as high as its number; "focus" has red title bars
+    {"material": "popupcount", "box": [...], "count": 60, "lit": 23}   # "count" windows (1–100), the first "lit" open, the others dimmed
+    {"material": "popuploading", "box": [...], "focus": 3, "items": ["数", "关", "静", "留"]}   # 2–6 windows, the bar fuller at each; bright at "focus", dimmed before and after it
+    {"material": "headhorizons", "box": [...], "focus": 4, "unit": " 人", "items": [{"name": "研发", "value": 1}, …]}   # 2–7 heads of one size, the land in each exactly as high as its number; the sun is out at "focus"
+    {"material": "headcount", "box": [...], "count": 26, "lit": 7}   # "count" heads (1–100), the first "lit" with a landscape in them, the others empty
+    {"material": "headfilling", "box": [...], "focus": 3, "items": ["约", "看", "问", "写"]}   # 2–6 heads, one range more at each; the sun is out at "focus", empty after it
+    {"material": "clipsizes", "box": [...], "focus": 1, "unit": " 条", "items": [{"name": "慢", "value": 42}, …]}   # 2–7 scraps, each with exactly as much paper as its number; "focus" is yellow
+    {"material": "cutoutcount", "box": [...], "count": 60, "lit": 37}   # "count" scraps (1–100), the first "lit" in colour, the others faded
+    {"material": "clippasting", "box": [...], "focus": 3, "items": ["剪", "贴", "读", "改"]}   # 2–6 sheets, one scrap more on each; in colour at "focus", bare after it
+    {"material": "explodedlayers", "box": [...], "focus": 1, "unit": " 元", "items": [{"name": "房租", "value": 12}, …]}   # 2–7 layers from top to bottom, each exactly as thick as its number; "focus" is red
+    {"material": "burgercount", "box": [...], "count": 38, "lit": 3}   # "count" burgers (1–100), the first "lit" in colour, the others faded
+    {"material": "burgerbuilding", "box": [...], "focus": 3, "items": ["拆", "标", "比", "砍"]}   # 2–6 steps, one layer more at each; in colour at "focus", only a plate after it
      "items": [{"name": "漫画", "a": 90, "b": 150}]}
 
 Charts use the same materials through ``kit.chart.texture`` (see ``bar_texture``): the bar keeps its
@@ -8802,6 +8820,446 @@ def draw_foldsteps(s: Sheet) -> None:
         s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
 
 
+# ---------------------------------------------------------------- things that look right and cannot be: a triangle of three beams, pillars with one rail, a stair
+
+
+def draw_impossiblepillars(s: Sheet) -> None:
+    """Which is more: a pillar for each number, exactly as high, with one rail that runs in front of one and behind the next."""
+    import impossible_shapes as im  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "个")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = im.pillars(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except im.ImpossibleError as error:
+        raise TextureError(str(error)) from error
+    im.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_impossiblecount(s: Sheet) -> None:
+    """How many of them: small impossible triangles in rows, those that do not count are pale."""
+    import impossible_shapes as im  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几个（1–100），lit 是算数的几个，都要是整数")
+    paper = Print()
+    try:
+        im.tribars(paper, count, lit, s.box)
+    except im.ImpossibleError as error:
+        raise TextureError(str(error)) from error
+    im.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_impossiblestairs(s: Sheet) -> None:
+    """In which order: a block for every step, each one higher than the last, a ball on the one that matters."""
+    import impossible_shapes as im  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = im.stairs(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except im.ImpossibleError as error:
+        raise TextureError(str(error)) from error
+    im.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
+# ---------------------------------------------------------------- a kaleidoscope: the same few splinters, another flower at every turn
+
+
+def draw_kaleidoflowers(s: Sheet) -> None:
+    """Which is more: a flower for each number, and the room it takes is exactly as large as the number."""
+    import kaleido_shapes as kd  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "朵")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = kd.flowers(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except kd.KaleidoError as error:
+        raise TextureError(str(error)) from error
+    kd.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_kaleidocount(s: Sheet) -> None:
+    """How many of them: small flowers in rows, those that do not count are dark."""
+    import kaleido_shapes as kd  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几朵（1–100），lit 是算数的几朵，都要是整数")
+    paper = Print()
+    try:
+        kd.blooms(paper, count, lit, s.box)
+    except kd.KaleidoError as error:
+        raise TextureError(str(error)) from error
+    kd.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_kaleidoopen(s: Sheet) -> None:
+    """In which order: one flower that opens, with more petals at every step."""
+    import kaleido_shapes as kd  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = kd.opening(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except kd.KaleidoError as error:
+        raise TextureError(str(error)) from error
+    kd.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
+# ---------------------------------------------------------------- an old computer screen: every window wants something from you
+
+
+def draw_popupstacks(s: Sheet) -> None:
+    """Which is more: a pile of windows for each number, exactly as high as the number is large."""
+    import popups_shapes as pp  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "摞")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = pp.stacks(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except pp.PopupError as error:
+        raise TextureError(str(error)) from error
+    pp.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_popupcount(s: Sheet) -> None:
+    """How many of them: small windows in rows, those that do not count are dimmed."""
+    import popups_shapes as pp  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几个（1–100），lit 是算数的几个，都要是整数")
+    paper = Print()
+    try:
+        pp.windows(paper, count, lit, s.box)
+    except pp.PopupError as error:
+        raise TextureError(str(error)) from error
+    pp.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_popuploading(s: Sheet) -> None:
+    """In which order: the same window at every step, its bar a little fuller each time."""
+    import popups_shapes as pp  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = pp.loading(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except pp.PopupError as error:
+        raise TextureError(str(error)) from error
+    pp.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
+# ---------------------------------------------------------------- two pictures in one: a head, and inside it the place it has been to
+
+
+def draw_headhorizons(s: Sheet) -> None:
+    """Which is more: a head for each number, and the land in it stands exactly as high as the number is large."""
+    import doubleexp_shapes as de  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "个")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = de.horizons(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except de.DoubleError as error:
+        raise TextureError(str(error)) from error
+    de.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_headcount(s: Sheet) -> None:
+    """How many of them: small heads in rows, those that do not count are empty."""
+    import doubleexp_shapes as de  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几个（1–100），lit 是算数的几个，都要是整数")
+    paper = Print()
+    try:
+        de.heads(paper, count, lit, s.box)
+    except de.DoubleError as error:
+        raise TextureError(str(error)) from error
+    de.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_headfilling(s: Sheet) -> None:
+    """In which order: the same head at every step, one more range of hills in it each time."""
+    import doubleexp_shapes as de  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = de.filling(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except de.DoubleError as error:
+        raise TextureError(str(error)) from error
+    de.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
+# ---------------------------------------------------------------- words cut out of newspapers: hand cut scraps, a printed sheet with holes, scissors
+
+
+def draw_clipsizes(s: Sheet) -> None:
+    """Which is more: a scrap for each number with exactly as much paper as the number is large."""
+    import clippings_shapes as cl  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "张")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    if max(text_width(name, size, bold=True) for name in names) > step - 12 or max(text_width(word, big, bold=True) for word in words) > step - 12:
+        raise TextureError("名字或数字太长，会碰到旁边一个；写短一些，或者把 box 放宽")
+    try:
+        spots = cl.sizes(paper, values, (x, y + big * 1.4, w, h - size * 1.7 - big * 1.4), focus=focus)
+    except cl.ClippingError as error:
+        raise TextureError(str(error)) from error
+    cl.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((mid, top), name, word) in enumerate(zip(spots, names, words), 1):
+        s.text(mid, top - big * 0.35, word, big, s.accent if i == focus else s.theme.text, 900, "middle")
+        s.text(mid, y + h - size * 0.3, name, size, s.theme.text, 700, "middle")
+
+
+def draw_cutoutcount(s: Sheet) -> None:
+    """How many of them: small scraps in rows, those that do not count fade into the wall."""
+    import clippings_shapes as cl  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几张（1–100），lit 是算数的几张，都要是整数")
+    paper = Print()
+    try:
+        cl.slips(paper, count, lit, s.box)
+    except cl.ClippingError as error:
+        raise TextureError(str(error)) from error
+    cl.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_clippasting(s: Sheet) -> None:
+    """In which order: a sheet for every step, with one more scrap pasted on it each time."""
+    import clippings_shapes as cl  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = cl.pasting(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except cl.ClippingError as error:
+        raise TextureError(str(error)) from error
+    cl.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
+# ---------------------------------------------------------------- an exploded view: a burger taken apart along one line, every layer with its thickness
+
+
+def draw_explodedlayers(s: Sheet) -> None:
+    """Which is more: a layer for each number, exactly as thick, all on one line; the name stands beside it."""
+    import exploded_shapes as ex  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    names, values, focus, size = _terrace_items(s, 7, "层")
+    x, y, w, h = s.box
+    step, big = w / len(values), size * 1.6
+    words = [f"{_amount(v)}{s.raw.get('unit') or ''}" for v in values]
+    paper = Print()
+    wide_word, wide_name = max(text_width(word, big, bold=True) for word in words), max(text_width(name, size, bold=True) for name in names)
+    beside = 54 + wide_word + 20 + wide_name
+    if beside > w * 0.66:
+        raise TextureError("名字或数字太长，右边放不下；写短一些，或者把 box 放宽")
+    wide = min(w - beside, h * 0.72)
+    left = x + (w - wide - beside) / 2
+    try:
+        spots = ex.layers(paper, values, (left, y, wide, h), focus=focus)
+    except ex.ExplodedError as error:
+        raise TextureError(str(error)) from error
+    if min(b[1] - a[1] for a, b in zip(spots, spots[1:])) < big * 1.02:
+        raise TextureError("层太薄，旁边的数字会叠在一起；少放几层、把 box 加高，或者把 size 改小")
+    ex.put(paper, ex.join(ex.rect(right + 10, middle - 1.5, 32, 3) for right, middle in spots), ex.INK)
+    ex.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((right, middle), name, word) in enumerate(zip(spots, names, words), 1):
+        color = s.accent if i == focus else s.theme.text
+        s.text(right + 54, middle + big * 0.35, word, big, color, 900, "start")
+        s.text(right + 74 + wide_word, middle + big * 0.35, name, size, color, 700, "start")
+
+
+def draw_burgercount(s: Sheet) -> None:
+    """How many of them: small burgers in rows, those that do not count fade into the page."""
+    import exploded_shapes as ex  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+
+    count, lit = s.raw.get("count"), s.raw.get("lit", s.raw.get("count"))
+    if any(isinstance(n, bool) or not isinstance(n, int) for n in (count, lit)) or not 1 <= count <= 100 or not 0 <= lit <= count:
+        raise TextureError("count 是一共几个（1–100），lit 是算数的几个，都要是整数")
+    paper = Print()
+    try:
+        ex.burgers(paper, count, lit, s.box)
+    except ex.ExplodedError as error:
+        raise TextureError(str(error)) from error
+    ex.tidy(paper)
+    s.parts += paper.paths()
+
+
+def draw_burgerbuilding(s: Sheet) -> None:
+    """In which order: the same burger at every step, one layer higher each time."""
+    import exploded_shapes as ex  # noqa: PLC0415
+    from cyanotype_shapes import Print  # noqa: PLC0415
+    from page_visuals import text_width  # noqa: PLC0415
+
+    items, focus, size = s.raw.get("items"), s.raw.get("focus"), s.number("size", 28, 24, 40)
+    if not isinstance(items, list) or not 2 <= len(items) <= 6:
+        raise TextureError("items 要是 2–6 步，每步一个名字")
+    names = [str(i.get("name") if isinstance(i, dict) else i or "").strip() for i in items]
+    if not all(names) or names.count("None"):
+        raise TextureError("每一步都要有名字")
+    if focus is not None and (isinstance(focus, bool) or not isinstance(focus, int) or not 1 <= focus <= len(names)):
+        raise TextureError("focus 是第几步，从 1 数起")
+    x, y, w, h = s.box
+    if max(text_width(name, size, bold=True) for name in names) > w / len(names) - 14:
+        raise TextureError("名字比一步的位置还宽，会叠在一起；写短一些，或者把 box 放宽")
+    paper = Print()
+    try:
+        spots = ex.building(paper, len(names), (x, y, w, h - size * 1.7), focus=focus)
+    except ex.ExplodedError as error:
+        raise TextureError(str(error)) from error
+    ex.tidy(paper)
+    s.parts += paper.paths()
+    for i, ((px, _), name) in enumerate(zip(spots, names), 1):
+        s.text(px, y + h - size * 0.3, name, size, s.accent if i == focus else s.theme.text, 700, "middle")
+
+
 Shape = tuple[str, str, str, float]  # path, fill ("" = none), stroke ("" = none), stroke width
 FRAME = 7.0
 PROPS = {"cup": 0.7, "envelope": 1.56, "person": 0.9, "clock": 1.0, "button": 2.4, "point": 0.72, "grip": 0.9}  # width ÷ height
@@ -11943,6 +12401,12 @@ MATERIALS: dict[str, Callable[[Sheet], None]] = {
     "linkclimbs": draw_linkclimbs, "linkstars": draw_linkstars, "linkboat": draw_linkboat,
     "mazetowers": draw_mazetowers, "mazeknots": draw_mazeknots, "mazewalk": draw_mazewalk,
     "foldstrips": draw_foldstrips, "foldplanes": draw_foldplanes, "foldsteps": draw_foldsteps,
+    "impossiblepillars": draw_impossiblepillars, "impossiblecount": draw_impossiblecount, "impossiblestairs": draw_impossiblestairs,
+    "kaleidoflowers": draw_kaleidoflowers, "kaleidocount": draw_kaleidocount, "kaleidoopen": draw_kaleidoopen,
+    "popupstacks": draw_popupstacks, "popupcount": draw_popupcount, "popuploading": draw_popuploading,
+    "headhorizons": draw_headhorizons, "headcount": draw_headcount, "headfilling": draw_headfilling,
+    "clipsizes": draw_clipsizes, "cutoutcount": draw_cutoutcount, "clippasting": draw_clippasting,
+    "explodedlayers": draw_explodedlayers, "burgercount": draw_burgercount, "burgerbuilding": draw_burgerbuilding,
     "ribbon_length": draw_ribbon_length, "ribbon_digits": draw_ribbon_digits,
     "split": draw_split, "tide": draw_tide,
     "shadows": draw_shadows, "gnomon": draw_gnomon, "shade": draw_shade,
@@ -12246,6 +12710,24 @@ SPECIMENS: dict[str, tuple[str, dict[str, Any]]] = {
     "foldstrips": ("报销折得最多", {'focus': 2, 'unit': ' 步', 'box': [70, 40, 1140, 620], 'items': [{'name': '采购', 'value': 8}, {'name': '报销', 'value': 12}, {'name': '用章', 'value': 6}, {'name': '请假', 'value': 3}]}),
     "foldplanes": ("二十八张纸，飞起来 16 架", {'count': 28, 'lit': 16, 'box': [140, 30, 1000, 660]}),
     "foldsteps": ("第三步，成了一只鹤", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['压', '折', '飞', '教']}),
+    "impossiblepillars": ("催得越急，返工越久", {'focus': 4, 'unit': ' 小时', 'box': [70, 40, 1140, 620], 'items': [{'name': '不催', 'value': 10}, {'name': '催一次', 'value': 14}, {'name': '催三次', 'value': 32}, {'name': '天天催', 'value': 48}]}),
+    "impossiblecount": ("三十六个项目，29 个超了期", {'count': 36, 'lit': 29, 'box': [140, 30, 1000, 660]}),
+    "impossiblestairs": ("走到第三级了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['列', '排', '放', '说']}),
+    "kaleidoflowers": ("换个问法，答案多出二十种", {'focus': 4, 'unit': ' 种', 'box': [70, 40, 1140, 620], 'items': [{'name': '满意吗', 'value': 4}, {'name': '打几分', 'value': 6}, {'name': '哪里不好', 'value': 9}, {'name': '用给我看', 'value': 24}]}),
+    "kaleidocount": ("三十位客户，24 位说了新东西", {'count': 30, 'lit': 24, 'box': [140, 30, 1000, 660]}),
+    "kaleidoopen": ("开到第三步了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['记', '换', '试', '留']}),
+    "popupstacks": ("一天被打断 41 次，群消息占一半", {'focus': 1, 'unit': ' 次', 'box': [70, 40, 1140, 620], 'items': [{'name': '群消息', 'value': 21}, {'name': '邮件', 'value': 8}, {'name': '弹窗', 'value': 6}, {'name': '电话', 'value': 4}]}),
+    "popupcount": ("被打断一次，23 分钟才回来", {'count': 60, 'lit': 23, 'box': [140, 30, 1000, 660]}),
+    "popuploading": ("走到第三步了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['数', '关', '静', '留']}),
+    "headhorizons": ("离客户越近，去得越多", {'focus': 4, 'unit': ' 人', 'box': [70, 40, 1140, 620], 'items': [{'name': '研发', 'value': 1}, {'name': '设计', 'value': 2}, {'name': '销售', 'value': 3}, {'name': '客服', 'value': 5}]}),
+    "headcount": ("二十六个人里，只有 7 个去过", {'count': 26, 'lit': 7, 'box': [140, 30, 1000, 660]}),
+    "headfilling": ("走到第三步了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['约', '看', '问', '写']}),
+    "clipsizes": ("一百条差评，说得最多的是慢", {'focus': 1, 'unit': ' 条', 'box': [70, 40, 1140, 620], 'items': [{'name': '慢', 'value': 42}, {'name': '贵', 'value': 25}, {'name': '乱', 'value': 16}, {'name': '吵', 'value': 10}]}),
+    "cutoutcount": ("六十句原话，37 句都在说等", {'count': 60, 'lit': 37, 'box': [140, 30, 1000, 660]}),
+    "clippasting": ("贴到第三张了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['剪', '贴', '读', '改']}),
+    "explodedlayers": ("一个汉堡里，房租最厚", {'focus': 1, 'unit': ' 元', 'box': [70, 40, 1140, 620], 'items': [{'name': '房租', 'value': 12}, {'name': '人工', 'value': 10}, {'name': '食材', 'value': 9}, {'name': '包装', 'value': 4}]}),
+    "burgercount": ("每卖三十八个，只有 3 个是赚的", {'count': 38, 'lit': 3, 'box': [140, 30, 1000, 660]}),
+    "burgerbuilding": ("叠到第三层了", {'focus': 3, 'box': [60, 40, 1160, 620], 'items': ['拆', '标', '比', '砍']}),
     "heap": ("九十一个停在墙边，九个过去了", {"count": 91, "passed": 9, "box": [140, 150, 1000, 450]}),
     "gauge": ("十四天里，十一天在等", {"share": 0.786, "box": [240, 180, 800, 400]}),
     "peaks": ("十年里，水清的日子涨到七倍", {"focus": "2023", "box": [80, 160, 1120, 470], "items": [

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F6C9B4"/>
+<g id="headline" data-pptx-bounds="57 47 396 72"><text x="60" y="100" font-size="56" font-weight="900" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">取舍，分四步</text></g>
+<g id="steps-diagram" data-pptx-bounds="0 130 1280 410"><path d="M71.4 425.8L189 484.6L189 532L71.4 473.2ZM369.4 378.3L487 437.1L487 532L369.4 473.2Z" fill="#1D2B5E"/>
+<path d="M189 484.6L306.6 425.8L306.6 473.2L189 532ZM487 437.1L604.6 378.3L604.6 473.2L487 532Z" fill="#5D6796"/>
+<path d="M189 367L306.6 425.8L189 484.6L71.4 425.8ZM487 319.5L604.6 378.3L487 437.1L369.4 378.3Z" fill="#FFF4E2"/>
+<path d="M667.4 330.9L785 389.7L785 532L667.4 473.2Z" fill="#E4523B"/>
+<path d="M785 389.7L902.6 330.9L902.6 473.2L785 532Z" fill="#AB3E2C"/>
+<path d="M785 272.1L902.6 330.9L785 389.7L667.4 330.9Z" fill="#FFF4E2"/>
+<path d="M827.3 305L826.8 311.7L825.3 318.1L822.7 324.3L819.3 329.9L814.9 335L809.9 339.3L804.2 342.8L798.1 345.3L791.6 346.8L785 347.4L778.4 346.8L771.9 345.3L765.8 342.8L760.1 339.3L755.1 335L750.7 329.9L747.3 324.3L744.7 318.1L743.2 311.7L742.7 305L743.2 298.4L744.7 291.9L747.3 285.8L750.7 280.1L755.1 275.1L760.1 270.8L765.8 267.3L771.9 264.8L778.4 263.2L785 262.7L791.6 263.2L798.1 264.8L804.2 267.3L809.9 270.8L814.9 275.1L819.3 280.1L822.7 285.8L825.3 291.9L826.8 298.4Z" fill="#101A40"/>
+<path d="M816.7 303.1L815.1 309.4L812.7 315.4L809.3 321L805 325.9L800.1 330.1L794.5 333.5L788.5 336L782.2 337.5L775.7 338.1L769.2 337.5L762.9 336L756.9 333.5L751.3 330.1L750.4 329.4L747.3 324.3L744.7 318.1L743.2 311.7L742.7 305L743.2 298.4L744.7 291.9L747.3 285.8L750.7 280.1L755.1 275.1L760.1 270.8L765.8 267.3L771.9 264.8L778.4 263.2L785 262.7L791.6 263.2L798.1 264.8L804.2 267.3L806.1 268.4L809.3 272.2L812.7 277.7L815.1 283.7L816.7 290.1L817.2 296.6L816.7 303.1Z" fill="#1D2B5E"/>
+<path d="M965.4 283.5L1083 342.3L1083 532L965.4 473.2Z" fill="#DD9E83"/>
+<path d="M1083 342.3L1200.6 283.5L1200.6 473.2L1083 532Z" fill="#EBB39A"/>
+<path d="M1083 224.7L1200.6 283.5L1083 342.3L965.4 283.5Z" fill="#FBDDCD"/></g>
+<g id="step-1" data-pptx-bounds="61 551 233 114"><text x="64" y="604" font-size="56" font-weight="900" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">列</text>
+<text x="64" y="656" font-size="28" font-weight="700" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">三样都写在纸上</text></g>
+<g id="step-2" data-pptx-bounds="359 551 201 114"><text x="362" y="604" font-size="56" font-weight="900" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">排</text>
+<text x="362" y="656" font-size="28" font-weight="700" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">哪样最不能少</text></g>
+<g id="step-3" data-pptx-bounds="657 551 201 114"><text x="660" y="604" font-size="56" font-weight="900" fill="#9E2214" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">放</text>
+<text x="660" y="656" font-size="28" font-weight="700" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">放下最后那样</text></g>
+<g id="step-4" data-pptx-bounds="955 551 233 114"><text x="958" y="604" font-size="56" font-weight="900" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">说</text>
+<text x="958" y="656" font-size="28" font-weight="700" fill="#1D2B5E" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">开工前告诉大家</text></g>
+</svg>
