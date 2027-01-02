@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "sorting-kinds": {
+              "type": "number"
+            },
             "ups-and-downs": {
               "type": "number"
             },
