@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F4F1E8"/>
+<g id="pair-diagram" data-pptx-bounds="0 170 1280 550"><path d="M145 231L475 231L475 661L145 661ZM785 231L1115 231L1115 661L785 661Z" fill="#8D8879"/>
+<path d="M150.9 236.9L469.1 236.9L469.1 655.1L150.9 655.1ZM790.9 236.9L1109.1 236.9L1109.1 655.1L790.9 655.1Z" fill="#FFFFFF"/>
+<path d="M442 304.1L178 304.1L178 289L442 289L442 304.1ZM426.2 420.2L178 420.2L178 405.1L426.2 405.1L426.2 420.2ZM415.6 536.3L178 536.3L178 521.2L415.6 521.2L415.6 536.3ZM394.5 362.1L178 362.1L178 347.1L394.5 347.1L394.5 362.1ZM362.8 478.2L178 478.2L178 463.2L362.8 463.2L362.8 478.2ZM323.2 594.3L178 594.3L178 579.3L323.2 579.3L323.2 594.3ZM1082 314.9L818 314.9L818 274L1082 274L1082 314.9ZM1066.2 431L818 431L818 390.1L1066.2 390.1L1066.2 431ZM1055.6 547L818 547L818 506.2L1055.6 506.2L1055.6 547ZM963.2 605.1L818 605.1L818 564.2L963.2 564.2L963.2 605.1Z" fill="#15130F"/>
+<path d="M1041.1 375L811.4 375L811.4 332L1041.1 332L1041.1 375ZM1009.4 491.1L811.4 491.1L811.4 448.1L1009.4 448.1L1009.4 491.1Z" fill="#FFD62E"/>
+<path d="M1034.5 362.1L818 362.1L818 347.1L1034.5 347.1L1034.5 362.1ZM1002.8 478.2L818 478.2L818 463.2L1002.8 463.2L1002.8 478.2Z" fill="#15130F"/></g>
+<g id="before" data-pptx-bounds="57 47 268 108"><text x="60" y="96" font-size="52" font-weight="900" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">改之前</text>
+<text x="62" y="146" font-size="28" font-weight="700" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">六行，要看两分钟</text></g>
+<g id="after" data-pptx-bounds="697 47 268 108"><text x="700" y="96" font-size="52" font-weight="900" fill="#C2210F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">改之后</text>
+<text x="702" y="146" font-size="28" font-weight="700" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">两行，扫一眼就懂</text></g>
+</svg>

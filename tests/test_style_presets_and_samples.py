@@ -150,6 +150,7 @@ FLAGSHIP_NAMES = (
     "doubleexp",
     "clippings",
     "exploded",
+    "blackout",
 )
 
 LEGACY_NAMES = (
@@ -1902,6 +1903,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/exploded.md",
     },
+    "blackout": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#F4F1E8",
+        "text": "#15130F",
+        "muted": "#55514A",
+        "accent": "#C2210F",
+        "surface": "#FFFFFF",
+        "border": "#6C675F",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/blackout.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2680,6 +2695,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "doubleexp": False,
         "clippings": False,
         "exploded": False,
+        "blackout": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

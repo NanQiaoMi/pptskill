@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" data-pptx-page-role="content" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+<rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F4F1E8"/>
+<g id="headline" data-pptx-bounds="57 47 721 72"><text x="60" y="100" font-size="56" font-weight="900" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">翻到第四页，才看见价格</text></g>
+<g id="rate" data-pptx-bounds="57 134 364 198"><text x="60" y="228" font-size="100" font-weight="900" fill="#C2210F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">1.8%</text>
+<text x="64" y="282" font-size="28" font-weight="700" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">付费转化率，行业约 3%</text>
+<text x="64" y="322" font-size="28" font-weight="500" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">付费会员 2,870 人</text></g>
+<g id="after" data-pptx-bounds="557 170 365 78"><text x="560" y="196" font-size="28" font-weight="900" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">方案 B：价格放第一屏</text>
+<text x="560" y="238" font-size="28" font-weight="500" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">做 A/B，跑两周，看转化</text></g>
+<g id="before" data-pptx-bounds="557 278 428 36"><text x="560" y="304" font-size="28" font-weight="500" fill="#15130F" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">也有人担心：直接放会吓跑人</text></g>
+<g id="screens-diagram" data-pptx-bounds="0 372 1280 344"><path d="M60 387L280 387L280 657L60 657ZM372 387L592 387L592 657L372 657ZM684 387L904 387L904 657L684 657Z" fill="#8D8879"/>
+<path d="M64 391L276 391L276 653L64 653ZM376 391L588 391L588 653L376 653ZM688 391L900 391L900 653L688 653Z" fill="#FFFFFF"/>
+<path d="M258 439.6L82 439.6L82 414L258 414L258 439.6ZM247.4 512.5L82 512.5L82 486.9L247.4 486.9L247.4 512.5ZM240.4 585.5L82 585.5L82 559.8L240.4 559.8L240.4 585.5ZM226.3 476.1L82 476.1L82 450.5L226.3 450.5L226.3 476.1ZM205.2 549L82 549L82 523.3L205.2 523.3L205.2 549ZM178.8 621.9L82 621.9L82 596.2L178.8 596.2L178.8 621.9ZM570 439.6L394 439.6L394 414L570 414L570 439.6ZM559.4 512.5L394 512.5L394 486.9L559.4 486.9L559.4 512.5ZM552.4 585.5L394 585.5L394 559.8L552.4 559.8L552.4 585.5ZM538.3 476.1L394 476.1L394 450.5L538.3 450.5L538.3 476.1ZM517.2 549L394 549L394 523.3L517.2 523.3L517.2 549ZM490.8 621.9L394 621.9L394 596.2L490.8 596.2L490.8 621.9ZM882 439.6L706 439.6L706 414L882 414L882 439.6ZM871.4 512.5L706 512.5L706 486.9L871.4 486.9L871.4 512.5ZM864.4 585.5L706 585.5L706 559.8L864.4 559.8L864.4 585.5ZM850.3 476.1L706 476.1L706 450.5L850.3 450.5L850.3 476.1ZM829.2 549L706 549L706 523.3L829.2 523.3L829.2 549ZM802.8 621.9L706 621.9L706 596.2L802.8 596.2L802.8 621.9Z" fill="#15130F"/>
+<path d="M996 387L1216 387L1216 657L996 657Z" fill="#E0B400"/>
+<path d="M1000 391L1212 391L1212 653L1000 653Z" fill="#FFD62E"/>
+<path d="M1194 432.9L1018 432.9L1018 423.5L1194 423.5L1194 432.9ZM1183.4 505.8L1018 505.8L1018 496.4L1183.4 496.4L1183.4 505.8ZM1176.4 578.7L1018 578.7L1018 569.2L1176.4 569.2L1176.4 578.7ZM1162.3 469.4L1018 469.4L1018 459.9L1162.3 459.9L1162.3 469.4ZM1141.2 542.2L1018 542.2L1018 532.8L1141.2 532.8L1141.2 542.2ZM1114.8 615.2L1018 615.2L1018 605.7L1114.8 605.7L1114.8 615.2Z" fill="#15130F"/>
+<text x="170" y="696" font-size="24" font-weight="700" fill="#15130F" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">第 1 屏</text>
+<text x="482" y="696" font-size="24" font-weight="700" fill="#15130F" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">第 2 屏</text>
+<text x="794" y="696" font-size="24" font-weight="700" fill="#15130F" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">第 3 屏</text>
+<text x="1106" y="696" font-size="24" font-weight="700" fill="#15130F" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">第 4 屏</text></g>
+</svg>

@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "cutting-down": {
+              "type": "number"
+            },
             "taking-apart": {
               "type": "number"
             },

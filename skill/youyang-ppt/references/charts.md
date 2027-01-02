@@ -194,6 +194,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 - `doubleexp` 比大小用画材 `headhorizons`（2–7 个，头像里的地平线多高数就多大），数个数用 `headcount`（里面有风景的算数，空的不算），走到哪一步用 `headfilling`（2–6 步，每步多一重山）；其余用普通图表，平涂。
 - `clippings` 比大小用画材 `clipsizes`（2–7 张，纸片占多大地方数就多大），数个数用 `cutoutcount`（有颜色的算数，淡进墙里的不算），走到哪一步用 `clippasting`（2–6 步，每步多贴一张）；其余用普通图表，平涂。
 - `exploded` 比大小用画材 `explodedlayers`（2–7 层，每层多厚数就多大，加起来是总数），数个数用 `burgercount`（有颜色的算数，淡的不算），走到哪一步用 `burgerbuilding`（2–6 步，每步多放一层）；其余用普通图表，平涂。
+- `blackout` 比大小用画材 `blackoutbars`（2–7 栏涂黑的字，多高数就多大），数个数用 `blackoutpages`（黄的算数，涂黑的不算），走到哪一步用 `blackoutdrafts`（2–6 步，同一页纸越划越少）；其余用普通图表，平涂。
 - `riso-duotone` 每图最多 6 项，重点项印成蓝与珊瑚叠出的深色，其余项印珊瑚网点。
 - `swiss-data` 每张数据页左下角要写来源和口径。
 
