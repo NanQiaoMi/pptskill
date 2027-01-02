@@ -576,6 +576,9 @@
             "approach": {
               "type": "number"
             },
+            "ups-and-downs": {
+              "type": "number"
+            },
             "year-by-year": {
               "type": "number"
             },

@@ -202,6 +202,7 @@ $PY "$CK" render "$DECK/charts/03_sales.json" --style "$DECK/style.json" \
 - `amphora` 比大小用画材 `greekcolumns`（2–7 根石柱，多高数就多大），数个数用 `runnercount`（黑的算数，淡的不算），走到哪一步用 `torchrelay`（2–6 步，火把传到谁手里）；其余用普通图表，平涂。
 - `opera` 比大小用画材 `facepaint`（2–7 张脸，油彩从下巴往上画到多高，数就多大），数个数用 `facecount`（画好的算数，空着的不算），走到哪一步用 `facesteps`（2–6 步，一步比一步画得全）；其余用普通图表，平涂。
 - `treering` 比大小用画材 `treestumps`（2–7 截木桩，多高数就多大），数个数用 `treecount`（木头算数，空印子不算），走到哪一步用 `treegrow`（2–6 步，一步多一圈）；其余用普通图表，平涂。
+- `coaster` 比大小用画材 `coasterheights`（2–7 座架子，轨道从上面开过，多高数就多大），数个数用 `coastercount`（坐着人的算数，空车不算），走到哪一步用 `coasterride`（2–6 步，小车停在第几个坡顶）；其余用普通图表，平涂。
 - `riso-duotone` 每图最多 6 项，重点项印成蓝与珊瑚叠出的深色，其余项印珊瑚网点。
 - `swiss-data` 每张数据页左下角要写来源和口径。
 

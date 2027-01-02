@@ -158,6 +158,7 @@ FLAGSHIP_NAMES = (
     "amphora",
     "opera",
     "treering",
+    "coaster",
 )
 
 LEGACY_NAMES = (
@@ -2022,6 +2023,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/treering.md",
     },
+    "coaster": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#A6E1F6",
+        "text": "#1B2440",
+        "muted": "#31466A",
+        "accent": "#AE1119",
+        "surface": "#FFFFFF",
+        "border": "#3A5C7C",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/coaster.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2808,6 +2823,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "amphora": False,
         "opera": False,
         "treering": False,
+        "coaster": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,
