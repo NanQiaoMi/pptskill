@@ -153,6 +153,7 @@ FLAGSHIP_NAMES = (
     "blackout",
     "clueboard",
     "tarot",
+    "scratch",
 )
 
 LEGACY_NAMES = (
@@ -1947,6 +1948,20 @@ EXPECTED_FLAGSHIP = {
         "motion": "claude",
         "dna_doc": "references/styles/tarot.md",
     },
+    "scratch": {
+        "visual_style": "vintage-poster",
+        "mode": "narrative",
+        "bg": "#121014",
+        "text": "#FFFFFF",
+        "muted": "#CFCBD6",
+        "accent": "#FFC02E",
+        "surface": "#221D28",
+        "border": "#958DA4",
+        "latin": "Inter",
+        "cjk": "Noto Sans SC",
+        "motion": "claude",
+        "dna_doc": "references/styles/scratch.md",
+    },
     "ink-space": {
         "visual_style": "ink-notes",
         "mode": "narrative",
@@ -2728,6 +2743,7 @@ def test_flagship_presets_latin_first_font_stacks_and_edge_fade_defaults():
         "blackout": False,
         "clueboard": False,
         "tarot": False,
+        "scratch": False,
         "longshadow": False,
         "figureground": False,
         "typescale": False,

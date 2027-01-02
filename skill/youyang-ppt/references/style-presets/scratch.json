@@ -1,0 +1,189 @@
+{
+  "name": "刮画",
+  "description": "黑蜡底下是彩虹，一笔一笔刮出一头狮子。",
+  "preset": "scratch",
+  "tier": "flagship",
+  "dna_doc": "references/styles/scratch.md",
+  "engine": {
+    "visual_style": "vintage-poster",
+    "mode": "narrative"
+  },
+  "palette": {
+    "bg": "#121014",
+    "text": "#FFFFFF",
+    "muted": "#CFCBD6",
+    "accent": "#FFC02E",
+    "surface": "#221D28",
+    "border": "#958DA4"
+  },
+  "grid": {
+    "columns": 12,
+    "margin_x": 64,
+    "margin_y": 56,
+    "gutter": 24,
+    "baseline": 8
+  },
+  "type": {
+    "latin": "Inter",
+    "cjk": "Noto Sans SC",
+    "title_weight": 900,
+    "scale": 1.4,
+    "body_px": 28,
+    "roles": {
+      "display": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.28,
+        "size_px": 104
+      },
+      "heading": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.35,
+        "size_px": 52
+      },
+      "body": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 500,
+        "size_px": 28,
+        "line_height": 1.45
+      },
+      "numeric": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "weight": 900,
+        "tracking": 0,
+        "line_height": 1.0,
+        "size_px": 216
+      },
+      "caption": {
+        "family": "Inter, Noto Sans SC",
+        "fallback": "PingFang SC, Microsoft YaHei, sans-serif",
+        "tracking": 0,
+        "weight": 400,
+        "size_px": 22,
+        "line_height": 1.4
+      }
+    }
+  },
+  "shape_language": "黑色蜡面上用尖棒一笔笔刮出一头狮子的正脸，鬃毛是几百道向外的短刮痕，从左到右依次露出红、橙、黄、绿、青、蓝、紫、粉；五官是白的；左边空着；平涂；不用渐变、照片质感、模糊阴影",
+  "image_direction": "Flat vector scratchboard illustration of a lion's face on black wax, its mane made of hundreds of short tapered strokes revealing bands of red, orange, yellow, green, cyan, blue, violet and pink from left to right, the face in white lines; the left side empty for text, flat colours, no gradients, no photo texture, no outlines, no lettering.",
+  "image_edge_fade": false,
+  "signature_moves": [
+    "刮开的地方才有颜色",
+    "颜色从左到右按一道彩虹排",
+    "一道刮痕就是一个，数得出来",
+    "刮痕堆多高，数就有多大",
+    "黄字只给最要紧的一处"
+  ],
+  "forbidden": [
+    "禁止整页刮满，黑底要留一半以上",
+    "禁止用渐变冒充彩虹",
+    "禁止刮痕盖住文字",
+    "禁止渐变、照片质感、模糊阴影和描边",
+    "禁止满页小图案当底纹",
+    "禁止正文小于 26px、注脚小于 22px"
+  ],
+  "motion_language": "claude",
+  "reference_images": [],
+  "kit": {
+    "order": 133,
+    "summary": "黑蜡底下刮出彩虹：适合讲深挖需求、访谈、没说出口的话",
+    "chart": {
+      "context": "#867E95",
+      "context_line": "#CFCBD6",
+      "context_ramp": [
+        "#FFFFFF",
+        "#CFCBD6",
+        "#867E95",
+        "#4A4356"
+      ],
+      "bar_max": 48.0,
+      "rx": 0.0,
+      "focus_size": 36.0,
+      "line_width": 3.0,
+      "grid_lines": 0,
+      "baseline": "text",
+      "baseline_width": 1.5,
+      "max_items": 6
+    },
+    "diagram": {
+      "marker": "circle",
+      "link_width": 3
+    },
+    "centered": false,
+    "vertical_titles": false,
+    "stage_titles": false,
+    "stage_light": false,
+    "icons": false,
+    "soft_image_edge": false,
+    "max_photos": 0,
+    "max_cutouts": 1,
+    "set_direction": "Shared set: black scratchboard, tapered strokes revealing flat rainbow bands, white line details, no lettering",
+    "recommend": {
+      "polish": -2,
+      "credit": -0.5,
+      "case-study": 0.5,
+      "exec-report": -2,
+      "keynote": 0.5,
+      "few-numbers": 0.5,
+      "some-data": -0.5,
+      "dense-data": -2.5,
+      "formal": -3,
+      "history": -0.5,
+      "mend": -0.5,
+      "culture": -1,
+      "growth": -0.5,
+      "gala": -0.5,
+      "product-launch": -0.5,
+      "training": 0.5,
+      "tech-talk": -1.5,
+      "pitch": -0.5,
+      "game": -2,
+      "howto": -0.5,
+      "young": 0.5,
+      "school": -0.5,
+      "community": 0,
+      "people": 0,
+      "service": 0,
+      "process": 0.5,
+      "method": -0.5,
+      "change": 0,
+      "modules": -0.5,
+      "origin": -1,
+      "funnel": -0.5,
+      "deviation": -0.5,
+      "nature": -0.5,
+      "single": -0.5,
+      "rhythm": -0.5,
+      "inward": -0.5,
+      "ranking": -0.5,
+      "vessel": -2,
+      "household": -2,
+      "links": 0,
+      "tone-reflective": -0.5,
+      "tone-warm": 0.5,
+      "tone-dramatic": -0.5,
+      "tone-instructional": -0.5,
+      "tone-rigorous": -1,
+      "quotes": 0,
+      "no-images": 1,
+      "concentration": -0.5,
+      "shares": -1,
+      "swell": -2,
+      "bookcraft": -1.5,
+      "joinery": -1.5,
+      "storytelling": -1,
+      "imprint": -1,
+      "converge": -2,
+      "approach": -1.5,
+      "digging-deeper": 6
+    }
+  }
+}
